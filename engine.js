@@ -285,7 +285,8 @@ function figZoom(btn){figZoomClose();const t=btn.dataset.ztitle||"Figure",alt=bt
   $("fzclose").focus()}
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest(".pzoom");if(b){e.preventDefault();figZoom(b)}});
 window.addEventListener("hashchange",figZoomClose);
-function paras(arr){return `<div class="story">${arr.map(p=>/^<prop\s/.test(p)?propHTML(p):`<p>${p}</p>`).join("")}</div>`}
+const SCENE_MARK=/^\s*<!--scene-->\s*$/;  // a scene break marker (tools/pages.mjs, docs/NARRATION_GATES.md AUDIO_V3): narration only, never a paragraph on screen
+function paras(arr){return `<div class="story">${arr.filter(p=>!SCENE_MARK.test(String(p))).map(p=>/^<prop\s/.test(p)?propHTML(p):`<p>${p}</p>`).join("")}</div>`}
 function videoCard(v,label){if(!v||!v[0])return "";return `<div class="video"><div class="vhead"><span class="tag dom">${label}</span><b>${esc(v[1])}</b><span class="prog">${esc(v[2])} · ${esc(v[3])}</span></div><div class="vframe"><button type="button" data-vid="${esc(v[0])}" aria-label="Play video: ${esc(v[1])}" style="background-image:url('https://i.ytimg.com/vi/${esc(v[0])}/hqdefault.jpg')"><span class="play">▶ Play here</span></button></div></div>`}
 function wireVideos(){$("page").querySelectorAll("[data-vid]").forEach(b=>b.onclick=()=>{const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.vid+"?autoplay=1&rel=0";f.title=b.getAttribute("aria-label");f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;b.replaceWith(f)})}
 function episodeCard(c){return ""}  // whole-chapter file now lives on the Listen page as a download link (10/10)

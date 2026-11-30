@@ -29,6 +29,13 @@ class ph:
 sys.dont_write_bytecode = True; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gemini_tts as G
 import pace_gate as PG
+import audio_v3 as A3
+# AUDIO_V3=1 (2026-11-29, tools/audio_v3.py, docs/NARRATION_GATES.md "AUDIO_V3"): longer turn, paragraph, title and scene silences, no
+# per clip leveling (one gain per speaker per chapter plus a small offset from the line's cue), the narrator 9% quicker, and a lossless
+# episode beside the mp3 for tools/master_v3.py. Unset (or 0), every line below behaves exactly as it did before.
+V3 = A3.on()
+def clean(a): return G.clean(a, level=False) if V3 else G.clean(a)
+TEMPO = {}  # AUDIO_V3: {who: stretch} for this book (A3.tempo_for), set once the course is known below
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SR = G.SR
@@ -88,6 +95,8 @@ SAY_COURSE = {"pilot": {"35R": "three five right", "35L": "three five left", "17
 if SAY_COURSE.get(course):
     SAY.update(SAY_COURSE[course])
     SAY_RE = re.compile(r"(?<![\w-])(" + "|".join(map(re.escape, sorted(SAY, key=len, reverse=True))) + r")(?![\w-])")
+if V3: TEMPO = A3.tempo_for(course)
+PG.TEMPO = dict(TEMPO)  # the pace gate judges a stretched speaker on the take Gemini read, not on the planned stretch
 VOICES = json.load(open(os.path.join(HERE, "gemini_voices.json")))
 CMAP, DMAP = VOICES["courses"].get(course, {}), VOICES["default"]
 def cast(who):
@@ -230,16 +239,41 @@ def request_text(pid, i, seg):
 FULL = os.environ.get("FULL", "0") not in ("", "0")
 RENDER_VERSION = 1
 STATE_DIR = os.path.join(G.CACHE, "pages", f"{course}-{spec.get('audio', 'audio').replace('/', '_')}-{key}")
-_FP_ENV = ("ALIGN", "ALIGN_MODEL", "WHISPER_MODEL", "WHISPER_TS", "GEMINI_REROLL", "GEMINI_ROUNDS", "GEMINI_REROLL_SKIP", "GEMINI_PACE", "COVERAGE_MAX_MISS")
-FP_ENV = {k: v for k, v in sorted(os.environ.items()) if k in _FP_ENV or k.startswith("VOICE_GATE")}
+_FP_ENV = ("ALIGN", "ALIGN_MODEL", "WHISPER_MODEL", "WHISPER_TS", "GEMINI_REROLL", "GEMINI_ROUNDS", "GEMINI_REROLL_SKIP", "GEMINI_PACE", "COVERAGE_MAX_MISS", "AUDIO_V3")
+FP_ENV = {k: v for k, v in sorted(os.environ.items()) if (k in _FP_ENV or k.startswith("VOICE_GATE")) and not (k == "AUDIO_V3" and not V3)}  # AUDIO_V3=0 or "" is off: same fingerprint as unset
 BASE_KEYS = {pid: [(i, cast_seg(seg) + (request_text(pid, i, seg),)) for i, seg in enumerate(segs) if "t" in seg] for pid, segs in spec["pages"].items()}
 def _take(k): return G.current_take(k[2], k[0], k[1])
 def _cfg(who): return CMAP.get(who) or DMAP.get(who) or DMAP["woman"]
+# AUDIO_V3: one gain per speaker for the chapter, from the voiced level of their untoned takes (all their takes when every line is
+# cued). Read from the cache before anything renders, rounded (A3.GAIN_STEP_DB) and frozen for the render, so it can go in the page
+# fingerprint: a page is reused only while its speakers' gains are the ones it was rendered with. A speaker with no cached take yet
+# is measured after synthesis (that page renders again once on the next run, when its takes are in the cache).
+VOICE_DB = {}
+def v3_levels(get):
+    lv, toned = {}, {}
+    for pid, segs in spec["pages"].items():
+        for i, k in BASE_KEYS[pid]:
+            a = get(k)
+            if a is None: continue
+            (toned if segs[i].get("tone") else lv).setdefault(segs[i]["v"], {})[k] = A3.speech_lufs(a, SR)
+    for who, d in toned.items(): lv.setdefault(who, d)  # every line cued: their cued takes stand in
+    return {who: list(d.values()) for who, d in lv.items()}
+_CC = {}
+def _cached_clean(k):
+    if k not in _CC:
+        p = G._cache_path(k[2], k[0], k[1], _take(k)) + ".wav"
+        _CC[k] = clean(G._wav_to_float(open(p, "rb").read())) if os.path.exists(p) else None
+    return _CC[k]
+def _last_gains():  # the speaker gains this chapter edition's last v3 render used, when it leveled the same way (A3.hold_gains)
+    r = A3.report_v3(course, key, G.CACHE) or {}
+    return r.get("voice_db") if r.get("level") == A3.LEVEL else None
+if V3 and not os.environ.get("GEMINI_PREFETCH") and not os.environ.get("RETIME"): VOICE_DB.update(A3.hold_gains(A3.voice_gains(v3_levels(_cached_clean)), _last_gains()))
 def page_fp(pid):
     """the page's fingerprint: everything that decides its audio, timings and gate result before the gates run"""
     who = sorted({s["v"] for s in spec["pages"][pid] if "t" in s})
+    v3 = [[A3.params(course), {w: VOICE_DB.get(w) for w in who}]] if V3 else []  # nothing is added with AUDIO_V3 off: fingerprints as before
     return hashlib.sha256(json.dumps([RENDER_VERSION, G.MODEL, course, key, FP_ENV, pid, RAW[pid], [[list(k), _take(k)] for _, k in BASE_KEYS[pid]],
-                                      {w: _cfg(w) for w in who}], sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+                                      {w: _cfg(w) for w in who}] + v3, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 def _sha(b): return hashlib.sha256(b).hexdigest()
 def emb_key(sp): return (sp["voice"], sp["style"], sp["req"], G.current_take(sp["req"], sp["voice"], sp["style"]), sp["src"], round(sp["e"] - sp["s"], 2))
 def tim_sha(entry): return _sha(json.dumps(json.loads(json.dumps(entry)), separators=(",", ":")).encode())
@@ -305,7 +339,7 @@ def run_jobs(keys):
     for k in keys:  # takes this render makes new (a re-roll asked for before the render, or one made in the rounds below)
         if not os.path.exists(G._cache_path(k[2], k[0], k[1], G.current_take(k[2], k[0], k[1])) + ".wav"): NEW_HERE.add(k)
     got = G.synth_many([(t, v, st) for (v, st, t) in keys], workers=int(os.environ.get("GEMINI_WORKERS", "4")), log=lambda m: print(m, file=sys.stderr, flush=True))
-    for (t, v, st), a in got.items(): jobs[(v, st, t)] = G.clean(a)
+    for (t, v, st), a in got.items(): jobs[(v, st, t)] = clean(a)
 NEW_HERE = set()  # request keys whose current take was synthesized by this render
 # takes a GEMINI_PREFETCH run made are new to the render that follows it: kept in new_takes.json (base_hash -> take) until a render
 # of the same request has run its pace round
@@ -318,17 +352,20 @@ def _nt_update(add=(), drop=()):
         for (v, st, t) in drop: d.pop(G.base_hash(t, v, st), None)
         tmpf = f"{NT_P}.{os.getpid()}.tmp"; json.dump(d, open(tmpf, "w")); os.replace(tmpf, NT_P)
 RETIME = bool(os.environ.get("RETIME"))
+if V3 and RETIME: sys.exit("RETIME=1 doesn't support AUDIO_V3=1 (clips are stretched and re-leveled, so cached takes can't be matched to the page mp3)")
 ALIGN = os.environ.get("ALIGN", "ctc")
 if RETIME:  # cache only, never a Gemini call
     for (v, st, t) in list(jobs):
         p = G._cache_path(t, v, st, G.current_take(t, v, st))
-        jobs[(v, st, t)] = G.clean(G._wav_to_float(open(p + ".wav", "rb").read())) if os.path.exists(p + ".wav") else None
+        jobs[(v, st, t)] = clean(G._wav_to_float(open(p + ".wav", "rb").read())) if os.path.exists(p + ".wav") else None
 else:
     try: _nt = json.load(open(NT_P))
     except Exception: _nt = {}
     NEW_HERE.update(k for k in jobs if _nt.get(G.base_hash(k[2], k[0], k[1])) == G.current_take(k[2], k[0], k[1]))
     PHASE["startup"] = time.time() - _T0
     with ph("synth"): run_jobs(list(jobs))
+if V3 and not RETIME and not os.environ.get("GEMINI_PREFETCH"):  # speakers whose takes weren't cached when the render started
+    _CC.clear(); VOICE_DB.update({w: g for w, g in A3.hold_gains(A3.voice_gains(v3_levels(lambda k: jobs.get(k))), _last_gains()).items() if w not in VOICE_DB})
 if os.environ.get("GEMINI_PREFETCH"):  # only fill the cache (e.g. submit several chapters' batches at once), no audio or timings written
     if NEW_HERE: _nt_update(add=NEW_HERE)
     print(G.log_usage(f"{course} {key} prefetch"), file=sys.stderr); print("prefetched", key, len(jobs), "segments"); sys.exit(0)
@@ -341,7 +378,7 @@ def take_like(text, v, st, page, at):
     for k in range(G.current_take(text, v, st) + 1):
         p = G._cache_path(text, v, st, k)
         if not os.path.exists(p + ".wav"): continue
-        a = G.clean(G._wav_to_float(open(p + ".wav", "rb").read())); i0 = int(at * SR); seg = page[i0:i0 + len(a)]
+        a = clean(G._wav_to_float(open(p + ".wav", "rb").read())); i0 = int(at * SR); seg = page[i0:i0 + len(a)]
         if len(seg) < len(a) * 0.9: continue
         c = float(np.dot(seg, a[:len(seg)]) / (np.linalg.norm(seg) * np.linalg.norm(a[:len(seg)]) + 1e-9))
         if c > bc: best, bc = a, c
@@ -361,8 +398,11 @@ def split_run(a, texts):
     if r is None:  # a line with no words, or more letters than audio frames: cut by character share
         L = np.cumsum([0] + [len(t) + 1 for t in texts]); cuts = [int(len(a) * x / L[-1]) for x in L]
     else:
-        cuts = [0] + [int((r[owner.index(n) - 1][1] + r[owner.index(n)][0]) / 2 * SR) for n in range(1, len(texts))] + [len(a)]
-    return [G.clean(a[cuts[n]:cuts[n + 1]]) for n in range(len(texts))]
+        if V3:  # AUDIO_V3: at the quietest point near the midpoint, not on it (A3.snap_cut; the midpoint cut Hearth ch1's Wes mid-word)
+            cuts = [0] + [A3.snap_cut(a, SR, *r[owner.index(n) - 1], *r[owner.index(n)]) for n in range(1, len(texts))] + [len(a)]
+        else:
+            cuts = [0] + [int((r[owner.index(n) - 1][1] + r[owner.index(n)][0]) / 2 * SR) for n in range(1, len(texts))] + [len(a)]
+    return [clean(a[cuts[n]:cuts[n + 1]]) for n in range(len(texts))]
 def run_piece(run, v, st, page=None, at=0.0):
     """this line's clip out of its run; RETIME with a page: out of whichever cached take of the run the page mp3 has at `at`"""
     text, n, texts = run
@@ -376,28 +416,41 @@ def run_piece(run, v, st, page=None, at=0.0):
     for tk in range(G.current_take(text, v, st) + 1):
         p = G._cache_path(text, v, st, tk)
         if not os.path.exists(p + ".wav"): continue
-        a = split_run(G.clean(G._wav_to_float(open(p + ".wav", "rb").read())), texts)[n]; i0 = int(at * SR); seg = page[i0:i0 + len(a)]
+        a = split_run(clean(G._wav_to_float(open(p + ".wav", "rb").read())), texts)[n]; i0 = int(at * SR); seg = page[i0:i0 + len(a)]
         if len(seg) < len(a) * 0.9: continue
         c = float(np.dot(seg, a[:len(seg)]) / (np.linalg.norm(seg) * np.linalg.norm(a[:len(seg)]) + 1e-9))
         if c > bc: best, bc = a, c
     return best
 
 PID_OF = {id(segs): pid for pid, segs in spec["pages"].items()}  # assemble() is handed a page's segment list; runs are keyed by page id
+_STRETCH = {}
+def v3_shape(a, seg):
+    """AUDIO_V3: one clip as it goes on the page: the speaker's planned stretch (TEMPO, per book), then the speaker's
+    chapter gain plus its cue's offset (A3.clip_gain_db). A speaker with no measured gain is leveled like clean() always did."""
+    who = seg["v"]; tempo = TEMPO.get(who, 1)
+    if tempo != 1:
+        k = (hashlib.sha1(np.ascontiguousarray(a, np.float32).tobytes()).hexdigest(), tempo)
+        if k not in _STRETCH: _STRETCH[k] = A3.stretch(a, SR, tempo)
+        a = _STRETCH[k]
+    db = VOICE_DB.get(who)
+    if db is None: L = A3.speech_lufs(a, SR); db = A3.TARGET_LUFS - L if L is not None else 0.0
+    return A3.edge_fade(A3.apply_gain(a, A3.clip_gain_db(a, db, seg.get("tone"), SR)), SR)
 def assemble(segs, page=None):
     parts, spans, t0, prev = [], [], 0.0, None
     pid = PID_OF.get(id(segs))
     def sil(s):
         nonlocal t0; a = np.zeros(int(SR * s), np.float32); parts.append(a); t0 += len(a) / SR
     for i, seg in enumerate(segs):
-        if "pause" in seg: sil(seg["pause"]); prev = None; continue
+        if "pause" in seg: sil(A3.laid_pause(segs, i) if V3 else seg["pause"]); prev = None; continue
         v, st = cast_seg(seg)
-        if prev is not None and prev != v: sil(0.18)
+        if prev is not None and prev != v: sil(A3.turn_s(segs, i) if V3 else 0.18)  # turn_s is TURN_S unless AUDIO_V3_TURNS=context
         text = gem_text(seg); short = seg["v"] not in MENTORS and len(text.split()) <= 2
         if short: sil(0.04)
         run = RUN_OF.get((pid, i))
         if run: a = run_piece(run, v, st, page, t0)
         else: a = jobs[(v, st, say(text))] if page is None else take_like(say(text), v, st, page, t0)
         if a is None: return None, None  # RETIME: this segment isn't in the cache (text changed since the render)
+        if V3: a = v3_shape(a, seg)
         spans.append({"i": i, "v": seg["v"], "voice": v, "style": st, "src": text, "sent": say(text), "req": run[0] if run else say(text), "tone": seg.get("tone"), "s": t0, "e": t0 + len(a) / SR})
         parts.append(a); t0 += len(a) / SR
         if short: sil(0.08)
@@ -837,7 +890,7 @@ if pin or reverted:
             for (v, st, t), k in pin.items(): tk[G.base_hash(t, v, st)] = k
             tmpf = f"{G._TAKES_P}.{os.getpid()}.tmp"; json.dump(tk, open(tmpf, "w")); os.replace(tmpf, G._TAKES_P)
     for (v, st, t), k in pin.items():
-        p = G._cache_path(t, v, st, k); jobs[(v, st, t)] = G.clean(G._wav_to_float(open(p + ".wav", "rb").read()))
+        p = G._cache_path(t, v, st, k); jobs[(v, st, t)] = clean(G._wav_to_float(open(p + ".wav", "rb").read()))
     redo = sorted({pid for pid in pids for i, seg in enumerate(spec["pages"][pid]) if "t" in seg and seg_key(pid, i, seg) in pin} | reverted)
     print(f"kept an earlier, better take for {len(pin)} requests on {len(redo)} pages", file=sys.stderr, flush=True)
     load_jobs(redo)
@@ -893,7 +946,8 @@ if os.environ.get("MERGE") and os.path.exists(f"{outdir}/timings.json"):  # MERG
 json.dump(timings, open(f"{outdir}/timings.json", "w"), separators=(",", ":"))
 os.makedirs(os.path.join(G.CACHE, "reports"), exist_ok=True)
 rp = os.path.join(G.CACHE, "reports", f"{course}-{spec.get('audio', 'audio').replace('/', '_')}-{key}.json")
-json.dump({"course": course, "key": key, "model": G.MODEL, "gate": gate, "pages": report}, open(rp, "w"), indent=1, ensure_ascii=False)
+json.dump({"course": course, "key": key, "model": G.MODEL, "gate": gate, "pages": report, **({"audio_v3": dict(A3.params(course), voice_db=VOICE_DB)} if V3 else {})},
+          open(rp, "w"), indent=1, ensure_ascii=False)
 nbad = sum(len(r["bad"]) for r in report.values())
 # whole-chapter episode: page clips in plan order; after each decision, a pause to pick. Joined as 16 bit samples (the same bytes
 # the float join gave: the conversion is per sample), so a reused page goes in exactly as it was rendered
@@ -904,6 +958,7 @@ whole = b"".join(ep)
 dest = sys.argv[2] if len(sys.argv) > 2 else None
 with ph("encode"):
     if dest: enc_pcm(whole, dest, title=f"The Halcyon Launch: {spec['title']}")
+    if dest and V3: flac_write(whole, re.sub(r"\.mp3$", "", dest) + ".v3src.flac")  # lossless source for tools/master_v3.py (add_stings.sh)
 PHASE["total"] = time.time() - _T0
 print(G.log_usage(f"{course} {key}") + f" phase_s={json.dumps({k: round(v, 1) for k, v in PHASE.items()}, separators=(',', ':'))} flagged_segments={nbad} voice_flags={gate['voice_flags_first']}->{gate['voice_flags_final']} coverage_fail_pages={len(gate['coverage_fail_pages'])} report={rp}", file=sys.stderr)
 print("done", key, len(pids), "clips", f"({len(REUSED)} reused)" if REUSED else "", round(len(whole) / 2 / SR / 60, 1), "min")

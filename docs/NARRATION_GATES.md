@@ -261,6 +261,57 @@ Then `book_marks.sh` whispered both new episode files again because their mtime 
 
 Every unchanged page's mp3 and timings entry came out byte for byte the same as the full render's, and the nothing changed run gave identical episodes, before and after stings, and an identical `bookmarks.json`. With the cue change, each episode's samples differ only inside the changed page (study s5, story the 2.6 s around the line), and each episode mp3 is exactly the encode of its page samples. The story edition is one page, so a fix there still whispers the whole edition: about 71 s a round, now the largest cost.
 
+## AUDIO_V3, 2026-11-29 (opt in)
+
+A trial mode that closes the measured gaps between our narration and a reference production (numbers in the private research, not here). It is off unless `AUDIO_V3=1` is set for the render, the stings and the gates. Unset (or `0`), the renderer, `add_stings.sh`, `pages.mjs`, `book_marks.mjs`, `book_text.mjs` and the gates do exactly what they did before, byte for byte. Nothing already rendered or live changes until a chapter is rendered again with it on. The constants live in `tools/audio_v3.py`; the final pass is `tools/master_v3.py`.
+
+| Gap | Today | AUDIO_V3 |
+|---|---|---|
+| Silence at a change of voice | 0.18 s laid, about 0.27 s heard | 0.45 s laid, about 0.55 s heard |
+| Paragraph break (page pause of 0.35 to 0.7 s) | as given | 0.75 s laid, about 0.85 s heard, longer than a sentence break |
+| List items and lesson headings (pause under 0.35 s) | as given | 0.5 s |
+| Pause after "Chapter N. Title." | 0.8 s (study), 1 s (story) | 2.5 s |
+| Scene break | no marker exists | 2.75 s, for a pause segment marked `"scene": true` |
+| Pauses of 0.75 s or more | as given | unchanged (they are structure beats already) |
+| Leveling | every clip to about -21 dBFS | one gain per speaker per chapter by loudness, then the cue offset below; no clip more than 2 dB off its speaker's level plus cue |
+| Narrator pace | as read | per book: Hearth narrator clips 11% quicker (ffmpeg atempo), Danny's Logbook none, any other book none until it's set |
+| Episode file | open sting, chapter, close sting; 24 kHz 80 kbps | 0.6 s room tone, open sting, 1.2 s, chapter, close sting, 3.5 s room tone; -19 LUFS, true peak at most -3.5 dBTP, 44.1 kHz 192 kbps CBR |
+| Pauses | digital zero | pink room tone at -70 dBFS under the whole file |
+
+**Levels.** `gemini_tts.clean(level=False)` trims a take and keeps its own level. Each clip is measured as K-weighted loudness over its speech frames only (`audio_v3.speech_lufs`: 10 ms frames within 30 dB of its loudest, so a 0.6 s "she said." isn't diluted by its own edge silence). Each speaker's gain for the chapter brings the median of their untoned takes to -20 LUFS (all their takes when every line is cued), rounded to 0.5 dB. A new gain within 0.5 dB of the one in the edition's last v3 render report is held, so a re-roll elsewhere doesn't re-fingerprint every page of that speaker. It is read from the cache before anything renders, frozen for the render and put in the page fingerprint. Then a cued line moves by its `data-tone` words (table below), and every clip is held within 2 dB (`CLIP_CAP_DB`; 3 dB left 4 and 9 LOUD_JUMP flags on the Hearth and Danny's Logbook ch1 story editions, 2 dB leaves 2 and 4 and the same loudness range, about 5 LU) of its speaker's level plus that offset. Version 1 (voiced RMS, a clip allowed 9 dB under its speaker) left short tags 8 to 10 dB under the quotes around them: 12 to 19 LOUD_JUMP flags a chapter. Every clip gets an 8 ms fade at both ends.
+
+| Cue words | dB |
+|---|---|
+| whisper, whispered, whispering, hushed | -4 |
+| breathy, murmur, murmured, barely, faint | -3.5 |
+| quiet, quietly, soft, softly | -3 |
+| angry, angrily, fierce, heated, hard, raised | +2 |
+| furious, loud, loudly | +2.5 |
+| shout, shouted, shouting, yell, yelled, yelling, bellow, scream, screamed | +3 |
+
+The strongest soft word and the strongest loud word add up ("Quiet, hard." is -1). A word right after not, no or never doesn't count. "Half" before a word halves it. A control word (level, even, controlled, contained, held) halves a loud offset. "Low" is left out on purpose: in our cues it means pitch as often as volume.
+
+**Run cuts.** A run (several lines of one speaker in one request) is split between lines at the aligned word edges. The old cut sat exactly midway between one line's last word and the next line's first; the aligner can be tens of ms off, and in a quick read two lines are 40 ms apart, so the midpoint landed inside the next word (Hearth ch1, Wes "test kid. / They don't...": the clip ended on the start of "They" and the next began mid-word) or in a breath. Under AUDIO_V3 the cut moves to the quietest 10 ms within 0.25 s of the word edges (`audio_v3.snap_cut`), never into the outer words. Unset, the cut is the old midpoint.
+
+**Stretch tail.** ffmpeg's atempo drops about 20 ms at the very end of its input. `audio_v3.stretch` pads the clip with 0.1 s of silence first and cuts the result back to its stretched length, so a stretched clip keeps its whole tail.
+
+**Narrator pace.** The narrator's style says "Unhurried", and dropping it was the other option. A style change is a new request for every narrator line in the book: every approved narrator take would be recorded again and gated again, and Gemini's answer to a pace word can't be set to within a few percent. So the clips are stretched instead, with ffmpeg's atempo (a WSOLA method, pitch kept). rubberband would be a little cleaner but isn't installed. The stretch is set per book in `audio_v3.TEMPO_BY_COURSE`. Hearth gets 1.11: line by line (spoken part only), its story edition dialogue ran 22% quicker than its narrator, and 1.11 brings that to about 10%. Danny's Logbook gets none, by decision. A book that isn't listed gets none. Only the narrator is stretched, never the mentor or the lesson voice.
+
+**Timings.** Word times are aligned on the stretched, re-leveled page audio, so `timings.json` matches the page mp3 as before. The episode file carries an ID3 tag, `halcyon_layout`, with the exact second the chapter's own audio starts (`head`) and the seconds after it ends (`tail`). `book_marks.mjs`, `book_text.mjs` and `pace_gate.py` read it instead of the sting length, so marks and follow along text still land on the right word. A file without the tag is laid out the old way.
+
+**How to run it.** Set `AUDIO_V3=1` for the whole chapter run (`AUDIO_V3=0` or empty is the same as unset, fingerprints included) (`AUDIO_V3=1 TTS=gemini tools/narrate_course.sh <course> <n>`, or the same before `narrate_pilot.sh` or `narrate_v2.sh`). The renderer leaves `full-chNN.v3src.flac` beside the episode, and `add_stings.sh` hands both to `master_v3.py`, which deletes the flac after a good master. `master_v3.py` refuses a file that is mastered already. Everything up to its limiter is 32 bit float, so the limiter sees the real peaks. A master still outside -19 LUFS +-0.3 or -3.5 dBTP after 3 tries leaves the mp3 and the flac as they were and exits 3; `narrate_course.sh` and `narrate_pilot.sh` then stop before the R2 sync (`narrate_v2.sh` already did). `RETIME=1` doesn't work with AUDIO_V3. `AUDIO_V3` is in the page fingerprint, so a chapter switches modes by rendering every page once.
+
+**The gates.** They learn a chapter was rendered this way from the render report (`"audio_v3"` in `reports/<course>-<audio>-<key>.json`), or from `AUDIO_V3=1` or `0` set when they run. Then:
+
+- The turn plan (fixed or `AUDIO_V3_TURNS=context`) comes from the render report's `"turns"`, never from the shell running the gate. `AUDIO_V3=0` turns the v3 plan off; `AUDIO_V3=1` with no v3 report uses this checkout's params.
+- flow_gate's planned silence uses the v3 pauses and turn silence, so GAP_LONG still measures what is left past the plan. GAP_SHORT fires under 0.39 s at a turn (0.12 s plus the extra 0.27 s), stricter in seconds than before. LOUD_JUMP takes each line's planned cue offset out before it compares, so a planned 3 dB shout doesn't count, and an unplanned 4 dB step still does.
+- pace_gate judges the narrator on the take Gemini read: the planned stretch is taken back out of each narrator line's duration (`dur_heard` keeps the stretched one), the same way planned silence is taken out of a gap. The thresholds are unchanged.
+- tone_gate, pron_check, script_gate and voice_report need nothing new. tone_gate's arousal score doesn't use level.
+
+**Scene breaks.** No chapter marks one yet: a scene change is an ordinary paragraph. The proposed marker is a paragraph that is exactly `<!--scene-->` in a chapter's text. `pages.mjs` reads it as no speech: it marks the pause before it `"scene": true` and drops the pause after it, so with AUDIO_V3 off a marked chapter has one paragraph pause fewer at each mark, and with it on that pause is 2.75 s. A chapter with no marks builds exactly the same spec as before. The reading view (`engine.js` `paras()`) leaves the marker out (no empty paragraph), and `check_course.mjs` doesn't count it as prose. Placing them is a writer's pass: only where the text clearly changes scene or time.
+
+**Tests.** `python3 -m unittest tests.test_audio_v3`: the cue map, the pause map, loudness levels and the cap, short clips measured over speech, held gains, run cuts, edge fades, the stretch keeping its tail, the layout tag, the master end to end (loudness, true peak, peaks unclipped into the limiter, a failed master exiting nonzero), the gates' plan from the report, and that with AUDIO_V3 unset (or 0) the renderer builds the same fingerprints and page samples as the last commit. `node --test tests/audio_v3_layout.test.mjs`: the layout tag readers in book_marks.mjs and book_text.mjs, the `<!--scene-->` marker in pages.mjs, engine.js and check_course.mjs.
+
 ## Caches
 
 - `~/.cache/halcyon-gemini-tts/narration/<course>-<key>.json`: per line features, keyed by mp3 size and mtime. The first pass takes about 1 to 3 minutes a chapter on a loaded machine; later passes take seconds.

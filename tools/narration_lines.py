@@ -123,20 +123,25 @@ def voice_of(course, who):
     return c["voice"]
 
 MENTORS = ("narrator", "ruth")
-def planned_gaps(course, segs, lines):
+def planned_gaps(course, segs, lines, v3=False):
     """the silence render_pages_gemini.assemble() puts between each line and the one before it: the page's pause segments, 0.18 s
     on a change of voice (not after a pause), 0.04 s before and 0.08 s after a line of two words or fewer. Sets L["planned_gap"],
-    L["turn"] (voice changed) and L["after_pause"]."""
+    L["turn"] (voice changed) and L["after_pause"]. v3 (a chapter rendered with AUDIO_V3, tools/audio_v3.py): the pauses and the
+    turn silence that mode lays, and L["planned_db"], the gain offset its line's cue was given on purpose."""
+    import audio_v3 as A3
     by_i = {L["i"]: L for L in lines}; prev_v, sil, prev_short = None, 0.0, False
+    ctx = A3.turns_of(v3)  # v3 is the render's params (rendered_v3): its "turns", never this shell's AUDIO_V3_TURNS
     for i, seg in enumerate(segs):
-        if "pause" in seg: sil += seg["pause"]; prev_v = None; continue
+        if "pause" in seg: sil += A3.laid_pause(segs, i, ctx) if v3 else seg["pause"]; prev_v = None; continue
         if "t" not in seg: continue
         v = voice_of(course, seg["v"]); g = sil + (0.08 if prev_short else 0.0); turn = prev_v is not None and prev_v != v
-        if turn: g += 0.18
+        if turn: g += A3.turn_s(segs, i, ctx) if v3 else 0.18  # TURN_S unless the chapter was rendered with AUDIO_V3_TURNS=context
         short = seg["v"] not in MENTORS and len(seg["t"].split()) <= 2
         if short: g += 0.04
         L = by_i.get(i)
-        if L is not None: L["planned_gap"] = round(g, 3); L["after_pause"] = sil > 0; L["turn"] = turn
+        if L is not None:
+            L["planned_gap"] = round(g, 3); L["after_pause"] = sil > 0; L["turn"] = turn
+            if v3: L["planned_db"] = A3.tone_db(seg.get("tone"))
         sil, prev_v, prev_short = 0.0, v, short
 
 def chapter_keys(course):
@@ -154,6 +159,8 @@ def load(course, ch, story=False, want_audio=False):
     c = PG.load_chapter(course, ch, story, use_audio=False)
     if c is None: return None
     key = f"f{ch}{'s' if story else ''}"
+    import audio_v3 as A3
+    v3 = A3.rendered_v3(course, key)  # the render's params (or None): truthy for v3, and its "turns" decide the planned turn silence
     cpath, cache = _page_cache(course, key); dirty = False
     audio = {}
     for pid, lines in c["pages"].items():
@@ -175,10 +182,10 @@ def load(course, ch, story=False, want_audio=False):
         for L, f in zip(lines, cache[pid]["f"]): L.update(f)
         for n, L in enumerate(lines): L["n"] = n
         spec = _SPEC.get((course, ch, story))
-        if spec and pid in spec["pages"]: planned_gaps(course, spec["pages"][pid], lines)
+        if spec and pid in spec["pages"]: planned_gaps(course, spec["pages"][pid], lines, v3)
     if dirty:
         os.makedirs(FEAT_DIR, exist_ok=True); tmp = cpath + f".{os.getpid()}.tmp"; json.dump(cache, open(tmp, "w")); os.replace(tmp, cpath)
-    return {"key": key, "ch": ch, "story": story, "pages": c["pages"], "skipped": c["skipped"], "audio": audio, "offset": c["offset"]}
+    return {"key": key, "ch": ch, "story": story, "pages": c["pages"], "skipped": c["skipped"], "audio": audio, "offset": c["offset"], "v3": v3}
 
 def parse_chapters(arg, course): return PG.parse_chapters(arg, course)
 

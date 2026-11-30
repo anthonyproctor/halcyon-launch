@@ -28,6 +28,7 @@ const TMP=(process.env.TMPDIR||'/tmp').replace(/\/$/,'')+'/halcyon-booktext';fs.
 const TOL=0.35;
 const dur=f=>{try{return +execFileSync('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0',f]).toString()}catch(e){return NaN}};
 const STING=[dur('audio/sting-open.mp3'),dur('audio/sting-close.mp3')]; // tools/add_stings.sh wraps every edition in these
+const layout=f=>{try{const t=(JSON.parse(execFileSync('ffprobe',['-v','error','-show_entries','format_tags','-of','json',f]).toString()).format||{}).tags||{};const k=Object.keys(t).find(x=>x.toLowerCase()==='halcyon_layout');return k?JSON.parse(t[k]):null}catch(e){return null}}; // AUDIO_V3 (tools/master_v3.py): {head, tail} seconds around the chapter's own audio; null = the sting layout above
 let dirtySet=null;
 const dirty=p=>{if(DIRTY)return false;if(!dirtySet){dirtySet=execFileSync('git',['status','--porcelain','--',ADIR]).toString().split('\n').filter(Boolean).map(l=>l.slice(3).replace(/^"|"$/g,''))}
   return dirtySet.some(d=>d===p||d.startsWith(p.replace(/\/?$/,'/'))||p.startsWith(d.replace(/\/?$/,'/')))};
@@ -46,10 +47,10 @@ function line(S,W){const out=new Array(W.length);let i=0,j=0;const sk=S.map(s=>k
     const [di,dj]=hit;for(let k=0;k<dj;k++)out[j+k]={w:W[j+k][0],p:S[Math.min(i+Math.min(k,Math.max(0,di-1)),S.length-1)].p};i+=di;j+=dj} // paragraph never steps back
   return out}
 // narration script (tools/pages.mjs, run in dir) lined up with this edition's timings -> paragraphs [[pid, words[], times[]]] on the episode clock
-function script(n,ed,dir,T){const out=`${TMP}/ch${n}-${ed}${dir==='.'?'':'-head'}.json`;
+function script(n,ed,dir,T,head=STING[0]){const out=`${TMP}/ch${n}-${ed}${dir==='.'?'':'-head'}.json`;
   execFileSync('node',['tools/pages.mjs','full',String(n),out,...(ed==='story'?['--story']:[]),...(CID?['--course',CID]:[]),...(V2?['--v2']:[])],{cwd:dir,stdio:['ignore','ignore','ignore']});
   const J=JSON.parse(fs.readFileSync(out,'utf8'));const plan=J.plan;if(plan.some(p=>!T[p]||!J.pages[p]))return null;
-  const P=[];let off=STING[0],agree=0,total=0;
+  const P=[];let off=head,agree=0,total=0;
   for(const pid of plan){
     const S=[];let pi=0,open=false;for(const s of J.pages[pid]){if('pause' in s){if(open){pi++;open=false}continue}for(const w of toks(s.t)){S.push({w,p:pi});open=true}}
     const W=T[pid].w,L=line(S,W);const base=P.length;
@@ -74,17 +75,17 @@ for(const n of Object.keys(B).map(Number).sort((a,b)=>a-b)){if(ONLY&&!ONLY.has(n
     if(dirty(mp3)||dirty(tdir)){stale('audio has uncommitted changes (being narrated?), not indexed');continue}
     const T=JSON.parse(fs.readFileSync(tf,'utf8'));
     // the script from the chapter text as it is now; if that no longer matches what was narrated (text edited since), the committed text
-    let R;try{R=script(n,ed,'.',T);if(R&&R.agree<R.total*0.995){try{const H=script(n,ed,snap(),T);if(H&&H.agree>R.agree)R={...H,head:1}}catch(e){}}}catch(e){report.skip.push(`${tag}: the narration script didn't build (${String(e.message).split('\n')[0]})`);continue} // one bad chapter never stops the run
+    const LAY=layout(mp3);let R;try{R=script(n,ed,'.',T,LAY?LAY.head:STING[0]);if(R&&R.agree<R.total*0.995){try{const H=script(n,ed,snap(),T,LAY?LAY.head:STING[0]);if(H&&H.agree>R.agree)R={...H,head:1}}catch(e){}}}catch(e){report.skip.push(`${tag}: the narration script didn't build (${String(e.message).split('\n')[0]})`);continue} // one bad chapter never stops the run
     if(!R){report.skip.push(`${tag}: timings missing pages of the plan`);continue}
     const {P,agree,total,off}=R;
-    const want=off+STING[1],got=dur(mp3);
+    const want=off+(LAY?LAY.tail:STING[1]),got=dur(mp3);
     if(!(Math.abs(want-got)<=TOL)){stale(`timings add up to ${want.toFixed(2)} s but the mp3 is ${got.toFixed(2)} s (audio and timings from different renders)`);continue}
     // times must not go backwards
     // (a word the aligner placed late, past the next word's start, is pulled back to it, so the highlight never runs backwards)
     const all=P.flatMap(p=>p[2].map((t,k)=>[p[2],k]));let back=0;
     for(let k=all.length-2;k>=0;k--){const [a,i]=all[k],[b,j]=all[k+1];if(a[i]>b[j]+0.01){a[i]=b[j];back++}}
     fs.mkdirSync(path.dirname(file),{recursive:true});
-    const doc={v:1,n,ed,src:M.src,sting:+STING[0].toFixed(3),dur:+got.toFixed(2),p:P.map(([pid,w,t])=>[pid,w.join(' '),t])};
+    const doc={v:1,n,ed,src:M.src,sting:+(LAY?LAY.head:STING[0]).toFixed(3),dur:+got.toFixed(2),p:P.map(([pid,w,t])=>[pid,w.join(' '),t])};
     fs.writeFileSync(file+'.tmp',JSON.stringify(doc));fs.renameSync(file+'.tmp',file);
     report.ok.push(`${tag}: ${P.length} paragraphs, ${total} words, script lined up on ${(agree/total*100).toFixed(1)}%${R.head?' (committed chapter text)':''}${back?`, ${back} late word times pulled back`:''} -> ${file}`)}}
 for(const l of report.ok)console.log('ok  ',l);for(const l of report.skip)console.log('skip',l);

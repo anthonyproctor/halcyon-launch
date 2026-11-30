@@ -215,9 +215,14 @@ def refine_with_array(lines, a, sr):
     return True
 
 def units(L): return L["syl"] if PACE_UNIT == "syllables" else L["spoken"]
+# AUDIO_V3 (tools/audio_v3.py): speakers whose clips the renderer stretched on purpose, {who: tempo}. Their pace and duration are
+# judged as the take Gemini read (the stretch taken back out), the way planned silence is taken out of a gap, so the same thresholds
+# hold. Empty unless the renderer, or load_chapter for a chapter rendered with AUDIO_V3, sets it.
+TEMPO = {}
 def finish(lines):
     for n, L in enumerate(lines):
         L["dur"] = round(max(L["end"] - L["start"] - L.get("pauses", 0), 0.02), 3)
+        if TEMPO.get(L["who"], 1) != 1: L["dur_heard"] = L["dur"]; L["dur"] = round(L["dur"] * TEMPO[L["who"]], 3)
         L["pace"] = round(units(L) / L["dur"], 3); L["wps"] = round(L["spoken"] / L["dur"], 3); L["sps"] = round(L["syl"] / L["dur"], 3)
         L["gap_before"] = round(L["start"] - lines[n - 1]["end"], 2) if n else None
     return lines
@@ -360,6 +365,9 @@ def load_chapter(course, ch, story, use_audio=True):
     try: T = json.load(open(tf))
     except ValueError: return None  # being written right now
     spec = spec_for(course, ch, story)
+    import audio_v3 as A3
+    v3 = A3.rendered_v3(course, key); TEMPO.clear()
+    if v3: TEMPO.update(v3.get("tempo") or {})
     order = [p for p in spec["plan"] if p in T] + [p for p in spec["pages"] if p in T and p not in spec["plan"]]
     pages, skipped, seen = {}, [], set()
     for pid in order:
@@ -372,6 +380,8 @@ def load_chapter(course, ch, story, use_audio=True):
             k = (L["who"], L["text"], round(L["dur"], 2)); L["dup"] = k in seen; seen.add(k)
         pages[pid] = lines
     offset, s0 = {}, sting_open()
+    lay = A3.layout_of(os.path.join(audio_dir(course), ("story/" if story else "") + f"full-ch{ch:02d}.mp3"))  # the file's own tag, whatever the env says
+    if lay: s0 = lay["head"]  # AUDIO_V3: room tone, sting and the gap after it come before the chapter's first page
     if s0 is not None and all(p in T for p in spec["plan"]):
         off = s0
         for p in spec["plan"]:

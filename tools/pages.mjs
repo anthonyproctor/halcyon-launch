@@ -34,7 +34,8 @@ const clamp=v=>Math.max(0,Math.min(100,v));const BEST=[{flags:{},score:0,m:{trus
 C.scenes.forEach((sc,i)=>{const p=BEST[BEST.length-1],o=sc.opts.find(x=>x.best),n={flags:{...p.flags},score:p.score+o.s,m:{...p.m},picks:{...p.picks,[i]:sc.opts.indexOf(o)}};for(const k in (o.d||{}))n.m[k]=clamp(n.m[k]+o.d[k]);if(o.flag)n.flags[o.flag]=true;BEST.push(n)});
 const FINAL=BEST[BEST.length-1];const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const pages={};
-const mk=()=>{const segs=[];const say=(v,t)=>segments(String(t),v).forEach(x=>segs.push(x));const pause=s=>segs.push({pause:s});return {segs,say,pause}};
+// a paragraph that is exactly <!--scene--> (proposed 2026-11-29, docs/NARRATION_GATES.md AUDIO_V3) says nothing: it marks the pause before it as a scene break and drops the pause after it; no chapter has one yet
+const SCENE=/^\s*<!--scene-->\s*$/;const mk=()=>{const segs=[];let skip=false;const say=(v,t)=>{if(SCENE.test(String(t))){const k=segs.length-1;if(k>=0&&'pause' in segs[k])segs[k]={...segs[k],scene:true};skip=true;return}segments(String(t),v).forEach(x=>segs.push(x))};const pause=s=>{if(skip){skip=false;return}segs.push({pause:s})};return {segs,say,pause}};
 // opening
 {const {segs,say,pause}=mk();say('narrator',`Chapter ${W[C.num]}. ${C.title}.`);pause(0.8);C.opening.forEach(p=>{say('narrator',p);pause(0.5)});pages.open=segs}
 // lesson (full only)

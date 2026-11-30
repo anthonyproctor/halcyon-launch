@@ -16,6 +16,7 @@ const FLAGS=new Set(course.flags||[]);const WHO=new Set([...(course.speakers||[]
 const NOPT=course.options||4;
 let bad=0;const err=m=>{console.log("  ERROR "+m);bad++};
 const dash=t=>/[–—]/.test(t);
+const SCENE_MARK=/^\s*<!--scene-->\s*$/;  // a scene break marker paragraph (tools/pages.mjs) is not prose: engine.js does not show it, and it is left out of the prose checks
 const TELLS=/\b(delve|tapestry|it's worth noting|in today's fast.paced)\b/i;
 // a figure or picture option (engine.js figChart, figs.js): one <prop>; the picture kinds (dials, plane, blocks, xytable) checked by figs.js
 new Function('window',fs.readFileSync('figs.js','utf8'))(window);
@@ -64,7 +65,7 @@ for(const c of data.full){
   const L=c.lesson||{};(L.sections||[]).forEach(s=>prose.push(...s.body,s.exam||""));
   const lw=(L.sections||[]).reduce((a,s)=>a+s.body.join(" ").replace(/<[^>]+>/g,"").split(/\s+/).length,0);if(lw<600)err(`lesson only ${lw} words`);
   try{prose.push(...c.closing(st,{},{}),...c.closing(stHi,{},G))}catch(e){err("closing threw "+e.message)}
-  const all=prose.join("\n");if(dash(all))err("contains em/en dash");const tm=all.match(TELLS);if(tm)err("AI tell: "+tm[0]);
+  const all=prose.filter(p=>!SCENE_MARK.test(String(p))).join("\n");if(dash(all))err("contains em/en dash");const tm=all.match(TELLS);if(tm)err("AI tell: "+tm[0]);
   if(WHO.size>2){const spans=all.match(/<span class="said"[^>]*>/g)||[];spans.forEach(t=>{const m=t.match(/data-who="([^"]+)"/);if(!m)err("untagged quote");else if(!WHO.has(m[1]))err("unknown speaker "+m[1])})}
   const words=all.replace(/<[^>]+>/g,"").split(/\s+/).length;
   console.log(`  scenes ${JSON.stringify(domCount)}, best longest ${lb}, shortest ${sb}, quiz pos ${pos}, quiz right longest ${ql} shortest ${qs}, levels ${JSON.stringify(lv)}, quiz domains ${JSON.stringify(qd)}, drills ${(c.drills||[]).length}, exercise ${c.exercise?c.exercise.items.length:0}, lesson ${lw}w, total ${words}w`);

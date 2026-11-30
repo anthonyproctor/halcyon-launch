@@ -24,14 +24,15 @@ const NEED=process.argv.includes('--need-whisper'); // BM_DIR (env): the whisper
 const ONLY=process.argv.includes('--chapters')?new Set(process.argv[process.argv.indexOf('--chapters')+1].split(',').map(Number)):null;
 const dur=f=>{try{return +execFileSync('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0',f]).toString()}catch(e){return NaN}};
 const STING=[dur('audio/sting-open.mp3'),dur('audio/sting-close.mp3')]; // tools/add_stings.sh wraps every edition in these
+const layout=f=>{try{const t=(JSON.parse(execFileSync('ffprobe',['-v','error','-show_entries','format_tags','-of','json',f]).toString()).format||{}).tags||{};const k=Object.keys(t).find(x=>x.toLowerCase()==='halcyon_layout');return k?JSON.parse(t[k]):null}catch(e){return null}}; // AUDIO_V3 (tools/master_v3.py): {head, tail} seconds around the chapter's own audio; null = the sting layout above
 function timed(C,ed,mp3){ // page timings -> [[word, time]] on the episode clock, or null when they don't match this mp3
   const tf=`${ADIR}/pages/f${C.num}${ed==='story'?'s':''}/timings.json`;if(!fs.existsSync(tf)||!fs.existsSync(mp3))return null;
   const T=JSON.parse(fs.readFileSync(tf,'utf8'));
   const plan=ed==='story'?['story']:[...(T.intro?['intro']:[]),'open',...(C.lesson?['lesson']:[]),...C.scenes.flatMap((sc,i)=>['s'+i,`o${i}_${sc.opts.findIndex(o=>o.best)}`]),'end']; // = tools/pages.mjs plan
   if(plan.some(p=>!T[p]))return null;
-  const out=[];let off=STING[0];
+  const out=[],LAY=layout(mp3);let off=LAY?LAY.head:STING[0];
   for(const p of plan){for(const [w,a] of T[p].w){const x=norm(w);if(!x.length)out.push(['#',off+a]);for(const y of x)out.push([y,off+a])}off+=T[p].d+(p.startsWith('s')&&p!=='story'?4:1.2)} // pauses = render_pages*.py episode
-  const want=off+STING[1],got=dur(mp3);
+  const want=off+(LAY?LAY.tail:STING[1]),got=dur(mp3);
   if(!(Math.abs(want-got)<=TOL)){(NEED?console.error:console.log)(`ch${C.num} ${ed}: timings add up to ${want.toFixed(2)} s but ${mp3} is ${got.toFixed(2)} s, using whisper`);return null}
   return out}
 function words(file){ // whisper segments -> [[word, time]] with times spread across each segment

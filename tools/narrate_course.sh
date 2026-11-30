@@ -10,7 +10,7 @@ node tools/pages.mjs full $n $T/p$n.json --course $C >/dev/null && node tools/pa
 TTS=${TTS:-kokoro}; RP=render_pages.py; ERR=/dev/null; [[ $TTS == gemini ]] && RP=render_pages_gemini.py && ERR=$T/tts.log
 cd courses/$C && P=../../.ttsvenv/bin/python
 $P ../../tools/$RP $T/p$n.json audio/full-ch$nn.mp3 2>>$ERR | grep done && $P ../../tools/$RP $T/p${n}s.json audio/story/full-ch$nn.mp3 2>>$ERR | grep done || exit 1
-cd ../.. && for f in courses/$C/audio/full-ch$nn.mp3 courses/$C/audio/story/full-ch$nn.mp3; do ./tools/add_stings.sh $f; done
+cd ../.. && for f in courses/$C/audio/full-ch$nn.mp3 courses/$C/audio/story/full-ch$nn.mp3; do ./tools/add_stings.sh $f || { echo "add_stings failed on $f (AUDIO_V3: master outside target), nothing synced" >&2; exit 1 }; done
 python3 - $n $C <<'PY'
 import json,subprocess,sys
 n=sys.argv[1];nn=f"{int(n):02d}";r=f"courses/{sys.argv[2]}/"

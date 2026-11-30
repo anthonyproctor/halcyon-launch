@@ -263,8 +263,9 @@ def log_usage(label):
     return line
 
 
-def clean(a, pad=0.04):
-    """Trim leading/trailing silence (keep a short pad) and bring voiced loudness to a common level across voices."""
+def clean(a, pad=0.04, level=True):
+    """Trim leading/trailing silence (keep a short pad) and bring voiced loudness to a common level across voices.
+    level=False (AUDIO_V3, tools/audio_v3.py): trim only, keep the take's own level (the renderer levels per speaker per chapter)."""
     if not len(a): return a
     fr = 240; n = len(a) // fr
     if n < 2: return a
@@ -274,6 +275,7 @@ def clean(a, pad=0.04):
     if not len(on): return a
     s = max(0, on[0] * fr - int(SR * pad)); t = min(len(a), (on[-1] + 1) * fr + int(SR * pad))
     a = a[s:t]
+    if not level: return a.astype(np.float32)
     voiced = e[on]; rms = float(np.sqrt((voiced ** 2).mean()))
     g = min(3.0, max(0.5, 0.09 / max(rms, 1e-4)))  # about -21 dBFS voiced RMS
     a = a * g; pk = float(np.abs(a).max())

@@ -40,8 +40,16 @@ ENERGY_SKIP = {"narrator"}  # the narrator moves between story, options and asid
 ENERGY_SPAN = 4
 ENERGY_MIN_VOICED = 50
 
-def check_page(pid, lines):
-    out = []
+# AUDIO_V3 (tools/audio_v3.py) lays 0.45 s at a change of voice instead of 0.18 s and gives cued lines a planned gain offset. On a
+# chapter rendered that way the gate holds the same margins against the new plan: GAP_SHORT fires under GAP_TURN_MIN_S plus the
+# extra turn silence (0.39 s, so it is stricter in seconds, not looser), GAP_LONG is still measured past the planned silence (which
+# now includes the longer pauses), and LOUD_JUMP compares the steps left after each line's planned cue offset is taken out.
+def turn_min(v3):
+    import audio_v3 as A3
+    return GAP_TURN_MIN_S + (A3.min_turn_s(A3.turns_of(v3)) - A3.TURN_OLD_S if v3 else 0.0)  # TURN_S unless the render used AUDIO_V3_TURNS=context
+
+def check_page(pid, lines, v3=False):
+    out = []; tmin = turn_min(v3)
     for n, L in enumerate(lines):
         if n == 0 or L["dup"]: continue
         P = lines[n - 1]
@@ -49,12 +57,12 @@ def check_page(pid, lines):
             left = L["gap_before"] - L["planned_gap"]; lim = GAP_LONG_LESSON_S if pid == "lesson" else GAP_LONG_S
             if left > lim:
                 out.append(("GAP_LONG", L, P, f"{L['gap_before']:.2f} s of silence before it, {left:.2f} s more than the {L['planned_gap']:.2f} s the page lays"))
-            if L.get("turn") and not L.get("after_pause") and L["gap_before"] < GAP_TURN_MIN_S:
+            if L.get("turn") and not L.get("after_pause") and L["gap_before"] < tmin:
                 out.append(("GAP_SHORT", L, P, f"{P['who']} to {L['who']} with {L['gap_before']:.2f} s between (the page lays {L['planned_gap']:.2f} s)"))
         if L.get("lufs") is not None and P.get("lufs") is not None and L["dur"] >= LUFS_MIN_S and P["dur"] >= LUFS_MIN_S:
-            d = L["lufs"] - P["lufs"]
-            if abs(d) > LUFS_JUMP_DB:
-                out.append(("LOUD_JUMP", L, P, f"{d:+.1f} dB from the line before ({P['lufs']:.1f} to {L['lufs']:.1f} LUFS)"))
+            d = L["lufs"] - P["lufs"]; plan = (L.get("planned_db") or 0.0) - (P.get("planned_db") or 0.0) if v3 else 0.0
+            if abs(d - plan) > LUFS_JUMP_DB:
+                out.append(("LOUD_JUMP", L, P, f"{d:+.1f} dB from the line before ({P['lufs']:.1f} to {L['lufs']:.1f} LUFS)" + (f", {plan:+.1f} dB of it planned by the cues" if plan else "")))
     last = {}
     for n, L in enumerate(lines):
         w = L["who"]
@@ -83,7 +91,7 @@ def main():
             out = []
             for pid, lines in c["pages"].items():
                 seams += sum(1 for L in lines[1:] if not L["dup"])
-                for flag, L, P, why in check_page(pid, lines):
+                for flag, L, P, why in check_page(pid, lines, c.get("v3")):
                     at = c["offset"].get(pid); counts[flag] = counts.get(flag, 0) + 1
                     out.append({"page": pid, "flag": flag, "why": why, "who": L["who"], "line": L["text"], "tone": L.get("tone"),
                                 "prev_who": P["who"], "prev_line": P["text"], "page_time": round(L["start"], 2),
