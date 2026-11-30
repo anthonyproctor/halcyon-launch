@@ -270,8 +270,9 @@ for (const [w, h] of [[390, 844], [1280, 900]]) for (const theme of ["light", "d
     await page.waitForTimeout(400);
     await noSideScroll(page, `audiobook follow-along ${w}px`);
     // the highlighted word is in view: inside the text box and above the player bar
-    const vis = await page.evaluate(() => { const r = document.querySelector("#bftext .bw.hl").getBoundingClientRect(), b = document.querySelector("#bftext").getBoundingClientRect(), bar = document.querySelector("#narbar").getBoundingClientRect(); return r.top >= Math.max(0, b.top) && r.bottom <= Math.min(b.bottom, bar.top); });
-    expect(vis).toBe(true);
+    // polled: the page's own smooth scroll to the text box can still be gliding at 400 ms on a loaded machine (the taller 44px header
+    // targets of UX cleanup step 1 put the box a little lower, so that glide happens more often); the word must end up in view
+    await expect.poll(() => page.evaluate(() => { const r = document.querySelector("#bftext .bw.hl").getBoundingClientRect(), b = document.querySelector("#bftext").getBoundingClientRect(), bar = document.querySelector("#narbar").getBoundingClientRect(); return r.top >= Math.max(0, b.top) && r.bottom <= Math.min(b.bottom, bar.top); }), { timeout: 3000 }).toBe(true);
     for (const sel of ["#narticks .ntick", "#bftext .bfh"]) {
       const boxes = await page.locator(sel).evaluateAll(e => e.map(x => x.getBoundingClientRect()).filter(r => r.width).map(r => [r.width, r.height]));
       expect(boxes.length).toBeGreaterThan(0);

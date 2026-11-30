@@ -54,6 +54,7 @@ test("a picture option can be picked, and checking marks the right picture", asy
   // the radio's accessible name is the picture's reading
   await expect(ic.getByRole("radio", { name: want })).toBeChecked();
   await page.locator("#quizform button[type=submit]").click();
+  await page.locator("#qanyway").click(); // the rest are blank: Check names them, Check anyway scores (UX cleanup step 1, was a confirm)
   await expect(page.locator("#quizform .qitem").nth(0).locator(".qopt.qright svg.fk-plane")).toHaveAttribute("aria-label", want);
   await noSideScroll(page);
 });

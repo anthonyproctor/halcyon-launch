@@ -48,7 +48,7 @@ test("localhost: #me renders the ID card, streak, hours and a card per started b
   const stats = page.locator(".mestats");
   await expect(stats).toContainText("Studying since");
   await expect(stats).toContainText(await page.evaluate(d => { const [y, m, x] = d.split("-").map(Number); return new Date(y, m - 1, x).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) }, want.first));
-  await expect(stats.locator("div", { hasText: "Listening streak" }).locator("dd")).toHaveText("3 days");
+  await expect(stats.locator("div", { hasText: "Listening streak" }).locator("dd").first()).toHaveText("3 days");
   await expect(stats).toContainText("Best 5 days");
   await expect(stats.locator("div", { hasText: "Hours listened" }).locator("dd")).toHaveText((want.listen / 3600).toFixed(1));
   await expect(stats.locator("div", { hasText: "Hours read" }).locator("dd")).toHaveText((want.read / 3600).toFixed(1));

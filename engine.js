@@ -309,6 +309,9 @@ addEventListener("hashchange",()=>{SCR.later=null});
 window.__scr=SCR; // for the iPhone tests
 // a page turn: a short hop glides, a long one jumps (a long smooth scroll to the top is the kind iOS can leave the bar behind on)
 function top(){const auto=SCR.auto;SCR.auto=false;pageScroll(()=>{const far=scrollY>innerHeight*1.5;scrMine(far?150:700);window.scrollTo({top:0,behavior:far?"auto":"smooth"})},auto)} // only a Keep going turn waits for the hand; a tapped Next scrolls at once
+/* a turn inside a chapter lands where the new step starts (#stepstart, just under the chapter's step bar; its scroll-margin-top clears the
+   status bar), not at the page top under the nav. The nav and the step bar sit just above, one flick away. */
+function turnTo(){const a=$("stepstart");if(!a)return top();const auto=SCR.auto;SCR.auto=false;pageScroll(()=>{const y=Math.max(0,Math.round(a.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(a).scrollMarginTop)||0))),far=Math.abs(scrollY-y)>innerHeight*1.5;scrMine(far?150:700);window.scrollTo({top:y,behavior:far?"auto":"smooth"})},auto)} // window.scrollTo like top(): a far turn jumps, never a long smooth scroll iOS can leave the bar behind on
 function applyPick(st,sc,i,j){const o=sc.opts[j];st.picks[i]=j;st.score+=o.s;for(const k in (o.d||{}))st.m[k]=clamp(st.m[k]+o.d[k]);st.dom[sc.domain][0]+=o.s;st.dom[sc.domain][1]+=3;if(o.flag)st.flags[o.flag]=true;if(TRACK==="ref"&&CH.num===1&&i===0&&j===1)st.flags.allhands=true}
 function sceneHTML(sc,i,n,picked,stateForText){
   const SM=TRACK==="full"&&STORY();let h=`<div class="kicker">Chapter ${CH.num} · ${SM?"What do you do?":`Decision ${i+1} of ${n}${sc.task&&TASKNAMES[sc.task]?` · ${sc.task} ${TASKNAMES[sc.task]}`:""}`}</div><h2>${esc(sc.title||sc.task)}</h2>${paras([...sc.text(stateForText,allStates(),globalFlags()),...(sc.q?[`<b class="dq">${esc(sc.q)}</b>`]:[])])}<div class="choices" role="group" aria-label="Choices">`;
@@ -316,7 +319,7 @@ function sceneHTML(sc,i,n,picked,stateForText){
   h+=`</div>`;
   if(picked!==undefined){const o=sc.opts[picked],best=sc.opts.find(x=>x.best),lead=LEADS()[o.s][i%3];
     const ruth=`<div class="mentor"><div class="who">${MENTOR_FULL()}</div>${paras([lead+" "+o.why])}${o.best?"":paras(["<b>The best answer:</b> "+optHTML(best.t)+" "+best.why])}<div class="tags"><span class="tag dom">${sc.domain}</span><span class="tag">${esc(sc.task&&TASKNAMES[sc.task]?sc.task+" "+TASKNAMES[sc.task]:sc.task)}</span></div></div>`;
-    h+=`<div class="outcome">${SM?"":`<span class="verdict v${o.s}">${o.s===3?"Best answer · +3":o.s===1?"Partial · +1":"Missed · +0"}</span>`}${paras([o.after])}${SM?`<details class="ruthtake"><summary>${MENTOR()}'s take</summary>${ruth}</details>`:ruth}${SM?"":videoCard((CH.videos||{})[sc.id],"Watch")}<div class="bar"><button class="btn" id="next" type="button">Next</button><button class="btn ghost" id="redo" type="button">Redo this decision</button></div></div>`}
+    h+=`<div class="outcome">${SM?"":`<span class="verdict v${o.s}">${o.s===3?"Best answer · +3":o.s===1?"Partial · +1":"Missed · +0"}</span>`}${paras([o.after])}${SM?`<details class="ruthtake"><summary>${MENTOR()}'s take</summary>${ruth}</details>`:ruth}${SM?"":videoCard((CH.videos||{})[sc.id],"Watch")}<div class="bar"><button class="btn" id="next" type="button">Next</button><button class="linkbtn redo" id="redo" type="button">Redo this decision</button></div></div>`}
   return h;
 }
 
@@ -356,7 +359,7 @@ function savePrefs(){lput({prefs:prefsNow()})}
 function applyPrefs(p){if(!p)return;if(p.amb!==undefined){AMB.on=!!p.amb;store.set("amb",AMB.on)}if(p.ambvol){AMB.vol=p.ambvol;store.set("ambvol",AMB.vol)}ambUI();if(p.story!==undefined&&!!p.story!==!!STORY())setStoryMode(!!p.story,true);const t=$("storytoggle");if(t)t.checked=STORY()}
 function setStoryMode(on,fromSync){const keyOf=st=>st?st.k+(st.i??st.j??""):"";let cur=null;if(TRACK==="full"&&CH&&S)cur=keyOf(steps(CH)[S.pos]);store.set("storymode",on);
   if(cur!==null){const ns=steps(CH);const idx=ns.findIndex(x=>keyOf(x)===cur);S.pos=Math.max(0,idx);S.max=Math.max(S.max||0,S.pos);save()}if(!fromSync)savePrefs();if(TRACK==="full"||TRACK==="ref")render()}
-function fullGo(p){const L=steps(CH);store.set(`readat.${BID()}.${CH.num}`,Date.now());if(p>=L.length)p=L.findIndex(x=>x.k==="end");S.pos=p;S.max=Math.max(S.max||0,p);if(p>=L.length-1&&!S.doneAt)S.doneAt=new Date().toISOString();save();render();top()} // doneAt: the chapter's completion date, shown on the certificate
+function fullGo(p){const L=steps(CH);store.set(`readat.${BID()}.${CH.num}`,Date.now());if(p>=L.length)p=L.findIndex(x=>x.k==="end");S.pos=p;S.max=Math.max(S.max||0,p);if(p>=L.length-1&&!S.doneAt)S.doneAt=new Date().toISOString();save();render();turnTo()} // doneAt: the chapter's completion date, shown on the certificate
 /* chapter sections: names, the lock rule (study items always open, story in order), and the list used by Contents, the side menu and ⏭ */
 function secName(c,pid){if(pid==="open")return "Opening";if(pid==="labs")return "Labs";if(pid==="lesson")return LESSON();if(pid==="end")return "Chapter ending";const i=+String(pid).slice(1),sc=c&&c.scenes[i];return `Decision ${i+1}${sc?": "+(sc.title||sc.task):""}`}
 function secLabel(c,x){return x.k==="scene"?secName(c,"s"+x.i):x.k==="drill"?`Drill: ${c.drills[x.j].title}`:x.k==="exercise"?`Exercise: ${c.exercise.title}`:x.k==="quiz"?"Quiz":x.k==="labs"?`Labs (${labsOf(c).length}, optional)`:secName(c,x.k)}
@@ -365,6 +368,15 @@ function secOpen(p){const x=steps(CH)[p];if(!x)return false;if(["open","lesson",
   return x.k==="scene"?x.i<=f:(f>=CH.scenes.length||p===S.pos)}
 function secDone(x){return x.k==="scene"?S.picks[x.i]!==undefined:x.k==="drill"?!!(S.drills&&S.drills[x.j]):x.k==="exercise"?!!S.ex:x.k==="quiz"?!!S.quiz:x.k==="labs"?labsDone(CH,S):false}
 function secListHTML(){return `<ol class="secs">${steps(CH).map((x,p)=>{const open=secOpen(p);return `<li><button type="button" class="sec${p===S.pos?" now":""}" data-sec="${p}" ${open?"":"disabled"}><span>${esc(secLabel(CH,x))}</span><span class="prog">${p===S.pos?"here":secDone(x)?"✓":open?"":"🔒"}</span></button></li>`}).join("")}</ol>`}
+/* quiz Check with blanks: name them, mark each one, and take the reader to the first. "Check anyway" still scores it as is. */
+function quizBlank(f,blank,anyway){const items=[...f.querySelectorAll("fieldset.qitem")];
+  items.forEach(x=>{x.classList.remove("qblank");const n=x.querySelector(".qblanknote");if(n)n.remove()});
+  blank.forEach(qi=>{const it=items[qi];if(!it)return;it.classList.add("qblank");const n=document.createElement("p");n.className="qblanknote";n.textContent=`Question ${qi+1} isn't answered yet.`;it.querySelector("legend").after(n)});
+  const N=blank.map(i=>i+1),msg=N.length===1?`Question ${N[0]} isn't answered.`:N.length<=4?`Questions ${N.slice(0,-1).join(", ")} and ${N[N.length-1]} aren't answered.`:`${N.length} questions aren't answered, starting with question ${N[0]}.`;
+  $("qerr").innerHTML=`<div class="qerrmsg" role="alert">${msg}<button type="button" class="linkbtn" id="qanyway">Check anyway</button></div>`;$("qanyway").onclick=anyway;
+  const first=items[blank[0]];if(!first)return;scrMine(700);first.scrollIntoView({block:"center",behavior:"smooth"});const r=first.querySelector("input");if(r)r.focus({preventScroll:true})}
+/* after a Check the score sits under all the answers: go to it, not to the top */
+function quizScoreShow(){const c=$("qscore");if(!c)return top();scrMine(150);c.scrollIntoView({block:"center"});c.focus({preventScroll:true})}
 function fullRender(){
   const st=steps(CH),cur=st[Math.min(S.pos,st.length-1)];
   const phase=k=>({open:"Story",lesson:"Lesson",scene:"Decisions",drill:"Decisions",exercise:"Decisions",labs:"Decisions",quiz:"Quiz",end:"Debrief"})[k];
@@ -372,7 +384,7 @@ function fullRender(){
   const phOf=k=>STORY()?({open:"Story",scene:"Story",end:"Story"}[k]||MENTOR()+"'s notes"):phase(k);const phStart=ph=>{const a=st.map((x,p)=>p).filter(p=>phOf(st[p].k)===ph&&secOpen(p));return a.length?(a.includes(S.pos)?S.pos:a.filter(p=>p<=S.max).pop()??a[0]):-1};
   const chmap=`<ol class="chmap" aria-label="Chapter steps">${PH.map((p,i)=>{const idx=PH.indexOf(curPhase),to=phStart(p);return `<li class="${p===curPhase?"now":i<idx?"done":""}"><button type="button" class="phbtn" data-ph="${to}" ${to<0?"disabled":""}>${p}</button></li>`}).join("")}</ol>`;
   const nav=chmap+`<div class="stepnav">${st.map((x,i)=>`<button type="button" class="sdot ${i===S.pos?"now":""} ${i<=S.max?"seen":""}" data-p="${i}" title="${esc(secLabel(CH,x))}" aria-label="${esc(secLabel(CH,x))}" ${secOpen(i)?"":"disabled"}></button>`).join("")}</div><div class="chtools"><details class="contents"><summary>Contents · ${esc(secLabel(CH,cur))}</summary>${secListHTML()}</details>${recapCh()?`<button type="button" class="btn ghost small wherebtn" id="wherebtn" aria-haspopup="dialog">Where am I?</button><button type="button" class="btn ghost small wherebtn" id="storybtn" aria-haspopup="dialog">Story so far</button>`:""}${bmBtnHTML("bmbtn",false,"Bookmark this page")}</div>`;
-  let h=nav+recapCatchHTML()+recapBackHTML()+recapNotesHTML();
+  let h=nav+`<div id="stepstart"></div>`+recapCatchHTML()+recapBackHTML()+recapNotesHTML(); // #stepstart: where a page turn lands (turnTo)
   if(cur.k==="open"){
     h+=recapCardHTML()+chapterArt()+`<div class="kicker">${esc(CH.part)} · Chapter ${CH.num} · ${esc(CH.weeks)}</div><h1>${CH.title}</h1>${STORY()?"":`<div class="tags" style="margin-bottom:12px">${(CH.tasks||[]).map(t=>`<span class="tag dom">${t} ${TASKNAMES[t]||""}</span>`).join("")}</div>`}${paras(CH.opening.map(p=>p))}${episodeCard(CH)}<div class="bar"><button class="btn" id="fnext" type="button">${STORY()?"Continue the story":"Next: the lesson"}</button></div>`;
   }else if(cur.k==="lesson"){
@@ -392,7 +404,7 @@ function fullRender(){
     h+=`<div class="kicker">Chapter ${CH.num} · Labs · optional</div><h1>Hands-on labs</h1><p class="labsintro">Practice with real tools and real data. It's optional: nothing here locks the story or counts toward your score. Get it right, or miss three times, and you'll see the worked answer.</p>${labsOf(CH).map(l=>`<section class="lab" id="lab-${esc(l.id)}"></section>`).join("")}<div class="bar"><button class="btn" id="fnext" type="button">Continue</button></div>`;
   }else if(cur.k==="quiz"){
     const q=CH.quiz,ans=S.quiz,cseen=new Set();
-    h+=`<div class="kicker">Chapter ${CH.num} · Exam-style quiz</div><h2>${q.length} questions</h2><p class="prog">Answer them all, then check. Written like the real exam.</p><form id="quizform" novalidate>${q.map((x,qi)=>{const ord=order("q"+CH.num+"_"+qi,x.opts.length);return `${passageBefore(CH.passages,x,q[qi-1])}${caseBefore(CH.cases,x,cseen)}${figHTML(x.fig)}<fieldset class="qitem"><legend><span class="qn">${qi+1}.</span> ${x.q}</legend>${ord.map((oi,pos)=>{const chosen=ans&&ans.v[qi]===oi;const right=ans&&oi===x.a;return `<label class="qopt ${ans?(right?"qright":chosen?"qwrong":""):""}"><input type="radio" name="q${qi}" value="${oi}" ${ans?"disabled":""} ${chosen?"checked":""}><span class="k">${"ABCDE"[pos]}</span> ${optHTML(x.opts[oi])}</label>`}).join("")}${ans?`<p class="qwhy"><b>${ans.v[qi]===x.a?"Correct.":"Not quite."}</b> ${x.why} <span class="tag">${x.task} ${TASKNAMES[x.task]||""}</span></p>`:""}</fieldset>`}).join("")}${ans?"":`<div id="qerr"></div><button class="btn" type="submit">Check my answers</button>`}</form>${ans?`<div class="callout"><b>Quiz score: ${ans.right} of ${q.length}</b> (${Math.round(ans.right/q.length*100)} percent).</div><div class="bar"><button class="btn" id="fnext" type="button">Finish the chapter</button><button class="btn ghost" id="qretry" type="button">Retake the quiz</button></div>`:""}`;
+    h+=`<div class="kicker">Chapter ${CH.num} · Exam-style quiz</div><h2>${q.length} questions</h2><p class="prog">Answer them all, then check. Written like the real exam.</p><form id="quizform" novalidate>${q.map((x,qi)=>{const ord=order("q"+CH.num+"_"+qi,x.opts.length);return `${passageBefore(CH.passages,x,q[qi-1])}${caseBefore(CH.cases,x,cseen)}${figHTML(x.fig)}<fieldset class="qitem"><legend><span class="qn">${qi+1}.</span> ${x.q}</legend>${ord.map((oi,pos)=>{const chosen=ans&&ans.v[qi]===oi;const right=ans&&oi===x.a;return `<label class="qopt ${ans?(right?"qright":chosen?"qwrong":""):""}"><input type="radio" name="q${qi}" value="${oi}" ${ans?"disabled":""} ${chosen?"checked":""}><span class="k">${"ABCDE"[pos]}</span> ${optHTML(x.opts[oi])}</label>`}).join("")}${ans?`<p class="qwhy"><b>${ans.v[qi]===x.a?"Correct.":"Not quite."}</b> ${x.why} <span class="tag">${x.task} ${TASKNAMES[x.task]||""}</span></p>`:""}</fieldset>`}).join("")}${ans?"":`<div id="qerr"></div><button class="btn" type="submit">Check my answers</button>`}</form>${ans?`<div class="callout" id="qscore" tabindex="-1"><b>Quiz score: ${ans.right} of ${q.length}</b> (${Math.round(ans.right/q.length*100)} percent).</div><div class="bar"><button class="btn" id="fnext" type="button">Finish the chapter</button><button class="btn ghost" id="qretry" type="button">Retake the quiz</button></div>`:""}`;
   }else{
     const n=CH.scenes.length,nxt=chapters().find(c=>c.num===CH.num+1);
     const dr=(CH.drills||[]).length,drOk=Object.values(S.drills||{}).reduce((a,x)=>a+(x.ok.every(Boolean)?1:0),0);
@@ -408,10 +420,15 @@ function fullRender(){
   const nx=$("fnext");if(nx)nx.onclick=()=>fullGo(S.pos+1);
   if(cur.k==="scene"){const i=cur.i,sc=CH.scenes[i];
     if(S.picks[i]===undefined)$("page").querySelectorAll(".choice").forEach(b=>b.onclick=()=>{applyPick(S,sc,i,+b.dataset.j);save();render();const o=document.querySelector(".outcome");if(o){scrMine(700);o.scrollIntoView({behavior:"smooth",block:"start"})}});
-    else{$("next").onclick=()=>fullGo(S.pos+1);$("redo").onclick=()=>{const p={...S.picks};delete p[i];const keep={pos:S.pos,max:S.max,drills:S.drills,ex:S.ex,quiz:S.quiz,labs:S.labs,lx:S.lx,rd:(S.rd||0)+1};if(S.doneAt)keep.doneAt=S.doneAt;const st=freshFull();Object.keys(p).map(Number).sort((a,b)=>a-b).forEach(k=>applyPick(st,CH.scenes[k],k,p[k]));Object.assign(st,keep);if(st.quiz)st.quiz.v.forEach((v,qi)=>{const x=CH.quiz[qi];st.dom[x.domain][1]+=3;if(v===x.a)st.dom[x.domain][0]+=3});S=st;save();render();top()}}}
+    else{$("next").onclick=()=>fullGo(S.pos+1);$("redo").onclick=()=>{const p={...S.picks};delete p[i];const keep={pos:S.pos,max:S.max,drills:S.drills,ex:S.ex,quiz:S.quiz,labs:S.labs,lx:S.lx,rd:(S.rd||0)+1};if(S.doneAt)keep.doneAt=S.doneAt;const st=freshFull();Object.keys(p).map(Number).sort((a,b)=>a-b).forEach(k=>applyPick(st,CH.scenes[k],k,p[k]));Object.assign(st,keep);if(st.quiz)st.quiz.v.forEach((v,qi)=>{const x=CH.quiz[qi];st.dom[x.domain][1]+=3;if(v===x.a)st.dom[x.domain][0]+=3});S=st;save();render();turnTo()}}}
   if(cur.k==="drill"){const d=CH.drills[cur.j];const f=$("drillform");if(f)f.onsubmit=e=>{e.preventDefault();const vals=d.fields.map((_,fi)=>$("df"+fi).value.replace(/[$,%\s]/g,""));const ok=d.fields.map((fl,fi)=>{const v=parseFloat(vals[fi]);return !isNaN(v)&&Math.abs(v-fl.answer)<=(fl.tol??0.01)});S.drills[cur.j]={vals,ok};save();render()};const r=$("dretry");if(r)r.onclick=()=>{delete S.drills[cur.j];save();render()}}
   if(cur.k==="exercise"){const e=CH.exercise;const f=$("exform");if(f)f.onsubmit=ev=>{ev.preventDefault();const v=e.items.map((_,ii)=>{const x=$("ex"+ii).value;return x===""?-1:+x});S.ex={v,right:v.filter((x,ii)=>x===e.items[ii].answer).length};save();render()};const r=$("exretry");if(r)r.onclick=()=>{S.ex=null;save();render()}}
-  if(cur.k==="quiz"){const q=CH.quiz;const f=$("quizform");if(f)f.onsubmit=ev=>{ev.preventDefault();const v=q.map((_,qi)=>{const c=document.querySelector(`input[name=q${qi}]:checked`);return c?+c.value:-1});const miss=v.filter(x=>x<0).length;if(miss&&!confirm(`${miss} unanswered. Check anyway?`))return;S.quiz={v,right:v.filter((x,qi)=>x===q[qi].a).length};v.forEach((x,qi)=>{const d=q[qi].domain;S.dom[d][1]+=3;if(x===q[qi].a)S.dom[d][0]+=3});save();render();top()};const r=$("qretry");if(r)r.onclick=()=>{S.quiz.v.forEach((x,qi)=>{const d=q[qi].domain;S.dom[d][1]-=3;if(x===q[qi].a)S.dom[d][0]-=3});S.quiz=null;save();render();top()}}
+  if(cur.k==="quiz"){const q=CH.quiz;const f=$("quizform");
+    const check=v=>{S.quiz={v,right:v.filter((x,qi)=>x===q[qi].a).length};v.forEach((x,qi)=>{const d=q[qi].domain;S.dom[d][1]+=3;if(x===q[qi].a)S.dom[d][0]+=3});save();render();quizScoreShow()};
+    const pick=()=>q.map((_,qi)=>{const c=f.querySelector(`input[name=q${qi}]:checked`);return c?+c.value:-1});
+    if(f){f.onsubmit=ev=>{ev.preventDefault();const v=pick(),blank=v.map((x,qi)=>x<0?qi:-1).filter(x=>x>=0);if(blank.length)return quizBlank(f,blank,()=>check(pick()));check(v)};
+      f.addEventListener("change",e=>{const it=e.target.closest&&e.target.closest(".qitem.qblank");if(!it)return;it.classList.remove("qblank");const n=it.querySelector(".qblanknote");if(n)n.remove();if(!f.querySelector(".qitem.qblank"))$("qerr").innerHTML=""})}
+    const r=$("qretry");if(r)r.onclick=()=>{S.quiz.v.forEach((x,qi)=>{const d=q[qi].domain;S.dom[d][1]-=3;if(x===q[qi].a)S.dom[d][0]-=3});S.quiz=null;save();render();turnTo()}}
   const nc=$("nextch");if(nc){const nxt=chapters().find(c=>c.num===CH.num+1);nc.onclick=()=>openChapter("full",nxt.num)}
   const tm=$("tomock");if(tm)tm.onclick=()=>openMock();const tf=$("tofinal");if(tf)tf.onclick=()=>openFinal();
   const rp=$("replay");if(rp)rp.onclick=()=>{if(confirm(`Replay chapter ${CH.num} from the start? This clears its decisions, drills, and quiz. Labs you finished stay finished.`)){const lb=S.labs,da=S.doneAt,rd=(S.rd||0)+1;S=freshFull();if(lb)S.labs=lb;if(da)S.doneAt=da;S.rd=rd;save();render();top()}}; // a replay keeps the completion date (the certificate reads it) and counts as a redo (rd)
@@ -562,7 +579,7 @@ function labUnqueue(n){const q=lget().labq||[];if(q.includes(n))lput({labq:q.fil
 function openLabs(n){openChapter("full",n);const p=steps(CH).findIndex(x=>x.k==="labs");if(p>=0)fullGo(p)}
 function labWaitHTML(){const W=labsWaiting();if(!W.length)return "";return `<div class="nextstep labwait"><span class="prog">🧪 Labs waiting</span><p>Hands-on labs from chapters you listened to. They need a screen and a few taps, so they wait here until you're ready.</p>${W.map(c=>{const n=labsOf(c).length;return `<button class="btn small" type="button" data-labs="${c.num}">Ch ${c.num} · ${esc(c.title)} · ${n} lab${n>1?"s":""}</button>`}).join("")}</div>`}
 function wireLabWait(){$("page").querySelectorAll("[data-labs]").forEach(b=>b.onclick=()=>openLabs(+b.dataset.labs))}
-function labMention(c){const n=labsOf(c).length;if(!n)return "";const L=`${n} hands-on lab${n>1?"s":""}`;return `<p class="prog blab">🧪 ${labsDone(c,load("full",c.num))?L+", done":(lget().labq||[]).includes(c.num)?L+" in Labs waiting. Not read aloud.":L+". Not read aloud; it waits in Labs waiting."}</p>`}
+function labMention(c){const n=labsOf(c).length;if(!n)return "";const L=`${n} lab${n>1?"s":""}`;return `<p class="prog blab">🧪 ${labsDone(c,load("full",c.num))?L+", done":(lget().labq||[]).includes(c.num)?L+" waiting in Labs. Not read aloud.":`${L} to try yourself. Not read aloud; ${n>1?"they wait":"it waits"} in Labs.`}</p>`}
 
 /* ===== mock exam =====
    Forms: a course can carry more than one full practice exam. A mock part belongs to form n when it has form:n, or when its part name
@@ -1538,7 +1555,7 @@ function meStatsHTML(books){const HB=window.HalcyonBadges,listen={};let read=0,h
   const st=HB?HB.streak(listen,dayKey(Date.now())):{current:0,best:0},days=n=>`${n} day${n===1?"":"s"}`;
   const joined=ME.srv&&ME.srv.joined?["Joined",new Date(ME.srv.joined).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})]:first?["Studying since",logDay(first)]:null;
   return `<dl class="mestats">${joined?`<div><dt>${joined[0]}</dt><dd class="medate">${esc(joined[1])}</dd></div>`:""}
-   <div><dt>Listening streak</dt><dd>${days(st.current)}</dd><span class="msub">Best ${days(st.best)}</span></div>
+   <div><dt>Listening streak</dt><dd>${days(st.current)}</dd><dd class="msub">Best ${days(st.best)}</dd></div>
    <div><dt>Hours listened</dt><dd>${hrs(heard)}</dd></div><div><dt>Hours read</dt><dd>${hrs(read)}</dd></div></dl>
    <p class="medim mehint">A listening day is 10 minutes or more of audio, every book added up.</p>`}
 function meBookHTML(b){const HB=window.HalcyonBadges,c=b.c,def=b.def,t=c.full_title||c.title,day=x=>new Date(x).toLocaleDateString("en-US",{month:"short",day:"numeric"});
@@ -1713,7 +1730,7 @@ function narFree(e){if(e&&e.target&&e.target.closest&&e.target.closest("#narbar"
 addEventListener("wheel",narFree,{passive:true});addEventListener("touchmove",narFree,{passive:true});
 addEventListener("keydown",e=>{if(["PageUp","PageDown","ArrowUp","ArrowDown","Home","End"].includes(e.key))narFree()});
 addEventListener("mousedown",e=>{if(e.clientX>=document.documentElement.clientWidth)narFree()});
-function narUI(){const b=$("narbar");if(!b)return;const has=NAR.page==="car"||NAR.page==="book"||!!(NAR.key&&NAR.timings[NAR.key]&&NAR.page&&NAR.timings[NAR.key][NAR.page]);b.hidden=!has;document.body.classList.toggle("withbar",has);if(!has)return;
+function narUI(){const b=$("narbar");if(!b)return;const has=NAR.page==="car"||NAR.page==="book"||!!(NAR.key&&NAR.timings[NAR.key]&&NAR.page&&NAR.timings[NAR.key][NAR.page]);b.hidden=!has;document.body.classList.toggle("withbar",has);if(!has)return;const gh=$("gohf");if(gh)gh.hidden=TRACK==="book"; // no "Audiobook" button while already on the Audiobook page
   $("narplay").textContent=NAR.audio.paused?"▶ Listen":"❚❚ Pause";b.classList.toggle("book",NAR.page==="book");$("narlabel").textContent=NAR.page==="book"?`Ch ${NAR.book.n} · ${NAR.bsec?pidLabel(NAR.bsec,NAR.book.n):(NAR.book.ed==="story"?"Story only":"Story + lessons")}`:NAR.page==="car"?"Car mode · whole chapter":({open:"Opening",lesson:LESSON(),end:"Chapter ending"}[NAR.page.replace(/_(alt|fixed|v\d+)$/,"")]||(NAR.page[0]==="s"?"Decision":"Outcome"));}
 async function narAttach(){
   if(NAR.page==="book"&&!NAR.audio.paused){narUI();return}
@@ -2043,7 +2060,7 @@ function renderGuide(){setTimeout(ambSync,0);TRACK="guide";setTimeout(navSync,0)
    <dt>Bookmarks and notes</dt><dd>Tap the bookmark at the end of the Contents row to save a page, or the one above the text in the Audiobook to save the spot you're hearing. Add a one line note if you like, or mark it to review and it shows up in the study plan on the Progress page. Your bookmarks follow your account. ${bmTotal()?`<button class="linkbtn" type="button" id="guidenotes">Open My notes</button>`:"My notes appears once you have one."}</dd>
   </dl>
   <h2>Labs</h2><dl>
-   <dt>What they are</dt><dd>Some chapters have hands-on labs after the exercise: a real chart, a live weather report, a calculator, or cards to sort. They're optional. They never lock the story and they don't change your score.</dd>
+   <dt>What they are</dt><dd>Some chapters have labs after the exercise, where you try it yourself: a real chart, a live weather report, a calculator, or cards to sort. They're optional. They never lock the story and they don't change your score.</dd>
    <dt>Checking your answer</dt><dd>Type or tap your answer and press Check. Numbers get a little room for rounding. You get three tries. After a right answer or the third miss, you see the worked solution.</dd>
    <dt>Hints</dt><dd>Tap Hint for a nudge, one at a time. They don't cost you anything.</dd>
    <dt>Labs waiting</dt><dd>The Audiobook doesn't read labs aloud. It just mentions them. When you listen to a chapter that has one, it's saved to Labs waiting on the Audiobook page and your course home, so you can do it later with a screen in front of you.</dd>
@@ -2251,7 +2268,7 @@ async function renderBook(){setTimeout(ambSync,0);
     const mk=(MARKS&&MARKS.full[c.num]&&MARKS.full[c.num][ed])||[];
     const secs=M&&mk.length?`<details class="bsecs"><summary class="prog">Sections</summary><div class="bsecl">${mk.map(([pid,t])=>`<button type="button" class="bsec" data-bn="${c.num}" data-bt="${t}"><span>${esc(secName(c,pid))}</span><span class="prog">${fmtT(t)}</span></button>`).join("")}</div></details>`:"";
     return `<div class="browwrap"><button class="brow ${now?"now":""}" type="button" data-b="${c.num}" ${M?"":"disabled"}><span class="cn">${c.num}</span><span class="ct">${esc(c.title)}</span><span class="cs">${M?`${Math.round(M.min)} min`:"not recorded yet"}${done?" · ✓":""}${now?(NAR.audio.paused?" · paused":" · playing"):""}</span></button>${M?offBtnHTML(c.num,ed):""}${dl}</div>${labMention(c)}${secs}`};
-  $("page").innerHTML=`<div class="kicker">Audiobook</div><h1>Audiobook</h1>${bfChapter()?`<div id="bfslot"></div>`:""}<p class="lead">No tapping needed. It plays the story on the right-answer path, chapter after chapter, and keeps going with your phone locked. Pause or skip with your car or lock-screen controls.</p>
+  $("page").innerHTML=`<div class="kicker">Audiobook</div><h1>Audiobook</h1>${bfChapter()?`<div id="bfslot"></div>`:""}<p class="lead">No tapping needed. It plays the story with every decision made the best way, chapter after chapter, and keeps going with your phone locked. Pause or skip from your car or your lock screen.</p>
    <div class="edtoggle" role="radiogroup" aria-label="Edition"><button type="button" class="${ed==="story"?"on":""}" data-ed="story"><b>Story only</b><span class="prog">Just the novel. ${esc(COURSE.hero||"The lead")} makes the right calls and you hear what happens.</span></button><button type="button" class="${ed==="study"?"on":""}" data-ed="study"><b>Story + lessons</b><span class="prog">The story plus ${MENTOR()}'s lesson, and each decision read aloud with a pause, then the answer and why. About twice as long.</span></button></div>
    ${(()=>{const LB=lget().book;if(!LB||!(B.full[LB.n]))return "";const same=LB.ed===ed;const c=full.find(x=>x.num===LB.n);return `<button class="handsfree" type="button" id="bresume"><span>▶</span><span><b>Resume chapter ${LB.n}${c?": "+esc(c.title):""}</b><span class="prog">${same?`at ${fmtT(LB.t)}`:`near where you stopped in ${LB.ed==="story"?"Story only":"Story + lessons"}`} · picks up on any device</span></span></button><button class="btn small ghost" type="button" id="bread">📖 Read from here${pidAt(LB.n,LB.ed,LB.t)?": "+esc(pidLabel(pidAt(LB.n,LB.ed,LB.t),LB.n)):""}</button>`})()}
    <p class="prog">Plays chapter to chapter on its own and remembers where you stopped, on any device. Use ⟲ 10 for a quick refresher. Works with the lock screen and car controls.${full.some(c=>!(B.full[c.num]&&B.full[c.num][ed]))?" Chapters are recorded as you reach them.":""}</p>
@@ -2481,8 +2498,16 @@ async function listenPull(){if(SIGNING_OUT||TESTP||!ONLINE||!SYNC||!COURSE||!off
   bdgPull(me.progress||{});bmCourses().forEach(c=>{const k=BMKEY(c),r=me.progress&&me.progress[k];if(r&&Array.isArray(r.list)&&(r.at||0)>(bmGet(c).at||0)&&!SPEND[k]&&!obGet()[k]){store.set("c"+k,r);bmRail();if(TRACK==="notes"&&$("bmbody")&&!$("bmbody").contains(document.activeElement)){$("bmbody").innerHTML=bmListHTML();bmNotesWire()}}});{const g=me.progress&&me.progress[ALOGKEY()];if(g&&g.days){const loc=store.get("c"+ALOGKEY(),null),M=logMerge(loc,g);if(JSON.stringify(M.days)!==JSON.stringify((loc||{}).days)){M.at=Date.now();store.set("c"+ALOGKEY(),M);if(TRACK==="dash"&&$("logbody"))$("logbody").innerHTML=logTableHTML(logRows(COURSE,LOG.range.from,LOG.range.to))}}}const r=me.progress&&me.progress[LKEY()];if(r&&(r.at||0)>(lget().at||0)&&NAR.audio.paused&&!obGet()[LKEY()]){const LM=listenMerge(lget(),r);store.set("c"+LKEY(),LM);obAdopt(LKEY(),LM);if(!recSame(LM,r))SYNC(LKEY(),LM);applyPrefs(r.prefs);if(TRACK==="book")renderBook();else handoffOffer()}else if(r&&r.prefs&&(r.prefs.at||0)>((lget().prefs||{}).at||0)){lput({prefs:r.prefs});applyPrefs(r.prefs)}}catch(e){}}
 const DEVICE_KEYS=["halcyon.qa","halcyon.showwho","halcyon.qa.tester","halcyon.testprofile","halcyon.qa.ok","halcyon.devid","halcyon.route","halcyon.rate","halcyon.auto2","halcyon.pdbg","halcyon.handoff.seen","halcyon.spoilers","halcyon.outbox","halcyon.signedin","halcyon.offwant","halcyon.signingin","halcyon.offreport"];
 function clearLocal(keep){try{Object.keys(localStorage).filter(k=>k.startsWith("halcyon.")&&!(keep&&(DEVICE_KEYS.includes(k)||k.startsWith("halcyon.readat.")||k.startsWith("halcyon.recap")||k.startsWith("halcyon.bookEd.")||k.startsWith("halcyon.bookdone.")))).forEach(k=>localStorage.removeItem(k))}catch(e){}}
+/* index.html starts <html class="booting">, which keeps the nav, the rail and the footer out of sight until boot knows who's here:
+   a signed out visitor sees only the sign in card, never the app's empty frame first (UX cleanup step 1, 2026-11-30) */
+function bootShow(){document.documentElement.classList.remove("booting")}
+setTimeout(()=>{if(!document.documentElement.classList.contains("booting"))return;const pg=document.getElementById("page");if(pg&&!pg.textContent.trim()){const r=document.querySelector(".rail");if(r)r.hidden=true;pg.innerHTML=`<h1>Can't reach Halcyon</h1><div class="story"><p>The connection is taking too long. Check your signal, then try again.</p><p><button class="btn" onclick="location.reload()">Try again</button></p></div>`}bootShow()},12000); // never leave a blank page if something upstream hangs
+async function signedOutView(){if(PROF.signedOut)PROF.signedOut();if(/^#verify\b/.test(location.hash)){document.querySelector(".rail").hidden=true;bootShow();return renderVerify()}const inv=new URLSearchParams(location.search).get("invite");
+    if(inv){const v=await api("/api/auth?action=invite&token="+encodeURIComponent(inv));if(v.valid)return renderAuth("signup",inv);
+      document.querySelector(".rail").hidden=true;$("page").innerHTML=`<h1>This invite has expired</h1><div class="story"><p>Invite links work once. Ask Anthony for a new one, or <a href="/">sign in</a> if you already have an account.</p></div>`;bootShow();return}
+    return renderAuth("login")}
 function renderAuth(mode,invite){pageview(mode==="signup"?"signup":"signin");
-  document.querySelector(".rail").hidden=true;const signup=mode==="signup";
+  document.querySelector(".rail").hidden=true;$("usercard").hidden=true;bootShow();const signup=mode==="signup";
   $("page").innerHTML=`<div class="kicker">The Halcyon Launch</div><h1>${signup?"Create your account":"Sign in"}</h1><div class="story"><p>${signup?"You've been invited to The Halcyon Launch, a library of choose-your-path certification courses. Your progress saves to your account so you can pick up anywhere.":"Invite only. Sign in to pick up where you left off."}</p></div>
    <form class="auth" id="authform" novalidate><div id="autherr"></div>${signup?'<label for="a-name">Name<input id="a-name" autocomplete="name" required></label>':""}<label for="a-email">Email<input id="a-email" type="email" autocomplete="email" required></label><label for="a-pw">Password${signup?" (10 characters or more)":""}<input id="a-pw" type="password" autocomplete="${signup?"new-password":"current-password"}" required></label><button class="btn" type="submit">${signup?"Create account":"Sign in"}</button></form>
    ${signup?'<p class="prog">Already have an account? <a href="/">Sign in</a></p>':'<p class="prog">No account? You need an invite link from Anthony.</p>'}`;
@@ -2574,6 +2599,9 @@ function resumeFrom(cur){const c=courseOfKey(cur||0);if(c.status==="live"&&c.id!
 async function pmpLoad(){window.HALCYON_FULL=[];await loadScripts(["full/v2/preview.js"]);const P=window.HALCYON_V2||{};await loadScripts([...(P.files||[]).map(f=>"full/v2/"+f),"courses/pmp/guide.js","courses/pmp/review.js"]);buildOrders();
   const pc=courseById("pmp");if(pc&&window.HALCYON_RECAPS&&!pc._recaps)pc._recaps=window.HALCYON_RECAPS} // full/v2/recaps.js ("Story so far") is one of the v2 files
 async function boot(){
+  /* a device that has never signed in here (no halcyon.signedin mark) asks the server first: when it says signed out, the sign in card shows
+     straight away instead of after the course scripts load. A certificate link (#verify) needs the course data, so it takes the long way. */
+  let pre=null;if(ONLINE&&!meMark()&&!/^#verify\b/.test(location.hash)){let me,noNet=false;try{me=await api("/api/auth?action=me")}catch(e){noNet=true;me={user:null}}pre={me,noNet};if(!me.user&&!(noNet&&!offNet()))return signedOutView()}
   await AUD.ready; // instant when HALCYON_AUDIO_BASE is empty
   await pmpLoad();
   if($("ambtoggle")){ambUI();$("ambtoggle").onchange=e=>{AMB.on=e.target.checked;store.set("amb",AMB.on);AMB.cur=null;AMB.lastSting="";ambSync();savePrefs()};$("ambvol").oninput=e=>{AMB.vol=+e.target.value;store.set("ambvol",AMB.vol);AMB.els[AMB.i].volume=AMB.vol;savePrefs()}}
@@ -2596,16 +2624,13 @@ async function boot(){
   if($("username"))$("username").onclick=()=>{if(TRACK==="full"||TRACK==="ref")save();clearInterval(mockTimer);ME.edit=false;ME.pick=false;renderMe();top()}; // the player's own name opens their private profile (#me)
   if((COURSE.scripts||COURSE.labs)&&!COURSE._loaded)await useCourse(COURSE.id);
   await offInit();netWatch();
-  if(!ONLINE){$("usercard").hidden=false;$("signout").hidden=true;meNav();recapSnap();bdgBoot();if(!(await routeTo(location.hash||store.get("route",""))))resumeFrom(store.get("cur",0));return}
+  if(!ONLINE){$("usercard").hidden=false;$("signout").hidden=true;bootShow();meNav();recapSnap();bdgBoot();if(!(await routeTo(location.hash||store.get("route",""))))resumeFrom(store.get("cur",0));return}
   /* signed out only when the server says so ({user:null} or a 401). No answer, a server error, or a captive portal's web page means offline: a device that has signed in before opens on what it has */
-  const mark=meMark();let me,noNet=false;try{me=await(mark?Promise.race([api("/api/auth?action=me"),new Promise((_,no)=>setTimeout(()=>no(new Error("slow")),4000))]):api("/api/auth?action=me"))}catch(e){noNet=true;me={user:null}}
+  const mark=meMark();let me,noNet=false;if(pre&&!mark)({me,noNet}=pre);else try{me=await(mark?Promise.race([api("/api/auth?action=me"),new Promise((_,no)=>setTimeout(()=>no(new Error("slow")),4000))]):api("/api/auth?action=me"))}catch(e){noNet=true;me={user:null}}
   if(!noNet&&mark&&!me.user&&me.user!==null&&me.status!==401)noNet=true;
   if(noNet&&mark){me={user:mark,offline:true};OFFMODE=true}
-  else if(noNet&&!offNet()){document.querySelector(".rail").hidden=true;$("page").innerHTML=`<h1>No signal</h1><div class="story"><p>First sign in needs a signal. After that, Halcyon opens without one.</p></div>`;addEventListener("online",()=>location.reload(),{once:true});return}
-  if(!me.user){if(PROF.signedOut)PROF.signedOut();if(/^#verify\b/.test(location.hash)){document.querySelector(".rail").hidden=true;return renderVerify()}const inv=new URLSearchParams(location.search).get("invite");
-    if(inv){const v=await api("/api/auth?action=invite&token="+encodeURIComponent(inv));if(v.valid)return renderAuth("signup",inv);
-      document.querySelector(".rail").hidden=true;$("page").innerHTML=`<h1>This invite has expired</h1><div class="story"><p>Invite links work once. Ask Anthony for a new one, or <a href="/">sign in</a> if you already have an account.</p></div>`;return}
-    return renderAuth("login")}
+  else if(noNet&&!offNet()){document.querySelector(".rail").hidden=true;bootShow();$("page").innerHTML=`<h1>No signal</h1><div class="story"><p>First sign in needs a signal. After that, Halcyon opens without one.</p></div>`;addEventListener("online",()=>location.reload(),{once:true});return}
+  if(!me.user)return signedOutView();
   /* QA mode and the test profile are for admins and testers (profile.js authorize, approved 2026-10-12). Checked before anything is written:
      a user who may not use QA has the QA flags cleared, and a page that opened in the test profile reloads into the real one untouched. */
   if(PROF.authorize&&PROF.authorize(!!(me.user.admin||me.user.tester)))return;
@@ -2620,7 +2645,7 @@ async function boot(){
     if(held&&localCur){me.user.cur=localCur}
     applyPrefs(lget().prefs);settingsPull()}
   USERNAME=me.user.name||"";
-  document.querySelector(".rail").hidden=false;$("usercard").hidden=false;meNav();$("adminlink").hidden=!me.user.admin;
+  document.querySelector(".rail").hidden=false;$("usercard").hidden=false;bootShow();meNav();$("adminlink").hidden=!me.user.admin;
   $("signout").onclick=async()=>{if(!offNet()||OFFMODE){alert("No signal right now. Sign out once you're back, or you could lose what's waiting to sync.");return}NAR.listening=false;softEnd("signout");NAR.audio.pause();narSavePos(true);if(TRACK==="full"||TRACK==="ref")save();syncPending();logFlush();for(let i=0;i<25&&OB.busy;i++)await new Promise(ok=>setTimeout(ok,200));await netBack();syncPending(); // the last spot and everything waiting go up while still signed in
     if(Object.keys(obGet()).length&&!confirm("Some progress hasn't reached your account yet. Sign out anyway and lose it?"))return;
     const keepSync=SYNC;SIGNING_OUT=true;SYNC=()=>Promise.resolve();clearTimeout(lsyncT);clearTimeout(syncTimer);clearInterval(mockTimer);Object.keys(SPEND).forEach(k=>delete SPEND[k]);Object.keys(OFF.jobs).forEach(offStop);
@@ -2634,5 +2659,5 @@ window.HalcyonState=function(){const a=NAR.audio,bk=NAR.page==="book"&&NAR.book,
     chapter:bk?NAR.book.n:ch?ch.num:null,chTitle:ch?ch.title||"":"",key:NAR.key||"",page:bk?(NAR.bsec||""):(NAR.page||""),
     mode:bk?"audiobook":NAR.page==="car"?"car":NAR.page?"page":"read",ed:bk?NAR.book.ed:"",src:audioLocal(a.currentSrc||a.src||""),t:a.currentTime||0,
     paused:a.paused,listening:!!NAR.listening,timings:NAR.key&&NAR.timings[NAR.key]||null}};
-boot();
+boot().finally(bootShow);
 })();

@@ -114,7 +114,8 @@ for (const [size, viewport] of Object.entries(SIZES)) {
       expect(await page.evaluate(n => window.__spy.log.slice(n).map(x => x.k), before), "no app scroll under a finger").toEqual([]);
       await barAtBottom(page, "page turned under a finger");
       await lift(page);
-      await expect.poll(() => page.evaluate(() => scrollY), { timeout: 5_000 }).toBeLessThan(5);
+      // the turn lands where the new step starts (#stepstart, UX cleanup step 1), not at the page top
+      await expect.poll(() => page.evaluate(() => Math.abs(document.getElementById("stepstart").getBoundingClientRect().top - (parseFloat(getComputedStyle(document.getElementById("stepstart")).scrollMarginTop) || 0))), { timeout: 5_000 }).toBeLessThan(5);
       await barAtBottom(page, "page turn after the finger lifts");
       // from far down, the page turn jumps; it never runs a long smooth scroll the follow scroll could cut into
       const turn = await page.evaluate(n => window.__spy.log.slice(n), before);
@@ -123,7 +124,7 @@ for (const [size, viewport] of Object.entries(SIZES)) {
       expect(await scrollsDuringHand(page), "app scrolls while a hand scroll was moving").toEqual([]);
     });
 
-    test("a tapped Next turns the page and scrolls to the top at once, even when the tap wobbles", async ({ page }) => {
+    test("a tapped Next turns the page and scrolls to the new step at once, even when the tap wobbles", async ({ page }) => {
       await spy(page);
       await page.goto("/#pilot/full/1");
       await expect(page.locator("#page .chmap")).toBeVisible();
@@ -133,7 +134,7 @@ for (const [size, viewport] of Object.entries(SIZES)) {
       const lag = await page.evaluate(() => { const b = document.getElementById("fnext"), S = window.__spy, n = S.log.length;
         for (const t of ["touchstart", "touchmove", "touchmove", "touchend"]) b.dispatchEvent(new Event(t, { bubbles: true }));
         const t0 = performance.now(); b.click(); const x = S.log.slice(n).find(e => e.k === "scrollTo"); return x ? x.at - t0 : null });
-      expect(lag, "the scroll to the top starts with the tap").not.toBeNull();
+      expect(lag, "the scroll to the new step starts with the tap").not.toBeNull();
       expect(lag).toBeLessThan(50);
       await barAtBottom(page, "tapped Next");
     });
