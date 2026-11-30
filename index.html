@@ -692,6 +692,7 @@ summary{min-height:var(--tap);box-sizing:border-box;align-content:center}
 .sdot{height:var(--tap)}.sdot::before{top:18px}
 #narbar .btn,#narbar #narback,#narbar #narfwd{min-height:var(--tap)}
 .linkbtn{position:relative}.linkbtn::before{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:var(--tap);transform:translateY(-50%)} /* the tap area grows to 44px, the text in its sentence doesn't move */
+.libwrap .libabout{position:absolute} /* keep the card link pinned in the card corner; the .linkbtn rule above must not pull it into the flex row */
 .bar .linkbtn.redo{min-height:var(--tap);font-size:14.5px;color:var(--muted);text-decoration:underline;text-underline-offset:3px;padding:0 4px}
 @media (hover:hover){.bar .linkbtn.redo:hover{color:var(--ink)}}
 .mestats dd.msub{font-family:var(--ui);font-size:12.5px;color:var(--muted)}
