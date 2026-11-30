@@ -4,6 +4,7 @@
 // chapter's completion date. Online, the badges record syncs, and another device's badges merge in as a union.
 // Made-up progress only. The browser is muted (playwright.config.mjs).
 import { test, expect } from "@playwright/test";
+import { goSec, secNow, openContents, openStory, openPlayer } from "./fixtures/frame.mjs";
 
 const HOST = "http://halcyon.test", LOCAL = "http://localhost:4321";
 const noDialogs = page => page.on("dialog", d => { throw new Error("a browser dialog opened: " + d.message()) });
@@ -96,13 +97,13 @@ test("a badge earned after the backfill toasts once; the toast waits out Focus m
   await seed(page, { c908: { v: 1, since: 1, at: 1, got: {} }, c201: await chapterState(page, 1, { done: false }), storymode: true });
   await page.goto("/#pmp/full/1");
   await page.reload();
-  await expect(page.locator("#page .chmap")).toBeVisible();
+  await expect(page.locator("#page .chhead")).toBeVisible();
   await page.clock.runFor(1000);
   // the hidden manifest patch is earned now (chapter 1, 212 names, option 1), but Focus mode holds its toast
   await expect.poll(async () => Object.keys((await rec(page)).got)).toContain("pmp-manifest");
   await expect(page.locator("#toast .tcard")).toHaveCount(0);
   // finish the chapter: the chapter patch and the clean run, still held
-  await page.locator("#page .sdot").last().click();
+  await goSec(page, { last: true });
   await page.clock.runFor(1000);
   await expect.poll(async () => Object.keys((await rec(page)).got).sort()).toEqual(["pmp-ch01", "pmp-clean-run", "pmp-manifest"]);
   await expect(page.locator("#toast .tcard")).toHaveCount(0);
@@ -158,9 +159,9 @@ test("a redo counts against the clean run and keeps the chapter's completion dat
   await seed(page, { c908: { v: 1, since: 1, at: 1, got: {} }, c201: await chapterState(page, 1, { doneAt, alt: { 0: other } }) });
   await page.goto("/#pmp/full/1");
   await page.reload();
-  await expect(page.locator("#page .chmap")).toBeVisible();
+  await expect(page.locator("#page .chhead")).toBeVisible();
   // decision 1 (step 2: opening, lesson, decision 1), redo it, and make the same best call again
-  await page.locator('#page .sdot[data-p="2"]').click();
+  await goSec(page, { p: 2 });
   await page.locator("#redo").click();
   await page.locator("#page .choice:not([disabled])").first().waitFor();
   const best = await page.evaluate(() => window.HALCYON_FULL.find(c => c.num === 1).scenes[0].opts.findIndex(o => o.best));
@@ -224,7 +225,7 @@ test("Replay chapter keeps the completion date and counts as a redo", async ({ p
   await page.goto("/#pmp/full/1");
   await page.reload();
   await expect.poll(async () => Object.keys((await rec(page)).got).sort()).toEqual(["pmp-ch01", "pmp-clean-run", "pmp-manifest"]);
-  await page.locator("#page .sdot").last().click(); // the ending, where Replay lives
+  await goSec(page, { last: true }); // the ending, where Replay lives
   page.once("dialog", d => d.accept());
   await page.locator("#replay").click();
   await expect.poll(async () => (await rec(page, "halcyon.c201")).rd).toBe(1);
@@ -243,8 +244,8 @@ test("a hidden badge isn't awarded on a redo: fishing for the right option in ch
   await seed(page, { c908: { v: 1, since: 1, at: 1, got: {} }, c201: await chapterState(page, 1, { done: false, alt: { 4: other } }) });
   await page.goto("/#pmp/full/1");
   await page.reload();
-  await expect(page.locator("#page .chmap")).toBeVisible();
-  await page.locator('#page .sdot[aria-label^="Decision 5:"]').click();
+  await expect(page.locator("#page .chhead")).toBeVisible();
+  await goSec(page, { label: /^Decision 5:/ });
   await page.locator("#redo").click();
   await page.locator('#page .choice[data-j="1"]').click();
   await expect(page.locator("#page .outcome")).toBeVisible();

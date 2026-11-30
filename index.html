@@ -26,32 +26,35 @@ if(location.protocol==="https:"&&location.hostname!=="localhost"){var vs=documen
 </script>
 </head>
 <body>
+<button type="button" class="skip" id="skipmain">Skip to the page</button>
 <header class="tophead"><nav class="topnav" id="usercard" hidden aria-label="Main">
-  <div class="navl"><button class="navbtn" id="liblink" type="button">Library</button><button class="navbtn" id="homelink" type="button">Home</button><button class="navbtn" id="proglink" type="button">Progress</button><button class="navbtn" id="listenlink" type="button" data-tip="Plays chapter after chapter with no tapping, even with your phone locked. Good for the car or the gym.">Audiobook</button><button class="navbtn" id="worldlink" type="button">World</button><button class="navbtn" id="guidelink" type="button" data-tip="How listening, the Audiobook, Focus mode and Ambience work, plus installing on your phone.">Help</button><button class="navbtn cont" id="contlink" type="button" hidden></button></div>
-  <div class="navr"><label class="chk prog storyt" for="ambtoggle" data-tip="Quiet background sound that matches each scene, like a busy office or a data center hum. Use the slider for volume."><input type="checkbox" id="ambtoggle"> Ambience</label><input type="range" id="ambvol" min="0.05" max="1" step="0.05" aria-label="Ambience volume" class="ambvol"><label class="chk prog storyt" for="storytoggle" data-tip="Hide scores, lessons at the end. Reads like a novel and you still make every decision. Follows you to every device."><input type="checkbox" id="storytoggle"> Focus mode</label><button class="navbtn mebtn" id="username" type="button"></button><a id="adminlink" class="navbtn" href="/admin" hidden>Admin</a><button class="navbtn" id="signout" type="button">Sign out</button></div>
-</nav></header>
+  <div class="navl"><button class="navbtn" id="liblink" type="button"><svg class="nic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h4v15H4zM10 4.5h4v15h-4zM15.6 5.6l3.8-1 3.1 13.9-3.8 1z"/></svg><span class="nlab">Library</span></button><button class="navbtn" id="homelink" type="button"><svg class="nic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.8v13.4c3.5-.3 6.5.2 8.5 1.8 2-1.6 5-2.1 8.5-1.8V4.8C17 4.5 14 5 12 6.5zM12 6.5V20"/></svg><span class="nlab">Book</span></button><button class="navbtn" id="listenlink" type="button" data-tip="Plays chapter after chapter with no tapping, even with your phone locked. Good for the car or the gym."><svg class="nic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3M4 15h3.5v5H5a1 1 0 0 1-1-1zM20 15h-3.5v5H19a1 1 0 0 0 1-1z"/></svg><span class="nlab">Listen</span></button><button class="navbtn" id="proglink" type="button"><svg class="nic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 20v-6M12 20V9M17 20V4"/></svg><span class="nlab">Progress</span></button><button class="navbtn" id="worldlink" type="button"><svg class="nic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/></svg><span class="nlab">World</span></button><button class="navbtn" id="guidelink" type="button" data-tip="How listening, the Audiobook, Focus mode and Ambience work, plus installing on your phone."><svg class="nic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.7M12 16.6v.4"/></svg><span class="nlab">Help</span></button><button class="navbtn mebtn" id="username" type="button"><svg class="nic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20c1-3.8 4-5.6 7.5-5.6s6.5 1.8 7.5 5.6"/></svg><span class="nlab" id="unm">Profile</span></button><button class="navbtn" id="setbtn" type="button" aria-haspopup="dialog" aria-controls="setsheet"><svg class="nic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.9 1.9M16.6 16.6l1.9 1.9M5.5 18.5l1.9-1.9M16.6 7.4l1.9-1.9"/></svg><span class="nlab">Settings</span></button><button class="navbtn cont" id="contlink" type="button" hidden></button></div>
+</nav>
+<div class="lchap" id="lchap" hidden>
+    <details class="fold" id="fold-chapters" open>
+      <summary><h3 id="trackname">Chapters</h3><span class="prog foldnote" id="chnote"></span></summary>
+      <div id="chapters"></div>
+    </details>
+</div>
+<div class="lbook" id="lbook" hidden></div></header>
 <div class="wrap">
   <main class="page" id="page" aria-live="polite"></main>
   <aside class="rail" aria-label="Status">
     <div class="card bookbar" id="bookbar" hidden></div>
-
+    <div class="card ctx" id="ctx" hidden></div>
     <div class="card" id="mockcard" hidden></div>
     <div id="railgame">
     <div class="card wherecard" id="wherecard" hidden></div>
-    <div class="card">
+    <div class="card statecard">
       <h3 id="statetitle">Project state</h3>
       <div id="meters"></div>
       <div class="prog" id="prog"></div>
       <div class="dots" id="dots"></div>
     </div>
-    <details class="card fold" id="fold-areas" open>
+    <details class="card fold" id="fold-areas">
       <summary><h3>Exam areas</h3></summary>
       <div id="domains"></div>
-      <p class="prog railnote">This chapter, then all chapters. Decisions and quizzes count.</p>
-    </details>
-    <details class="card fold" id="fold-chapters" open>
-      <summary><h3 id="trackname">Chapters</h3><span class="prog foldnote" id="chnote"></span></summary>
-      <div id="chapters"></div>
+      <p class="prog railnote">This chapter and the whole book. Decisions and quizzes count.</p>
     </details>
     <details class="card fold" id="fold-cast">
       <summary><h3>Cast</h3><span class="prog foldnote">tap to open</span></summary>
@@ -61,6 +64,13 @@ if(location.protocol==="https:"&&location.hostname!=="localhost"){var vs=documen
     <div class="card notescard" id="notescard" hidden></div>
   </aside>
 </div>
+<div class="sheetback" id="setback" hidden></div>
+<section class="sheet setsheet" id="setsheet" role="dialog" aria-modal="true" aria-labelledby="settitle" tabindex="-1" hidden>
+  <div class="whead"><h2 id="settitle">Settings</h2><button type="button" class="btn ghost small" id="setclose">Close</button></div>
+  <div class="setrow"><label class="chk storyt" for="storytoggle"><input type="checkbox" id="storytoggle"> <span><b>Focus mode</b><span class="prog">Hide scores, lessons at the end. Reads like a novel and you still make every decision. Follows you to every device.</span></span></label></div>
+  <div class="setrow"><label class="chk" for="ambtoggle"><input type="checkbox" id="ambtoggle"> <span><b>Ambience</b><span class="prog">Quiet background sound that matches each scene, like a busy office or a data center hum.</span></span></label><label class="setvol" for="ambvol"><span class="prog">Volume</span><input type="range" id="ambvol" min="0.05" max="1" step="0.05" class="ambvol"></label></div>
+  <div class="setlinks"><button type="button" class="setlink" id="setworld">World<span class="prog">The people, and the places they work</span></button><button type="button" class="setlink" id="sethelp">Help<span class="prog">Listening, the Audiobook, installing on your phone</span></button><a id="adminlink" class="setlink" href="/admin" hidden>Admin</a><button class="setlink" id="signout" type="button">Sign out</button></div>
+</section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div><!-- badge toasts (engine.js bdgToastNext) -->
 <footer class="sitefoot" id="sitefoot"><p>These courses are independent study stories. They aren't affiliated with or endorsed by the certifying bodies whose exams they cover.</p></footer>
 
@@ -81,6 +91,7 @@ if(location.protocol==="https:"&&location.hostname!=="localhost"){var vs=documen
 <script src="badges.js"></script><!-- badge and readiness rules (pure logic); each book's badges load from badges/<course>.js -->
 <script src="profile.js"></script>
 <script src="engine.js"></script>
+<script src="frame.js"></script><!-- the frame (UX step 3): phone tab dock, settings and chapter sheets, mini player, desktop zones -->
 <script src="qa.js"></script>
 </body>
 </html>

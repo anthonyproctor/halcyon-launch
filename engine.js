@@ -331,7 +331,7 @@ function refRender(){
     $("go").onclick=()=>{S.step=0;save();render()};return}
   if(S.step>=n)return refEnd();
   const i=S.step,sc=CH.scenes[i];$("page").innerHTML=sceneHTML(sc,i,n,S.picks[i],S);wireVideos();
-  if(S.picks[i]===undefined)$("page").querySelectorAll(".choice").forEach(b=>b.onclick=()=>{applyPick(S,sc,i,+b.dataset.j);save();render();const o=document.querySelector(".outcome");if(o){scrMine(700);o.scrollIntoView({behavior:"smooth",block:"start"})}});
+  if(S.picks[i]===undefined)$("page").querySelectorAll(".choice").forEach(b=>b.onclick=()=>{applyPick(S,sc,i,+b.dataset.j);save();render();const o=document.querySelector(".outcome");if(o&&$("page").contains(o)){scrMine(700);o.scrollIntoView({behavior:"smooth",block:"start"})}});
   else{$("next").textContent=i+1<n?"Next":"Finish the chapter";$("next").onclick=()=>{S.step=i+1;save();render();top()};$("redo").onclick=()=>{const p={...S.picks};delete p[i];const st=freshRef();Object.keys(p).map(Number).sort((a,b)=>a-b).forEach(k=>applyPick(st,CH.scenes[k],k,p[k]));st.step=i;st.rd=(S.rd||0)+1;if(S.doneAt)st.doneAt=S.doneAt;S=st;save();render();top()}}
 }
 function refEnd(){
@@ -367,7 +367,10 @@ function secOpen(p){const x=steps(CH)[p];if(!x)return false;if(["open","lesson",
   let f=CH.scenes.findIndex((_,i)=>S.picks[i]===undefined);if(f<0)f=CH.scenes.length; // first decision not yet answered
   return x.k==="scene"?x.i<=f:(f>=CH.scenes.length||p===S.pos)}
 function secDone(x){return x.k==="scene"?S.picks[x.i]!==undefined:x.k==="drill"?!!(S.drills&&S.drills[x.j]):x.k==="exercise"?!!S.ex:x.k==="quiz"?!!S.quiz:x.k==="labs"?labsDone(CH,S):false}
-function secListHTML(){return `<ol class="secs">${steps(CH).map((x,p)=>{const open=secOpen(p);return `<li><button type="button" class="sec${p===S.pos?" now":""}" data-sec="${p}" ${open?"":"disabled"}><span>${esc(secLabel(CH,x))}</span><span class="prog">${p===S.pos?"here":secDone(x)?"✓":open?"":"🔒"}</span></button></li>`}).join("")}</ol>`}
+/* the chapter header (UX step 3): one row in place of the phase strip, the step dots, Contents, Where am I and Story so far */
+function chHeadHTML(st){const n=Math.min(S.pos,st.length-1)+1,lab=recapCh()?"Where am I, story so far and contents":"Contents";
+  return `<div class="chhead" id="chhead"><p class="chtitle"><span class="chn">Ch ${CH.num}</span> <span class="cht">${CH.title}</span></p><button type="button" class="chsheetbtn" id="chsheetbtn" aria-haspopup="dialog" aria-label="Page ${n} of ${st.length}. ${lab}"><span class="chpos">${n} of ${st.length}</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><button type="button" class="chlisten" id="chlisten" hidden><svg class="nic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Listen</button>${bmBtnHTML("bmbtn",false,"Bookmark this page")}</div>`}
+function secListHTML(){return `<ol class="secs">${steps(CH).map((x,p)=>{const open=secOpen(p);return `<li><button type="button" class="sec${p===S.pos?" now":""}" data-sec="${p}" ${open?"":"disabled"}><span>${esc(secLabel(CH,x))}</span><span class="prog">${p===S.pos?"here":secDone(x)?"✓":open?"":`<svg class="nic lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="sr">locked</span>`}</span></button></li>`}).join("")}</ol>`}
 /* quiz Check with blanks: name them, mark each one, and take the reader to the first. "Check anyway" still scores it as is. */
 function quizBlank(f,blank,anyway){const items=[...f.querySelectorAll("fieldset.qitem")];
   items.forEach(x=>{x.classList.remove("qblank");const n=x.querySelector(".qblanknote");if(n)n.remove()});
@@ -379,12 +382,8 @@ function quizBlank(f,blank,anyway){const items=[...f.querySelectorAll("fieldset.
 function quizScoreShow(){const c=$("qscore");if(!c)return top();scrMine(150);c.scrollIntoView({block:"center"});c.focus({preventScroll:true})}
 function fullRender(){
   const st=steps(CH),cur=st[Math.min(S.pos,st.length-1)];
-  const phase=k=>({open:"Story",lesson:"Lesson",scene:"Decisions",drill:"Decisions",exercise:"Decisions",labs:"Decisions",quiz:"Quiz",end:"Debrief"})[k];
-  const curPhase=STORY()?({open:"Story",scene:"Story",end:"Story",lesson:MENTOR()+"'s notes",drill:MENTOR()+"'s notes",exercise:MENTOR()+"'s notes",labs:MENTOR()+"'s notes",quiz:MENTOR()+"'s notes"})[cur.k]:phase(cur.k);const PH=STORY()?["Story",MENTOR()+"'s notes"]:["Story","Lesson","Decisions","Quiz","Debrief"];
-  const phOf=k=>STORY()?({open:"Story",scene:"Story",end:"Story"}[k]||MENTOR()+"'s notes"):phase(k);const phStart=ph=>{const a=st.map((x,p)=>p).filter(p=>phOf(st[p].k)===ph&&secOpen(p));return a.length?(a.includes(S.pos)?S.pos:a.filter(p=>p<=S.max).pop()??a[0]):-1};
-  const chmap=`<ol class="chmap" aria-label="Chapter steps">${PH.map((p,i)=>{const idx=PH.indexOf(curPhase),to=phStart(p);return `<li class="${p===curPhase?"now":i<idx?"done":""}"><button type="button" class="phbtn" data-ph="${to}" ${to<0?"disabled":""}>${p}</button></li>`}).join("")}</ol>`;
-  const nav=chmap+`<div class="stepnav">${st.map((x,i)=>`<button type="button" class="sdot ${i===S.pos?"now":""} ${i<=S.max?"seen":""}" data-p="${i}" title="${esc(secLabel(CH,x))}" aria-label="${esc(secLabel(CH,x))}" ${secOpen(i)?"":"disabled"}></button>`).join("")}</div><div class="chtools"><details class="contents"><summary>Contents · ${esc(secLabel(CH,cur))}</summary>${secListHTML()}</details>${recapCh()?`<button type="button" class="btn ghost small wherebtn" id="wherebtn" aria-haspopup="dialog">Where am I?</button><button type="button" class="btn ghost small wherebtn" id="storybtn" aria-haspopup="dialog">Story so far</button>`:""}${bmBtnHTML("bmbtn",false,"Bookmark this page")}</div>`;
-  let h=nav+`<div id="stepstart"></div>`+recapCatchHTML()+recapBackHTML()+recapNotesHTML(); // #stepstart: where a page turn lands (turnTo)
+  const nav=`<div id="stepstart"></div>`+chHeadHTML(st); // one row: the chapter, where you are in it, and the sheet with Where am I, Story so far and Contents (UX step 3)
+  let h=nav+recapCatchHTML()+recapBackHTML()+recapNotesHTML(); // #stepstart: where a page turn lands (turnTo)
   if(cur.k==="open"){
     h+=recapCardHTML()+chapterArt()+`<div class="kicker">${esc(CH.part)} · Chapter ${CH.num} · ${esc(CH.weeks)}</div><h1>${CH.title}</h1>${STORY()?"":`<div class="tags mb3">${(CH.tasks||[]).map(t=>`<span class="tag dom">${t} ${TASKNAMES[t]||""}</span>`).join("")}</div>`}${paras(CH.opening.map(p=>p))}${episodeCard(CH)}<div class="bar"><button class="btn" id="fnext" type="button">${STORY()?"Continue the story":"Next: the lesson"}</button></div>`;
   }else if(cur.k==="lesson"){
@@ -415,11 +414,10 @@ function fullRender(){
      ${episodeCard(CH)}<div class="bar">${STORY()&&S.pos<steps(CH).length-1?`<button class="btn ghost" id="fnext" type="button">${MENTOR()}'s notes (optional)</button>`:""}${nxt?`<button class="btn" id="nextch" type="button">Chapter ${nxt.num}: ${nxt.title}</button>`:`${COURSE.final?`<button class="btn" id="tofinal" type="button">Take the final assessment</button>`:""}${hasMock()?`<button class="btn${COURSE.final?" ghost":""}" id="tomock" type="button">Take the practice exam</button>`:""}`}<button class="btn ghost" id="replay" type="button">Replay chapter ${CH.num}</button></div>`;
   }
   $("page").innerHTML=h;wireVideos();if(cur.k==="labs")labsMount();recapWire();bmWireChapter();
-  $("page").querySelectorAll(".sdot[data-p]").forEach(b=>b.onclick=()=>fullGo(+b.dataset.p));
-  $("page").querySelectorAll("[data-ph]").forEach(b=>b.onclick=()=>{const p=+b.dataset.ph;if(p>=0&&p!==S.pos)fullGo(p)});
+  {const cb=$("chsheetbtn");if(cb)cb.onclick=()=>whereOpen(cb,recapCh()?"where":"contents")}
   const nx=$("fnext");if(nx)nx.onclick=()=>fullGo(S.pos+1);
   if(cur.k==="scene"){const i=cur.i,sc=CH.scenes[i];
-    if(S.picks[i]===undefined)$("page").querySelectorAll(".choice").forEach(b=>b.onclick=()=>{applyPick(S,sc,i,+b.dataset.j);save();render();const o=document.querySelector(".outcome");if(o){scrMine(700);o.scrollIntoView({behavior:"smooth",block:"start"})}});
+    if(S.picks[i]===undefined)$("page").querySelectorAll(".choice").forEach(b=>b.onclick=()=>{applyPick(S,sc,i,+b.dataset.j);save();render();const o=document.querySelector(".outcome");if(o&&$("page").contains(o)){scrMine(700);o.scrollIntoView({behavior:"smooth",block:"start"})}});
     else{$("next").onclick=()=>fullGo(S.pos+1);$("redo").onclick=()=>{const p={...S.picks};delete p[i];const keep={pos:S.pos,max:S.max,drills:S.drills,ex:S.ex,quiz:S.quiz,labs:S.labs,lx:S.lx,rd:(S.rd||0)+1};if(S.doneAt)keep.doneAt=S.doneAt;const st=freshFull();Object.keys(p).map(Number).sort((a,b)=>a-b).forEach(k=>applyPick(st,CH.scenes[k],k,p[k]));Object.assign(st,keep);if(st.quiz)st.quiz.v.forEach((v,qi)=>{const x=CH.quiz[qi];st.dom[x.domain][1]+=3;if(v===x.a)st.dom[x.domain][0]+=3});S=st;save();render();turnTo()}}}
   if(cur.k==="drill"){const d=CH.drills[cur.j];const f=$("drillform");if(f)f.onsubmit=e=>{e.preventDefault();const vals=d.fields.map((_,fi)=>$("df"+fi).value.replace(/[$,%\s]/g,""));const ok=d.fields.map((fl,fi)=>{const v=parseFloat(vals[fi]);return !isNaN(v)&&Math.abs(v-fl.answer)<=(fl.tol??0.01)});S.drills[cur.j]={vals,ok};save();render()};const r=$("dretry");if(r)r.onclick=()=>{delete S.drills[cur.j];save();render()}}
   if(cur.k==="exercise"){const e=CH.exercise;const f=$("exform");if(f)f.onsubmit=ev=>{ev.preventDefault();const v=e.items.map((_,ii)=>{const x=$("ex"+ii).value;return x===""?-1:+x});S.ex={v,right:v.filter((x,ii)=>x===e.items[ii].answer).length};save();render()};const r=$("exretry");if(r)r.onclick=()=>{S.ex=null;save();render()}}
@@ -533,33 +531,42 @@ function recapWire(){const t=$("rctoggle");if(t)t.onclick=()=>recapCardSet(t.get
 function recapRail(){const el=$("wherecard");if(!el)return;const RC=recapCh();el.hidden=!RC;if(!RC){el.innerHTML="";return}
   el.innerHTML=`<button type="button" class="btn ghost small" id="railwhere" aria-haspopup="dialog">Where am I?</button><p class="prog whereline">${esc(RC.here(CH.num,recapPid(),...recapArgs()))}</p>`;
   $("railwhere").onclick=()=>whereOpen($("railwhere"))}
-/* the "Where am I?" panel: a modal sheet over the page (a side panel on desktop, a bottom sheet on a phone) */
-function whereOpen(from,mode){const RC=recapCh();if(!RC)return;whereClose(false);const n=CH.num,pid=recapPid(),A=recapArgs(),x=RC.recap(n,pid,...A);if(!x)return;
-  const story=mode==="story",dup=!story&&pid==="open"&&!!$("recapcard")&&JSON.stringify(x.full)===JSON.stringify(RC.previously(n,...A));
+/* the chapter sheet (UX step 3): one modal sheet over the page with three tabs, Where am I?, Story so far and Contents
+   (a side panel on desktop, a bottom sheet on a phone). A course without recaps gets Contents alone. */
+function whereBody(mode,RC,x,pid,A){const n=CH.num;
+  if(mode==="contents"){const L=steps(CH);return `<p class="where" id="wherehere">${esc(secLabel(CH,L[Math.min(S.pos,L.length-1)]))} · page ${Math.min(S.pos,L.length-1)+1} of ${L.length}</p>${secListHTML()}`}
+  if(mode==="story")return `<p class="where" id="wherehere">${esc(x.here)}</p><div class="wshort wstory" id="wstory">${recapP(x.full.length?x.full:x.short)}</div>`;
+  const dup=pid==="open"&&!!$("recapcard")&&JSON.stringify(x.full)===JSON.stringify(RC.previously(n,...A));
   const byId={};castList().forEach(c=>byId[c.id]=c);
   const who=x.who.map(o=>`<li>${avatar(byId[o.id]||{id:o.id,name:o.name},40)}<span><b>${esc(o.name)}</b><span class="wwl">${esc(o.line)}</span></span></li>`).join("");
-  const back=document.createElement("div");back.className="wback";back.id="wback";back.onclick=()=>whereClose(true);
-  const el=document.createElement("section");el.className="wpanel";el.id="wpanel";el.dataset.pid=pid;el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-labelledby","wtitle");el.tabIndex=-1;
-  if(story)el.dataset.mode="story";
-  el.innerHTML=story?`<div class="whead"><h2 id="wtitle" tabindex="-1">Story so far</h2><button type="button" class="btn ghost small" id="wclose">Close</button></div>
-    <p class="where" id="wherehere">${esc(x.here)}</p><div class="wshort wstory" id="wstory">${recapP(x.full.length?x.full:x.short)}</div>`
-    :`<div class="whead"><h2 id="wtitle" tabindex="-1">Where am I?</h2><button type="button" class="btn ghost small" id="wclose">Close</button></div>
-    <p class="where" id="wherehere">${esc(x.here)}</p>
+  return `<p class="where" id="wherehere">${esc(x.here)}</p>
     <h3 class="wsub">The story so far</h3><div class="wshort" id="wshort">${recapP(x.short)}</div>
     ${dup?`<button type="button" class="linkbtn wmore" id="wcard">Read the full recap at the top of this page</button>`
       :x.full.length?`<button type="button" class="linkbtn wmore" id="wmore" aria-expanded="false" aria-controls="wfull">More</button><div class="wfull" id="wfull" hidden>${recapP(x.full)}</div>`:""}
-    ${who?`<h3 class="wsub">Who's in this scene</h3><ul class="wwho" id="wwho">${who}</ul>`:""}`;
+    ${who?`<h3 class="wsub">Who's in this scene</h3><ul class="wwho" id="wwho">${who}</ul>`:""}`}
+function whereOpen(from,mode){if(!CH||TRACK!=="full")return;const RC=recapCh();const ret=from&&from.id||RECAP.ret||null;whereClose(false);
+  const n=CH.num,pid=RC?recapPid():null,A=RC?recapArgs():null,x=RC?RC.recap(n,pid,...A):null;mode=mode||"where";if(!x)mode="contents";
+  const TABS=[...(x?[["where","Where am I?"],["story","Story so far"]]:[]),["contents","Contents"]],title=TABS.find(t=>t[0]===mode)[1];
+  const back=document.createElement("div");back.className="wback";back.id="wback";back.onclick=()=>whereClose(true);
+  const el=document.createElement("section");el.className="wpanel";el.id="wpanel";if(pid)el.dataset.pid=pid;el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-labelledby","wtitle");el.tabIndex=-1;
+  el.dataset.mode=mode;
+  el.innerHTML=`<div class="whead"><h2 id="wtitle" tabindex="-1">${title}</h2><button type="button" class="btn ghost small" id="wclose">Close</button></div>
+    ${TABS.length>1?`<div class="wtabs" role="tablist" aria-label="Chapter ${n}">${TABS.map(([k,l])=>`<button type="button" role="tab" class="wtab" id="wtab-${k}" data-wtab="${k}" aria-selected="${k===mode}" aria-controls="wbody" tabindex="${k===mode?0:-1}">${l}</button>`).join("")}</div>`:""}
+    <div class="wbody" id="wbody" role="tabpanel"${TABS.length>1?` aria-labelledby="wtab-${mode}"`:""}>${whereBody(mode,RC,x,pid,A)}</div>`;
   RECAP.inert=[...document.body.children].filter(e=>!e.inert&&!/^(SCRIPT|STYLE|LINK)$/.test(e.tagName));RECAP.inert.forEach(e=>e.inert=true);
-  document.body.append(back,el);RECAP.open=true;RECAP.at=n+":"+S.pos;RECAP.ret=from&&from.id||null;
+  document.body.append(back,el);RECAP.open=true;RECAP.at=n+":"+S.pos;RECAP.ret=ret;
   $("wclose").onclick=()=>whereClose(true);
+  el.querySelectorAll("[data-wtab]").forEach((b,i,all)=>{b.onclick=()=>{if(b.dataset.wtab===mode)return;whereOpen(null,b.dataset.wtab);const t=$("wtab-"+b.dataset.wtab);if(t)t.focus()};
+    b.onkeydown=e=>{const d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(!d)return;e.preventDefault();all[(i+d+all.length)%all.length].click()}}); // arrow keys move between tabs
+  el.querySelectorAll(".secs [data-sec]").forEach(b=>b.onclick=()=>{const p=+b.dataset.sec;whereClose(false);if(p!==S.pos)fullGo(p);const c=$("chsheetbtn");if(c)c.focus({preventScroll:true})});
   const m=$("wmore");if(m)m.onclick=()=>{const f=$("wfull"),on=f.hidden;f.hidden=!on;m.setAttribute("aria-expanded",String(on));m.textContent=on?"Less":"More"};
   const cd=$("wcard");if(cd)cd.onclick=()=>{whereClose(false);recapCardSet(true,true)};
-  el.addEventListener("keydown",e=>{if(e.key==="Tab"){const f=[...el.querySelectorAll("button:not([hidden]),a[href]")].filter(b=>b.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];
+  el.addEventListener("keydown",e=>{if(e.key==="Tab"){const f=[...el.querySelectorAll("button:not([hidden]):not([tabindex='-1']),a[href]")].filter(b=>b.offsetParent!==null&&!b.disabled);if(!f.length)return;const a=f[0],z=f[f.length-1];
       if(e.shiftKey&&(document.activeElement===a||document.activeElement===$("wtitle"))){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
   $("wtitle").focus()}
 function whereClose(restore){const p=$("wpanel"),b=$("wback");if(!p&&!b)return;if(p)p.remove();if(b)b.remove();RECAP.open=false;
   (RECAP.inert||[]).forEach(e=>e.inert=false);RECAP.inert=null;
-  const r=RECAP.ret;RECAP.ret=null;if(restore){const t=(r&&$(r))||$("wherebtn")||$("railwhere");if(t)t.focus()}}
+  const r=RECAP.ret;RECAP.ret=null;if(restore){const t=(r&&$(r))||$("chsheetbtn")||$("railwhere");if(t)t.focus()}}
 /* a redraw for another page (or leaving the chapter) closes the panel, so it never describes a page the reader has left */
 function whereSync(){if(RECAP.open&&(TRACK!=="full"||!CH||RECAP.at!==CH.num+":"+S.pos))whereClose(false)}
 addEventListener("hashchange",()=>whereClose(false));
@@ -579,7 +586,7 @@ function labUnqueue(n){const q=lget().labq||[];if(q.includes(n))lput({labq:q.fil
 function openLabs(n){openChapter("full",n);const p=steps(CH).findIndex(x=>x.k==="labs");if(p>=0)fullGo(p)}
 function labWaitHTML(){const W=labsWaiting();if(!W.length)return "";return `<div class="nextstep labwait"><span class="prog">🧪 Labs waiting</span><p>Hands-on labs from chapters you listened to. They need a screen and a few taps, so they wait here until you're ready.</p>${W.map(c=>{const n=labsOf(c).length;return `<button class="btn small" type="button" data-labs="${c.num}">Ch ${c.num} · ${esc(c.title)} · ${n} lab${n>1?"s":""}</button>`}).join("")}</div>`}
 function wireLabWait(){$("page").querySelectorAll("[data-labs]").forEach(b=>b.onclick=()=>openLabs(+b.dataset.labs))}
-function labMention(c){const n=labsOf(c).length;if(!n)return "";const L=`${n} lab${n>1?"s":""}`;return `<p class="prog blab">🧪 ${labsDone(c,load("full",c.num))?L+", done":(lget().labq||[]).includes(c.num)?L+" waiting in Labs. Not read aloud.":`${L} to try yourself. Not read aloud; ${n>1?"they wait":"it waits"} in Labs.`}</p>`}
+function labMention(c){const n=labsOf(c).length;if(!n)return "";const L=`${n} lab${n>1?"s":""}`;return `<p class="prog blab">${labsDone(c,load("full",c.num))?L+", done":(lget().labq||[]).includes(c.num)?L+" waiting in Labs. Not read aloud.":`${L} to try yourself. Not read aloud; ${n>1?"they wait":"it waits"} in Labs.`}</p>`}
 
 /* ===== mock exam =====
    Forms: a course can carry more than one full practice exam. A mock part belongs to form n when it has form:n, or when its part name
@@ -1233,7 +1240,7 @@ function bmControl(btn,row,here){if(!btn||!row)return;let undo=null,pin=null; //
 function bmChapterHere(){if(TRACK!=="full"||!CH||!S)return null;const st=steps(CH),x=st[Math.min(S.pos,st.length-1)];if(!x)return null;const p=bmPid(x);
   const title=x.k==="lesson"?`${LESSON()}: ${CH.lesson&&CH.lesson.title||""}`:x.k==="labs"?"Labs":secLabel(CH,x);
   return {id:`full:${CH.num}:${p}`,co:COURSE.id,tr:"full",n:CH.num,p,x:bmClip(title,90),ct:bmClip(CH.title,60)}}
-function bmWireChapter(){const tools=$("page").querySelector(".chtools"),btn=$("bmbtn");if(!tools||!btn)return;
+function bmWireChapter(){const tools=$("page").querySelector(".chhead"),btn=$("bmbtn");if(!tools||!btn)return;
   const row=document.createElement("div");row.className="bmrow";row.id="bmrow";row.hidden=true;tools.after(row);bmControl(btn,row,bmChapterHere)}
 /* the Audiobook follow-along: the paragraph being read (or the saved spot when nothing plays), at the paragraph's start time */
 function bfPara(){if(!BF.box)return null;const w=BF.words[Math.max(0,BF.cur)];return (w&&w.closest(".bfp"))||BF.box.querySelector(".bfp")}
@@ -1261,7 +1268,7 @@ function bmItemHTML(b,k){const w=bmWhere(b),d=new Date(b.c||Date.now()).toLocale
   return `<li class="bmitem" data-id="${esc(b.id)}" data-co="${esc(b.co)}"><div class="bmtop"><button type="button" class="linkbtn bmjump" data-bm="jump" id="bmj${k}">${esc(bmTitle(b))}</button><span class="prog">${w?esc(w)+" · ":""}${esc(d)}</span></div>
    <label class="sr" for="bmn${k}">Note for ${esc(b.x)}</label><input type="text" class="bminput" id="bmn${k}" data-bm="note" maxlength="${BM_NOTE}" placeholder="Add a note" value="${esc(b.note||"")}" autocomplete="off">
    <div class="bmacts"><label class="chk prog"><input type="checkbox" data-bm="rev" aria-describedby="bmj${k}" ${b.r?"checked":""}> Review in my study plan</label><button type="button" class="linkbtn bmdel" data-bm="del" aria-label="Delete bookmark: ${esc(b.x)}">Delete</button></div></li>`}
-function bmListHTML(){const G=bmGroups();if(!G.length)return `<div class="story"><p>No bookmarks yet. On any chapter page, tap the bookmark at the end of the Contents row. In the Audiobook, tap the one above the text to save the spot you're hearing.</p></div>`;let k=0;
+function bmListHTML(){const G=bmGroups();if(!G.length)return `<div class="story"><p>No bookmarks yet. On any chapter page, tap the bookmark at the top of the page. In the Audiobook, tap the one above the text to save the spot you're hearing.</p></div>`;let k=0;
   return G.map(({c,L})=>{const by=new Map();L.forEach(b=>{if(!by.has(b.n))by.set(b.n,[]);by.get(b.n).push(b)});
     return `<section class="bmbook"><h2>${esc(c.full_title||c.title)}${c.full_title&&c.title?` <span class="prog">${esc(c.title)}</span>`:""}</h2>${[...by].map(([n,l])=>`<h3 class="bmch">Chapter ${n}${l[0].ct?": "+esc(l[0].ct):""}</h3><ul class="bmlist">${l.map(b=>bmItemHTML(b,k++)).join("")}</ul>`).join("")}</section>`}).join("")}
 function bmExport(kind){const G=bmGroups();if(!G.length)return;const md=kind==="md",day=new Date(),L=[];const q=v=>md?String(v).replace(/[\\`*_[\]#<>|]/g,"\\$&").replace(/^([-+]|\d+\.)(\s)/,"\\$1$2"):String(v);
@@ -1490,7 +1497,7 @@ const ME_SERVER=()=>ONLINE&&!TESTP;
 function meLocal(){const m=store.get("me",null);return m&&typeof m==="object"?m:{}}
 function meName(){return (ME_SERVER()?(ME.srv&&ME.srv.name):meLocal().name)||USERNAME||""}
 function meAvatar(){const a=ME_SERVER()?(ME.srv&&ME.srv.avatar):meLocal().avatar;return a&&typeof a==="object"&&(a.kind==="card"||a.kind==="cast")&&courseById(a.course)?a:null}
-function meNav(){const b=$("username");if(b)b.textContent=meName()||"Profile"}
+function meNav(){const b=$("unm"),n=meName();if(b)b.textContent=n||"Profile";const u=$("username");if(u)u.toggleAttribute("data-named",!!n)} // the dock shows "Profile" under the icon; the name stays the button's text (frame.js, UX step 3)
 // the same rule as lib/me.js cleanName: control characters out, invisible format characters dropped, spaces folded, 1 to 60 characters
 function meCleanName(v){const n=String(v||"").replace(/[\p{Cc}\p{Zl}\p{Zp}]/gu," ").replace(/\p{Cf}/gu,"").replace(/\s+/g," ").trim();
   if(!n)return {error:"Type a name."};if([...n].length>60)return {error:"Keep it to 60 characters or fewer."};return {name:n}}
@@ -1595,7 +1602,7 @@ async function renderMe(){setTimeout(ambSync,0);TRACK="me";CH=null;$("railgame")
    <div class="metxt"><div class="kicker">Profile</div>
     ${ME.edit?`<form class="meform" id="meform" novalidate><label for="mename">Your name</label><div class="merow"><input id="mename" maxlength="60" autocomplete="name" value="${esc(name)}" aria-describedby="menote meerr"><button class="btn small" type="submit">Save</button><button class="btn small ghost" type="button" id="mecancel">Cancel</button></div>
       <p class="meerr" id="meerr" role="alert">${esc(ME.err)}</p><p class="medim" id="menote">It goes on every ID card here${ME_SERVER()?" and on your account":""}.</p></form>`
-     :`<h1 class="mename">${esc(name||"Your profile")}</h1><div class="meacts"><button class="btn small ghost" type="button" id="meedit">${name?"Edit name":"Add your name"}</button><button class="btn small ghost" type="button" id="mepickbtn" aria-expanded="${ME.pick}" aria-controls="mepick">Change picture</button></div>`}
+     :`<h1 class="mename">${esc(name||"Your profile")}</h1><div class="meacts"><button class="btn small ghost" type="button" id="meedit">${name?"Edit name":"Add your name"}</button><button class="btn small ghost" type="button" id="mepickbtn" aria-expanded="${ME.pick}" aria-controls="mepick">Change picture</button><button class="btn small ghost" type="button" id="mesettings" aria-haspopup="dialog" aria-controls="setsheet">Settings</button></div>`}
     <p class="mepriv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Only you and the site admin can see this page.</p></div></div>
    ${ME.pick?mePickHTML(books,name,av):""}
    ${meStatsHTML(books)}
@@ -1687,7 +1694,8 @@ function narPageId(){
   return[null,null];
 }
 const norm=w=>w.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"");
-function wrapWords(sel){const all=[...$("page").querySelectorAll(sel)],els=all.filter(e=>!all.some(o=>o!==e&&o.contains(e)));const words=[]; // outermost only: a prop body's <p>s are wrapped once
+function readAll(sel){const c=$("ctx");return [...$("page").querySelectorAll(sel),...(c&&!c.hidden?c.querySelectorAll(sel):[])]} // the page, then the side panel
+function wrapWords(sel){const all=readAll(sel),els=all.filter(e=>!all.some(o=>o!==e&&o.contains(e)));const words=[]; // outermost only: a prop body's <p>s are wrapped once
   els.forEach(el=>{const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
     nodes.forEach(nd=>{if(!nd.nodeValue.trim())return;const frag=document.createDocumentFragment();nd.nodeValue.split(/(\s+)/).forEach(part=>{if(!part)return;if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(part));return}const sp=document.createElement("span");sp.className="w";sp.textContent=part;frag.appendChild(sp);words.push(sp)});nd.parentNode.replaceChild(frag,nd)})});
   return words}
@@ -1696,7 +1704,7 @@ function wrapWords(sel){const all=[...$("page").querySelectorAll(sel)],els=all.f
 // by one, which the old greedy look-ahead did. Then a run of unmapped narrated words that sits across from a run of unmapped page
 // words (a number read as words, a respelled name) is spread over those page words in order.
 // Prop headers on this page, as word lists: what the narration says before each prop it shows (propSay)
-function propHeaders(){return [...$("page").querySelectorAll(".prop[data-say]")].map(e=>e.dataset.say.split(/\s+/).map(norm).filter(Boolean)).filter(h=>h.length)}
+function propHeaders(){return readAll(".prop[data-say]").map(e=>e.dataset.say.split(/\s+/).map(norm).filter(Boolean)).filter(h=>h.length)}
 // A narration's unmatched words, not counting a run of unmatched words that reads a header of a prop on this page: the header is
 // spoken but only partly shown ("A text from" over Maisie's bubble), so it says nothing that isn't on the screen.
 function narMiss(tw,map,hdr){const un=new Set(map.un||[]);let miss=un.size;if(!miss||!hdr.length)return miss;const a=tw.map(([t])=>norm(t));
@@ -1730,8 +1738,21 @@ function narFree(e){if(e&&e.target&&e.target.closest&&e.target.closest("#narbar"
 addEventListener("wheel",narFree,{passive:true});addEventListener("touchmove",narFree,{passive:true});
 addEventListener("keydown",e=>{if(["PageUp","PageDown","ArrowUp","ArrowDown","Home","End"].includes(e.key))narFree()});
 addEventListener("mousedown",e=>{if(e.clientX>=document.documentElement.clientWidth)narFree()});
-function narUI(){const b=$("narbar");if(!b)return;const has=NAR.page==="car"||NAR.page==="book"||!!(NAR.key&&NAR.timings[NAR.key]&&NAR.page&&NAR.timings[NAR.key][NAR.page]);b.hidden=!has;document.body.classList.toggle("withbar",has);if(!has)return;const gh=$("gohf");if(gh)gh.hidden=TRACK==="book"; // no "Audiobook" button while already on the Audiobook page
-  $("narplay").textContent=NAR.audio.paused?"▶ Listen":"❚❚ Pause";b.classList.toggle("book",NAR.page==="book");$("narlabel").textContent=NAR.page==="book"?`Ch ${NAR.book.n} · ${NAR.bsec?pidLabel(NAR.bsec,NAR.book.n):(NAR.book.ed==="story"?"Story only":"Story + lessons")}`:NAR.page==="car"?"Car mode · whole chapter":({open:"Opening",lesson:LESSON(),end:"Chapter ending"}[NAR.page.replace(/_(alt|fixed|v\d+)$/,"")]||(NAR.page[0]==="s"?"Decision":"Outcome"));}
+/* the mini player (UX step 3): a 56px row with play, the title and a thin progress line. It stays a small Listen button until
+   Listen is tapped or audio plays this session. Tapping the row opens the full player sheet; the Audiobook page shows the full player inline. */
+function narInline(){return TRACK==="book"&&NAR.page==="book"}
+function narTitle(){const t=$("nartitle");if(!t)return;const tx=h=>{const d=document.createElement("div");d.innerHTML=h;return d.textContent};let x="";
+  if(NAR.page==="book"&&NAR.book){const c=TRACKS.full.list().find(c=>c.num===NAR.book.n);x=c?`Ch ${c.num} · ${tx(c.title)}`:`Chapter ${NAR.book.n}`}else if(CH)x=`Ch ${CH.num} · ${tx(CH.title)}`;
+  if(t.textContent!==x)t.textContent=x;const h=$("narsheett");if(h&&h.textContent!==x)h.textContent=x}
+function narSlot(){const b=$("narbar"),p=$("narplay");if(!b||!p)return;const big=b.classList.contains("open")||narInline();b.classList.toggle("inline",narInline());
+  if(big&&p.parentNode!==$("narslot"))$("narslot").appendChild(p);else if(!big&&p.parentNode!==$("narmini"))$("narmini").insertBefore(p,$("narexp"))}
+function narSheet(on,focus){const b=$("narbar");if(!b)return;on=!!on&&!b.hidden&&!narInline();const was=b.classList.contains("open");b.classList.toggle("open",on);document.body.classList.toggle("narsheet",on);
+  const x=$("narexp");if(x)x.setAttribute("aria-expanded",String(on));let sc=$("narscrim");
+  if(on&&!sc){sc=document.createElement("div");sc.id="narscrim";sc.className="narscrim";sc.onclick=()=>narSheet(false,true);document.body.insertBefore(sc,b)}else if(!on&&sc)sc.remove();
+  narSlot();if(on&&!was&&focus)$("narplay").focus();else if(!on&&was&&focus&&x)x.focus()}
+function narUI(){const b=$("narbar");if(!b)return;const has=NAR.page==="car"||NAR.page==="book"||!!(NAR.key&&NAR.timings[NAR.key]&&NAR.page&&NAR.timings[NAR.key][NAR.page]);b.hidden=!has;document.body.classList.toggle("withbar",has);if(!has){narSheet(false);const cl=$("chlisten");if(cl&&!(NAR.key&&!NAR.timings[NAR.key]))cl.hidden=true;return} /* while the page's timings load, the header's Listen stays as it was: no flicker */
+  if(NAR.page==="book"||!NAR.audio.paused)NAR.seen=true;b.classList.toggle("dormant",!NAR.seen);{const cl=$("chlisten");if(cl){cl.hidden=!!NAR.seen;cl.onclick=()=>$("narplay").click()}} /* before Listen, the chapter header carries it */document.body.classList.toggle("withmini",!!NAR.seen);narSlot();const gh=$("gohf");if(gh)gh.hidden=TRACK==="book"; // no "Audiobook" button while already on the Audiobook page
+  $("narplay").textContent=NAR.audio.paused?"▶ Listen":"❚❚ Pause";b.classList.toggle("book",NAR.page==="book");$("narlabel").textContent=NAR.page==="book"?`Ch ${NAR.book.n} · ${NAR.bsec?pidLabel(NAR.bsec,NAR.book.n):(NAR.book.ed==="story"?"Story only":"Story + lessons")}`:NAR.page==="car"?"Car mode · whole chapter":({open:"Opening",lesson:LESSON(),end:"Chapter ending"}[NAR.page.replace(/_(alt|fixed|v\d+)$/,"")]||(NAR.page[0]==="s"?"Decision":"Outcome"));narTitle();}
 async function narAttach(){
   if(NAR.page==="book"&&!NAR.audio.paused){narUI();return}
   const key0=narKey();
@@ -1801,10 +1822,14 @@ function sleepInit(){const b=$("narsleep"),menu=$("narsleepmenu");if(!b||!menu)r
   setInterval(sleepTick,250);sleepUI();
   window.__sleep={set:(mode,ms,fadeMs)=>{if(fadeMs!=null)SLEEP.fadeMs=+fadeMs;sleepSet(mode,ms)},state:()=>({mode:SLEEP.mode,left:SLEEP.end?SLEEP.end-Date.now():null,fading:!!SLEEP.fade,fadeMs:SLEEP.fadeMs})}} // for the tests: a timer in milliseconds and a short fade
 function narInit(){
-  const bar=document.createElement("div");bar.id="narbar";bar.hidden=true;bar.innerHTML=`<button class="btn small" id="narfollow" type="button" hidden>↓ Follow the reading</button><div class="narseekrow"><span class="prog nartime" id="narcur">0:00</span><div class="narseekwrap"><div class="narticks" id="narticks" aria-label="Scenes"></div><span class="narbubble" id="narbubble" hidden></span><input type="range" id="narseek" min="0" max="1000" value="0" step="1" aria-label="Seek"></div><span class="prog nartime" id="nardur">0:00</span><span id="narprog" hidden></span></div><div class="narrow"><button class="btn small ghost" id="narprev" type="button" aria-label="Previous section" data-tip="Previous scene in the Audiobook, or previous page while reading.">⏮</button><button class="btn small ghost" id="narback" type="button" aria-label="Back 10 seconds" data-tip="Jump back 10 seconds for a quick refresher.">⟲ 10</button><button class="btn" id="narplay" type="button">▶ Listen</button><button class="btn small ghost" id="narfwd" type="button" aria-label="Forward 30 seconds" data-tip="Skip ahead 30 seconds.">30 ⟳</button><button class="btn small ghost" id="narnext" type="button" aria-label="Next section" data-tip="Next scene in the Audiobook, or next page while reading.">⏭</button><span class="slwrap"><button class="btn small ghost" id="narsleep" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="narsleepmenu" aria-label="Sleep timer, off" title="Sleep timer"><span class="slm" aria-hidden="true">☾</span><span class="slt" id="narsleept" aria-hidden="true"></span></button><div class="slmenu" id="narsleepmenu" role="menu" aria-label="Sleep timer" hidden><p class="slhead" aria-hidden="true">Sleep timer</p>${SLEEP_OPTS.map(([v,l])=>`<button type="button" role="menuitemradio" aria-checked="${v==="off"?"true":"false"}" data-sl="${v}">${l}</button>`).join("")}</div></span><span class="prog" id="narlabel"></span><label class="prog" for="narrate" data-tip="Reading speed. Your choice is remembered.">Speed <select id="narrate">${[0.8,0.9,1,1.1,1.25,1.5].map(r=>`<option value="${r}" ${r==NAR.rate?"selected":""}>${r}x</option>`).join("")}</select></label><label class="chk prog" for="narauto" data-tip="When a page finishes reading, turn to the next page by itself. Decisions still wait for you to choose."><input type="checkbox" id="narauto" ${NAR.auto?"checked":""}> Keep going</label><button class="btn small ghost" id="gohf" type="button" data-tip="Switch to the audiobook. It starts at the part you're reading and plays straight through, chapter after chapter.">🎧 Audiobook</button></div>`;
+  const bar=document.createElement("div");bar.id="narbar";bar.hidden=true;bar.classList.add("dormant");bar.innerHTML=`<div class="narhead"><span class="narhandle" aria-hidden="true"></span><span class="nartt" id="narsheett"></span><button class="btn ghost small" id="narclose" type="button">Close</button></div><button class="btn small" id="narfollow" type="button" hidden>↓ Follow the reading</button><div class="narfull" id="narfull"><div class="narseekrow"><span class="prog nartime" id="narcur">0:00</span><div class="narseekwrap"><div class="narticks" id="narticks" aria-label="Scenes"></div><span class="narbubble" id="narbubble" hidden></span><input type="range" id="narseek" min="0" max="1000" value="0" step="1" aria-label="Seek"></div><span class="prog nartime" id="nardur">0:00</span><span id="narprog" hidden></span></div><div class="narrow narctl"><button class="btn small ghost" id="narprev" type="button" aria-label="Previous section" data-tip="Previous scene in the Audiobook, or previous page while reading.">⏮</button><button class="btn small ghost" id="narback" type="button" aria-label="Back 10 seconds" data-tip="Jump back 10 seconds for a quick refresher.">⟲ 10</button><span class="narslot" id="narslot"></span><button class="btn small ghost" id="narfwd" type="button" aria-label="Forward 30 seconds" data-tip="Skip ahead 30 seconds.">30 ⟳</button><button class="btn small ghost" id="narnext" type="button" aria-label="Next section" data-tip="Next scene in the Audiobook, or next page while reading.">⏭</button><span class="slwrap"><button class="btn small ghost" id="narsleep" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="narsleepmenu" aria-label="Sleep timer, off" title="Sleep timer"><span class="slm" aria-hidden="true">☾</span><span class="slt" id="narsleept" aria-hidden="true"></span></button><div class="slmenu" id="narsleepmenu" role="menu" aria-label="Sleep timer" hidden><p class="slhead" aria-hidden="true">Sleep timer</p>${SLEEP_OPTS.map(([v,l])=>`<button type="button" role="menuitemradio" aria-checked="${v==="off"?"true":"false"}" data-sl="${v}">${l}</button>`).join("")}</div></span></div><div class="narrow naropt"><label class="prog" for="narrate" data-tip="Reading speed. Your choice is remembered.">Speed <select id="narrate">${[0.8,0.9,1,1.1,1.25,1.5].map(r=>`<option value="${r}" ${r==NAR.rate?"selected":""}>${r}x</option>`).join("")}</select></label><label class="chk prog" for="narauto" data-tip="When a page finishes reading, turn to the next page by itself. Decisions still wait for you to choose."><input type="checkbox" id="narauto" ${NAR.auto?"checked":""}> Keep going</label><button class="btn small ghost" id="gohf" type="button" data-tip="Switch to the audiobook. It starts at the part you're reading and plays straight through, chapter after chapter.">Open audiobook</button></div></div><div class="narmini" id="narmini"><span class="narline" aria-hidden="true"><span id="narlinefill"></span></span><button class="btn" id="narplay" type="button">▶ Listen</button><button class="narexp" id="narexp" type="button" aria-expanded="false" aria-controls="narfull"><span class="nartxt"><b class="nartitle" id="nartitle"></b><span class="prog" id="narlabel"></span></span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 10l4-4 4 4"/></svg><span class="sr">Open the player</span></button></div>`;
   document.body.appendChild(bar);
+  $("narexp").onclick=()=>narSheet(!$("narbar").classList.contains("open"),true);$("narclose").onclick=()=>narSheet(false,true);
+  addEventListener("keydown",e=>{if(e.key==="Escape"&&!e.defaultPrevented&&$("narbar").classList.contains("open")){e.preventDefault();narSheet(false,true)}});
+  NAR.audio.addEventListener("play",()=>{if(!NAR.seen){NAR.seen=true;narUI()}});
+  NAR.audio.addEventListener("timeupdate",()=>{const f=$("narlinefill"),d=NAR.audio.duration;if(f&&d)f.style.transform=`scaleX(${Math.min(1,NAR.audio.currentTime/d).toFixed(4)})`});
   $("narfollow").onclick=()=>{NAR.free=false;$("narfollow").hidden=true;const w=NAR.lastw;if(!w||!w.isConnected)return;if(NAR.page==="book"&&BF.box&&BF.box.contains(w)){const r=BF.box.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)BF.box.scrollIntoView({block:"nearest",behavior:"smooth"});bfScrollTo(w)}else{scrMine(700);w.scrollIntoView({block:"center",behavior:"smooth"})}};
-  $("narplay").onclick=()=>{plog("tap Listen");dlog(NAR.audio.paused?"tap:play":"tap:pause");if(NAR.soft){softEnd("tap");return}if(NAR.audio.paused){NAR.listening=true;NAR.free=false;if(NAR.audio.ended)NAR.audio.currentTime=0;NAR.audio.play().then(()=>{plog("play() ok");narUI();narHighlight()}).catch(e=>{plog("play() REJECTED "+e.name+": "+e.message);dlog("play:rejected",{name:e.name,where:"bar"})})}else{NAR.listening=false;NAR.audio.pause();narUI()}};
+  $("narplay").onclick=()=>{plog("tap Listen");NAR.seen=true;dlog(NAR.audio.paused?"tap:play":"tap:pause");if(NAR.soft){softEnd("tap");return}if(NAR.audio.paused){NAR.listening=true;NAR.free=false;if(NAR.audio.ended)NAR.audio.currentTime=0;NAR.audio.play().then(()=>{plog("play() ok");narUI();narHighlight()}).catch(e=>{plog("play() REJECTED "+e.name+": "+e.message);dlog("play:rejected",{name:e.name,where:"bar"})})}else{NAR.listening=false;NAR.audio.pause();narUI()}};
   {const sk=$("narseek");let drag=false;
    const show=()=>{const a=NAR.audio,d=a.duration||0;$("narcur").textContent=fmtT(drag?(+sk.value/1000*d):a.currentTime);$("nardur").textContent=d?fmtT(d):"0:00";if(!drag&&d)sk.value=Math.round(a.currentTime/d*1000)};
    ["timeupdate","loadedmetadata","durationchange","seeked","emptied"].forEach(ev=>NAR.audio.addEventListener(ev,show));
@@ -2111,6 +2136,7 @@ async function routeTo(h){const p=String(h||"").replace(/^#/,"").split("/").filt
 window.addEventListener("hashchange",()=>{const r=String(location.hash).replace(/^#/,"");if(r&&r!==store.get("route",""))routeTo(location.hash)});
 function navSync(){noteRoute();setTimeout(bdgToastNext,0);try{bookBarSync()}catch(e){console.error(e)}bmRail();const map={home:"homelink",library:"liblink",upcoming:"liblink",dash:"proglink",practice:"proglink",logprint:"proglink",final:"proglink",cert:"proglink",cast:"worldlink",fguide:"worldlink",book:"listenlink",guide:"guidelink",notes:"proglink",me:"username"};["liblink","homelink","proglink","worldlink","listenlink","guidelink","username"].forEach(id=>{const b=$(id);if(b)b.classList.remove("on")});
   const onId=!TRACK?"homelink":map[TRACK];if(onId&&$(onId))$(onId).classList.add("on");
+  try{ctxSync()}catch(e){console.error(e)}try{if(window.frameSync)window.frameSync()}catch(e){console.error(e)} // the side panel for this page, then frame.js: dock and zones
   const cb=$("contlink");if(!cb)return;const lp=lastPlaceLabel();const inPlace=(TRACK==="full"||TRACK==="ref"||TRACK==="mock");
   if(lp&&!inPlace&&TRACK!==null){cb.hidden=false;cb.textContent="Continue: "+lp[0];cb.onclick=()=>{lp[1]();}}else cb.hidden=true;
   if(!inPlace&&lp&&(TRACK==="cast"||TRACK==="fguide"||TRACK==="review"||TRACK==="dash"||TRACK==="practice"||TRACK==="book"||TRACK==="guide"||TRACK==="notes")){const pg=$("page");if(pg&&!pg.querySelector(".backlink")){const d=document.createElement("p");d.className="backlink";d.innerHTML=`<button class="linkbtn" type="button">← Back to ${esc(lp[0])}</button>`;d.firstChild.onclick=()=>lp[1]();pg.prepend(d)}}}
@@ -2261,24 +2287,26 @@ function bookPlay(ed,n,at){const M=BOOK.full[n]&&BOOK.full[n][ed];if(!M)return;i
   NAR.listening=true;NAR.audio.play().then(()=>{narUI();narHighlight();narMedia()}).catch(()=>{});narUI();if(TRACK==="book")renderBook()}
 async function renderBook(){setTimeout(ambSync,0);
   TRACK="book";setTimeout(navSync,0);$("railgame").hidden=true;$("mockcard").hidden=true;const B=await bookManifest();await bookMarks();if(TRACK!=="book")return;
-  if(!offNet()&&!Object.keys(B.full||{}).length&&!TRACKS.full.list().length){$("page").innerHTML=`<div class="kicker">Audiobook</div><h1>Audiobook</h1><p class="lead">No copy of this book here yet. Open it once with a signal and it'll be waiting next time.</p>`;return}
+  if(!offNet()&&!Object.keys(B.full||{}).length&&!TRACKS.full.list().length){$("page").innerHTML=`<h1>Audiobook</h1><p class="lead">No copy of this book here yet. Open it once with a signal and it'll be waiting next time.</p>`;return}
   const ed=store.get("bookEd."+COURSE.id,"story");const full=TRACKS.full.list();
-  const row=c=>{const M=B.full[c.num]&&B.full[c.num][ed];const done=store.get(`bookdone.${BID()}.${ed}.${c.num}`,false);const now=NAR.page==="book"&&NAR.book&&NAR.book.n===c.num&&NAR.book.ed===ed;
+  const playingAny=NAR.page==="book"&&!!NAR.book&&NAR.book.ed===ed,LB0=lget().book,LP0=store.get("lastplace."+COURSE.id,null),hereN=LB0&&LB0.ed===ed?LB0.n:LP0&&LP0.t==="full"?LP0.n:1; // the chapter you're on, marked as now when nothing plays
+  const row=c=>{const M=B.full[c.num]&&B.full[c.num][ed];const done=store.get(`bookdone.${BID()}.${ed}.${c.num}`,false);const now=NAR.page==="book"&&NAR.book&&NAR.book.n===c.num&&NAR.book.ed===ed,here=!now&&!playingAny&&c.num===hereN;
     const dl=M?`<a class="dl prog" href="${esc(AU(R(M.src)))}" download title="Plain file of chapter ${c.num}. It won't track your place." aria-label="Plain file of chapter ${c.num}. It won't track your place.">⬇</a>`:"";
     const mk=(MARKS&&MARKS.full[c.num]&&MARKS.full[c.num][ed])||[];
     const secs=M&&mk.length?`<details class="bsecs"><summary class="prog">Sections</summary><div class="bsecl">${mk.map(([pid,t])=>`<button type="button" class="bsec" data-bn="${c.num}" data-bt="${t}"><span>${esc(secName(c,pid))}</span><span class="prog">${fmtT(t)}</span></button>`).join("")}</div></details>`:"";
-    return `<div class="browwrap"><button class="brow ${now?"now":""}" type="button" data-b="${c.num}" ${M?"":"disabled"}><span class="cn">${c.num}</span><span class="ct">${esc(c.title)}</span><span class="cs">${M?`${Math.round(M.min)} min`:"not recorded yet"}${done?" · ✓":""}${now?(NAR.audio.paused?" · paused":" · playing"):""}</span></button>${M?offBtnHTML(c.num,ed):""}${dl}</div>${labMention(c)}${secs}`};
-  $("page").innerHTML=`<div class="kicker">Audiobook</div><h1>Audiobook</h1>${bfChapter()?`<div id="bfslot"></div>`:""}<p class="lead">No tapping needed. It plays the story with every decision made the best way, chapter after chapter, and keeps going with your phone locked. Pause or skip from your car or your lock screen.</p>
+    return `<div class="browwrap"><button class="brow ${now?"now":here?"here":""}" type="button" data-b="${c.num}" ${M?"":"disabled"}${now||here?` aria-current="true"`:""}><span class="cn">${c.num}</span><span class="ct">${esc(c.title)}</span><span class="cs">${M?`${Math.round(M.min)} min`:"not recorded yet"}${done?" · ✓":""}${now?(NAR.audio.paused?" · paused":" · playing"):here?" · now":""}</span></button>${M?offBtnHTML(c.num,ed):""}${dl}</div>${labMention(c)}${secs}`};
+  $("page").innerHTML=`<h1>Audiobook</h1>${bfChapter()?`<div id="bfslot"></div>`:""}<p class="lead">No tapping needed. It plays the story with every decision made the best way, chapter after chapter, and keeps going with your phone locked. Pause or skip from your car or your lock screen.</p>
    <div class="edtoggle" role="radiogroup" aria-label="Edition"><button type="button" class="${ed==="story"?"on":""}" data-ed="story"><b>Story only</b><span class="prog">Just the novel. ${esc(COURSE.hero||"The lead")} makes the right calls and you hear what happens.</span></button><button type="button" class="${ed==="study"?"on":""}" data-ed="study"><b>Story + lessons</b><span class="prog">The story plus ${MENTOR()}'s lesson, and each decision read aloud with a pause, then the answer and why. About twice as long.</span></button></div>
    ${(()=>{const LB=lget().book;if(!LB||!(B.full[LB.n]))return "";const same=LB.ed===ed;const c=full.find(x=>x.num===LB.n);return `<button class="handsfree" type="button" id="bresume"><span>▶</span><span><b>Resume chapter ${LB.n}${c?": "+esc(c.title):""}</b><span class="prog">${same?`at ${fmtT(LB.t)}`:`near where you stopped in ${LB.ed==="story"?"Story only":"Story + lessons"}`} · picks up on any device</span></span></button><button class="btn small ghost" type="button" id="bread">📖 Read from here${pidAt(LB.n,LB.ed,LB.t)?": "+esc(pidLabel(pidAt(LB.n,LB.ed,LB.t),LB.n)):""}</button>`})()}
-   <p class="prog">Plays chapter to chapter on its own and remembers where you stopped, on any device. Use ⟲ 10 for a quick refresher. Works with the lock screen and car controls.${full.some(c=>!(B.full[c.num]&&B.full[c.num][ed]))?" Chapters are recorded as you reach them.":""}</p>
-   ${offPanelHTML()}${labWaitHTML()}<h2>Full Course</h2>${(()=>{const L=COURSE.bookRecordedOnly?full.filter(c=>B.full[c.num]&&B.full[c.num][ed]):full;return L.length?`<div class="brows">${L.map(row).join("")}</div>`:`<p class="prog">The narration for this edition is being recorded. Chapters show up here as they're ready.</p>`})()}`;wireLabWait();
+   ${offPanelHTML()}${labWaitHTML()}<section class="bklist" id="bklist" aria-labelledby="bklisth"><h2 id="bklisth">Chapters</h2>${(()=>{const L=COURSE.bookRecordedOnly?full.filter(c=>B.full[c.num]&&B.full[c.num][ed]):full;return L.length?`<div class="brows">${L.map(row).join("")}</div>`:`<p class="prog">The narration for this edition is being recorded. Chapters show up here as they're ready.</p>`})()}</section>
+   <p class="prog bknote">Plays chapter to chapter on its own and remembers where you stopped, on any device. Use ⟲ 10 for a quick refresher. Works with the lock screen and car controls.${full.some(c=>!(B.full[c.num]&&B.full[c.num][ed]))?" Chapters are recorded as you reach them.":""}</p>`;wireLabWait();
   bfMount();offWire();
   $("page").querySelectorAll("[data-ed]").forEach(b=>b.onclick=()=>{store.set("bookEd."+COURSE.id,b.dataset.ed);renderBook()});
   {const r=$("bresume");if(r)r.onclick=()=>{const LB=lget().book;if(LB)bookPlay(ed,LB.n)}}
   {const r=$("bread");if(r)r.onclick=()=>{readFromBook();top()}}
   $("page").querySelectorAll("[data-bn]").forEach(b=>b.onclick=()=>bookPlay(ed,+b.dataset.bn,+b.dataset.bt));
   $("page").querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>{const n=+b.dataset.b;if(NAR.page==="book"&&NAR.book&&NAR.book.n===n&&NAR.book.ed===ed){if(NAR.audio.paused){NAR.audio.play();narHighlight()}else NAR.audio.pause();setTimeout(renderBook,50);return}bookPlay(ed,n)});
+  try{ctxSync();if(window.frameSync)window.frameSync()}catch(e){console.error(e)} // the page drew after its manifest arrived: lay out the chapter list and the bookmarks now
 }
 
 
@@ -2438,15 +2466,16 @@ function bookBarSync(){const el=$("bookbar");if(!el)return;const on=!!COURSE&&(T
 function renderHome(){setTimeout(ambSync,0);setTimeout(navSync,0);
   TRACK=null;CH=null;$("railgame").hidden=true;$("mockcard").hidden=true;
   const lp=lastPlaceLabel();const m=mastery();const plan=studyPlan(m);const H=mockHistAll();const last=H.slice(-1)[0];
+  const lpv=store.get("lastplace."+COURSE.id,null),nowN=lpv&&lpv.t?lpv:null; // the chapter you're on (UX step 3: marked as now)
   const tile=(tr,c)=>{const st=load(tr,c.num);const lab=chapterProgress(tr,c);const state=lab==="done"||/\d+\/\d+/.test(lab)?"done":lab==="in progress"?"prog":"new";
-    const sc=st&&st.score!==undefined&&Object.keys(st.picks||{}).length?`${st.score}/${c.scenes.length*3}`:"";
-    return `<button class="ctile ${state}" type="button" data-open="${tr}:${c.num}"><span class="cn">${c.num}</span><span class="ct">${esc(c.title)}</span><span class="cs">${state==="done"?"Done"+(sc?" · "+sc:""):state==="prog"?"In progress":"Start"}</span></button>`};
+    const sc=st&&st.score!==undefined&&Object.keys(st.picks||{}).length?`${st.score}/${c.scenes.length*3}`:"",now=!!nowN&&nowN.t===tr&&nowN.n===c.num;
+    return `<button class="ctile ${state}${now?" now":""}" type="button" data-open="${tr}:${c.num}"${now?` aria-current="step"`:""}><span class="cn">${c.num}</span><span class="ct">${esc(c.title)}</span><span class="cs">${now?"Now"+(state==="done"?" · Done":""):state==="done"?"Done"+(sc?" · "+sc:""):state==="prog"?"In progress":"Start"}</span></button>`};
   const full=TRACKS.full.list(),ref=TRACKS.ref.list();
   const fullDone=full.filter(c=>chapterProgress("full",c)==="done").length;
   $("page").innerHTML=`<div class="kicker"><button class="linkbtn" type="button" id="tolib">Library</button> › ${esc(COURSE.title)} · <button class="linkbtn" type="button" id="toabout">About this book</button></div><h1>${esc(COURSE.full_title||COURSE.title)}</h1>
    ${lp?`<button class="hero" type="button" id="resume"><span class="prog">Pick up where you left off</span><b>${esc(lp[0])}</b><span class="go">Continue ›</span></button>`:`<button class="hero" type="button" id="resume"><span class="prog">New here?</span><b>Start the ${esc(COURSE.fullName||"Full Course")}: Chapter 1${TRACKS.full.list()[0]?", "+esc(TRACKS.full.list()[0].title):""}</b><span class="go">Begin ›</span></button>`}
-   <button class="handsfree" type="button" id="hfree"><span>🎧</span><span><b>Play the audiobook</b><span class="prog">Starts at your current chapter. No tapping while you drive.</span></span></button>
-   ${plan[0]?`<div class="nextstep"><span class="prog">${MENTOR()}'s next step for you</span><p><b>${esc(plan[0][0])}.</b> ${esc(plan[0][1])}</p><button class="btn small" type="button" id="planbtn">${plan[0][2].task?"Practice now":plan[0][2].mock?"Open practice exam":"Go"}</button> <button class="linkbtn" type="button" id="seeplan">See the full study plan</button></div>`:""}
+   <p class="homealt"><button class="linkbtn" type="button" id="hfree">Listen instead</button> <span class="prog">The audiobook starts at your current chapter. No tapping while you drive.</span></p>
+   ${plan[0]?`<div class="nextstep"><span class="prog">${MENTOR()}'s next step for you</span><p><b>${esc(plan[0][0])}.</b> ${esc(plan[0][1])}</p>${plan[0][2].open&&!plan[0][2].task&&!plan[0][2].mock&&!plan[0][2].bm&&(!lp||nowN&&nowN.t==="full"&&nowN.n===plan[0][2].open)?"":`<button class="btn small ghost" type="button" id="planbtn">${plan[0][2].task?"Practice now":plan[0][2].mock?"Open practice exam":"Go"}</button> `}<button class="linkbtn" type="button" id="seeplan">See the full study plan</button></div>`:""}
    ${labWaitHTML()}<h2>${esc(COURSE.fullName||"Full Course")} <span class="prog">${fullDone} of ${full.length} chapters done${COURSE.planned&&COURSE.planned>full.length?` (${COURSE.planned} planned, more on the way)`:""}${COURSE.fullHours?" · "+COURSE.fullHours:""}</span></h2>
    <div class="ctiles">${full.map(c=>tile("full",c)).join("")}</div>
    ${ref.length?`<h2>Refresher <span class="prog">${ref.length} chapters · a fast review</span></h2><div class="ctiles">${ref.map(c=>tile("ref",c)).join("")}</div>`:""}
@@ -2458,7 +2487,7 @@ function renderHome(){setTimeout(ambSync,0);setTimeout(navSync,0);
   $("hfree").onclick=async()=>{const B=await bookManifest();const lpv=store.get("lastplace."+COURSE.id,null);const ed=store.get("bookEd."+COURSE.id,"story");let n=lpv&&lpv.t==="full"?lpv.n:1;const have=Object.keys(B.full).map(Number).filter(k=>B.full[k][ed]).sort((a,b)=>a-b);if(!have.length)return renderBook();if(!have.includes(n))n=have.find(k=>k>=n)||have[have.length-1];renderBook();bookPlay(ed,n)};
   pg.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{const [tr,n]=b.dataset.open.split(":");openChapter(tr,+n)});
   $("tolib").onclick=()=>renderLibrary();$("toabout").onclick=()=>{renderAbout();top()};if($("mockbtn"))$("mockbtn").onclick=()=>openMock();if($("rvbtn"))$("rvbtn").onclick=()=>{renderReview();top()};if($("wrbtn"))$("wrbtn").onclick=()=>openWriting(null);$("qprog").onclick=()=>{renderDash();top()};$("qcast").onclick=()=>{renderCast();top()};
-  if($("planbtn")){const a=plan[0][2];$("planbtn").onclick=()=>{if(a.bm)return bmJump(bmFind(a.bm));if(a.mock)return openMock();if(a.task)return startPractice(a.task);openChapter("full",a.open)};$("seeplan").onclick=()=>{renderDash();top()}}
+  if($("planbtn")){const a=plan[0][2];$("planbtn").onclick=()=>{if(a.bm)return bmJump(bmFind(a.bm));if(a.mock)return openMock();if(a.task)return startPractice(a.task);openChapter("full",a.open)}}if($("seeplan"))$("seeplan").onclick=()=>{renderDash();top()};
 }
 function openChapter(tr,n){libTouch({t:tr,n});store.set("lastplace."+COURSE.id,{t:tr,n});TRACK=tr;store.set("track",tr);store.set("lastch."+COURSE.id+"."+tr,n);CH=chapters().find(c=>c.num===n);S=load(tr,n)||(tr==="ref"?freshRef():freshFull());store.set("cur",keyOf(tr,n));recapResumeMark();render();top()}
 function resetChapter(n){if(!confirm(`Reset chapter ${n}? Your progress in this chapter will be cleared.`))return;const st=TRACK==="ref"?freshRef():freshFull();if(n===CH.num){S=st;save();render();top()}else{persist(TRACK,n,st);renderRail()}}
@@ -2467,14 +2496,16 @@ function renderRail(){
   $("trackname").textContent=TRACK?TRACKS[TRACK].name:"";
   if(TRACK==="mock"){if(!hasMock()){$("mockcard").hidden=true;return}$("mockcard").hidden=false;$("mockcard").innerHTML=MOCK_FORM===SIT_F&&SIT()?sitRail():MS&&!MS.submitted&&MS.order?`<h3>Practice exam</h3><p class="big" id="mocktime">${MS.mode!=="practice"?fmtTime(MOCK_LIMIT()-MS.elapsed):"Practice"}</p><p class="prog">${Object.keys(MS.ans).length} of ${MS.order.length} answered</p>`:`<h3>Practice exam</h3><p class="prog">${MOCK_FORM==null?"Pick a practice exam.":"Pick a mode to start."}</p>`;return}
   $("mockcard").hidden=true;if(!TRACK)return;
-  if($("statetitle"))$("statetitle").textContent=COURSE.stateTitle||"Project state";$("meters").innerHTML=METERS_OF().map(([k,l])=>{const v=S.m[k];const col=v>=60?"var(--good)":v>=40?"var(--mid)":"var(--bad)";return `<div class="meter"><div class="row"><span>${l}</span><span class="num">${v}</span></div><div class="track" role="img" aria-label="${l} ${v} of 100"><span style="width:${v}%;background:${col}"></span></div></div>`}).join("");
+  if($("statetitle"))$("statetitle").textContent=COURSE.stateTitle||"Project state";$("meters").innerHTML=METERS_OF().map(([k,l])=>{const v=S.m[k];const col=v>=60?"var(--good)":v>=45?"var(--muted)":v>=30?"var(--mid)":"var(--bad)";return `<div class="meter"><div class="row"><span>${l}</span><span class="num">${v}</span></div><div class="track" role="img" aria-label="${l} ${v} of 100"><span style="width:${v}%;background:${col}"></span></div></div>`}).join("");
   const n=CH.scenes.length,dn=Object.keys(S.picks).length;
   $("prog").textContent=`Chapter ${CH.num} · ${dn} of ${n} decisions · Score ${S.score}/${n*3}`;
   $("dots").innerHTML=CH.scenes.map((sc,i)=>{const p=S.picks[i];return `<span class="dot ${p!==undefined?"s"+sc.opts[p].s:""}" title="Decision ${i+1}"></span>`}).join("");
   const tot=Object.fromEntries(DOMS.map(d=>[d,[0,0]]));chapters().forEach(c=>{const st=c.num===CH.num?S:load(TRACK,c.num);if(st)DOMS.forEach(d=>{tot[d][0]+=st.dom[d][0];tot[d][1]+=st.dom[d][1]})});
-  const fmtd=([g,t])=>t?`${Math.round(g/t*100)}%`:"·";
-  $("domains").innerHTML=DOMS.map(d=>`<div class="dom-row"><span>${d}</span><span class="prog">${fmtd(S.dom[d])} · ${fmtd(tot[d])}</span></div>`).join("");
-  $("chapters").innerHTML=chapters().map(c=>{const lab=chapterProgress(TRACK,c);const started=!!load(TRACK,c.num)||c.num===CH.num&&(Object.keys(S.picks).length||(S.pos||0)>0||S.step>=0);return `<div class="chaprow"><button class="chap${c.num===CH.num?" cur":""}" data-n="${c.num}" type="button"><span class="n">${c.num}</span><span>${c.title}</span><span class="prog">${lab}</span></button>${started?`<button class="linkbtn reset" data-r="${c.num}" type="button" aria-label="Reset chapter ${c.num}">Reset</button>`:""}</div>`}).join("");
+  const fmtd=([g,t])=>t?`${Math.round(g/t*100)}%`:"";
+  const domTxt=d=>{const a=fmtd(S.dom[d]),b=fmtd(tot[d]);return !a&&!b?"Not yet":!a?`${b} overall`:a===b?a:`${a} here, ${b} overall`};
+  $("domains").innerHTML=DOMS.map(d=>`<div class="dom-row"><span>${d}</span><span class="prog">${domTxt(d)}</span></div>`).join("");
+  $("chapters").innerHTML=chapters().map(c=>{const lab=chapterProgress(TRACK,c);const started=!!load(TRACK,c.num)||c.num===CH.num&&(Object.keys(S.picks).length||(S.pos||0)>0||S.step>=0);return `<div class="chaprow${lab==="done"?" done":""}"><button class="chap${c.num===CH.num?" cur":""}" data-n="${c.num}" type="button"${c.num===CH.num?` aria-current="page"`:""}><span class="n">${c.num}</span><span>${c.title}</span><span class="prog">${c.num===CH.num?"now":lab==="done"?"✓ done":lab}</span></button>${started?`<button class="linkbtn reset" data-r="${c.num}" type="button" aria-label="Reset chapter ${c.num}">Reset</button>`:""}</div>`}).join("");
+  {const pub=chapters().length,pl=TRACK==="full"?Math.max(COURSE.planned||0,pub):pub;if(pl>pub)$("chapters").insertAdjacentHTML("beforeend",Array.from({length:pl-pub},(_,i)=>`<div class="chaprow locked"><span class="chap" aria-disabled="true"><span class="n">${pub+i+1}</span><span>Not out yet</span><span class="prog"><svg class="nic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="sr">locked</span></span></span></div>`).join(""))} // chapters still being written: listed, locked
   if(TRACK==="full"){const cur=$("chapters").querySelector(".chap.cur");if(cur){const d=document.createElement("div");d.className="railsecs";d.innerHTML=secListHTML();cur.closest(".chaprow").after(d)}}
   $("chapters").querySelectorAll(".chap").forEach(b=>b.onclick=()=>{save();openChapter(TRACK,+b.dataset.n)});if($("chnote"))$("chnote").textContent=`Ch ${CH.num}: ${CH.title}`;
   $("chapters").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>resetChapter(+b.dataset.r));
@@ -2528,7 +2559,7 @@ function libTouch(where){if(!COURSE)return;const L=libget();L.last[COURSE.id]={.
 // a course whose script is loaded and whose mock bank is empty: an old "last played: Mock exam" entry reads as the course home
 function noMockKnown(id){const d=id==="pmp"?{mock:window.HALCYON_MOCK}:(window.HALCYON_DATA||{})[id];return !!(d&&Array.isArray(d.mock)&&!d.mock.some(p=>p&&p.questions&&p.questions.length))}
 function libWhere(w,id){return !w?"":w.t==="mock"?(id&&noMockKnown(id)?"Course home":"Practice exam"):w.t==="book"?`Audiobook, chapter ${w.n}`:`${w.t==="ref"?"Refresher":"Chapter"} ${w.n}`}
-async function libGo(id){const w=libget().last[id];if(!(await useCourse(id)))return;if(!w){renderHome();renderRail();return}if(w.t==="mock"){if(hasMock())return openMock(w.f,w.s);renderHome();renderRail();return}if(w.t==="book"){renderBook();return top()}
+async function libGo(id){const w=libget().last[id];if(!(await useCourse(id)))return;if(!w){const lp=store.get("lastplace."+id,null);if(lp&&lp.t==="full"&&TRACKS.full.list().find(c=>c.num===lp.n))return openChapter("full",lp.n);renderHome();renderRail();return}if(w.t==="mock"){if(hasMock())return openMock(w.f,w.s);renderHome();renderRail();return}if(w.t==="book"){renderBook();return top()}
   if(TRACKS[w.t]&&TRACKS[w.t].list().find(c=>c.num===w.n)){openChapter(w.t,w.n);return top()}renderHome();renderRail()}
 /* "Tell me when new books land": one email field. The server answers the same whether or not the email is already on the list. */
 function signupBox(src){return `<form class="signup" data-src="${esc(src)}" novalidate><h2>Tell me when new books land</h2><div class="sgrow"><label class="sr" for="sg-${esc(src)}">Email</label><input id="sg-${esc(src)}" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254"><button class="btn" type="submit">Tell me</button></div><p class="sgnote">We'll email you when new books or chapters land. Nothing else, and you can leave anytime.</p><p class="sgmsg" role="status" aria-live="polite"></p></form>`}
@@ -2573,6 +2604,10 @@ function renderUpcoming(){setTimeout(ambSync,0);TRACK="upcoming";CH=null;$("rail
 /* Library cards: each live book's percent. PMP's chapters are always loaded. Another book's chapters load only when it's opened, so a book
    with saved Full Course progress loads its scripts (as useCourse does, without switching to it) and the Library redraws; a book with no
    saved chapter is 0% without loading anything. COURSE is swapped only for the length of one synchronous call. */
+/* Library covers (UX step 3): the book's chapter art where it exists, otherwise a typeset cover on the book's own ground */
+const COVER_ART={pmp:n=>`art/v2/full-ch${String(n).padStart(2,"0")}.svg`,pilot:n=>`courses/pilot/art/full-ch${String(n).padStart(2,"0")}.svg`,cisa:()=>"courses/cisa/art/full-ch01.svg"};
+function libCover(c,n){const art=COVER_ART[c.id],first=art&&art(1),src=art&&art(n||1);
+  return `<span class="libcover cv-${esc(c.id)}" aria-hidden="true">${art?`<img src="${esc(src)}" alt="" loading="lazy" decoding="async"${src!==first?` onerror="this.onerror=null;this.src='${esc(first)}'"`:""}>`:`<span class="cvtype"><span class="cvexam">${esc(c.title||"")}</span><b>${esc(c.full_title||c.title)}</b></span>`}</span>`}
 function libBpHTML(bp){return `<span class="libbp">${bpBarHTML(bp,"thin",true)}<span class="prog">${esc(bpLabel(bp))}</span></span>`}
 function withCourse(c,f){const was=COURSE;COURSE=c;try{return f()}finally{COURSE=was}}
 function libStarted(c){return withCourse(c,()=>{for(let n=1;n<=Math.max(c.planned||0,30);n++)if(store.get("c"+keyOf("full",n),null))return true;return false})}
@@ -2582,15 +2617,20 @@ function libProgress(c){if(c.status!=="live")return null;const ready=c.id==="pmp
   return withCourse(c,()=>TRACKS.full.list().length?bookProgress(false):null)}
 function renderLibrary(){setTimeout(ambSync,0);TRACK="library";CH=null;$("railgame").hidden=true;$("mockcard").hidden=true;setTimeout(navSync,0);
   const L=libget(),day=t=>new Date(t).toLocaleDateString("en-US",{month:"short",day:"numeric"});
-  const card=c=>{const live=c.status==="live",w=L.last[c.id],pinned=L.pins.includes(c.id);let pr="";const lq=live?((store.get("c"+(c.base+903),null)||{}).labq||[]).length:0;const bp=live?libProgress(c):null;if(live)pr=w?`${pinned?"Pinned · ":""}Last played ${day(w.at)} · ${libWhere(w,c.id)}`:(pinned?"Pinned · Not started":"Not started");
-    return `<div class="libwrap">${live?`<button class="pin${pinned?" on":""}" type="button" data-pin="${c.id}" aria-pressed="${pinned}" aria-label="${pinned?"Unpin":"Pin"} ${esc(c.full_title||c.title)}" data-tip="${pinned?"Unpin":"Pin to the top of your library"}">${pinned?"★":"☆"}</button>`:""}${live?`<button class="linkbtn libabout" type="button" data-about="${c.id}">About this book</button>`:""}<button class="libcard ${live?"live":"soon"}" type="button" data-course="${c.id}" ${live?"":"disabled"}><span class="libart" aria-hidden="true">${({pmp:"🚀",cphims:"🏥",asep:"🛰️",gh300:"🤖",pilot:"✈️",cisa:"🔍"})[c.id]||"📘"}</span><span class="libtxt"><span class="prog">${esc(c.exam||"")}</span><b>${esc(c.full_title||c.title)}</b><span class="libstory">${esc(c.story||"")}</span><span class="libstate">${live?esc(pr):"In production"}${lq?`<span class="lw"> · 🧪 Labs waiting in ${lq} chapter${lq>1?"s":""}</span>`:""}</span>${bp?libBpHTML(bp):""}</span></button></div>`};
+  const card=c=>{const live=c.status==="live",w=L.last[c.id],pinned=L.pins.includes(c.id);let pr="";const lq=live?((store.get("c"+(c.base+903),null)||{}).labq||[]).length:0;const bp=live?libProgress(c):null;
+    const started=!!w||!!(bp&&(bp.pct>0||bp.done>0))||live&&libStarted(c); // a book with progress but no "last played" record is started, not "Not started"
+    if(live)pr=w?`${pinned?"Pinned · ":""}Last played ${day(w.at)} · ${libWhere(w,c.id)}`:started?`${pinned?"Pinned · ":""}In progress`:(pinned?"Pinned · Not started":"Not started");
+    return `<div class="libwrap">${live?`<button class="pin${pinned?" on":""}" type="button" data-pin="${c.id}" aria-pressed="${pinned}" aria-label="${pinned?"Unpin":"Pin"} ${esc(c.full_title||c.title)}" data-tip="${pinned?"Unpin":"Pin to the top of your library"}">${pinned?"★":"☆"}</button>`:""}${live?`<button class="linkbtn libabout" type="button" data-about="${c.id}">About this book</button>`:""}<button class="libcard ${live?"live":"soon"}" type="button" data-course="${c.id}" ${live?"":"disabled"}>${libCover(c)}<span class="libtxt"><span class="prog libexam">${esc(c.exam||"")}</span><b>${esc(c.full_title||c.title)}</b><span class="libstory">${esc(c.story||"")}</span><span class="libstate">${live?esc(pr):"In production"}${lq?`<span class="lw"> · Labs waiting in ${lq} chapter${lq>1?"s":""}</span>`:""}</span>${bp?libBpHTML(bp):""}</span></button></div>`};
   const shown=c=>c.listed!==false; // listed:false (courses.js) keeps a book off the Library; its routes and Coming next card still work
   const order=COURSES.filter(shown).sort((a,b)=>{const pa=L.pins.indexOf(a.id),pb=L.pins.indexOf(b.id);if(pa>=0||pb>=0)return (pa<0?1e9:pa)-(pb<0?1e9:pb);return ((L.last[b.id]||{}).at||0)-((L.last[a.id]||{}).at||0)});
-  const recent=Object.entries(L.last).filter(([id])=>{const c=courseById(id);return c&&c.status==="live"&&shown(c)}).sort((a,b)=>b[1].at-a[1].at)[0];
-  const cont=recent?`<button class="handsfree" type="button" id="libcont"><span>▶</span><span><b>Continue ${esc(courseById(recent[0]).full_title||courseById(recent[0]).title)}</b><span class="prog">${libWhere(recent[1],recent[0])} · last played ${day(recent[1].at)}</span></span></button>`:"";
-  $("page").innerHTML=`<div class="kicker">Library</div><h1>Your courses</h1><div class="story"><p>Each course is a choose-your-path story. You make the calls and the story changes with them, and there's an exam's worth of lessons and quizzes along the way. Tap a book to open it, or "About this book" to see what it's about.</p></div>${cont}<div class="libgrid">${order.map(card).join("")}</div>${window.HALCYON_UPCOMING?`<button class="upnext" type="button" id="libup"><span class="prog">Coming next</span><b>A seven book cyber thriller series, and more</b><span>New stories, rewrites, and the chapters on their way. No spoilers.</span><span class="go">See what's coming ›</span></button>`:""}`;
+  const recents=Object.entries(L.last).filter(([id])=>{const c=courseById(id);return c&&c.status==="live"&&shown(c)}).sort((a,b)=>b[1].at-a[1].at),recent=recents[0];
+  COURSES.filter(c=>c.status==="live"&&shown(c)&&!L.last[c.id]&&libStarted(c)).forEach(c=>{const lp=store.get("lastplace."+c.id,null);if(lp&&lp.t==="full")recents.push([c.id,{t:"full",n:lp.n,at:0}])}); // progress with no "last played" record still belongs in Continue
+  const contCard=([id,w],i)=>{const c=courseById(id),bp=libProgress(c);return `<button class="contcard" type="button" ${i?`data-cont="${id}"`:`id="libcont"`}>${libCover(c,w&&w.t==="full"?w.n:1)}<span class="conttxt"><span class="prog">${i?"Continue":"Pick up where you left off"}</span><b>${esc(c.full_title||c.title)}</b><span class="prog">${libWhere(w,id)}${w.at?` · last played ${day(w.at)}`:""}</span>${bp?`<span class="libbp">${bpBarHTML(bp,"thin",true)}</span>`:""}</span><span class="go" aria-hidden="true">${i?"Open":"Continue"} ›</span></button>`};
+  const cont=recents.length?`<section class="controw" aria-labelledby="conth"><h2 id="conth">Continue</h2><div class="contlist">${recents.slice(0,3).map(contCard).join("")}</div></section>`:"";
+  $("page").innerHTML=`<div class="kicker">Library</div><h1>Your courses</h1><p class="libintro">Each book is a story where your calls change what happens, with an exam's worth of lessons and quizzes inside.</p>${cont}<section aria-labelledby="allh"><h2 id="allh">${recents.length?"All books":"Pick a book"}</h2><div class="libgrid">${order.map(card).join("")}</div></section>${window.HALCYON_UPCOMING?`<button class="upnext" type="button" id="libup"><span class="prog">Coming next</span><b>A seven book cyber thriller series, and more</b><span>New stories, rewrites, and the chapters on their way. No spoilers.</span><span class="go">See what's coming ›</span></button>`:""}`;
+  $("page").querySelectorAll("[data-cont]").forEach(b=>b.onclick=()=>libGo(b.dataset.cont));
   if($("libup"))$("libup").onclick=()=>{renderUpcoming();top()};
-  if($("libcont"))$("libcont").onclick=()=>libGo(recent[0]);
+  if($("libcont"))$("libcont").onclick=()=>libGo(recents[0][0]);
   $("page").querySelectorAll("[data-about]").forEach(b=>b.onclick=e=>{e.stopPropagation();renderAbout(b.dataset.about);top()});
   $("page").querySelectorAll("[data-pin]").forEach(b=>b.onclick=e=>{e.stopPropagation();const L2=libget(),id=b.dataset.pin;L2.pins=L2.pins.includes(id)?L2.pins.filter(x=>x!==id):[...L2.pins,id];libput(L2);renderLibrary()});
   $("page").querySelectorAll("[data-course]").forEach(b=>b.onclick=async()=>{if(await useCourse(b.dataset.course)){renderHome();renderRail();top()}})}
@@ -2659,5 +2699,45 @@ window.HalcyonState=function(){const a=NAR.audio,bk=NAR.page==="book"&&NAR.book,
     chapter:bk?NAR.book.n:ch?ch.num:null,chTitle:ch?ch.title||"":"",key:NAR.key||"",page:bk?(NAR.bsec||""):(NAR.page||""),
     mode:bk?"audiobook":NAR.page==="car"?"car":NAR.page?"page":"read",ed:bk?NAR.book.ed:"",src:audioLocal(a.currentSrc||a.src||""),t:a.currentTime||0,
     paused:a.paused,listening:!!NAR.listening,timings:NAR.key&&NAR.timings[NAR.key]||null}};
+/* ===== the side panel (UX step 3) =====
+   On a wide screen (1100px and up) the rail beside the reader changes with the page: who's in the scene and the chapter's terms on a
+   story page, a decision's outcome beside its options, notes on a lesson, the answered list and the score on a quiz, bookmarks on the
+   Audiobook (whose chapter list moves to the left rail). Under 1100px everything stays in the page where it was. Moved nodes leave a
+   hidden slot behind, so a resize puts them back; a redrawn page has no slot, and the old copy goes with the panel. frame.js does the rest. */
+const WIDE=matchMedia("(min-width:1100px)");
+const PANEL_PAGES=[null,"full","ref","book","mock"]; // pages with the right rail; the others use its width for themselves
+function ctxBack(){const cx=$("ctx"),lb=$("lbook");if(!cx)return;
+  for(const [sel,slot] of [[".outcome","outslot"],[".xray","xrayslot"]]){const n=cx.querySelector(sel),s=$(slot);if(n&&s)s.replaceWith(n);else if(s)s.remove()}
+  if(lb){const l=lb.querySelector("#bklist"),s=$("bkslot");if(l&&s)s.replaceWith(l);lb.innerHTML="";lb.hidden=true}
+  cx.innerHTML="";cx.hidden=true;cx.removeAttribute("data-kind")}
+function ctxMove(node,slot,into){if(!node)return;const s=document.createElement("span");s.id=slot;s.hidden=true;node.replaceWith(s);into.appendChild(node)}
+function ctxTermsHTML(){const T=[];((CH.lesson||{}).sections||[]).forEach(s=>(s.terms||[]).forEach(t=>T.push(t)));if(!T.length)return "";
+  return `<details class="ctxterms"><summary>Terms in this chapter <span class="prog">${T.length}</span></summary><dl class="ctxdl">${T.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join("")}</dl></details>`}
+function ctxBmHTML(list,empty){return list.length?`<ul class="ctxbms">${list.slice(0,12).map(b=>`<li><button type="button" class="linkbtn" data-ctxbm="${esc(b.id)}">${esc(bmTitle(b))}</button>${bmWhere(b)?`<span class="prog">${esc(bmWhere(b))}</span>`:""}</li>`).join("")}</ul>`:`<p class="prog">${empty}</p>`}
+function ctxQuizHTML(){const q=CH.quiz,ans=S.quiz,f=$("quizform");const got=qi=>{if(ans)return ans.v[qi];const c=f&&f.querySelector(`input[name=q${qi}]:checked`);return c?+c.value:-1};
+  const n=q.filter((_,qi)=>got(qi)>=0).length;
+  return `<p class="ctxsum" id="qnavsum">${ans?`Score <b>${ans.right} of ${q.length}</b>, ${Math.round(ans.right/q.length*100)} percent`:`<b>${n} of ${q.length}</b> answered`}</p><div class="qnav" role="list">${q.map((x,qi)=>{const v=got(qi),st=ans?(v===x.a?"right":"wrong"):v>=0?"done":"";
+    return `<button type="button" role="listitem" class="qnb ${st}" data-qn="${qi}" aria-label="Question ${qi+1}, ${ans?(v===x.a?"right":"wrong"):v>=0?"answered":"not answered"}">${qi+1}</button>`}).join("")}</div>`}
+function ctxWireQuiz(cx){const go=qi=>{const it=$("page").querySelectorAll("fieldset.qitem")[qi];if(!it)return;scrMine(700);it.scrollIntoView({block:"center",behavior:"smooth"});const r=it.querySelector("input:not(:disabled)");if(r)r.focus({preventScroll:true})};
+  cx.querySelectorAll("[data-qn]").forEach(b=>b.onclick=()=>go(+b.dataset.qn));
+  const f=$("quizform");if(f&&!f.dataset.qnav){f.dataset.qnav="1";f.addEventListener("change",()=>{const c=$("ctx");if(c&&c.dataset.kind==="quiz"){c.querySelector(".ctxbody").innerHTML=ctxQuizHTML();ctxWireQuiz(c)}})}}
+function ctxSync(){const cx=$("ctx");if(!cx)return;ctxBack();if($("narbar")){narSlot();narTitle();const cl=$("chlisten");if(cl){cl.hidden=!!NAR.seen||$("narbar").hidden;cl.onclick=()=>$("narplay").click()}} /* a redrawn header keeps its Listen button */const b=document.body;b.dataset.track=TRACK||"home";b.classList.toggle("nopanel",!PANEL_PAGES.includes(TRACK));
+  const lc=$("lchap");if(lc)lc.hidden=!(TRACK==="full"||TRACK==="ref")||$("railgame").hidden;
+  if(!WIDE.matches||document.querySelector(".rail").hidden)return;const pg=$("page");let kind="",head="",body="";
+  if(TRACK==="book"){const lb=$("lbook"),l=$("bklist");if(lb&&l){ctxMove(l,"bkslot",lb);lb.hidden=false}
+    kind="bookmarks";head="Bookmarks";body=ctxBmHTML(bmSort(bmGet().list),"Tap the bookmark above the text to save the spot you're hearing.")}
+  else if(TRACK==="full"&&CH&&S){const st=steps(CH),cur=st[Math.min(S.pos,st.length-1)];
+    if(cur.k==="scene"&&S.picks[cur.i]!==undefined&&pg.querySelector(".outcome")){kind="outcome";head="What happened"}
+    else if(cur.k==="quiz"&&CH.quiz){kind="quiz";head="Quiz";body=ctxQuizHTML()}
+    else if(["open","scene","end"].includes(cur.k)){kind="story";head="In this scene";body=ctxTermsHTML()}
+    else{kind="notes";head="Your notes";body=ctxBmHTML(bmGet().list.filter(b=>b.tr!=="book"&&b.n===CH.num),"Nothing saved in this chapter yet. The bookmark at the top of the page saves it with a note.")}}
+  if(!kind)return;
+  cx.dataset.kind=kind;cx.innerHTML=`<h3 class="ctxh">${head}</h3><div class="ctxbody">${body}</div>`;cx.hidden=false;const cb=cx.querySelector(".ctxbody");
+  if(kind==="outcome")ctxMove(pg.querySelector(".outcome"),"outslot",cb);
+  if(kind==="story"||kind==="outcome"){const x=pg.querySelector(".xray");if(x)ctxMove(x,"xrayslot",kind==="story"?(cb.insertBefore(document.createElement("div"),cb.firstChild)):cb)}
+  if(kind==="story"&&!cb.textContent.trim()){cx.querySelector(".ctxh").textContent="This chapter";cb.innerHTML=`<p class="prog">Who's in each scene and the chapter's terms show here as you read.</p>`}
+  if(kind==="quiz")ctxWireQuiz(cx);
+  cx.querySelectorAll("[data-ctxbm]").forEach(e=>e.onclick=()=>{const m=bmFind(e.dataset.ctxbm);if(m)bmJump(m)})}
+WIDE.addEventListener("change",()=>{try{ctxSync()}catch(e){console.error(e)}});
 boot().finally(bootShow);
 })();

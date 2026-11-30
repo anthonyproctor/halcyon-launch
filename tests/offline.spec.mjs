@@ -269,7 +269,7 @@ test("study progress, quiz answers and bookmarks made offline survive a kill and
   await openApp(page, "#pmp/listen");
   await goOffline(page, browserName);
   await page.goto("about:blank"); await page.goto(P("#pmp/full/1"));
-  await expect(page.locator("#page .chmap")).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator("#page .chhead")).toBeVisible({ timeout: 20_000 });
   for (let i = 0; i < 6 && !(await page.locator("#page .choice").count()); i++) await page.locator("#fnext").click();
   await page.locator("#bmbtn").click();
   await expect(page.locator("#bmbtn")).toHaveAttribute("aria-pressed", "true");
@@ -284,7 +284,7 @@ test("study progress, quiz answers and bookmarks made offline survive a kill and
   if (browserName === "webkit") { await page.goto(P("robots.txt")); await page.evaluate(() => localStorage.setItem("__fakeNet", "on")) }
   W.state.progress[907] = { v: 1, at: 1, list: [{ id: "other-device", n: 2, c: Date.now() - 1000, x: "From the other device", co: "pmp" }] }; // another device's bookmark isn't lost
   await page.goto(P("#pmp/full/1"));
-  await expect(page.locator("#page .chmap")).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator("#page .chhead")).toBeVisible({ timeout: 20_000 });
   await expect.poll(() => W.state.progress[201] && W.state.progress[201].picks, { timeout: 20_000 }).toEqual(picks);
   await expect.poll(() => (W.state.progress[907] && W.state.progress[907].list || []).length, { timeout: 20_000 }).toBe(2);
   expect((await local(page, "halcyon.c201")).picks).toEqual(picks);

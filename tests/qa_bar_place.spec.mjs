@@ -7,7 +7,7 @@ const overlap = (a, b) => !(a.x + a.width <= b.x || b.x + b.width <= a.x || a.y 
 for (const width of [390, 1280]) test(`QA pill at ${width}px: clear of the player bar closed and open, and works from the keyboard`, async ({ page }) => {
   await page.setViewportSize({ width, height: width < 500 ? 844 : 800 });
   await page.goto("/?qa=1#pmp/full/1");
-  await page.locator("#narplay").click();
+  await page.locator("#chlisten, #narplay").filter({ visible: true }).first().click();
   const bar = page.locator("#qabar"), pill = page.locator("#qapill"), panel = page.locator("#qapanel");
   await expect(bar).toBeVisible({ timeout: 15_000 });
   await expect(pill).toHaveAttribute("aria-expanded", "false");
@@ -33,8 +33,8 @@ for (const width of [390, 1280]) test(`QA pill at ${width}px: clear of the playe
   expect(overlap(open, nb), "open panel vs player bar").toBe(false);
   expect(open.x).toBeGreaterThanOrEqual(0); expect(open.x + open.width).toBeLessThanOrEqual(width);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
-  // the scene ticks and the seek bar stay uncovered
-  const seek = await page.locator("#narseek").boundingBox();
+  // the player stays uncovered: the mini player row (UX step 3; the seek bar lives in the player sheet now)
+  const seek = await page.locator("#narmini").boundingBox();
   expect(overlap(open, seek)).toBe(false); expect(overlap(closed, seek)).toBe(false);
   // Escape closes it and gives focus back to the pill; the choice is remembered on this device
   await page.locator("#qaflagbtn").focus();
@@ -43,7 +43,7 @@ for (const width of [390, 1280]) test(`QA pill at ${width}px: clear of the playe
   await expect(pill).toBeFocused();
   await pill.click();
   await page.reload();
-  await page.locator("#narplay").click();
+  await page.locator("#chlisten, #narplay").filter({ visible: true }).first().click();
   await expect(bar).toBeVisible({ timeout: 15_000 });
   await expect(pill).toHaveAttribute("aria-expanded", "true");
   await expect(panel).toBeVisible();

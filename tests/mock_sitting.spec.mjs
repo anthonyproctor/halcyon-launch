@@ -129,7 +129,8 @@ test("a reload mid section keeps the section, the question and the time left", a
   // the Continue link from another screen goes back to the same place
   await page.goto("/#lsat/progress"); await page.reload();
   await expect(page.locator("#contlink")).toHaveText("Continue: Practice exam · Full sitting");
-  await page.locator("#contlink").click();
+  // on a phone the rail's Continue button isn't drawn (UX step 3: the dock); the page's own back link goes to the same place
+  await page.locator("#page .backlink button").click();
   await expect(page.locator("#page > .kicker")).toHaveText("Practice exam · Full sitting · Section 2 of 4 · Question 3 of 25");
 });
 

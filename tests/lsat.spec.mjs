@@ -2,6 +2,7 @@
 // and Reading Comprehension items share one passage that shows once above its run of questions, in the quiz and after checking.
 // Chapter 1 is served from tests/fixtures/lsat_ch01.js so these tests don't depend on the real chapter's content.
 import { test, expect } from "@playwright/test";
+import { goSec } from "./fixtures/frame.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -12,7 +13,7 @@ const withFixture = page => page.route("**/courses/lsat/full/ch01.js*", r => r.f
 const open = async (page, hash) => { await withFixture(page); await page.goto("/" + hash); await page.reload() };
 const toQuiz = async page => {
   await open(page, "#lsat/full/1");
-  await page.locator("#page .chmap").getByRole("button", { name: /^Quiz/ }).click();
+  await goSec(page, { label: /^Quiz/ });
   await expect(page.locator("#quizform")).toBeVisible();
 };
 const noSideScroll = async page => expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);

@@ -1,6 +1,7 @@
 // Nav (2026-10-17): one World button holds the cast (People tab) and, for books with a field guide, the field guide (Places and things tab).
 // Help replaces the Guide label. Old routes (#<book>/cast, #<book>/guide, #<book>/guide/<id>) still land on the right tab.
 import { test, expect } from "@playwright/test";
+import { navTo } from "./fixtures/frame.mjs";
 
 async function open(page, route) { await page.goto("about:blank"); await page.goto(route); await page.waitForSelector("#page h1") }
 const noSideScroll = page => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
@@ -19,7 +20,7 @@ test("the nav has World and Help, and no Cast or Field guide buttons", async ({ 
 
 test("World opens People, and on PMP the Places and things tab shows the guide", async ({ page }) => {
   await open(page, "/#pmp/home");
-  await page.locator("#worldlink").click();
+  await navTo(page, "world");
   await expect(page).toHaveURL(/#pmp\/cast$/);
   await expect(page.locator("#page h1")).toHaveText("World");
   await expect(page.locator("#worldlink")).toHaveClass(/\bon\b/);
@@ -43,7 +44,7 @@ test("World opens People, and on PMP the Places and things tab shows the guide",
 
 test("on CISA World is just People, with no Places and things tab", async ({ page }) => {
   await open(page, "/#cisa/home");
-  await page.locator("#worldlink").click();
+  await navTo(page, "world");
   await expect(page).toHaveURL(/#cisa\/cast$/);
   await expect(page.locator("#page h1")).toHaveText("World");
   await expect(page.locator("#page .castcard").first()).toBeVisible();
@@ -68,7 +69,7 @@ test("#pmp/guide/breather deep-links to the Places and things entry", async ({ p
 
 test("the Help button opens the help page", async ({ page }) => {
   await open(page, "/#pmp/home");
-  await page.locator("#guidelink").click();
+  await navTo(page, "help");
   await expect(page).toHaveURL(/#guide$/);
   await expect(page.locator("#page h1")).toHaveText("How to use it");
   await expect(page.locator("#page .kicker")).toHaveText("Help");

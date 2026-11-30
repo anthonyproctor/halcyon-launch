@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
 <title>Halcyon Admin</title>
+<link rel="preload" href="/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/tokens.css"><!-- the app's colors and self hosted fonts (DESIGN.md) -->
 <style>
-:root{--bg:#f3f1ec;--page:#fbfaf7;--ink:#1d2024;--muted:#5d636b;--line:#dcd8cf;--soft:#ece9e2;--accent:#28536b;--on:#fff;--good:#2e7350;--bad:#a63c32;--warn:#94660c;color-scheme:light}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121417;--page:#1a1d21;--ink:#e7e5e0;--muted:#a0a5ab;--line:#2e3238;--soft:#23272c;--accent:#8dbcd4;--on:#121417;--good:#74c69a;--bad:#ec8b80;--warn:#e0ab48;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#121417;--page:#1a1d21;--ink:#e7e5e0;--muted:#a0a5ab;--line:#2e3238;--soft:#23272c;--accent:#8dbcd4;--on:#121417;--good:#74c69a;--bad:#ec8b80;--warn:#e0ab48;color-scheme:dark}
+:root{--on:var(--on-accent);--warn:var(--mid-ink)} /* colors come from /css/tokens.css (UX step 3) */
 *{box-sizing:border-box}html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+body{background:var(--bg);color:var(--ink);font:var(--fs-meta)/1.45 var(--font-ui)}
 a{color:var(--accent)}
 .wrap{max-width:980px;margin:0 auto;padding-inline:16px;padding-block:24px 48px}
-h1{font:600 28px Georgia,serif;margin:0 0 4px}h2{font:600 19px Georgia,serif;margin:0 0 8px}
-h3{font:600 15px Georgia,serif;margin:14px 0 4px}
+h1{font:600 var(--fs-title) var(--font-story);margin:0 0 4px}h2{font:600 var(--fs-lead) var(--font-story);margin:0 0 8px}
+h3{font:600 var(--fs-ui) var(--font-ui);margin:14px 0 4px}
 section{margin-top:28px;scroll-margin-top:12px}
 .backgame{display:inline-block;min-height:24px;padding:4px 0;line-height:16px}
 .top{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;justify-content:space-between}
@@ -30,7 +30,7 @@ th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;
 td{padding:8px 10px;border-top:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
 .muted{color:var(--muted);font-size:13px}.ok{color:var(--good)}.bad{color:var(--bad)}
 .hint{margin:6px 0 10px}
-code{font:13px ui-monospace,Menlo,monospace;word-break:break-all}
+code{font:var(--fs-meta) var(--font-mono);word-break:break-all}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .tg{display:inline-flex;align-items:center;gap:8px;min-height:24px;cursor:pointer;white-space:nowrap}
 .tg input{width:24px;height:24px;margin:0;accent-color:var(--accent);cursor:pointer}
@@ -40,7 +40,7 @@ code{font:13px ui-monospace,Menlo,monospace;word-break:break-all}
 /* summary strip */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px;margin-bottom:12px}
 .stat{background:var(--page);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
-.stat b{display:block;font:600 22px/1.2 Georgia,serif}.stat span{font-size:12px;color:var(--muted)}
+.stat b{display:block;font:600 var(--fs-lead)/1.2 var(--font-story)}.stat span{font-size:12px;color:var(--muted)}
 
 /* toolbar */
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}

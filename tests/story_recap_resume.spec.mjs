@@ -2,6 +2,7 @@
 // mid-chapter return, the Story so far button's panel, and a course with no recaps file showing none of it. Expected text comes from
 // full/v2/recaps.js through its own helpers with the seeded state, never from the engine's DOM.
 import { test, expect } from "@playwright/test";
+import { goSec, secNow, openContents, openStory, openPlayer } from "./fixtures/frame.mjs";
 
 const fresh = extra => ({ pos: 0, max: 0, picks: {}, m: { trust: 50, conf: 50, health: 50 }, score: 0, flags: {}, dom: { "People": [0, 0], "Process": [0, 0], "Business Environment": [0, 0] }, drills: {}, ex: null, quiz: null, ...extra });
 const ch1Done = flags => fresh({ pos: 99, max: 99, picks: { 0: 1, 1: 2, 2: 0, 3: 0, 4: 1, 5: 3, 6: 3, 7: 2, 8: 2, 9: 0, 10: 1, 11: 3 }, flags, doneAt: "2026-10-01T10:00:00.000Z" });
@@ -70,9 +71,9 @@ test("resume mid-chapter: a Story so far card with the short recap, More for the
   await open(page, "/#pmp/full/2");
   await expect(page.locator("#rcatch")).toBeVisible();
   // moving to another page retires it, and going back doesn't bring it back
-  await page.locator('.sdot[data-p="0"]').click();
+  await goSec(page, { p: 0 });
   await expect(page.locator("#rcatch")).toHaveCount(0);
-  await page.locator(`.sdot[data-p="${pos}"]`).click();
+  await goSec(page, { p: pos });
   await expect(page.locator("#rcatch")).toHaveCount(0);
 });
 
@@ -97,18 +98,17 @@ test("Story so far button: opens the panel with this page's full recap, Escape c
   const st = await stepsOf(page, 2), pos = posOf(st, "scene", 5);
   await seed(page, { c201: ch1Done({}), c202: fresh({ pos, max: pos, picks: { 0: 0, 1: 1, 2: 2, 3: 3, 4: 1 } }) });
   await open(page, "/#pmp/full/2");
-  const btn = page.locator("#storybtn");
-  await expect(btn).toHaveText("Story so far");
-  // it sits with Where am I in the chapter tools
-  expect(await page.evaluate(() => document.getElementById("storybtn").parentElement === document.getElementById("wherebtn").parentElement)).toBe(true);
-  await btn.click();
+  // UX step 3: Story so far is a tab of the one chapter sheet, next to Where am I and Contents
+  const btn = page.locator("#chsheetbtn");
+  await openStory(page);
+  await expect(page.locator("#wpanel [role=tab]")).toHaveText(["Where am I?", "Story so far", "Contents"]);
   const panel = page.locator("#wpanel");
   await expect(panel).toBeVisible();
   await expect(panel).toHaveAttribute("role", "dialog");
   await expect(panel).toHaveAttribute("data-mode", "story");
   await expect(panel).toHaveAttribute("data-pid", "s5");
   await expect(page.locator("#wtitle")).toHaveText("Story so far");
-  await expect(page.locator("#wtitle")).toBeFocused();
+  await expect(page.locator("#wtab-story")).toBeFocused();
   const { x } = await recapFor(page, 2, "s5");
   await expect(page.locator("#wherehere")).toHaveText(x.here);
   expect(await textOf(page.locator("#wstory"))).toBe(norm(x.full));
@@ -119,7 +119,7 @@ test("Story so far button: opens the panel with this page's full recap, Escape c
   // on the opening page it's the chapter's previously text
   await seed(page, { c202: fresh(), "recap.pmp2.2": { open: false, seen: Date.now() } });
   await open(page, "/#pmp/full/2");
-  await page.locator("#storybtn").click();
+  await openStory(page);
   const { prev } = await recapFor(page, 2, "open");
   expect(await textOf(page.locator("#wstory"))).toBe(norm(prev));
   await page.locator("#wclose").click();
@@ -151,7 +151,7 @@ for (const scheme of ["light", "dark"]) {
       return out;
     }, sel);
     expect(await check(".rcatch, .rcatch *, .chtools > button")).toEqual([]);
-    await page.locator("#storybtn").click();
+    await openStory(page);
     expect(await check(".wpanel, .wpanel *")).toEqual([]);
   });
 }
@@ -159,12 +159,12 @@ for (const scheme of ["light", "dark"]) {
 test("a course with no recaps file shows none of it", async ({ page }) => {
   // CPHIMS: open chapter 2 and move on to the lesson, so the engine saves a real mid-chapter state, then come back to it
   await open(page, "/#cphims/full/2");
-  await expect(page.locator("#page .chmap")).toBeVisible();
-  await expect(page.locator("#recapcard, #rcatch, #rback, #storybtn, #wherebtn, .rnote")).toHaveCount(0);
+  await expect(page.locator("#page .chhead")).toBeVisible();
+  await expect(page.locator("#recapcard, #rcatch, #rback, #wtab-story, #wtab-where, .rnote")).toHaveCount(0);
   await page.locator("#fnext").click();
   await expect(page.locator("#page .kicker").first()).toContainText("lesson");
   await open(page, "/#cphims/full/2");
   await expect(page.locator("#page .kicker").first()).toContainText("lesson");
-  await expect(page.locator("#recapcard, #rcatch, #rback, #storybtn, #wherebtn, .rnote, #wpanel")).toHaveCount(0);
+  await expect(page.locator("#recapcard, #rcatch, #rback, #wtab-story, #wtab-where, .rnote, #wpanel")).toHaveCount(0);
   await expect(page.locator("#wherecard")).toBeHidden();
 });

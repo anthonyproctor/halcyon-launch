@@ -2,6 +2,7 @@
 // notes in chapters 1 to 3. Expected text is read from full/v2/recaps.js through its own helpers with the state the test seeded, never from
 // the engine's DOM, and the spoiler checks look for later pages' recap text that must not appear.
 import { test, expect } from "@playwright/test";
+import { goSec, secNow, openContents, openStory, openPlayer } from "./fixtures/frame.mjs";
 
 const DAY = 864e5;
 const fresh = extra => ({ pos: 0, max: 0, picks: {}, m: { trust: 50, conf: 50, health: 50 }, score: 0, flags: {}, dom: { "People": [0, 0], "Process": [0, 0], "Business Environment": [0, 0] }, drills: {}, ex: null, quiz: null, ...extra });
@@ -76,7 +77,7 @@ test("Previously on: opens itself the first time and after 4 days away, stays on
   await expect(page.locator("#rctoggle")).toHaveAttribute("aria-expanded", "true");
   await expect(page.locator("#rcbody")).toBeVisible();
   // a redraw in the same visit keeps it open
-  await page.locator("#wherebtn").click(); await page.keyboard.press("Escape");
+  await page.locator("#chsheetbtn").click(); await page.keyboard.press("Escape");
   await expect(page.locator("#rctoggle")).toHaveAttribute("aria-expanded", "true");
 
   // a 1 day gap: collapsed to one line
@@ -116,7 +117,7 @@ test("Where am I: a mid-chapter page shows its own here line, recap and cast, an
   const { x, pids } = await recapFor(page, 2, "s5");
 
   // open from the chapter header with the keyboard
-  await page.locator("#wherebtn").focus(); await page.keyboard.press("Enter");
+  await page.locator("#chsheetbtn").focus(); await page.keyboard.press("Enter");
   const panel = page.locator("#wpanel");
   await expect(panel).toBeVisible();
   await expect(panel).toHaveAttribute("role", "dialog");
@@ -149,8 +150,9 @@ test("Where am I: a mid-chapter page shows its own here line, recap and cast, an
   await page.locator("#wshort p").first().click();
   await page.keyboard.press("Escape");
   await expect(panel).toHaveCount(0);
-  await expect(page.locator("#wherebtn")).toBeFocused();
-  // the rail button opens the same page's panel; Close closes it
+  await expect(page.locator("#chsheetbtn")).toBeFocused();
+  // the rail button opens the same page's panel; Close closes it (the side panel is a wide screen thing since UX step 3)
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.locator("#railwhere").click();
   await expect(page.locator("#wpanel")).toHaveAttribute("data-pid", "s5");
   await expect(page.locator("#wherecard .whereline")).toHaveText(x.here);
@@ -165,7 +167,7 @@ test("Where am I: the quiz or a drill opened early from Contents, and focus mode
   // two decisions answered, reader jumps to the quiz: the furthest page read is decision 2 (s1); decision 3 (s2) is open but unread
   await seed(page, { c201: ch1Done({}), c202: fresh({ pos: posOf(st, "quiz"), max: 4, picks: { 0: 0, 1: 1 } }), "lastplace.pmp": { t: "full", n: 2 } });
   await open(page, "/#pmp/full/2");
-  await page.locator("#wherebtn").click();
+  await page.locator("#chsheetbtn").click();
   await expect(page.locator("#wpanel")).toHaveAttribute("data-pid", "s1");
   const { x } = await recapFor(page, 2, "s1");
   await expect(page.locator("#wherehere")).toHaveText(x.here);
@@ -174,14 +176,14 @@ test("Where am I: the quiz or a drill opened early from Contents, and focus mode
   await seed(page, { storymode: true, c202: fresh({ pos: 14, max: 14, picks: Object.fromEntries([...Array(12)].map((_, i) => [i, 0])) }) });
   await open(page, "/#pmp/full/2");
   await expect(page.locator("#page .kicker").first()).toContainText("lesson");
-  await page.locator("#wherebtn").click();
+  await page.locator("#chsheetbtn").click();
   await expect(page.locator("#wpanel")).toHaveAttribute("data-pid", "end");
   await page.keyboard.press("Escape");
   // the opening page: the panel doesn't repeat the card; its button opens the card instead
   await seed(page, { storymode: false, c202: fresh(), "recap.pmp2.2": { open: false, seen: Date.now() } });
   await open(page, "/#pmp/full/2");
   await expect(page.locator("#rctoggle")).toHaveAttribute("aria-expanded", "false");
-  await page.locator("#wherebtn").click();
+  await page.locator("#chsheetbtn").click();
   await expect(page.locator("#wmore")).toHaveCount(0);
   await page.locator("#wcard").click();
   await expect(page.locator("#wpanel")).toHaveCount(0);
@@ -204,7 +206,7 @@ test("orientation notes show once, after the page they name, and Got it dismisse
   await card.getByRole("button", { name: /Got it/ }).click();
   await expect(page.locator("#page .rnote")).toHaveCount(0);
   // back to the opening and forward again: not shown again; nor after a reload
-  await page.locator('.sdot[data-p="0"]').click();
+  await goSec(page, { p: 0 });
   await page.locator("#fnext").click();
   await expect(page.locator("#page .rnote")).toHaveCount(0);
   await open(page, "/#pmp/full/1");
@@ -219,10 +221,10 @@ test("orientation notes show once, after the page they name, and Got it dismisse
   await page.locator("#page .choice").first().click();
   await page.locator("#next").click();
   await expect(page.locator("#page .rnote .rnh")).toHaveText(await page.evaluate(() => window.HALCYON_RECAPS.ch[1].notes.s3.title));
-  const here = await page.locator(".sdot.now").getAttribute("data-p");
-  await page.locator(`.sdot[data-p="${posOf(st, "scene", 3)}"]`).click();
+  const here = await secNow(page);
+  await goSec(page, { p: posOf(st, "scene", 3) });
   await expect(page.locator("#page .rnote")).toHaveCount(0);
-  await page.locator(`.sdot[data-p="${here}"]`).click();
+  await goSec(page, { p: here });
   await expect(page.locator("#page .rnote")).toHaveCount(0);
   // a decision's note waits until it's answered: s0 to s8 answered, the reader jumps to the quiz, and s9's note doesn't show
   const st9 = Object.fromEntries([...Array(9)].map((_, i) => [i, 0]));
@@ -230,7 +232,7 @@ test("orientation notes show once, after the page they name, and Got it dismisse
   await open(page, "/#pmp/full/1");
   await expect(page.locator("#page .kicker").first()).toContainText("quiz");
   await expect(page.locator("#page .rnote")).toHaveCount(0);
-  await page.locator("#wherebtn").click();
+  await page.locator("#chsheetbtn").click();
   await expect(page.locator("#wpanel")).toHaveAttribute("data-pid", "s8");
   await page.keyboard.press("Escape");
   // a chapter with no notes (chapter 4) never shows one
@@ -280,14 +282,14 @@ for (const [w, h] of [[390, 844], [1280, 900]]) for (const scheme of ["light", "
       out.push(...(document.documentElement.scrollWidth > document.documentElement.clientWidth ? ["sideways scroll " + document.documentElement.scrollWidth] : []));
       return out;
     }, sel);
-    const SEL = ".rnote, .rnote *, .chtools > button, .wherecard, .wherecard *";
+    const SEL = ".rnote, .rnote *, .chhead, .chhead *, .wherecard, .wherecard *";
     expect(await check(SEL)).toEqual([]);
-    await page.locator('.sdot[data-p="0"]').click();
+    await goSec(page, { p: 0 });
     await expect(page.locator("#recapcard")).toBeVisible();
     expect(await check(".recap, .recap *")).toEqual([]);
     await page.locator("#rctoggle").click(); // collapse: the one line view
     expect(await check(".recap, .recap *")).toEqual([]);
-    await page.locator("#wherebtn").click();
+    await page.locator("#chsheetbtn").click();
     await page.locator("#wmore").click();
     expect(await check(".wpanel, .wpanel *")).toEqual([]);
     // the panel fits the screen and scrolls inside itself
@@ -332,7 +334,7 @@ test("back after days away, mid-chapter: the Story so far card takes the Been a 
   // a recent reader on the opening page gets neither
   await seed(page, { c202: fresh(), "readat.pmp2.2": now - DAY, c99990: { pins: [], last: { pmp: { t: "full", n: 2, at: now - DAY } }, at: now - DAY } });
   await open(page, "/#pmp/full/2");
-  await expect(page.locator("#page .chmap")).toBeVisible();
+  await expect(page.locator("#page .chhead")).toBeVisible();
   await expect(page.locator("#rback")).toHaveCount(0);
   await expect(page.locator("#rcatch")).toHaveCount(0);
 });

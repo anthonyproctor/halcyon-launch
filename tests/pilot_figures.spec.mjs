@@ -4,6 +4,7 @@
 // propSay and tools/voices.mjs) says the alt text, never the markup. The figures are injected into the real ch4 and mock files on the way in.
 // FIG_SHOTS=<dir> also saves screenshots at 390 px, light and dark.
 import { test, expect } from "@playwright/test";
+import { goSec } from "./fixtures/frame.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -26,7 +27,7 @@ const loaded = loc => loc.evaluate(async img => { if (!img.complete) await new P
 async function toQuiz(page) {
   await quizFigs(page);
   await page.goto("/#pilot/full/4"); await page.reload();
-  await page.locator("#page .chmap").getByRole("button", { name: /^Quiz/ }).click();
+  await goSec(page, { label: /^Quiz/ });
   await expect(page.locator("#quizform")).toBeVisible();
 }
 async function toMock(page) {

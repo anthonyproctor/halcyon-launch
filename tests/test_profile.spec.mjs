@@ -23,7 +23,7 @@ const pageviews = page => page.evaluate(() => (window.vaq || []).filter(([k]) =>
 const noDialogs = page => page.on("dialog", d => { throw new Error("a browser dialog opened: " + d.message()) });
 
 async function decide(page, n = 0) {
-  await expect(page.locator("#page .chmap")).toBeVisible();
+  await expect(page.locator("#page .chhead")).toBeVisible();
   for (let i = 0; i < 6 && !(await page.locator("#page .choice").count()); i++) await page.locator("#fnext").click();
   await page.locator("#page .choice").nth(n).click();
   await expect(page.locator("#page .outcome")).toBeVisible();
@@ -99,7 +99,7 @@ test("test profile: real progress, mocks, study log, place and Continue stay unt
   // the test profile's Continue points at test state
   await page.clock.runFor(1000);
   await page.goto("/?qa=1#pmp/full/1"); // the Library lists PMP; its test Continue now points at this chapter, the real one at the mock
-  await expect(page.locator("#page .chmap")).toBeVisible();
+  await expect(page.locator("#page .chhead")).toBeVisible();
   await page.goto("/?qa=1#library");
   await expect(page.locator("#libcont")).toContainText("Chapter 1");
   expect(await page.locator("#libcont").textContent()).not.toBe(cont);
@@ -113,7 +113,7 @@ test("test profile: real progress, mocks, study log, place and Continue stay unt
   await page.goto("/?qa=1#library");
   await expect(page.locator("#libcont")).toHaveText(cont);
   await page.goto("/?qa=1#pmp/full/1");
-  await expect(page.locator("#page .chmap")).toBeVisible();
+  await expect(page.locator("#page .chhead")).toBeVisible();
   const after = await realKeys(page);
   for (const k of ["halcyon.c201", "halcyon.c905", "halcyon.c900", "halcyon.c10910", "halcyon.bookpos.pmp.3", "halcyon.carpos.f1-open", "halcyon.c908"]) expect(after[k], k).toBe(before[k]);
   // the real chapter state is the real decision
@@ -278,7 +278,7 @@ async function openQA(page) { if (await page.locator("#qapill").getAttribute("ar
 test("the QA bar's Test profile button switches profiles while a page plays", async ({ page }) => {
   noDialogs(page);
   await page.goto("/?qa=1#pmp/full/1");
-  await page.locator("#narplay").click();
+  await page.locator("#chlisten, #narplay").filter({ visible: true }).first().click();
   await expect(page.locator("#qabar")).toBeVisible({ timeout: 15_000 });
   await openQA(page);
   const btn = page.locator("#qatpbtn");
@@ -291,12 +291,12 @@ test("the QA bar's Test profile button switches profiles while a page plays", as
   const before = await realKeys(page);
   // narration in the test profile: its listening spot and study time land in the test namespace
   await page.goto("/?qa=1#pmp/full/1");
-  await page.locator("#narplay").click();
+  await page.locator("#chlisten, #narplay").filter({ visible: true }).first().click();
   await expect(page.locator("#qabar")).toBeVisible({ timeout: 15_000 });
   await openQA(page);
   await expect(page.locator("#qatpbtn")).toHaveAttribute("aria-pressed", "true");
   await page.waitForTimeout(1500);
-  await page.locator("#narplay").click();
+  await page.locator("#chlisten, #narplay").filter({ visible: true }).first().click();
   await page.evaluate(() => window.dispatchEvent(new Event("pagehide")));
   expect(await testKeys(page)).toContain(TP + "route");
   expect(await realKeys(page)).toEqual(before);
@@ -334,7 +334,7 @@ test("switch edge cases: an address edit with ?test=1 leaves the real place alon
   await expect(page.locator("#qatoggle")).not.toBeChecked();
   // back in the real profile online, the real decision came back from the server, and QA mode's flag survived the sign in reload
   await page.goto("http://halcyon.test/?qa=1#pmp/full/1");
-  await expect(page.locator("#qatoggle, #page .chmap").first()).toBeVisible();
+  await expect(page.locator("#qatoggle, #page .chhead").first()).toBeVisible();
   expect(JSON.parse(await page.evaluate(() => localStorage.getItem("halcyon.c201"))).picks).toEqual(picks);
   await page.reload();
   await expect(page.locator("body.qa-on")).toHaveCount(1);

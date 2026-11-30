@@ -2,6 +2,7 @@
 // A timed stop fades the volume over its last 10 seconds, pauses, saves the spot like any pause and puts the volume back. "End of chapter"
 // stops the Audiobook from rolling into the next chapter. The tests drive window.__sleep with a timer in milliseconds, so nothing waits minutes.
 import { test, expect } from "@playwright/test";
+import { openPlayer } from "./fixtures/frame.mjs";
 
 const saved = page => page.evaluate(() => JSON.parse(localStorage.getItem("halcyon.c904") || "null"));
 const playing = page => page.waitForFunction(() => { const a = window.__nar.audio; return !a.paused && a.currentTime > 0.3 }, null, { timeout: 30_000 });
@@ -14,10 +15,11 @@ async function noSideScroll(page, where) {
 for (const width of [390, 1280]) test(`the moon button and its menu fit the player bar at ${width}px, and the menu works from the keyboard`, async ({ page }) => {
   await page.setViewportSize({ width, height: 844 });
   await page.goto("/#pmp/full/1");
+  await openPlayer(page); // UX step 3: the moon lives in the full player sheet
   const btn = page.locator("#narsleep"), menu = page.locator("#narsleepmenu");
   await expect(btn).toBeVisible();
   await expect(btn).toHaveAttribute("aria-label", "Sleep timer, off");
-  // same row as the skip buttons: it doesn't push the bar onto another line
+  // same row as the skip buttons in the player sheet
   const [b, n] = [await btn.boundingBox(), await page.locator("#narnext").boundingBox()];
   expect(Math.abs((b.y + b.height / 2) - (n.y + n.height / 2))).toBeLessThan(4);
   expect(b.height).toBeGreaterThanOrEqual(24);
@@ -51,7 +53,7 @@ for (const width of [390, 1280]) test(`the moon button and its menu fit the play
 
 test("a timed stop fades the volume, pauses, saves the spot and puts the volume back", async ({ page }) => {
   await page.goto("/#pmp/full/1");
-  await page.locator("#narplay").click();
+  await page.locator("#chlisten, #narplay").filter({ visible: true }).first().click();
   await playing(page);
   await page.evaluate(() => { window.__nar.audio.volume = 0.8; window.__sleep.set("15", 2500, 2000) }); // 2.5 s timer, the last 2 s fade
   await expect(page.locator("#narsleept")).toHaveText(/^\ds$/);
@@ -71,11 +73,11 @@ test("a timed stop fades the volume, pauses, saves the spot and puts the volume 
 
 test("pausing by hand during the fade puts the volume back at once", async ({ page }) => {
   await page.goto("/#pmp/full/1");
-  await page.locator("#narplay").click();
+  await page.locator("#chlisten, #narplay").filter({ visible: true }).first().click();
   await playing(page);
   await page.evaluate(() => window.__sleep.set("15", 4000, 3500));
   await expect.poll(() => page.evaluate(() => window.__nar.audio.volume), { timeout: 5_000 }).toBeLessThan(0.9);
-  await page.locator("#narplay").click();
+  await page.locator("#chlisten, #narplay").filter({ visible: true }).first().click();
   await expect.poll(() => page.evaluate(() => window.__nar.audio.volume)).toBe(1);
 });
 

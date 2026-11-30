@@ -69,7 +69,7 @@ const lift = page => page.evaluate(async () => { const S = window.__spy, el = do
   for (let i = 0; i < 6; i++) { S.last = performance.now(); scrollBy(0, -20); await frame(); } });
 const scrollsDuringHand = page => page.evaluate(() => window.__spy.log.filter(x => x.hand).map(x => `${x.k} at ${Math.round(x.at)} ${x.scr} from ${x.why}`));
 const startListening = async page => {
-  await page.locator("#narplay").tap();
+  await page.locator("#chlisten, #narplay").filter({ visible: true }).first().tap();
   await page.waitForFunction(() => window.__nar && !window.__nar.audio.paused, null, { timeout: 15_000 });
 };
 
@@ -80,7 +80,7 @@ for (const [size, viewport] of Object.entries(SIZES)) {
     test("chapter page reading aloud: the bar stays on the bottom through finger scrolls, follow scrolls and a page turn mid-scroll", async ({ page }) => {
       await spy(page);
       await page.goto("/#pilot/full/1");
-      await expect(page.locator("#page .chmap")).toBeVisible();
+      await expect(page.locator("#page .chhead")).toBeVisible();
       await barAtBottom(page, "chapter loaded");
       await startListening(page);
       await barAtBottom(page, "listening");
@@ -127,7 +127,7 @@ for (const [size, viewport] of Object.entries(SIZES)) {
     test("a tapped Next turns the page and scrolls to the new step at once, even when the tap wobbles", async ({ page }) => {
       await spy(page);
       await page.goto("/#pilot/full/1");
-      await expect(page.locator("#page .chmap")).toBeVisible();
+      await expect(page.locator("#page .chhead")).toBeVisible();
       await page.evaluate(() => window.__spy.raw.call(window, 0, document.documentElement.scrollHeight));
       await page.waitForTimeout(300);
       // iOS sends a touchmove or two inside an ordinary tap; the page itself does not move
@@ -143,12 +143,12 @@ for (const [size, viewport] of Object.entries(SIZES)) {
       await spy(page);
       await page.goto("/?qa=1&test=1#pmp/full/1");
       await expect(page.locator("#tpbadge")).toBeVisible();
-      await expect(page.locator("#page .chmap")).toBeVisible();
+      await expect(page.locator("#page .chhead")).toBeVisible();
       await startListening(page);
       await barAtBottom(page, "test profile banner on");
       await fingerScroll(page, 600); await barAtBottom(page, "banner on, finger scroll");
       await page.evaluate(() => window.__spy.raw.call(window, 0, 0));
-      await page.locator("#wherebtn").tap();
+      await page.locator("#chsheetbtn").tap();
       await expect(page.locator("#wpanel")).toBeVisible();
       await barAtBottom(page, "Where am I open");
       await page.keyboard.press("Escape");

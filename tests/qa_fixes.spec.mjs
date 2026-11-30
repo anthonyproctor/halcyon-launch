@@ -3,6 +3,7 @@
 // ("A text from Maisie"), tap targets are at least 24 by 24 (WCAG 2.2 2.5.8), and portraits and chapter art are
 // requested only when the file exists (assets.js), so a normal page makes no image request that 404s.
 import { test, expect } from "@playwright/test";
+import { goSec, secNow, openContents, openStory, openPlayer } from "./fixtures/frame.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -51,7 +52,7 @@ test.describe("a course with no mock question bank (CISA)", () => {
     const last = await page.evaluate(() => Math.max(...window.HALCYON_DATA.cisa.full.filter(c => c && c.scenes).map(c => c.num)));
     await seedBest(page, "cisa", last, 50100);
     await open(page, `#cisa/full/${last}`);
-    await page.locator("#page .sdot[title='Chapter ending']").click();
+    await goSec(page, { label: "Chapter ending" });
     await expect(page.locator("#replay")).toBeVisible();
     await expect(page.locator("#tomock")).toHaveCount(0);
     // progress: no readiness card (it reads a timed mock), no mock exams table, no plan line that opens a mock
@@ -79,8 +80,8 @@ test.describe("page narration picks the full clip", () => {
     test(`CISA ch1 ${pid}`, async ({ page }) => {
       await seedBest(page, "cisa", 1, 50100, upTo);
       await open(page, "#cisa/full/1");
-      await page.waitForSelector("#page .chmap");
-      await page.locator(`#page .sdot[title^='${label}']`).click();
+      await page.waitForSelector("#page .chhead");
+      await goSec(page, { label: new RegExp("^" + label.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) });
       await page.waitForFunction(pid => { const N = window.__nar; return N && N.page && N.page.replace(/_(alt|fixed|v\d+)$/, "") === pid && N.cands_for === N.page }, pid);
       const r = await page.evaluate(() => ({ page: window.__nar.page, cands: window.__nar.cands }));
       expect(r.page, JSON.stringify(r.cands)).toBe(pid);
@@ -109,7 +110,7 @@ for (const width of [390, 1280]) {
     await page.goto("/#library"); await page.waitForSelector("#page h1"); await check("library");
     await page.goto("/#upcoming"); await page.waitForSelector("#page h1"); await check("upcoming");
     await page.goto("/#pmp/home"); await page.waitForSelector("#page h1"); await check("pmp home");
-    await page.goto("/#pmp/full/1"); await page.waitForSelector("#page .chmap"); await check("pmp ch1 open");
+    await page.goto("/#pmp/full/1"); await page.waitForSelector("#page .chhead"); await check("pmp ch1 open");
     await page.locator("#fnext").click(); await check("pmp ch1 lesson");
     await page.goto("/#pmp/listen"); await page.waitForSelector("#page h1"); await check("pmp audiobook");
     await page.goto("/#pmp/mock/1"); await page.locator("#practice").click(); await check("pmp mock practice");
@@ -126,7 +127,7 @@ test("no portrait or chapter art request 404s on normal pages", async ({ page })
   const bad = [];
   page.on("response", r => { const u = new URL(r.url()); if (/\/(cast|art)\//.test(u.pathname) && /\.(jpg|svg|png|webp)$/.test(u.pathname) && r.status() >= 400) bad.push(`${r.status()} ${u.pathname}`) });
   for (const c of ["pmp", "pilot", "cisa", "cphims"]) {
-    await page.goto(`/#${c}/full/1`); await page.waitForSelector("#page .chmap"); await page.waitForTimeout(400);
+    await page.goto(`/#${c}/full/1`); await page.waitForSelector("#page .chhead"); await page.waitForTimeout(400);
     await page.goto(`/#${c}/cast`); await page.waitForSelector("#page h1"); await page.waitForTimeout(600);
     await page.goto(`/#${c}/home`); await page.waitForSelector("#page h1"); await page.waitForTimeout(300);
   }

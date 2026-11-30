@@ -67,7 +67,7 @@ test("non-tester: ?qa=1&test=1 does nothing, no QA bar or Flag, and the Guide ha
   await watchStorage(page);
   await page.goto(HOST + "/?qa=1&test=1#pmp/full/1");
   await booted(page);
-  await expect(page.locator("#page .chmap")).toBeVisible();
+  await expect(page.locator("#page .chhead")).toBeVisible();
   await expectNoQA(page);
   expect(await loads(page)).toBe(1); // never opened the test profile, so it never had to reload out of it
   // nothing ever landed in the test namespace

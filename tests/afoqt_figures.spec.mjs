@@ -3,6 +3,7 @@
 // checking; text options are untouched; nothing scrolls sideways at 390 px, light or dark. Chapter 1 is served from tests/fixtures/afoqt_ch01.js.
 // FIG_SHOTS=<dir> also saves a screenshot of each kind at 390 px, light and dark.
 import { test, expect } from "@playwright/test";
+import { goSec } from "./fixtures/frame.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,7 +14,7 @@ const SHOTS = process.env.FIG_SHOTS || "";
 const toQuiz = async page => {
   await page.route("**/courses/afoqt/full/ch01.js*", r => r.fulfill({ status: 200, contentType: "application/javascript", body: FIXTURE }));
   await page.goto("/#afoqt/full/1"); await page.reload();
-  await page.locator("#page .chmap").getByRole("button", { name: /^Quiz/ }).click();
+  await goSec(page, { label: /^Quiz/ });
   await expect(page.locator("#quizform")).toBeVisible();
 };
 const noSideScroll = async page => expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);

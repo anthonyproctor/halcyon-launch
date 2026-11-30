@@ -117,6 +117,6 @@ for (const width of [390, 1280]) for (const scheme of ["light", "dark"]) {
       expect(wrap.sw).toBeGreaterThan(wrap.cw); // the grid scrolls inside its box, not the page
     }
     const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    expect(scheme === "dark" ? bg !== "rgb(243, 241, 236)" : bg === "rgb(243, 241, 236)").toBe(true);
+    expect(bg).toBe(scheme === "dark" ? "oklch(0.165 0.008 60)" : "oklch(0.97 0.01 82)"); // the app's --bg tokens (css/tokens.css, UX step 3)
   });
 }

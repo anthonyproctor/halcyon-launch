@@ -81,7 +81,7 @@ test("the live config points at the R2 audio domain", () => {
 test("base empty: narration, the Audiobook and its download play from the site, exactly as before", async ({ page }) => {
   const site = await setup(page, { base: false });
   await page.goto(CH1);
-  await page.locator("#narplay").click();
+  await page.locator("#chlisten, #narplay").filter({ visible: true }).first().click();
   await playing(page);
   expect(await page.evaluate(() => window.__nar.audio.src)).toBe(origin(page) + "/audio/v2/pages/f1/open.mp3");
   await page.goto("/#pmp/listen");
@@ -96,7 +96,7 @@ test("base empty: narration, the Audiobook and its download play from the site, 
 test("base set: page narration plays from the audio host with the manifest hash; timings and QA paths stay on the site", async ({ page }) => {
   const site = await setup(page, { init: () => localStorage.setItem("halcyon.rate", "1.5") });
   await page.goto("/?qa=1" + CH1.slice(1));
-  await page.locator("#narplay").click();
+  await page.locator("#chlisten, #narplay").filter({ visible: true }).first().click();
   await playing(page);
   const st = await page.evaluate(() => ({ src: window.__nar.audio.src, rate: window.__nar.audio.playbackRate, qa: window.HalcyonState().src }));
   expect(st.src).toBe(`${BASE}/${K(`audio/v2/pages/f1/open.mp3`)}`);
@@ -146,7 +146,7 @@ test("a 404 on the audio host falls back to the site's copy once, keeps playing,
   await setup(page, { init: () => localStorage.setItem("halcyon.rate", "1.25") });
   S.missing.add("audio/v2/pages/f1/open.mp3");
   await page.goto(CH1);
-  await page.locator("#narplay").click();
+  await page.locator("#chlisten, #narplay").filter({ visible: true }).first().click();
   await playing(page);
   const st = await page.evaluate(() => ({ src: window.__nar.audio.src, rate: window.__nar.audio.playbackRate, listening: window.__nar.listening, paused: window.__nar.audio.paused }));
   expect(st.src).toBe(origin(page) + "/audio/v2/pages/f1/open.mp3");
@@ -157,7 +157,7 @@ test("a 404 on the audio host falls back to the site's copy once, keeps playing,
   expect(S.hits.filter(h => h.rel === "audio/v2/pages/f1/open.mp3").length).toBeGreaterThan(0);
   // the same file again in this visit goes straight to the site; other files still come from the host
   const n = S.hits.length;
-  await page.locator("#narplay").click(); // pause the way a reader does
+  await page.locator("#chlisten, #narplay").filter({ visible: true }).first().click(); // pause the way a reader does
   await expect(page.locator("#narplay")).toContainText("Listen");
   await page.goto("/#pmp/cast"); await page.waitForSelector("#page h1");
   if (!(await page.locator("#spoil").isChecked())) await page.locator("#spoil").check();
@@ -169,7 +169,7 @@ test("a 404 on the audio host falls back to the site's copy once, keeps playing,
   expect(await page.evaluate(() => window.__castAudio.src)).toBe(`${origin(page)}/cast/v2/voice/${id}.mp3`);
   await expect(page.locator("#hear")).toBeVisible(); // the engine's onerror (which removes the button) never saw the remote 404
   await page.goto(CH1);
-  await page.locator("#narplay").click();
+  await page.locator("#chlisten, #narplay").filter({ visible: true }).first().click();
   await playing(page);
   expect(await page.evaluate(() => window.__nar.audio.src)).toBe(origin(page) + "/audio/v2/pages/f1/open.mp3");
   expect(S.hits.slice(n).filter(h => h.rel === "audio/v2/pages/f1/open.mp3")).toEqual([]);
@@ -178,7 +178,7 @@ test("a 404 on the audio host falls back to the site's copy once, keeps playing,
 test("a file the manifest doesn't list plays from the site", async ({ page }) => {
   await setup(page, { drop: ["audio/v2/pages/f1/open.mp3"] });
   await page.goto(CH1);
-  await page.locator("#narplay").click();
+  await page.locator("#chlisten, #narplay").filter({ visible: true }).first().click();
   await playing(page);
   expect(await page.evaluate(() => window.__nar.audio.src)).toBe(origin(page) + "/audio/v2/pages/f1/open.mp3");
   expect(S.hits.filter(h => h.rel === "audio/v2/pages/f1/open.mp3")).toEqual([]);
@@ -197,7 +197,7 @@ test("no manifest: everything plays from the site", async ({ page }) => {
 test("other courses: Danny's Logbook narration resolves under courses/pilot/ on the audio host", async ({ page }) => {
   await setup(page);
   await page.goto("/#pilot/full/1");
-  await page.locator("#narplay").click();
+  await page.locator("#chlisten, #narplay").filter({ visible: true }).first().click();
   await playing(page);
   expect(await page.evaluate(() => window.__nar.audio.src)).toMatch(new RegExp(`^${BASE.replace(/[.]/g, "\\.")}/courses/pilot/audio/pages/f1/[\\w-]+\\.${H}\\.mp3$`));
 });

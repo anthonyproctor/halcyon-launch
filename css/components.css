@@ -850,3 +850,279 @@ body.tp-on .rail{top:calc(50px + env(safe-area-inset-top,0px))} /* the sticky ra
 .nextstep{margin-bottom:var(--s-6)}
 /* index.html's rail: the note under Exam areas and the cast list (were style attributes) */
 .railnote{margin:var(--s-2) 0 0}.cast{margin:0}
+
+/* ===================== UX step 3 (2026-11-30): the frame =====================
+   Phone, up to 860px: a bottom tab dock (Library, Book, Listen, Progress, Profile), a one row chapter header, a mini player above the dock.
+   861 to 1099px: a left rail (the nav, then the chapter list) beside one reading column; the status cards sit under the page, as on a phone.
+   1100px and up: three zones, left rail | reader | a side panel that changes with the page. Pages without a side panel (Library, Progress,
+   Profile, World, Help) use its width for themselves. engine.js ctxSync fills the panel; frame.js runs the dock, the sheets and the zones. */
+:root{--pg-l:0px;--pg-w:100%;--dock-h:60px;--mini-h:56px;--lrail:clamp(208px,17vw,260px);--rrail:clamp(280px,23vw,340px);--reader:620px;--gut:max(var(--s-6),env(safe-area-inset-left,0px));--zgap:clamp(var(--s-8),3vw,var(--s-12))}
+.nic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.chev{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---- the nav: one set of buttons, a dock on a phone and a rail on a wider screen ---- */
+.topnav{display:block;padding:0}
+.topnav[hidden],.lchap[hidden],.lbook[hidden]{display:none}
+.navl{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:2px}
+.navbtn{display:flex;align-items:center;gap:var(--s-3);min-height:var(--tap);font-size:var(--fs-ui);font-weight:500;color:var(--ink);border-radius:var(--r-md);padding:0 var(--s-3);text-align:left;-webkit-tap-highlight-color:transparent}
+.navbtn .nlab{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.navbtn .nic{color:var(--muted)}
+.navbtn.on{background:var(--accent-soft);color:var(--ink);font-weight:600}.navbtn.on .nic{color:var(--accent)}
+.navbtn.press{background:var(--soft)}
+.navbtn:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.mebtn{max-width:none}
+.navbtn.cont{margin-top:var(--s-3);justify-content:center;text-align:center;white-space:normal;line-height:var(--lh-snug);padding:var(--s-2) var(--s-3);font-size:var(--fs-meta)}
+.navbtn.cont[hidden]{display:none}
+
+@media (max-width:860px){
+ .tophead{max-width:none;margin:0;padding:0}
+ .lchap,.lbook{display:none!important}
+ .topnav{position:fixed;left:0;right:0;bottom:0;z-index:24;background:var(--page);border-top:1px solid var(--line);padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+ .navl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+ #worldlink,#guidelink,#setbtn,#contlink{display:none}
+ .navbtn{flex-direction:column;justify-content:center;gap:2px;height:var(--dock-h);min-height:0;padding:var(--s-1) 0 0;border-radius:0;font-size:var(--fs-meta);font-weight:500;color:var(--muted);text-align:center;line-height:1.1;transition:color .12s}
+ .navbtn .nic{width:40px;height:26px;padding:1px 8px;border-radius:var(--r-pill);transition:background-color .12s}
+ .navbtn.on{background:none;color:var(--ink);font-weight:600}.navbtn.on .nic{background:var(--accent-soft)}
+ .navbtn.press .nic{background:var(--line)}.navbtn.press{background:none}
+ #username[data-named] .nlab{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#username[data-named]::after{content:"Profile"} /* the visible label; the name stays the accessible name, with "Profile" after it */
+ body:has(#usercard:not([hidden])){padding-bottom:calc(var(--dock-h) + env(safe-area-inset-bottom,0px))}
+ body.kbd .topnav{display:none}
+ body.kbd:has(#usercard:not([hidden])){padding-bottom:0}
+ .wrap{padding-block:calc(var(--s-4) + env(safe-area-inset-top,0px)) var(--s-8)}
+ /* under the page on a phone: the book's progress and the notes link only (the chapter sheet and Progress hold the rest) */
+ #railgame,#ctx{display:none!important}
+}
+
+/* ---- the left rail and the zones ---- */
+@media (min-width:861px){
+ body{display:grid;grid-template-columns:var(--lrail) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:var(--zgap);max-width:1600px;margin-inline:auto;padding-inline:var(--gut);min-height:100dvh}
+ .tophead{grid-column:1;grid-row:1 / span 2;position:sticky;top:0;align-self:start;max-height:100vh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;max-width:none;margin:0;padding:calc(var(--s-6) + env(safe-area-inset-top,0px)) 0 var(--s-6);scrollbar-width:thin}
+ body.qa-on .tophead,body.tp-on .tophead{top:calc(42px + env(safe-area-inset-top,0px));max-height:calc(100dvh - 42px)}
+ .wrap{grid-column:2;grid-row:1;max-width:none;width:100%;margin:0;padding-inline:0}
+ .sitefoot{grid-column:2;grid-row:2;max-width:none;margin:0;padding-inline:0;align-self:end}
+ .lchap{margin-top:var(--s-6);padding-top:var(--s-4);border-top:1px solid var(--line)}
+ .lchap .fold summary h3{font-size:var(--fs-meta);color:var(--muted);font-weight:600}
+ .lbook{margin-top:var(--s-6);padding-top:var(--s-4);border-top:1px solid var(--line)}
+ .lbook h2{font-family:var(--ui);font-size:var(--fs-meta);color:var(--muted);font-weight:600;margin:0 0 var(--s-2)}
+ .lbook .brow{padding:var(--s-2) var(--s-3)}.lbook .browwrap .dl{min-width:var(--tap)}
+ .page{max-width:var(--reader);margin-inline:auto;width:100%}
+ body.nopanel .page{max-width:none}
+}
+@media (min-width:861px) and (max-width:1099px){
+ .wrap{grid-template-columns:minmax(0,1fr)}
+ .rail{position:static;max-height:none;overflow:visible;max-width:var(--reader);margin-inline:auto;width:100%}
+ #railgame,#ctx{display:none!important}
+}
+@media (min-width:1100px){
+ /* the three zones are the body's own columns: the frame is centered, the reader sits centered in its column */
+ body{grid-template-columns:var(--lrail) minmax(0,1fr) var(--rrail)}
+ .wrap{display:contents}
+ .page{grid-column:2;grid-row:1;padding-top:var(--s-6)}
+ .rail{grid-column:3;grid-row:1;align-self:start;margin-top:var(--s-6)}
+ .sitefoot{grid-column:2 / span 2}
+ body.nopanel .page{grid-column:2 / span 2}
+ body.nopanel .rail{display:none}
+ #railgame{display:contents}
+ .rail{gap:var(--s-3)}
+ #mockcard{order:0}.statecard{order:1}#ctx{order:2}#wherecard{order:3}#bookbar{order:4}#fold-areas{order:5}#fold-cast{order:6}#notescard{order:7}
+ /* mission meters: small, at the top */
+ .statecard{padding:var(--s-3) var(--s-4)}.statecard h3{margin:0 0 var(--s-2)}
+ .statecard .meter{margin-bottom:6px}.statecard .track{height:4px;margin-top:2px}.statecard .dots{display:none}.statecard #prog{margin-top:var(--s-1)}
+}
+
+/* ---- left rail chapter list: done, now (the accent) and not out yet ---- */
+.chap .n{font-family:var(--mono);font-size:var(--fs-meta);color:var(--muted)}
+.chap.cur{color:var(--ink)}.chap.cur .n{color:var(--accent)}
+.chaprow:has(.chap.cur){box-shadow:inset 3px 0 0 var(--accent);padding-left:var(--s-2)}
+.chaprow.done .prog{color:var(--good)}
+.chaprow.locked{color:var(--muted)}.chaprow.locked .chap{cursor:default}.chaprow.locked .nic{width:16px;height:16px}
+
+/* ---- the chapter header: one row ---- */
+.chhead{display:flex;align-items:center;gap:var(--s-2);min-height:var(--tap);margin:0 0 var(--s-3);padding-bottom:var(--s-2);border-bottom:1px solid var(--line)}
+.chtitle{flex:1 1 auto;min-width:0;margin:0;font-size:var(--fs-meta);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chtitle .chn{font-weight:600;color:var(--ink)}
+.chsheetbtn{flex:none;display:inline-flex;align-items:center;gap:var(--s-1);min-height:var(--tap);font:inherit;font-size:var(--fs-meta);font-weight:600;color:var(--ink);background:var(--soft);border:0;border-radius:var(--r-pill);padding:0 var(--s-3) 0 var(--s-4);cursor:pointer}
+.chsheetbtn .chpos{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (hover:hover){.chsheetbtn:hover{background:var(--line)}}
+.chsheetbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chhead .bmbtn{width:var(--tap);height:var(--tap);margin:0;border-radius:var(--r-pill)}
+#stepstart{scroll-margin-top:calc(var(--s-2) + env(safe-area-inset-top,0px))}
+/* the Previously card: one line once it's been seen */
+.recap:not(.open) .rcpre{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto}
+@media (max-width:520px){.recap:not(.open) .rchead{flex-wrap:nowrap}.recap:not(.open) .rcpre{order:0;flex-basis:auto}}
+/* the chapter sheet's tabs and contents */
+.wpanel .wtabs{margin:var(--s-2) 0 var(--s-4)}
+.wpanel .secs .sec{min-height:var(--tap)}
+.wpanel .wbody>.where:first-child{margin-top:0}
+
+/* ---- sheets: settings (frame.js), and the shared look ---- */
+.sheetback{position:fixed;inset:0;z-index:60;background:var(--scrim)}.sheetback[hidden]{display:none}
+.sheet{position:fixed;z-index:61;top:0;right:0;bottom:0;width:min(420px,100vw);overflow-y:auto;overscroll-behavior:contain;background:var(--page);color:var(--ink);border-left:1px solid var(--line);box-shadow:var(--shadow-2);padding:var(--s-4) var(--s-5) calc(var(--s-5) + env(safe-area-inset-bottom,0px))}
+.sheet[hidden]{display:none}.sheet:focus{outline:none}
+@media (max-width:640px){.sheet{top:auto;left:0;width:auto;max-height:86vh;max-height:86dvh;border-left:0;border-top:1px solid var(--line);border-radius:var(--r-md) var(--r-md) 0 0}}
+.setrow{padding:var(--s-3) 0;border-bottom:1px solid var(--line)}
+.setrow .chk{align-items:flex-start;gap:var(--s-3);font-size:var(--fs-ui);min-height:var(--tap)}
+.setrow .chk input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--accent)}
+.setrow .chk b{display:block;font-weight:600}.setrow .chk .prog{display:block;font-size:var(--fs-meta);color:var(--muted)}
+.setvol{display:flex;align-items:center;gap:var(--s-3);margin:var(--s-2) 0 0 34px}.setvol .ambvol{flex:1;width:auto;max-width:240px;height:var(--tap);margin:0;accent-color:var(--accent)}
+.setlinks{display:grid;gap:2px;margin-top:var(--s-3)}
+.setlink{display:grid;font:inherit;font-size:var(--fs-ui);font-weight:600;text-align:left;color:var(--ink);background:none;border:0;border-radius:var(--r-sm);padding:var(--s-2) var(--s-2);min-height:var(--tap);text-decoration:none;cursor:pointer}
+.setlink[hidden]{display:none}.setlink .prog{font-weight:400;font-size:var(--fs-meta)}
+@media (hover:hover){.setlink:hover{background:var(--soft)}}
+.setlink:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+#signout{color:var(--bad)}
+.mesetrow{margin:var(--s-2) 0 var(--s-4)}
+
+/* ---- the player: a Listen button, then a 56px mini player, then the sheet ---- */
+#narbar{left:0;right:0;background:none;border-top:0;padding:0;pointer-events:none}
+#narbar>*{pointer-events:auto}
+@media (max-width:860px){#narbar{padding-bottom:calc(var(--dock-h) + env(safe-area-inset-bottom,0px))}body.kbd #narbar,body:not(:has(#usercard:not([hidden]))) #narbar{padding-bottom:env(safe-area-inset-bottom,0px)}}
+@media (min-width:861px){#narbar{left:var(--pg-l,0px);right:auto;width:var(--pg-w,100%);padding-bottom:env(safe-area-inset-bottom,0px)}}
+.narhead,.narfull{display:none}
+.narmini{position:relative;display:flex;align-items:center;gap:var(--s-3);height:var(--mini-h);padding:0 var(--s-2) 0 var(--s-3);background:var(--page);border-top:1px solid var(--line)}
+@media (min-width:861px){.narmini{border:1px solid var(--line);border-bottom:0;border-radius:var(--r-md) var(--r-md) 0 0;box-shadow:var(--shadow-1)}}
+.narline{position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--line);overflow:hidden}
+#narlinefill{display:block;height:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+.narmini #narplay{flex:none;min-height:var(--tap);padding:0 var(--s-4);border-radius:var(--r-pill);white-space:nowrap}
+.narexp{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:var(--s-2);min-height:var(--tap);font:inherit;color:var(--ink);background:none;border:0;border-radius:var(--r-sm);padding:0 var(--s-2);text-align:left;cursor:pointer}
+.narexp:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.nartxt{display:grid;flex:1 1 auto;min-width:0;line-height:var(--lh-snug)}
+.nartitle{font-size:var(--fs-meta);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#narlabel,#narbar.book #narlabel{display:block;flex-basis:auto;order:0;font-size:var(--fs-meta);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.narexp .chev{color:var(--muted)}
+/* before Listen: one floating button */
+#narbar.dormant .narmini{justify-content:flex-end;background:none;border:0;box-shadow:none;padding-right:var(--s-4)}
+#narbar.dormant .narline,#narbar.dormant .narexp{display:none}
+#narbar.dormant #narplay{box-shadow:var(--shadow-2);padding:0 var(--s-5)}
+body.withbar{padding-bottom:calc(var(--mini-h) + var(--s-3))}
+@media (max-width:860px){body.withbar:has(#usercard:not([hidden])){padding-bottom:calc(var(--dock-h) + var(--mini-h) + var(--s-3) + env(safe-area-inset-bottom,0px))}body.withbar.kbd{padding-bottom:var(--mini-h)}}
+body.withbar .toast{bottom:calc(var(--mini-h) + var(--s-4) + env(safe-area-inset-bottom,0px))}
+@media (max-width:860px){body.withbar:has(#usercard:not([hidden])) .toast,body:has(#usercard:not([hidden])) .toast{bottom:calc(var(--dock-h) + var(--mini-h) + var(--s-4) + env(safe-area-inset-bottom,0px))}}
+/* the sheet, and the Audiobook page's inline player */
+#narbar.open,#narbar.inline{background:var(--page)}
+#narbar.open{z-index:62;border-radius:var(--r-md) var(--r-md) 0 0;box-shadow:var(--shadow-2);border-top:1px solid var(--line)} /* no inner scroll: the sleep menu opens above the sheet */
+#narbar.open .narhead{display:flex;align-items:center;gap:var(--s-3);padding:var(--s-2) var(--s-4) 0;position:relative}
+.narhandle{position:absolute;left:50%;top:6px;width:36px;height:4px;margin-left:-18px;border-radius:var(--r-pill);background:var(--line)}
+.nartt{flex:1 1 auto;min-width:0;padding-top:var(--s-3);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#narbar.open .narhead .btn{margin-top:var(--s-3)}
+#narbar.open .narfull,#narbar.inline .narfull{display:block;padding:0 var(--s-4) var(--s-3)}
+#narbar.open .narmini{display:none}
+#narbar.inline{border-top:1px solid var(--line)}
+#narbar.inline .narmini{order:-1;height:auto;min-height:0;padding:var(--s-2) var(--s-4) 0;border:0;box-shadow:none;background:none}
+#narbar.inline .narexp{pointer-events:none;padding:0}#narbar.inline .narexp .chev,#narbar.inline .narline{display:none}
+#narbar.inline{display:flex;flex-direction:column}#narbar.inline[hidden]{display:none}
+.narscrim{position:fixed;inset:0;z-index:61;background:var(--scrim)}
+.narctl{justify-content:center;flex-wrap:nowrap;gap:var(--s-1);margin:var(--s-1) auto var(--s-2)}
+.narctl .btn.small{min-width:var(--tap);min-height:var(--tap);margin:0}
+.narslot{display:contents}
+.narctl #narplay{min-height:52px;padding:0 var(--s-3);border-radius:var(--r-pill);font-size:var(--fs-ui);white-space:nowrap;flex:none}
+.narctl #narback,.narctl #narfwd{padding:0 var(--s-2)}
+#narbar.open .narfull,#narbar.inline .narfull{padding-inline:var(--s-3)}
+.naropt{justify-content:center;gap:var(--s-3) var(--s-5);margin:0 auto var(--s-1)}
+.naropt .chk,.naropt label{min-height:var(--tap)}
+.naropt select{min-height:36px;font-size:var(--fs-meta)}
+#narsleep{width:var(--tap);min-height:var(--tap)}
+@media (min-width:420px){.narctl{gap:var(--s-2)}.narctl #narplay{padding:0 var(--s-5)}}
+
+/* ---- the side panel (wide screens) ---- */
+#ctx[hidden]{display:none}
+.ctx{padding:var(--s-4)}
+.ctxh{margin:0 0 var(--s-3)}
+.ctx .xray{margin:0 0 var(--s-3)}
+.ctx .outcome{border-top:0;margin-top:0;padding-top:0}
+.ctx .outcome .story{font-size:var(--fs-ui);line-height:var(--lh-ui)}
+.ctx .outcome .bar{flex-wrap:wrap}
+#ctx[data-kind="outcome"]{max-height:none}
+.ctxterms summary{cursor:pointer;font-weight:600;min-height:var(--tap);display:flex;align-items:center;gap:var(--s-2)}
+.ctxdl{margin:var(--s-2) 0 0;font-size:var(--fs-meta)}.ctxdl dt{font-weight:600;margin-top:var(--s-2)}.ctxdl dd{margin:0;color:var(--muted)}
+.ctxbms{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-2)}.ctxbms li{display:grid}.ctxbms .linkbtn{text-align:left;font-size:var(--fs-ui)}
+.ctxsum{margin:0 0 var(--s-3)}
+.qnav{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--tap),1fr));gap:var(--s-2)}
+.qnb{min-height:var(--tap);font:600 var(--fs-meta)/1 var(--mono);color:var(--muted);background:var(--page);border:1px solid var(--line);border-radius:var(--r-sm);cursor:pointer}
+.qnb.done{color:var(--on-accent-fill);background:var(--accent-fill);border-color:var(--accent-fill)}
+.qnb.right{color:var(--good);background:var(--good-soft);border-color:var(--good)}.qnb.wrong{color:var(--bad);background:var(--bad-soft);border-color:var(--bad)}
+.qnb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---- quiz options are cards, like decision options ---- */
+.qitem .qopt:not(:has(.qpic)){display:grid;grid-template-columns:22px minmax(0,1fr);gap:var(--s-3);align-items:start;margin:0 0 var(--s-2);padding:var(--s-3) var(--s-4);background:var(--page);border:1px solid var(--line);border-radius:var(--r-md)}
+.qitem .qopt:not(:has(.qpic)){position:relative}.qitem .qopt:not(:has(.qpic)) input{position:absolute;left:var(--s-4);top:var(--s-3);width:1px;height:1px;margin:0;opacity:0} /* the label is the card, so a tap anywhere on it picks the answer; the radio stays for the keyboard and screen readers */
+.qitem .qopt:not(:has(.qpic)):has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.qitem .qopt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.qitem .qopt.qright{border-color:var(--good);background:var(--good-soft)}.qitem .qopt.qwrong{border-color:var(--bad);background:var(--bad-soft)}
+@media (hover:hover){.qitem .qopt:not(:has(.qpic)):hover{border-color:var(--muted);background:var(--soft)}.qitem .qopt:has(input:checked):hover{background:var(--accent-soft);border-color:var(--accent)}}
+
+/* ---- book home: one primary action, the current chapter marked ---- */
+.homealt{margin:calc(-1 * var(--s-2)) 0 var(--s-5);font-size:var(--fs-meta)}.homealt .linkbtn{font-weight:600}
+.ctile.now{background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent)}.ctile.now .cs{color:var(--ink);font-weight:600}.ctile.now .cn{color:var(--accent)}
+.brow.now,.brow.here{box-shadow:inset 0 0 0 2px var(--accent);background:var(--accent-soft)}
+
+/* ---- Library: a Continue row, then covers ---- */
+.libintro{color:var(--muted);margin:0 0 var(--s-6);max-width:60ch}
+.controw h2,#allh{font-size:var(--fs-lead);margin:var(--s-6) 0 var(--s-3)}
+.contlist{display:grid;gap:var(--s-3)}
+.contcard{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center;gap:var(--s-4);width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--soft);border:1px solid transparent;border-radius:var(--r-md);padding:var(--s-3);cursor:pointer}
+.contcard:first-child{background:var(--accent-soft)}
+.contcard .libcover{border-radius:var(--r-sm)}
+.conttxt{display:grid;gap:2px;min-width:0}.conttxt b{font-family:var(--story);font-size:var(--fs-lead);font-weight:600;line-height:var(--lh-snug)}
+.contcard .go{display:none;font-weight:600;color:var(--accent);white-space:nowrap}
+.contcard .libbp{max-width:none;margin-top:var(--s-1)}
+@media (hover:hover){.contcard:hover{border-color:var(--muted)}}
+.contcard:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (min-width:700px){.contcard{grid-template-columns:200px minmax(0,1fr) auto;padding:var(--s-3) var(--s-5) var(--s-3) var(--s-3)}.contcard .go{display:block}}
+.libgrid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--s-5)}
+.libwrap .libcard{flex-direction:column;gap:0;padding:0;overflow:hidden}
+.libcover{position:relative;display:block;width:100%;aspect-ratio:12/5;background:var(--art-night);overflow:hidden;flex:none}
+.libcover img{display:block;width:100%;height:100%;object-fit:cover}
+.libtxt{display:grid;gap:var(--s-1);padding:var(--s-4) var(--s-5) var(--s-10);min-width:0}
+.libtxt b{font-family:var(--story);font-size:var(--fs-lead);font-weight:600;line-height:var(--lh-snug)}
+.libstory{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.libwrap .libcard{padding-right:0;padding-bottom:0}
+.libwrap .pin{top:var(--s-2);right:var(--s-2);background:color-mix(in oklch,var(--page) 85%,transparent);color:var(--ink)}
+.cvtype{position:absolute;inset:0;display:grid;align-content:end;gap:var(--s-1);padding:var(--s-4) var(--s-5);color:var(--on-avatar)}
+.cvtype b{font-family:var(--story);font-size:var(--fs-title);font-weight:500;line-height:var(--lh-tight)}
+.cvexam{font-family:var(--mono);font-size:var(--fs-meta);letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.cv-cphims{background:var(--id-cphims-teal)}.cv-asep{background:var(--id-asep-purple)}.cv-gh300{background:var(--id-gh-purple)}.cv-lsat{background:var(--id-cisa-top)}.cv-afoqt{background:var(--id-pilot-mid)}
+@media (max-width:860px){.libgrid{grid-template-columns:minmax(0,1fr)}}
+.ctx .xray>.prog{display:none}
+/* a phone: who's in the scene is one row you can swipe, not three rows ahead of the story */
+@media (max-width:860px){.page .xray{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * var(--s-5));padding:var(--s-1) var(--s-5)}.page .xray::-webkit-scrollbar{display:none}.page .xray>*{flex:none}}
+/* the quiz: questions sit on the paper like a decision, so the option cards aren't cards inside a card */
+.qitem{background:none;border-radius:0;padding:var(--s-5) 0 var(--s-2);margin:0;border-top:1px solid var(--line)}
+.qitem:first-of-type{border-top:0}
+.qitem.qblank{background:none;box-shadow:inset 4px 0 0 var(--mid);padding-left:var(--s-4)}
+body[data-track="library"] #contlink{display:none} /* the Library has its own Continue row */
+.skip{position:fixed;left:var(--s-3);top:calc(var(--s-3) + env(safe-area-inset-top,0px));z-index:70;transform:translateY(-200%);font:inherit;font-size:var(--fs-ui);font-weight:600;color:var(--on-accent-fill);background:var(--accent-fill);border:0;border-radius:var(--r-sm);padding:var(--s-2) var(--s-4);min-height:var(--tap);cursor:pointer}
+.skip:focus{transform:none;outline:2px solid var(--accent);outline-offset:2px}
+@media print{.skip{display:none}}
+/* focus never hides under the dock or the player (WCAG 2.4.11): scrolling to a focused or linked thing keeps it clear of both */
+html{scroll-padding-bottom:calc(var(--mini-h) + var(--s-4) + env(safe-area-inset-bottom,0px))}
+@media (max-width:860px){html{scroll-padding-bottom:calc(var(--dock-h) + var(--mini-h) + var(--s-4) + env(safe-area-inset-bottom,0px))}}
+/* the Audiobook's chapter list in the left rail: number and title, the minutes under them, the lab note and sections tucked in */
+@media (min-width:861px){
+ .lbook .brow{grid-template-columns:22px minmax(0,1fr);gap:2px var(--s-2);font-size:var(--fs-meta)}
+ .lbook .brow .cs{grid-column:2;color:var(--muted)}
+ .lbook .browwrap{gap:var(--s-1)}.lbook .browwrap .dl{min-width:36px;font-size:var(--fs-ui)}
+ .lbook .blab{display:none}
+ .lbook .bsecs{margin-left:30px}
+ .lbook .brows{gap:var(--s-1)}
+}
+/* review round (UX step 3) */
+.chlisten{flex:none;display:inline-flex;align-items:center;gap:var(--s-1);min-height:var(--tap);font:inherit;font-size:var(--fs-meta);font-weight:600;color:var(--on-accent-fill);background:var(--accent-fill);border:0;border-radius:var(--r-pill);padding:0 var(--s-4) 0 var(--s-3);cursor:pointer}
+.chlisten[hidden]{display:none}.chlisten .nic{width:18px;height:18px;fill:currentColor;stroke:none}
+.chlisten:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* with Listen in the header, nothing floats over the page before you listen */
+body:has(#chlisten:not([hidden])) #narbar.dormant .narmini{display:none}
+body.withbar:has(#chlisten:not([hidden])){padding-bottom:var(--s-8)}
+@media (max-width:860px){body.withbar:has(#chlisten:not([hidden])):has(#usercard:not([hidden])){padding-bottom:calc(var(--dock-h) + var(--s-4) + env(safe-area-inset-bottom,0px))}}
+/* the sheet covers the dock, so no dock-sized gap under it */
+#narbar.open{padding-bottom:env(safe-area-inset-bottom,0px)}
+/* a decision's outcome in the side panel reads to its end with the page, never clipped in a scroll box */
+@media (min-width:1100px){body:has(#ctx[data-kind="outcome"]) .rail{position:static;max-height:none;overflow:visible}#fold-cast{display:none}}
+/* after a pick: the best answer is plainly marked; the others stay readable */
+.choice.best{border-color:var(--good);background:var(--good-soft);box-shadow:inset 0 0 0 1px var(--good)}
+.choice[disabled]{opacity:1;color:var(--muted)}.choice.picked,.choice.best{color:var(--ink)}
+.secs .lock,.chaprow.locked .nic{width:16px;height:16px;color:var(--muted)}
+.cv-asep{background:var(--id-asep-hi)}
+.narctl #narback,.narctl #narfwd{white-space:nowrap;min-width:0}
+@media (max-width:419px){.narctl #narplay{padding:0 var(--s-3)}}

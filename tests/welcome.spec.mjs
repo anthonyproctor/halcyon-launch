@@ -85,6 +85,6 @@ for (const width of [390, 1280]) for (const scheme of ["light", "dark"]) {
     const small = await page.evaluate(() => [...document.querySelectorAll("a,button,input,select")].filter(e => { const r = e.getBoundingClientRect(); return r.width && r.height && r.height < 24; }).map(e => e.outerHTML.slice(0, 60)));
     expect(small).toEqual([]);
     const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    expect(bg).toBe(scheme === "dark" ? "rgb(18, 20, 23)" : "rgb(243, 241, 236)");
+    expect(bg).toBe(scheme === "dark" ? "oklch(0.165 0.008 60)" : "oklch(0.97 0.01 82)"); // the app's --bg tokens (css/tokens.css, UX step 3)
   });
 }

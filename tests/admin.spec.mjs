@@ -251,6 +251,6 @@ for (const scheme of ["light", "dark"]) for (const width of [390, 1280]) {
       for (const el of await page.locator(sel).all()) { const b = await el.boundingBox(); expect(b.height).toBeGreaterThanOrEqual(24); }
     }
     const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    expect(bg).toBe(scheme === "dark" ? "rgb(18, 20, 23)" : "rgb(243, 241, 236)");
+    expect(bg).toBe(scheme === "dark" ? "oklch(0.165 0.008 60)" : "oklch(0.97 0.01 82)"); // the app's --bg tokens (css/tokens.css, UX step 3)
   });
 }

@@ -2,6 +2,7 @@
 // one line note in the page, My notes (jump back, edit, review, delete with undo, export), review items in the study plan, saved per
 // course at base+907 through the store (synced like other progress, kept apart in the test profile). No browser dialogs anywhere.
 import { test, expect } from "@playwright/test";
+import { goSec, secNow, openContents, openStory, openPlayer } from "./fixtures/frame.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -16,7 +17,7 @@ async function open(page, route) { await page.goto("about:blank"); await page.go
 // the first decision page of a chapter, through the page's own Next buttons
 async function toDecision(page, n = 1) {
   await page.goto(`/#pmp/full/${n}`);
-  await expect(page.locator("#page .chmap")).toBeVisible();
+  await expect(page.locator("#page .chhead")).toBeVisible();
   for (let i = 0; i < 6 && !(await page.locator("#page .choice, #page .outcome").count()); i++) await page.locator("#fnext").click();
   await expect(page.locator("#page .choice, #page .outcome").first()).toBeVisible();
 }
@@ -150,7 +151,7 @@ test("chapter page toggle: off again removes it with an undo; Focus mode keeps t
   // undone, a bookmark with no note shows no line
   await expect(page.locator("#bmrow")).toBeHidden();
   // the lesson page, then Focus mode: the bookmark is tied to the page, not its place in the step order
-  await page.locator('.sdot[data-p="1"]').click(); // the lesson
+  await goSec(page, { p: 1 }); // the lesson
   await expect(page.locator("#page .kicker").first()).toContainText("The lesson");
   await page.locator("#bmbtn").click();
   await page.locator('#bmrow [data-bm="note"]').click();
@@ -305,9 +306,9 @@ for (const [w, h] of [[390, 844], [1280, 900]]) for (const scheme of ["light", "
     }, sel);
     await toDecision(page, 1);
     await page.locator("#bmbtn").click();
-    expect(await check(".chtools, .chtools *, #bmrow, #bmrow *")).toEqual([]);
-    // the toggle sits on the Contents row, beside Where am I?, and doesn't push the chapter header down a row on desktop
-    const [bm, wh] = [await page.locator("#bmbtn").boundingBox(), await page.locator("#wherebtn").boundingBox()];
+    expect(await check(".chhead, .chhead *, #bmrow, #bmrow *")).toEqual([]);
+    // the toggle sits on the one row chapter header, beside the chapter sheet button, and doesn't push the chapter header down a row on desktop
+    const [bm, wh] = [await page.locator("#bmbtn").boundingBox(), await page.locator("#chsheetbtn").boundingBox()];
     expect(Math.abs(bm.y - wh.y)).toBeLessThan(4);
     await page.locator('#bmrow [data-bm="note"]').click();
     await page.locator("#bmrowin").fill("x".repeat(200));

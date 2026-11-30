@@ -1,5 +1,6 @@
 // UX cleanup step 1 (2026-11-30): the quiz Check with blanks and with every answer, the signed out view, and where a page turn lands.
 import { test, expect } from "@playwright/test";
+import { goSec, secNow, openContents, openStory, openPlayer } from "./fixtures/frame.mjs";
 
 const fresh = extra => ({ pos: 0, max: 0, picks: {}, m: { trust: 50, conf: 50, health: 50 }, score: 0, flags: {}, dom: { "People": [0, 0], "Process": [0, 0], "Business Environment": [0, 0] }, drills: {}, ex: null, quiz: null, ...extra });
 const ch1Done = () => fresh({ pos: 99, max: 99, picks: { 0: 1, 1: 2, 2: 0, 3: 0, 4: 1, 5: 3, 6: 3, 7: 2, 8: 2, 9: 0, 10: 1, 11: 3 }, doneAt: "2026-11-25T10:00:00.000Z" });
@@ -11,8 +12,8 @@ const inView = loc => loc.evaluate(e => { const r = e.getBoundingClientRect(); r
 async function openQuiz(page) {
   await page.goto("/#library"); await seed(page, { c201: ch1Done(), "lastplace.pmp": { t: "full", n: 2 } });
   await open(page, "/#pmp/full/2");
-  await page.locator("#page details.contents > summary").click();
-  await page.locator("#page details.contents .secs button", { hasText: /quiz/i }).first().click();
+  await openContents(page);
+  await page.locator("#wpanel .secs button", { hasText: /quiz/i }).first().click();
   await expect(page.locator("#quizform")).toBeVisible();
   return page.evaluate(() => [...new Set([...document.querySelectorAll("#quizform input[type=radio]")].map(r => r.name))]);
 }
@@ -70,7 +71,8 @@ test("a page turn lands on the new step, not the page top", async ({ page }) => 
   const start = page.locator("#stepstart");
   await expect.poll(() => start.evaluate(e => Math.round(e.getBoundingClientRect().top)), { timeout: 5000 }).toBeLessThan(40);
   expect(await start.evaluate(e => e.getBoundingClientRect().top)).toBeGreaterThanOrEqual(0);
-  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(100); // the nav and the step bar are above, one flick away
+  // UX step 3: no nav above the page on a phone and the chapter header is one row, so the step starts near the top; the header row stays in view
+  await expect(page.locator("#chhead")).toBeInViewport();
   await expect(page.locator("#page .kicker").first()).toBeVisible();
 });
 

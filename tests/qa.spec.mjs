@@ -103,7 +103,7 @@ test("QA bar follows Listen playback and its Flag button captures the audio spot
   await page.route("**/api/qa-report", async route => { sent = route.request().postDataJSON(); await route.fulfill({ status: 200, contentType: "application/json", body: '{"ok":true}' }); });
   await page.goto("/?qa=1" + CH1.slice(1));
   await expect(page.locator("#narbar")).toBeVisible();
-  await page.locator("#narplay").click();
+  await page.locator("#chlisten, #narplay").filter({ visible: true }).first().click();
   await expect(page.locator("#qabar")).toBeVisible({ timeout: 15_000 });
   await expect(page.locator("#qainfo")).toContainText("f1 open");
   await expect(page.locator("#qainfo")).toContainText("Ch 1");

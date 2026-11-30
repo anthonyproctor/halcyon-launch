@@ -3,6 +3,7 @@
 // Not checked: the ID cards on the profile page (an object drawn to its own width, like the badge art), and text inside SVG figures
 // (sized in the figure's own units, so its px size says nothing about what you see).
 import { test, expect } from "@playwright/test";
+import { goSec, secNow, openContents, openStory, openPlayer } from "./fixtures/frame.mjs";
 
 const SCALE = [16, 17, 19, 21, 25, 32];
 const fresh = extra => ({ pos: 0, max: 0, picks: {}, m: { trust: 50, conf: 50, health: 50 }, score: 0, flags: {}, dom: { "People": [0, 0], "Process": [0, 0], "Business Environment": [0, 0] }, drills: {}, ex: null, quiz: null, ...extra });
@@ -59,8 +60,8 @@ test.describe("type floor at 390px", () => {
     await check(page, "outcome");
     // the quiz
     await open(page, "/#pmp/full/2");
-    await page.locator("#page details.contents > summary").click();
-    await page.locator("#page details.contents .secs button", { hasText: /quiz/i }).first().click();
+    await openContents(page);
+    await page.locator("#wpanel .secs button", { hasText: /quiz/i }).first().click();
     await expect(page.locator("#quizform")).toBeVisible();
     await check(page, "quiz");
     expect(BAD).toEqual([]);

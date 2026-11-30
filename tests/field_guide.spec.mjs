@@ -1,6 +1,7 @@
 // Field guide (prototype 2026-10-17): #pmp/guide, its entry pages, the sheet a linked word in a chapter opens, and the spoiler gate.
 // Entries come from courses/pmp/guide.js; expected text is read from window.HALCYON_GUIDE, never typed here.
 import { test, expect } from "@playwright/test";
+import { navTo } from "./fixtures/frame.mjs";
 
 const fresh = extra => ({ pos: 0, max: 0, picks: {}, m: { trust: 50, conf: 50, health: 50 }, score: 0, flags: {}, dom: { "People": [0, 0], "Process": [0, 0], "Business Environment": [0, 0] }, drills: {}, ex: null, quiz: null, ...extra });
 async function seed(page, kv) { await page.evaluate(kv => { for (const [k, v] of Object.entries(kv)) localStorage.setItem("halcyon." + k, JSON.stringify(v)) }, kv) }
@@ -12,9 +13,7 @@ test("the guide page lists all three entries, linked from the nav's World page",
   await page.goto("/#pmp/home");
   await seed(page, { c202: fresh() }); // chapter 2 started: every entry has a level open
   await open(page, "/#pmp/home");
-  const nav = page.locator("#worldlink");
-  await expect(nav).toBeVisible();
-  await nav.click();
+  await navTo(page, "world"); // in the Settings sheet on a phone (UX step 3)
   await page.getByRole("tab", { name: "Places and things" }).click();
   await expect(page).toHaveURL(/#pmp\/guide$/);
   await expect(page.getByRole("tab", { name: "Places and things" })).toHaveAttribute("aria-selected", "true");

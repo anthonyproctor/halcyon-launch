@@ -2,6 +2,7 @@
 // the Audiobook, the Guide and Coming next, with no console errors and no sideways scroll at phone width (390px).
 // Plus: the Library hides listed:false books, Coming next still shows them, analytics sends routes only, and the PMP v2 book is live.
 import { test, expect } from "@playwright/test";
+import { goSec, secNow, openContents, openStory, openPlayer, navTo } from "./fixtures/frame.mjs";
 import fs from "node:fs";
 import vm from "node:vm";
 import path from "node:path";
@@ -60,7 +61,7 @@ for (const c of COURSES) {
 
     // Chapter 1, then forward to the first decision and pick an option
     await page.locator("#aboutgo").click();
-    await expect(page.locator("#page .chmap")).toBeVisible();
+    await expect(page.locator("#page .chhead")).toBeVisible();
     await noSideScroll(page, "chapter 1 opening");
     for (let i = 0; i < 6 && !(await page.locator("#page .choice").count()); i++) await page.locator("#fnext").click();
     if (c.id === "pmp") await expect(page.locator("#page .story b.dq")).toHaveText(/\?$/); // the decision question, read before the options (2026-10-18)
@@ -69,8 +70,9 @@ for (const c of COURSES) {
     await noSideScroll(page, "first decision");
 
     // Contents
-    await page.locator("#page details.contents > summary").click();
-    await expect(page.locator("#page details.contents .secs")).toBeVisible();
+    await openContents(page);
+    await expect(page.locator("#wpanel .secs")).toBeVisible();
+    await page.keyboard.press("Escape");
 
     // Labs: the first chapter with a lab question that can be checked offline, answered right
     const found = await page.evaluate(id => {
@@ -88,11 +90,9 @@ for (const c of COURSES) {
     if (found) {
       expect(found.none, `a lab question in ${c.id} that can be checked offline`).toBeUndefined();
       const labCh = found.n, pick = found;
-      if (labCh !== 1) {
-        await page.goto(`/#${c.id}/full/${labCh}`);
-        await page.locator("#page details.contents > summary").click();
-      }
-      await page.locator("#page details.contents .secs button", { hasText: /^Labs \(/ }).click();
+      if (labCh !== 1) await page.goto(`/#${c.id}/full/${labCh}`);
+      await openContents(page);
+      await page.locator("#wpanel .secs button", { hasText: /^Labs \(/ }).click();
       await expect(page.locator("#page h1")).toHaveText("Hands-on labs");
       const card = page.locator(`#lq-${pick.lab}-${pick.q}`);
       await expect(card).toBeVisible();
@@ -107,7 +107,7 @@ for (const c of COURSES) {
     await page.locator("#listenlink").click();
     await expect(page.locator("#page h1")).toHaveText("Audiobook");
     await noSideScroll(page, "audiobook");
-    await page.locator("#guidelink").click();
+    await navTo(page, "help");
     await expect(page.locator("#page h1")).toHaveText("How to use it");
     await expect(page.locator("#page")).toContainText("anonymous page views");
     await noSideScroll(page, "guide");
@@ -153,7 +153,7 @@ test("library hides listed:false books; Coming next and direct links keep them",
   // a direct link still opens a book (a fresh load, like a link from outside; a hash only change could race the Coming next render)
   await page.goto("about:blank");
   await page.goto("/#gh300/full/1");
-  await expect(page.locator("#page .chmap")).toBeVisible();
+  await expect(page.locator("#page .chhead")).toBeVisible();
   expect(errs).toEqual([]);
 });
 
@@ -164,7 +164,7 @@ test("analytics: one page view per screen, routes only, nothing personal", async
   await page.goto("/#pmp/about"); // hash change on the same page
   await expect(page.locator("#page h1")).toHaveText("The Halcyon Launch");
   await page.goto("/#pmp/full/1");
-  await expect(page.locator("#page .chmap")).toBeVisible();
+  await expect(page.locator("#page .chhead")).toBeVisible();
   const q = await page.evaluate(() => (window.vaq || []).map(([k, v]) => [k, typeof v === "function" ? "fn" : v]));
   const views = q.filter(([k]) => k === "pageview").map(([, v]) => v);
   expect(views.map(v => v.path)).toEqual(["/library", "/pmp/about", "/pmp/full/1"]);
@@ -183,7 +183,7 @@ test("PMP: The Halcyon Launch v2 is the live book (video log card, no preview ba
   await page.goto("/#pmp/about");
   await expect(page.locator("#page")).toContainText("Ares Station");
   await page.goto("/#pmp/full/1");
-  await expect(page.locator("#page .chmap")).toBeVisible();
+  await expect(page.locator("#page .chhead")).toBeVisible();
   await expect(page.locator(".v2badge")).toHaveCount(0);
   await expect(page.locator("#page .prop.pvlog").first()).toBeVisible();
   await expect(page.locator("#page .prop.pvlog .vtag").first()).toHaveText("Recorded");
@@ -252,7 +252,7 @@ test("study log: active reading accrues, idle time stops, Progress shows it, CSV
   const errs = watchErrors(page);
   await page.clock.install({ time: new Date("2026-10-11T09:00:00") });
   await page.goto("/#pmp/full/1");
-  await expect(page.locator("#page .chmap")).toBeVisible();
+  await expect(page.locator("#page .chhead")).toBeVisible();
   // 3 minutes of activity: a mouse move every 30 seconds
   for (let i = 0; i < 6; i++) { await page.mouse.move(100 + i * 5, 300); await page.clock.runFor(30_000); }
   // then 10 minutes with no input: only the 2 minute grace counts
