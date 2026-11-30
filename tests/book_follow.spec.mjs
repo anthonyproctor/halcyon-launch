@@ -283,7 +283,7 @@ for (const [w, h] of [[390, 844], [1280, 900]]) for (const theme of ["light", "d
     for (let i = 1; i < xs.length; i++) expect(xs[i] - xs[i - 1]).toBeGreaterThanOrEqual(24);
     // contrast: text in the panel and the highlighted word against their own backgrounds
     const ratios = await page.evaluate(() => {
-      const rgb = s => s.match(/[\d.]+/g).slice(0, 3).map(Number), lum = c => { const [r, g, b] = c.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4 }); return 0.2126 * r + 0.7152 * g + 0.0722 * b };
+      const RGB = c => { const x = document.createElement("canvas").getContext("2d"); x.fillStyle = c; x.fillRect(0, 0, 1, 1); const d = x.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255] }, rgb = s => RGB(s).slice(0, 3), lum = c => { const [r, g, b] = c.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4 }); return 0.2126 * r + 0.7152 * g + 0.0722 * b };
       const bg = el => { for (let e = el; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; if (!/rgba\(.*, 0\)$/.test(c) && c !== "transparent") return c } return "rgb(255,255,255)" };
       const ratio = el => { const a = lum(rgb(getComputedStyle(el).color)), b = lum(rgb(bg(el))); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) };
       return ["#bftext .bw.hl", "#bftext .bfp", "#bftext .bfh", "#bfollow .bfhead b", "#bfollow .bfhead .prog", "#narcur"].map(s => [s, ratio(document.querySelector(s))]);

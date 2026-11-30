@@ -124,11 +124,11 @@ test("dark mode: the guide uses the dark page colors", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/#pmp/guide");
   await expect(page.locator("#fggrid")).toBeVisible();
-  const c = await page.evaluate(() => { const g = el => getComputedStyle(el); const card = document.querySelector(".fgcard"); return { page: g(document.querySelector("#page")).backgroundColor, ink: g(document.querySelector("#page h1")).color, card: g(card).backgroundColor, title: g(card.querySelector(".fgtext b")).color } });
-  expect(c.page).toBe("rgb(26, 29, 33)");
-  expect(c.card).toBe("rgb(26, 29, 33)");
-  expect(c.ink).toBe("rgb(231, 229, 224)");
-  expect(c.title).toBe("rgb(231, 229, 224)");
+  const c = await page.evaluate(() => { const RGB = c => { const x = document.createElement("canvas").getContext("2d"); x.fillStyle = c; x.fillRect(0, 0, 1, 1); const d = x.getImageData(0, 0, 1, 1).data; return `rgb(${d[0]}, ${d[1]}, ${d[2]})` }; const g = el => getComputedStyle(el); const card = document.querySelector(".fgcard"); return { page: RGB(g(document.body).backgroundColor), ink: RGB(g(document.querySelector("#page h1")).color), card: RGB(g(card).backgroundColor), title: RGB(g(card.querySelector(".fgtext b")).color) } });
+  expect(c.page).toBe("rgb(17, 14, 11)"); // --bg: the page sits on the paper, no card (UX step 2)
+  expect(c.card).toBe("rgb(34, 29, 24)"); // --soft
+  expect(c.ink).toBe("rgb(239, 229, 210)"); // --ink, cream
+  expect(c.title).toBe("rgb(239, 229, 210)");
   await page.emulateMedia({ colorScheme: "light" });
-  expect(await page.evaluate(() => getComputedStyle(document.querySelector("#page")).backgroundColor)).toBe("rgb(251, 250, 247)");
+  expect(await page.evaluate(() => { const RGB = c => { const x = document.createElement("canvas").getContext("2d"); x.fillStyle = c; x.fillRect(0, 0, 1, 1); const d = x.getImageData(0, 0, 1, 1).data; return `rgb(${d[0]}, ${d[1]}, ${d[2]})` }; return RGB(getComputedStyle(document.body).backgroundColor) })).toBe("rgb(248, 245, 238)");
 });

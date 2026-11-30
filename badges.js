@@ -200,14 +200,14 @@ const FORMS={
   // a logbook line in the instructor's hand
   endorsement:{frame:'<rect x="4" y="10" width="56" height="44" rx="2"/>',got:C=>`<rect x="4" y="10" width="56" height="44" rx="2" fill="${C.paper}" stroke="${C.rim}" stroke-width="1.2"/><path d="M4 19h56M18 10v44M46 10v44" stroke="${C.rim}" stroke-width=".7" opacity=".7"/><path d="M47 47c2-3 3-3 3 0s2-3 3-1 2 1 3 0" fill="none" stroke="${C.ink}" stroke-width="1.3" stroke-linecap="round"/>`,box:[21,20,22],num:[11,40],ink:C=>C.ink},
   // a competency checklist line: the box checked, initials beside it
-  signoff:{frame:'<rect x="4" y="12" width="56" height="40" rx="4"/>',got:C=>`<rect x="4" y="12" width="56" height="40" rx="4" fill="${C.paper}" stroke="${C.rim}" stroke-width="1.4"/><rect x="9" y="25" width="13" height="13" rx="2" fill="none" stroke="${C.ink}" stroke-width="1.6"/><path d="M11.5 31.5l3 3 5-6" fill="none" stroke="${C.ink}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="15.5" y="48" text-anchor="middle" font-size="6" font-weight="600" fill="${C.ink}" font-family="Inter Tight,system-ui,sans-serif">R.O.</text>`,box:[28,20,24],num:[44,39],ink:C=>C.ink},
+  signoff:{frame:'<rect x="4" y="12" width="56" height="40" rx="4"/>',got:C=>`<rect x="4" y="12" width="56" height="40" rx="4" fill="${C.paper}" stroke="${C.rim}" stroke-width="1.4"/><rect x="9" y="25" width="13" height="13" rx="2" fill="none" stroke="${C.ink}" stroke-width="1.6"/><path d="M11.5 31.5l3 3 5-6" fill="none" stroke="${C.ink}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="15.5" y="48" text-anchor="middle" font-size="6" font-weight="600" fill="${C.ink}" font-family="Source Sans 3,system-ui,sans-serif">R.O.</text>`,box:[28,20,24],num:[44,39],ink:C=>C.ink},
   // a round inspection stamp in purple ink, a little crooked
   qastamp:{frame:'<circle cx="32" cy="32" r="28"/>',got:C=>`<g transform="rotate(-8 32 32)"><circle cx="32" cy="32" r="28" fill="${C.paper}" stroke="${C.ink}" stroke-width="2.6"/><circle cx="32" cy="32" r="22.5" fill="none" stroke="${C.ink}" stroke-width="1"/><path d="M14 32h4M46 32h4" stroke="${C.ink}" stroke-width="1.6"/></g>`,box:[20,18,24],num:[32,51],ink:C=>C.ink},
   // an index card in purple felt tip
   card:{frame:'<rect x="4" y="12" width="56" height="40" rx="2"/>',got:C=>`<rect x="4" y="12" width="56" height="40" rx="2" fill="${C.paper}" stroke="${C.rim}" stroke-width="1.2"/><path d="M4 20h56" stroke="#c2504a" stroke-width=".9" opacity=".8"/><path d="M4 28h56M4 36h56M4 44h56" stroke="${C.rim}" stroke-width=".6" opacity=".7"/>`,box:[20,19,24],num:[50,48],ink:C=>C.ink},
 };
 H.FORMS=Object.keys(FORMS);
-const SANS='font-family="Inter Tight,system-ui,sans-serif"';
+const SANS='font-family="Source Sans 3,system-ui,sans-serif"';
 function markSVG(key,color,box,sw){const g=G[key]||G.star,[x,y,s]=box,k=s/24;return `<g transform="translate(${x} ${y}) scale(${k})" fill="none" stroke="${color}" stroke-width="${(sw||1.7)}" stroke-linecap="round" stroke-linejoin="round">${g}</g>`}
 /* state: got, locked or hidden. n: the chapter number for chapter badges */
 H.art=function(it,def,state,size){const F=FORMS[def&&def.form]||FORMS.patch,C=(def&&def.color)||{bg:"#28536b",rim:"#c9a33a",ink:"#f3e2a8",paper:"#fbfaf7"};

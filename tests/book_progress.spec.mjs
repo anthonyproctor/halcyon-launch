@@ -179,7 +179,8 @@ test("rail card: compact, no sideways scroll, readable contrast at 390px and 128
     const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(over).toBeLessThanOrEqual(0);
     const ratio = await page.locator("#bookbar .bpline").evaluate(el => {
-      const rgb = s => s.match(/[\d.]+/g).slice(0, 3).map(Number);
+      const RGB = c => { const x = document.createElement("canvas").getContext("2d"); x.fillStyle = c; x.fillRect(0, 0, 1, 1); const d = x.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255] }; // any CSS color (the tokens are oklch) as sRGB 0 to 255
+      const rgb = s => RGB(s).slice(0, 3);
       const lum = c => { const [r, g, b] = c.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4 }); return 0.2126 * r + 0.7152 * g + 0.0722 * b };
       let bg = el, b; while (bg && (b = getComputedStyle(bg).backgroundColor) && /rgba\(.*, 0\)|transparent/.test(b)) bg = bg.parentElement;
       const L1 = lum(rgb(getComputedStyle(el).color)), L2 = lum(rgb(b));

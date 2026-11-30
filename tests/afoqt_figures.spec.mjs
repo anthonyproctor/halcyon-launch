@@ -73,11 +73,12 @@ for (const scheme of ["light", "dark"]) test(`every kind fits 390 px in ${scheme
   await noSideScroll(page);
   const c = await page.evaluate(() => {
     const st = s => getComputedStyle(document.querySelector(s));
-    return { bg: getComputedStyle(document.body).backgroundColor, sky: st(".fk-dials .fsky").fill, block: st(".fk-blocks .fbt").fill, cell: st(".xyt td").backgroundColor,
+    const RGB = c => { const x = document.createElement("canvas").getContext("2d"); x.fillStyle = c; x.fillRect(0, 0, 1, 1); const d = x.getImageData(0, 0, 1, 1).data; return `rgb(${d[0]}, ${d[1]}, ${d[2]})` }; // tokens are oklch: compare as sRGB
+    return { bg: RGB(getComputedStyle(document.body).backgroundColor), sky: RGB(st(".fk-dials .fsky").fill), block: RGB(st(".fk-blocks .fbt").fill), cell: st(".xyt td").backgroundColor,
       plane: st(".fk-plane polygon:not(.fcan)").fill, w: Math.max(...[...document.querySelectorAll(".qopt .qpic")].map(x => x.getBoundingClientRect().width)) };
   });
-  expect(c.bg).toBe(scheme === "dark" ? "rgb(18, 20, 23)" : "rgb(243, 241, 236)");
-  expect(c.sky).toBe(scheme === "dark" ? "rgb(31, 51, 64)" : "rgb(225, 235, 240)"); // --accent-soft
+  expect(c.bg).toBe(scheme === "dark" ? "rgb(17, 14, 11)" : "rgb(248, 245, 238)"); // --bg
+  expect(c.sky).toBe(scheme === "dark" ? "rgb(24, 49, 61)" : "rgb(217, 238, 246)"); // --accent-soft
   expect(c.block).toBe(scheme === "dark" ? "rgb(89, 96, 105)" : "rgb(251, 250, 247)"); // --fb1
   expect(c.plane).toMatch(/^(rgb|color)/);
   expect(c.w).toBeGreaterThan(110); expect(c.w).toBeLessThan(200); // option size

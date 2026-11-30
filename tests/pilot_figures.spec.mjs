@@ -120,8 +120,8 @@ test("a practice test item shows its figure, zooms, and the review after checkin
 for (const scheme of ["light", "dark"]) test(`the figure frame and the viewer follow the ${scheme} theme at 390 px`, async ({ page }) => {
   await page.emulateMedia({ colorScheme: scheme });
   await toQuiz(page);
-  const c = await page.evaluate(() => ({ body: getComputedStyle(document.body).backgroundColor, frame: getComputedStyle(document.querySelector(".pzoom")).backgroundColor, dim: getComputedStyle(document.querySelector(".pzoom img")).filter }));
-  expect(c.body).toBe(scheme === "dark" ? "rgb(18, 20, 23)" : "rgb(243, 241, 236)");
+  const c = await page.evaluate(() => { const RGB = c => { const x = document.createElement("canvas").getContext("2d"); x.fillStyle = c; x.fillRect(0, 0, 1, 1); const d = x.getImageData(0, 0, 1, 1).data; return `rgb(${d[0]}, ${d[1]}, ${d[2]})` }; return { body: RGB(getComputedStyle(document.body).backgroundColor), frame: getComputedStyle(document.querySelector(".pzoom")).backgroundColor, dim: getComputedStyle(document.querySelector(".pzoom img")).filter } });
+  expect(c.body).toBe(scheme === "dark" ? "rgb(17, 14, 11)" : "rgb(248, 245, 238)");
   expect(c.frame).toBe(scheme === "dark" ? "rgb(42, 46, 51)" : "rgb(255, 255, 255)");
   expect(c.dim).toBe(scheme === "dark" ? "brightness(0.9)" : "none");
   await noSideScroll(page);
@@ -131,14 +131,14 @@ for (const scheme of ["light", "dark"]) test(`the figure frame and the viewer fo
     await page.locator("#quizform .qfig").first().screenshot({ path: path.join(SHOTS, `quiz-density-altitude-${scheme}.png`) });
     await page.locator("#quizform .qfig").nth(1).screenshot({ path: path.join(SHOTS, `quiz-sectional-20-${scheme}.png`) }) }
   await page.locator("#quizform .pzoom").first().click();
-  const v = await page.evaluate(() => ({ bg: getComputedStyle(document.getElementById("fzoom")).backgroundColor, bar: getComputedStyle(document.querySelector(".fzbar")).backgroundColor }));
+  const v = await page.evaluate(() => { const RGB = c => { const x = document.createElement("canvas").getContext("2d"); x.fillStyle = c; x.fillRect(0, 0, 1, 1); const d = x.getImageData(0, 0, 1, 1).data; return `rgb(${d[0]}, ${d[1]}, ${d[2]})` }; return { bg: RGB(getComputedStyle(document.getElementById("fzoom")).backgroundColor), bar: RGB(getComputedStyle(document.querySelector(".fzbar")).backgroundColor) } });
   expect(v.bg).toBe(c.body);
-  expect(v.bar).toBe(scheme === "dark" ? "rgb(26, 29, 33)" : "rgb(251, 250, 247)");
+  expect(v.bar).toBe(scheme === "dark" ? "rgb(27, 22, 19)" : "rgb(253, 252, 248)"); // --page
   await noSideScroll(page);
   if (SHOTS) { await page.screenshot({ path: path.join(SHOTS, `zoom-density-altitude-${scheme}.png`) });
     await page.locator("#fzclose").click(); await page.locator("#quizform .pzoom").nth(1).click(); await loaded(page.locator("#fzoom img")); await page.locator("#fzsize").click();
     await page.locator("#fzbody").evaluate(b => { b.scrollLeft = 520; b.scrollTop = 700 });
-    expect(await page.locator(".fzbar").evaluate(b => getComputedStyle(b).fontFamily)).toContain("Inter Tight");
+    expect(await page.locator(".fzbar").evaluate(b => getComputedStyle(b).fontFamily)).toContain("Source Sans 3");
     await page.screenshot({ path: path.join(SHOTS, `zoom-in-sectional-20-${scheme}.png`) }) }
 });
 

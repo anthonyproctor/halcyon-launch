@@ -1,0 +1,125 @@
+/* Halcyon design tokens (UX step 2, 2026-11-30). DESIGN.md holds the brief these come from.
+   Every color, type size, line height, space and radius the app draws with is named here, and css/components.css uses
+   only these names. The only raw hex colors in the app live in this file (tests/tokens.test.mjs checks it).
+   The old names (--bg, --page, --ink, --muted, --line, --soft, --accent and friends, --story, --ui, --mono, --tap) are
+   still the color and font names, so engine.js, qa.js and the course files keep working unchanged. */
+
+/* ---- fonts: self hosted, all SIL Open Font License 1.1 (fonts/README.md) ---- */
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/newsreader-latin-opsz-normal.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/newsreader-latin-ext-opsz-normal.woff2) format("woff2-variations");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Newsreader";font-style:italic;font-weight:200 800;font-display:swap;src:url(/fonts/newsreader-latin-opsz-italic.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Newsreader";font-style:italic;font-weight:200 800;font-display:swap;src:url(/fonts/newsreader-latin-ext-opsz-italic.woff2) format("woff2-variations");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/source-sans-3-latin-wght-normal.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/source-sans-3-latin-ext-wght-normal.woff2) format("woff2-variations");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Source Sans 3";font-style:italic;font-weight:200 900;font-display:swap;src:url(/fonts/source-sans-3-latin-wght-italic.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:100 800;font-display:swap;src:url(/fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2-variations");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  /* families. Newsreader is the book; Source Sans 3 is the room around it; JetBrains Mono only for numbers and labels of two words or fewer */
+  --font-story:"Newsreader",Georgia,"Times New Roman",serif;
+  --font-ui:"Source Sans 3",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --story:var(--font-story); --ui:var(--font-ui); --mono:var(--font-mono); /* the old names */
+
+  /* type: six named steps. Phone values here; the desktop values are in the 861px rule below.
+     The floor is 16px on a phone and 14px on a desktop (--fs-meta). tests/type_floor.spec.mjs fails on anything smaller or off the scale. */
+  --fs-meta:16px;    /* labels, captions, kickers, small numbers */
+  --fs-ui:17px;      /* interface text: buttons, nav, options, cards */
+  --fs-read:19px;    /* story and other reading text in Newsreader */
+  --fs-lead:21px;    /* card titles, h3, the big numbers in a stat */
+  --fs-title:25px;   /* h2 */
+  --fs-display:32px; /* h1 */
+  --lh-tight:1.15; --lh-snug:1.3; --lh-ui:1.5; --lh-read:1.65;
+
+  /* space: a 4px scale */
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:20px; --s-6:24px; --s-8:32px; --s-10:40px; --s-12:48px; --s-14:56px;
+  /* radius: three values (circles stay 50%) */
+  --r-sm:6px;     /* controls, chips, inline marks */
+  --r-md:12px;    /* cards, panels, sheets */
+  --r-pill:999px; /* pills and progress capsules */
+  --tap:44px;     /* touch target floor (house rule, WCAG 2.2 asks 24) */
+
+  /* color, light: warm paper and ink. One accent (kingfisher blue) for now and you: where you are, the main action, progress */
+  --bg:oklch(0.970 0.010 82);          /* the paper */
+  --page:oklch(0.990 0.005 85);        /* a raised object on it: an option, a field, the player */
+  --soft:oklch(0.940 0.013 80);        /* a quiet well: the mentor's note, a lesson box, the rail */
+  --line:oklch(0.870 0.015 75);        /* hairlines */
+  --ink:oklch(0.235 0.018 60);
+  --muted:oklch(0.475 0.020 65);
+  --accent:oklch(0.470 0.090 230);
+  --accent-soft:oklch(0.935 0.025 225);
+  --on-accent:oklch(0.990 0.004 85);
+  --accent-fill:var(--accent); --on-accent-fill:var(--on-accent); /* a filled accent: the main button, the current step */
+  --good:oklch(0.480 0.100 155); --good-soft:oklch(0.940 0.032 155);
+  --mid:oklch(0.620 0.120 75);   --mid-soft:oklch(0.945 0.040 85); --mid-ink:oklch(0.480 0.095 70);
+  --bad:oklch(0.510 0.150 30);   --bad-soft:oklch(0.945 0.025 30);
+  --bubble:oklch(0.520 0.170 255); --on-bubble:oklch(0.990 0 0); /* a text message bubble in a story prop */
+  --scrim:oklch(0.180 0.010 60 / .45);
+  --shadow-1:0 1px 2px oklch(0.200 0.020 60 / .08),0 4px 12px oklch(0.200 0.020 60 / .08);
+  --shadow-2:0 8px 28px oklch(0.200 0.020 60 / .18);
+  color-scheme:light;
+}
+@media (min-width:861px){:root{--fs-meta:14px;--fs-ui:16px;--fs-read:20px;--fs-lead:22px;--fs-title:28px;--fs-display:40px}}
+
+/* color, dark: night listening. Deep warm near black, cream text, the same accent lit from within */
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:oklch(0.165 0.008 60); --page:oklch(0.205 0.010 62); --soft:oklch(0.235 0.012 65); --line:oklch(0.335 0.014 65);
+  --ink:oklch(0.925 0.028 85); --muted:oklch(0.765 0.025 80);
+  --accent:oklch(0.760 0.070 228); --accent-soft:oklch(0.300 0.038 230); --on-accent:oklch(0.165 0.008 60);
+  --accent-fill:oklch(0.440 0.075 228); --on-accent-fill:oklch(0.925 0.028 85); /* at night the main button is a deep kingfisher with cream type, not a lit slab */
+  --good:oklch(0.800 0.110 155); --good-soft:oklch(0.290 0.040 155);
+  --mid:oklch(0.820 0.110 80); --mid-soft:oklch(0.300 0.045 75); --mid-ink:oklch(0.830 0.105 80);
+  --bad:oklch(0.760 0.120 30); --bad-soft:oklch(0.300 0.050 30);
+  --bubble:oklch(0.500 0.160 255); --on-bubble:oklch(0.990 0 0);
+  --scrim:oklch(0.080 0.005 60 / .6);
+  --shadow-1:0 1px 2px oklch(0 0 0 / .4),0 4px 12px oklch(0 0 0 / .3);
+  --shadow-2:0 10px 32px oklch(0 0 0 / .55);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:oklch(0.165 0.008 60); --page:oklch(0.205 0.010 62); --soft:oklch(0.235 0.012 65); --line:oklch(0.335 0.014 65);
+  --ink:oklch(0.925 0.028 85); --muted:oklch(0.765 0.025 80);
+  --accent:oklch(0.760 0.070 228); --accent-soft:oklch(0.300 0.038 230); --on-accent:oklch(0.165 0.008 60);
+  --accent-fill:oklch(0.440 0.075 228); --on-accent-fill:oklch(0.925 0.028 85); /* at night the main button is a deep kingfisher with cream type, not a lit slab */
+  --good:oklch(0.800 0.110 155); --good-soft:oklch(0.290 0.040 155);
+  --mid:oklch(0.820 0.110 80); --mid-soft:oklch(0.300 0.045 75); --mid-ink:oklch(0.830 0.105 80);
+  --bad:oklch(0.760 0.120 30); --bad-soft:oklch(0.300 0.050 30);
+  --bubble:oklch(0.500 0.160 255); --on-bubble:oklch(0.990 0 0);
+  --scrim:oklch(0.080 0.005 60 / .6);
+  --shadow-1:0 1px 2px oklch(0 0 0 / .4),0 4px 12px oklch(0 0 0 / .3);
+  --shadow-2:0 10px 32px oklch(0 0 0 / .55);
+  color-scheme:dark}
+
+/* ---- art: things that are objects in the story keep their own colors in both themes ---- */
+:root{
+  --art-night:oklch(0.300 0.040 230);   /* the ground behind chapter art and field guide pictures */
+  --on-avatar:oklch(0.960 0.012 85);    /* initials on a cast avatar (its ground is set per person from --avh) */
+  --video-bg:#000000; --on-video:#ffffff;
+  /* story props: Ada's Mars log, a chat message, the EVM chart lines */
+  --prop-chat:#6b4a8a; --on-prop-chat:#ffffff;
+  --prop-log:#b4472f;
+  --chart-pv:#2d6b7a; --chart-ev:#c9952f; --chart-ac:#c0473b;
+  /* lab chart pins */
+  --pin:#c21f1f; --on-pin:#ffffff;
+  /* figure pictures (figs.js, AFOQT): --plhi/--pllo shade the aircraft, --fb1..3 the block faces; --figbg frames FAA figures */
+  --plhi:#dfe9ef; --pllo:#24485c; --fb1:#fbfaf7; --fb2:#d8d2c5; --fb3:#b3ab9b;
+  --figbg:#ffffff; --figdim:none;
+  /* print */
+  --print-ink:#000000; --print-paper:#ffffff;
+  /* the ID cards on the profile page (one per book; an ID card is an object, like a badge) */
+  --id-pmp-hi:#33508a; --id-pmp-mid:#1f2f55; --id-pmp-lo:#121c37; --id-pmp-ink:#efe6c8; --id-pmp-slot:#0b1229; --id-pmp-gold:#d4b158;
+  --id-pmp-photo-hi:#2b3f70; --id-pmp-photo-lo:#1a2748; --id-pmp-pale:#f1dc9a; --id-pmp-rim:#c9a33a; --id-pmp-name:#fbf3dc; --id-pmp-foot:#e7cf86;
+  --id-cisa-paper:#f7f1df; --id-cisa-ink:#1d2836; --id-cisa-rule:#c9bc97; --id-cisa-top:#22344d; --id-cisa-blue:#2b4569; --id-cisa-photo:#e9dfc4;
+  --id-cisa-name:#141c27; --id-cisa-role:#5b6472; --id-cisa-foot:#47505d; --id-cisa-tick:#2f7d4a;
+  --id-pilot-hi:#2a3d62; --id-pilot-mid:#1b2a46; --id-pilot-lo:#131e33; --id-pilot-gold:#d9b968; --id-pilot-foil:#e2c477;
+  --id-pilot-plate:#f2ead6; --id-pilot-blue:#24508f; --id-pilot-rule:#b9a57e; --id-pilot-name:#1f4a87; --id-pilot-label:#7a6a48;
+  --id-cphims-paper:#ffffff; --id-cphims-ink:#14343a; --id-cphims-teal:#1d6a72; --id-cphims-on:#ffffff; --id-cphims-logo:#bfe3e5; --id-cphims-photo:#e2f1f2;
+  --id-cphims-rim:#7fb1b5; --id-cphims-name:#0f2e33; --id-cphims-no:#4c6a6e; --id-cphims-buddy:#0f4b52; --id-cphims-band:#e6f2f2;
+  --id-asep-hi:#2c2d38; --id-asep-lo:#1a1b22; --id-asep-ink:#ece8f5; --id-asep-purple:#6a3d9a; --id-asep-top:#cdb6ea; --id-asep-logo:#b58ee0;
+  --id-asep-photo:#3a3550; --id-asep-pale:#dccbf3; --id-asep-stripe:#e9b92c; --id-asep-hb:#f0c84a;
+  --id-gh-hi:#ffffff; --id-gh-lo:#f4eefb; --id-gh-ink:#2b2140; --id-gh-purple:#7b3fa0; --id-gh-photo:#ece2f6; --id-gh-rim:#c9b0de; --id-gh-name:#24193a;
+  --id-gh-foot:#6b5a85; --id-gh-card:#fbf6e6; --id-gh-card-rim:#d8d0b6; --id-gh-clip-hi:#c9ccd3; --id-gh-clip-lo:#9aa0aa;
+}
+:root[data-theme="dark"]{--prop-log:#e3866f;--plhi:#d3e5ef;--pllo:#2f5266;--fb1:#596069;--fb2:#3f454d;--fb3:#2d3238;--figbg:#2a2e33;--figdim:brightness(.9)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--prop-log:#e3866f;--plhi:#d3e5ef;--pllo:#2f5266;--fb1:#596069;--fb2:#3f454d;--fb3:#2d3238;--figbg:#2a2e33;--figdim:brightness(.9)}}
+
+@media print{:root{--bg:var(--print-paper);--page:var(--print-paper);--ink:var(--print-ink);--muted:#333333;--line:#999999;--soft:#eeeeee;color-scheme:light}}

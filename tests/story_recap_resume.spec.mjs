@@ -136,8 +136,9 @@ for (const scheme of ["light", "dark"]) {
     await open(page, "/#pmp/full/2");
     await page.locator("#rcatchmore").click();
     const check = sel => page.evaluate(sel => {
-      const lum = c => { const m = c.match(/[\d.]+/g).map(Number); const [r, g, b] = m.slice(0, 3).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4) }); return .2126 * r + .7152 * g + .0722 * b };
-      const bgOf = el => { for (let e = el; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; const a = c.match(/[\d.]+/g); if (a && (a.length < 4 || +a[3] > .5)) return c } return "rgb(255,255,255)" };
+      const RGB = c => { const x = document.createElement("canvas").getContext("2d"); x.fillStyle = c; x.fillRect(0, 0, 1, 1); const d = x.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255] }; // any CSS color (the tokens are oklch) as sRGB 0 to 255
+      const lum = c => { const m = RGB(c); const [r, g, b] = m.slice(0, 3).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4) }); return .2126 * r + .7152 * g + .0722 * b };
+      const bgOf = el => { for (let e = el; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; const a = RGB(c); if (a[3] > .5) return c } return "rgb(255,255,255)" };
       const out = [];
       document.querySelectorAll(sel).forEach(el => {
         const r = el.getBoundingClientRect(); if (!r.width) return;

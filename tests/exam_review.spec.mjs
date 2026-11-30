@@ -82,7 +82,7 @@ for (const scheme of ["light", "dark"]) {
     await expect(page.locator("#rv-contrasts")).toBeVisible();
     expect(await noSideScroll(page)).toBe(true);
     // the page follows the theme: dark gives a dark page background, light a light one
-    const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor.match(/\d+/g).slice(0, 3).map(Number).reduce((a, b) => a + b, 0));
+    const bg = await page.evaluate(() => { const x = document.createElement("canvas").getContext("2d"); x.fillStyle = getComputedStyle(document.body).backgroundColor; x.fillRect(0, 0, 1, 1); return [...x.getImageData(0, 0, 1, 1).data].slice(0, 3).reduce((a, b) => a + b, 0) });
     expect(scheme === "dark" ? bg < 200 : bg > 600).toBe(true);
     const dir = process.env.REVIEW_SHOTS;
     if (dir) {
@@ -200,7 +200,7 @@ for (const { id, body } of BOOKS) {
       const D = await bookReview(page, id);
       await expect(page.locator(`#rv-${D.sections[D.sections.length - 1].sid}`)).toBeVisible();
       expect(await noSideScroll(page)).toBe(true);
-      const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor.match(/\d+/g).slice(0, 3).map(Number).reduce((a, b) => a + b, 0));
+      const bg = await page.evaluate(() => { const x = document.createElement("canvas").getContext("2d"); x.fillStyle = getComputedStyle(document.body).backgroundColor; x.fillRect(0, 0, 1, 1); return [...x.getImageData(0, 0, 1, 1).data].slice(0, 3).reduce((a, b) => a + b, 0) });
       expect(scheme === "dark" ? bg < 200 : bg > 600).toBe(true);
       const dir = process.env.REVIEW_SHOTS;
       if (dir) {
