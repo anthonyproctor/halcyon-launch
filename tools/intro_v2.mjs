@@ -37,11 +37,11 @@ export function introSegs(n,story,mk){
     if(fresh.length&&fresh.length<=5){say('narrator',`New in this chapter: ${list(fresh)}.`);pause(0.35)}pause(0.8)}
   return segs.length?segs:null}
 // A course book's intro, hand written in courses/<id>/intros.js (window.HALCYON_INTROS[id][n] = {prev:[], who:[[name,tag]], fresh:[]}).
-export function courseIntroSegs(cid,n,story,mk){
+export function courseIntroSegs(cid,n,story,mk,v='narrator'){ // v: the voice that reads it (course.systemVoice in the study edition)
   const f=`courses/${cid}/intros.js`;if(!fs.existsSync(f))return null;const I=((load(f).HALCYON_INTROS||{})[cid]||{})[n];if(!I)return null;
   const {segs,say,pause}=mk();const prev=(I.prev||[]).filter(Boolean),who=I.who||[],fresh=I.fresh||[];
-  if(prev.length){say('narrator',n===1?'Before you start.':'Previously.');pause(0.6);prev.forEach(p=>{say('narrator',p);pause(0.4)});pause(0.8)}
-  if(who.length||fresh.length){say('narrator',n===1?'The people you\'ll hear from first.':'Who\'s who in this chapter.');pause(0.5);
-    who.forEach(([nm,l])=>{say('narrator',`${nm}. ${l}`);pause(0.35)});
-    if(fresh.length&&fresh.length<=5){say('narrator',`New in this chapter: ${list(fresh)}.`);pause(0.35)}pause(0.8)}
+  if(prev.length){say(v,n===1?'Before you start.':'Previously.');pause(0.6);prev.forEach(p=>{say(v,p);pause(0.4)});pause(0.8)}
+  if(who.length||fresh.length){say(v,n===1?'The people you\'ll hear from first.':'Who\'s who in this chapter.');pause(0.5);
+    who.forEach(([nm,l])=>{say(v,`${nm}. ${l}`);pause(0.35)});
+    if(fresh.length&&fresh.length<=5){say(v,`New in this chapter: ${list(fresh)}.`);pause(0.35)}pause(0.8)}
   return segs.length?segs:null}

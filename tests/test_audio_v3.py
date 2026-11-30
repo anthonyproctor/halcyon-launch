@@ -141,7 +141,7 @@ class Layout(unittest.TestCase):
             self.assertAlmostEqual((len(b) - on[-1]) / SR, 0.04 / A3.NARRATOR_TEMPO, delta=0.006, msg="and so is its tail pad")
 
     def test_tempo_per_book(self):
-        self.assertEqual(A3.tempo_for("pilot"), {}); self.assertEqual(A3.tempo_for("asep"), {"narrator": A3.NARRATOR_TEMPO})
+        self.assertEqual(A3.tempo_for("pilot"), {"narrator": A3.PILOT_NARRATOR_TEMPO}); self.assertEqual(A3.tempo_for("asep"), {"narrator": A3.NARRATOR_TEMPO})
         self.assertEqual(A3.tempo_for("not-a-book"), {}, "a book not listed is not stretched")
 
     def test_on(self):

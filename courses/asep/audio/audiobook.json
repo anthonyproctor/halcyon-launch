@@ -23,11 +23,11 @@
   "1": {
    "story": {
     "src": "audio/story/full-ch01.mp3",
-    "min": 22.2
+    "min": 21.8
    },
    "study": {
     "src": "audio/full-ch01.mp3",
-    "min": 46.2
+    "min": 45.1
    }
   },
   "4": {

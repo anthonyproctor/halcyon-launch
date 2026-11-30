@@ -73,7 +73,7 @@ function scoreChapter(c, n) {
     const said = segs.map((s, i) => ({s, i})).filter(x => 't' in x.s);
     const pageLines = [];
     said.forEach(({s, i}, k) => {
-      if (s.v === 'narrator') return;
+      if (s.v === 'narrator' || s.v === 'system') return;  // system: a course's systemVoice (headers, prompts, options, recap), never cued
       if (s.v.toLowerCase() === M && (pid === 'lesson' || /^o\d/.test(pid)) && !TAG.has(M + '|' + nk(s.t))) return;  // the mentor teaching, not a scene
       const id = s.v + '|' + s.t; if (seen.has(id)) return; seen.add(id);
       const prev = said[k - 1] && said[k - 1].s.v === 'narrator' ? tail(said[k - 1].s.t, 30) : '';

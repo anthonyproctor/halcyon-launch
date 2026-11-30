@@ -89,18 +89,19 @@
    "woman": {"voice": "Callirrhoe", "style": "General American accent, natural and conversational.", "run": true}
   },
   "pilot": {
-   "narrator": {"voice": "Achernar", "style": "General American accent. Warm, unhurried audiobook narrator. Intimate, gentle, lets the moments land."},
+   "narrator": {"voice": "Gacrux", "style": "General American accent. A woman's voice. Older, low, warm, unhurried storyteller.", "gender": "f", "f0_low": 105, "f0_char_low": 120, "_recast": "2026-11-30 from Achernar: 0.3 st from Abby, 334 switches (voice plan)"},
    "Abby": {"voice": "Erinome", "style": "A woman's voice. Conversational, dry and direct, a little wry.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88},
-   "Jordan": {"voice": "Despina", "style": "A woman's voice. Practical, steady, grief kept under control.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88},
+   "Jordan": {"voice": "Despina", "style": "A woman's voice. Practical, steady. Questions lift; decisions land and stop.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88},
    "Walt": {"voice": "en-us-podcaster-1", "style": "A man's voice. Deliberate, dry, careful.", "run": true, "gender": "m", "sim_min": 0.92, "tone_sim_min": 0.88},
-   "Marisol": {"voice": "Kore", "style": "A woman's voice. Blunt, warm underneath.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88},
+   "Marisol": {"voice": "en-us-csagent-10", "style": "A woman's voice. Blunt, plain, warm underneath.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88, "f0_low": 110, "f0_char_low": 120, "_recast": "2026-11-30 from Kore: 0.976 timbre to Abby (voice plan)"},
    "Lourdes": {"voice": "en-us-zali", "style": "A woman's voice. Firm, worried, protective.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88},
    "Claire": {"voice": "Vindemiatrix", "style": "A woman's voice. Gentle, honest, plainspoken.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88},
    "Ellie": {"voice": "Leda", "style": "A young girl. Curious, bright, quick questions.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88},
    "Russ": {"voice": "Iapetus", "style": "General American accent. A 50-year-old who travels for work. Upbeat, busy, friendly."},
    "Danny": {"voice": "Puck", "style": "General American accent. A 41-year-old pilot. Easygoing, a wide grin in his voice, warm."},
    "Kendra": {"voice": "Pulcherrima", "style": "A woman's voice. Bright, even, unhurried, fair.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88, "f0_low": 110, "f0_char_low": 120},
-   "Proctor": {"voice": "Aoede", "style": "A woman's voice. Kind, brisk, practical.", "gender": "f"}
+   "Proctor": {"voice": "Aoede", "style": "A woman's voice. Kind, brisk, practical.", "gender": "f"},
+   "system": {"voice": "Orus", "style": "A man's voice. Even, measured, impersonal.", "run": true, "gender": "m", "_cast": "2026-11-30: the study edition ATIS voice (decision headers, prompts, options, recap, cast list); courses.js systemVoice"}
   },
   "cisa": {
     "Waitress": {"voice": "en-us-tutor-23", "style": "A woman's voice. Plain, warm, a little gruff.", "run": true, "gender": "f"},
@@ -145,14 +146,14 @@
      "Henry": {"voice": "en-gb-tutor-9", "style": "Dry, precise, tired, understated.", "run": true, "gender": "m"}
   },
   "asep": {
-   "Wes": {"voice": "en-us-csagent-12", "style": "A man's voice. Gruff, confident, quick.", "run": true, "gender": "m", "sim_min": 0.88, "tone_sim_min": 0.88},
+   "Wes": {"voice": "en-us-concierge-10", "style": "A man's voice. Gruff, low, clipped.", "run": true, "gender": "m", "sim_min": 0.88, "tone_sim_min": 0.88, "_recast": "2026-11-30 from en-us-csagent-12: 0.974 timbre to the narrator, 214 switches (Hearth voice plan)"},
    "Amara": {"voice": "en-us-advisor-11", "style": "A woman's voice. Brisk, direct, practical.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88},
-   "Tiago": {"voice": "en-us-techagent-3", "style": "A man's voice. Calm, friendly, plainspoken.", "run": true, "gender": "m", "sim_min": 0.92, "tone_sim_min": 0.88},
+   "Tiago": {"voice": "Achird", "style": "A man's voice. Easy, bright, friendly. Takes his time.", "run": true, "gender": "m", "sim_min": 0.92, "tone_sim_min": 0.88, "_recast": "2026-11-30 from en-us-techagent-3: 0.2 st from the narrator, 105 switches (Hearth voice plan)"},
    "Pavel": {"voice": "Sadachbia", "style": "A man's voice. Proud, warm, a little harried.", "run": true, "gender": "m", "sim_min": 0.92, "tone_sim_min": 0.88},
    "Jun": {"voice": "Zubenelgenubi", "style": "A man's voice. Earnest, plain, steady.", "run": true, "gender": "m", "sim_min": 0.92, "tone_sim_min": 0.88},
    "Tess": {"voice": "en-us-storyteller-6", "style": "A woman's voice. Wry, assured, easy.", "run": true, "gender": "f", "f0_low": 120, "f0_char_low": 140, "_recast": "2026-10-20 from en-us-tutor-13: timbre 0.980 to Helen and 0.992 to Nadia (Hearth listenability audit)"},
-   "Gus": {"voice": "en-us-concierge-10", "style": "An older man's voice. Low, wry, unhurried.", "run": true, "gender": "m", "sim_min": 0.92, "tone_sim_min": 0.88, "_cast": "2026-10-20: was the generic man voice"},
-   "Ken": {"voice": "Sadaltager", "style": "A man's voice. Brisk, level, businesslike.", "run": true, "gender": "m", "sim_min": 0.92, "tone_sim_min": 0.88, "_cast": "2026-10-20: Ken Mallory, Halo program manager, named after the listenability audit"},
+   "Gus": {"voice": "en-us-tutor-19", "style": "An older man's voice. Low, wry, unhurried.", "run": true, "gender": "m", "sim_min": 0.92, "tone_sim_min": 0.88, "_cast": "2026-10-20: was the generic man voice", "_recast": "2026-11-30 from en-us-concierge-10, which Wes takes"},
+   "Ken": {"voice": "Sadaltager", "style": "A man's voice. Brisk, bright, businesslike.", "run": true, "gender": "m", "sim_min": 0.92, "tone_sim_min": 0.88, "_cast": "2026-10-20: Ken Mallory, Halo program manager, named after the listenability audit"},
    "Ines": {"voice": "Vindemiatrix", "style": "A woman's voice. Crisp, exact, dry.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88, "_cast": "2026-10-20: was the generic woman voice"},
    "Frank": {"voice": "Enceladus", "style": "A man's voice. Quiet, dry, plainspoken.", "run": true, "gender": "m", "sim_min": 0.92, "tone_sim_min": 0.88},
    "Colleen": {"voice": "en-us-advisor-3", "style": "A woman's voice. Dry, kind, exact, unhurried.", "gender": "f", "f0_low": 110, "f0_char_low": 115, "sim_min": 0.92, "tone_sim_min": 0.88, "run": true},
@@ -162,9 +163,10 @@
    "woman": {"voice": "Callirrhoe", "style": "A woman's voice. Natural and conversational.", "run": true, "gender": "f"},
    "Helen": {"voice": "en-us-podcaster-3", "style": "A woman's voice. Calm, warm, direct.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88, "f0_char_low": 145},
    "Irena": {"voice": "Despina", "style": "A woman's voice. Warm, blunt, a little proud.", "run": true, "gender": "f"},
-   "Margaret": {"voice": "Gacrux", "style": "An older woman's voice. Measured, formal, direct.", "run": true, "gender": "f", "f0_low": 110, "f0_char_low": 115},
+   "Margaret": {"voice": "en-us-sami", "style": "An older woman's voice. Measured, formal, direct.", "run": true, "gender": "f", "f0_low": 110, "f0_char_low": 115, "_recast": "2026-11-30 from Gacrux, now the Danny's Logbook narrator: 164 Hz, WavLM 0.83 to Nadia, 0.79 to Amara, 0.86 to Colleen (her scene partners), lowest of 7 measured"},
    "Odette": {"voice": "en-us-tutor-21", "style": "A woman's voice. Quiet, exact, unhurried.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88, "f0_char_low": 145},
-   "Callie": {"voice": "en-us-assistant-8", "style": "A woman's voice. Warm, quick, teasing.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88},
+   "Callie": {"voice": "en-us-assistant-3", "style": "A woman's voice. Warm, teasing, easy.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88, "_recast": "2026-11-30 from en-us-assistant-8: 0.5 to 1.3 st from Nadia, 29 switches (Hearth voice plan)"},
+   "system": {"voice": "en-us-storyteller-7", "style": "A man's voice. Crisp, clipped, exact.", "run": true, "gender": "m", "_cast": "2026-11-30: the study edition test record voice (decision headers, prompts, options, recap, cast list); courses.js systemVoice"},
    "Rosie": {"voice": "Leda", "style": "A little girl. Curious, earnest, simple.", "run": true, "gender": "f"},
    "Nadia": {"voice": "en-us-sola", "style": "A woman's voice. Sharp, careful, plainspoken.", "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88, "run": true}
   },

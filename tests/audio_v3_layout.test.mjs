@@ -70,13 +70,12 @@ test('pages.mjs: a marker marks the pause before it as a scene, says nothing, an
   link(path.join(ROOT, 'courses/asep'), path.join(d, 'courses/asep'), 'full'); link(path.join(ROOT, 'courses/asep/full'), path.join(d, 'courses/asep/full'), 'ch01.js');
   const spec = cwd => { const o = path.join(tmp(), 'p.json'); execFileSync('node', [path.join(ROOT, 'tools/pages.mjs'), 'full', '1', o, '--course', 'asep', '--story'], {cwd}); return JSON.parse(fs.readFileSync(o, 'utf8')); };
   const a = spec(ROOT).pages.story, b = spec(d).pages.story;
-  const scenes = b.filter(s => s.scene);
-  assert.equal(scenes.length, 1, 'one pause marked');
-  // the marker says nothing and its own pause is dropped, so against the unmarked chapter only that one pause differs
+  // the real chapter carries its own markers since 2026-11-30 (4 in Hearth ch1), so the copy has exactly one more
+  assert.equal(b.filter(s => s.scene).length, a.filter(s => s.scene).length + 1, 'one more pause marked');
+  // the marker says nothing and its own pause is dropped, so against the chapter without it only that one pause differs
   assert.equal(b.length, a.length, 'no segment added: the marker is not spoken and the pause after it is dropped');
-  const k = b.indexOf(scenes[0]);
+  const k = b.findIndex((s, i) => s.scene && !a[i].scene);
   assert.ok('pause' in b[k] && 'pause' in a[k] && b[k].pause === a[k].pause, 'the paragraph pause before the marker is the one marked');
   const {scene, ...plain} = b[k];
   assert.deepEqual([...b.slice(0, k), plain, ...b.slice(k + 1)], a, 'everything else is the same spec');
-  assert.equal(a.filter(s => s.scene).length, 0, 'no marker: no scene pause');
 });

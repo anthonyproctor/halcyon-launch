@@ -14,6 +14,9 @@ if(V2){new Function('window',fs.readFileSync('full/v2/preview.js','utf8'))(globa
 SRC=fs.readFileSync(file,'utf8');new Function('window',SRC)(globalThis.window);
 C=(track==='ref'?window.HALCYON:window.HALCYON_FULL)[0];}
 const MV=CID?CO.mentor:'ruth'; // mentor's voice
+// course.systemVoice (Hearth and Danny's Logbook, 2026-11-30): a speaker in tools/gemini_voices.json that reads the study edition's
+// decision headers, prompts, "Your options." and the options, and the spoken intro (recap and cast list); never the story edition. Unset = the narrator, as before
+const SV=CID&&CO.systemVoice||'narrator';
 // must match engine.js order(): balanced placement from order.js
 new Function('window',fs.readFileSync('order.js','utf8'))(globalThis.window);
 globalThis.window.HalcyonOrder.build([{key:(track==='ref'?'ref':'full')+C.num+'dec',items:C.scenes.map(sc=>({id:sc.id,n:sc.opts.length,correct:sc.opts.findIndex(o=>o.best)}))}]);
@@ -34,7 +37,7 @@ const clamp=v=>Math.max(0,Math.min(100,v));const BEST=[{flags:{},score:0,m:{trus
 C.scenes.forEach((sc,i)=>{const p=BEST[BEST.length-1],o=sc.opts.find(x=>x.best),n={flags:{...p.flags},score:p.score+o.s,m:{...p.m},picks:{...p.picks,[i]:sc.opts.indexOf(o)}};for(const k in (o.d||{}))n.m[k]=clamp(n.m[k]+o.d[k]);if(o.flag)n.flags[o.flag]=true;BEST.push(n)});
 const FINAL=BEST[BEST.length-1];const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const pages={};
-// a paragraph that is exactly <!--scene--> (proposed 2026-11-29, docs/NARRATION_GATES.md AUDIO_V3) says nothing: it marks the pause before it as a scene break and drops the pause after it; no chapter has one yet
+// a paragraph that is exactly <!--scene--> (proposed 2026-11-29, docs/NARRATION_GATES.md AUDIO_V3) says nothing: it marks the pause before it as a scene break and drops the pause after it; Hearth and Danny's Logbook ch1 carry them (2026-11-30)
 const SCENE=/^\s*<!--scene-->\s*$/;const mk=()=>{const segs=[];let skip=false;const say=(v,t)=>{if(SCENE.test(String(t))){const k=segs.length-1;if(k>=0&&'pause' in segs[k])segs[k]={...segs[k],scene:true};skip=true;return}segments(String(t),v).forEach(x=>segs.push(x))};const pause=s=>{if(skip){skip=false;return}segs.push({pause:s})};return {segs,say,pause}};
 // opening
 {const {segs,say,pause}=mk();say('narrator',`Chapter ${W[C.num]}. ${C.title}.`);pause(0.8);C.opening.forEach(p=>{say('narrator',p);pause(0.5)});pages.open=segs}
@@ -43,16 +46,16 @@ const SCENE=/^\s*<!--scene-->\s*$/;const mk=()=>{const segs=[];let skip=false;co
 if(C.lesson){const LV=CO.lessonVoice||MV;const {segs,say,pause}=mk();say(LV,CID||V2?`${C.lesson.title}.`:`Ruth's whiteboard. ${C.lesson.title}.`);pause(0.6);C.lesson.sections.forEach(s=>{say(LV,s.h+'.');pause(0.3);s.body.forEach(p=>{say(LV,String(p).replace('<!--story-->',''));pause(0.35)});if(s.exam){say(LV,'How the exam asks it. '+s.exam);pause(0.5)}});pages.lesson=segs}
 // scenes and outcomes
 C.scenes.forEach((sc,i)=>{
-  {const {segs,say,pause}=mk();say('narrator',`Decision ${W[i+1]}. ${sc.title||sc.task}.`);pause(0.5);sc.text(BEST[i],AB,GB).forEach(p=>{say('narrator',p);pause(0.35)});
-   if(sc.q){say('narrator',sc.q);pause(0.45)}say('narrator','Your options.');pause(0.25);order(sc.id,sc.opts.length).forEach((j,pos)=>{say('narrator',`${'ABCD'[pos]}. ${sc.opts[j].t}`);pause(0.3)});pages['s'+i]=segs}
+  {const {segs,say,pause}=mk();say(SV,`Decision ${W[i+1]}. ${sc.title||sc.task}.`);pause(0.5);sc.text(BEST[i],AB,GB).forEach(p=>{say('narrator',p);pause(0.35)});
+   if(sc.q){say(SV,sc.q);pause(0.45)}say(SV,'Your options.');pause(0.25);order(sc.id,sc.opts.length).forEach((j,pos)=>{say(SV,`${'ABCD'[pos]}. ${sc.opts[j].t}`);pause(0.3)});pages['s'+i]=segs}
   sc.opts.forEach((o,j)=>{const {segs,say,pause}=mk();say('narrator',o.after);pause(0.5);say(MV,RUTH_LEADS[o.s][i%3]+' '+o.why);
     if(!o.best){const b=sc.opts.find(x=>x.best);pause(0.3);say(MV,'The best answer: '+b.t+' '+b.why)}pages[`o${i}_${j}`]=segs});
 });
 // closing
 {const {segs,say,pause}=mk();C.closing(FINAL,AB,GB).forEach(p=>{say('narrator',p);pause(0.5)});pages.end=segs}
 // alternates: same page as a middling run would see it, when the wording differs
-C.scenes.forEach((sc,i)=>{if(!same(sc.text(BEST[i],AB,GB),sc.text(st,{},{}))){const {segs,say,pause}=mk();say('narrator',`Decision ${W[i+1]}. ${sc.title||sc.task}.`);pause(0.5);sc.text(st,{},{}).forEach(p=>{say('narrator',p);pause(0.35)});
-  if(sc.q){say('narrator',sc.q);pause(0.45)}say('narrator','Your options.');pause(0.25);order(sc.id,sc.opts.length).forEach((j,pos)=>{say('narrator',`${'ABCD'[pos]}. ${sc.opts[j].t}`);pause(0.3)});pages['s'+i+'_alt']=segs}});
+C.scenes.forEach((sc,i)=>{if(!same(sc.text(BEST[i],AB,GB),sc.text(st,{},{}))){const {segs,say,pause}=mk();say(SV,`Decision ${W[i+1]}. ${sc.title||sc.task}.`);pause(0.5);sc.text(st,{},{}).forEach(p=>{say('narrator',p);pause(0.35)});
+  if(sc.q){say(SV,sc.q);pause(0.45)}say(SV,'Your options.');pause(0.25);order(sc.id,sc.opts.length).forEach((j,pos)=>{say(SV,`${'ABCD'[pos]}. ${sc.opts[j].t}`);pause(0.3)});pages['s'+i+'_alt']=segs}});
 if(!same(C.closing(FINAL,AB,GB),C.closing(st,{},{}))){const {segs,say,pause}=mk();C.closing(st,{},{}).forEach(p=>{say('narrator',p);pause(0.5)});pages.end_alt=segs}
 // variants: a decision or closing page can read differently for every reader (picks, flags, score, meters, and flags carried over
 // from earlier chapters as G). The best path and the middling run above cover two readers. Playing the chapter through VARIANT_RUNS
@@ -76,8 +79,8 @@ if(!same(C.closing(FINAL,AB,GB),C.closing(st,{},{}))){const {segs,say,pause}=mk(
  const textOf=(pid,state,a={},g={})=>pid==='end'?C.closing(state,a,g):C.scenes[+pid.slice(1)].text(state,a,g);
  const build=(pid,paras)=>{const {segs,say,pause}=mk();
    if(pid==='end'){paras.forEach(p=>{say('narrator',p);pause(0.5)})}
-   else{const i=+pid.slice(1),sc=C.scenes[i];say('narrator',`Decision ${W[i+1]}. ${sc.title||sc.task}.`);pause(0.5);paras.forEach(p=>{say('narrator',p);pause(0.35)});
-     if(sc.q){say('narrator',sc.q);pause(0.45)}say('narrator','Your options.');pause(0.25);order(sc.id,sc.opts.length).forEach((j,pos)=>{say('narrator',`${'ABCD'[pos]}. ${sc.opts[j].t}`);pause(0.3)})}
+   else{const i=+pid.slice(1),sc=C.scenes[i];say(SV,`Decision ${W[i+1]}. ${sc.title||sc.task}.`);pause(0.5);paras.forEach(p=>{say('narrator',p);pause(0.35)});
+     if(sc.q){say(SV,sc.q);pause(0.45)}say(SV,'Your options.');pause(0.25);order(sc.id,sc.opts.length).forEach((j,pos)=>{say(SV,`${'ABCD'[pos]}. ${sc.opts[j].t}`);pause(0.3)})}
    return segs};
  let nv=0,nf=0;
  for(const pid in seen){
@@ -89,7 +92,7 @@ if(!same(C.closing(FINAL,AB,GB),C.closing(st,{},{}))){const {segs,say,pause}=mk(
    if(all.length>MAXV)console.error(`${pid}: ${all.length} wordings, narrated as best path, middling run and fixed paragraphs only (${fixed.length} of ${best.length})`)}
  if(nv||nf)console.error(`${nv} variant pages, ${nf} fixed pages`)}
 // whole-episode plan: page ids in order, with the best outcome after each decision
-if(track==='full'){const I=V2?introSegs(n,false,mk):CID?courseIntroSegs(CID,n,false,mk):null;if(I)pages.intro=I}
+if(track==='full'){const I=V2?introSegs(n,false,mk):CID?courseIntroSegs(CID,n,false,mk,SV):null;if(I)pages.intro=I}
 const plan=[...(pages.intro?['intro']:[]),'open',...(C.lesson?['lesson']:[]),...C.scenes.flatMap((sc,i)=>['s'+i,`o${i}_${sc.opts.findIndex(o=>o.best)}`]),'end'];
 if(STORY){ // novel edition: story only, best path, no options, no lesson, no debriefs
   const {segs,say,pause}=mk();if(track==='full'){const I=V2?introSegs(n,true,mk):CID?courseIntroSegs(CID,n,true,mk):null;if(I){segs.push(...I)}}say('narrator',`Chapter ${W[C.num]}. ${C.title}.`);pause(1);C.opening.forEach(p=>{say('narrator',p);pause(0.5)});pause(1.2);

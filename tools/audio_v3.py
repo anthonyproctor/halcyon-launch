@@ -250,9 +250,10 @@ def apply_gain(a, db):
 
 # ---- narrator pace
 # Per book (2026-11-29, Anthony): a book not listed gets no stretch. Hearth's story edition dialogue ran 22% quicker than its
-# narrator (line by line, spoken part only); 1.11 brings that to about 10%. Danny's Logbook: none, by decision.
+# narrator (line by line, spoken part only); 1.11 brings that to about 10%. Danny's Logbook: 1.12, chosen 2026-11-30 to bring the Gacrux narrator's story read from 129 to about 145 wpm.
 NARRATOR_TEMPO = 1.11
-TEMPO_BY_COURSE = {"asep": {"narrator": NARRATOR_TEMPO}, "pilot": {}}
+PILOT_NARRATOR_TEMPO = 1.12
+TEMPO_BY_COURSE = {"asep": {"narrator": NARRATOR_TEMPO}, "pilot": {"narrator": PILOT_NARRATOR_TEMPO}}
 def tempo_for(course):
     """{who: tempo} for a book's AUDIO_V3 render; {} (no stretch) for a book not listed"""
     return dict(TEMPO_BY_COURSE.get(course, {}))

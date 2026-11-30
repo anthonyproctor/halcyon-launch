@@ -10,6 +10,7 @@
     `Nadia Brooks found the note at ten to six, when she went looking for coffee in an apartment that still smelled like cardboard. Her sister Callie had driven up from Pueblo on Saturday in a borrowed truck with Rosie buckled in the back, carried boxes for six hours, and left before dark, because the drive home was close to two hours now. It used to be one.`,
     `<prop type="doc" title="Sticky note on the coffee maker">Coffee's in the cabinet left of the sink. Rosie's rocket is on the fridge. She says yours needs a bathroom and a window. I've got Dad. Call him Friday anyway. He says he isn't counting. He's counting. Don't get so busy up there you forget the way down here. Cal</prop>`,
     `The rocket was purple, with four stick people in the window, because Nadia had told Rosie on Saturday it was for four astronauts. Rosie had asked where they'd sleep. Nadia hadn't known. She stood in the kitchen looking at it longer than she meant to, then made the coffee.`,
+    `<!--scene-->`,
     `At 6:40 she sat in her car in the Front Range Orbital lot and watched the sun come up behind a sign that still said Centennial Lighting Works.`,
     `The company had bought the old factory two years ago and never taken the sign down. Somebody had added a sticker under it, a little drawing of a space station, and that was the rebrand. Inside, she'd been told, was a high bay big enough to stand a city bus on its end, a pressure test cell, and four hundred people who built things that held air.`,
     `Her badge said Systems Engineer. She had never been one. For five years she had been a test engineer at an avionics shop in Colorado Springs, the person who wrote the procedure, ran the unit through it, and signed the sheet that said it passed. She was good at it. She was fast and careful and she never fudged a number.`,
@@ -17,9 +18,10 @@
     `Her phone buzzed. Dad, thirty one years on the lines, and these days he texted only in capital letters.`,
     `<prop type="text" from="Dad" time="6:44 AM">FIRST DAY. PROUD OF YOU. REMEMBER YOU DONT CLIMB A POLE YOU HAVENT GROUNDED.</prop>`,
     `She smiled, typed back a heart, and went inside.`,
+    `<!--scene-->`,
     `By nine she was in a conference room with a whiteboard that still had a lighting fixture wiring diagram ghosted under the erasures. At the head of the table sat Wes Harland, the chief engineer, fifty eight, sleeves rolled, the man who had designed more pressure vessels than anyone in the building. Amara Osei, the program manager, had the signed contract open on her laptop. Tiago Ferreira from integration and test leaned against the wall with a coffee. A young engineer named Jun Takeda had a laptop covered in stickers and an open modeling tool.`,
-    `<span class="said" data-who="Amara">"Halo Orbital signed Friday,"</span> Amara said. <span class="said" data-who="Amara">"HEARTH. A habitat module for their station. Ninety cubic meters, crew of four, fifteen year design life, launch in thirty months. Firm fixed price on development. This is the biggest thing this company has ever won, and the people who will sleep in it are astronauts."</span>`,
-    `<span class="said" data-who="Wes">"It's a can with air in it,"</span> Wes said. <span class="said" data-who="Wes">"We've built eleven cargo modules. We know what to build. I'd like a layout on this board by Friday."</span>`,
+    `<span class="said" data-who="Amara" data-tone="Brisk, proud, all business.">"Halo Orbital signed Friday,"</span> Amara said. <span class="said" data-who="Amara" data-tone="Brisk, proud, all business.">"HEARTH. A habitat module for their station. Ninety cubic meters, crew of four, fifteen year design life, launch in thirty months. Firm fixed price on development. This is the biggest thing this company has ever won, and the people who will sleep in it are astronauts."</span>`,
+    `<span class="said" data-who="Wes" data-tone="Flat, sure, dismissive.">"It's a can with air in it,"</span> Wes said. <span class="said" data-who="Wes" data-tone="Flat, sure, dismissive.">"We've built eleven cargo modules. We know what to build. I'd like a layout on this board by Friday."</span>`,
     `Everyone looked at the new systems engineer. Nadia thought about her father, and about how sure that crew had been.`
   ],
   lesson: {
@@ -73,7 +75,7 @@
   },
   scenes: [
     { id:`f1s1`, domain:`Technical`, task:`T1`, title:`A layout by Friday`,
-      text:(s,all,G)=>[`Back from the diner, she found Wes already at the whiteboard with a marker. He drew a long cylinder, a hatch on one end, and started sketching four boxes along one wall. <span class="said" data-who="Wes">"Crew quarters here. Galley in the middle. Hygiene on the far end so it's away from the food. Test kid, you can start tracking the mass."</span>`,`It took her a second to realize the test kid was her. Jun glanced at her. Tiago raised an eyebrow over his coffee. What does Nadia do?`],
+      text:(s,all,G)=>[`Back from the diner, she found Wes already at the whiteboard with a marker. He drew a long cylinder, a hatch on one end, and started sketching four boxes along one wall. <span class="said" data-who="Wes" data-tone="Gruff, giving orders, testing her.">"Crew quarters here. Galley in the middle. Hygiene on the far end so it's away from the food. Test kid, you can start tracking the mass."</span>`,`It took her a second to realize the test kid was her. Jun glanced at her. Tiago raised an eyebrow over his coffee. What does Nadia do?`],
       opts:[
         {t:`Start a mass tracker on Wes's layout and keep it current all week.`, s:0, d:{trust:3,conf:-2,health:-5},
           after:`The spreadsheet looks great by Thursday. On Friday Halo's crew operations director asks, in passing, where the crew shelters during a fire. Nobody in the room knows, and the layout has no answer for it.`,
@@ -105,7 +107,7 @@
           why:`Keeping the gates is right. Running them unchanged from a template for a different kind of program isn't tailoring. Fit the review to the program's risk and size, and write down why.`}
       ]},
     { id:`f1s3`, domain:`Technical management`, task:`M1`, title:`What's the plan`, q:`Halo's contract asks for an engineering plan in thirty days. What should Nadia produce?`,
-      text:(s,all,G)=>[`Amara stopped by Nadia's desk after lunch. <span class="said" data-who="Amara">"I have a schedule. I don't have an engineering plan. Halo's contract asks for one in thirty days. What do you need from me?"</span>`,`Nadia had written test plans. She had never written a plan for how an entire program does its engineering.`],
+      text:(s,all,G)=>[`Amara stopped by Nadia's desk after lunch. <span class="said" data-who="Amara" data-tone="Direct, asking, a lift on the question.">"I have a schedule. I don't have an engineering plan. Halo's contract asks for one in thirty days. What do you need from me?"</span>`,`Nadia had written test plans. She had never written a plan for how an entire program does its engineering.`],
       opts:[
         {t:`Rename FRO's last cargo module SEMP for HEARTH and send it to Halo on time.`, s:0, d:{trust:1,conf:-3,health:-4},
           after:`Halo's reviewer sends it back with a question in the margin of page two: where are the crew safety reviews? The cargo modules never had crew.`,
@@ -114,7 +116,7 @@
           after:`The deadline slips. Meanwhile three teams start work with three different ideas of how reviews, changes, and approvals will run.`,
           why:`Planning comes first because everything else hangs on it. A plan can be updated as you learn. Work without one can't be coordinated.`},
         {t:`Draft a SEMP from the handbook outline, with each tailoring choice explained.`, s:3, best:true, d:{trust:2,conf:5,health:5},
-          after:`She drafts a systems engineering management plan, a SEMP, from the handbook outline, borrowing what still fits from the cargo one and marking every tailoring choice with a reason. Amara reads the review section, adds two milestones to her schedule, and says, <span class="said" data-who="Amara">"Now I can defend this."</span>`,
+          after:`She drafts a systems engineering management plan, a SEMP, from the handbook outline, borrowing what still fits from the cargo one and marking every tailoring choice with a reason. Amara reads the review section, adds two milestones to her schedule, and says, <span class="said" data-who="Amara" data-tone="Relieved, decisive, the end comes down.">"Now I can defend this."</span>`,
           why:`Project planning produces the plans that tell everyone how the technical work will happen. The SEMP is the engineering half of that. Writing tailoring decisions down, with reasons, is what separates tailoring from skipping.`},
         {t:`Add an engineering column with owners and review dates to Amara's schedule.`, s:1, d:{trust:2,conf:1,health:1},
           after:`It's better than nothing. It shows who and when. It doesn't say how reviews, changes, or technical decisions will run, which is what Halo asked for.`,
@@ -133,7 +135,7 @@
           after:`The steps are good. Nobody else knows they exist, so nobody else follows them, and the next program starts from the old binder again.`,
           why:`A process change only one person knows about isn't a process change. It's a habit. Changes to the life cycle model go through whoever owns it, so they stick.`},
         {t:`Take the gap to the binder's owner with a proposed crewed tailoring.`, s:3, best:true, d:{trust:3,conf:4,health:4},
-          after:`She takes the gap to whoever owns the binder, with two pages of crewed steps. The owner turns out to be Wes. He reads them, grumbles about the length, and signs it. <span class="said" data-who="Wes">"Should have done this when we bid it."</span> The binder gets a new tab: crewed programs.`,
+          after:`She takes the gap to whoever owns the binder, with two pages of crewed steps. The owner turns out to be Wes. He reads them, grumbles about the length, and signs it. <span class="said" data-who="Wes" data-tone="Grudging, gruff, a little rueful.">"Should have done this when we bid it."</span> The binder gets a new tab: crewed programs.`,
           why:`Life cycle model management means the organization owns its processes and improves them deliberately. When a new kind of program shows up, you change the model through its owner. Next time the steps are already there.`}
       ]},
     { id:`f1s5`, domain:`Technical`, task:`T2`, title:`Who cares about this module`, q:`Jun's model lists two stakeholders, Halo Orbital and FRO. How should Nadia shape the list?`,
@@ -188,7 +190,7 @@
       text:(s,all,G)=>[`By Thursday evening the pattern was clear. Wes made calls fast, and his calls were usually right, and nobody ever asked him why. Nadia had three things she needed to raise with him: the layout, the binder, and the volume question.`,`She was thirty one. He'd been building pressure vessels since before she was born. Her stomach did the thing it always did before she told somebody senior they might be wrong.`],
       opts:[
         {t:`Ask Wes for twenty minutes alone and hear his view on each first.`, s:3, best:true, d:{trust:6,conf:3,health:2},
-          after:`She asks Wes for twenty minutes alone and asks for his view on each thing before she gives hers. Wes talks for fifteen of the twenty minutes, about a cargo module in 2019 that leaked at the hatch seal and how he found it. Then he listens. On the volume question he says, <span class="said" data-who="Wes">"Good catch."</span> On the layout he says, <span class="said" data-who="Wes">"Fine. Give me your problem statement. But I'm not waiting forever."</span>`,
+          after:`She asks Wes for twenty minutes alone and asks for his view on each thing before she gives hers. Wes talks for fifteen of the twenty minutes, about a cargo module in 2019 that leaked at the hatch seal and how he found it. Then he listens. On the volume question he says, <span class="said" data-who="Wes" data-tone="Grudging, plain, slower.">"Good catch."</span> On the layout he says, <span class="said" data-who="Wes" data-tone="Gruff, impatient, half smiling.">"Fine. Give me your problem statement. But I'm not waiting forever."</span>`,
           why:`Systems engineering is a team sport, and influence is part of the job. Go to the person first, privately, with curiosity before conclusions. You learned something from him, and he heard you because you asked first.`},
         {t:`Lay out all three issues in an email to Wes with Amara copied.`, s:0, d:{trust:-5,conf:0,health:0},
           after:`Wes reads it as a complaint filed with his boss. His reply is two words: <span class="said" data-who="Wes">"Got it."</span>`,
@@ -213,7 +215,7 @@
           after:`Halo sends a list of tests from the old station program. Half of them don't apply to a commercial module.`,
           why:`Acceptance testing comes later and is negotiated through the agreement. What you need now is the customer's intended use, so you know what validation has to show.`},
         {t:`Work with Tiago on how Halo will decide HEARTH works for a crew.`, s:3, best:true, d:{trust:3,conf:4,health:5},
-          after:`Nadia asks him to start one level up, with how Halo will decide HEARTH works for a crew. Tiago thinks about it and grins. <span class="said" data-who="Tiago">"Validation first. I like it."</span> They draft four questions for Halo about how a crew will actually live in and leave the module, and the first one is about a fire.`,
+          after:`Nadia asks him to start one level up, with how Halo will decide HEARTH works for a crew. Tiago thinks about it and grins. <span class="said" data-who="Tiago" data-tone="Grinning, easy, pleased.">"Validation first. I like it."</span> They draft four questions for Halo about how a crew will actually live in and leave the module, and the first one is about a fire.`,
           why:`Validation asks whether you built the right thing for its intended use. Setting validation intent early means the requirements, and then the verification, point at what the crew actually needs.`}
       ]},
     { id:`f1s10`, domain:`Agreement and organizational`, task:`O4`, title:`Jun's model`, q:`Amara has Jun's name down to draft Wes's layout drawings. What should Nadia do?`,
@@ -233,7 +235,7 @@
           why:`Self advocacy matters, but the people who see the fit have a role in making it happen. Speak up for the people whose skills the program needs.`}
       ]},
     { id:`f1s11`, domain:`Cross-cutting`, task:`X2`, title:`Safety later`, q:`When should FRO's safety office first get involved in HEARTH?`,
-      text:(s,all,G)=>[`At Friday's staff meeting Nadia suggested inviting someone from FRO's tiny safety office and a human factors specialist to the concept work.`,`<span class="said" data-who="Wes">"Safety reviews the design, test kid,"</span> Wes said. <span class="said" data-who="Wes">"They don't make it. They'll get it at PDR like always."</span>`],
+      text:(s,all,G)=>[`At Friday's staff meeting Nadia suggested inviting someone from FRO's tiny safety office and a human factors specialist to the concept work.`,`<span class="said" data-who="Wes" data-tone="Dismissive, impatient, final.">"Safety reviews the design, test kid,"</span> Wes said. <span class="said" data-who="Wes" data-tone="Dismissive, impatient, final.">"They don't make it. They'll get it at PDR like always."</span>`],
       opts:[
         {t:`Leave the first safety review at PDR where FRO's binder puts it.`, s:0, d:{trust:3,conf:-2,health:-5},
           after:`Safety arrives at PDR and finds the crew quarters have one way out. Moving them then costs three months.`,
@@ -249,7 +251,7 @@
           why:`Specialty engineering exists because these disciplines are deep. Systems engineering pulls in the specialists. It doesn't replace them.`}
       ]},
     { id:`f1s12`, domain:`Technical`, task:`T2`, title:`Helen's question`, q:`This was supposed to be a get to know you call. What should Nadia do with what Helen said?`,
-      text:(s,all,G)=>[`Friday at four, Halo's director of crew operations called in for a get-to-know-you. Helen Cho-Ramirez had spent eleven years as a flight surgeon for long duration crews, and she didn't waste time.`,`<span class="said" data-who="Helen">"I read your contract. It says ninety cubic meters. That's not what I need. I need four people to live in there for six months, and if there's a fire in the galley at three in the morning, I need all four of them to get out, or to a safe place, before the smoke gets them. I don't see that anywhere in the paperwork."</span>`],
+      text:(s,all,G)=>[`Friday at four, Halo's director of crew operations called in for a get-to-know-you. Helen Cho-Ramirez had spent eleven years as a flight surgeon for long duration crews, and she didn't waste time.`,`<span class="said" data-who="Helen" data-tone="Low, serious, direct, unhurried.">"I read your contract. It says ninety cubic meters. That's not what I need. I need four people to live in there for six months, and if there's a fire in the galley at three in the morning, I need all four of them to get out, or to a safe place, before the smoke gets them. I don't see that anywhere in the paperwork."</span>`],
       opts:[
         {t:`Tell Helen the need isn't in the contract and would take a change order.`, s:0, d:{trust:-4,conf:-3,health:-2},
           after:`Helen says, <span class="said" data-who="Helen">"I see,"</span> in a voice Nadia recognizes from doctors delivering bad news. The call ends early.`,
@@ -299,15 +301,17 @@
   closing:(s,all,G)=>[
     `Nadia stayed late Friday. She opened a new document in the repository she had set up on Thursday, titled it HEARTH Stakeholder Needs, and typed Helen's words exactly as Helen had said them, three in the morning and all.`,
     (s.score>=28
-      ?`It had been a good week, and she knew it. She'd given Wes a problem instead of a fight, kept the gates without wasting the schedule, and gotten the volume question in writing before anyone built to the wrong number. On his way out Wes stopped at her desk. <span class="said" data-who="Wes">"Night, Brooks."</span> She was halfway to the car before she noticed.`
+      ?`It had been a good week, and she knew it. She'd given Wes a problem instead of a fight, kept the gates without wasting the schedule, and gotten the volume question in writing before anyone built to the wrong number. On his way out Wes stopped at her desk. <span class="said" data-who="Wes" data-tone="Gruff, grudging warmth.">"Night, Brooks."</span> She was halfway to the car before she noticed.`
       :`It had been a mixed week. Some of her calls had cost her trust she'd have to earn back, and Colleen would probably tell her which ones before she finished her coffee on Monday. But she'd found the question. That was the part that mattered. <span class="said" data-who="Wes">"Night, test kid,"</span> Wes said on his way out. He didn't look up.`),
+    `<!--scene-->`,
     `On the drive home she called her father. Frank Brooks picked up on the first ring, the way he always did.`,
-    `<span class="said" data-who="Frank">"So,"</span> he said. <span class="said" data-who="Frank">"They figure out what they hired yet?"</span>`,
+    `<span class="said" data-who="Frank" data-tone="Slow, dry, amused.">"So,"</span> he said. <span class="said" data-who="Frank" data-tone="Slow, dry, amused.">"They figure out what they hired yet?"</span>`,
     `<span class="said" data-who="Nadia">"I think I found a question nobody's asked,"</span> she said. She told him about Helen, about the galley fire at three in the morning, about four people in a can two hundred and fifty miles up with nowhere to go.`,
     `He was quiet for a while. He went quiet like that whenever work got anywhere close to the year he stopped climbing.`,
     `<span class="said" data-who="Frank">"Then that's your job,"</span> he said. <span class="said" data-who="Frank">"Somebody's got to be the one who asks where they go."</span>`,
-    `Then his voice changed, the way it did when he got to the part he'd been saving. <span class="said" data-who="Frank">"Rosie wants to know if you live in space now. I told her not yet."</span>`,
+    `Then his voice changed, the way it did when he got to the part he'd been saving. <span class="said" data-who="Frank" data-tone="Warm, dry, saving the good part.">"Rosie wants to know if you live in space now. I told her not yet."</span>`,
     `Nadia laughed, and it caught a little on the way out. She told him she'd come down soon. <span class="said" data-who="Frank">"Okay,"</span> he said. He'd heard that one before. He said okay anyway.`,
+    `<!--scene-->`,
     `Monday morning Helen's email was waiting.`,
     `<prop type="email" from="Helen Cho-Ramirez" to="Nadia Brooks" time="Sunday, 9:47 PM" subject="Following up on fire and safe haven">Nadia,<br>Thank you for Friday. I've attached the old station's emergency response times for fire and depressurization, and a sketch of where I think the crew sleeps. On the old station we timed it once: bunk to hatch, lights out, alarm going. Nobody has timed yours. I want that number before anybody draws a wall.<br>Helen</prop>`
   ],
