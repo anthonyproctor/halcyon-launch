@@ -328,7 +328,7 @@ body.withbar{padding-bottom:84px}
 .nextstep{background:var(--soft);border-radius:var(--r-md);padding:var(--s-4);margin-bottom:8px}.nextstep p{margin:4px 0 8px}
 /* the course home before a returning reader's book is whole (UX step 5b): the next step's room, a quiet well in the box's own shape with one
    faint line and no motion, so the page doesn't jump when it fills in */
-.homeslot{min-height:172px}@media (min-width:861px){.homeslot{min-height:142px}}
+.homeslot{min-height:171.5px}.homeslot.go{min-height:182px}@media (min-width:861px){.homeslot{min-height:141.5px}.homeslot.go{min-height:149px}} /* .go: the box will carry its Go button (5c) */
 .homeslot .slotline{display:block;width:38%;height:10px;margin-top:6px;border-radius:var(--r-pill);background:var(--line)}
 .ctiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .ctile{display:grid;gap:2px;text-align:left;font:inherit;color:var(--ink);background:var(--soft);border:1px solid transparent;border-radius:var(--r-md);padding:var(--s-3);cursor:pointer}

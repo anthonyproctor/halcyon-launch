@@ -296,3 +296,157 @@ test("a chapter file that hangs behind the course home: its loading lines say di
   await expect(page.locator("#page")).toContainText("0 of 15 chapters done");
   expect(errs).toEqual([]);
 });
+
+// UX step 5c (2026-12-01): QA's three nice-to-haves.
+const seedKV = (page, kv) => page.evaluate(kv => { for (const [k, v] of Object.entries(kv)) localStorage.setItem("halcyon." + k, JSON.stringify(v)) }, kv);
+const doneSt = n => fresh({ pos: 999, max: 999, dom: { "People": [3, 6], "Process": [6, 9], "Business Environment": [3, 3] }, doneAt: `2026-11-0${n}T10:00:00.000Z` });
+
+for (const w of [390, 1440]) test(`a returning reader whose next step has a Go button: the placeholder holds the button's room too, so nothing moves (${w} px)`, async ({ page }) => {
+  await page.setViewportSize({ width: w, height: 844 });
+  await page.goto("/robots.txt");
+  await seedKV(page, { c201: doneSt(1), c202: doneSt(2), c203: doneSt(3), c209: fresh({ pos: 3, max: 3 }), "lastplace.pmp": { t: "full", n: 9 } }); // the next step is chapter 4, not the one they're on
+  const release = await holdBook(page, "pmp", 9);
+  await page.goto("/#pmp/home", DCL);
+  await expect(page.locator("#resume")).toContainText("Ch 9 · ");
+  await expect(page.locator("#page .homeslot.go")).toHaveCount(1);
+  const at = () => page.evaluate(() => [document.querySelector("#page .nextstep").offsetHeight, Math.round(document.querySelector("#page h2").getBoundingClientRect().top)]);
+  const before = await at();
+  release();
+  await expect(page.locator("#planbtn")).toBeVisible();
+  await expect(page.locator("#page .homeslot")).toHaveCount(0);
+  expect(await at()).toEqual(before);
+});
+
+for (const [id, f, name] of [["cphims", 1, "Practice exam 1"], ["pmp", 2, "Practice exam 2"], ["lsat", 3, "Practice exam · Logical Reasoning 2"]]) test(`a reader mid exam: the course home names the form the same before and after the book is in (${id})`, async ({ page }) => {
+  const errs = noErrors(page);
+  await page.goto("/robots.txt");
+  await seedKV(page, { [`lastplace.${id}`]: { t: "mock", f } });
+  const release = await holdBook(page, id, 1);
+  await page.goto(`/#${id}/home`, DCL);
+  await expect(page.locator("#resume b")).toHaveText(name);
+  release();
+  await expect(page.locator("#page .ctile").first()).toBeVisible();
+  await expect(page.locator("#resume b")).toHaveText(name);
+  expect(errs).toEqual([]);
+});
+
+test("keyboard Try again on the course home: focus goes to the loading line, then the first chapter tile, with no scroll", async ({ page }) => {
+  await shortCap(page);
+  const H = await hangCh09(page);
+  await page.goto("/#pmp/home", DCL);
+  const retry = page.locator("#page .homewait [data-bookretry]");
+  await expect(retry).toBeVisible({ timeout: 10_000 });
+  H.on = false;
+  await retry.focus();
+  const y = await page.evaluate(() => scrollY);
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#page .ctile").first()).toBeFocused();
+  expect(await page.evaluate(() => scrollY)).toBe(y);
+});
+
+test("keyboard Try again on a chapter page: the progress card's goes to its heading, the rail's to the current chapter", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 }); // the rail's chapter list shows from 861 px
+  await shortCap(page); await seeded(page);
+  let H = await hangCh09(page);
+  await page.goto("/#pmp/full/4", DCL);
+  const card = page.locator("#bookbar [data-bookretry]");
+  await expect(card).toBeVisible({ timeout: 10_000 });
+  await card.focus(); await page.keyboard.press("Enter");
+  await expect(page.locator("#bookbar [data-bookwait]")).toBeFocused(); // still hung: the loading line has it
+  await expect(page.locator("#bookbar [data-bookretry]")).toBeFocused({ timeout: 10_000 }); // failed again: back on Try again
+  H.on = false;
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#bookbar h3")).toBeFocused();
+  // the rail's link, on a fresh page
+  await page.unrouteAll({ behavior: "ignoreErrors" }); H = await hangCh09(page);
+  await page.goto("about:blank"); await page.goto("/#pmp/full/4", DCL);
+  const rail = page.locator("#chapters [data-bookretry]");
+  await expect(rail).toBeVisible({ timeout: 10_000 });
+  H.on = false;
+  await rail.focus(); await page.keyboard.press("Enter");
+  await expect(page.locator("#chapters .chap.cur")).toBeFocused();
+});
+
+// UX step 5d (2026-12-01): QA's five gaps in 5c.
+async function hangOrSlowCh09(page) { const H = { on: true, slow: 0 }; await page.route(/\/full\/v2\/ch09\.js(\?retry=\d+)?$/, async r => { if (H.on) return; if (H.slow) await new Promise(ok => setTimeout(ok, H.slow)); try { await r.continue() } catch (e) {} }); return H }
+const onTile = page => page.evaluate(() => !!(document.activeElement && document.activeElement.closest && document.activeElement.closest(".ctile")));
+
+test("Try again's focus hand-off ends on the fail path and on leaving: another book's home never takes focus", async ({ page }) => {
+  await shortCap(page);
+  await hangOrSlowCh09(page);
+  await page.goto("/#pmp/home", DCL);
+  const retry = page.locator("#page .homewait [data-bookretry]");
+  await expect(retry).toBeVisible({ timeout: 10_000 });
+  await retry.focus(); await page.keyboard.press("Enter"); // still hung: fails again, focus back on Try again
+  await expect(page.locator("#page .homewait [data-bookretry]")).toBeFocused({ timeout: 10_000 });
+  await page.evaluate(() => { location.hash = "#cphims/home" });
+  await expect(page.locator("#page .ctile").first()).toBeVisible();
+  await page.waitForTimeout(300);
+  expect(await onTile(page)).toBe(false);
+});
+
+test("a tap anywhere after Try again means the reader moved on: focus isn't taken when the book lands", async ({ page }) => {
+  await shortCap(page);
+  const H = await hangOrSlowCh09(page);
+  await page.goto("/#pmp/home", DCL);
+  const retry = page.locator("#page .homewait [data-bookretry]");
+  await expect(retry).toBeVisible({ timeout: 10_000 });
+  H.on = false; H.slow = 1200; // the retry comes, slowly
+  await retry.focus(); await page.keyboard.press("Enter");
+  await expect(page.locator("#page .homewait")).toBeFocused();
+  await page.mouse.click(5, 5); // a blank spot: focus goes to the page
+  await expect(page.locator("#page .ctile").first()).toBeVisible();
+  await page.waitForTimeout(200);
+  expect(await onTile(page)).toBe(false);
+});
+
+for (const [id, s, name] of [["lsat", 1, "Practice exam · Full sitting 2"], ["lsat", 2, "Practice exam · Full sitting 3"], ["afoqt", 0, "Practice exam · Full practice test 1"], ["afoqt", 1, "Practice exam · Full practice test 2"]]) test(`a reader mid sitting: the home names it the same before and after the book is in (${id} ${s + 1})`, async ({ page }) => {
+  await page.goto("/robots.txt");
+  await seedKV(page, { [`lastplace.${id}`]: { t: "mock", f: 0, s } });
+  const release = await holdBook(page, id, 1);
+  await page.goto(`/#${id}/home`, DCL);
+  await expect(page.locator("#resume b")).toHaveText(name);
+  release();
+  await expect(page.locator("#page .ctile").first()).toBeVisible();
+  await expect(page.locator("#resume b")).toHaveText(name);
+});
+
+test("a form name's number never sits alone on a line: Logical Reasoning 2 keeps its 2", async ({ page }) => {
+  await page.goto("/robots.txt");
+  await seedKV(page, { "lastplace.lsat": { t: "mock", f: 3 } });
+  await page.goto("/#lsat/home");
+  await expect(page.locator("#resume b")).toHaveText("Practice exam · Logical Reasoning 2");
+  expect(await page.locator("#resume b").evaluate(e => e.textContent)).toContain("Reasoning 2");
+});
+
+test("a reader who finished every chapter: the home waits for the whole book (its next step depends on all of it), then draws once", async ({ page }) => {
+  await page.goto("/robots.txt");
+  const kv = { "lastplace.pmp": { t: "full", n: 15 } }; for (let n = 1; n <= 15; n++) kv["c" + (200 + n)] = doneSt(n % 9 + 1);
+  await seedKV(page, kv);
+  await page.addInitScript(() => { window.__slot = 0; new MutationObserver(() => { if (document.querySelector("#page .homeslot")) window.__slot++ }).observe(document, { subtree: true, childList: true }) });
+  const release = await holdBook(page, "pmp", 15);
+  await page.goto("/#pmp/home", DCL);
+  await expect(page.locator("#page .mockwait")).toHaveText("Loading the book");
+  await expect(page.locator("#resume")).toHaveCount(0);
+  release();
+  await expect(page.locator("#page .nextstep")).toBeVisible();
+  await expect(page.locator("#page .ctile")).toHaveCount(15);
+  expect(await page.evaluate(() => window.__slot)).toBe(0);
+});
+
+for (const w of [390, 1440]) test(`old saves finished without a date: every one is probed, so the placeholder is right and nothing moves (${w} px)`, async ({ page }) => {
+  await page.setViewportSize({ width: w, height: 844 });
+  await page.goto("/robots.txt");
+  await seedKV(page, { c201: fresh({ pos: 999, max: 999 }), c202: fresh({ pos: 999, max: 999 }), c203: fresh({ pos: 3, max: 3 }), "lastplace.pmp": { t: "full", n: 3 } });
+  let release; const held = new Promise(ok => release = ok);
+  await page.route(/\/full\/v2\/ch(?!0[123])\d+\.js$/, async r => { await held; try { await r.continue() } catch (e) {} });
+  await page.goto("/#pmp/home", DCL);
+  await expect(page.locator("#page .homeslot")).toHaveCount(1);
+  await expect(page.locator("#page .homeslot.go")).toHaveCount(0); // the step is chapter 3, the one they're on: no Go button
+  const at = () => page.evaluate(() => [document.querySelector("#page .nextstep").offsetHeight, Math.round(document.querySelector("#page h2").getBoundingClientRect().top)]);
+  const before = await at();
+  release();
+  await expect(page.locator("#page .ctile").first()).toBeVisible();
+  await expect(page.locator("#planbtn")).toHaveCount(0);
+  expect(await at()).toEqual(before);
+});
