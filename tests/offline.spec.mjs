@@ -516,7 +516,7 @@ test("a write made for A that leaves with B's cookie, before this tab has seen a
   await expect.poll(() => W.state.refused.length, { timeout: 15_000 }).toBeGreaterThan(0); // the player's next five second save is that write
   expect(W.state.refused[0].said, "it said whose it was").toBe(ACCT(A_USER.email));
   expect(W.state.refused[0].acct).toBe(B_EMAIL);
-  await expect.poll(() => page.evaluate(() => !window.__tab1), { timeout: 20_000 }).toBe(true); // the 409 is the switch seen: the tab reloaded
+  await expect.poll(() => page.evaluate(() => !window.__tab1).catch(() => false), { timeout: 20_000 }).toBe(true); // the 409 is the switch seen: the tab reloaded (a check that lands mid reload just asks again)
   await expect(page.locator("#page h1")).toHaveText("Audiobook");
   await page.waitForTimeout(6500); // longer than the five second save
   expect(W.state.puts.filter(p => p.acct === B_EMAIL && hasA(p.state)), "nothing of A's booked to B").toEqual([]);
