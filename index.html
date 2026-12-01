@@ -74,7 +74,7 @@ if(location.protocol==="https:"&&location.hostname!=="localhost"){var vs=documen
 <div class="toast" id="toast" role="status" aria-live="polite"></div><!-- badge toasts (engine.js bdgToastNext) -->
 <footer class="sitefoot" id="sitefoot"><p>These courses are independent study stories. They aren't affiliated with or endorsed by the certifying bodies whose exams they cover.</p></footer>
 
-<!-- PMP: the Full Course (The Halcyon Launch v2) loads from full/v2/ at boot, listed in full/v2/preview.js; the v1 Refresher was deleted on 2026-10-12 -->
+<!-- PMP: the Full Course (The Halcyon Launch v2) loads from full/v2/, listed in full/v2/preview.js: a chapter page loads its own chapter first and the rest of the book behind it (engine.js bookFiles, UX step 5); the v1 Refresher was deleted on 2026-10-12 -->
 <script src="config.js"></script><!-- site config first: HALCYON_AUDIO_BASE, see docs/AUDIO_HOSTING.md -->
 <!-- the PMP practice exam bank (mock/) loads when a practice exam opens: courses.js mockFiles, engine.js mockLoad -->
 <script src="order.js"></script>

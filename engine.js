@@ -25,13 +25,14 @@ let FULL_CAST_EXTRA=[["Ray Mendez","Sam's old flight chief, retired, in Tucson."
 const TRACKS={
   /* the PMP Refresher (v1 hospital story) was deleted on 2026-10-12; the ref track stays generic and is empty for PMP. */
   ref:{id:"ref",name:"Refresher",blurb:"6 chapters, about 2.5 hours. Ten decisions per chapter with mentor debriefs. Best for a quick review.",list:()=> (DATA().ref||[]).filter(c=>c&&c.scenes).sort((a,b)=>a.num-b.num),key:n=>n},
-  full:{id:"full",name:"Full Course",get blurb(){if(!COURSE||COURSE.id==="pmp")return "15 chapters, about 15 to 20 hours. Lessons, decisions, math drills, exercises, and a quiz every chapter. Learn the PMP from the ground up.";const n=COURSE.planned||(DATA().full||[]).length;return `${n} chapters, ${COURSE.fullHours||""}. Lessons, decisions, drills, exercises, and a quiz every chapter.`},list:()=> (DATA().full||[]).filter(c=>c&&c.scenes).sort((a,b)=>a.num-b.num),key:n=>FULL_BASE()+n},
+  full:{id:"full",name:"Full Course",get blurb(){if(!COURSE||COURSE.id==="pmp")return "15 chapters, about 15 to 20 hours. Lessons, decisions, math drills, exercises, and a quiz every chapter. Learn the PMP from the ground up.";const n=COURSE.planned||chNums(COURSE).length;return `${n} chapters, ${COURSE.fullHours||""}. Lessons, decisions, drills, exercises, and a quiz every chapter.`},list:()=> (DATA().full||[]).filter((c,i,a)=>c&&c.scenes&&a.findIndex(x=>x&&x.num===c.num)===i).sort((a,b)=>a.num-b.num),key:n=>FULL_BASE()+n},
   mock:{id:"mock",name:"Practice Exam",blurb:"180 questions in 240 minutes with two breaks, weighted like the real exam. Practice mode gives feedback as you go.",key:()=>900}
 };
 /* saved progress: Full Course chapter n is key base+100+n, except PMP v2, which uses 201 to 215 so v1 picks (101 to 115) never land on v2 scenes. v1 rows stay on the server, unread. */
 function FULL_BASE(){return PMP2()?200:100}
 const PMP_META={DOMS,TASKNAMES,BASE_CAST,FULL_CAST_EXTRA};
 /* ===== courses ===== */
+window.HALCYON_FULL=window.HALCYON_FULL||[];
 const COURSES=window.HALCYON_COURSES||[{id:"pmp",title:"PMP",base:0,root:"",status:"live",taskDomain:{P:"People",R:"Process",B:"Business Environment"}}];
 let COURSE=COURSES[0];
 function courseById(id){return COURSES.find(c=>c.id===id)}
@@ -92,13 +93,88 @@ AUD.ready=!AUDIO_BASE?Promise.resolve():audWait(audLoad(),AUDIO_REMOTE_ONLY?1000
 // a tab left open across a deploy re-reads the manifest (at most once a minute) before it fetches a page's timings, so take and timings match
 function audFresh(){return offNet()&&AUDIO_BASE&&Date.now()-AUD.at>60000?audWait(audLoad(),AUDIO_REMOTE_ONLY?10000:1000):Promise.resolve()}
 function taskDomain(t){const TD=COURSE.taskDomain||{};return TD[t]||TD[t.split(".")[0]]||TD[t[0]]||DOMS[0]}
-function loadScripts(list){return Promise.all(list.map(src=>new Promise(ok=>{if(document.querySelector(`script[data-c="${src}"]`))return ok(true);const el=document.createElement("script");el.async=false;/* run in list order: the mock option shuffle depends on the order the files push their forms (2026-11-07) */el.src=src;el.dataset.c=src;el.onload=()=>ok(true);el.onerror=()=>{el.remove();ok(false)};/* a script that failed (offline) can be tried again later */document.head.appendChild(el)})))}
-async function useCourse(id){const c=courseById(id);if(!c||c.status!=="live")return false;if((c.scripts||c.labs)&&!c._loaded){await loadScripts([...(c.scripts||[]),...(c.labs?[c.labs]:[])].map(x=>c.root+x)).then(r=>{c._loaded=r.every(Boolean)})}
-  if(c.recaps&&c._recaps===undefined)await recapsLoad(c);
+/* ===== a book's files, first screen first (UX step 5, 2026-11-30) =====
+   A book comes in three groups (bookFiles): its core (PMP: full/v2/preview.js, cast.js and labs; the others: meta.js, cast.js and labs),
+   its chapters (full/chNN.js; PMP full/v2/chNN.js), and the rest (the recaps, the practice exam bank, review, writing, PMP's guide.js).
+   A chapter page needs the core, its own chapter and the recaps (bookOpen). The Library needs only courses.js and PMP's preview.js.
+   Everything else that reads the book (the course home, About, Progress, the Audiobook, World, the field guide, a practice exam, a
+   chapter's debrief, badges, readiness, the profile) waits until the whole book is in (bookWhole), behind a short loading page (bookWait).
+   The whole book starts loading once the first screen is up. Until it's in, a chapter page shows the parts that count the whole book
+   (the rail's chapter list, exam areas and cast, the progress card) as loading, and badges aren't checked or written, so no number on
+   screen or on the server is ever made from part of a book. TRACKS.full.list() is the chapters that have arrived; chNums(c) is every
+   chapter the book has, from its file list. Files run as they arrive (each chapter pushes itself and the list sorts by number), except a
+   practice exam bank's parts, which keep their order, since the mock option shuffle follows the order the parts arrive (2026-11-07).
+   Those are the only scripts in the browser's one ordered queue, so a slow file of one book never holds up another book's files. */
+const LS_P=new Map(); // src -> its load: a second ask for a file on its way waits for that one, and a failed file can be asked for again
+/* a file that hangs (the connection opens and nothing comes) counts as not loaded after LOAD_CAP, so the page says it didn't load and offers
+   Try again instead of loading forever. A retry drops the hung tag and asks again under ?retry=n (the browser would otherwise wait on the
+   same hung request); a chapter that still runs late from the old tag is
+   in the list once (TRACKS.full.list keeps one per number). HALCYON_LOAD_CAP: tests set a short one. */
+const LOAD_CAP=+window.HALCYON_LOAD_CAP||30000,LS_EL=new Map(); // LS_EL: src -> its tag while it's still on its way
+function loadScript(src,ordered){if(LS_P.has(src))return LS_P.get(src);let el=LS_EL.get(src),again=0;if(el&&el.__capped){again=(el.__again||0)+1;el.remove();LS_EL.delete(src);el=null}if(!el&&document.querySelector(`script[data-c="${src}"]`))return Promise.resolve(true);
+  if(!el){el=document.createElement("script");el.async=!ordered;el.src=again?src+(src.includes("?")?"&":"?")+"retry="+again:src;el.__again=again;el.dataset.c=src;const tag=el;LS_EL.set(src,tag);
+    tag.addEventListener("load",()=>LS_EL.delete(src));tag.addEventListener("error",()=>{tag.remove();LS_EL.delete(src)});/* a script that failed (offline) can be tried again later */document.head.appendChild(tag)}
+  const tag=el,p=new Promise(ok=>{const t=setTimeout(()=>{tag.__capped=true;if(LS_P.get(src)===p)LS_P.delete(src);ok(false)},LOAD_CAP);
+    tag.addEventListener("load",()=>{clearTimeout(t);ok(true)},{once:true});tag.addEventListener("error",()=>{clearTimeout(t);if(LS_P.get(src)===p)LS_P.delete(src);ok(false)},{once:true})});
+  LS_P.set(src,p);return p}
+function loadScripts(list,any){return Promise.all(list.map(src=>loadScript(src,!any)))} // in list order, unless any
+function scriptForget(src){LS_P.delete(src);LS_EL.delete(src);const el=document.querySelector(`script[data-c="${src}"]`);if(el)el.remove()}
+const MOCK_FILE=/(^|\/)mock(\d*|\/[^/]+)\.js$/; // a practice exam bank part: mock.js, mock2.js, mock/<part>.js
+const chOf=p=>{const m=/(^|\/)ch(\d+)\.js$/.exec(p);return m?+m[2]:0};
+function bookFiles(c){if(c._files)return c._files;const core=[],ch=[],later=[];let recaps=c.recaps?c.root+c.recaps:null;
+  if(c.id==="pmp"){const P=window.HALCYON_V2;if(!P)return {core,ch,later,recaps};
+    (P.files||[]).forEach(f=>{const p="full/v2/"+f;if(/^ch\d+\.js$/.test(f))ch.push(p);else if(f==="cast.js")core.push(p);else if(f==="recaps.js")recaps=p;else later.push(p)});later.push("courses/pmp/guide.js","courses/pmp/review.js")}
+  else (c.scripts||[]).forEach(x=>{const p=c.root+x;if(/(^|\/)full\/ch\d+\.js$/.test(x))ch.push(p);else if(/(^|\/)(meta|cast)\.js$/.test(x))core.push(p);else later.push(p)});
+  if(c.labs)core.push(c.root+c.labs);
+  ch.sort((a,b)=>chOf(a)-chOf(b));return c._files={core,ch,later,recaps}}
+function chNums(c){return bookFiles(c||COURSE).ch.map(chOf)}
+function whole(c){c=c||COURSE;return !!(c&&c._whole)}
+function bookPre(c){return c.id==="pmp"&&!window.HALCYON_V2?loadScript("full/v2/preview.js",false).then(()=>!!window.HALCYON_V2):Promise.resolve(true)} // PMP's file list
+// the core also waits for the audio manifest (AUD.ready, at most 1 s, or 10 s remote only), which any page with narration needs first
+function bookCore(c){if(c._core)return Promise.resolve(true);
+  return c._coreP||(c._coreP=(async()=>{let ok=await bookPre(c);if(ok)ok=(await Promise.all([loadScripts(bookFiles(c).core,true),AUD.ready]))[0].every(Boolean);c._coreP=null;if(ok)c._core=true;return ok})())}
+// a course's recaps set window.HALCYON_RECAPS; it's kept as that course's own (c._recaps), one book at a time, so two books never share recaps.
+// The global stays PMP's, as it always was
+let RECAPS_Q=Promise.resolve(true);
+function recapsLoad(c,src){return RECAPS_Q=RECAPS_Q.then(()=>{if(c._recaps!==undefined)return true;const keep=window.HALCYON_RECAPS;window.HALCYON_RECAPS=undefined;
+  return loadScript(src,false).then(ok=>{if(ok)c._recaps=window.HALCYON_RECAPS||null;window.HALCYON_RECAPS=c.id==="pmp"&&ok?c._recaps:keep;return ok})})}
+function bookRecaps(c){const src=bookFiles(c).recaps;if(!src||c._recaps!==undefined)return Promise.resolve(true);return recapsLoad(c,src)}
+function bookChapter(c,n){const p=bookFiles(c).ch.find(x=>chOf(x)===n);if(!p)return Promise.resolve(false);return loadScript(p,false).then(ok=>{if(ok&&COURSE===c)buildOrders();return ok})}
+function bookOpen(c,n){return bookPre(c).then(ok=>ok&&Promise.all([bookCore(c),bookChapter(c,n),bookRecaps(c)]).then(r=>r.every(Boolean)))} // what one chapter page needs, all at once
+function bookWhole(c){if(c._whole)return Promise.resolve(true);
+  return c._wholeP||(c._wholeP=(async()=>{c._wholeBad=false;let ok=await bookCore(c);if(ok){const F=bookFiles(c);const mk=F.later.filter(x=>MOCK_FILE.test(x));ok=(await Promise.all([loadScripts(F.ch,true),loadScripts(mk),loadScripts(F.later.filter(x=>!mk.includes(x)),true),bookRecaps(c)])).flat().every(Boolean)}
+    c._wholeP=null;if(ok){c._whole=true;wholeArrived(c)}else{c._wholeBad=true;wholeMissed(c)}return ok})())}
+/* the address asked for last wins: every page the reader opens takes a new number (navNext), and anything that waited for files (a book's
+   core, a chapter, the whole book) draws only if no newer page was asked for meanwhile. #cphims, then #pmp/home, then #pmp/mock lands on the mock. */
+let NAV=0;const navNext=()=>++NAV;
+async function useCourse(id,tok){const c=courseById(id);if(!c||c.status!=="live")return false;if(!(await bookCore(c)))return false;
+  if(tok!=null&&tok!==NAV)return false; // a newer address was asked for while this book's files came: that one wins
   const changed=COURSE.id!==c.id;COURSE=c;store.set("course",id);
   const meta=c.id==="pmp"?PMP_META:(((window.HALCYON_DATA||{})[id]||{}).meta||{});
   DOMS=meta.DOMS||PMP_META.DOMS;TASKNAMES=meta.TASKNAMES||{};BASE_CAST=meta.BASE_CAST||[];FULL_CAST_EXTRA=meta.FULL_CAST_EXTRA||[];
   if(changed){MS=null;MOCK_FORM=1;clearInterval(mockTimer);BOOK=null;MARKS=null;BP_BOOK=null;BP_WAIT=false;NAR.timings={};try{NAR.audio.pause()}catch(e){}NAR.page=null;NAR.listening=false;buildOrders();BDG.queue=[];badgeSoon()}return true}
+/* the loading page while a book's files come, and the page when they didn't (offline and never saved) */
+const BOOK_WAIT="Loading the rest of the book";
+/* the line that stands where a whole book number goes until the book is in: loading, or (it didn't come, or drawing it threw) didn't load
+   with Try again. data-bookwait marks each one, so wholeArrived can replace any that a failed redraw left behind */
+function bookWaitLine(c){c=c||COURSE;return c&&c._wholeBad?`The rest of the book didn't load. Check your signal and <button class="linkbtn" type="button" data-bookretry>try again</button>.`:BOOK_WAIT}
+function bookWaitFail(){document.querySelectorAll("[data-bookwait]").forEach(el=>{el.innerHTML=`The rest of the book didn't load. Check your signal and <button class="linkbtn" type="button" data-bookretry>try again</button>.`;el.querySelectorAll(".spin").forEach(x=>x.remove())})}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-bookretry]");if(!b||!COURSE)return;const c=COURSE;c._wholeBad=false;
+  document.querySelectorAll("[data-bookwait]").forEach(el=>el.textContent=BOOK_WAIT);bookWhole(c)});
+// the whole book didn't come (a file failed or hung past LOAD_CAP): a chapter page's loading lines become didn't load, with Try again
+function wholeMissed(c){if(COURSE!==c||!(TRACK==="full"||TRACK==="ref")||!CH||!S)return;try{if(PART_PAGE)render();else{renderRail();bookBarSync()}}catch(e){console.error(e)}bookWaitFail()}
+function bookWait(c,what){TRACK="wait";clearInterval(mockTimer);try{fgClose(false);whereClose(false)}catch(e){}$("railgame").hidden=true;$("mockcard").hidden=true;
+  $("page").innerHTML=`<div class="kicker">${esc(c.full_title||c.title)}</div><h1>${esc(what||"Opening the book")}</h1><p class="mockwait" role="status"><span class="spin" aria-hidden="true"></span>${what?"Loading the chapter":"Loading the book"}</p>`;
+  try{bookBarSync();ctxSync();if(window.frameSync)window.frameSync()}catch(e){console.error(e)}}
+function bookFail(c,again){TRACK="wait";$("railgame").hidden=true;$("mockcard").hidden=true;
+  $("page").innerHTML=`<div class="kicker">${esc(c.full_title||c.title)}</div><h1>${esc(c.full_title||c.title)}</h1><div class="story"><p>This book didn't load. Check your signal and try again.</p></div><div class="bar"><button class="btn" id="bookretry" type="button">Try again</button><button class="btn ghost" id="booklib" type="button">Library</button></div>`;
+  $("bookretry").onclick=()=>again();$("booklib").onclick=()=>{renderLibrary();top()}}
+/* the whole book came: whatever was drawn without it is drawn again with it, and badges are checked for the first time */
+let PART_PAGE=false; // a chapter page drawn with a part only the whole book can fill (its debrief)
+function wholeArrived(c){try{if(TRACK==="library"){libBpFill(c);navSync()}if(COURSE!==c)return;buildOrders();
+  if((TRACK==="full"||TRACK==="ref")&&CH&&S){if(PART_PAGE)render();else{ctxBack();fgLink();castStrip();renderRail();navSync()}} // as render() does, without redrawing the page
+  badgeSoon()}catch(e){console.error("Halcyon: drawing the whole book failed",e)}
+  if(COURSE===c&&document.querySelector("[data-bookwait]"))bookWaitFail()} // a redraw that threw leaves no loading line behind: it says didn't load, with Try again
 
 /* ===== state ===== */
 let TRACK=null,CH=null,S=null,SYNC=null,syncTimer=null;
@@ -175,8 +251,8 @@ function load(tr,n){const st=store.get("c"+keyOf(tr,n),null);if(st&&tr==="full")
 function persist(tr,n,st){store.set("c"+keyOf(tr,n),st);if(SYNC){const k=keyOf(tr,n),copy=JSON.parse(JSON.stringify(st));clearTimeout(syncTimer);syncTimer=setTimeout(()=>{delete SPEND[k];SYNC(k,copy)},400);SPEND[k]=[k,copy]}}
 function save(){if(TRACK==="mock"){persistMock();return}if(TRACK==="full"&&CH&&S)S.lx=labsOf(CH).length?1:0;persist(TRACK,CH.num,S);store.set("cur",keyOf(TRACK,CH.num));store.set("lastplace."+COURSE.id,{t:TRACK,n:CH.num});badgeSoon()}
 function chapters(){return TRACKS[TRACK].list()}
-function globalFlags(){const G={};if(TRACK!=="full")return G;chapters().forEach(c=>{if(c.num<CH.num){const st=load("full",c.num);if(st)Object.assign(G,st.flags||{})}});if(S&&S.flags)Object.assign(G,S.flags);return G}
-function allStates(){const o={};chapters().forEach(c=>{o[c.num]=c.num===CH.num?S:load(TRACK,c.num)});return o}
+function globalFlags(){const G={};if(TRACK!=="full")return G;chNums(COURSE).forEach(n=>{if(n<CH.num){const st=load("full",n);if(st)Object.assign(G,st.flags||{})}});if(S&&S.flags)Object.assign(G,S.flags);return G}
+function allStates(){const o={};(TRACK==="full"?chNums(COURSE):chapters().map(c=>c.num)).forEach(n=>{o[n]=n===CH.num?S:load(TRACK,n)});return o} // every chapter the book has (UX step 5): a chapter page can be up before the others arrive
 
 /* ===== shared render helpers ===== */
 function order(id,n){return window.HalcyonOrder.get(id,n)}
@@ -381,7 +457,7 @@ function quizBlank(f,blank,anyway){const items=[...f.querySelectorAll("fieldset.
   const first=items[blank[0]];if(!first)return;scrMine(700);first.scrollIntoView({block:"center",behavior:"smooth"});const r=first.querySelector("input");if(r)r.focus({preventScroll:true})}
 /* after a Check the score sits under all the answers: go to it, not to the top */
 function quizScoreShow(){const c=$("qscore");if(!c)return top();scrMine(150);c.scrollIntoView({block:"center"});c.focus({preventScroll:true})}
-function fullRender(){
+function fullRender(){PART_PAGE=false;
   const st=steps(CH),cur=st[Math.min(S.pos,st.length-1)];
   const nav=`<div id="stepstart"></div>`+chHeadHTML(st); // one row: the chapter, where you are in it, and the sheet with Where am I, Story so far and Contents (UX step 3)
   let h=nav+recapCatchHTML()+recapBackHTML()+recapNotesHTML(); // #stepstart: where a page turn lands (turnTo)
@@ -405,6 +481,8 @@ function fullRender(){
   }else if(cur.k==="quiz"){
     const q=CH.quiz,ans=S.quiz,cseen=new Set();
     h+=`<div class="kicker">Chapter ${CH.num} · Exam-style quiz</div><h2>${q.length} questions</h2><p class="prog">Answer them all, then check. Written like the real exam.</p><form id="quizform" novalidate>${q.map((x,qi)=>{const ord=order("q"+CH.num+"_"+qi,x.opts.length);return `${passageBefore(CH.passages,x,q[qi-1])}${caseBefore(CH.cases,x,cseen)}${figHTML(x.fig)}<fieldset class="qitem"><legend><span class="qn">${qi+1}.</span> ${x.q}</legend>${ord.map((oi,pos)=>{const chosen=ans&&ans.v[qi]===oi;const right=ans&&oi===x.a;return `<label class="qopt ${ans?(right?"qright":chosen?"qwrong":""):""}"><input type="radio" name="q${qi}" value="${oi}" ${ans?"disabled":""} ${chosen?"checked":""}><span class="k">${"ABCDE"[pos]}</span> ${optHTML(x.opts[oi])}</label>`}).join("")}${ans?`<p class="qwhy"><b>${ans.v[qi]===x.a?"Correct.":"Not quite."}</b> ${x.why} <span class="tag">${x.task} ${TASKNAMES[x.task]||""}</span></p>`:""}</fieldset>`}).join("")}${ans?"":`<div class="qbar" id="qbar"><span class="qbcount" id="qbcount"></span><button type="button" class="btn small" id="qbgo"></button></div><div id="qerr"></div><button class="btn" type="submit">Check my answers</button>`}</form>${ans?`<div class="callout" id="qscore" tabindex="-1"><b>Quiz score: ${ans.right} of ${q.length}</b> (${Math.round(ans.right/q.length*100)} percent).</div><div class="bar"><button class="btn" id="fnext" type="button">Finish the chapter</button><button class="btn ghost" id="qretry" type="button">Retake the quiz</button></div>`:""}`;
+  }else if(!whole(COURSE)){PART_PAGE=true;if(!COURSE._wholeBad)bookWhole(COURSE);
+    h+=`<div class="kicker">${esc(CH.part)} · Chapter ${CH.num} · Debrief</div><h1>${CH.title}</h1><p class="mockwait" role="status" data-bookwait>${COURSE._wholeBad?"":`<span class="spin" aria-hidden="true"></span>`}${bookWaitLine()}</p>`;
   }else{
     const n=CH.scenes.length,nxt=chapters().find(c=>c.num===CH.num+1);
     const dr=(CH.drills||[]).length,drOk=Object.values(S.drills||{}).reduce((a,x)=>a+(x.ok.every(Boolean)?1:0),0);
@@ -474,8 +552,6 @@ function qbarSync(f,n){const c=$("qbcount"),b=$("qbgo");if(!f||!c||!b)return;con
    Narration hook (not built, needs TTS): if window.HalcyonRecapVoice.speak exists, the card shows a Listen button that calls
    speak({course, chapter, title, lines}). Nothing else is needed from the engine. */
 const RECAP={t0:Date.now(),last:{},auto:new Set(),shown:{},gone:new Set(),view:"",open:false,at:"",ret:null,inert:null,back:false,resume:null};
-function recapsLoad(c){const keep=window.HALCYON_RECAPS;window.HALCYON_RECAPS=undefined;
-  return loadScripts([c.root+c.recaps]).then(()=>{c._recaps=window.HALCYON_RECAPS||null;window.HALCYON_RECAPS=keep})}
 function recapsOf(c){c=c||COURSE;if(!c)return null;const r=c._recaps||(c.id==="pmp"?window.HALCYON_RECAPS:null);return r&&r.ch&&typeof r.recap==="function"?r:null}
 function recapCh(){if(TRACK!=="full"||!CH||!S)return null;const RC=recapsOf();return RC&&RC.ch[CH.num]?RC:null}
 /* the last time this reader was in each course before this visit (0 = never), read once at boot after the server's copy lands */
@@ -619,7 +695,7 @@ function mockIn(c){c=c||COURSE;return !(c&&c.mockFiles)||!!c._mock}
 function mockLoad(c){c=c||COURSE;if(mockIn(c))return Promise.resolve(true);
   return c._mockP||(c._mockP=loadScripts(c.mockFiles.map(x=>c.root+x)).then(r=>{c._mockP=null;if(r.every(Boolean)){c._mock=true;if(COURSE===c)buildOrders();return true}
     // a part didn't come (offline, never saved): all of it goes again next time, in file order, because the option shuffle follows the order the parts arrive
-    window.HALCYON_MOCK=undefined;c.mockFiles.forEach(x=>{const el=document.querySelector(`script[data-c="${c.root+x}"]`);if(el)el.remove()});return false}))}
+    window.HALCYON_MOCK=undefined;c.mockFiles.forEach(x=>scriptForget(c.root+x));return false}))}
 function mockWait(then){const c=COURSE;$("mockcard").hidden=true;$("railgame").hidden=true;
   $("page").innerHTML=`<div class="kicker">Practice Exam</div><h1>${esc(c.mockTitle||"Practice exam")}</h1><p class="mockwait" role="status"><span class="spin" aria-hidden="true"></span>Loading the practice exam</p>`;
   setTimeout(navSync,0);mockLoad(c).then(ok=>{if(COURSE!==c||TRACK!=="mock")return;if(ok)return then();
@@ -638,6 +714,8 @@ function mockHist(f){const H=store.get("c"+mockHistKey(f),null);return H&&Array.
 function mockHistAll(withUns){const fs=[1,...mockForms().map(x=>x.f).filter(f=>f!==1)];const out=[];fs.forEach(f=>mockHist(f).forEach(a=>{if(a.unscored&&!withUns)return;out.push({...a,f:a.f||f})}));return out.sort((a,b)=>String(a.at).localeCompare(String(b.at)))}
 const scoredQ=q=>q.scored!==false;
 const MODE_NAME={exam:"Exam mode",practice:"Practice mode",handbook:"Handbook mode"};
+// whether hasMock() can be trusted yet: PMP's bank is named in courses.js (mockFiles); another book's is in its later files, in once it's whole
+function mockKnown(c){c=c||COURSE;return !!(c.mockFiles||whole(c))}
 function hasMock(){return !mockIn()||mockQuestions().length>0} // a course whose bank is still being written offers no mock anywhere: no card button, no chapter end button, no plan line, no readiness card
 const MOCK_SOON="Coming soon. The practice exam for this course is still being written.";
 function freshMock(mode){const qs=mockQuestions(MOCK_FORM).filter(q=>mode!=="handbook"||scoredQ(q));const seed=Date.now()%100000;
@@ -1276,9 +1354,9 @@ function bmBookSync(){const p=bfPara();if(p===BF.bmp)return;const btn=BF.el&&BF.
   if(row&&(row.dataset.st==="note"||(["added","saved","removed","full"].includes(row.dataset.st)&&Date.now()-(+row.dataset.at||0)<10000)))return;BF.bmp=p;const h=bmBookHere();btn.setAttribute("aria-pressed",h&&bmFind(h.id,h.co)?"true":"false");
   if(row&&btn._bmsync)btn._bmsync("")} // a new paragraph: the line shows that paragraph's own note, unless a note is being typed
 /* go back to a bookmark: the chapter page, or the Audiobook from the saved time */
-async function bmJump(b){if(!b)return;if(b.co&&b.co!==COURSE.id&&!(await useCourse(b.co)))return;
+async function bmJump(b){if(!b)return;if(b.co&&b.co!==COURSE.id){const t=navNext();if(!(await useCourse(b.co,t)))return}
   if(b.tr==="book"){store.set("bookEd."+COURSE.id,b.ed);const B=await bookManifest();await renderBook();top();if(B.full[b.n]&&B.full[b.n][b.ed])bookPlay(b.ed,b.n,Math.max(0.01,b.t||0));return}
-  if(!TRACKS.full.list().some(x=>x.num===b.n)){renderNotes();$("bmstatus").textContent="That chapter isn't in this book anymore.";return}openChapter("full",b.n);const p=bmStep(CH,b.p);if(p>=0&&p!==S.pos){S.max=Math.max(S.max||0,p);fullGo(p)}}
+  if(!chNums(COURSE).includes(b.n)){await renderNotes();if($("bmstatus"))$("bmstatus").textContent="That chapter isn't in this book anymore.";return}await openChapter("full",b.n);if(TRACK!=="full"||!CH||CH.num!==b.n)return;const p=bmStep(CH,b.p);if(p>=0&&p!==S.pos){S.max=Math.max(S.max||0,p);fullGo(p)}}
 function bmReviews(){return bmSort(bmGet().list.filter(b=>b.r))}
 function bmRail(){const el=$("notescard");if(!el)return;const n=bmTotal();const on=n>0&&TRACK!=="notes"&&!document.querySelector(".rail").hidden;el.hidden=!on;if(!on){el.innerHTML="";return}
   el.innerHTML=`<button type="button" class="linkbtn" id="railnotes">My notes</button> <span class="prog">${n} bookmark${n>1?"s":""}</span>`;$("railnotes").onclick=()=>openNotes()}
@@ -1446,7 +1524,7 @@ function courseFacts(){const L=TRACKS.full.list(),cur=TRACK==="full"&&CH&&S?CH.n
 function badgeSoon(){if(!BDG.ready)return;clearTimeout(BDG.timer);BDG.timer=setTimeout(()=>{badgeCheck().catch(e=>console.error(e))},300)}
 function bdgBoot(){BDG.ready=true;badgeSoon()}
 async function badgeCheck(){const c=COURSE,HB=window.HalcyonBadges;if(!BDG.ready||!c||!HB||!c.badges)return;
-  if((c.scripts||c.labs)&&!c._loaded)return; // its chapters aren't in yet: the facts would read as nothing done
+  if(!whole(c))return; // its chapters aren't all in yet: the facts would read as part of a book (wholeArrived checks again)
   const def=await bdgLoad(c);if(!def||COURSE!==c||!TRACKS.full.list().length)return;
   const F=courseFacts(),ev=HB.evaluate(def,F,c.target),now=Date.now();BDG.items[c.id]=ev.items;
   const res=HB.apply(bdgGet(c),ev.got,now),rec=res.rec;let changed=res.changed;
@@ -1527,11 +1605,11 @@ function meCleanName(v){const n=String(v||"").replace(/[\p{Cc}\p{Zl}\p{Zp}]/gu,"
   if(!n)return {error:"Type a name."};if([...n].length>60)return {error:"Keep it to 60 characters or fewer."};return {name:n}}
 function meStarted(c){if(libStarted(c))return true;const r=bdgGet(c);if(r&&Object.keys(r.got).length)return true;return logRows(c).length>0}
 function meLoad(c){const jobs=[bdgLoad(c).catch(()=>null)];
-  if(c.id!=="pmp"&&(c.scripts||c.labs)&&!c._loaded)jobs.push(c._bpload||(c._bpload=loadScripts([...(c.scripts||[]),...(c.labs?[c.labs]:[])].map(x=>c.root+x)).then(r=>{c._loaded=r.every(Boolean)})));
+  if(!whole(c))jobs.push(bookWhole(c));
   return Promise.all(jobs)}
 /* one started book: chapters finished, readiness, badges earned, time spent */
 function meBook(c,cur){const HB=window.HalcyonBadges,rec=bdgGet(c),got=(rec&&rec.got)||{},def=bdgDefs(c);
-  return withCourse(c,()=>{const L=TRACKS.full.list(),planned=Math.max(c.planned||0,L.length);
+  return withCourse(c,()=>{const L=whole(c)?TRACKS.full.list():[],planned=Math.max(c.planned||0,L.length); // part of a book counts as none: the snapshot below stands in
     let done=L.filter(ch=>{const st=load("full",ch.num);return !!st&&(!!st.doneAt||(st.pos||0)>=steps(ch).length-1)}).length;
     if(!L.length&&rec&&rec.snap&&Array.isArray(rec.snap.ch))done=rec.snap.ch[0]||0; // its chapters didn't load (offline): the last snapshot
     const items=def&&HB?HB.expand(def,{planned,chapters:L.map(ch=>({n:ch.num,title:ch.title}))}):[];
@@ -1941,7 +2019,9 @@ NAR.audio.addEventListener("play",narMedia);
 NAR.hidPause=null; // where and when the audio was paused while the app was hidden (lock screen, headphones, car)
 NAR.audio.addEventListener("pause",()=>{NAR.hidPause=document.hidden?{t:NAR.audio.currentTime||0,at:Date.now()}:null});
 NAR.audio.addEventListener("playing",()=>{NAR.hidPause=null});document.addEventListener("visibilitychange",()=>{if(!document.hidden)NAR.hidPause=null});
-if(SW_OK)navigator.serviceWorker.register("/sw.js").catch(()=>{});
+/* the worker registers once the first screen is up and its book is in (afterFirst), or 20 seconds after boot: its first install fetches every
+   PMP file, which on a slow phone used to queue in front of the files the first screen needed (UX step 5) */
+function swRegister(){if(!SW_OK||swRegister.done)return;swRegister.done=true;navigator.serviceWorker.register("/sw.js").catch(()=>{})}
 
 
 
@@ -2149,19 +2229,27 @@ function renderGuide(){setTimeout(ambSync,0);TRACK="guide";setTimeout(navSync,0)
   if($("guideup"))$("guideup").onclick=()=>{renderUpcoming();top()};if($("guidenotes"))$("guidenotes").onclick=()=>openNotes();$("pdbgt").onchange=e=>{PDBG.on=e.target.checked;store.set("pdbg",PDBG.on);if(!PDBG.on){const el=$("pdbg");if(el)el.remove()}else plog("diagnostics on")}}
 function lastPlaceLabel(){const lp=store.get("lastplace."+COURSE.id,null);if(!lp)return null;if(lp.t==="mock")return hasMock()?[lp.f===SIT_F&&sitAt(lp.s)?"Practice exam · "+sitAt(lp.s).label:multiForm()&&mockForms().some(x=>x.f===lp.f)?`Practice exam · ${formLabel(lp.f)}`:"Practice exam",()=>openMock(lp.f,lp.s)]:null;const c=TRACKS[lp.t]&&TRACKS[lp.t].list().find(x=>x.num===lp.n);if(!c)return null;return[`${lp.t==="ref"?"Refresher":"Ch"} ${c.num} · ${c.title}`,()=>openChapter(lp.t,c.num)]}
 /* where you are lives in the address (#pmp/full/3, #guide), so a reload reopens the same screen */
-function noteRoute(){if(!COURSE)return;const c=COURSE.id;const r=TRACK==="me"?"me":TRACK==="library"?"library":TRACK==="guide"?"guide":TRACK==="upcoming"?"upcoming":TRACK==="about"?c+"/about":TRACK==="book"?c+"/listen":TRACK==="notes"?c+"/notes":TRACK==="cast"?c+"/cast":TRACK==="review"?c+"/review":TRACK==="writing"?c+"/writing"+(WR_VIEW?"/"+WR_VIEW:""):TRACK==="fguide"?c+"/guide"+(FG.id?"/"+FG.id:""):(TRACK==="dash"||TRACK==="practice"||TRACK==="logprint")?c+"/progress":TRACK==="final"?c+"/final":TRACK==="cert"?c+"/certificate":TRACK==="verify"?"verify":TRACK==="mock"?c+"/mock"+(MOCK_FORM===SIT_F&&SIT()?"/sitting"+(SIT_N?SIT_N+1:""):multiForm()&&MOCK_FORM?"/"+MOCK_FORM:""):(TRACK==="full"||TRACK==="ref")&&CH?`${c}/${TRACK}/${CH.num}`:c+"/home";
-  store.set("route",r);if(location.hash!=="#"+r)try{history.replaceState(null,"","#"+r)}catch(e){}pageview(r)}
+/* HASH_KNOWN: the address as the engine last saw it (routed or wrote). One that differs was just typed or tapped and its hashchange hasn't
+   run yet: a page drawn before it doesn't write its own route over it (UX step 5, A then B then straight back to A) */
+let HASH_KNOWN=null;
+function noteRoute(){if(!COURSE||TRACK==="wait")return;if(HASH_KNOWN!==null&&location.hash!==HASH_KNOWN)return;const c=COURSE.id;const r=TRACK==="me"?"me":TRACK==="library"?"library":TRACK==="guide"?"guide":TRACK==="upcoming"?"upcoming":TRACK==="about"?c+"/about":TRACK==="book"?c+"/listen":TRACK==="notes"?c+"/notes":TRACK==="cast"?c+"/cast":TRACK==="review"?c+"/review":TRACK==="writing"?c+"/writing"+(WR_VIEW?"/"+WR_VIEW:""):TRACK==="fguide"?c+"/guide"+(FG.id?"/"+FG.id:""):(TRACK==="dash"||TRACK==="practice"||TRACK==="logprint")?c+"/progress":TRACK==="final"?c+"/final":TRACK==="cert"?c+"/certificate":TRACK==="verify"?"verify":TRACK==="mock"?c+"/mock"+(MOCK_FORM===SIT_F&&SIT()?"/sitting"+(SIT_N?SIT_N+1:""):multiForm()&&MOCK_FORM?"/"+MOCK_FORM:""):(TRACK==="full"||TRACK==="ref")&&CH?`${c}/${TRACK}/${CH.num}`:c+"/home";
+  store.set("route",r);if(location.hash!=="#"+r)try{history.replaceState(null,"","#"+r)}catch(e){}HASH_KNOWN=location.hash;pageview(r)}
 /* anonymous page views (Vercel Web Analytics, loaded in index.html): the route only, as a path. Never a name, email, id, or progress. */
 let LASTPV="";function pageview(r){if(TESTP||!r||r===LASTPV)return;LASTPV=r;try{if(window.va)window.va("pageview",{path:"/"+r})}catch(e){}}
-async function routeTo(h){const p=String(h||"").replace(/^#/,"").split("/").filter(Boolean);if(!p.length)return false;if(p[1]!=="mock")clearInterval(mockTimer); // the back button or an edited address leaves a timed mock: stop its clock
+async function routeTo(h){HASH_KNOWN=location.hash;const tok=navNext(),p=String(h||"").replace(/^#/,"").split("/").filter(Boolean);if(!p.length)return false;if(p[1]!=="mock")clearInterval(mockTimer); // the back button or an edited address leaves a timed mock: stop its clock
   if(p[0]==="verify"){renderVerify();return true}
   if(p[0]==="me"){ME.edit=false;ME.pick=false;await renderMe();return true}if(p[0]==="library"){renderLibrary();return true}if(p[0]==="guide"){renderGuide();return true}if(p[0]==="upcoming"){renderUpcoming();return true}if(p[0]==="labtest"){await loadScripts(["tools/lab_fixture.js"]);renderLabTest();return true}
-  const c=courseById(p[0]);if(!c||c.status!=="live")return false;if(c.id!==COURSE.id&&!(await useCourse(c.id)))return false;if(!c._loaded&&(c.scripts||c.labs))await useCourse(c.id);
-  const v=p[1]||"home",n=+p[2];
-  if((v==="full"||v==="ref")&&TRACKS[v].list().find(x=>x.num===n)){openChapter(v,n);return true}
+  const c=courseById(p[0]);if(!c||c.status!=="live")return false;const v=p[1]||"home",n=+p[2];
+  if(c.id!==COURSE.id){if(v==="full"&&n)bookOpen(c,n);if(!(await useCourse(c.id,tok)))return tok!==NAV} // superseded: the newer address is drawing
+  if(tok!==NAV)return true;
+  if((v==="review"||v==="writing")&&!whole(c)){bookWait(c);if(!(await bookWhole(c))&&tok===NAV)return bookFail(c,()=>routeTo(h)),true;if(tok!==NAV)return true} // whether the book has one is in its later files
+  if(v==="full"&&chNums(c).includes(n)||v==="ref"&&TRACKS.ref.list().find(x=>x.num===n)){await openChapter(v,n);return true}
   if(v==="listen"){renderBook();return true}if(v==="notes"){renderNotes();return true}if(v==="about"){renderAbout();return true}if(v==="cast"||v==="world"){renderCast();return true}if(v==="guide"){renderFieldGuide(p[2]);return true}if(v==="review"&&rvData()){renderReview();return true}if(v==="writing"&&wrData()){renderWriting(p[2]);return true}if(v==="progress"){if(p[2]==="log")openLog();else renderDash();return true}if(v==="mock"){const sm=/^sitting(\d*)$/.exec(p[2]||"");openMock(sm?SIT_F:p[2]?n:undefined,sm&&sm[1]?+sm[1]-1:0);return true}if(v==="final"&&c.final){await openFinal();return true}if(v==="certificate"&&c.final){await openCert();return true}
   renderHome();renderRail();return true}
-window.addEventListener("hashchange",()=>{const r=String(location.hash).replace(/^#/,"");if(r&&r!==store.get("route",""))routeTo(location.hash)});
+/* a hash change is always a new address: the engine itself only ever writes the address with replaceState (noteRoute), which fires no event.
+   It used to skip a hash equal to the saved route, but that route lags a page that's still loading (and the render after a quick A, B, A),
+   so going back to it was dropped and the last address asked for lost (UX step 5) */
+window.addEventListener("hashchange",()=>{const r=String(location.hash).replace(/^#/,"");if(r)routeTo(location.hash)});
 function navSync(){noteRoute();setTimeout(bdgToastNext,0);try{bookBarSync()}catch(e){console.error(e)}bmRail();const map={home:"homelink",library:"liblink",upcoming:"liblink",dash:"proglink",practice:"proglink",logprint:"proglink",final:"proglink",cert:"proglink",cast:"worldlink",fguide:"worldlink",book:"listenlink",guide:"guidelink",notes:"proglink",me:"username"};["liblink","homelink","proglink","worldlink","listenlink","guidelink","username"].forEach(id=>{const b=$(id);if(b)b.classList.remove("on")});
   const onId=!TRACK?"homelink":map[TRACK];if(onId&&$(onId))$(onId).classList.add("on");
   try{ctxSync()}catch(e){console.error(e)}try{if(window.frameSync)window.frameSync()}catch(e){console.error(e)} // the side panel for this page, then frame.js: dock and zones
@@ -2289,7 +2377,7 @@ function offWire(){if(!OFF.can)return;const ed=store.get("bookEd."+COURSE.id,"st
 /* every book's scripts, not only PMP's shell, so any book opens offline. sw.js fetches what its cache doesn't have yet. */
 if(SW_OK)navigator.serviceWorker.addEventListener("controllerchange",()=>{offWarm.done=false;offWarm();offTell()}); // a new worker took over: its cache starts with the shell only
 function offWarm(){if(!SW_OK||!offNet()||offWarm.done||(navigator.connection&&navigator.connection.saveData))return;offWarm.done=true;const urls=["qa.js","audio-manifest.json"];
-  COURSES.filter(c=>c.status==="live").forEach(c=>{(c.scripts||[]).forEach(x=>urls.push(c.root+x));["labs","recaps"].forEach(f=>{if(c[f])urls.push(c.root+c[f])});if(c.final)urls.push(c.root+c.final);if(c.badges)urls.push(c.badges);
+  COURSES.filter(c=>c.status==="live").forEach(c=>{(c.scripts||[]).forEach(x=>urls.push(c.root+x));if(c.id==="pmp"){const F=bookFiles(c);[...F.core,...F.ch,...F.later,...(F.recaps?[F.recaps]:[])].forEach(x=>urls.push(x))}["labs","recaps"].forEach(f=>{if(c[f])urls.push(c.root+c[f])});if(c.final)urls.push(c.root+c.final);if(c.badges)urls.push(c.badges);
     const a=c.id==="pmp"?"audio/v2/":c.root+"audio/";urls.push(a+"audiobook.json",a+"bookmarks.json");
     (window.HALCYON_FIGS||[]).forEach(f=>{if(f.startsWith(c.root+"figs/"))urls.push(f)})}); // exam figure pictures (assets.js), so a quiz or mock opens offline with them
   navigator.serviceWorker.ready.then(reg=>{if(reg.active)reg.active.postMessage({type:"warm",urls:urls.map(offAbs)})}).catch(()=>{})}
@@ -2490,6 +2578,7 @@ let BP_BOOK=null,BP_WAIT=false; // the course whose audiobook manifest this page
 function bookBarSync(){const el=$("bookbar");if(!el)return;const on=!!COURSE&&(TRACK===null||TRACK==="full"||TRACK==="ref")&&!!$("page")&&!document.querySelector(".rail").hidden&&TRACKS.full.list().length>0;
   el.hidden=!on;if(!on)return;
   if(BP_BOOK!==COURSE.id&&!(BOOK&&Object.keys(BOOK.full||{}).length)){const cid=BP_BOOK=COURSE.id;BP_WAIT=true;bookManifest().then(()=>{if(COURSE.id!==cid)return;BP_WAIT=false;if(!$("bookbar").hidden)bookBarSync()})}
+  if(!whole(COURSE)){el.innerHTML=`<h3>Your progress</h3><p class="prog bpline" role="status" data-bookwait>${bookWaitLine()}</p>`;return} // the percent counts every chapter
   const P=bookProgress(true);if(BP_WAIT)P.mins=null;/* no time until the narration minutes are in, so the number doesn't jump on first paint */const parts=bpLine(P).split(" · ");el.innerHTML=`<h3>Your progress</h3>${bpBarHTML(P)}<p class="bpline">${parts.map((x,i)=>`<span class="bpp">${i?"":"<b>"}${esc(x)}${i?"":"</b>"}</span>`).join(" · ")}</p>`} // each part stays whole; lines break only at the separators
 function renderHome(){setTimeout(ambSync,0);setTimeout(navSync,0);
   TRACK=null;CH=null;$("railgame").hidden=true;$("mockcard").hidden=true;
@@ -2517,9 +2606,13 @@ function renderHome(){setTimeout(ambSync,0);setTimeout(navSync,0);
   $("tolib").onclick=()=>renderLibrary();$("toabout").onclick=()=>{renderAbout();top()};if($("mockbtn"))$("mockbtn").onclick=()=>openMock();if($("rvbtn"))$("rvbtn").onclick=()=>{renderReview();top()};if($("wrbtn"))$("wrbtn").onclick=()=>openWriting(null);$("qprog").onclick=()=>{renderDash();top()};$("qcast").onclick=()=>{renderCast();top()};
   if($("planbtn")){const a=plan[0][2];$("planbtn").onclick=()=>{if(a.bm)return bmJump(bmFind(a.bm));if(a.mock)return openMock();if(a.task)return startPractice(a.task);openChapter("full",a.open)}}if($("seeplan"))$("seeplan").onclick=()=>{renderDash();top()};
 }
-function openChapter(tr,n){libTouch({t:tr,n});store.set("lastplace."+COURSE.id,{t:tr,n});TRACK=tr;store.set("track",tr);store.set("lastch."+COURSE.id+"."+tr,n);CH=chapters().find(c=>c.num===n);S=load(tr,n)||(tr==="ref"?freshRef():freshFull());store.set("cur",keyOf(tr,n));recapResumeMark();render();top()}
+function openChapter(tr,n){const tok=navNext(),c=COURSE;
+  if(tr==="full"&&(!c._core||!TRACKS.full.list().find(x=>x.num===n)||c._recaps===undefined&&bookFiles(c).recaps)){if(!chNums(c).includes(n))return;bookWait(c,`Chapter ${n}`);
+    return bookOpen(c,n).then(ok=>{if(tok!==NAV||COURSE!==c)return;if(!ok||!TRACKS.full.list().find(x=>x.num===n))return bookFail(c,()=>openChapter(tr,n));buildOrders();chapterOpen(tr,n)})}
+  chapterOpen(tr,n)}
+function chapterOpen(tr,n){libTouch({t:tr,n});store.set("lastplace."+COURSE.id,{t:tr,n});TRACK=tr;store.set("track",tr);store.set("lastch."+COURSE.id+"."+tr,n);CH=chapters().find(c=>c.num===n);S=load(tr,n)||(tr==="ref"?freshRef():freshFull());store.set("cur",keyOf(tr,n));recapResumeMark();render();top();if(FIRST)bookWhole(COURSE)}
 function resetChapter(n){if(!confirm(`Reset chapter ${n}? Your progress in this chapter will be cleared.`))return;const st=TRACK==="ref"?freshRef():freshFull();if(n===CH.num){S=st;save();render();top()}else{persist(TRACK,n,st);renderRail()}}
-function renderRail(){
+function renderRail(){if(TRACK==="wait"){$("railgame").hidden=true;$("mockcard").hidden=true;return}
   const rg=$("railgame");if(!TRACK||["mock","dash","practice","cast","fguide","review","writing","book","library","about","guide","upcoming","logprint","notes"].includes(TRACK)){rg.hidden=true}else rg.hidden=false;
   $("trackname").textContent=TRACK?TRACKS[TRACK].name:"";
   if(TRACK==="mock"){if(!hasMock()||!mockIn()){$("mockcard").hidden=true;return}$("mockcard").hidden=false;$("mockcard").innerHTML=MOCK_FORM===SIT_F&&SIT()?sitRail():MS&&!MS.submitted&&MS.order?`<h3>Practice exam</h3><p class="big" id="mocktime">${MS.mode!=="practice"?fmtTime(MOCK_LIMIT()-MS.elapsed):"Practice"}</p><p class="prog">${Object.keys(MS.ans).length} of ${MS.order.length} answered</p>`:`<h3>Practice exam</h3><p class="prog">${MOCK_FORM==null?"Pick a practice exam.":"Pick a mode to start."}</p>`;return}
@@ -2528,6 +2621,8 @@ function renderRail(){
   const n=CH.scenes.length,dn=Object.keys(S.picks).length;
   $("prog").textContent=`Chapter ${CH.num} · ${dn} of ${n} decisions · Score ${S.score}/${n*3}`;
   $("dots").innerHTML=CH.scenes.map((sc,i)=>{const p=S.picks[i];return `<span class="dot ${p!==undefined?"s"+sc.opts[p].s:""}" title="Decision ${i+1}"></span>`}).join("");
+  {const part=TRACK==="full"&&!whole(COURSE);$("fold-areas").hidden=part;$("fold-cast").hidden=part; // exam areas and the cast count the whole book
+   if(part){$("chapters").innerHTML=`<p class="prog railwait" role="status" data-bookwait>${bookWaitLine()}</p><div class="railsecs">${secListHTML()}</div>`;if($("chnote"))$("chnote").textContent=`Ch ${CH.num}: ${CH.title}`;$("domains").innerHTML="";$("cast").innerHTML="";recapRail();return}}
   const tot=Object.fromEntries(DOMS.map(d=>[d,[0,0]]));chapters().forEach(c=>{const st=c.num===CH.num?S:load(TRACK,c.num);if(st)DOMS.forEach(d=>{tot[d][0]+=st.dom[d][0];tot[d][1]+=st.dom[d][1]})});
   const fmtd=([g,t])=>t?`${Math.round(g/t*100)}%`:"";
   const domTxt=d=>{const a=fmtd(S.dom[d]),b=fmtd(tot[d]);return !a&&!b?"Not yet":!a?`${b} overall`:a===b?a:`${a} here, ${b} overall`};
@@ -2541,7 +2636,7 @@ function renderRail(){
   $("cast").innerHTML=[...seen].map(([n,d])=>{const w=castList().find(c=>c.name===n||c.name.split(" ")[0]===n.split(" ")[0]);return `<dt>${w?`<button class="linkbtn" data-castid="${w.id}" type="button">${n}</button>`:n}</dt><dd>${d}</dd>`}).join("");$("cast").querySelectorAll("[data-castid]").forEach(b=>b.onclick=()=>{if(TRACK==="full"||TRACK==="ref")save();renderCast(b.dataset.castid);top()});
   recapRail();
 }
-function render(){fgClose(false);_render();try{fgLink()}catch(e){console.error(e)}castStrip();narAttach();navSync();ambSync();handoffOffer();whereSync();bdgToastNext()}
+function render(){if(TRACK==="wait")return;fgClose(false);_render();try{fgLink()}catch(e){console.error(e)}castStrip();narAttach();navSync();ambSync();handoffOffer();whereSync();bdgToastNext()}
 function _render(){if(TRACK==="me")return renderMe();if(TRACK==="library")return renderLibrary();if(TRACK==="upcoming")return renderUpcoming();if(TRACK==="book")return renderBook();if(TRACK==="guide")return renderGuide();if(TRACK==="about")return renderAbout();if(TRACK==="cast")return renderCast();if(TRACK==="fguide")return renderFieldGuide(FG.id);if(TRACK==="review")return renderReview();if(TRACK==="writing")return renderWriting(WR_VIEW);if(TRACK==="dash")return renderDash();if(TRACK==="notes")return renderNotes();if(TRACK==="practice")return renderPractice();if(TRACK==="logprint")return renderLogPrint();if(TRACK==="final")return finalRender();if(TRACK==="cert")return renderCert();if(TRACK==="verify")return renderVerify();renderRail();if(!TRACK)return renderHome();if(TRACK==="mock")return mockRender();if(TRACK==="ref")return refRender();return fullRender()}
 
 /* ===== accounts ===== */
@@ -2587,8 +2682,8 @@ function libTouch(where){if(!COURSE)return;const L=libget();L.last[COURSE.id]={.
 // a course whose script is loaded and whose mock bank is empty: an old "last played: Mock exam" entry reads as the course home
 function noMockKnown(id){const d=id==="pmp"?{mock:window.HALCYON_MOCK}:(window.HALCYON_DATA||{})[id];return !!(d&&Array.isArray(d.mock)&&!d.mock.some(p=>p&&p.questions&&p.questions.length))}
 function libWhere(w,id){return !w?"":w.t==="mock"?(id&&noMockKnown(id)?"Course home":"Practice exam"):w.t==="book"?`Audiobook, chapter ${w.n}`:`${w.t==="ref"?"Refresher":"Chapter"} ${w.n}`}
-async function libGo(id){const w=libget().last[id];if(!(await useCourse(id)))return;if(!w){const lp=store.get("lastplace."+id,null);if(lp&&lp.t==="full"&&TRACKS.full.list().find(c=>c.num===lp.n))return openChapter("full",lp.n);renderHome();renderRail();return}if(w.t==="mock"){if(hasMock())return openMock(w.f,w.s);renderHome();renderRail();return}if(w.t==="book"){renderBook();return top()}
-  if(TRACKS[w.t]&&TRACKS[w.t].list().find(c=>c.num===w.n)){openChapter(w.t,w.n);return top()}renderHome();renderRail()}
+async function libGo(id){const w=libget().last[id],t=navNext();if(!(await useCourse(id,t))){if(t===NAV&&COURSE.id!==id)bookFail(courseById(id)||COURSE,()=>libGo(id));return}if(!w){const lp=store.get("lastplace."+id,null);if(lp&&lp.t==="full"&&chNums(COURSE).includes(lp.n))return openChapter("full",lp.n);renderHome();renderRail();return}if(w.t==="mock"){if(!mockKnown()){const c=COURSE;bookWait(c);await bookWhole(c);if(t!==NAV||COURSE!==c)return}if(hasMock())return openMock(w.f,w.s);renderHome();renderRail();return}if(w.t==="book"){renderBook();return top()}
+  if(w.t==="full"?chNums(COURSE).includes(w.n):TRACKS[w.t]&&TRACKS[w.t].list().find(c=>c.num===w.n)){openChapter(w.t,w.n);return top()}renderHome();renderRail()}
 /* "Tell me when new books land": one email field. The server answers the same whether or not the email is already on the list. */
 function signupBox(src){return `<form class="signup" data-src="${esc(src)}" novalidate><h2>Tell me when new books land</h2><div class="sgrow"><label class="sr" for="sg-${esc(src)}">Email</label><input id="sg-${esc(src)}" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254"><button class="btn" type="submit">Tell me</button></div><p class="sgnote">We'll email you when new books or chapters land. Nothing else, and you can leave anytime.</p><p class="sgmsg" role="status" aria-live="polite"></p></form>`}
 function wireSignup(){document.querySelectorAll("#page form.signup").forEach(f=>{const inp=f.querySelector("input"),btn=f.querySelector("button"),msg=f.querySelector(".sgmsg");
@@ -2636,11 +2731,13 @@ function renderUpcoming(){setTimeout(ambSync,0);TRACK="upcoming";CH=null;$("rail
 const COVER_ART={pmp:n=>`art/v2/full-ch${String(n).padStart(2,"0")}.svg`,pilot:n=>`courses/pilot/art/full-ch${String(n).padStart(2,"0")}.svg`,cisa:()=>"courses/cisa/art/full-ch01.svg"};
 function libCover(c,n){const art=COVER_ART[c.id],first=art&&art(1),src=art&&art(n||1);
   return `<span class="libcover cv-${esc(c.id)}" aria-hidden="true">${art?`<img src="${esc(src)}" alt="" loading="lazy" decoding="async"${src!==first?` onerror="this.onerror=null;this.src='${esc(first)}'"`:""}>`:`<span class="cvtype"><span class="cvexam">${esc(c.title||"")}</span><b>${esc(c.full_title||c.title)}</b></span>`}</span>`}
-function libBpHTML(bp){return `<span class="libbp">${bpBarHTML(bp,"thin",true)}<span class="prog">${esc(bpLabel(bp))}</span></span>`}
+function libBpHTML(bp,c,kind){if(bp.wait)return `<span class="libbp libwait" data-bpwait="${esc(c.id)}" data-bpkind="${kind||"card"}">${bpBarHTML({pct:0},"thin",true)}<span class="prog">Counting your progress</span></span>`;
+  return kind==="cont"?`<span class="libbp">${bpBarHTML(bp,"thin",true)}</span>`:`<span class="libbp">${bpBarHTML(bp,"thin",true)}<span class="prog">${esc(bpLabel(bp))}</span></span>`}
+function libBpFill(c){document.querySelectorAll(`#page [data-bpwait="${c.id}"]`).forEach(el=>{const bp=whole(c)?libProgress(c):null;if(bp&&!bp.wait)el.outerHTML=libBpHTML(bp,c,el.dataset.bpkind);else el.remove()})}
 function withCourse(c,f){const was=COURSE;COURSE=c;try{return f()}finally{COURSE=was}}
 function libStarted(c){return withCourse(c,()=>{for(let n=1;n<=Math.max(c.planned||0,30);n++)if(store.get("c"+keyOf("full",n),null))return true;return false})}
-function libProgress(c){if(c.status!=="live")return null;const ready=c.id==="pmp"||!(c.scripts||c.labs)||c._loaded;
-  if(!ready){if(libStarted(c)){if(!c._bpload){c._bpload=loadScripts([...(c.scripts||[]),...(c.labs?[c.labs]:[])].map(x=>c.root+x)).then(r=>{c._loaded=r.every(Boolean);const t=TRACK==="library"&&document.querySelector(`.libcard[data-course="${c.id}"] .libtxt`),bp=t&&libProgress(c);if(bp&&!t.querySelector(".libbp"))t.insertAdjacentHTML("beforeend",libBpHTML(bp))})}return null}
+function libProgress(c){if(c.status!=="live")return null;
+  if(!whole(c)){if(libStarted(c)){bookWhole(c).then(()=>{if(TRACK==="library")libBpFill(c)});return {wait:true}}
     return {pct:0,done:0,total:0,pub:readyCount(c),planned:Math.max(c.planned||0,readyCount(c))}}
   return withCourse(c,()=>TRACKS.full.list().length?bookProgress(false):null)}
 function renderLibrary(){setTimeout(ambSync,0);TRACK="library";CH=null;$("railgame").hidden=true;$("mockcard").hidden=true;setTimeout(navSync,0);
@@ -2648,12 +2745,12 @@ function renderLibrary(){setTimeout(ambSync,0);TRACK="library";CH=null;$("railga
   const card=c=>{const live=c.status==="live",w=L.last[c.id],pinned=L.pins.includes(c.id);let pr="";const lq=live?((store.get("c"+(c.base+903),null)||{}).labq||[]).length:0;const bp=live?libProgress(c):null;
     const started=!!w||!!(bp&&(bp.pct>0||bp.done>0))||live&&libStarted(c); // a book with progress but no "last played" record is started, not "Not started"
     if(live)pr=w?`${pinned?"Pinned · ":""}Last played ${day(w.at)} · ${libWhere(w,c.id)}`:started?`${pinned?"Pinned · ":""}In progress`:(pinned?"Pinned · Not started":"Not started");
-    return `<div class="libwrap">${live?`<button class="pin${pinned?" on":""}" type="button" data-pin="${c.id}" aria-pressed="${pinned}" aria-label="${pinned?"Unpin":"Pin"} ${esc(c.full_title||c.title)}" data-tip="${pinned?"Unpin":"Pin to the top of your library"}">${pinned?"★":"☆"}</button>`:""}${live?`<button class="linkbtn libabout" type="button" data-about="${c.id}">About this book</button>`:""}<button class="libcard ${live?"live":"soon"}" type="button" data-course="${c.id}" ${live?"":"disabled"}>${libCover(c)}<span class="libtxt"><span class="prog libexam">${esc(c.exam||"")}</span><b>${esc(c.full_title||c.title)}</b><span class="libstory">${esc(c.story||"")}</span><span class="libstate">${live?esc(pr):"In production"}${lq?`<span class="lw"> · Labs waiting in ${lq} chapter${lq>1?"s":""}</span>`:""}</span>${bp?libBpHTML(bp):""}</span></button></div>`};
+    return `<div class="libwrap">${live?`<button class="pin${pinned?" on":""}" type="button" data-pin="${c.id}" aria-pressed="${pinned}" aria-label="${pinned?"Unpin":"Pin"} ${esc(c.full_title||c.title)}" data-tip="${pinned?"Unpin":"Pin to the top of your library"}">${pinned?"★":"☆"}</button>`:""}${live?`<button class="linkbtn libabout" type="button" data-about="${c.id}">About this book</button>`:""}<button class="libcard ${live?"live":"soon"}" type="button" data-course="${c.id}" ${live?"":"disabled"}>${libCover(c)}<span class="libtxt"><span class="prog libexam">${esc(c.exam||"")}</span><b>${esc(c.full_title||c.title)}</b><span class="libstory">${esc(c.story||"")}</span><span class="libstate">${live?esc(pr):"In production"}${lq?`<span class="lw"> · Labs waiting in ${lq} chapter${lq>1?"s":""}</span>`:""}</span>${bp?libBpHTML(bp,c):""}</span></button></div>`};
   const shown=c=>c.listed!==false; // listed:false (courses.js) keeps a book off the Library; its routes and Coming next card still work
   const order=COURSES.filter(shown).sort((a,b)=>{const pa=L.pins.indexOf(a.id),pb=L.pins.indexOf(b.id);if(pa>=0||pb>=0)return (pa<0?1e9:pa)-(pb<0?1e9:pb);return ((L.last[b.id]||{}).at||0)-((L.last[a.id]||{}).at||0)});
   const recents=Object.entries(L.last).filter(([id])=>{const c=courseById(id);return c&&c.status==="live"&&shown(c)}).sort((a,b)=>b[1].at-a[1].at),recent=recents[0];
   COURSES.filter(c=>c.status==="live"&&shown(c)&&!L.last[c.id]&&libStarted(c)).forEach(c=>{const lp=store.get("lastplace."+c.id,null);if(lp&&lp.t==="full")recents.push([c.id,{t:"full",n:lp.n,at:0}])}); // progress with no "last played" record still belongs in Continue
-  const contCard=([id,w],i)=>{const c=courseById(id),bp=libProgress(c);return `<button class="contcard" type="button" ${i?`data-cont="${id}"`:`id="libcont"`}>${libCover(c,w&&w.t==="full"?w.n:1)}<span class="conttxt"><span class="prog">${i?"Continue":"Pick up where you left off"}</span><b>${esc(c.full_title||c.title)}</b><span class="prog">${libWhere(w,id)}${w.at?` · last played ${day(w.at)}`:""}</span>${bp?`<span class="libbp">${bpBarHTML(bp,"thin",true)}</span>`:""}</span><span class="go" aria-hidden="true">${i?"Open":"Continue"} ›</span></button>`};
+  const contCard=([id,w],i)=>{const c=courseById(id),bp=libProgress(c);return `<button class="contcard" type="button" ${i?`data-cont="${id}"`:`id="libcont"`}>${libCover(c,w&&w.t==="full"?w.n:1)}<span class="conttxt"><span class="prog">${i?"Continue":"Pick up where you left off"}</span><b>${esc(c.full_title||c.title)}</b><span class="prog">${libWhere(w,id)}${w.at?` · last played ${day(w.at)}`:""}</span>${bp?libBpHTML(bp,c,"cont"):""}</span><span class="go" aria-hidden="true">${i?"Open":"Continue"} ›</span></button>`};
   const cont=recents.length?`<section class="controw" aria-labelledby="conth"><h2 id="conth">Continue</h2><div class="contlist">${recents.slice(0,3).map(contCard).join("")}</div></section>`:"";
   $("page").innerHTML=`<div class="kicker">Library</div><h1>Your courses</h1><p class="libintro">Each book is a story where your calls change what happens, with an exam's worth of lessons and quizzes inside.</p>${cont}<section aria-labelledby="allh"><h2 id="allh">${recents.length?"All books":"Pick a book"}</h2><div class="libgrid">${order.map(card).join("")}</div></section>${window.HALCYON_UPCOMING?`<button class="upnext" type="button" id="libup"><span class="prog">Coming next</span><b>A seven book cyber thriller series, and more</b><span>New stories, rewrites, and the chapters on their way. No spoilers.</span><span class="go">See what's coming ›</span></button>`:""}`;
   $("page").querySelectorAll("[data-cont]").forEach(b=>b.onclick=()=>libGo(b.dataset.cont));
@@ -2661,11 +2758,13 @@ function renderLibrary(){setTimeout(ambSync,0);TRACK="library";CH=null;$("railga
   if($("libcont"))$("libcont").onclick=()=>libGo(recents[0][0]);
   $("page").querySelectorAll("[data-about]").forEach(b=>b.onclick=e=>{e.stopPropagation();renderAbout(b.dataset.about);top()});
   $("page").querySelectorAll("[data-pin]").forEach(b=>b.onclick=e=>{e.stopPropagation();const L2=libget(),id=b.dataset.pin;L2.pins=L2.pins.includes(id)?L2.pins.filter(x=>x!==id):[...L2.pins,id];libput(L2);renderLibrary()});
-  $("page").querySelectorAll("[data-course]").forEach(b=>b.onclick=async()=>{if(await useCourse(b.dataset.course)){renderHome();renderRail();top()}})}
-function resumeFrom(cur){const c=courseOfKey(cur||0);if(c.status==="live"&&c.id!==COURSE.id){useCourse(c.id).then(()=>resumeFrom(cur));return}cur=(cur||0)-COURSE.base;const FB=FULL_BASE();if(cur>=900&&hasMock()){const lp=store.get("lastplace."+COURSE.id,null);return openMock(lp&&lp.t==="mock"?lp.f:undefined,lp&&lp.s)}if(cur>FB&&cur<FB+100){const L=TRACKS.full.list();if(L.find(c=>c.num===cur-FB))return openChapter("full",cur-FB)}else if(cur>=1&&cur<100){const L=TRACKS.ref.list();if(L.find(c=>c.num===cur))return openChapter("ref",cur)}renderHome()}
+  $("page").querySelectorAll("[data-course]").forEach(b=>b.onclick=()=>bookHome(b.dataset.course))}
+function resumeFrom(cur){const c=courseOfKey(cur||0);if(c.status==="live"&&c.id!==COURSE.id){const t=navNext(),k=(cur||0)-c.base-100;if(k>0&&k<100&&c.id!=="pmp")bookOpen(c,k);return useCourse(c.id,t).then(ok=>{if(t!==NAV)return;if(ok)return resumeFrom(cur);bookFail(c,()=>resumeFrom(cur))})}const key=cur;cur=(cur||0)-COURSE.base;const FB=FULL_BASE();if(cur>=900&&!mockKnown()){const t=navNext(),c=COURSE;bookWait(c);return bookWhole(c).then(()=>{if(t===NAV&&COURSE===c)resumeFrom(key)})}if(cur>=900&&hasMock()){const lp=store.get("lastplace."+COURSE.id,null);return openMock(lp&&lp.t==="mock"?lp.f:undefined,lp&&lp.s)}if(cur>FB&&cur<FB+100){if(chNums(COURSE).includes(cur-FB))return openChapter("full",cur-FB)}else if(cur>=1&&cur<100){const L=TRACKS.ref.list();if(L.find(c=>c.num===cur))return openChapter("ref",cur)}renderHome()}
 /* PMP Full Course: full/v2/preview.js lists the live v2 files (cast.js and each chapter as it's written); they load in place from full/v2/ */
-async function pmpLoad(){window.HALCYON_FULL=[];await loadScripts(["full/v2/preview.js"]);const P=window.HALCYON_V2||{};await loadScripts([...(P.files||[]).map(f=>"full/v2/"+f),"courses/pmp/guide.js","courses/pmp/review.js"]);buildOrders();
-  const pc=courseById("pmp");if(pc&&window.HALCYON_RECAPS&&!pc._recaps)pc._recaps=window.HALCYON_RECAPS} // full/v2/recaps.js ("Story so far") is one of the v2 files
+/* after the first screen: its book loads whole behind it (a chapter page; the Library loads only the started books it shows), then the worker registers */
+let FIRST=false;
+function afterFirst(){if(FIRST)return;FIRST=true;const w=(TRACK==="full"||TRACK==="ref")&&COURSE?bookWhole(COURSE):Promise.all(COURSES.map(c=>c._wholeP).filter(Boolean));
+  w.finally(()=>setTimeout(swRegister,0))}
 async function boot(){
   /* a device that has signed in asks the server who's here right away, alongside loading the books, not after them: on a slow or hung
      connection the 4 second wait below then overlaps the loading instead of following it (UX step 4) */
@@ -2673,8 +2772,9 @@ async function boot(){
   /* a device that has never signed in here (no halcyon.signedin mark) asks the server first: when it says signed out, the sign in card shows
      straight away instead of after the course scripts load. A certificate link (#verify) needs the course data, so it takes the long way. */
   let pre=null;if(ONLINE&&!meMark()&&!/^#verify\b/.test(location.hash)){let me,noNet=false;try{me=await api("/api/auth?action=me")}catch(e){noNet=true;me={user:null}}pre={me,noNet};if(!me.user&&!(noNet&&!offNet()))return signedOutView()}
-  await AUD.ready; // instant when HALCYON_AUDIO_BASE is empty
-  await pmpLoad();
+  /* PMP's cast and labs start now, beside the sign in check and the audio manifest. The manifest isn't waited for here: the Library plays
+     nothing, and every page that can (a chapter, the Audiobook, a book's home) opens through bookCore, which waits for it */
+  const PMPC=courseById("pmp");if(PMPC){bookCore(PMPC);await bookPre(PMPC)}
   if($("ambtoggle")){ambUI();$("ambtoggle").onchange=e=>{AMB.on=e.target.checked;store.set("amb",AMB.on);AMB.cur=null;AMB.lastSting="";ambSync();savePrefs()};$("ambvol").oninput=e=>{AMB.vol=+e.target.value;store.set("ambvol",AMB.vol);AMB.els[AMB.i].volume=AMB.vol;savePrefs()}}
   if($("storytoggle")){$("storytoggle").checked=STORY();$("storytoggle").onchange=e=>setStoryMode(e.target.checked)}
   document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-sec]");if(b&&!b.disabled&&TRACK==="full"&&CH){const p=+b.dataset.sec;if(p!==S.pos)fullGo(p)}});
@@ -2693,9 +2793,8 @@ async function boot(){
   if($("liblink"))$("liblink").onclick=()=>{if(TRACK==="full"||TRACK==="ref")save();clearInterval(mockTimer);renderLibrary();top()};
   $("homelink").onclick=()=>{if(TRACK==="full"||TRACK==="ref")save();clearInterval(mockTimer);renderHome();renderRail()};
   if($("username"))$("username").onclick=()=>{if(TRACK==="full"||TRACK==="ref")save();clearInterval(mockTimer);ME.edit=false;ME.pick=false;renderMe();top()}; // the player's own name opens their private profile (#me)
-  if((COURSE.scripts||COURSE.labs)&&!COURSE._loaded)await useCourse(COURSE.id);
   await offInit();netWatch();
-  if(!ONLINE){$("usercard").hidden=false;$("signout").hidden=true;bootShow();meNav();recapSnap();bdgBoot();if(!(await routeTo(location.hash||store.get("route",""))))resumeFrom(store.get("cur",0));return}
+  if(!ONLINE){$("usercard").hidden=false;$("signout").hidden=true;bootShow();meNav();recapSnap();bdgBoot();if(!(await routeTo(location.hash||store.get("route",""))))await resumeFrom(store.get("cur",0));afterFirst();return}
   /* signed out only when the server says so ({user:null} or a 401). No answer, a server error, or a captive portal's web page means offline: a device that has signed in before opens on what it has */
   const mark=meMark();let me,noNet=false;if(pre&&!mark)({me,noNet}=pre);else try{me=await(mark?Promise.race([authEarly||api("/api/auth?action=me"),new Promise((_,no)=>setTimeout(()=>no(new Error("slow")),authEarly?Math.max(0,4000-(Date.now()-authAt)):4000))]):api("/api/auth?action=me"))}catch(e){noNet=true;me={user:null}}
   if(!noNet&&mark&&!me.user&&me.user!==null&&me.status!==401)noNet=true;
@@ -2721,7 +2820,7 @@ async function boot(){
     if(Object.keys(obGet()).length&&!confirm("Some progress hasn't reached your account yet. Sign out anyway and lose it?"))return;
     const keepSync=SYNC;SIGNING_OUT=true;SYNC=()=>Promise.resolve();clearTimeout(lsyncT);clearTimeout(syncTimer);clearInterval(mockTimer);Object.keys(SPEND).forEach(k=>delete SPEND[k]);Object.keys(OFF.jobs).forEach(offStop);
     try{await api("/api/auth?action=logout",{method:"POST"})}catch(e){SIGNING_OUT=false;SYNC=keepSync;alert("That didn't go through. Try again once you've got a signal.");return}clearLocal();if(PROF.testKeys)PROF.testKeys().forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.href="/"}; // test profile data goes with the account that made it
-  recapSnap();bdgBoot();if(!(await routeTo(location.hash||store.get("route",""))))resumeFrom(TESTP||me.offline?store.get("cur",me.user.cur||0):(me.user.cur||0));
+  recapSnap();bdgBoot();if(!(await routeTo(location.hash||store.get("route",""))))await resumeFrom(TESTP||me.offline?store.get("cur",me.user.cur||0):(me.user.cur||0));afterFirst();
   offWarm();if(!me.offline)offResume();if(OFFMODE&&offNet())setTimeout(netBack,1500);
 }
 /* ===== QA mode hook: qa.js (speaker chips, the QA bar, Flag a problem) reads where the reader and the player are. Read only. ===== */
@@ -2770,5 +2869,17 @@ function ctxSync(){const cx=$("ctx");if(!cx)return;ctxBack();if($("narbar")){nar
   if(kind==="quiz")ctxWireQuiz(cx);
   cx.querySelectorAll("[data-ctxbm]").forEach(e=>e.onclick=()=>{const m=bmFind(e.dataset.ctxbm);if(m)bmJump(m)})}
 WIDE.addEventListener("change",()=>{try{ctxSync()}catch(e){console.error(e)}});
-boot().finally(bootShow);
+/* every page is a new address (navNext); the pages that read the whole book wait for it (UX step 5). gate's of names the book a page is for
+   when it isn't the open one (About this book from the Library). */
+function gate(fn,of){const g=function(...a){const tok=navNext(),c=(of&&of(...a))||COURSE;if(c===COURSE&&whole(c))return fn.apply(this,a);
+    bookWait(c);return (async()=>{if(c!==COURSE&&!(await useCourse(c.id,tok)))return tok===NAV?bookFail(c,()=>g.apply(this,a)):undefined;const ok=await bookWhole(c);
+      if(tok!==NAV||COURSE!==c)return;if(!ok)return bookFail(c,()=>g.apply(this,a));return fn.apply(this,a)})()};return g}
+const navOnly=fn=>function(...a){navNext();return fn.apply(this,a)};
+renderHome=gate(renderHome);renderAbout=gate(renderAbout,id=>id&&courseById(id));renderBook=gate(renderBook);renderCast=gate(renderCast);renderFieldGuide=gate(renderFieldGuide);
+renderReview=gate(renderReview);renderWriting=gate(renderWriting);renderDash=gate(renderDash);renderNotes=gate(renderNotes);renderPractice=gate(renderPractice);startPractice=gate(startPractice);
+renderLogPrint=gate(renderLogPrint);openMock=gate(openMock);openFinal=gate(openFinal);openCert=gate(openCert);
+renderLibrary=navOnly(renderLibrary);renderUpcoming=navOnly(renderUpcoming);renderGuide=navOnly(renderGuide);renderMe=navOnly(renderMe);renderVerify=navOnly(renderVerify);
+const bookHome=gate(()=>{renderHome();renderRail();top()},id=>courseById(id)); // a Library card
+if(courseById("pmp"))bookPre(courseById("pmp")); // PMP's chapter list (2 KB) comes beside the sign in check: the Library counts from it
+boot().finally(()=>{bootShow();if(!FIRST)swRegister();else setTimeout(swRegister,20000)}); // signed out or no signal: nothing is loading, so the worker registers now
 })();

@@ -11,8 +11,8 @@ const noDialogs = page => page.on("dialog", d => { throw new Error("a browser di
 const rec = (page, key = "halcyon.c908") => page.evaluate(k => JSON.parse(localStorage.getItem(k) || "null"), key);
 // chapter n of the open book, every decision answered with the best option (or the option given in alt), pos and max at the end or at 1
 async function chapterState(page, n, { done = true, alt = {}, doneAt, rd } = {}) {
-  return page.evaluate(([n, done, alt, doneAt, rd]) => {
-    const c = window.HALCYON_FULL.find(x => x.num === n), picks = {};
+  return page.evaluate(async ([n, done, alt, doneAt, rd]) => {
+    const c = await (async n => { const w = {}; new Function("window", await (await fetch(`/full/v2/ch${String(n).padStart(2, "0")}.js`)).text())(w); return w.HALCYON_FULL[0] })(n), picks = {}; // from the chapter's file: a page holds only the chapters it has needed so far (UX step 5)
     c.scenes.forEach((sc, i) => { picks[i] = alt[i] ?? sc.opts.findIndex(o => o.best) });
     const st = { pos: done ? 999 : 1, max: done ? 999 : 1, picks, m: { trust: 50, conf: 50, health: 50 }, score: 0, flags: {}, dom: { People: [0, 0], Process: [0, 0], "Business Environment": [0, 0] }, drills: {}, ex: null, quiz: null };
     if (doneAt) st.doneAt = doneAt; if (rd != null) st.rd = rd;
@@ -155,7 +155,7 @@ test("a redo counts against the clean run and keeps the chapter's completion dat
   await expect(page.locator("#page h1")).toBeVisible();
   const doneAt = "2026-10-01T15:00:00.000Z";
   // chapter 1 finished, with a partial call on decision 1, so it isn't a clean run yet
-  const other = await page.evaluate(() => window.HALCYON_FULL.find(c => c.num === 1).scenes[0].opts.findIndex(o => !o.best));
+  const other = await page.evaluate(async () => (await (async n => { const w = {}; new Function("window", await (await fetch(`/full/v2/ch${String(n).padStart(2, "0")}.js`)).text())(w); return w.HALCYON_FULL[0] })(1)).scenes[0].opts.findIndex(o => !o.best));
   await seed(page, { c908: { v: 1, since: 1, at: 1, got: {} }, c201: await chapterState(page, 1, { doneAt, alt: { 0: other } }) });
   await page.goto("/#pmp/full/1");
   await page.reload();
@@ -164,7 +164,7 @@ test("a redo counts against the clean run and keeps the chapter's completion dat
   await goSec(page, { p: 2 });
   await page.locator("#redo").click();
   await page.locator("#page .choice:not([disabled])").first().waitFor();
-  const best = await page.evaluate(() => window.HALCYON_FULL.find(c => c.num === 1).scenes[0].opts.findIndex(o => o.best));
+  const best = await page.evaluate(async () => (await (async n => { const w = {}; new Function("window", await (await fetch(`/full/v2/ch${String(n).padStart(2, "0")}.js`)).text())(w); return w.HALCYON_FULL[0] })(1)).scenes[0].opts.findIndex(o => o.best));
   await page.locator(`#page .choice[data-j="${best}"]`).click();
   await expect(page.locator("#page .outcome")).toBeVisible();
   const st = await rec(page, "halcyon.c201");
@@ -240,7 +240,7 @@ test("a hidden badge isn't awarded on a redo: fishing for the right option in ch
   await page.goto("/#guide");
   await expect(page.locator("#page h1")).toBeVisible();
   // decision 5 (212 names, f1s5) answered with a different option first; the manifest patch is option 1
-  const other = await page.evaluate(() => window.HALCYON_FULL.find(c => c.num === 1).scenes[4].opts.findIndex((o, j) => j !== 1));
+  const other = await page.evaluate(async () => (await (async n => { const w = {}; new Function("window", await (await fetch(`/full/v2/ch${String(n).padStart(2, "0")}.js`)).text())(w); return w.HALCYON_FULL[0] })(1)).scenes[4].opts.findIndex((o, j) => j !== 1));
   await seed(page, { c908: { v: 1, since: 1, at: 1, got: {} }, c201: await chapterState(page, 1, { done: false, alt: { 4: other } }) });
   await page.goto("/#pmp/full/1");
   await page.reload();

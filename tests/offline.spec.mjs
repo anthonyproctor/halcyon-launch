@@ -349,6 +349,21 @@ test("every book opens offline, with its Listen page", async ({ page, browserNam
   }
 });
 
+// UX step 5 (2026-11-30): a chapter page loads its own chapter before the rest of its book, and the Library loads none. Both open with no
+// signal, every book, and the whole book still arrives from the worker's copy behind the first screen
+test("every book's chapter page and the Library open offline, and each book fills in whole", async ({ page, browserName }) => {
+  await openApp(page);
+  const ids = await page.evaluate(() => window.HALCYON_COURSES.filter(c => c.status === "live").map(c => c.id));
+  await goOffline(page, browserName);
+  await page.goto("about:blank"); await page.goto(P("#library"));
+  await expect(page.locator('#page .libcard[data-course="pmp"]')).toBeVisible({ timeout: 20_000 });
+  for (const id of ids) {
+    await page.goto("about:blank"); await page.goto(P(`#${id}/full/1`));
+    await expect(page.locator("#chhead .chn"), id).toHaveText("Ch 1", { timeout: 20_000 });
+    await expect(page.locator("#bookbar .bpline"), id + " whole").toContainText("%", { timeout: 20_000 });
+  }
+});
+
 // exam figure pictures (courses/<id>/figs, assets.js HALCYON_FIGS, 2026-11-07): the engine warms every one into the worker's cache with the
 // book scripts, so a quiz or practice test opened with no signal still shows its FAA figures
 test("exam figure pictures are in the offline cache and load with no network", async ({ page, browserName }) => {
