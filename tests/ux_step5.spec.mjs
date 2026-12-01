@@ -176,16 +176,15 @@ test("a chapter of another book opens first, before that book's other chapters",
 const shortCap = page => page.addInitScript(() => { window.HALCYON_LOAD_CAP = 1500 });
 async function hangCh09(page) { const H = { on: true }; await page.route(/\/full\/v2\/ch09\.js(\?retry=\d+)?$/, async r => { if (H.on) return; await r.continue() }); return H } // while on, ch09 is never answered; a retry asks again as ch09.js?retry=1
 
-test("a chapter file that hangs: the course home says the book didn't load, and Try again loads it", async ({ page }) => {
+test("a chapter file that hangs: a page that waits for the whole book (Progress) says it didn't load, and Try again loads it", async ({ page }) => {
   const errs = noErrors(page);
   await shortCap(page); await seeded(page);
   const H = await hangCh09(page);
-  await page.goto("/#pmp/home", DCL);
+  await page.goto("/#pmp/progress", DCL); // the course home draws without the whole book since step 5b; Progress still waits for it
   await expect(page.locator("#page")).toContainText("This book didn't load. Check your signal and try again.", { timeout: 10_000 });
   H.on = false;
   await page.locator("#bookretry").click();
-  await expect(page.locator("#page .ctile").first()).toBeVisible();
-  await expect(page.locator("#page h1")).toHaveText("The Halcyon Launch");
+  await expect(page.locator("#page h1")).toHaveText("Scoreboard");
   expect(await loaded(page)).toBe(15);
   expect(errs).toEqual([]);
 });
@@ -217,4 +216,83 @@ test("a redraw that throws once the whole book is in is logged, and leaves didn'
   await expect(page.locator("#bookbar")).toContainText("The rest of the book didn't load");
   await expect(page.locator("#bookbar [data-bookretry]")).toBeVisible();
   expect(logged.some(t => /drawing the whole book failed/.test(t))).toBe(true);
+});
+
+// UX step 5b (2026-12-01): the course home draws before the whole book is in. It loads the book's core and the one chapter its button names,
+// shows a real Start or Continue button, and every part that counts the whole book is a loading line until the book lands.
+async function holdBook(page, id, keep) { // hold every chapter of a book (PMP: and its later files) but chapter keep; returns release()
+  let release; const held = new Promise(ok => release = ok); const k = String(keep).padStart(2, "0");
+  const re = id === "pmp" ? /\/(full\/v2\/ch\d+\.js|courses\/pmp\/(guide|review)\.js)$/ : new RegExp(`/courses/${id}/(full/ch\\d+|mock/[^/]+|mock\\d*|review|writing)\\.js$`);
+  await page.route(re, async r => { if (new RegExp(`/ch${k}\\.js$`).test(r.request().url())) return r.continue(); await held; try { await r.continue() } catch (e) {} });
+  return release;
+}
+const visibleWaits = p => p.evaluate(() => [...document.querySelectorAll("[data-bookwait]")].filter(e => e.offsetParent).length);
+const homeRead = async p => {
+  await expect(p.locator("#page .ctile").first()).toBeVisible();
+  return { h2: (await p.locator("#page h2").allTextContents()).join("|"), tiles: (await p.locator("#page .ctile").allTextContents()).join("|"), hero: await p.locator("#resume").textContent(), next: await p.locator("#page .nextstep").allTextContents() };
+};
+
+for (const [id, title, ch1] of [["pmp", "The Halcyon Launch", "Twenty Six Months"], ["cphims", "One Chart", "The Corner Office"]]) {
+  test(`a brand new reader's deep link to #${id}/home: the home draws before the book is in, and Start opens chapter 1`, async ({ page }) => {
+    const errs = noErrors(page);
+    const release = await holdBook(page, id, 1);
+    await page.goto(`/#${id}/home`, DCL);
+    await expect(page.locator("#resume")).toContainText(`Chapter 1, ${ch1}`);
+    await expect(page.locator("#page h1")).toHaveText(title);
+    await expect(page.locator("#page .homewait")).toHaveText("Loading the rest of the book"); // one line, under Full Course
+    expect(await visibleWaits(page)).toBe(1); // every other part that waits draws nothing
+    await expect(page.locator("#bookbar")).toBeHidden();
+    await expect(page.locator("#page h2", { hasText: "Full Course" }).locator("xpath=following-sibling::*[1]")).toHaveClass(/homewait/);
+    await expect(page.locator("#page")).not.toContainText("chapters done");
+    await expect(page.locator("#page .ctile")).toHaveCount(0);
+    // a new reader's next step is drawn for real (no placeholder), and it's the one the whole book gives: nothing appears or moves later
+    await expect(page.locator("#page .homeslot")).toHaveCount(0);
+    const step = await page.locator("#page .nextstep").textContent(), h2y = await page.locator("#page h2").first().evaluate(e => e.getBoundingClientRect().top);
+    expect(step).toContain(`Keep the story moving. Full Course chapter 1, ${ch1}.`);
+    release();
+    await expect(page.locator("#page .ctile").first()).toBeVisible();
+    expect(await page.locator("#page .nextstep").textContent()).toBe(step);
+    expect(await page.locator("#page h2").first().evaluate(e => e.getBoundingClientRect().top)).toBe(h2y);
+    await page.locator("#resume").click();
+    await expect(page.locator("#chhead .chn")).toHaveText("Ch 1");
+    await expect(page.locator("#bookbar .bpline")).toContainText("%");
+    expect(errs).toEqual([]);
+  });
+}
+
+test("the course home's numbers match a full load once the book is in, and nothing is written from part of it", async ({ page, browser }) => {
+  const errs = noErrors(page);
+  await seeded(page);
+  await page.evaluate(() => localStorage.removeItem("halcyon.c908"));
+  await page.addInitScript(() => { const W = window.__writes = []; const set = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (k === "halcyon.c908") W.push((window.HALCYON_FULL || []).length); return set.call(this, k, v) } });
+  const release = await holdBook(page, "pmp", 4);
+  await page.goto("/#pmp/home", DCL);
+  await expect(page.locator("#resume")).toContainText("Ch 4 · The Valve"); // Continue names the chapter it loaded
+  await expect(page.locator("#page .homewait").first()).toBeVisible();
+  await expect(page.locator("#page")).not.toContainText("chapters done");
+  await expect(page.locator("#page .nextstep:not(.homeslot)")).toHaveCount(0);
+  await expect(page.locator("#page .homeslot")).toHaveCount(1); // a returning reader's next step needs the whole book: a quiet placeholder holds its room
+  await page.waitForTimeout(400);
+  expect(await page.evaluate(() => window.__writes)).toEqual([]);
+  release();
+  const got = await homeRead(page);
+  await expect(page.locator("#page .homewait")).toHaveCount(0);
+  expect(got).toEqual(await control(browser, "/#pmp/home", homeRead));
+  expect((await page.evaluate(() => window.__writes)).filter(n => n !== 15)).toEqual([]);
+  expect(errs).toEqual([]);
+});
+
+test("a chapter file that hangs behind the course home: its loading lines say didn't load, and Try again fills the home", async ({ page }) => {
+  const errs = noErrors(page);
+  await shortCap(page);
+  const H = await hangCh09(page);
+  await page.goto("/#pmp/home", DCL);
+  await expect(page.locator("#resume")).toContainText("Chapter 1, Twenty Six Months");
+  await expect(page.locator("#page .homewait")).toContainText("The rest of the book didn't load", { timeout: 10_000 });
+  expect(await page.evaluate(() => [...document.querySelectorAll("[data-bookwait]")].filter(e => e.offsetParent && /didn't load/.test(e.textContent)).length)).toBe(1); // exactly one, in the same spot
+  H.on = false;
+  await page.locator("#page .homewait [data-bookretry]").click();
+  await expect(page.locator("#page .ctile")).toHaveCount(15);
+  await expect(page.locator("#page")).toContainText("0 of 15 chapters done");
+  expect(errs).toEqual([]);
 });

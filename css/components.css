@@ -326,6 +326,10 @@ body.withbar{padding-bottom:84px}
 .hero{display:grid;gap:4px;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--accent-soft);border:none;border-radius:var(--r-md);padding:var(--s-5) var(--s-5);margin:var(--s-4) 0 var(--s-5);cursor:pointer}
 .hero .prog{color:var(--ink)}.hero b{font-family:var(--story);font-size:var(--fs-lead);font-weight:600}.hero .go{font-weight:600;color:var(--accent)}
 .nextstep{background:var(--soft);border-radius:var(--r-md);padding:var(--s-4);margin-bottom:8px}.nextstep p{margin:4px 0 8px}
+/* the course home before a returning reader's book is whole (UX step 5b): the next step's room, a quiet well in the box's own shape with one
+   faint line and no motion, so the page doesn't jump when it fills in */
+.homeslot{min-height:172px}@media (min-width:861px){.homeslot{min-height:142px}}
+.homeslot .slotline{display:block;width:38%;height:10px;margin-top:6px;border-radius:var(--r-pill);background:var(--line)}
 .ctiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .ctile{display:grid;gap:2px;text-align:left;font:inherit;color:var(--ink);background:var(--soft);border:1px solid transparent;border-radius:var(--r-md);padding:var(--s-3);cursor:pointer}
 @media (hover:hover){.ctile:hover{border-color:var(--muted)}}.ctile .cn{font-family:var(--mono);font-size:var(--fs-meta);color:var(--muted)}.ctile .ct{font-weight:600;font-size:var(--fs-ui)}.ctile .cs{font-size:var(--fs-meta);color:var(--muted)}

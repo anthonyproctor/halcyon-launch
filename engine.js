@@ -157,12 +157,14 @@ async function useCourse(id,tok){const c=courseById(id);if(!c||c.status!=="live"
 const BOOK_WAIT="Loading the rest of the book";
 /* the line that stands where a whole book number goes until the book is in: loading, or (it didn't come, or drawing it threw) didn't load
    with Try again. data-bookwait marks each one, so wholeArrived can replace any that a failed redraw left behind */
-function bookWaitLine(c){c=c||COURSE;return c&&c._wholeBad?`The rest of the book didn't load. Check your signal and <button class="linkbtn" type="button" data-bookretry>try again</button>.`:BOOK_WAIT}
-function bookWaitFail(){document.querySelectorAll("[data-bookwait]").forEach(el=>{el.innerHTML=`The rest of the book didn't load. Check your signal and <button class="linkbtn" type="button" data-bookretry>try again</button>.`;el.querySelectorAll(".spin").forEach(x=>x.remove())})}
+const BOOK_FAIL=`<span>The rest of the book didn't load. Check your signal and <button class="linkbtn" type="button" data-bookretry>try again</button>.</span>`; // one span, so a flex line (the home's) keeps it one sentence
+function bookWaitLine(c){c=c||COURSE;return c&&c._wholeBad?BOOK_FAIL:BOOK_WAIT}
+function bookWaitFail(){document.querySelectorAll("[data-bookwait]").forEach(el=>{el.innerHTML=BOOK_FAIL;el.querySelectorAll(".spin").forEach(x=>x.remove())})}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-bookretry]");if(!b||!COURSE)return;const c=COURSE;c._wholeBad=false;
+  if(TRACK===null&&HOME_PART&&homeRaw)return homeRaw(); // the home again, loading (it starts the whole book)
   document.querySelectorAll("[data-bookwait]").forEach(el=>el.textContent=BOOK_WAIT);bookWhole(c)});
 // the whole book didn't come (a file failed or hung past LOAD_CAP): a chapter page's loading lines become didn't load, with Try again
-function wholeMissed(c){if(COURSE!==c||!(TRACK==="full"||TRACK==="ref")||!CH||!S)return;try{if(PART_PAGE)render();else{renderRail();bookBarSync()}}catch(e){console.error(e)}bookWaitFail()}
+function wholeMissed(c){if(COURSE===c&&TRACK===null&&HOME_PART)return bookWaitFail();if(COURSE!==c||!(TRACK==="full"||TRACK==="ref")||!CH||!S)return;try{if(PART_PAGE)render();else{renderRail();bookBarSync()}}catch(e){console.error(e)}bookWaitFail()}
 function bookWait(c,what){TRACK="wait";clearInterval(mockTimer);try{fgClose(false);whereClose(false)}catch(e){}$("railgame").hidden=true;$("mockcard").hidden=true;
   $("page").innerHTML=`<div class="kicker">${esc(c.full_title||c.title)}</div><h1>${esc(what||"Opening the book")}</h1><p class="mockwait" role="status"><span class="spin" aria-hidden="true"></span>${what?"Loading the chapter":"Loading the book"}</p>`;
   try{bookBarSync();ctxSync();if(window.frameSync)window.frameSync()}catch(e){console.error(e)}}
@@ -172,6 +174,7 @@ function bookFail(c,again){TRACK="wait";$("railgame").hidden=true;$("mockcard").
 /* the whole book came: whatever was drawn without it is drawn again with it, and badges are checked for the first time */
 let PART_PAGE=false; // a chapter page drawn with a part only the whole book can fill (its debrief)
 function wholeArrived(c){try{if(TRACK==="library"){libBpFill(c);navSync()}if(COURSE!==c)return;buildOrders();
+  if(TRACK===null&&HOME_PART){const f=document.activeElement&&document.activeElement.id;homeRaw();bookBarSync();if(f&&$(f))$(f).focus({preventScroll:true})} // the course home drawn again, whole
   if((TRACK==="full"||TRACK==="ref")&&CH&&S){if(PART_PAGE)render();else{ctxBack();fgLink();castStrip();renderRail();navSync()}} // as render() does, without redrawing the page
   badgeSoon()}catch(e){console.error("Halcyon: drawing the whole book failed",e)}
   if(COURSE===c&&document.querySelector("[data-bookwait]"))bookWaitFail()} // a redraw that threw leaves no loading line behind: it says didn't load, with Try again
@@ -2576,30 +2579,48 @@ function bpBarHTML(P,cls,deco){const w=Math.max(0,Math.min(100,P.pct));return `<
 /* the rail card: on the book's home page and its chapter pages, hidden everywhere else */
 let BP_BOOK=null,BP_WAIT=false; // the course whose audiobook manifest this page has asked for (once per course), and whether that request is still out
 function bookBarSync(){const el=$("bookbar");if(!el)return;const on=!!COURSE&&(TRACK===null||TRACK==="full"||TRACK==="ref")&&!!$("page")&&!document.querySelector(".rail").hidden&&TRACKS.full.list().length>0;
-  el.hidden=!on;if(!on)return;
+  el.hidden=!on||TRACK===null&&!whole(COURSE);if(el.hidden){if(on)el.innerHTML=`<span hidden data-bookwait></span>`;return} // the course home's one loading line is under Full Course
   if(BP_BOOK!==COURSE.id&&!(BOOK&&Object.keys(BOOK.full||{}).length)){const cid=BP_BOOK=COURSE.id;BP_WAIT=true;bookManifest().then(()=>{if(COURSE.id!==cid)return;BP_WAIT=false;if(!$("bookbar").hidden)bookBarSync()})}
   if(!whole(COURSE)){el.innerHTML=`<h3>Your progress</h3><p class="prog bpline" role="status" data-bookwait>${bookWaitLine()}</p>`;return} // the percent counts every chapter
   const P=bookProgress(true);if(BP_WAIT)P.mins=null;/* no time until the narration minutes are in, so the number doesn't jump on first paint */const parts=bpLine(P).split(" · ");el.innerHTML=`<h3>Your progress</h3>${bpBarHTML(P)}<p class="bpline">${parts.map((x,i)=>`<span class="bpp">${i?"":"<b>"}${esc(x)}${i?"":"</b>"}</span>`).join(" · ")}</p>`} // each part stays whole; lines break only at the separators
+/* the course home (UX step 5b, 2026-12-01). With the whole book in it's drawn as always. Before that (a brand new reader's first open, a deep
+   link, a Library card) it's drawn from what's already here: the course entry, its meta, and the one chapter its button names (homeOpen
+   loads it); everything that counts the whole book (chapters done, the tiles, the next step, the final, the review and writing buttons,
+   another book's practice exam) is a loading line (data-bookwait), and wholeArrived draws the page again with the whole book. */
+let HOME_PART=false,homeRaw=null;
+/* one loading line, where the chapter tiles go (5b polish, 12/01); every other part that waits draws nothing but keeps a hidden data-bookwait
+   hook, so wholeMissed and the fail path still reach it. On a hang the one line says didn't load, with Try again. homeSlot keeps the next
+   step's room above the fold, so the page doesn't jump down when it fills in. */
+const homeWait=()=>`<p class="mockwait homewait" role="status" data-bookwait>${COURSE._wholeBad?"":`<span class="spin" aria-hidden="true"></span>`}${bookWaitLine()}</p>`;
+const homeHold=()=>`<span hidden data-bookwait></span>`;
+function homeFirst(c){const L=store.get("lastplace."+c.id,null),ns=chNums(c);return L&&L.t==="full"&&ns.includes(L.n)?L.n:ns[0]} // the chapter the home's button names
 function renderHome(){setTimeout(ambSync,0);setTimeout(navSync,0);
-  TRACK=null;CH=null;$("railgame").hidden=true;$("mockcard").hidden=true;
-  const lp=lastPlaceLabel();const m=mastery();const plan=studyPlan(m);const H=mockHistAll();const last=H.slice(-1)[0];
+  TRACK=null;CH=null;$("railgame").hidden=true;$("mockcard").hidden=true;const part=HOME_PART=!whole(COURSE),mk=mockKnown();
+  const lpv0=store.get("lastplace."+COURSE.id,null);
+  const lp=part&&lpv0&&lpv0.t==="mock"&&!mk?["Practice exam",()=>openMock(lpv0.f,lpv0.s)]:lastPlaceLabel();const m=part?null:mastery();
+  /* the next step before the book is whole: a reader with no chapter saved gets the box studyPlan would give them (its first item is always
+     the first chapter, word for word), so nothing appears later; a returning reader's needs every chapter, so its room is held by a quiet
+     placeholder of the same shape (.homeslot), never a blank gap */
+  const c1=TRACKS.full.list().find(c=>c.num===chNums(COURSE)[0]),newReader=part&&!chNums(COURSE).some(n=>store.get("c"+keyOf("full",n),null));
+  const plan=!part?studyPlan(m):newReader&&c1?[["Keep the story moving",`Full Course chapter ${c1.num}, ${c1.title}. Read ${LESSON()} and play the decisions.`,{open:c1.num}]]:[];const H=mockHistAll();const last=H.slice(-1)[0];
+  const first=TRACKS.full.list().find(c=>c.num===chNums(COURSE)[0]);
   const lpv=store.get("lastplace."+COURSE.id,null),nowN=lpv&&lpv.t?lpv:null; // the chapter you're on (UX step 3: marked as now)
   const tile=(tr,c)=>{const st=load(tr,c.num);const lab=chapterProgress(tr,c);const state=lab==="done"||/\d+\/\d+/.test(lab)?"done":lab==="in progress"?"prog":"new";
     const sc=st&&st.score!==undefined&&Object.keys(st.picks||{}).length?`${st.score}/${c.scenes.length*3}`:"",now=!!nowN&&nowN.t===tr&&nowN.n===c.num;
     return `<button class="ctile ${state}${now?" now":""}" type="button" data-open="${tr}:${c.num}"${now?` aria-current="step"`:""}><span class="cn">${c.num}</span><span class="ct">${esc(c.title)}</span><span class="cs">${now?"Now"+(state==="done"?" · Done":""):state==="done"?"Done"+(sc?" · "+sc:""):state==="prog"?"In progress":"Start"}</span></button>`};
-  const full=TRACKS.full.list(),ref=TRACKS.ref.list();
+  const full=part?[]:TRACKS.full.list(),ref=part?[]:TRACKS.ref.list();
   const fullDone=full.filter(c=>chapterProgress("full",c)==="done").length;
   $("page").innerHTML=`<div class="kicker"><button class="linkbtn" type="button" id="tolib">Library</button> › ${esc(COURSE.title)} · <button class="linkbtn" type="button" id="toabout">About this book</button></div><h1>${esc(COURSE.full_title||COURSE.title)}</h1>
-   ${lp?`<button class="hero" type="button" id="resume"><span class="prog">Pick up where you left off</span><b>${esc(lp[0])}</b><span class="go">Continue ›</span></button>`:`<button class="hero" type="button" id="resume"><span class="prog">New here?</span><b>Start the ${esc(COURSE.fullName||"Full Course")}: Chapter 1${TRACKS.full.list()[0]?", "+esc(TRACKS.full.list()[0].title):""}</b><span class="go">Begin ›</span></button>`}
+   ${lp?`<button class="hero" type="button" id="resume"><span class="prog">Pick up where you left off</span><b>${esc(lp[0])}</b><span class="go">Continue ›</span></button>`:`<button class="hero" type="button" id="resume"><span class="prog">New here?</span><b>Start the ${esc(COURSE.fullName||"Full Course")}: Chapter 1${first?", "+esc(first.title):""}</b><span class="go">Begin ›</span></button>`}
    <p class="homealt"><button class="linkbtn" type="button" id="hfree">Listen instead</button> <span class="prog">The audiobook starts at your current chapter. No tapping while you drive.</span></p>
-   ${plan[0]?`<div class="nextstep"><span class="prog">${MENTOR()}'s next step for you</span><p><b>${esc(plan[0][0])}.</b> ${esc(plan[0][1])}</p>${plan[0][2].open&&!plan[0][2].task&&!plan[0][2].mock&&!plan[0][2].bm&&(!lp||nowN&&nowN.t==="full"&&nowN.n===plan[0][2].open)?"":`<button class="btn small ghost" type="button" id="planbtn">${plan[0][2].task?"Practice now":plan[0][2].mock?"Open practice exam":"Go"}</button> `}<button class="linkbtn" type="button" id="seeplan">See the full study plan</button></div>`:""}
-   ${labWaitHTML()}<h2>${esc(COURSE.fullName||"Full Course")} <span class="prog">${fullDone} of ${full.length} chapters done${COURSE.planned&&COURSE.planned>full.length?` (${COURSE.planned} planned, more on the way)`:""}${COURSE.fullHours?" · "+COURSE.fullHours:""}</span></h2>
-   <div class="ctiles">${full.map(c=>tile("full",c)).join("")}</div>
-   ${ref.length?`<h2>Refresher <span class="prog">${ref.length} chapters · a fast review</span></h2><div class="ctiles">${ref.map(c=>tile("ref",c)).join("")}</div>`:""}
-   <h2>Practice exam</h2><div class="card mockhome">${!hasMock()?`<p id="mocksoon">${MOCK_SOON}</p>`:`<p>${COURSE.mockShort||"A full practice exam."} ${last?(multiForm()?`${esc(formLabel(last.f))}. `:"")+lastLine(last):"You haven't taken one yet."}</p><button class="btn" type="button" id="mockbtn">Open the practice exam</button>`}${rvData()?`<button class="btn ghost" type="button" id="rvbtn">Exam week review</button>`:""}${wrData()?`<button class="btn ghost" type="button" id="wrbtn">Argumentative Writing</button>`:""}</div>
-   ${finalHomeHTML()}
+   ${part&&!plan[0]?`<div class="nextstep homeslot" aria-hidden="true"><span class="slotline"></span></div>`:""}${plan[0]?`<div class="nextstep"><span class="prog">${MENTOR()}'s next step for you</span><p><b>${esc(plan[0][0])}.</b> ${esc(plan[0][1])}</p>${plan[0][2].open&&!plan[0][2].task&&!plan[0][2].mock&&!plan[0][2].bm&&(!lp||nowN&&nowN.t==="full"&&nowN.n===plan[0][2].open)?"":`<button class="btn small ghost" type="button" id="planbtn">${plan[0][2].task?"Practice now":plan[0][2].mock?"Open practice exam":"Go"}</button> `}<button class="linkbtn" type="button" id="seeplan">See the full study plan</button></div>`:""}
+   ${part?"":labWaitHTML()}${part?`<h2>${esc(COURSE.fullName||"Full Course")}${COURSE.fullHours?` <span class="prog">${esc(COURSE.fullHours)}</span>`:""}</h2>${homeWait()}`:`<h2>${esc(COURSE.fullName||"Full Course")} <span class="prog">${fullDone} of ${full.length} chapters done${COURSE.planned&&COURSE.planned>full.length?` (${COURSE.planned} planned, more on the way)`:""}${COURSE.fullHours?" · "+COURSE.fullHours:""}</span></h2>
+   <div class="ctiles">${full.map(c=>tile("full",c)).join("")}</div>`}
+   ${!part&&ref.length?`<h2>Refresher <span class="prog">${ref.length} chapters · a fast review</span></h2><div class="ctiles">${ref.map(c=>tile("ref",c)).join("")}</div>`:""}
+   ${!mk?homeHold():`<h2>Practice exam</h2><div class="card mockhome">${!hasMock()?`<p id="mocksoon">${MOCK_SOON}</p>`:`<p>${COURSE.mockShort||"A full practice exam."} ${last?(multiForm()?`${esc(formLabel(last.f))}. `:"")+lastLine(last):"You haven't taken one yet."}</p><button class="btn" type="button" id="mockbtn">Open the practice exam</button>`}${mk&&part&&(COURSE.id==="pmp"||COURSE.review||COURSE.writing||(COURSE.scripts||[]).some(x=>/(^|\/)(review|writing)\.js$/.test(x)))?homeHold():""}${rvData()?`<button class="btn ghost" type="button" id="rvbtn">Exam week review</button>`:""}${wrData()?`<button class="btn ghost" type="button" id="wrbtn">Argumentative Writing</button>`:""}</div>`}
+   ${part?(COURSE.final?homeHold():""):finalHomeHTML()}
    <div class="quick"><button class="card qlink" type="button" id="qprog"><b>Progress</b><span class="prog">Scores, the ${ALLT().length}-task map, practice sets</span></button><button class="card qlink" type="button" id="qcast"><b>World</b><span class="prog">The people, and the places they work</span></button></div>`;
-  const pg=$("page");wireLabWait();wireFinalHome();
+  const pg=$("page");if(!part){wireLabWait();wireFinalHome()}if(part)bookWhole(COURSE);
   $("resume").onclick=()=>lp?lp[1]():openChapter("full",1);
   $("hfree").onclick=async()=>{const B=await bookManifest();const lpv=store.get("lastplace."+COURSE.id,null);const ed=store.get("bookEd."+COURSE.id,"story");let n=lpv&&lpv.t==="full"?lpv.n:1;const have=Object.keys(B.full).map(Number).filter(k=>B.full[k][ed]).sort((a,b)=>a-b);if(!have.length)return renderBook();if(!have.includes(n))n=have.find(k=>k>=n)||have[have.length-1];renderBook();bookPlay(ed,n)};
   pg.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{const [tr,n]=b.dataset.open.split(":");openChapter(tr,+n)});
@@ -2874,12 +2895,16 @@ WIDE.addEventListener("change",()=>{try{ctxSync()}catch(e){console.error(e)}});
 function gate(fn,of){const g=function(...a){const tok=navNext(),c=(of&&of(...a))||COURSE;if(c===COURSE&&whole(c))return fn.apply(this,a);
     bookWait(c);return (async()=>{if(c!==COURSE&&!(await useCourse(c.id,tok)))return tok===NAV?bookFail(c,()=>g.apply(this,a)):undefined;const ok=await bookWhole(c);
       if(tok!==NAV||COURSE!==c)return;if(!ok)return bookFail(c,()=>g.apply(this,a));return fn.apply(this,a)})()};return g}
+/* the course home needs its core and the one chapter its button names (homeOpen), and draws the rest as loading lines until the book is whole */
+function homeGate(fn){const g=function(...a){const tok=navNext(),c=COURSE,ns=[...new Set([homeFirst(c),...(withCourse(c,()=>chNums(c).some(n=>store.get("c"+keyOf("full",n),null)))?[]:[chNums(c)[0]])])].filter(Boolean),L=TRACKS.full.list(); // the button's chapter, and for a new reader (no chapter saved) chapter 1, which names their next step
+    if(whole(c)||c._core&&ns.every(n=>L.some(x=>x.num===n)))return fn.apply(this,a);
+    bookWait(c);return Promise.all([bookCore(c),...ns.map(n=>bookChapter(c,n))]).then(r=>{if(tok!==NAV||COURSE!==c)return;if(!r.every(Boolean))return bookFail(c,()=>g.apply(this,a));buildOrders();return fn.apply(this,a)})};return g}
 const navOnly=fn=>function(...a){navNext();return fn.apply(this,a)};
-renderHome=gate(renderHome);renderAbout=gate(renderAbout,id=>id&&courseById(id));renderBook=gate(renderBook);renderCast=gate(renderCast);renderFieldGuide=gate(renderFieldGuide);
+homeRaw=renderHome;renderHome=homeGate(renderHome);renderAbout=gate(renderAbout,id=>id&&courseById(id));renderBook=gate(renderBook);renderCast=gate(renderCast);renderFieldGuide=gate(renderFieldGuide);
 renderReview=gate(renderReview);renderWriting=gate(renderWriting);renderDash=gate(renderDash);renderNotes=gate(renderNotes);renderPractice=gate(renderPractice);startPractice=gate(startPractice);
 renderLogPrint=gate(renderLogPrint);openMock=gate(openMock);openFinal=gate(openFinal);openCert=gate(openCert);
 renderLibrary=navOnly(renderLibrary);renderUpcoming=navOnly(renderUpcoming);renderGuide=navOnly(renderGuide);renderMe=navOnly(renderMe);renderVerify=navOnly(renderVerify);
-const bookHome=gate(()=>{renderHome();renderRail();top()},id=>courseById(id)); // a Library card
+const bookHome=async id=>{const c=courseById(id),t=navNext();if(c&&c!==COURSE){bookWait(c);if(!(await useCourse(id,t))){if(t===NAV)bookFail(c,()=>bookHome(id));return}}if(t!==NAV)return;renderHome();renderRail();top()}; // a Library card
 if(courseById("pmp"))bookPre(courseById("pmp")); // PMP's chapter list (2 KB) comes beside the sign in check: the Library counts from it
 boot().finally(()=>{bootShow();if(!FIRST)swRegister();else setTimeout(swRegister,20000)}); // signed out or no signal: nothing is loading, so the worker registers now
 })();
