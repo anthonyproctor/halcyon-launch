@@ -1126,3 +1126,19 @@ body.withbar:has(#chlisten:not([hidden])){padding-bottom:var(--s-8)}
 .cv-asep{background:var(--id-asep-hi)}
 .narctl #narback,.narctl #narfwd{white-space:nowrap;min-width:0}
 @media (max-width:419px){.narctl #narplay{padding:0 var(--s-3)}}
+/* UX step 4 (2026-11-30). The phone quiz bar: stuck above the dock (and the mini player when it shows) while the quiz scrolls under it. */
+.qbar{display:none}
+@media (max-width:860px){
+ .qbar{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);position:sticky;z-index:5;bottom:calc(var(--dock-h) + var(--s-2) + env(safe-area-inset-bottom,0px));margin:var(--s-4) 0;padding:var(--s-2) var(--s-2) var(--s-2) var(--s-4);background:var(--page);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow-2);font-size:var(--fs-ui)}
+ body.withbar:not(:has(#chlisten:not([hidden]))) .qbar{bottom:calc(var(--dock-h) + var(--mini-h) + var(--s-2) + env(safe-area-inset-bottom,0px))}
+ body:not(:has(#usercard:not([hidden]))) .qbar,body.kbd .qbar{bottom:calc(var(--s-2) + env(safe-area-inset-bottom,0px))}
+ .qbar .btn{min-height:var(--tap);white-space:nowrap}
+}
+/* the practice exam bank on its way (engine.js mockWait) */
+.mockwait{display:flex;align-items:center;gap:var(--s-3);color:var(--muted);font-size:var(--fs-ui);margin:var(--s-6) 0}
+.mockwait .spin{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--accent);flex:none}
+@media (prefers-reduced-motion:no-preference){.mockwait .spin{animation:spin .9s linear infinite}}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* inline field guide words in the story: a 44px tall touch area (at least 44px wide) around the word, nothing about the text changes */
+.fglink{position:relative}
+.fglink::after{content:"";position:absolute;left:50%;top:50%;width:max(100% + 8px,var(--tap));height:var(--tap);transform:translate(-50%,-50%)}

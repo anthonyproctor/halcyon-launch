@@ -5,7 +5,7 @@ import { test, expect } from "@playwright/test";
 
 const SHOTS = process.env.SHOTS;
 async function seed(page, course, key, form) {
-  await page.goto(`/#${course}/home`);
+  await page.goto(course === "pmp" ? "/#pmp/mock" : `/#${course}/home`); // PMP's bank loads when the practice exam opens (UX step 4)
   await page.waitForFunction(c => { const d = c === "pmp" ? { mock: window.HALCYON_MOCK } : (window.HALCYON_DATA || {})[c]; return !!(d && d.mock && d.mock.length) }, course);
   const order = await page.evaluate(([c, f]) => { const d = c === "pmp" ? window.HALCYON_MOCK : window.HALCYON_DATA[c].mock, o = [];
     d.forEach(p => { const pf = p.form != null ? +p.form : +((/^M(\d+):/.exec(p.part) || [])[1] || 1); if (pf === f) p.questions.forEach((q, i) => o.push({ id: p.part.slice(0, 3) + i, c: q.case || "", cq: q.cq || 0 })) });

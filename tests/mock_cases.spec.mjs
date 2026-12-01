@@ -7,7 +7,7 @@ import { test, expect } from "@playwright/test";
 const accept = page => page.on("dialog", d => d.accept());
 // one PMP form's items (form 1 by default; form 2 ships in mock/form2_*.js since 2026-10-26)
 async function bank(page, form = 1) {
-  await page.goto("/#pmp/home");
+  await page.goto("/#pmp/mock"); // the bank loads when the practice exam opens (UX step 4)
   await page.waitForFunction(() => window.HALCYON_MOCK && window.HALCYON_MOCK.length === 6);
   return page.evaluate(f => { const o = []; window.HALCYON_MOCK.forEach(p => { if ((p.form != null ? +p.form : 1) !== f) return;
     p.questions.forEach((q, i) => o.push({ id: p.part.slice(0, 3) + i, a: q.a, c: q.case || null, cq: q.cq || 0, fig: q.fig || null })) }); return o }, form);

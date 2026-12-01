@@ -59,6 +59,8 @@ function site(req, res) {
   if (u.pathname === "/audio/v2/episodes/ch01-story.json" && S.textStatus) { res.writeHead(S.textStatus, { "Content-Type": "text/plain" }); return res.end("no") }
   if (u.pathname === "/audio/v2/episodes/ch01-story.json" && S.newTake) { const j = JSON.parse(fs.readFileSync(path.join(ROOT, u.pathname), "utf8")); j.p[0][1] = ["NEWTAKE", ...j.p[0][1].slice(1)]; res.writeHead(200, { "Content-Type": TYPES[".json"] }); return res.end(JSON.stringify(j)) }
   if (u.pathname === "/audio/v2/bookmarks.json" && S.marksShift) { const j = JSON.parse(fs.readFileSync(path.join(ROOT, u.pathname), "utf8")); j.full[1].story = j.full[1].story.map(([a, t]) => [a, t + S.marksShift]); res.writeHead(200, { "Content-Type": TYPES[".json"] }); return res.end(JSON.stringify(j)) }
+  if (S.newCode && u.pathname === S.newCode.path) { S.newCode.asked = (S.newCode.asked || 0) + 1; res.writeHead(200, { "Content-Type": TYPES[".js"] }); return res.end(fs.readFileSync(path.join(ROOT, u.pathname), "utf8") + S.newCode.add) } // a deploy that changed one script
+  if (S.portal && u.pathname === S.portal) { S.portalHits = (S.portalHits || 0) + 1; res.writeHead(200, { "Content-Type": "text/html" }); return res.end("<html><body>Sign in to the Wi-Fi</body></html>") } // a captive portal answering a script's address with its page
   let f = path.normalize(path.join(ROOT, decodeURIComponent(u.pathname))); if (u.pathname === "/") f = path.join(ROOT, "index.html");
   if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end("not found") }
   res.writeHead(200, { "Content-Type": TYPES[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(res);
@@ -114,7 +116,9 @@ async function goOnline(page, browserName) {
 async function openApp(page, route = "#pmp/listen") {
   await page.goto(P(route));
   await page.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 30_000 });
-  await expect.poll(() => page.evaluate(async () => { const k = await caches.keys(), c = await caches.open(k.find(x => /^halcyon-v/.test(x))); return !!(await c.match("/courses/cisa/full/ch01.js")) }), { timeout: 30_000 }).toBe(true);
+  // every book's scripts warmed. Since v109 the controlled reload below opens from the cache at once, so it no longer buys warm the time
+  // a network first reload did; waiting for one book's chapter (CISA ch01) left the last book (AFOQT) half saved when a test went offline
+  await expect.poll(() => page.evaluate(async () => { const k = await caches.keys(), c = await caches.open(k.find(x => /^halcyon-v/.test(x))); for (const co of window.HALCYON_COURSES.filter(x => x.status === "live")) for (const x of co.scripts || []) if (!(await c.match("/" + co.root + x))) return false; return !!(await c.match("/courses/cisa/full/ch01.js")) }), { timeout: 30_000 }).toBe(true);
   await page.goto("about:blank"); await page.goto(P(route)); // the first load wasn't under the worker
   await expect(page.locator('.brow[data-b="1"]')).toBeVisible();
 }
@@ -588,6 +592,60 @@ test("Wi-Fi with no internet: the app opens from the phone and a saved chapter p
   expect(Date.now() - t1, "saved chapter started in time").toBeLessThan(10_000);
   W.state.hang = false;
 });
+// UX step 4 (v109): the worker answers the app shell and course files from its saved copy at once and fetches them again behind it.
+// A changed file is saved by that fetch and runs on the next open; JSON stays network first; a captive portal's page is never saved as a script.
+test("opens from the saved copy: a changed script runs on the next open, not this one", async ({ page }) => {
+  await openApp(page);
+  // a file no open has asked for yet (the practice exam bank loads on demand), since the worker checks each file at most once a minute
+  W.state.newCode = { path: "/mock/people.js", add: "\nwindow.__newCode=1;" };
+  await page.goto("about:blank"); await page.goto(P("#pmp/mock"));
+  await expect(page.locator("#page [data-formcard]")).toHaveCount(2);
+  expect(await page.evaluate(() => window.__newCode)).toBeUndefined(); // this open ran the saved copy
+  await expect.poll(() => W.state.newCode.asked || 0).toBeGreaterThan(0); // and fetched the new one behind it
+  await expect.poll(() => page.evaluate(async () => { const k = (await caches.keys()).find(x => /^halcyon-v/.test(x)); const r = await (await caches.open(k)).match("/mock/people.js"); return r ? (await r.text()).includes("__newCode") : false })).toBe(true);
+  await page.goto("about:blank"); await page.goto(P("#pmp/mock"));
+  await expect(page.locator("#page [data-formcard]")).toHaveCount(2);
+  expect(await page.evaluate(() => window.__newCode)).toBe(1);
+  W.state.newCode = null;
+});
+
+test("a connection that hangs: the page and its scripts come from the phone at once, JSON keeps its short wait", async ({ page }) => {
+  await openApp(page);
+  W.state.hang = true;
+  await page.goto("about:blank"); page.goto(P("#pmp/home")).catch(() => {});
+  await expect(page.locator("#page .ctile").first()).toBeVisible({ timeout: 30_000 });
+  const t = await page.evaluate(() => ({ nav: performance.getEntriesByType("navigation")[0].responseEnd, engine: performance.getEntriesByName(location.origin + "/engine.js")[0].responseEnd, manifest: (performance.getEntriesByName(location.origin + "/audio-manifest.json")[0] || {}).responseEnd }));
+  expect(t.nav, "the page itself").toBeLessThan(1500); // v108 waited 4 s for the network before the saved page
+  expect(t.engine, "engine.js").toBeLessThan(3000);
+  W.state.hang = false;
+});
+
+test("a captive portal's page is never saved as a script", async ({ page }) => {
+  await openApp(page);
+  W.state.portal = "/mock/process.js"; // a file the opens so far haven't checked (the worker checks each at most once a minute)
+  await page.goto("about:blank"); await page.goto(P("#pmp/mock"));
+  await expect(page.locator("#page [data-formcard]")).toHaveCount(2); // this open ran the saved copy
+  await expect.poll(() => W.state.portalHits || 0).toBeGreaterThan(0); // the fetch behind it got the portal's page
+  await page.waitForTimeout(500);
+  expect(await page.evaluate(async () => { const k = (await caches.keys()).find(x => /^halcyon-v/.test(x)); const r = await (await caches.open(k)).match("/mock/process.js"); return [r.headers.get("content-type"), (await r.text()).includes("Sign in to the Wi-Fi")] })).toEqual([expect.stringContaining("javascript"), false]);
+  await page.goto("about:blank"); await page.goto(P("#pmp/mock"));
+  await expect(page.locator("#page [data-formcard]")).toHaveCount(2); // and the next open still has the real script
+  W.state.portal = null;
+});
+
+test("the practice exam isn't loaded at the start, and opens offline from the worker's copy", async ({ page, browserName }) => {
+  await openApp(page);
+  expect(await page.evaluate(() => window.HALCYON_MOCK)).toBeUndefined();
+  expect(await page.evaluate(async () => { const k = (await caches.keys()).find(x => /^halcyon-v/.test(x)), c = await caches.open(k); return (await Promise.all(["/mock/people.js", "/mock/form2_business.js"].map(u => c.match(u)))).every(Boolean) })).toBe(true);
+  await goOffline(page, browserName);
+  await page.goto("about:blank"); await page.goto(P("#pmp/mock/2"));
+  await expect(page.locator("#page h1")).toHaveText("Practice exam 2", { timeout: 20_000 });
+  await page.locator("#page #practice").click();
+  await page.locator("#page .qopt").first().click();
+  await expect(page.locator("#page .qopt.qright")).toHaveCount(1);
+  await goOnline(page, browserName);
+});
+
 test("each failure says why: no connection and text are told apart, and a failure is reported without the switch", async ({ page, browserName }) => {
   await openApp(page);
   W.state.textStatus = 500;

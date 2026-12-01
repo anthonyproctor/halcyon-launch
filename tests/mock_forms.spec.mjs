@@ -12,7 +12,7 @@ const accept = page => page.on("dialog", d => d.accept());
 
 // every question of a course's mock bank, with the id the engine gives it
 async function bank(page, course) {
-  await page.goto(`/#${course}/home`);
+  await page.goto(course === "pmp" ? "/#pmp/mock" : `/#${course}/home`); // PMP's bank loads when the practice exam opens (UX step 4)
   await page.waitForFunction(c => { const d = c === "pmp" ? { mock: window.HALCYON_MOCK } : (window.HALCYON_DATA || {})[c]; return !!(d && d.mock && d.mock.length) }, course);
   return page.evaluate(c => { const d = c === "pmp" ? { mock: window.HALCYON_MOCK } : window.HALCYON_DATA[c]; const out = [];
     d.mock.forEach(p => p.questions.forEach((q, i) => out.push({ id: p.part.slice(0, 3) + i, part: p.part, form: p.form != null ? +p.form : +((/^M(\d+):/.exec(p.part) || [])[1] || 1), a: q.a, n: q.opts.length, task: q.task, domain: q.domain, scored: q.scored !== false }))); return out }, course);

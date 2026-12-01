@@ -84,7 +84,8 @@ function audioGuard(el){if(!el||el.__aud)return el;el.__aud=true;const P=HTMLMed
   // a play() that the failed remote load rejected is retried once on this site's copy, so callers see one promise that plays
   el.play=function(){return P.play.call(el).catch(err=>{if(el.__fb&&el.__fb===el.src){el.__fb=null;return P.play.call(el)}throw err})};
   return el}
-function audLoad(){AUD.at=Date.now();return fetch("audio-manifest.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.files&&typeof j.files==="object")AUD.map=j.files}).catch(()=>{})}
+// a saved copy from the worker (the network gave nothing in 1.5 s, x-halcyon-cache) counts as old: audFresh fetches it again before a page plays
+function audLoad(){AUD.at=Date.now();return fetch("audio-manifest.json",{cache:"no-cache"}).then(r=>{if(r.headers.get("x-halcyon-cache"))AUD.at=0;return r.ok?r.json():null}).then(j=>{if(j&&j.files&&typeof j.files==="object")AUD.map=j.files}).catch(()=>{})}
 const audWait=(p,ms)=>Promise.race([p,new Promise(ok=>setTimeout(ok,ms))]);
 // boot waits at most 1 s for the manifest (until it lands, mp3s play from this site); remote-only waits up to 10 s, since there's nothing else to play
 AUD.ready=!AUDIO_BASE?Promise.resolve():audWait(audLoad(),AUDIO_REMOTE_ONLY?10000:1000);
@@ -403,7 +404,7 @@ function fullRender(){
     h+=`<div class="kicker">Chapter ${CH.num} · Labs · optional</div><h1>Hands-on labs</h1><p class="labsintro">Practice with real tools and real data. It's optional: nothing here locks the story or counts toward your score. Get it right, or miss three times, and you'll see the worked answer.</p>${labsOf(CH).map(l=>`<section class="lab" id="lab-${esc(l.id)}"></section>`).join("")}<div class="bar"><button class="btn" id="fnext" type="button">Continue</button></div>`;
   }else if(cur.k==="quiz"){
     const q=CH.quiz,ans=S.quiz,cseen=new Set();
-    h+=`<div class="kicker">Chapter ${CH.num} · Exam-style quiz</div><h2>${q.length} questions</h2><p class="prog">Answer them all, then check. Written like the real exam.</p><form id="quizform" novalidate>${q.map((x,qi)=>{const ord=order("q"+CH.num+"_"+qi,x.opts.length);return `${passageBefore(CH.passages,x,q[qi-1])}${caseBefore(CH.cases,x,cseen)}${figHTML(x.fig)}<fieldset class="qitem"><legend><span class="qn">${qi+1}.</span> ${x.q}</legend>${ord.map((oi,pos)=>{const chosen=ans&&ans.v[qi]===oi;const right=ans&&oi===x.a;return `<label class="qopt ${ans?(right?"qright":chosen?"qwrong":""):""}"><input type="radio" name="q${qi}" value="${oi}" ${ans?"disabled":""} ${chosen?"checked":""}><span class="k">${"ABCDE"[pos]}</span> ${optHTML(x.opts[oi])}</label>`}).join("")}${ans?`<p class="qwhy"><b>${ans.v[qi]===x.a?"Correct.":"Not quite."}</b> ${x.why} <span class="tag">${x.task} ${TASKNAMES[x.task]||""}</span></p>`:""}</fieldset>`}).join("")}${ans?"":`<div id="qerr"></div><button class="btn" type="submit">Check my answers</button>`}</form>${ans?`<div class="callout" id="qscore" tabindex="-1"><b>Quiz score: ${ans.right} of ${q.length}</b> (${Math.round(ans.right/q.length*100)} percent).</div><div class="bar"><button class="btn" id="fnext" type="button">Finish the chapter</button><button class="btn ghost" id="qretry" type="button">Retake the quiz</button></div>`:""}`;
+    h+=`<div class="kicker">Chapter ${CH.num} · Exam-style quiz</div><h2>${q.length} questions</h2><p class="prog">Answer them all, then check. Written like the real exam.</p><form id="quizform" novalidate>${q.map((x,qi)=>{const ord=order("q"+CH.num+"_"+qi,x.opts.length);return `${passageBefore(CH.passages,x,q[qi-1])}${caseBefore(CH.cases,x,cseen)}${figHTML(x.fig)}<fieldset class="qitem"><legend><span class="qn">${qi+1}.</span> ${x.q}</legend>${ord.map((oi,pos)=>{const chosen=ans&&ans.v[qi]===oi;const right=ans&&oi===x.a;return `<label class="qopt ${ans?(right?"qright":chosen?"qwrong":""):""}"><input type="radio" name="q${qi}" value="${oi}" ${ans?"disabled":""} ${chosen?"checked":""}><span class="k">${"ABCDE"[pos]}</span> ${optHTML(x.opts[oi])}</label>`}).join("")}${ans?`<p class="qwhy"><b>${ans.v[qi]===x.a?"Correct.":"Not quite."}</b> ${x.why} <span class="tag">${x.task} ${TASKNAMES[x.task]||""}</span></p>`:""}</fieldset>`}).join("")}${ans?"":`<div class="qbar" id="qbar"><span class="qbcount" id="qbcount"></span><button type="button" class="btn small" id="qbgo"></button></div><div id="qerr"></div><button class="btn" type="submit">Check my answers</button>`}</form>${ans?`<div class="callout" id="qscore" tabindex="-1"><b>Quiz score: ${ans.right} of ${q.length}</b> (${Math.round(ans.right/q.length*100)} percent).</div><div class="bar"><button class="btn" id="fnext" type="button">Finish the chapter</button><button class="btn ghost" id="qretry" type="button">Retake the quiz</button></div>`:""}`;
   }else{
     const n=CH.scenes.length,nxt=chapters().find(c=>c.num===CH.num+1);
     const dr=(CH.drills||[]).length,drOk=Object.values(S.drills||{}).reduce((a,x)=>a+(x.ok.every(Boolean)?1:0),0);
@@ -425,6 +426,7 @@ function fullRender(){
     const check=v=>{S.quiz={v,right:v.filter((x,qi)=>x===q[qi].a).length};v.forEach((x,qi)=>{const d=q[qi].domain;S.dom[d][1]+=3;if(x===q[qi].a)S.dom[d][0]+=3});save();render();quizScoreShow()};
     const pick=()=>q.map((_,qi)=>{const c=f.querySelector(`input[name=q${qi}]:checked`);return c?+c.value:-1});
     if(f){f.onsubmit=ev=>{ev.preventDefault();const v=pick(),blank=v.map((x,qi)=>x<0?qi:-1).filter(x=>x>=0);if(blank.length)return quizBlank(f,blank,()=>check(pick()));check(v)};
+      qbarSync(f,q.length);f.addEventListener("change",()=>qbarSync(f,q.length));
       f.addEventListener("change",e=>{const it=e.target.closest&&e.target.closest(".qitem.qblank");if(!it)return;it.classList.remove("qblank");const n=it.querySelector(".qblanknote");if(n)n.remove();if(!f.querySelector(".qitem.qblank"))$("qerr").innerHTML=""})}
     const r=$("qretry");if(r)r.onclick=()=>{S.quiz.v.forEach((x,qi)=>{const d=q[qi].domain;S.dom[d][1]-=3;if(x===q[qi].a)S.dom[d][0]-=3});S.quiz=null;save();render();turnTo()}}
   const nc=$("nextch");if(nc){const nxt=chapters().find(c=>c.num===CH.num+1);nc.onclick=()=>openChapter("full",nxt.num)}
@@ -432,6 +434,12 @@ function fullRender(){
   const rp=$("replay");if(rp)rp.onclick=()=>{if(confirm(`Replay chapter ${CH.num} from the start? This clears its decisions, drills, and quiz. Labs you finished stay finished.`)){const lb=S.labs,da=S.doneAt,rd=(S.rd||0)+1;S=freshFull();if(lb)S.labs=lb;if(da)S.doneAt=da;S.rd=rd;save();render();top()}}; // a replay keeps the completion date (the certificate reads it) and counts as a redo (rd)
 }
 
+/* the phone quiz bar (UX step 4): on a phone (860px and under, CSS) a bar stuck above the dock says how many are answered and jumps to the
+   first one that isn't; with all of them answered it's the Check button. Wide screens have the answered grid in the side panel (#ctx). */
+function qbarSync(f,n){const c=$("qbcount"),b=$("qbgo");if(!f||!c||!b)return;const its=[...f.querySelectorAll("fieldset.qitem")],miss=its.findIndex(it=>!it.querySelector("input:checked")),got=its.filter(it=>it.querySelector("input:checked")).length;
+  c.innerHTML=`<b>${got} of ${n}</b> answered`;
+  if(miss<0){b.textContent="Check my answers";b.onclick=()=>f.requestSubmit();return}
+  b.textContent=`Go to question ${miss+1}`;b.onclick=()=>{const it=its[miss];scrMine(700);it.scrollIntoView({block:"center",behavior:"smooth"});const r=it.querySelector("input:not(:disabled)");if(r)r.focus({preventScroll:true})}}
 /* ===== Story so far (approved 2026-10-12): "Previously on", "Where am I?", and orientation notes =====
    For readers who lose the thread, mostly at the start of a book or after time away. The words come from a course's recaps file
    (PMP: full/v2/recaps.js, one of the v2 files in full/v2/preview.js, which sets window.HALCYON_RECAPS; see its header for the shape).
@@ -602,11 +610,26 @@ function labMention(c){const n=labsOf(c).length;if(!n)return "";const L=`${n} la
    already the scored count, but CPHIMS rows saved before 2026-10-12 counted all 115 items, pretest included; they stay as saved, and
    mastery() leaves out the byTask of any row with no pre whose total is above its form's scored count. */
 let MS=null,mockTimer=null,MOCK_FORM=1;
+/* the practice exam bank on demand (UX step 4, 2026-11-30). PMP's bank (mock/, about 330 KB, six parts pushed to window.HALCYON_MOCK) used to
+   load with the page; courses.js mockFiles now names it, and it loads only when something needs the questions: the practice exam (openMock,
+   with a short "Loading the practice exam" page) or a practice set. Until then mockForms() reads the course's mockForms list and hasMock()
+   is true, so the Library, labels, badges and readiness come out exactly as with the bank in (none of them reads a question; PMP has no
+   unscored items). tests/ux_step4.spec.mjs holds the list to the bank. The worker keeps the files, so it opens offline too. */
+function mockIn(c){c=c||COURSE;return !(c&&c.mockFiles)||!!c._mock}
+function mockLoad(c){c=c||COURSE;if(mockIn(c))return Promise.resolve(true);
+  return c._mockP||(c._mockP=loadScripts(c.mockFiles.map(x=>c.root+x)).then(r=>{c._mockP=null;if(r.every(Boolean)){c._mock=true;if(COURSE===c)buildOrders();return true}
+    // a part didn't come (offline, never saved): all of it goes again next time, in file order, because the option shuffle follows the order the parts arrive
+    window.HALCYON_MOCK=undefined;c.mockFiles.forEach(x=>{const el=document.querySelector(`script[data-c="${c.root+x}"]`);if(el)el.remove()});return false}))}
+function mockWait(then){const c=COURSE;$("mockcard").hidden=true;$("railgame").hidden=true;
+  $("page").innerHTML=`<div class="kicker">Practice Exam</div><h1>${esc(c.mockTitle||"Practice exam")}</h1><p class="mockwait" role="status"><span class="spin" aria-hidden="true"></span>Loading the practice exam</p>`;
+  setTimeout(navSync,0);mockLoad(c).then(ok=>{if(COURSE!==c||TRACK!=="mock")return;if(ok)return then();
+    $("page").innerHTML=`<div class="kicker">Practice Exam</div><h1>${esc(c.mockTitle||"Practice exam")}</h1><div class="story"><p>The practice exam didn't load. Check your signal and try again.</p></div><div class="bar"><button class="btn" id="mockretry" type="button">Try again</button><button class="btn ghost" id="mockhome" type="button">Back to the course</button></div>`;
+    $("mockretry").onclick=()=>mockWait(then);$("mockhome").onclick=()=>{TRACK=null;renderHome();renderRail();top()}})}
 const MOCK_WEAK=70; // results: an area below this percent gets a reread pointer
 function MOCK_LIMIT(){const fm=COURSE.formMinutes;return ((fm&&fm[MOCK_FORM])||COURSE.mockMinutes||240)*60} // formMinutes:{form:minutes} gives each form its own clock (AFOQT subtests run 5 to 35 minutes, 2026-11-07)
 function partForm(p){if(p&&p.form!=null&&Number.isInteger(+p.form)&&+p.form>=1)return +p.form;const m=/^M(\d+):/.exec((p&&p.part)||"");return m&&+m[1]>=1?+m[1]:1}
 function mockQuestions(f){const all=[],cases=[];(DATA().mock||[]).forEach(p=>{if(!p||!p.questions)return;const pf=partForm(p);if(f!=null&&pf!==f)return;(p.cases||[]).forEach(c=>cases.push({...c,form:pf}));p.questions.forEach((q,i)=>all.push({...q,id:p.part.slice(0,3)+i,form:pf}))});all.forEach(q=>{if(q.case)q.cases=cases.filter(c=>c.form===q.form)});return all}
-function mockForms(){const m=new Map();(DATA().mock||[]).forEach(p=>{if(!p||!p.questions||!p.questions.length)return;const f=partForm(p);if(!m.has(f))m.set(f,{f,label:p.formName||(/^M\d+:\s*(.+)$/.exec(p.part||"")||[])[1]||`Practice exam ${f}`})});return [...m.values()].sort((a,b)=>a.f-b.f)}
+function mockForms(){if(!mockIn())return (COURSE.mockForms||[]).map(([f,label])=>({f,label}));const m=new Map();(DATA().mock||[]).forEach(p=>{if(!p||!p.questions||!p.questions.length)return;const f=partForm(p);if(!m.has(f))m.set(f,{f,label:p.formName||(/^M\d+:\s*(.+)$/.exec(p.part||"")||[])[1]||`Practice exam ${f}`})});return [...m.values()].sort((a,b)=>a.f-b.f)}
 function formLabel(f){const x=mockForms().find(x=>x.f===f);return x?x.label:`Practice exam ${f}`}
 function multiForm(){return mockForms().length>1}
 function mockKey(f){f=f||MOCK_FORM||1;return COURSE.base+(f===1?900:910+2*(f-2))}
@@ -615,7 +638,7 @@ function mockHist(f){const H=store.get("c"+mockHistKey(f),null);return H&&Array.
 function mockHistAll(withUns){const fs=[1,...mockForms().map(x=>x.f).filter(f=>f!==1)];const out=[];fs.forEach(f=>mockHist(f).forEach(a=>{if(a.unscored&&!withUns)return;out.push({...a,f:a.f||f})}));return out.sort((a,b)=>String(a.at).localeCompare(String(b.at)))}
 const scoredQ=q=>q.scored!==false;
 const MODE_NAME={exam:"Exam mode",practice:"Practice mode",handbook:"Handbook mode"};
-function hasMock(){return mockQuestions().length>0} // a course whose bank is still being written offers no mock anywhere: no card button, no chapter end button, no plan line, no readiness card
+function hasMock(){return !mockIn()||mockQuestions().length>0} // a course whose bank is still being written offers no mock anywhere: no card button, no chapter end button, no plan line, no readiness card
 const MOCK_SOON="Coming soon. The practice exam for this course is still being written.";
 function freshMock(mode){const qs=mockQuestions(MOCK_FORM).filter(q=>mode!=="handbook"||scoredQ(q));const seed=Date.now()%100000;
   const B=[],at={};qs.forEach(q=>{if(!q.case)return B.push([q]);if(!at[q.case])B.push(at[q.case]=[]);at[q.case].push(q)});B.forEach(b=>b.sort((x,y)=>(x.cq||0)-(y.cq||0))); // a bank with no cases: one block per item, the same order as before
@@ -634,7 +657,7 @@ function mockCase(q,qs){const cs=mockCaseOf(q);if(!cs)return "";const L=qs.filte
 function mockBreaks(byId){const o=MS.order,cs=k=>(byId[o[k]]||{}).case;return (COURSE.mockBreaks||[]).map(b=>{while(b>0&&b<o.length&&cs(b)&&cs(b)===cs(b-1))b++;return b})}
 function persistMock(){if(MOCK_FORM===SIT_F&&MS&&MS.sitting)return sitPersist();const f=MOCK_FORM||1,k=mockKey(f);if(MS&&MS.order&&!MS.submitted)store.set("lastplace."+COURSE.id,{t:"mock",f});store.set("c"+k,MS);store.set("cur",COURSE.base+900);if(SYNC){const copy=JSON.parse(JSON.stringify(MS));clearTimeout(syncTimer);syncTimer=setTimeout(()=>{delete SPEND[k];SYNC(k,copy)},600);SPEND[k]=[k,copy]}}
 // f: the form to open. Left out with two or more forms, it opens the picker; with one form, that form.
-function openMock(f,n){clearInterval(mockTimer);TRACK="mock";if(f===SIT_F)SIT_N=Math.max(0,Math.min(n|0,SITS().length-1));const forms=mockForms();
+function openMock(f,n){clearInterval(mockTimer);TRACK="mock";if(!mockIn()){MOCK_FORM=f===undefined?null:f;MS=null;mockWait(()=>openMock(f,n));top();return} /* MOCK_FORM now, so the address the page writes while it loads is the one asked for */if(f===SIT_F)SIT_N=Math.max(0,Math.min(n|0,SITS().length-1));const forms=mockForms();
   if(!(f===SIT_F&&SIT())&&!forms.some(x=>x.f===f))f=forms.length>1?null:(forms[0]?forms[0].f:1);if(hasMock()){libTouch(f==null?{t:"mock"}:f===SIT_F?{t:"mock",f,s:SIT_N}:{t:"mock",f});store.set("track","mock")}MOCK_FORM=f;MS=f==null?null:f===SIT_F?loadSit():loadMock(f);render();top()}
 function fmtTime(s){s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return `${h}:${String(m).padStart(2,"0")}:${String(x).padStart(2,"0")}`}
 function mockTick(){clearInterval(mockTimer);if(!MS||MS.submitted||MS.mode==="practice")return;mockTimer=setInterval(()=>{if(document.hidden||MS.onBreak!==null)return;MS.elapsed++;const t=$("mocktime");if(t)t.textContent=fmtTime(MOCK_LIMIT()-MS.elapsed);if(MS.elapsed%15===0)persistMock();if(MS.elapsed>=MOCK_LIMIT()){mockSubmit()}},1000)}
@@ -644,7 +667,7 @@ function mockPicker(forms){
    <div class="grid2">${forms.map(x=>{const st=loadMock(x.f),inprog=!!(st&&!st.submitted),last=mockHist(x.f).slice(-1)[0];
      return `<div class="card mockform" data-formcard="${x.f}"><h3>${esc(x.label)}</h3><p>${inprog?"In progress. ":""}${last?lastLine(last):"You haven't taken this one yet."}</p><button class="btn" type="button" data-form="${x.f}">${inprog?"Continue":"Open"} ${esc(x.label)}</button></div>`}).join("")}${sitCards()}${wrCardHTML()}</div>`;
   $("page").querySelectorAll("[data-form]").forEach(b=>b.onclick=()=>openMock(+b.dataset.form));$("page").querySelectorAll("[data-sit]").forEach(b=>b.onclick=()=>openMock(SIT_F,+b.dataset.sit));if($("wropen"))$("wropen").onclick=()=>openWriting(null)}
-function mockRender(){
+function mockRender(){if(!mockIn())return mockWait(render);
   const forms=mockForms(),multi=forms.length>1;
   if(!forms.length){$("page").innerHTML=`<div class="kicker">Practice Exam</div><h1>${esc(COURSE.mockTitle||"Practice exam")}</h1><div class="story"><p>${MOCK_SOON}</p></div><div class="bar"><button class="btn ghost" id="mockhome" type="button">Back to the course</button></div>`;$("mockhome").onclick=()=>{TRACK=null;renderHome();renderRail();top()};return}
   if(MOCK_FORM===SIT_F&&SIT())return sitRender(); // the full sitting (courses with mockSitting)
@@ -1296,7 +1319,8 @@ function bmNotesWire(){const body=$("bmbody");if(!body)return;bmNotesSync();cons
     $("bmundo").onclick=()=>{const u=BMN.undo;BMN.undo=null;bmRestore(u);body.innerHTML=bmListHTML();bmNotesWire();status.textContent="Bookmark restored.";const li=u&&[...body.querySelectorAll(".bmitem")].find(x=>x.dataset.id===u.b.id&&x.dataset.co===u.co);if(li)li.querySelector("[data-bm=jump]").focus()};$("bmundo").focus()})}
 let PR=null;
 function practicePool(t){const pool=[];TRACKS.full.list().forEach(c=>c.quiz.forEach((q,i)=>pool.push({...q,src:`Chapter ${c.num} quiz`,pid:`f${c.num}q${i}`,cases:c.cases,passages:c.passages})));mockQuestions().forEach(q=>pool.push({...q,src:"Practice exam bank",pid:"m"+q.id}));return t==="mixed"?pool:pool.filter(q=>q.task===t)}
-function startPractice(t){const pool=practicePool(t);if(!pool.length)return;const seed=Date.now()%9973;const pick=window.HalcyonOrder.perm("pr"+t+seed,pool.length).slice(0,10).map(i=>pool[i]);PR={task:t,qs:pick,v:null};TRACK="practice";renderPractice();top()}
+function startPractice(t,tried){if(!mockIn()&&!tried){mockLoad().then(()=>startPractice(t,true));return} // the bank is half the pool; a set still starts from the chapter quizzes if it can't load
+  const pool=practicePool(t);if(!pool.length)return;const seed=Date.now()%9973;const pick=window.HalcyonOrder.perm("pr"+t+seed,pool.length).slice(0,10).map(i=>pool[i]);PR={task:t,qs:pick,v:null};TRACK="practice";renderPractice();top()}
 function renderPractice(){setTimeout(navSync,0);
   $("railgame").hidden=true;$("mockcard").hidden=true;const {task,qs,v}=PR;
   $("page").innerHTML=`<div class="kicker">Practice set</div><h1>${task==="mixed"?"Mixed practice":`${task} ${TASKNAMES[task]}`}</h1><p class="prog">${qs.length} questions from the chapter quizzes and the practice exam bank. Results feed your progress map.</p>
@@ -1519,6 +1543,10 @@ function meBook(c,cur){const HB=window.HalcyonBadges,rec=bdgGet(c),got=(rec&&rec
 /* main cast for the picture picker: people met in chapter 1 who have a portrait, at most 6 a book */
 function meCast(c){const d=c.id==="pmp"?window.HALCYON_CAST:((window.HALCYON_DATA||{})[c.id]||{}).cast,seen=new Set();
   return (Array.isArray(d)?d:[]).filter(x=>x&&x.firstChapter===1&&/^[a-z][a-z0-9_-]{0,39}$/.test(x.id)&&!seen.has(x.id)&&seen.add(x.id)&&withCourse(c,()=>!!imgOf("cast/"+x.id))).slice(0,6)}
+/* the ID card's badge number: the book and the account's opaque id (acct, from /api/auth), the same on every load and every device.
+   It used to come from the badges record's start date, which doesn't exist until the first badge check has run and can move when
+   another device's copy merges in, so the number changed between loads (UX step 4 fix). No account (localhost): one fixed number per book. */
+function meNoSeed(){const m=meMark();return (m&&m.acct)||TAB_ACCT||"halcyon"}
 function meHash(s){let h=2166136261;for(const ch of String(s))h=Math.imul(h^ch.codePointAt(0),16777619)>>>0;return h}
 function meInitials(n){return String(n||"").split(/\s+/).filter(Boolean).map(w=>[...w][0]).slice(0,2).join("").toUpperCase()}
 function mePhoto(av,name){let img="";if(av&&av.kind==="cast"){const c=courseById(av.course);if(c&&/^[a-z][a-z0-9_-]{0,39}$/.test(av.id))img=withCourse(c,()=>imgTag("cast/"+av.id,'alt="" class="idimg"',"this.remove()"))}
@@ -1532,7 +1560,7 @@ const ME_LOGO={
   gh300:'<svg class="idlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.2 6.8 6.8 2.7-6.8 2.7L12 21.5l-2.2-6.8L3 12l6.8-2.7z" fill="currentColor" stroke="none"/></svg>'};
 /* the ID card itself. Drawn in HTML so the name is real text; sized in container units (cqw), so the same card works as the header, at
    390 and 1280, and as a picker thumbnail. Each card keeps its own colors in dark mode too (it's an object, like the badge art). */
-function meCardHTML(b,name,av,thumb){const c=b.c,id=c.id,nm=name?esc(name):`<span class="idblank">Your name</span>`,ph=mePhoto(av,name),no=meHash(id+"|"+(b.since||"halcyon"));
+function meCardHTML(b,name,av,thumb){const c=b.c,id=c.id,nm=name?esc(name):`<span class="idblank">Your name</span>`,ph=mePhoto(av,name),no=meHash(id+"|"+meNoSeed());
   const slots=(n,on,cls)=>`<span class="${cls}" aria-hidden="true">${Array.from({length:Math.max(0,n)},(_,i)=>`<i${i<on?' class="on"':""}></i>`).join("")}</span>`;
   const chGot=b.items.filter(it=>it.rule&&it.rule.type==="chapter"&&b.got[it.id]).length,t=c.full_title||c.title,card=(b.def&&b.def.idCard)||{};
   let inner="";
@@ -2494,7 +2522,7 @@ function resetChapter(n){if(!confirm(`Reset chapter ${n}? Your progress in this 
 function renderRail(){
   const rg=$("railgame");if(!TRACK||["mock","dash","practice","cast","fguide","review","writing","book","library","about","guide","upcoming","logprint","notes"].includes(TRACK)){rg.hidden=true}else rg.hidden=false;
   $("trackname").textContent=TRACK?TRACKS[TRACK].name:"";
-  if(TRACK==="mock"){if(!hasMock()){$("mockcard").hidden=true;return}$("mockcard").hidden=false;$("mockcard").innerHTML=MOCK_FORM===SIT_F&&SIT()?sitRail():MS&&!MS.submitted&&MS.order?`<h3>Practice exam</h3><p class="big" id="mocktime">${MS.mode!=="practice"?fmtTime(MOCK_LIMIT()-MS.elapsed):"Practice"}</p><p class="prog">${Object.keys(MS.ans).length} of ${MS.order.length} answered</p>`:`<h3>Practice exam</h3><p class="prog">${MOCK_FORM==null?"Pick a practice exam.":"Pick a mode to start."}</p>`;return}
+  if(TRACK==="mock"){if(!hasMock()||!mockIn()){$("mockcard").hidden=true;return}$("mockcard").hidden=false;$("mockcard").innerHTML=MOCK_FORM===SIT_F&&SIT()?sitRail():MS&&!MS.submitted&&MS.order?`<h3>Practice exam</h3><p class="big" id="mocktime">${MS.mode!=="practice"?fmtTime(MOCK_LIMIT()-MS.elapsed):"Practice"}</p><p class="prog">${Object.keys(MS.ans).length} of ${MS.order.length} answered</p>`:`<h3>Practice exam</h3><p class="prog">${MOCK_FORM==null?"Pick a practice exam.":"Pick a mode to start."}</p>`;return}
   $("mockcard").hidden=true;if(!TRACK)return;
   if($("statetitle"))$("statetitle").textContent=COURSE.stateTitle||"Project state";$("meters").innerHTML=METERS_OF().map(([k,l])=>{const v=S.m[k];const col=v>=60?"var(--good)":v>=45?"var(--muted)":v>=30?"var(--mid)":"var(--bad)";return `<div class="meter"><div class="row"><span>${l}</span><span class="num">${v}</span></div><div class="track" role="img" aria-label="${l} ${v} of 100"><span style="width:${v}%;background:${col}"></span></div></div>`}).join("");
   const n=CH.scenes.length,dn=Object.keys(S.picks).length;
@@ -2639,6 +2667,9 @@ function resumeFrom(cur){const c=courseOfKey(cur||0);if(c.status==="live"&&c.id!
 async function pmpLoad(){window.HALCYON_FULL=[];await loadScripts(["full/v2/preview.js"]);const P=window.HALCYON_V2||{};await loadScripts([...(P.files||[]).map(f=>"full/v2/"+f),"courses/pmp/guide.js","courses/pmp/review.js"]);buildOrders();
   const pc=courseById("pmp");if(pc&&window.HALCYON_RECAPS&&!pc._recaps)pc._recaps=window.HALCYON_RECAPS} // full/v2/recaps.js ("Story so far") is one of the v2 files
 async function boot(){
+  /* a device that has signed in asks the server who's here right away, alongside loading the books, not after them: on a slow or hung
+     connection the 4 second wait below then overlaps the loading instead of following it (UX step 4) */
+  const authAt=Date.now(),authEarly=ONLINE&&meMark()?api("/api/auth?action=me"):null;if(authEarly)authEarly.catch(()=>{});
   /* a device that has never signed in here (no halcyon.signedin mark) asks the server first: when it says signed out, the sign in card shows
      straight away instead of after the course scripts load. A certificate link (#verify) needs the course data, so it takes the long way. */
   let pre=null;if(ONLINE&&!meMark()&&!/^#verify\b/.test(location.hash)){let me,noNet=false;try{me=await api("/api/auth?action=me")}catch(e){noNet=true;me={user:null}}pre={me,noNet};if(!me.user&&!(noNet&&!offNet()))return signedOutView()}
@@ -2666,7 +2697,7 @@ async function boot(){
   await offInit();netWatch();
   if(!ONLINE){$("usercard").hidden=false;$("signout").hidden=true;bootShow();meNav();recapSnap();bdgBoot();if(!(await routeTo(location.hash||store.get("route",""))))resumeFrom(store.get("cur",0));return}
   /* signed out only when the server says so ({user:null} or a 401). No answer, a server error, or a captive portal's web page means offline: a device that has signed in before opens on what it has */
-  const mark=meMark();let me,noNet=false;if(pre&&!mark)({me,noNet}=pre);else try{me=await(mark?Promise.race([api("/api/auth?action=me"),new Promise((_,no)=>setTimeout(()=>no(new Error("slow")),4000))]):api("/api/auth?action=me"))}catch(e){noNet=true;me={user:null}}
+  const mark=meMark();let me,noNet=false;if(pre&&!mark)({me,noNet}=pre);else try{me=await(mark?Promise.race([authEarly||api("/api/auth?action=me"),new Promise((_,no)=>setTimeout(()=>no(new Error("slow")),authEarly?Math.max(0,4000-(Date.now()-authAt)):4000))]):api("/api/auth?action=me"))}catch(e){noNet=true;me={user:null}}
   if(!noNet&&mark&&!me.user&&me.user!==null&&me.status!==401)noNet=true;
   if(noNet&&mark){me={user:mark,offline:true};OFFMODE=true}
   else if(noNet&&!offNet()){document.querySelector(".rail").hidden=true;bootShow();$("page").innerHTML=`<h1>No signal</h1><div class="story"><p>First sign in needs a signal. After that, Halcyon opens without one.</p></div>`;addEventListener("online",()=>location.reload(),{once:true});return}

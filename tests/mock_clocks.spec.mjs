@@ -219,8 +219,8 @@ test("without caseOneOrder each case item keeps its own option order: AFOQT with
   }
   expect(differ).toBeGreaterThan(0);
   // PMP form 1, case m1c1: every item in the case shows its own order
-  await page.goto("/#pmp/home");
-  await page.waitForFunction(() => window.HALCYON_MOCK && window.HALCYON_MOCK.length);
+  await page.goto("/#pmp/mock"); // the bank loads when the practice exam opens (UX step 4)
+  await page.waitForFunction(() => window.HALCYON_MOCK && window.HALCYON_MOCK.length === 6);
   const ids = await page.evaluate(() => { const o = []; window.HALCYON_MOCK.forEach(p => { if ((p.form != null ? +p.form : 1) !== 1) return; p.questions.forEach((q, i) => { if (q.case === "m1c1") o.push([q.cq || 0, p.part.slice(0, 3) + i, q.opts.length]) }) }); return o.sort((a, b) => a[0] - b[0]) });
   expect(ids.length).toBeGreaterThan(1);
   const st = { mode: "exam", form: 1, order: ids.map(x => x[1]), ans: {}, flagged: {}, cur: 0, elapsed: 0, breaksTaken: [], onBreak: null, submitted: false, startedAt: "2026-11-07T10:00:00.000Z" };

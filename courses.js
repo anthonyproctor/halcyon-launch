@@ -29,6 +29,10 @@ window.HALCYON_COURSES=[
    fullName:"Full Course",fullHours:"about 15 to 20 hours",mockTitle:"PMP practice exam",mockMinutes:240,mockBreaks:[60,120],
    mockBlurb:"Weighted like the July 2026 exam: People 33 percent, Process 41 percent, Business Environment 26 percent, about 60 percent agile or hybrid. It has two case studies, each one scenario with five questions, and six questions built on a chart or diagram. Every question is single answer, and all 180 count toward your score. The real exam scores 170 of its 180 and mixes in 10 unscored pretest items you can't pick out. It also has multiple response, matching, and point and click items.",
    mockShort:"180 questions in 240 minutes, weighted like the real exam.",
+   // the bank loads when the practice exam or a practice set opens, not with the page (UX step 4, engine.js mockLoad). mockFiles in this order:
+   // the option shuffle follows it. mockForms is what the engine shows before the bank is in; tests/lazy_mock.spec.mjs checks it against the bank.
+   mockFiles:["mock/people.js","mock/process.js","mock/business.js","mock/form2_people.js","mock/form2_process.js","mock/form2_business.js"],
+   mockForms:[[1,"Practice exam 1"],[2,"Practice exam 2"]],
    // Final assessment and certificate of completion (2026-10-11). final/pmp.js is the 100 question bank, loaded when the assessment opens.
    // The wording below is a proposal waiting on Anthony's OK. Never "PMI approved", "accredited", "ATP", "contact hours", or "PMI accepts".
    // PMI's July 2026 ECO accepts "Self-paced on-demand training courses including an end-of-course assessment" toward the 35 hours,
