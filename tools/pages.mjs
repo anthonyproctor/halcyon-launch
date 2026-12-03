@@ -17,6 +17,14 @@ const MV=CID?CO.mentor:'ruth'; // mentor's voice
 // course.systemVoice (Hearth and Danny's Logbook, 2026-11-30): a speaker in tools/gemini_voices.json that reads the study edition's
 // decision headers, prompts, "Your options." and the options, and the spoken intro (recap and cast list); never the story edition. Unset = the narrator, as before
 const SV=CID&&CO.systemVoice||'narrator';
+// a prop read by its writer (data-who on a doc, email, text or chat: tools/voices.mjs, 2026-12-03) needs that character cast for this
+// course in tools/gemini_voices.json. The renderer's lookup would quietly fall back to default[name] (another book's character) or
+// default.woman, so stop here instead and name who needs casting. PMP's cast lives in default, so default counts for pmp only.
+const VJ=JSON.parse(fs.readFileSync(new URL('./gemini_voices.json',import.meta.url),'utf8'));
+{const ck=CID||'pmp',cast=VJ.courses[ck]||{};
+ const who=[...new Set([...SRC.matchAll(/<prop\b[^>]*?\sdata-who=\\?"([^"\\]+)/g)].map(m=>m[1]))];
+ const miss=who.filter(w=>!cast[w]&&!(ck==='pmp'&&VJ.default[w]));
+ if(miss.length){console.error(`pages.mjs: ${ck} ch${n}: a prop is voiced by ${miss.join(', ')}, with no voice for ${miss.length>1?'them':'that name'} in tools/gemini_voices.json courses.${ck}. Cast ${miss.length>1?'them':'it'} there, or fix the data-who, before building narration. No fallback.`);process.exit(2)}}
 // must match engine.js order(): balanced placement from order.js
 new Function('window',fs.readFileSync('order.js','utf8'))(globalThis.window);
 globalThis.window.HalcyonOrder.build([{key:(track==='ref'?'ref':'full')+C.num+'dec',items:C.scenes.map(sc=>({id:sc.id,n:sc.opts.length,correct:sc.opts.findIndex(o=>o.best)}))}]);
@@ -43,11 +51,14 @@ const SCENE=/^\s*<!--scene-->\s*$/;const mk=()=>{const segs=[];let skip=false;co
 {const {segs,say,pause}=mk();say('narrator',`Chapter ${W[C.num]}. ${C.title}.`);pause(0.8);C.opening.forEach(p=>{say('narrator',p);pause(0.5)});pages.open=segs}
 // lesson (full only)
 // course.lessonVoice (GH-300, 2026-10-22): a lesson written as narration about the mentor reads in that voice; the mentor's own tagged lines keep hers
-if(C.lesson){const LV=CO.lessonVoice||MV;const {segs,say,pause}=mk();say(LV,CID||V2?`${C.lesson.title}.`:`Ruth's whiteboard. ${C.lesson.title}.`);pause(0.6);C.lesson.sections.forEach(s=>{say(LV,s.h+'.');pause(0.3);s.body.forEach(p=>{say(LV,String(p).replace('<!--story-->',''));pause(0.35)});if(s.exam){say(LV,'How the exam asks it. '+s.exam);pause(0.5)}});pages.lesson=segs}
+// 2026-12-03: in a first-person chapter (narrator "as" the hero, this chapter in as_chapters) a lesson's <!--story--> paragraph is the
+// hero telling it ("I told her about Wes"), so it reads in the narrator voice, not the mentor's; the mentor's tagged lines keep hers. A decision's question there ("I've found three copies...") is the hero thinking too: narrator voice, options stay in the system voice
+const NAS=CID&&((VJ.courses[CID]||{}).narrator)||{};const FP=!!NAS.as&&(!NAS.as_chapters||NAS.as_chapters.map(Number).includes(Number(n)));
+if(C.lesson){const LV=CO.lessonVoice||MV;const {segs,say,pause}=mk();say(LV,CID||V2?`${C.lesson.title}.`:`Ruth's whiteboard. ${C.lesson.title}.`);pause(0.6);C.lesson.sections.forEach(s=>{say(LV,s.h+'.');pause(0.3);s.body.forEach(p=>{const st=String(p).startsWith('<!--story-->');say(FP&&st?'narrator':LV,String(p).replace('<!--story-->',''));pause(0.35)});if(s.exam){say(LV,'How the exam asks it. '+s.exam);pause(0.5)}});pages.lesson=segs}
 // scenes and outcomes
 C.scenes.forEach((sc,i)=>{
   {const {segs,say,pause}=mk();say(SV,`Decision ${W[i+1]}. ${sc.title||sc.task}.`);pause(0.5);sc.text(BEST[i],AB,GB).forEach(p=>{say('narrator',p);pause(0.35)});
-   if(sc.q){say(SV,sc.q);pause(0.45)}say(SV,'Your options.');pause(0.25);order(sc.id,sc.opts.length).forEach((j,pos)=>{say(SV,`${'ABCD'[pos]}. ${sc.opts[j].t}`);pause(0.3)});pages['s'+i]=segs}
+   if(sc.q){say(FP?'narrator':SV,sc.q);pause(0.45)}say(SV,'Your options.');pause(0.25);order(sc.id,sc.opts.length).forEach((j,pos)=>{say(SV,`${'ABCD'[pos]}. ${sc.opts[j].t}`);pause(0.3)});pages['s'+i]=segs}
   sc.opts.forEach((o,j)=>{const {segs,say,pause}=mk();say('narrator',o.after);pause(0.5);say(MV,RUTH_LEADS[o.s][i%3]+' '+o.why);
     if(!o.best){const b=sc.opts.find(x=>x.best);pause(0.3);say(MV,'The best answer: '+b.t+' '+b.why)}pages[`o${i}_${j}`]=segs});
 });
@@ -55,7 +66,7 @@ C.scenes.forEach((sc,i)=>{
 {const {segs,say,pause}=mk();C.closing(FINAL,AB,GB).forEach(p=>{say('narrator',p);pause(0.5)});pages.end=segs}
 // alternates: same page as a middling run would see it, when the wording differs
 C.scenes.forEach((sc,i)=>{if(!same(sc.text(BEST[i],AB,GB),sc.text(st,{},{}))){const {segs,say,pause}=mk();say(SV,`Decision ${W[i+1]}. ${sc.title||sc.task}.`);pause(0.5);sc.text(st,{},{}).forEach(p=>{say('narrator',p);pause(0.35)});
-  if(sc.q){say(SV,sc.q);pause(0.45)}say(SV,'Your options.');pause(0.25);order(sc.id,sc.opts.length).forEach((j,pos)=>{say(SV,`${'ABCD'[pos]}. ${sc.opts[j].t}`);pause(0.3)});pages['s'+i+'_alt']=segs}});
+  if(sc.q){say(FP?'narrator':SV,sc.q);pause(0.45)}say(SV,'Your options.');pause(0.25);order(sc.id,sc.opts.length).forEach((j,pos)=>{say(SV,`${'ABCD'[pos]}. ${sc.opts[j].t}`);pause(0.3)});pages['s'+i+'_alt']=segs}});
 if(!same(C.closing(FINAL,AB,GB),C.closing(st,{},{}))){const {segs,say,pause}=mk();C.closing(st,{},{}).forEach(p=>{say('narrator',p);pause(0.5)});pages.end_alt=segs}
 // variants: a decision or closing page can read differently for every reader (picks, flags, score, meters, and flags carried over
 // from earlier chapters as G). The best path and the middling run above cover two readers. Playing the chapter through VARIANT_RUNS
@@ -80,7 +91,7 @@ if(!same(C.closing(FINAL,AB,GB),C.closing(st,{},{}))){const {segs,say,pause}=mk(
  const build=(pid,paras)=>{const {segs,say,pause}=mk();
    if(pid==='end'){paras.forEach(p=>{say('narrator',p);pause(0.5)})}
    else{const i=+pid.slice(1),sc=C.scenes[i];say(SV,`Decision ${W[i+1]}. ${sc.title||sc.task}.`);pause(0.5);paras.forEach(p=>{say('narrator',p);pause(0.35)});
-     if(sc.q){say(SV,sc.q);pause(0.45)}say(SV,'Your options.');pause(0.25);order(sc.id,sc.opts.length).forEach((j,pos)=>{say(SV,`${'ABCD'[pos]}. ${sc.opts[j].t}`);pause(0.3)})}
+     if(sc.q){say(FP?'narrator':SV,sc.q);pause(0.45)}say(SV,'Your options.');pause(0.25);order(sc.id,sc.opts.length).forEach((j,pos)=>{say(SV,`${'ABCD'[pos]}. ${sc.opts[j].t}`);pause(0.3)})}
    return segs};
  let nv=0,nf=0;
  for(const pid in seen){
@@ -92,10 +103,12 @@ if(!same(C.closing(FINAL,AB,GB),C.closing(st,{},{}))){const {segs,say,pause}=mk(
    if(all.length>MAXV)console.error(`${pid}: ${all.length} wordings, narrated as best path, middling run and fixed paragraphs only (${fixed.length} of ${best.length})`)}
  if(nv||nf)console.error(`${nv} variant pages, ${nf} fixed pages`)}
 // whole-episode plan: page ids in order, with the best outcome after each decision
-if(track==='full'){const I=V2?introSegs(n,false,mk):CID?courseIntroSegs(CID,n,false,mk,SV):null;if(I)pages.intro=I}
+// a first-person book's hero reads a first-person recap (tools/intro_v2.mjs, tools/casting.py narrator "as"), in every chapter: ch2's recap of ch1 is in the first person too
+const HERO=CID&&((VJ.courses[CID]||{}).narrator||{}).as||null;
+if(track==='full'){const I=V2?introSegs(n,false,mk):CID?courseIntroSegs(CID,n,false,mk,SV,HERO):null;if(I)pages.intro=I}
 const plan=[...(pages.intro?['intro']:[]),'open',...(C.lesson?['lesson']:[]),...C.scenes.flatMap((sc,i)=>['s'+i,`o${i}_${sc.opts.findIndex(o=>o.best)}`]),'end'];
 if(STORY){ // novel edition: story only, best path, no options, no lesson, no debriefs
-  const {segs,say,pause}=mk();if(track==='full'){const I=V2?introSegs(n,true,mk):CID?courseIntroSegs(CID,n,true,mk):null;if(I){segs.push(...I)}}say('narrator',`Chapter ${W[C.num]}. ${C.title}.`);pause(1);C.opening.forEach(p=>{say('narrator',p);pause(0.5)});pause(1.2);
+  const {segs,say,pause}=mk();if(track==='full'){const I=V2?introSegs(n,true,mk):CID?courseIntroSegs(CID,n,true,mk,'narrator',HERO):null;if(I){segs.push(...I)}}say('narrator',`Chapter ${W[C.num]}. ${C.title}.`);pause(1);C.opening.forEach(p=>{say('narrator',p);pause(0.5)});pause(1.2);
   // Ruth's console page (PMP v2): the story leans on its lines, so the novel edition plays the page alone where the lesson sits, no teaching (2026-10-20)
   // 2026-10-22: a longer beat on each side, and Ruth's lesson.storyBridge first so a listener knows whose words these are and when
   // 2026-10-25: lesson.storyAtClosing ("At 10:40 the mail came.") plays the page in the closing, right before the paragraph that starts

@@ -297,7 +297,11 @@ function propSay(a){const tc=x=>String(x||"").toLowerCase().replace(/\b\w/g,c=>c
   if(a.type==="img"){const t=String(a.alt||a.title||"").trim();return t?t.replace(/[.\s]*$/,"")+".":""} // an image figure speaks its alt text, else its title, never its markup (tools/voices.mjs)
   return ""}
 // the open tag match is quote aware, so an attribute value may hold ">" (a network figure's edges="A>B")
-function propHTML(p){const h=propHTML0(p),m=p.match(/^<prop\s+((?:[^>"]|"[^"]*")*)>/);if(!m)return h;const a={};m[1].replace(/(\w+)="([^"]*)"/g,(_,k,v)=>a[k]=v);const say=propSay(a);return say?h.replace(/^<(div|figure) class="prop/,(m,t)=>`<${t} data-say="${esc(say)}" class="prop`):h}
+// data-who="Walt" on a doc, email, text or chat (2026-12-03): its writer reads the body in the narration (tools/voices.mjs), so the body
+// carries data-who and "Show who's speaking" puts the name on it (qa.js, components.css). The spoken header is the same as before
+function propHTML(p){let h=propHTML0(p);const m=p.match(/^<prop\s+((?:[^>"]|"[^"]*")*)>/);if(!m)return h;const a={};m[1].replace(/(\w+)="([^"]*)"/g,(_,k,v)=>a[k]=v);const say=propSay(a);
+  const W=(m[1].match(/(?:^|\s)data-who="([^"]+)"/)||[])[1];if(W&&/^(doc|email|text|chat)$/.test(a.type)&&a.kind!=="vlog"&&a.kind!=="consolelog")h=h.replace(/ class="(pb|bubble)"/,` class="$1" data-who="${esc(W)}"`);
+  return say?h.replace(/^<(div|figure) class="prop/,(m,t)=>`<${t} data-say="${esc(say)}" class="prop`):h}
 function propHTML0(p){const m=p.match(/^<prop\s+((?:[^>"]|"[^"]*")*)>([\s\S]*)<\/prop>$/);if(!m)return `<p>${p}</p>`;const a={};m[1].replace(/(\w+)="([^"]*)"/g,(_,k,v)=>a[k]=v);const body=m[2];
   if(a.type==="email")return `<div class="prop pemail"><div class="ph"><b>${esc(a.subject||"(no subject)")}</b><span>${esc(a.time||"")}</span></div><div class="pm"><span>From: ${esc(a.from||"")}</span>${a.to?`<span>To: ${esc(a.to)}</span>`:""}</div><div class="pb">${body}</div></div>`;
   if(a.type==="chat")return `<div class="prop pchat"><div class="pav">${esc((a.from||"?")[0])}</div><div><div class="pm"><b>${esc(a.from||"")}</b> <span>${esc(a.time||"")}</span></div><div class="pb">${body}</div></div></div>`;

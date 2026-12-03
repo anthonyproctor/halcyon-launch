@@ -95,10 +95,13 @@ SAY_COURSE = {"pilot": {"35R": "three five right", "35L": "three five left", "17
 if SAY_COURSE.get(course):
     SAY.update(SAY_COURSE[course])
     SAY_RE = re.compile(r"(?<![\w-])(" + "|".join(map(re.escape, sorted(SAY, key=len, reverse=True))) + r")(?![\w-])")
-if V3: TEMPO = A3.tempo_for(course)
+if V3: TEMPO = A3.tempo_for(course, spec.get("num"))  # a first-person chapter: one tempo for narrator and hero
 PG.TEMPO = dict(TEMPO)  # the pace gate judges a stretched speaker on the take Gemini read, not on the planned stretch
 VOICES = json.load(open(os.path.join(HERE, "gemini_voices.json")))
 CMAP, DMAP = VOICES["courses"].get(course, {}), VOICES["default"]
+import casting as CAST  # a first-person book's narrator in its hero's voice (tools/casting.py, "as" on the narrator entry, 2026-12-03)
+if CAST.narrator_as(VOICES, course, spec.get("num")):
+    CMAP = dict(CMAP); CMAP["narrator"] = CAST.resolve(VOICES, course, "narrator", spec.get("num"))  # cast, cast_seg, runs_on, gender_of all read it
 def cast(who):
     c = CMAP.get(who) or DMAP.get(who) or DMAP["woman"]
     return c["voice"], c.get("style", "")
@@ -271,7 +274,7 @@ if V3 and not os.environ.get("GEMINI_PREFETCH") and not os.environ.get("RETIME")
 def page_fp(pid):
     """the page's fingerprint: everything that decides its audio, timings and gate result before the gates run"""
     who = sorted({s["v"] for s in spec["pages"][pid] if "t" in s})
-    v3 = [[A3.params(course), {w: VOICE_DB.get(w) for w in who}]] if V3 else []  # nothing is added with AUDIO_V3 off: fingerprints as before
+    v3 = [[A3.params(course, spec.get("num")), {w: VOICE_DB.get(w) for w in who}]] if V3 else []  # nothing is added with AUDIO_V3 off: fingerprints as before
     return hashlib.sha256(json.dumps([RENDER_VERSION, G.MODEL, course, key, FP_ENV, pid, RAW[pid], [[list(k), _take(k)] for _, k in BASE_KEYS[pid]],
                                       {w: _cfg(w) for w in who}] + v3, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 def _sha(b): return hashlib.sha256(b).hexdigest()
@@ -793,7 +796,7 @@ def voice_lines(built_pages):
             k = emb_key(sp)
             if k not in EMB:
                 a = audio[int(sp["s"] * SR):int(sp["e"] * SR)]; EMB[k] = (VG.embed(a, SR), VG.f0(a, SR))
-            lines.append({"who": sp["v"], "gender": gender_of(sp["v"]), "emb": EMB[k][0], "f0": EMB[k][1], "pid": pid, "i": sp["i"], "src": sp["src"],
+            lines.append({"who": CAST.gate_who(VOICES, course, sp["v"], spec.get("num")), "gender": gender_of(sp["v"]), "emb": EMB[k][0], "f0": EMB[k][1], "pid": pid, "i": sp["i"], "src": sp["src"],
                           "req": (sp["voice"], sp["style"], sp["req"]), "take": take_of(sp), "tone": sp.get("tone")})
     return lines
 built_all = {}; gate_first = None; gate_summary = {}
@@ -946,7 +949,7 @@ if os.environ.get("MERGE") and os.path.exists(f"{outdir}/timings.json"):  # MERG
 json.dump(timings, open(f"{outdir}/timings.json", "w"), separators=(",", ":"))
 os.makedirs(os.path.join(G.CACHE, "reports"), exist_ok=True)
 rp = os.path.join(G.CACHE, "reports", f"{course}-{spec.get('audio', 'audio').replace('/', '_')}-{key}.json")
-json.dump({"course": course, "key": key, "model": G.MODEL, "gate": gate, "pages": report, **({"audio_v3": dict(A3.params(course), voice_db=VOICE_DB)} if V3 else {})},
+json.dump({"course": course, "key": key, "model": G.MODEL, "gate": gate, "pages": report, **({"audio_v3": dict(A3.params(course, spec.get("num")), voice_db=VOICE_DB)} if V3 else {})},
           open(rp, "w"), indent=1, ensure_ascii=False)
 nbad = sum(len(r["bad"]) for r in report.values())
 # whole-chapter episode: page clips in plan order; after each decision, a pause to pick. Joined as 16 bit samples (the same bytes

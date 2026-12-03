@@ -25,6 +25,8 @@ import numpy as np
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import pace_gate as PG
+import casting as CAST
+VOICES = json.load(open(os.path.join(HERE, "gemini_voices.json")))
 
 SR = 16000
 MIN_S = 2.0
@@ -66,6 +68,8 @@ def book_lines(course, chapters, editions, min_s=MIN_S, log=print):
                 mp3 = os.path.join(PG.audio_dir(course), "pages", key, pid + ".mp3")
                 if not os.path.exists(mp3) or not lines: continue
                 a = decode16(mp3); PG.refine_with_array(lines, a, SR)
+                for L in lines:  # a narrator speaking as the hero (tools/casting.py) is the hero's voice by design: one speaker here, not a confusion pair
+                    if L.get("who") == "narrator" and CAST.narrator_as(VOICES, course, ch): L["who"] = CAST.narrator_as(VOICES, course, ch)
                 order[(ch, ed, pid)] = [L["who"] for L in lines]
                 for n, L in enumerate(lines):
                     if L.get("dup") or not L.get("who"): continue

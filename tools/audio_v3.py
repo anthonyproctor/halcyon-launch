@@ -254,9 +254,28 @@ def apply_gain(a, db):
 NARRATOR_TEMPO = 1.11
 PILOT_NARRATOR_TEMPO = 1.12
 TEMPO_BY_COURSE = {"asep": {"narrator": NARRATOR_TEMPO}, "pilot": {"narrator": PILOT_NARRATOR_TEMPO}}
-def tempo_for(course):
-    """{who: tempo} for a book's AUDIO_V3 render; {} (no stretch) for a book not listed"""
-    return dict(TEMPO_BY_COURSE.get(course, {}))
+# First-person chapters (2026-12-03): where the narrator speaks as the hero (gemini_voices.json narrator "as" and "as_chapters",
+# tools/casting.py), narration and the hero's own lines are one person, so both get one stretch, set from the hero voice's own pace.
+# Measured on cached untoned takes (~/.cache/halcyon-gemini-tts, words over voiced span; the same count gives Gacrux 129.2 wpm, and
+# x1.12 = 144.7, the pilot narrator's 144.5): Despina as Jordan 139.5 wpm (333 takes, "Practical, steady, grief kept under control."),
+# x1.05 = 146.5. en-us-sola as Nadia 168.2 wpm (148 takes), x0.89 = 149.7: a slow down, to the same 145 to 150 band.
+# Chapters outside as_chapters keep TEMPO_BY_COURSE exactly.
+HERO_TEMPO_BY_COURSE = {"pilot": 1.00, "asep": 1.00}  # pilot 1.00 (12/03): at 1.05 Jordan narrated at 182 wpm; the pace now comes from her narration as_style
+# asep 1.00 (12/03): slowing Nadia 11% by stretch sounded less natural; her narration pace comes from her as_style instead
+def _hero(course, ch):
+    if ch is None: return None
+    try:
+        import casting
+        V = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gemini_voices.json")))
+        return casting.narrator_as(V, course, ch)
+    except Exception: return None
+def tempo_for(course, ch=None):
+    """{who: tempo} for a book's AUDIO_V3 render; {} (no stretch) for a book not listed. ch: the chapter, for a first-person chapter's
+    one tempo for the narrator and the hero (HERO_TEMPO_BY_COURSE); None or any other chapter gives the book's tempo as before"""
+    t = dict(TEMPO_BY_COURSE.get(course, {}))
+    hero = _hero(course, ch)
+    if hero and course in HERO_TEMPO_BY_COURSE: t["narrator"] = t[hero] = HERO_TEMPO_BY_COURSE[course]
+    return t
 STRETCH_PAD_S = 0.1
 def stretch(a, sr, tempo):
     """time stretch float mono audio by tempo (1.09 = 9% faster) with ffmpeg atempo (WSOLA, pitch kept). Deterministic."""
@@ -281,12 +300,12 @@ OUT_SR = 44100
 OUT_KBPS = 192
 LAYOUT_TAG = "halcyon_layout"
 
-def params(course=None):
+def params(course=None, ch=None):
     """everything above that decides v3 audio for a book, for page fingerprints and reports"""
     return {"v": VERSION, "turn": TURN_S, "para": PARA_S, "list": LIST_S, "title": TITLE_S, "scene": SCENE_S, "para_min": PARA_MIN_S,
             "beat_min": BEAT_MIN_S, "level": LEVEL, "target_lufs": TARGET_LUFS, "cap": CLIP_CAP_DB, "step": GAIN_STEP_DB,
             "hold": GAIN_HOLD_DB, "fade": FADE_S, "snap": SNAP_S,
-            "soft": TONE_SOFT, "loud": TONE_LOUD, "control": sorted(TONE_CONTROL), "tempo": tempo_for(course),
+            "soft": TONE_SOFT, "loud": TONE_LOUD, "control": sorted(TONE_CONTROL), "tempo": tempo_for(course, ch),
             **({"turns": "context", "turn_ctx": TURN_CTX_S, "edge": EDGE_S, "quick": QUICK_WORDS} if TURNS_CONTEXT else {})}  # unset: as before
 
 def layout_of(mp3):
@@ -318,7 +337,8 @@ def rendered_v3(course, key, cache=None):
     r = report_v3(course, key, cache)
     if r is NOT_V3: return None  # rendered the old way: gate it the old way even with AUDIO_V3=1 in the shell
     if r: return r
-    return params(course) if v not in (None, "") else None
+    m = re.match(r"[fr](\d+)", key or "")
+    return params(course, int(m.group(1)) if m else None) if v not in (None, "") else None
 
 def turns_of(v3):
     """True when a chapter's v3 params (rendered_v3) say it was rendered with AUDIO_V3_TURNS=context; a bare True means no"""

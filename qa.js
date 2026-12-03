@@ -36,19 +36,21 @@ function setQA(on){if(on&&!CAN)return;QA.on=!!on;store.set("qa",QA.on);applyMode
 function setWho(on){QA.who=!!on;store.set("showwho",QA.who);applyMode();try{if(window.HalcyonSetting)window.HalcyonSetting("showwho",QA.who)}catch(e){}}
 document.addEventListener("halcyon-settings",()=>{QA.who=!!store.get("showwho",true);applyMode()}); // the account's choice arrived at sign in
 
+const PROPWHO=".prop .pb[data-who], .prop .bubble[data-who]",WHOSEL=".said[data-who], "+PROPWHO; // a voiced prop's body speaks as its writer (tools/voices.mjs data-who, 2026-12-03)
 /* ===== speaker chips: CSS draws the name (::before, attr(data-who)), so no text lands in the page and the narration highlight sees the same words ===== */
 function voiceMap(st){const T=st.timings,V=T&&(T._voices||T.voices);if(!V||typeof V!=="object")return null;return V[st.page]&&typeof V[st.page]==="object"?V[st.page]:V}
 function voiceOf(V,who){if(!V||!who)return "";const v=V[who]??V[who.toLowerCase()];return typeof v==="string"?v:v&&typeof v==="object"&&v.voice?String(v.voice):""}
 function markSpeakers(){const pg=$("page");if(!pg)return;const V=QA.on?voiceMap(ST()):null;
   pg.querySelectorAll(LINESEL).forEach(line=>{let prev=null;line.querySelectorAll(".said[data-who]").forEach(s=>{const who=s.dataset.who;s.classList.toggle("who1",who!==prev);prev=who;
     const v=voiceOf(V,who);if(v)s.dataset.voice=v;else delete s.dataset.voice})});
+  pg.querySelectorAll(PROPWHO).forEach(b=>{const v=voiceOf(V,b.dataset.who);if(v)b.dataset.voice=v;else delete b.dataset.voice}); // a prop its writer reads (engine.js propHTML): the chip sits on its body
   pg.dataset.qav=V?"1":""}
 
 /* ===== where a line is: index among the page's lines, its speaker, its text ===== */
 function lineInfo(el){const pg=$("page");const line=el&&el.closest&&el.closest(LINESEL);if(!line||!pg||!pg.contains(line))return null;
-  const all=[...pg.querySelectorAll(LINESEL)];const said=(el.closest&&el.closest(".said[data-who]"))||line.querySelector(".said[data-who]");
+  const all=[...pg.querySelectorAll(LINESEL)];const said=(el.closest&&el.closest(WHOSEL))||line.querySelector(".said[data-who]");
   return {line:all.indexOf(line),speaker:said?said.dataset.who:"Narrator",voice:said&&said.dataset.voice||"",text:(line.textContent||"").replace(/\s+/g," ").trim().slice(0,300)}}
-function playingLine(){const w=document.querySelector("#page .w.hl");const li=w?lineInfo(w):null;if(li){const s=w.closest(".said[data-who]");li.speaker=s?s.dataset.who:"Narrator";li.voice=s&&s.dataset.voice||""}return li} // the word being read decides the speaker, not the paragraph
+function playingLine(){const w=document.querySelector("#page .w.hl");const li=w?lineInfo(w):null;if(li){const s=w.closest(WHOSEL);li.speaker=s?s.dataset.who:"Narrator";li.voice=s&&s.dataset.voice||""}return li} // the word being read decides the speaker, not the paragraph
 function context(li){const st=ST();li=li||{};
   return {course:st.course||"",book:st.book||"",chapter:st.chapter??null,chTitle:st.chTitle||"",page:[st.key,st.page].filter(Boolean).join(" "),
     line:li.line>=0?li.line:null,speaker:li.speaker||"",voice:li.voice||"",text:li.text||"",

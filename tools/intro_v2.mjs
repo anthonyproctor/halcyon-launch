@@ -37,9 +37,14 @@ export function introSegs(n,story,mk){
     if(fresh.length&&fresh.length<=5){say('narrator',`New in this chapter: ${list(fresh)}.`);pause(0.35)}pause(0.8)}
   return segs.length?segs:null}
 // A course book's intro, hand written in courses/<id>/intros.js (window.HALCYON_INTROS[id][n] = {prev:[], who:[[name,tag]], fresh:[]}).
-export function courseIntroSegs(cid,n,story,mk,v='narrator'){ // v: the voice that reads it (course.systemVoice in the study edition)
+// hero (2026-12-03): the character a first-person book's narrator speaks as (gemini_voices.json narrator "as", tools/casting.py).
+// When the recap is written in the first person ("I'd never flown anything."), the hero reads the whole intro in both editions:
+// it's them telling it. A third-person recap, or no hero, reads in v as before
+const FIRST=/\b(I|I'm|I'd|I've|I'll|me|my|myself)\b/;
+export function courseIntroSegs(cid,n,story,mk,v='narrator',hero=null){ // v: the voice that reads it (course.systemVoice in the study edition)
   const f=`courses/${cid}/intros.js`;if(!fs.existsSync(f))return null;const I=((load(f).HALCYON_INTROS||{})[cid]||{})[n];if(!I)return null;
   const {segs,say,pause}=mk();const prev=(I.prev||[]).filter(Boolean),who=I.who||[],fresh=I.fresh||[];
+  if(hero&&prev.some(p=>FIRST.test(String(p).replace(/<[^>]+>/g,' '))))v=hero;
   if(prev.length){say(v,n===1?'Before you start.':'Previously.');pause(0.6);prev.forEach(p=>{say(v,p);pause(0.4)});pause(0.8)}
   if(who.length||fresh.length){say(v,n===1?'The people you\'ll hear from first.':'Who\'s who in this chapter.');pause(0.5);
     who.forEach(([nm,l])=>{say(v,`${nm}. ${l}`);pause(0.35)});

@@ -735,6 +735,10 @@ summary{min-height:var(--tap);box-sizing:border-box;align-content:center}
 /* QA mode and "Show who's speaking" (qa.js). Colors come from the page tokens in index.html, so light and dark both work. */
 body.qa-who #page .story .said.who1::before{content:attr(data-who);display:inline;font:600 var(--fs-ui)/var(--lh-ui) var(--ui);font-style:normal;letter-spacing:.02em;color:var(--muted);background:none;border:0;border-radius:0;padding:0;margin-right:var(--s-2);vertical-align:baseline;white-space:nowrap;max-width:60vw;overflow:hidden;text-overflow:ellipsis}
 body.qa-on #page .story .said.who1[data-voice]::before{content:attr(data-who) " · " attr(data-voice);color:var(--accent);border-color:var(--accent)}
+/* a prop its writer reads aloud (engine.js propHTML data-who): the name sits on its own line above the body */
+body.qa-who #page .story .prop .pb[data-who]::before,body.qa-who #page .story .prop .bubble[data-who]::before{content:attr(data-who);display:block;font:600 var(--fs-ui)/var(--lh-ui) var(--ui);font-style:normal;letter-spacing:.02em;color:var(--muted);margin-bottom:var(--s-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.qa-who #page .story .prop .bubble[data-who]::before{color:var(--on-bubble);opacity:.8} /* on the blue bubble, muted gray would be unreadable */
+body.qa-on #page .story .prop .pb[data-who][data-voice]::before,body.qa-on #page .story .prop .bubble[data-who][data-voice]::before{content:attr(data-who) " · " attr(data-voice);color:var(--accent)}
 body.qa-on #page .story p,body.qa-on #page .choice{-webkit-touch-callout:none}
 /* the QA bar (2026-10-22): a pill docked top right in a band QA mode keeps clear at the top of the page, never on the player bar or the reading */
 body.qa-on{padding-top:calc(42px + env(safe-area-inset-top,0px))}

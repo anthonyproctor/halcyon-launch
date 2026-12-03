@@ -115,15 +115,17 @@ def _spec_memo(course, ch, story):
 PG.spec_for = _spec_memo  # load_chapter's spec is kept, so the pauses between lines can be read without a second pages.mjs run
 
 _VOICES = {}
-def voice_of(course, who):
-    """the Gemini voice a speaker is cast in (render_pages_gemini.cast): two speakers on one voice get no turn silence"""
+def voice_of(course, who, ch=None):
+    """the Gemini voice a speaker is cast in (render_pages_gemini.cast): two speakers on one voice get no turn silence. ch: the chapter,
+    for a narrator speaking as the hero in some chapters (tools/casting.py)"""
     if "v" not in _VOICES: _VOICES["v"] = json.load(open(os.path.join(HERE, "gemini_voices.json")))
     V = _VOICES["v"]; cid = "pmp" if course in ("pmp", "pmp-v2", "v2") else course
-    c = V["courses"].get(cid, {}).get(who) or V["default"].get(who) or V["default"]["woman"]
+    import casting
+    c = casting.resolve(V, cid, who, ch) or V["default"]["woman"]
     return c["voice"]
 
 MENTORS = ("narrator", "ruth")
-def planned_gaps(course, segs, lines, v3=False):
+def planned_gaps(course, segs, lines, v3=False, ch=None):
     """the silence render_pages_gemini.assemble() puts between each line and the one before it: the page's pause segments, 0.18 s
     on a change of voice (not after a pause), 0.04 s before and 0.08 s after a line of two words or fewer. Sets L["planned_gap"],
     L["turn"] (voice changed) and L["after_pause"]. v3 (a chapter rendered with AUDIO_V3, tools/audio_v3.py): the pauses and the
@@ -134,7 +136,7 @@ def planned_gaps(course, segs, lines, v3=False):
     for i, seg in enumerate(segs):
         if "pause" in seg: sil += A3.laid_pause(segs, i, ctx) if v3 else seg["pause"]; prev_v = None; continue
         if "t" not in seg: continue
-        v = voice_of(course, seg["v"]); g = sil + (0.08 if prev_short else 0.0); turn = prev_v is not None and prev_v != v
+        v = voice_of(course, seg["v"], ch); g = sil + (0.08 if prev_short else 0.0); turn = prev_v is not None and prev_v != v
         if turn: g += A3.turn_s(segs, i, ctx) if v3 else 0.18  # TURN_S unless the chapter was rendered with AUDIO_V3_TURNS=context
         short = seg["v"] not in MENTORS and len(seg["t"].split()) <= 2
         if short: g += 0.04
@@ -182,7 +184,7 @@ def load(course, ch, story=False, want_audio=False):
         for L, f in zip(lines, cache[pid]["f"]): L.update(f)
         for n, L in enumerate(lines): L["n"] = n
         spec = _SPEC.get((course, ch, story))
-        if spec and pid in spec["pages"]: planned_gaps(course, spec["pages"][pid], lines, v3)
+        if spec and pid in spec["pages"]: planned_gaps(course, spec["pages"][pid], lines, v3, ch)
     if dirty:
         os.makedirs(FEAT_DIR, exist_ok=True); tmp = cpath + f".{os.getpid()}.tmp"; json.dump(cache, open(tmp, "w")); os.replace(tmp, cpath)
     return {"key": key, "ch": ch, "story": story, "pages": c["pages"], "skipped": c["skipped"], "audio": audio, "offset": c["offset"], "v3": v3}

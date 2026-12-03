@@ -55,7 +55,7 @@ function specFor(c, n) {
   const tmp = path.join(os.tmpdir(), `cue_check_${process.pid}_${c}_${n}.json`);
   const args = ['tools/pages.mjs', 'full', String(n), tmp, ...(isPmp(c) ? ['--v2'] : ['--course', c])];
   try { execFileSync('node', args, {cwd: ROOT, stdio: 'pipe', env: {...process.env, VARIANT_RUNS: '0'}}); return JSON.parse(fs.readFileSync(tmp, 'utf8')); }
-  catch (e) { return null; } finally { try { fs.unlinkSync(tmp); } catch {} }
+  catch (e) { const why = String(e.stderr || '').trim().split('\n').find(l => l.startsWith('pages.mjs:')); if (why) console.log(why); return null; } finally { try { fs.unlinkSync(tmp); } catch {} }
 }
 
 // the mentor's own tagged lines (a said span with her data-who) are story even on the lesson page; her untagged lesson body and

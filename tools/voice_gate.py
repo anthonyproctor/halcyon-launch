@@ -46,6 +46,8 @@ def char_cfg(course, who):
         try: _cast["v"] = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gemini_voices.json")))
         except Exception: _cast["v"] = {}
     V = _cast["v"]
+    if who and who.startswith("narrator>"):  # a first-person book's narrator in its hero's voice (tools/casting.py): the narrator's bars, the hero's pitch floors
+        import casting; return casting.resolve(V, course or "", who) or {}
     return (V.get("courses", {}).get(course or "", {}).get(who) or V.get("default", {}).get(who) or {}) if who else {}
 
 

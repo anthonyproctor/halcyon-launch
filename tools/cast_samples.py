@@ -49,7 +49,8 @@ def request_text(line):
 
 def casting(course, who):
     V = json.load(open(os.path.join(ROOT, "tools", "gemini_voices.json")))
-    return V["courses"].get(course, {}).get(who) or V["default"].get(who)
+    import casting  # a narrator speaking as the hero samples in the hero's voice (tools/casting.py)
+    return casting.resolve(V, course, who)
 
 
 def spec_hash(voice, style, text):

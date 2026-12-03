@@ -19,12 +19,25 @@ const hhmm=t=>{const h=+t.slice(0,2),m=+t.slice(2);return (h<10?'oh ':'')+NUM[h]
 const ENT={nbsp:' ',amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",'#39':"'",mdash:'—',ndash:'–',hellip:'…',rsquo:'’',lsquo:'‘',rdquo:'”',ldquo:'“',deg:'°'};
 const unent=s=>s.replace(/&(#?\w+);/g,(m,k)=>k in ENT?ENT[k]:/^#\d+$/.test(k)?String.fromCharCode(+k.slice(1)):m); // HTML entities in cards (&nbsp; in METAR/TAF columns) are spacing, never words to send to the voice
 const lines=b=>b.split(/(?:<br\s*\/?>\s*)+/).map(x=>unent(x.replace(/<[^>]+>/g,' ')).replace(/\s+/g,' ').trim()).filter(Boolean).map(x=>/[.!?:"”']$/.test(x)?x:x+'.').join(' ');
-const said=(who,t)=>`<span class="said" data-who="${who}">${t}</span>`;
+const said=(who,t,tone)=>`<span class="said" data-who="${who}"${tone?` data-tone="${tone}"`:''}>${t}</span>`;
+// a voiced prop's delivery when it carries no data-tone of its own (2026-12-03): a document or email read aloud by the one who wrote it,
+// a text or chat said the way its sender would say it. Short, and no volume words (audio_v3 tone_db), so the level stays the character's.
+// A toned line swaps the character's delivery words for these (render_pages_gemini tone_style), so a prop that should keep a
+// character's manner (Walt's dry care) carries its own data-tone
+const PROP_TONE={doc:'Reading their own words aloud, measured, unhurried.',email:'Reading their own email aloud, plain, unhurried.',text:'Saying their own text out loud, natural, conversational.',chat:'Saying their own message out loud, natural, conversational.'};
+const APOS={DONT:"don't",CANT:"can't",WONT:"won't",ISNT:"isn't",ARENT:"aren't",WASNT:"wasn't",WERENT:"weren't",DOESNT:"doesn't",DIDNT:"didn't",HAVENT:"haven't",HASNT:"hasn't",HADNT:"hadn't",COULDNT:"couldn't",WOULDNT:"wouldn't",SHOULDNT:"shouldn't",IM:"I'm",IVE:"I've",YOURE:"you're",THEYRE:"they're",THATS:"that's",WHATS:"what's"};
+// a body that is mostly capitals (at least 12 letters, 80% of them upper case); a normal message is returned as is
+const capsSpeech=h=>{const tx=h.replace(/<[^>]+>/g,' ').replace(/&\w+;/g,' '),L=(tx.match(/[A-Za-z]/g)||[]).length,U=(tx.match(/[A-Z]/g)||[]).length;if(L<12||U/L<0.8)return h;
+  return h.split(/(<[^>]+>)/).map(x=>x.startsWith('<')?x:uncaps(x.replace(/\b[A-Z]+\b/g,w=>APOS[w]||w)).replace(/\bi\b/g,'I').replace(/\bI'm\b/gi,"I'm")).join('')
+    .replace(/(^|[.!?]\s+|<br\s*\/?>\s*)([a-z])/g,(m,p,c)=>p+c.toUpperCase())};
 const qa=t=>!/(^|<br\s*\/?>\s*|>\s*)Q\. /.test(t)?t:t.replace(/(^|<br\s*\/?>\s*|>\s*)Q\. /g,'$1Question. ').replace(/(^|<br\s*\/?>\s*|>\s*)A\. (?=<span|[A-Z"“])/g,'$1Answer. ');
-function propSpeech(html){return qa(html).replace(/<prop\s+([^>]*)>([\s\S]*?)<\/prop>/g,(_,attrs,body)=>{const a={};attrs.replace(/(\w+)="([^"]*)"/g,(m,k,v)=>a[k]=v);
+function propSpeech(html){return qa(html).replace(/<prop\s+([^>]*)>([\s\S]*?)<\/prop>/g,(_,attrs,body)=>{const a={};attrs.replace(/([\w-]+)="([^"]*)"/g,(m,k,v)=>a[k]=v);const W=a['data-who']||a.by,WT=a['data-tone']?unent(a['data-tone']).trim():'';
   // say="...": what a listener hears instead of the prop's text (a nav log, METAR, code, a table); the screen still shows the prop.
   // by="Who" voices it as that speaker. Write quotes inside it as &quot; (2026-10-22)
-  if(a.say!==undefined){const t=unent(a.say).trim();return a.by?said(a.by,t):t}
+  // data-who (2026-12-03) is the same name as by, one mechanism (W above): on a say prop the writer voices the whole say text, which
+  // usually opens with its own header, so there is nothing to split off. by alone reads exactly as it always did (no cue); data-who
+  // adds the type's delivery cue or the prop's data-tone
+  if(a.say!==undefined){const t=unent(a.say).trim();return !W||!t?t:a['data-who']?said(W,t,WT||PROP_TONE[a.type]):said(W,t)}
   // an image figure (engine.js propHTML0 type="img", 2026-11-07): the listener hears its alt text, else its title, never the markup or the file name
   if(a.type==='img'){const t=unent(a.alt||a.title||'').trim();return t?t.replace(/[.\s]*$/,'')+'.':''}
   if(a.type==='doc'&&a.kind==='vlog'){const tp=(a.title||'').split(/\s*·\s*/),who=a.name||(tp[0]?tc(tp[0]):a.from||'someone'),where=a.station||(tp[1]?tc(tp[1]):'');
@@ -36,11 +49,20 @@ function propSpeech(html){return qa(html).replace(/<prop\s+([^>]*)>([\s\S]*?)<\/
     const old=`Ruth's console log. ${T.split(/\s*·\s*/).map(x=>tc(x).replace(/\b[A-Z][a-z]{2,3}\b/g,w=>MON[w.toUpperCase()]||w)).join('. ')}.`.replace(/\.\.$/,'.');
     const head=!when?old:a.bare?when[0].toUpperCase()+when.slice(1)+'.':`Ruth's console log, ${when}.`;
     return `${head} ${said('Ruth',uncaps(lines(body.replace(/(^|<br\s*\/?>\s*)(\d{4})\b/g,(m,p,t)=>p+hhmm(t)+',').replace(/(?<![\d:.,$])\b(0\d[0-5]\d)\b(?![\d,])/g,(m,t)=>hhmm(t)))))}`}
+  // a text or chat typed in all capitals (Hearth's Dad, 2026-12-03) is spoken in ordinary case, the same lowering console logs get
+  // (uncaps), with sentence capitals, "I", and the dropped apostrophes put back (DONT, HAVENT); the screen still shows the capitals
+  if(/^(text|chat)$/.test(a.type))body=capsSpeech(body);
   // a line that already ends in punctuation gets no extra period ("flan.. TAF" read as an odd pause, 2026-10-22; "Team,." 2026-10-23)
   const b0=body.replace(/_{3,}/g,'blank').replace(/([.!?:;,"”'])?((?:<\/[^>]+>)*)\s*<br\s*\/?>\s*/g,(m,p,t)=>p?p+t+' ':t+'. ');
   // a message signed with the sender's initial ("G.", "K.") says the sender's first name: a lone letter sounds like a word (2026-10-23)
   const nm=String(a.from||'').replace(/^(Dr|Ms|Mr|Mrs)\.?\s+/,'').split(/[\s,]+/).filter(w=>/^[A-Z][a-z]/.test(w));
   const b=nm.length&&/^(email|text|chat)$/.test(a.type)&&/(<br\s*\/?>\s*[A-Z]\.?|[.!?]\s+[A-Z]\.)\s*$/.test(body)?b0.replace(/(^|[.!?]\s+|\s)([A-Z])\.?\s*$/,(m,p,l)=>{const w=nm.find(x=>x[0]===l);return w?p+w+'.':m}):b0;
+  // data-who="Walt" (2026-12-03): a doc, email, text or chat read by its writer. The header ("A text from Walt Herrera.", a doc's
+  // title) stays in the paragraph's voice, the same words engine.js propSay forgives as spoken but not shown; the body becomes a said
+  // line in the writer's voice, the name looked up in tools/gemini_voices.json exactly like a said span's. data-tone on the prop is its
+  // cue, else PROP_TONE. tools/pages.mjs fails when the course has no voice for the name. A prop without data-who reads exactly as before.
+  const hd=a.type==='email'?`An email from ${a.from||'someone'}${a.subject?`. Subject: ${a.subject}`:''}.`:a.type==='chat'?`A message from ${a.from||'someone'}.`:a.type==='text'?`A text from ${a.from||'someone'}.`:a.type==='doc'?(a.title?a.title+'.':''):null;
+  if(W&&hd!==null){const t=unent(b.replace(/<[^>]+>/g,' ')).replace(/\s+/g,' ').trim();return t?`${hd?hd+' ':''}${said(W,t,WT||PROP_TONE[a.type])}`:hd}
   if(a.type==='email')return `An email from ${a.from||'someone'}${a.subject?`. Subject: ${a.subject}`:''}. ${b}`;
   if(a.type==='chat')return `A message from ${a.from||'someone'}. ${b}`;
   if(a.type==='text')return `A text from ${a.from||'someone'}. ${b}`;

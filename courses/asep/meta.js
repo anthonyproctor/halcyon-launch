@@ -13,8 +13,8 @@ C.meta={
     X1:"SE principles, systems thinking, and life cycle concepts",X2:"Quality characteristics and specialty engineering",X3:"MBSE and modeling methods",X4:"Tailoring and application across contexts",X5:"SE in practice: competencies, teams, ethics"
   },
   BASE_CAST:[
-    ["Nadia Brooks","You. First systems engineer job at Front Range Orbital. Five years in avionics test before this."],
-    ["Colleen Whitcomb","FRO advisory board. Retired Air Force pilot. She flew the evaluation flights on displays you tested, and put your name forward. Your mentor."],
+    ["Nadia Brooks","The narrator. First systems engineer job at Front Range Orbital. Five years in avionics test before this."],
+    ["Colleen Whitcomb","FRO advisory board. Retired Air Force pilot. She flew the evaluation flights on displays Nadia tested, and put Nadia's name forward. Nadia's mentor."],
     ["Wes Harland","Chief engineer. Thirty years of pressure vessels. Hates paperwork."],
     ["Amara Osei","Program manager. Ex-Air Force acquisition officer. Cost and schedule."],
     ["Tiago Ferreira","Integration and test lead. Owns the high bay and the pressure test cell."],
