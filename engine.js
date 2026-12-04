@@ -121,12 +121,12 @@ function loadScripts(list,any){return Promise.all(list.map(src=>loadScript(src,!
 function scriptForget(src){LS_P.delete(src);LS_EL.delete(src);const el=document.querySelector(`script[data-c="${src}"]`);if(el)el.remove()}
 const MOCK_FILE=/(^|\/)mock(\d*|\/[^/]+)\.js$/; // a practice exam bank part: mock.js, mock2.js, mock/<part>.js
 const chOf=p=>{const m=/(^|\/)ch(\d+)\.js$/.exec(p);return m?+m[2]:0};
-function bookFiles(c){if(c._files)return c._files;const core=[],ch=[],later=[];let recaps=c.recaps?c.root+c.recaps:null;
-  if(c.id==="pmp"){const P=window.HALCYON_V2;if(!P)return {core,ch,later,recaps};
+function bookFiles(c){if(c._files)return c._files;const core=[],ch=[],later=[],intros=c.intros?c.root+c.intros:null;let recaps=c.recaps?c.root+c.recaps:null;
+  if(c.id==="pmp"){const P=window.HALCYON_V2;if(!P)return {core,ch,later,recaps,intros};
     (P.files||[]).forEach(f=>{const p="full/v2/"+f;if(/^ch\d+\.js$/.test(f))ch.push(p);else if(f==="cast.js")core.push(p);else if(f==="recaps.js")recaps=p;else later.push(p)});later.push("courses/pmp/guide.js","courses/pmp/review.js")}
   else (c.scripts||[]).forEach(x=>{const p=c.root+x;if(/(^|\/)full\/ch\d+\.js$/.test(x))ch.push(p);else if(/(^|\/)(meta|cast)\.js$/.test(x))core.push(p);else later.push(p)});
   if(c.labs)core.push(c.root+c.labs);
-  ch.sort((a,b)=>chOf(a)-chOf(b));return c._files={core,ch,later,recaps}}
+  ch.sort((a,b)=>chOf(a)-chOf(b));return c._files={core,ch,later,recaps,intros}}
 function chNums(c){return bookFiles(c||COURSE).ch.map(chOf)}
 function whole(c){c=c||COURSE;return !!(c&&c._whole)}
 function bookPre(c){return c.id==="pmp"&&!window.HALCYON_V2?loadScript("full/v2/preview.js",false).then(()=>!!window.HALCYON_V2):Promise.resolve(true)} // PMP's file list
@@ -139,8 +139,11 @@ let RECAPS_Q=Promise.resolve(true);
 function recapsLoad(c,src){return RECAPS_Q=RECAPS_Q.then(()=>{if(c._recaps!==undefined)return true;const keep=window.HALCYON_RECAPS;window.HALCYON_RECAPS=undefined;
   return loadScript(src,false).then(ok=>{if(ok)c._recaps=window.HALCYON_RECAPS||null;window.HALCYON_RECAPS=c.id==="pmp"&&ok?c._recaps:keep;return ok})})}
 function bookRecaps(c){const src=bookFiles(c).recaps;if(!src||c._recaps!==undefined)return Promise.resolve(true);return recapsLoad(c,src)}
+// a course's spoken intros (intros.js, courses.js intros) set window.HALCYON_INTROS[id], one key per course, so books never share them.
+// They're only the opening page's card (introCh), so a file that didn't come never holds up the page: the card just isn't there
+function bookIntros(c){const src=bookFiles(c).intros;if(!src||(window.HALCYON_INTROS||{})[c.id])return Promise.resolve(true);return loadScript(src,false).then(()=>true)}
 function bookChapter(c,n){const p=bookFiles(c).ch.find(x=>chOf(x)===n);if(!p)return Promise.resolve(false);return loadScript(p,false).then(ok=>{if(ok&&COURSE===c)buildOrders();return ok})}
-function bookOpen(c,n){return bookPre(c).then(ok=>ok&&Promise.all([bookCore(c),bookChapter(c,n),bookRecaps(c)]).then(r=>r.every(Boolean)))} // what one chapter page needs, all at once
+function bookOpen(c,n){return bookPre(c).then(ok=>ok&&Promise.all([bookCore(c),bookChapter(c,n),bookRecaps(c),bookIntros(c)]).then(r=>r.every(Boolean)))} // what one chapter page needs, all at once
 function bookWhole(c){if(c._whole)return Promise.resolve(true);
   return c._wholeP||(c._wholeP=(async()=>{c._wholeBad=false;let ok=await bookCore(c);if(ok){const F=bookFiles(c);const mk=F.later.filter(x=>MOCK_FILE.test(x));ok=(await Promise.all([loadScripts(F.ch,true),loadScripts(mk),loadScripts(F.later.filter(x=>!mk.includes(x)),true),bookRecaps(c)])).flat().every(Boolean)}
     c._wholeP=null;if(ok){c._whole=true;wholeArrived(c)}else{c._wholeBad=true;wholeMissed(c)}return ok})())}
@@ -593,15 +596,26 @@ function recapArgs(){return [S,allStates(),globalFlags()]}
 const recapP=a=>a.map(t=>`<p>${esc(t)}</p>`).join("");
 function recapTitle(n){return n===1?"Before you start":`Previously on ${COURSE.full_title||COURSE.title}`}
 /* the opening page card */
-function recapCardHTML(){const RC=recapCh();if(!RC)return "";const n=CH.num,lines=RC.previously(n,...recapArgs());if(!lines||!lines.length)return "";
+/* a course with no recaps but spoken intros (intros.js) gets the same card from them: the chapter's prev lines, then who's who, the words
+   the Audiobook's intro reads (tools/intro_v2.mjs courseIntroSegs). Only the card: Where am I?, Story so far, the resume card and the
+   orientation notes need a recaps file. A course with recaps never uses its intros here (PMP stays as it was) */
+function introCh(){if(TRACK!=="full"||!CH||!S||recapsOf())return null;const x=((window.HALCYON_INTROS||{})[COURSE.id]||{})[CH.num];if(!x)return null;
+  const prev=(x.prev||[]).filter(Boolean),who=(x.who||[]).filter(w=>w&&w[0]),fresh=(x.fresh||[]).filter(Boolean);return prev.length||who.length?{prev,who,fresh}:null}
+const introList=a=>a.length<2?a.join(""):`${a.slice(0,-1).join(", ")} and ${a[a.length-1]}`;
+function introWhoHTML(I,n){if(!I.who.length&&!I.fresh.length)return "";
+  return `<p class="rcwhoh">${n===1?"The people you'll hear from first":"Who's who in this chapter"}</p><ul class="rcwho">${I.who.map(([nm,l])=>`<li><b>${esc(nm)}.</b> ${esc(l||"")}</li>`).join("")}</ul>${I.fresh.length&&I.fresh.length<=5?`<p class="rcnew">New in this chapter: ${esc(introList(I.fresh))}.</p>`:""}`}
+function recapCardHTML(){const RC=recapCh(),I=RC?null:introCh();if(!RC&&!I)return "";const n=CH.num,lines=RC?RC.previously(n,...recapArgs()):I.prev;
+  if(RC&&(!lines||!lines.length))return "";const pre=lines.length?lines[0]:I.who.map(w=>w[0]).join(", ");
   const k=`recap.${BID()}.${n}`,rec=store.get(k,null);let open;
   if(RECAP.auto.has(n))open=true;
   else if(!rec||(recapAwayDays()>=3&&(rec.seen||0)<RECAP.t0)){open=true;RECAP.auto.add(n);store.set(k,{open:rec?rec.open:null,seen:Date.now()})}
   else open=!!rec.open;
   const V=window.HalcyonRecapVoice,voice=V&&typeof V.speak==="function"?`<button type="button" class="btn ghost small" id="rcvoice">▶ Listen</button>`:"";
-  return `<div class="recap${open?" open":""}" id="recapcard"><button type="button" class="rchead" id="rctoggle" aria-expanded="${open}" aria-controls="rcbody" aria-label="${esc(recapTitle(n))}"><span class="rct">${esc(recapTitle(n))}</span><span class="rcpre">${esc(lines[0])}</span><span class="rcact" aria-hidden="true">${open?"Hide":"Show"}</span></button><div class="rcbody" id="rcbody"${open?"":" hidden"}>${recapP(lines)}${voice}</div></div>`}
+  return `<div class="recap${open?" open":""}" id="recapcard"><button type="button" class="rchead" id="rctoggle" aria-expanded="${open}" aria-controls="rcbody" aria-label="${esc(recapTitle(n))}"><span class="rct">${esc(recapTitle(n))}</span><span class="rcpre">${esc(pre)}</span><span class="rcact" aria-hidden="true">${open?"Hide":"Show"}</span></button><div class="rcbody" id="rcbody"${open?"":" hidden"}>${recapP(lines)}${I?introWhoHTML(I,n):voice}</div></div>`}
 function recapCardSet(open,focus){const c=$("recapcard");if(!c)return;const b=$("rctoggle");c.classList.toggle("open",open);b.setAttribute("aria-expanded",String(open));$("rcbody").hidden=!open;b.querySelector(".rcact").textContent=open?"Hide":"Show";
-  RECAP.auto.delete(CH.num);store.set(`recap.${BID()}.${CH.num}`,{open,seen:Date.now()});if(focus){b.focus();scrMine(700);c.scrollIntoView({block:"start",behavior:"smooth"})}}
+  RECAP.auto.delete(CH.num);store.set(`recap.${BID()}.${CH.num}`,{open,seen:Date.now()});
+  if(NAR.audio.paused&&TRACK==="full"&&(open?NAR.page==="open"&&!(NAR.audio.currentTime>0.5):NAR.page==="intro")){NAR.introFor=open?null:NAR.key;narAttach()} /* Listen follows the card: an open card is read first, a closed one is skipped */
+  if(focus){b.focus();scrMine(700);c.scrollIntoView({block:"start",behavior:"smooth"})}}
 /* orientation notes: shown at the top of the page after the one they name, once */
 /* back after 3 or more days and not on the opening page (where the card does this job): one line pointing at Where am I?, once per visit */
 function recapBackHTML(){const RC=recapCh();if(!RC||RECAP.back===true||recapAwayDays()<3)return "";const L=steps(CH);if((L[Math.min(S.pos||0,L.length-1)]||{}).k==="open"){RECAP.back=true;return ""}
@@ -1878,7 +1892,7 @@ function narSheet(on,focus){const b=$("narbar");if(!b)return;on=!!on&&!b.hidden&
   narSlot();if(on&&!was&&focus)$("narplay").focus();else if(!on&&was&&focus&&x)x.focus()}
 function narUI(){const b=$("narbar");if(!b)return;const has=NAR.page==="car"||NAR.page==="book"||!!(NAR.key&&NAR.timings[NAR.key]&&NAR.page&&NAR.timings[NAR.key][NAR.page]);b.hidden=!has;document.body.classList.toggle("withbar",has);if(!has){narSheet(false);const cl=$("chlisten");if(cl&&!(NAR.key&&!NAR.timings[NAR.key]))cl.hidden=true;return} /* while the page's timings load, the header's Listen stays as it was: no flicker */
   if(NAR.page==="book"||!NAR.audio.paused)NAR.seen=true;b.classList.toggle("dormant",!NAR.seen);{const cl=$("chlisten");if(cl){cl.hidden=!!NAR.seen;cl.onclick=()=>$("narplay").click()}} /* before Listen, the chapter header carries it */document.body.classList.toggle("withmini",!!NAR.seen);narSlot();const gh=$("gohf");if(gh)gh.hidden=TRACK==="book"; // no "Audiobook" button while already on the Audiobook page
-  $("narplay").textContent=NAR.audio.paused?"▶ Listen":"❚❚ Pause";b.classList.toggle("book",NAR.page==="book");$("narlabel").textContent=NAR.page==="book"?`Ch ${NAR.book.n} · ${NAR.bsec?pidLabel(NAR.bsec,NAR.book.n):(NAR.book.ed==="story"?"Story only":"Story + lessons")}`:NAR.page==="car"?"Car mode · whole chapter":({open:"Opening",lesson:LESSON(),end:"Chapter ending"}[NAR.page.replace(/_(alt|fixed|v\d+)$/,"")]||(NAR.page[0]==="s"?"Decision":"Outcome"));narTitle();}
+  $("narplay").textContent=NAR.audio.paused?"▶ Listen":"❚❚ Pause";b.classList.toggle("book",NAR.page==="book");$("narlabel").textContent=NAR.page==="book"?`Ch ${NAR.book.n} · ${NAR.bsec?pidLabel(NAR.bsec,NAR.book.n):(NAR.book.ed==="story"?"Story only":"Story + lessons")}`:NAR.page==="car"?"Car mode · whole chapter":({intro:CH&&CH.num===1?"Before you start":"Previously",open:"Opening",lesson:LESSON(),end:"Chapter ending"}[NAR.page.replace(/_(alt|fixed|v\d+)$/,"")]||(NAR.page[0]==="s"?"Decision":"Outcome"));narTitle();}
 async function narAttach(){
   if(NAR.page==="book"&&!NAR.audio.paused){narUI();return}
   const key0=narKey();
@@ -1888,9 +1902,10 @@ async function narAttach(){
     $("page").querySelectorAll(".episode").forEach(e=>e.hidden=true);narUI();return}
   NAR.audio.pause();cancelAnimationFrame(NAR.raf);NAR.cur=-1;
   const key=narKey();NAR.key=key;if(!key){NAR.page=null;narUI();return}
-  const [pid,sel]=narPageId();NAR.page=pid;
+  let [pid,sel]=narPageId();NAR.page=pid;if(pid!=="open")NAR.introFor=null;
   const T=await narTimings(key);if(!T||!pid||!T[pid]){NAR.page=null;narUI();return}
   if(NAR.key!==key||NAR.page!==pid)return;
+  if(pid==="open"&&T.intro&&NAR.introFor!==key&&introCh()&&$("recapcard")&&!$("rcbody").hidden){pid="intro";sel="#recapcard .rct, #rcbody p, #rcbody li";NAR.page=pid} // the intros card, open: Listen reads it first, as the Audiobook does, then the opening (the ended handler)
   $("page").querySelectorAll(".episode").forEach(e=>e.hidden=true);NAR.free=false;NAR.lastw=null;narFollowUI(false);NAR.words=wrapWords(sel);NAR.map=alignWords(T[pid].w,NAR.words);
   {const alts=Object.keys(T).filter(k=>k===pid+"_alt"||k===pid+"_fixed"||k.startsWith(pid+"_v"));if(alts.length){ // several narrations of a page whose wording depends on the reader (tools/pages.mjs): play one that says nothing that isn't on the screen, and of those the one that covers the most of the page. Every narration of a page shares the spoken header and option letters (never page words), so the fewest unmatched words among them is that baseline; a narration with more than one word over it is reading another reader's text
     const hdr=propHeaders(),c=[[pid,NAR.map],...alts.map(k=>[k,alignWords(T[k].w,NAR.words)])],miss=([k,m])=>narMiss(T[k].w,m,hdr),base=Math.min(...c.map(miss));
@@ -1902,6 +1917,7 @@ async function narAttach(){
 }
 NAR.audio.addEventListener("ended",()=>{if(NAR.soft){softEnd("ended");return}if(NAR.page==="book"){const {ed,n}=NAR.book;store.set(`bookdone.${BID()}.${ed}.${n}`,true);store.set(`bookpos.${BID()}.${ed}.${n}`,0);{const L=lget();if(L.book&&L.book.n===n)lput({book:null,bookAt:Date.now()},true)}const nx=Object.keys(BOOK.full).map(Number).filter(k=>k>n&&BOOK.full[k][ed]).sort((a,b)=>a-b)[0];const slept=sleepChapterEnd();if(nx&&!slept)bookPlay(ed,nx);else{NAR.listening=false;narUI()}if(TRACK==="book")renderBook();return}if(NAR.page==="car"){sleepChapterEnd();NAR.listening=false;narUI();return}cancelAnimationFrame(NAR.raf);if(NAR.cur!=null&&NAR.words[NAR.cur])NAR.words[NAR.cur].classList.remove("hl");narUI();
   if((NAR.page||"").replace(/_(alt|fixed|v\d+)$/,"")==="end"&&sleepChapterEnd()){NAR.listening=false;narUI();return} // the sleep timer's "End of chapter": the chapter's last page finished
+  if(NAR.page==="intro"){NAR.introFor=NAR.key;narAttach();return} // the card's intro is done: on to the opening, still playing if it was
   if(!NAR.auto)return;const pid=NAR.page||"";
   if(pid==="open"||pid==="lesson"){const b=$("fnext")||$("go");if(b)setTimeout(()=>{SCR.auto=true;b.click();SCR.auto=false},700)}
   else if(pid[0]==="o"){const b=$("next");if(b)setTimeout(()=>{SCR.auto=true;b.click();SCR.auto=false},900)}
@@ -2404,7 +2420,7 @@ function offWire(){if(!OFF.can)return;const ed=store.get("bookEd."+COURSE.id,"st
 /* every book's scripts, not only PMP's shell, so any book opens offline. sw.js fetches what its cache doesn't have yet. */
 if(SW_OK)navigator.serviceWorker.addEventListener("controllerchange",()=>{offWarm.done=false;offWarm();offTell()}); // a new worker took over: its cache starts with the shell only
 function offWarm(){if(!SW_OK||!offNet()||offWarm.done||(navigator.connection&&navigator.connection.saveData))return;offWarm.done=true;const urls=["qa.js","audio-manifest.json"];
-  COURSES.filter(c=>c.status==="live").forEach(c=>{(c.scripts||[]).forEach(x=>urls.push(c.root+x));if(c.id==="pmp"){const F=bookFiles(c);[...F.core,...F.ch,...F.later,...(F.recaps?[F.recaps]:[])].forEach(x=>urls.push(x))}["labs","recaps"].forEach(f=>{if(c[f])urls.push(c.root+c[f])});if(c.final)urls.push(c.root+c.final);if(c.badges)urls.push(c.badges);
+  COURSES.filter(c=>c.status==="live").forEach(c=>{(c.scripts||[]).forEach(x=>urls.push(c.root+x));if(c.id==="pmp"){const F=bookFiles(c);[...F.core,...F.ch,...F.later,...(F.recaps?[F.recaps]:[])].forEach(x=>urls.push(x))}["labs","recaps","intros"].forEach(f=>{if(c[f])urls.push(c.root+c[f])});if(c.final)urls.push(c.root+c.final);if(c.badges)urls.push(c.badges);
     const a=c.id==="pmp"?"audio/v2/":c.root+"audio/";urls.push(a+"audiobook.json",a+"bookmarks.json");
     (window.HALCYON_FIGS||[]).forEach(f=>{if(f.startsWith(c.root+"figs/"))urls.push(f)})}); // exam figure pictures (assets.js), so a quiz or mock opens offline with them
   navigator.serviceWorker.ready.then(reg=>{if(reg.active)reg.active.postMessage({type:"warm",urls:urls.map(offAbs)})}).catch(()=>{})}
