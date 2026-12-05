@@ -27,7 +27,7 @@
    },
    "study": {
     "src": "audio/full-ch03.mp3",
-    "min": 69.8
+    "min": 69.7
    }
   },
   "4": {
@@ -43,7 +43,7 @@
   "5": {
    "story": {
     "src": "audio/story/full-ch05.mp3",
-    "min": 37.8
+    "min": 37.9
    },
    "study": {
     "src": "audio/full-ch05.mp3",
@@ -107,7 +107,7 @@
    },
    "study": {
     "src": "audio/full-ch11.mp3",
-    "min": 73.3
+    "min": 73.4
    }
   },
   "12": {
