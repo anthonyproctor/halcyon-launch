@@ -260,7 +260,7 @@ TEMPO_BY_COURSE = {"asep": {"narrator": NARRATOR_TEMPO}, "pilot": {"narrator": P
 # x1.12 = 144.7, the pilot narrator's 144.5): Despina as Jordan 139.5 wpm (333 takes, "Practical, steady, grief kept under control."),
 # x1.05 = 146.5. en-us-sola as Nadia 168.2 wpm (148 takes), x0.89 = 149.7: a slow down, to the same 145 to 150 band.
 # Chapters outside as_chapters keep TEMPO_BY_COURSE exactly.
-HERO_TEMPO_BY_COURSE = {"pilot": 1.00, "asep": 1.00}  # pilot 1.00 (12/03): at 1.05 Jordan narrated at 182 wpm; the pace now comes from her narration as_style
+HERO_TEMPO_BY_COURSE = {"pilot": 1.00, "asep": 1.00, "afoqt": 1.00}  # pilot 1.00 (12/03): at 1.05 Jordan narrated at 182 wpm; the pace now comes from her narration as_style
 # asep 1.00 (12/03): slowing Nadia 11% by stretch sounded less natural; her narration pace comes from her as_style instead
 def _hero(course, ch):
     if ch is None: return None

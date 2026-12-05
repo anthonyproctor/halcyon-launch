@@ -22,6 +22,14 @@ test('voices.mjs: a text with data-who is a narrator header, then the body in th
   ]);
 });
 
+test('voices.mjs: a writer-voiced prop with narrated text between its said spans keeps that text in the paragraph\'s voice', () => {
+  const segs = segments(`<prop type="doc" title="A logbook page" data-who="Danny"><span class="said" data-who="Danny">Landing three, out of spite.</span><br>Below that, a cartoon of a rabbit. <span class="said" data-who="Danny">Walt gave it a 2.</span></prop>`, 'narrator');
+  assert.deepEqual(segs.map(s => s.v), ['narrator', 'Danny', 'narrator', 'Danny']);
+  assert.match(segs[2].t, /a cartoon of a rabbit/);
+  const all = segments(`<prop type="doc" title="A logbook page" data-who="Danny"><span class="said" data-who="Danny">Landing three.</span></prop>`, 'narrator');
+  assert.deepEqual(all.map(s => s.v), ['narrator', 'Danny'], 'all said spans: one line in the writer\'s voice, as before');
+});
+
 test('voices.mjs: a prop without data-who stays in the paragraph\'s voice, one segment, as before', () => {
   assert.deepEqual(segments(`<prop type="text" from="Walt Herrera" time="4:41 PM">${TEXT}</prop>`, 'narrator'),
     [{v: 'narrator', t: 'A text from Walt Herrera. Jordan, this is Walt. Call me when you\'re ready.'}]);

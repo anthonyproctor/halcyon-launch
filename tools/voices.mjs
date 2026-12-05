@@ -62,12 +62,16 @@ function propSpeech(html){return qa(html).replace(/<prop\s+([^>]*)>([\s\S]*?)<\/
   // line in the writer's voice, the name looked up in tools/gemini_voices.json exactly like a said span's. data-tone on the prop is its
   // cue, else PROP_TONE. tools/pages.mjs fails when the course has no voice for the name. A prop without data-who reads exactly as before.
   const hd=a.type==='email'?`An email from ${a.from||'someone'}${a.subject?`. Subject: ${a.subject}`:''}.`:a.type==='chat'?`A message from ${a.from||'someone'}.`:a.type==='text'?`A text from ${a.from||'someone'}.`:a.type==='doc'?(a.title?a.title+'.':''):null;
+  // a body that already marks its writer's words with said spans (Danny's logbook page in Danny's Logbook ch6: a narrated cartoon
+  // description between his lines, 2026-12-04) keeps them when there's plain text between them: the spans speak in their voices and that text stays the narrator's (a body that is all
+  // said spans reads as one line in the writer's voice, as before)
+  if(W&&hd!==null&&/class="said"/.test(body)&&body.replace(/<span class="said"[\s\S]*?<\/span>/g,'').replace(/<[^>]+>/g,'').trim())return `${hd?hd+' ':''}${b}`;
   if(W&&hd!==null){const t=unent(b.replace(/<[^>]+>/g,' ')).replace(/\s+/g,' ').trim();return t?`${hd?hd+' ':''}${said(W,t,WT||PROP_TONE[a.type])}`:hd}
   if(a.type==='email')return `An email from ${a.from||'someone'}${a.subject?`. Subject: ${a.subject}`:''}. ${b}`;
   if(a.type==='chat')return `A message from ${a.from||'someone'}. ${b}`;
   if(a.type==='text')return `A text from ${a.from||'someone'}. ${b}`;
   if(a.type==='doc')return `${a.title?a.title+'. ':''}${b}`;
-  if(a.type==='chart'){const fs=figSay(a);if(fs!==null)return `${a.title?a.title+'. ':''}${fs}${b.trim()?' '+b:''}`}
+  if(a.type==='chart'){const fs=figSay(a);if(fs!==null)return `${a.title&&!fs.startsWith(a.title)&&!fs.startsWith(unent(a.title))?a.title+'. ':''}${fs}${b.trim()?' '+b:''}`} // figs.js may already open with the title (a blocks pile: "Graham's wall. Graham's wall.", 2026-12-04)
   if(a.type==='chart')return `${a.title?a.title+'. ':''}${b}`;
   return b})}
 const SIGN_STOP=new Set('The Then That This There They Their She Her His Over After And But When Where What Sent Subject Monday Tuesday Wednesday Thursday Friday Saturday Sunday January February March April May June July August September October November December Mrs Miss'.split(' '));
