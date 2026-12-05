@@ -246,7 +246,7 @@
         {t:`Have safety review the concept once it's written, well ahead of PDR.`, s:1, d:{trust:2,conf:1,health:1},
           after:`Safety's comments are sharp and arrive after the concept is written. About half of them are easy to take. The other half would mean starting over.`,
           why:`Earlier is better than PDR. Reviewing finished work is still later than shaping it, though.`},
-        {t:`Write the first hazard list herself and bring the specialists in at PDR.`, s:0, d:{trust:-1,conf:0,health:-2},
+        {t:`Write the first hazard list myself and bring the specialists in at PDR.`, s:0, d:{trust:-1,conf:0,health:-2},
           after:`My list of hazards is thoughtful and has gaps a safety engineer would have caught in an hour.`,
           why:`Specialty engineering exists because these disciplines are deep. Systems engineering pulls in the specialists. It doesn't replace them.`}
       ]},
@@ -306,7 +306,7 @@
     `<!--scene-->`,
     `On the drive home I called my father. He picked up on the first ring, the way he always did.`,
     `<span class="said" data-who="Frank" data-tone="Slow, dry, amused.">"So,"</span> he said. <span class="said" data-who="Frank" data-tone="Slow, dry, amused.">"They figure out what they hired yet?"</span>`,
-    `<span class="said" data-who="Nadia">"I think I found a question nobody's asked,"</span> I said. She told him about Helen, about the galley fire at three in the morning, about four people in a can two hundred and fifty miles up with nowhere to go.`,
+    `<span class="said" data-who="Nadia">"I think I found a question nobody's asked,"</span> I said. I told him about Helen, about the galley fire at three in the morning, about four people in a can two hundred and fifty miles up with nowhere to go.`,
     `He was quiet for a while. He went quiet like that whenever work got anywhere close to the year he stopped climbing. I'd learned at nine not to fill those quiet spots. I still didn't.`,
     `<span class="said" data-who="Frank">"Then that's your job,"</span> he said. <span class="said" data-who="Frank">"Somebody's got to be the one who asks where they go."</span>`,
     `Then his voice changed, the way it did when he got to the part he'd been saving. <span class="said" data-who="Frank" data-tone="Warm, dry, saving the good part.">"Rosie wants to know if you live in space now,"</span> he said. <span class="said" data-who="Frank" data-tone="Warm, dry, saving the good part.">"I told her not yet."</span>`,

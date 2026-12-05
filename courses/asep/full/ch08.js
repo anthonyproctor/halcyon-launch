@@ -5,25 +5,25 @@
     [`Ines`,`FRO's quality manager. Keeps the company's quality system and runs its audits.`]
   ],
   opening: [
-    `Nadia came in Saturday morning to finish the review package and found Wes's truck already in the lot, parked across two spaces, the way people park when they've stopped thinking about parking.`,
-    `The test cell lights were on. He was on a stool by the valve panel with his reading glasses pushed up on his head, looking at the red tag she'd hung on the seal fixture the afternoon before. He didn't turn around.`,
+    `I came in Saturday morning to finish the review package and found Wes's truck already in the lot, parked across two spaces, the way people park when they've stopped thinking about parking.`,
+    `The test cell lights were on. He was on a stool by the valve panel with his reading glasses pushed up on his head, looking at the red tag I'd hung on the seal fixture the afternoon before. He didn't turn around.`,
     `<span class="said" data-who="Wes">"I got Merle at home,"</span> he said. <span class="said" data-who="Wes">"Brannock's plant manager. I bought my first seals off him when he was still running the press himself."</span>`,
-    `She waited. Wes had a way of telling a thing in the order it had happened to him.`,
+    `I waited. Wes had a way of telling a thing in the order it had happened to him.`,
     `<span class="said" data-who="Wes">"First he says every lot passed. Then he says they've been tuning the post-cure. The oven time after molding. Orders went up last spring and they shortened it to keep up, a little at a time, and every time somebody signed it off as minor."</span> He rubbed his eyes. <span class="said" data-who="Wes">"He couldn't tell me how many times."</span>`,
-    `<span class="said" data-who="Nadia">"Shortened it how much?"</span>`,
-    `<span class="said" data-who="Wes">"He's finding out. I told him to mold ours the old way, the long cure, like their first lot. He said it's the same rubber. I said humor me."</span> For a second he almost smiled. <span class="said" data-who="Wes">"Week nineteen, no charge. He didn't argue about the money. That tells you something."</span>`,
-    `<span class="said" data-who="Nadia">"Did he put that in writing?"</span>`,
-    `<span class="said" data-who="Wes">"Merle's word's been good since before you were born."</span> He stood, folded the glasses into his shirt pocket, and looked at the tag again. Her name, the lot number, yesterday's date. <span class="said" data-who="Wes">"Tiago's rule?"</span>`,
-    `<span class="said" data-who="Nadia">"Tiago's rule."</span>`,
-    `<span class="said" data-who="Wes">"It's a good rule."</span>`,
-    `The preliminary design review, PDR, was Thursday. The critical design review, CDR, was planned three weeks after that, at the end of week twenty one. Most of HEARTH's structure came off Wes's cargo drawings, so detail had run alongside, and Halo's node team couldn't finish its own design until HEARTH's was set. That weekend she'd be in Pueblo. She'd texted her father the date with him still on the line.`,
-    `The wire on the tag had slipped a little overnight. She left him on the stool with the tag. At the top of the stairs she looked back, and he hadn't moved.`
+    `<span class="said" data-who="Nadia">"Shortened it how much?"</span> I asked.`,
+    `<span class="said" data-who="Wes">"He's finding out,"</span> Wes said. <span class="said" data-who="Wes">"I told him to mold ours the old way, the long cure, like their first lot. He said it's the same rubber. I said humor me."</span> For a second he almost smiled. <span class="said" data-who="Wes">"Week nineteen, no charge. He didn't argue about the money. That tells you something."</span>`,
+    `<span class="said" data-who="Nadia">"Did he put that in writing?"</span> I asked.`,
+    `<span class="said" data-who="Wes">"Merle's word's been good since before you were born,"</span> he said. He stood, folded the glasses into his shirt pocket, and looked at the tag again. My name, the lot number, yesterday's date. <span class="said" data-who="Wes">"Tiago's rule?"</span>`,
+    `<span class="said" data-who="Nadia">"Tiago's rule,"</span> I said.`,
+    `<span class="said" data-who="Wes">"It's a good rule,"</span> he said.`,
+    `The preliminary design review, PDR, was Thursday. The critical design review, CDR, was planned three weeks after that, at the end of week twenty one. Most of HEARTH's structure came off Wes's cargo drawings, so detail had run alongside, and Halo's node team couldn't finish its own design until HEARTH's was set. That weekend I'd be in Pueblo. I'd texted my father the date with him still on the line.`,
+    `The wire on the tag had slipped a little overnight. I left him on the stool with the tag. At the top of the stairs I looked back, and he hadn't moved.`
   ],
   lesson: {
     title: `Colleen's Flight Notes: what it really weighs`,
     sections: [
       { h: `The paper airplane`,
-        body: [`<!--story-->That afternoon Colleen had her airplane weighed. A shop at the Erie airport drained the fuel, rolled it onto three platform scales, one under each wheel, and read the numbers off a gray box on a cord while Nadia held the clipboard. The empty weight in the logbook had been worked out on paper for decades. A radio in, a heater out, each change added or subtracted with a pencil. The scales said thirty four pounds more than the paper.`,
+        body: [`<!--story-->That afternoon Colleen had her airplane weighed. A shop at the Erie airport drained the fuel, rolled it onto three platform scales, one under each wheel, and read the numbers off a gray box on a cord while I held the clipboard. The empty weight in the logbook had been worked out on paper for decades. A radio in, a heater out, each change added or subtracted with a pencil. The scales said thirty four pounds more than the paper.`,
           `<!--story--><span class="said" data-who="Colleen">"Nobody lies on a weight and balance sheet,"</span> Colleen said. <span class="said" data-who="Colleen">"They just stop checking it."</span>`,
           `Design definition is the process that takes the architecture down to the detail needed to build each element. For every element it sets the design characteristics, the values that matter, such as dimensions, materials, mass and power, using design enablers, the equations, models, drawings and heuristics that work them out. It also plans for the enabling systems the element needs, the fixtures and facilities that make, test and handle it. It produces the design artifacts: drawings, specifications, models and parts lists, each traced to requirements and the architecture, with the reasons for the choices recorded. It decides how each element will be obtained, whether made, bought or reused, and checks any reused design against its new conditions. Once approved, the result is the baseline that implementation builds to.`,
           `Here's the card for design definition. Its purpose is to give enough detailed data and information about the system and its elements to realize them, consistent with the architecture. It takes in the architecture, the system requirements allocated to each element, and the interface definitions. It puts out the design characteristics and artifacts, the make, buy or reuse decisions, the needs for enabling systems, traces back to the requirements and, once approved, the design baseline. Implementation builds from those artifacts next. System analysis checks them, verification plans against them, and integration works from the interface definitions.`,
@@ -81,27 +81,27 @@
           after:`The hatch passes. The report says hatch and seal qualified. The seal it qualified came off the short cure, and the flight seals won't.`,
           why:`A test qualifies the configuration that was tested and nothing more. Claiming more than the hardware represents puts a pass on the record for something that wasn't tested.`}
       ]},
-    { id:`f8s2`, domain:`Technical`, task:`T5`, title:`The package`, q:`The PDR package is due today with no aft loads, and the seal lot's on hold. What's Nadia's move?`,
+    { id:`f8s2`, domain:`Technical`, task:`T5`, title:`The package`, q:`The PDR package is due today with no aft loads, and the seal lot's on hold. What's my move?`,
       text:(s,all,G)=>{const hid=G&&G.hidrisk;return [`Tuesday was the day the review package had to go to Halo, forty eight hours ahead, by the review plan. Two things weren't in it. Halo's node team had promised the aft berthing loads in week seventeen and hadn't sent them, so the aft hatch's ring was still sized on the forward hatch's numbers. And the seal for both hatches was a lot on hold in Ohio.`,
         (hid
           ?`Since Friday Amara had read every page of the package herself before it went anywhere. The chair of FRO's board had asked for a seat at Thursday's review, and Amara had said yes before she was asked twice.`
           :`Amara had the package open on her laptop and the contract schedule open beside it.`),
-        `<span class="said" data-who="Wes">"Push it a week,"</span> Wes said. <span class="said" data-who="Wes">"I don't walk into a review with holes in it."</span> <span class="said" data-who="Amara">"Thursday's in the contract,"</span> Amara said. They both looked at Nadia.`]},
+        `<span class="said" data-who="Wes">"Push it a week,"</span> Wes said. <span class="said" data-who="Wes">"I don't walk into a review with holes in it."</span> <span class="said" data-who="Amara">"Thursday's in the contract,"</span> Amara said. They both looked at me.`]},
       opts:[
         {t:`Send the package today as it stands, and let the review find the gaps.`, s:0, d:{trust:3,conf:-2,health:-4},
           after:`The package goes out with its gaps unmarked. On Thursday the reviewers find them one at a time and spend an hour on each.`,
           why:`Entry criteria exist so a review spends its time judging the design, not discovering what's missing from the package.`},
         {t:`Slip the review until Halo's loads are in and the new seal lot has passed.`, s:0, d:{trust:3,conf:-1,health:-3},
-          after:`Amara reads the contract date out loud and keeps Thursday. The package goes out with its two gaps unmarked, and Nadia's slip is a line in the minutes.`,
+          after:`Amara reads the contract date out loud and keeps Thursday. The package goes out with its two gaps unmarked, and my slip is a line in the minutes.`,
           why:`Entry criteria ask whether the design is mature enough to be judged. They don't require every open issue closed first.`},
         {t:`Check each entry criterion against its evidence, and declare the two gaps.`, s:3, best:true, d:{trust:3,conf:5,health:5},
-          after:`Jun builds the checklist from the review plan: requirements allocated and traced, a preliminary design for every element, interfaces at preliminary revision, margins, risks, a verification approach. Eleven of thirteen have evidence. The other two go on the package's first page with an owner and a date each: Halo's aft loads, and the seal lot. Amara reads the page over Nadia's shoulder, then keeps Thursday.`,
+          after:`Jun builds the checklist from the review plan: requirements allocated and traced, a preliminary design for every element, interfaces at preliminary revision, margins, risks, a verification approach. Eleven of thirteen have evidence. The other two go on the package's first page with an owner and a date each: Halo's aft loads, and the seal lot. Amara reads the page over my shoulder, then keeps Thursday.`,
           why:`Reviews are event driven. They're held when the entry criteria are met with evidence, and known gaps are declared up front so reviewers can judge the design with the whole picture.`},
         {t:`Hold PDR Thursday for the forward end, and give the aft end its own review.`, s:1, d:{trust:3,conf:1,health:0},
           after:`The review stays on time and the aft end gets its own day in week twenty. The berthing ring between them belongs to neither one.`,
           why:`A separate review for a less mature element can be good tailoring. Splitting at an interface leaves the interface itself unreviewed.`}
       ]},
-    { id:`f8s3`, domain:`Technical management`, task:`M7`, title:`Fifty two rows`, q:`Fifty two numbers have requirements behind them, and Amara wants one slide. What should Nadia tell Jun?`,
+    { id:`f8s3`, domain:`Technical management`, task:`M7`, title:`Fifty two rows`, q:`Fifty two numbers have requirements behind them, and Amara wants one slide. What should I tell Jun?`,
       text:(s,all,G)=>{const pk=s.picks||{};const ran=pk[0]===0||pk[0]===3;
         return [`Wednesday Jun was building the slide for HEARTH's technical measures. The model held fifty two numbers with a requirement behind each one, from cabin noise to the hygiene station's flow rate. Amara wanted one slide.`,
         (ran
@@ -122,10 +122,10 @@
           after:`The chart climbs every week. It measures how much design is done, not whether the design will work.`,
           why:`Drawings and tests are progress measures. A TPM measures technical performance against a requirement.`}
       ]},
-    { id:`f8s4`, domain:`Technical`, task:`T5`, title:`Thirty one items`, q:`Mid review, the aft loads came in higher than the forward hatch's. What should Nadia recommend for PDR?`,
+    { id:`f8s4`, domain:`Technical`, task:`T5`, title:`Thirty one items`, q:`Mid review, the aft loads came in higher than the forward hatch's. What should I recommend for PDR?`,
       text:(s,all,G)=>{const gut=G&&G.unweightedtrade;return [`PDR ran all Thursday in the conference room over the lobby. Halo sent its program manager, Ken Mallory, with Helen and a structures reviewer who read every load case before she said a word. Odette sat next to the hazard reports. Halo's aft loads arrived at noon, in the middle of it, and they were higher than the forward hatch's. The aft ring would need more metal.`,
         (gut
-          ?`When the aft hatch came up, the structures reviewer asked for the trade behind it, since it cost mass. Nadia's record said four options had been looked at and the room had chosen. The reviewer wrote an item asking for the criteria.`
+          ?`When the aft hatch came up, the structures reviewer asked for the trade behind it, since it cost mass. My record said four options had been looked at and the room had chosen. The reviewer wrote an item asking for the criteria.`
           :`When the aft hatch came up, the structures reviewer asked for the trade behind it, read the weights and the mass score, and moved on.`),
         `By five there were thirty one review items on the whiteboard. Some were typos. One said the aft ring couldn't be detailed until it was resized. Mallory capped his pen. <span class="said" data-who="Ken">"Where does that leave us?"</span>`]},
       opts:[
@@ -133,7 +133,7 @@
           after:`The minutes say passed. The thirty one items go out on Monday with no owners, and the aft ring's sits on the list beside a typo.`,
           why:`A review closes on its exit criteria, not on the absence of objections.`},
         {t:`Keep PDR open past today until all thirty one review items are closed.`, s:0, d:{trust:2,conf:-1,health:-3},
-          after:`Amara reads the exit criteria back to her, and the board passes it with actions anyway, at seven. Nadia's list of thirty one goes out with every item still dated the same day.`,
+          after:`Amara reads the exit criteria back to me, and the board passes it with actions anyway, at seven. My list of thirty one goes out with every item still dated the same day.`,
           why:`A review can pass with actions when none of the open items shows the design unfit to proceed.`},
         {t:`Pass it today, and put all thirty one items on a list to close before CDR.`, s:1, d:{trust:3,conf:1,health:0},
           after:`The list is long and real. With no disposition on each, the item that blocks the aft ring gets the same date as a typo.`,
@@ -142,8 +142,8 @@
           after:`It runs to half past seven. Each item gets accepted or rejected with a reason, an owner and a date. One blocks detail on the aft ring until Wes resizes it for Halo's loads, by Wednesday. The board reads the exit criteria out one at a time. The design meets its allocated requirements with acceptable risk, so PDR passes with nineteen actions, and the allocated baseline is set.`,
           why:`A review closes on its exit criteria. Every item gets a disposition, and the review can pass with actions when none shows the design unfit to go on. The approved design becomes the baseline.`}
       ]},
-    { id:`f8s5`, domain:`Technical management`, task:`M5`, title:`Humor me`, q:`Wes told Brannock long cure by phone, and the scheduler wants it in writing. How should Nadia answer?`,
-      text:(s,all,G)=>[`Friday morning FRO's buyer forwarded Nadia a note from Brannock's scheduler. The new lot was set for Monday, long cure, per Wes Harland, by phone. Could someone send that in writing?`,`The seal's drawing named Brannock's material spec by number. Nothing on it said which cure, and the order said standard. Since last night the drawing was under the board, part of HEARTH's allocated baseline.`,`Wes read the note at his desk. <span class="said" data-who="Wes">"Merle's good for it,"</span> he said. <span class="said" data-who="Wes">"I told you that Saturday."</span>`],
+    { id:`f8s5`, domain:`Technical management`, task:`M5`, title:`Humor me`, q:`Wes told Brannock long cure by phone, and the scheduler wants it in writing. How should I answer?`,
+      text:(s,all,G)=>[`Friday morning FRO's buyer forwarded me a note from Brannock's scheduler. The new lot was set for Monday, long cure, per Wes Harland, by phone. Could someone send that in writing?`,`The seal's drawing named Brannock's material spec by number. Nothing on it said which cure, and the order said standard. Since last night the drawing was under the board, part of HEARTH's allocated baseline.`,`Wes read the note at his desk. <span class="said" data-who="Wes">"Merle's good for it,"</span> he said. <span class="said" data-who="Wes">"I told you that Saturday."</span>`],
       opts:[
         {t:`Let Wes's call to Merle stand as the direction for Monday's lot.`, s:0, d:{trust:4,conf:-2,health:-4},
           after:`Brannock molds on Monday. The lot's paperwork says standard, the drawing says standard, and the only record of the long cure is a phone call.`,
@@ -152,7 +152,7 @@
           after:`The paperwork catches up by Thursday. The change was decided before anyone else assessed it, and the board's approval reads like a receipt.`,
           why:`Writing it up records the change, but after the fact the impact assessment can't shape the decision.`},
         {t:`Write the change request today, and get the board's decision before Monday.`, s:3, best:true, d:{trust:3,conf:5,health:5},
-          after:`They write it at Wes's desk: the drawing names the long cure, and Brannock has to tell FRO before changing its process again. Odette, Tiago and the buyer assess it before lunch. The board meets at four and approves it, and the buyer sends the order change at five. Wes signs as the requester, and he signs first.`,
+          after:`We write it at Wes's desk: the drawing names the long cure, and Brannock has to tell FRO before changing its process again. Odette, Tiago and the buyer assess it before lunch. The board meets at four and approves it, and the buyer sends the order change at five. Wes signs as the requester, and he signs first.`,
           why:`Configuration management controls changes to baselined items: a written request, an impact assessment by those affected, a board decision, and the change carried into the drawings and the order before the work starts.`},
         {t:`Stop the new lot until the audit finds what went wrong, then decide.`, s:0, d:{trust:2,conf:-1,health:-3},
           after:`Wes calls Merle back and tells him to wait. Amara gets him on the phone again an hour later, and the molding goes ahead Monday, on a phone call, with nothing on the drawing.`,
@@ -165,7 +165,7 @@
           after:`Ines spends two days in Ohio and comes back with three findings, all Brannock's. FRO's order, which never asked for anything past Brannock's standard, never comes up in Ohio.`,
           why:`An audit follows the problem through the whole chain, including the organization's own processes. Scoping it to the supplier decides the answer in advance.`},
         {t:`Scope the audit to cover both ends of the order, including FRO's.`, s:3, best:true, d:{trust:4,conf:5,health:5},
-          after:`Ines takes Nadia and FRO's buyer to Ohio on Wednesday. They spend the morning in Brannock's change records and the afternoon on FRO's own purchase order, laid out on Brannock's conference table next to the lot certificates. Brannock's quality manager says it's the first time a customer has brought its own paperwork to an audit. Between the two he walks them through the plant. The post-cure oven is about the size of a garage. Its timer is an old dial, and somebody has penciled four marks on the steel next to it, each one a hair left of the last. Every mark got signed, every one was small, and nobody had ever added them up. Ines copies the four marks into her notebook.`,
+          after:`Ines takes FRO's buyer and me to Ohio on Wednesday. We spend the morning in Brannock's change records and the afternoon on FRO's own purchase order, laid out on Brannock's conference table next to the lot certificates. Brannock's quality manager says it's the first time a customer has brought its own paperwork to an audit. Between the two he walks us through the plant. The post-cure oven is about the size of a garage. Its timer is an old dial, and somebody has penciled four marks on the steel next to it, each one a hair left of the last. Every mark got signed, every one was small, and nobody had ever added them up. Ines copies the four marks into her notebook.`,
           why:`Quality management checks whether the quality system is working, and an audit follows a problem wherever it leads, including into the organization's own processes. A supplier's nonconformance often has a cause on the buyer's side too.`},
         {t:`Ask Brannock for its own root cause report and review it closely.`, s:1, d:{trust:3,conf:1,health:0},
           after:`Brannock's report is careful and complete about Brannock. It doesn't mention FRO's order, because it was never asked to look there.`,
@@ -190,7 +190,7 @@
           after:`Brannock changes its procedure so cure changes add up, and any change to a customer's material gets that customer's notice. FRO's process owner changes the purchase template: anything with a design life gets aging to that life in the order, and a process change clause. The buyer pulls every open order. Eleven have the same gap. Ines puts a date in week thirty to check the fixes held.`,
           why:`Quality management takes corrective action on causes, not symptoms: fix the process at each source, look for the same gap elsewhere, and check later that the fix holds.`}
       ]},
-    { id:`f8s8`, domain:`Technical management`, task:`M5`, title:`Forty kilograms`, q:`Tamarack's rack weighs six hundred kilograms, and ICD revision B says 560. What's Nadia's next step?`,
+    { id:`f8s8`, domain:`Technical management`, task:`M5`, title:`Forty kilograms`, q:`Tamarack's rack weighs six hundred kilograms, and ICD revision B says 560. What's my next step?`,
       text:(s,all,G)=>{const blamed=G&&G.blamedsupplier;return [`Monday of week twenty Tiago asked Tamarack for the rack's mass, so he could ballast the stand-in that would go into HEARTH in week twenty four. The real rack would follow in week twenty seven.`,
         (blamed
           ?`Pavel's answer came copied to his contracts manager, as everything did now.`
@@ -200,7 +200,7 @@
           :`<span class="said" data-who="Pavel">"I should've sent it when the card went in,"</span> Pavel said. <span class="said" data-who="Pavel">"I thought somebody would weigh it later."</span>`)]},
       opts:[
         {t:`Open an ICD change for the mass and assess its impact across HEARTH.`, s:3, best:true, d:{trust:4,conf:5,health:5},
-          after:`Nadia opens a change to the ICD that afternoon. The impact sheet is full by Tuesday: mount loads up four percent and still inside the brackets' margin, the center of gravity eleven millimeters aft, and forty kilograms plus growth on the mass roll-up. The board approves revision C on Wednesday, and Pavel signs from Frederick. Tiago ballasts the stand-in to six hundred.`,
+          after:`I open a change to the ICD that afternoon. The impact sheet is full by Tuesday: mount loads up four percent and still inside the brackets' margin, the center of gravity eleven millimeters aft, and forty kilograms plus growth on the mass roll-up. The board approves revision C on Wednesday, and Pavel signs from Frederick. Tiago ballasts the stand-in to six hundred.`,
           why:`An interface property such as mass is part of the ICD baseline. Changing it takes a change request, impact assessment on every affected item, a board decision, and the new revision issued and recorded.`},
         {t:`Put six hundred in the mass roll-up, and fix the ICD at its next revision.`, s:1, d:{trust:3,conf:1,health:0},
           after:`The roll-up is right. The ICD still says 560, and the stand-in crew builds its ballast to the ICD.`,
@@ -213,7 +213,7 @@
           why:`Quietly absorbing a real change hides it from everyone who works to the baseline. It still needs a change request and an impact assessment.`}
       ]},
     { id:`f8s9`, domain:`Technical management`, task:`M7`, title:`Measured, calculated, estimated`, q:`Every mass line now carries a maturity and a growth allowance. Which view belongs on Jun's CDR chart?`,
-      text:(s,all,G)=>[`Tuesday Jun brought the CDR mass roll-up to Nadia's desk. Every line had a maturity next to it. Measured meant somebody had put it on a scale: the berthing mechanism off its vendor's truck, and a few hundred bought boxes weighed at the dock. Calculated meant it came from a released drawing. Estimated meant somebody's best guess, Tamarack's rack among them now. HEARTH's mass plan gave each a growth allowance, two percent, six and fifteen.`,`<prop say="The CDR mass roll-up. The allocation is 15,000 kilograms, not to exceed. Measured mass is 3,000 kilograms with 2 percent growth, calculated is 8,500 at 6 percent, and estimated is 1,800 at 15 percent. For CDR, the margin has to be at least 5 percent of the allocation." type="doc" title="HEARTH mass roll-up for CDR, summary">Allocation, not to exceed: 15,000 kg.<br>Measured: 3,000 kg. Growth 2 percent.<br>Calculated: 8,500 kg. Growth 6 percent.<br>Estimated: 1,800 kg. Growth 15 percent.<br>CDR floor: margin of at least 5 percent of allocation.</prop>`,`Halo's crew office had sent its stowage list that morning, a scan of a printout with a coffee ring on one corner, and Jun had typed every line into the estimated mass. Clothing, eleven kilos a person. Hygiene kits. Exercise bands. At the bottom somebody had added a line in blue ballpoint, small and neat: photos, 40 g. T. Okonjo.`,`<span class="said" data-who="Jun">"Commander Okonjo,"</span> Jun said. <span class="said" data-who="Jun">"She wrote it in herself."</span> Wes had his elbows on the cubicle wall and a coffee going cold in one hand. <span class="said" data-who="Wes">"I'm chasing kilos all over this module,"</span> he said, <span class="said" data-who="Wes">"and she wants forty grams."</span> Nobody asked Jun to delete it. Forty grams was a couple of snapshots and a strip of tape, give or take.`,`<span class="said" data-who="Jun">"How do I show it?"</span> Jun asked.`],
+      text:(s,all,G)=>[`Tuesday Jun brought the CDR mass roll-up to my desk. Every line had a maturity next to it. Measured meant somebody had put it on a scale: the berthing mechanism off its vendor's truck, and a few hundred bought boxes weighed at the dock. Calculated meant it came from a released drawing. Estimated meant somebody's best guess, Tamarack's rack among them now. HEARTH's mass plan gave each a growth allowance, two percent, six and fifteen.`,`<prop say="The CDR mass roll-up. The allocation is 15,000 kilograms, not to exceed. Measured mass is 3,000 kilograms with 2 percent growth, calculated is 8,500 at 6 percent, and estimated is 1,800 at 15 percent. For CDR, the margin has to be at least 5 percent of the allocation." type="doc" title="HEARTH mass roll-up for CDR, summary">Allocation, not to exceed: 15,000 kg.<br>Measured: 3,000 kg. Growth 2 percent.<br>Calculated: 8,500 kg. Growth 6 percent.<br>Estimated: 1,800 kg. Growth 15 percent.<br>CDR floor: margin of at least 5 percent of allocation.</prop>`,`Halo's crew office had sent its stowage list that morning, a scan of a printout with a coffee ring on one corner, and Jun had typed every line into the estimated mass. Clothing, eleven kilos a person. Hygiene kits. Exercise bands. At the bottom somebody had added a line in blue ballpoint, small and neat: photos, 40 g. T. Okonjo.`,`<span class="said" data-who="Jun">"Commander Okonjo,"</span> Jun said. <span class="said" data-who="Jun">"She wrote it in herself."</span> Wes had his elbows on the cubicle wall and a coffee going cold in one hand. <span class="said" data-who="Wes">"I'm chasing kilos all over this module,"</span> he said, <span class="said" data-who="Wes">"and she wants forty grams."</span> Nobody asked Jun to delete it. Forty grams was a couple of snapshots and a strip of tape, give or take.`,`<span class="said" data-who="Jun">"How do I show it?"</span> Jun asked.`],
       opts:[
         {t:`Show each subsystem's estimate against its own allocation, row by row.`, s:0, d:{trust:3,conf:-1,health:-3},
           after:`Every row is green. The system total, and what's left of it, isn't on the chart.`,
@@ -228,14 +228,14 @@
           after:`The total drops by six hundred kilograms, and so does the truth of it.`,
           why:`Leaving out unmeasured items makes margin look bigger. Estimates go in with their growth allowance until they're measured.`}
       ]},
-    { id:`f8s10`, domain:`Cross-cutting`, task:`X5`, title:`Wes's pocket`, q:`Wes counts margin as seventeen hundred kilograms, and Jun's slide says 860. What should Nadia do?`,
-      text:(s,all,G)=>{const hid=G&&G.hidrisk;return [`Wednesday Jun stood at Nadia's desk with his laptop and didn't sit down. Wes had seen the chart.`,`<span class="said" data-who="Jun">"He says margin is allocation minus today's estimate. Seventeen hundred kilograms, eleven percent. He says growth is his pocket. He's kept one on every module he ever built and never once put it on a customer's chart."</span> Jun scrolled to the slide, where his name sat in the corner. <span class="said" data-who="Jun">"He says eight sixty makes Halo nervous, and a nervous customer asks for mass back."</span>`,`Both numbers came out of the same spreadsheet. Neither one was false.`,
+    { id:`f8s10`, domain:`Cross-cutting`, task:`X5`, title:`Wes's pocket`, q:`Wes counts margin as seventeen hundred kilograms, and Jun's slide says 860. What should I do?`,
+      text:(s,all,G)=>{const hid=G&&G.hidrisk;return [`Wednesday Jun stood at my desk with his laptop and didn't sit down. Wes had seen the chart.`,`<span class="said" data-who="Jun">"He says margin is allocation minus today's estimate. Seventeen hundred kilograms, eleven percent. He says growth is his pocket. He's kept one on every module he ever built and never once put it on a customer's chart."</span> Jun scrolled to the slide, where his name sat in the corner. <span class="said" data-who="Jun">"He says eight sixty makes Halo nervous, and a nervous customer asks for mass back."</span>`,`Both numbers came out of the same spreadsheet. Neither one was false.`,
         (hid
-          ?`Since the seal, Amara had stopped coming by Nadia's desk. She sent her questions in email now, and she'd send one about this number.`
+          ?`Since the seal, Amara had stopped coming by my desk. She sent her questions in email now, and she'd send one about this number.`
           :`The slide was due to Halo by Friday.`)]},
       opts:[
         {t:`Use Wes's number, allocation minus today's estimate, as the margin on the chart.`, s:0, flag:`paddedmargin`, d:{trust:4,conf:-3,health:-6},
-          after:`The chart says seventeen hundred kilograms, eleven percent, and every digit on it is correct. Jun presents it. He doesn't look at Nadia while he does.`,
+          after:`The chart says seventeen hundred kilograms, eleven percent, and every digit on it is correct. Jun presents it. He doesn't look at me while he does.`,
           why:`A number can be arithmetically true and still mislead. Margin with the expected growth folded in shows a reserve as if it were free, and the people deciding can't see it.`},
         {t:`Show both numbers side by side, and let Halo's reviewers pick one.`, s:1, d:{trust:3,conf:1,health:0},
           after:`Halo's reviewers take the bigger one, because it's labeled margin too.`,
@@ -244,10 +244,10 @@
           after:`The number is right. Where it's heading stays on Jun's laptop.`,
           why:`Leaving out the part that worries you misleads by selection, even when every number shown is true.`},
         {t:`Report 860 with the growth shown as its own line, and walk Wes through it.`, s:3, best:true, d:{trust:4,conf:5,health:5},
-          after:`They go to Wes's desk together. Nadia says the growth isn't a pocket, it's what the drawings will weigh once they're metal, and Halo's arm will lift what they weigh. Wes leans back in his chair. <span class="said" data-who="Wes">"First module I ever built, I showed the customer my growth,"</span> he says. <span class="said" data-who="Wes">"They took half of it for their own boxes. We came in nineteen kilos over, and I spent a month in the high bay drilling holes in brackets to make weight."</span> <span class="said" data-who="Nadia">"Halo's going to weigh it anyway,"</span> Nadia says. <span class="said" data-who="Nadia">"On a crane, at the launch site. I'd rather they saw it coming."</span> Jun shows him the line. Wes looks at it a while. <span class="said" data-who="Wes">"Structure'll use all of its six,"</span> he says. <span class="said" data-who="Wes">"Always does."</span> Jun writes that in the notes under the chart, with Wes's name on it.`,
+          after:`We go to Wes's desk together. I say the growth isn't a pocket, it's what the drawings will weigh once they're metal, and Halo's arm will lift what they weigh. Wes leans back in his chair. <span class="said" data-who="Wes">"First module I ever built, I showed the customer my growth,"</span> he says. <span class="said" data-who="Wes">"They took half of it for their own boxes. We came in nineteen kilos over, and I spent a month in the high bay drilling holes in brackets to make weight."</span> <span class="said" data-who="Nadia">"Halo's going to weigh it anyway,"</span> I say. <span class="said" data-who="Nadia">"On a crane, at the launch site. I'd rather they saw it coming."</span> Jun shows him the line. Wes looks at it a while. <span class="said" data-who="Wes">"Structure'll use all of its six,"</span> he says. <span class="said" data-who="Wes">"Always does."</span> Jun writes that in the notes under the chart, with Wes's name on it.`,
           why:`SE in practice includes reporting status honestly, with uncertainty in view, even when the number is unwelcome. INCOSE's code of ethics asks for honesty and objectivity, and decision makers can only act on what they're shown.`}
       ]},
-    { id:`f8s11`, domain:`Technical`, task:`T5`, title:`What it's built with`, q:`Tiago and Wes disagree on what belongs in the CDR package. What should Nadia say?`,
+    { id:`f8s11`, domain:`Technical`, task:`T5`, title:`What it's built with`, q:`Tiago and Wes disagree on what belongs in the CDR package. What should I say?`,
       text:(s,all,G)=>[`Monday of week twenty one the CDR package went to Halo. Four hundred and ten drawings, three hundred and eighty six of them released, the aft ring's resized set among them.`,
         (G&&G.acceptedwesreqs
           ?`The overhead harness channel, one of Wes's three from week six, had come into the baseline with no parent and no change request. Its brackets weren't on any drawing. The harness lead found that on Friday and drew them over the weekend.`
@@ -267,24 +267,24 @@
           after:`Ninety four percent does clear the bar. Every fixture is in the other six.`,
           why:`A release count is a useful entry measure. It can't say whether the right things are in the package.`}
       ]},
-    { id:`f8s12`, domain:`Technical`, task:`T5`, title:`Ten past six`, q:`The seal lot passed, and mass is a hundred and ten kilograms over the floor. What should Nadia recommend?`,
+    { id:`f8s12`, domain:`Technical`, task:`T5`, title:`Ten past six`, q:`The seal lot passed, and mass is a hundred and ten kilograms over the floor. What should I recommend?`,
       text:(s,all,G)=>{const pad=(s.flags&&s.flags.paddedmargin)||(G&&G.paddedmargin);const p7=(all&&all[7]&&all[7].picks)||{};const bk=p7[3]===2;const both=(s.picks||{})[9]===1;
         return [`CDR ran Thursday and Friday. On Friday morning Brannock's routine result on the new lot came in: compression set 15 percent, long cure, a pass. The new lot's fifteen year aging result was due in week twenty eight.`+(bk?` Jun's backup compound had passed its own qualification on Wednesday, and a change request to add it to the drawing as an alternate was in the board's queue.`:``),
         (pad
           ?`The mass chart said seventeen hundred kilograms of margin. Mallory glanced at it and turned the page.`
           :both
           ?`The mass chart showed both numbers. Mallory read the bigger one and turned the page.`
-          :`The mass chart said 860 kilograms, a hundred and ten over the floor. Mallory stopped on it. Helen asked what the crew would lose first if it went under, and Wes said stowage, before Nadia could. Nadia thought of the forty grams at the bottom of Halo's list. That was stowage too.`),
-        `At twenty to six the board had heard everything. Mallory looked at his watch and then at Nadia. <span class="said" data-who="Ken">"Does it pass?"</span>`]},
+          :`The mass chart said 860 kilograms, a hundred and ten over the floor. Mallory stopped on it. Helen asked what the crew would lose first if it went under, and Wes said stowage, before I could. I thought of the forty grams at the bottom of Halo's list. That was stowage too.`),
+        `At twenty to six the board had heard everything. Mallory looked at his watch and then at me. <span class="said" data-who="Ken">"Does it pass?"</span> he asked.`]},
       opts:[
         {t:`Pass it with actions and put the mass margin on watch with a trigger.`, s:3, best:true, d:{trust:3,conf:5,health:5},
-          after:`<span class="said" data-who="Nadia">"With actions,"</span> Nadia says. <span class="said" data-who="Nadia">"And mass goes on watch."</span> The board reads the exit criteria aloud. The detailed design is complete and meets its requirements, every margin clears its floor, and every review item has a disposition. CDR passes with fourteen actions at ten past six. The released drawings become the product baseline, under the board from tonight. Jun adds one line to the register: mass on watch, trigger at 750 kilograms, with Wes's name beside it.`,
+          after:`<span class="said" data-who="Nadia">"With actions,"</span> I say. <span class="said" data-who="Nadia">"And mass goes on watch."</span> The board reads the exit criteria aloud. The detailed design is complete and meets its requirements, every margin clears its floor, and every review item has a disposition. CDR passes with fourteen actions at ten past six. The released drawings become the product baseline, under the board from tonight. Jun adds one line to the register: mass on watch, trigger at 750 kilograms, with Wes's name beside it.`,
           why:`CDR closes on its exit criteria: a complete detailed design that meets its requirements with adequate margin, ready to build. Passing sets the build to baseline. A margin that clears its floor by a little still gets watched, with a trigger.`},
         {t:`Pass it on the exit criteria, with every margin clearing its CDR floor.`, s:1, d:{trust:3,conf:1,health:0},
           after:`It's true, and the minutes say so. Mass goes into the build with no trigger on it, so the first warning will be a weigh-in.`,
           why:`Clearing the floor meets the criterion. A thin margin still needs active tracking with a trigger after the review.`},
         {t:`Keep CDR open until the mass margin is back above ten percent.`, s:0, d:{trust:2,conf:-1,health:-3},
-          after:`Mallory hears her out, then reads the exit criteria aloud himself, one at a time. Every one is met. The board passes it at ten past six over her objection, and the margin goes into the build with no trigger on it.`,
+          after:`Mallory hears me out, then reads the exit criteria aloud himself, one at a time. Every one is met. The board passes it at ten past six over my objection, and the margin goes into the build with no trigger on it.`,
           why:`The exit criteria were met. Margin is managed through the TPM and its triggers, not by holding the review past its criteria.`},
         {t:`Pass it, and ask Halo to raise the mass allocation now for later growth.`, s:0, d:{trust:3,conf:-1,health:-3},
           after:`Mallory says he'll ask his arm team. To him it sounds like FRO doesn't believe its own numbers.`,
@@ -338,7 +338,7 @@
     (hid
       ?`The chair of FRO's board had sat in the back row both days, which she'd never done for a design review. When it was over she asked Amara for the full register, every line, and Amara handed it to her printed.`
       :`Amara walked Halo's people down to the lobby.`+osp+` Wes went back to his desk, because the aft ring's drawings still had a week of changes in them.`),
-    `Her bag was already in the car. She was halfway across the high bay to the side door when Tiago called her over. He had the forward hatch's qualification article off its stand and hanging from the crane on its sling, with a load cell between the hook and the sling. Gus, the test cell technician, kept a hand on the tag line so it wouldn't turn.`,
+    `My bag was already in the car. I was halfway across the high bay to the side door when Tiago called me over. He had the forward hatch's qualification article off its stand and hanging from the crane on its sling, with a load cell between the hook and the sling. Gus, the test cell technician, kept a hand on the tag line so it wouldn't turn.`,
     (cut
       ?`It had never been in the chamber. With no leak test left on the schedule it had sat on the stand for three weeks, and Tiago wanted one number off it before it went to storage.`
       :wait
@@ -348,11 +348,11 @@
     `Jun's roll-up had the hatch assembly, door, frame and ring, at 850 kilograms, calculated from released drawings, with six percent on top for growth. Fifty one kilograms of room.`,
     `The display climbed, wavered while the hatch settled, and stopped.`,
     `Gus read it off. <span class="said" data-who="Gus">"Nine oh six."</span>`,
-    `Fifty six over the drawings. Five past its whole allowance, on the first part FRO had made with its own hands. She did the rest standing there. If every calculated part came in like this one, growth would run fifty kilograms past what Jun had allowed, and the margin would come down to 810. Sixty over the floor.`+(pad||both?` Not seventeen hundred. Not anything like what Halo had taken home.`:``)+(wes?` Wes had said structure would use all of its six percent. This piece had used all of it, and five kilograms more.`:``),
+    `Fifty six over the drawings. Five past its whole allowance, on the first part FRO had made with its own hands. I did the rest standing there. If every calculated part came in like this one, growth would run fifty kilograms past what Jun had allowed, and the margin would come down to 810. Sixty over the floor.`+(pad||both?` Not seventeen hundred. Not anything like what Halo had taken home.`:``)+(wes?` Wes had said structure would use all of its six percent. This piece had used all of it, and five kilograms more.`:``),
     `<span class="said" data-who="Tiago">"That's still a pass,"</span> Tiago said. It was. It was inside everything anyone had promised.`,
-    `<span class="said" data-who="Nadia" data-tone="Careful, plain, uneasy.">"Weigh it again?"</span>`,
+    `<span class="said" data-who="Nadia" data-tone="Careful, plain, uneasy.">"Weigh it again?"</span> I asked.`,
     `Gus lowered it an inch, took it back up, and didn't ask why. The numbers climbed and wavered and stopped in the same place.`,
-    `Pueblo was two hours south, and her father would ask how the review went, and she'd tell him it passed. Then she'd tell him the rest.`
+    `Pueblo was two hours south, and my father would ask how the review went, and I'd tell him it passed. Then I'd tell him the rest.`
   ]},
   episode:{src:`audio/full-ch08.mp3`, len:`about 35 minutes`},
   next:`Pueblo`

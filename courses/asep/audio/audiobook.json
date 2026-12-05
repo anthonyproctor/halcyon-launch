@@ -3,121 +3,121 @@
   "2": {
    "story": {
     "src": "audio/story/full-ch02.mp3",
-    "min": 21.8
+    "min": 23.9
    },
    "study": {
     "src": "audio/full-ch02.mp3",
-    "min": 43.2
+    "min": 45.7
    }
   },
   "3": {
    "story": {
     "src": "audio/story/full-ch03.mp3",
-    "min": 22.6
+    "min": 24.7
    },
    "study": {
     "src": "audio/full-ch03.mp3",
-    "min": 45.6
+    "min": 46.7
    }
   },
   "1": {
    "story": {
     "src": "audio/story/full-ch01.mp3",
-    "min": 26.3
+    "min": 26.2
    },
    "study": {
     "src": "audio/full-ch01.mp3",
-    "min": 50.0
+    "min": 49.9
    }
   },
   "4": {
    "story": {
     "src": "audio/story/full-ch04.mp3",
-    "min": 25.2
+    "min": 27.3
    },
    "study": {
     "src": "audio/full-ch04.mp3",
-    "min": 51.0
+    "min": 52.6
    }
   },
   "5": {
    "story": {
     "src": "audio/story/full-ch05.mp3",
-    "min": 27.7
+    "min": 30.3
    },
    "study": {
     "src": "audio/full-ch05.mp3",
-    "min": 49.4
+    "min": 51.7
    }
   },
   "6": {
    "story": {
     "src": "audio/story/full-ch06.mp3",
-    "min": 29.0
+    "min": 31.7
    },
    "study": {
     "src": "audio/full-ch06.mp3",
-    "min": 54.9
+    "min": 57.2
    }
   },
   "7": {
    "story": {
     "src": "audio/story/full-ch07.mp3",
-    "min": 29.0
+    "min": 31.2
    },
    "study": {
     "src": "audio/full-ch07.mp3",
-    "min": 53.7
+    "min": 55.4
    }
   },
   "8": {
    "story": {
     "src": "audio/story/full-ch08.mp3",
-    "min": 27.8
+    "min": 30.3
    },
    "study": {
     "src": "audio/full-ch08.mp3",
-    "min": 50.3
+    "min": 52.8
    }
   },
   "9": {
    "story": {
     "src": "audio/story/full-ch09.mp3",
-    "min": 35.2
+    "min": 38.6
    },
    "study": {
     "src": "audio/full-ch09.mp3",
-    "min": 64.1
+    "min": 67.5
    }
   },
   "10": {
    "story": {
     "src": "audio/story/full-ch10.mp3",
-    "min": 32.3
+    "min": 35.6
    },
    "study": {
     "src": "audio/full-ch10.mp3",
-    "min": 54.2
+    "min": 57.6
    }
   },
   "11": {
    "story": {
     "src": "audio/story/full-ch11.mp3",
-    "min": 34.4
+    "min": 38.2
    },
    "study": {
     "src": "audio/full-ch11.mp3",
-    "min": 57.2
+    "min": 59.8
    }
   },
   "12": {
    "story": {
     "src": "audio/story/full-ch12.mp3",
-    "min": 35.4
+    "min": 38.0
    },
    "study": {
     "src": "audio/full-ch12.mp3",
-    "min": 64.5
+    "min": 67.2
    }
   }
  }
