@@ -116,7 +116,7 @@ window.HALCYON_REVIEW.afoqt={
       {name:"Tricks", d:"X is the column across the top. Y is the row down the side. Find the column, then slide down to the row, and say the sign out loud in your head so a minus doesn't vanish.", ch:1, sec:5}
     ]},
     {group:"10. Instrument Comprehension", note:"Can you see the airplane's attitude and heading from two dials?", items:[
-      {name:"Traps", d:"Wrong pictures often miss on just one thing: bank, pitch or heading. Two may look right until you check that cue.", ch:8, sec:4},
+      {name:"Traps", d:"On the practice tests each wrong picture misses on two or three cues, and the wrong ones don't agree with each other. The picture most like the others isn't the answer. Read every cue off the dials.", ch:8, sec:4},
       {name:"Pacing", where:"About 12 seconds each", d:"Check the cues in the same order every time, and throw out a picture the moment one cue misses.", ch:8, sec:4},
       {name:"Tricks", d:"You're looking north, east on your right. Horizon below the little airplane means climbing, above means diving. Whichever end of the horizon line sits higher, that's your low wing side. The pointer at the top agrees. East points the nose right, west left, south at you, north away.", ch:8, sec:3}
     ]},

@@ -3,6 +3,8 @@
 // Part B is M17 Situational Judgment, M18 Physical Science, M19 Table Reading, M20 Instrument Comprehension, M21 Block Counting, M22 Aviation Information.
 // Every item reads the same 21 by 21 grid (kind="xytable" seed="5309", a new grid; Test 1 used seed 4127); the key is HalcyonFigs.xyVal(5309,x,y).
 // Distractors are the value with X and Y swapped and the cells next door (HalcyonFigs.xyNear), then values one or two off.
+// Since 2026-12-04 about one item in three (every index i with i % 3 == 1) trades its last distractor for a value from a far part of the grid,
+// 9 to 16 away from the key, because the real test mixes far values in with the neighbors.
 // Tasks: TR 40. Keys by slot: 8/8/8/8/8.
 // Original items written for Halcyon, not taken from the AFOQT information pamphlet, any official sample or any prep book, and none repeats a
 // chapter quiz item or a Practice Test 1 item (checked 2026-11-07 against ch01 to ch03 and t1_*.js). Halcyon isn't affiliated with or endorsed by the Department of the
@@ -31,8 +33,8 @@ C.mock.push({ part:`M19: Table Reading`, formName:`Test 2: Table Reading`, quest
         `58`,
         `54`,
         `56`,
-        `55`],
-  a:2, why:`54. Swap X and Y and you'd have hit 51.`,
+        `42`],
+  a:2, why:`54. Swap X and Y and you'd have hit 51. 42 comes from a far part of the grid.`,
   task:`TR`, domain:`Speed and Spatial` },
 
 { q:`X = 8, Y = 4`,
@@ -59,10 +61,10 @@ C.mock.push({ part:`M19: Table Reading`, formName:`Test 2: Table Reading`, quest
   fig:`<prop type="chart" kind="xytable" title="Table Reading" seed="5309" n="10"></prop>`,
   opts:[`53`,
         `55`,
-        `56`,
+        `66`,
         `54`,
         `51`],
-  a:3, why:`54. One row down you'd have hit 53.`,
+  a:3, why:`54. One row down you'd have hit 53. 66 comes from a far part of the grid.`,
   task:`TR`, domain:`Speed and Spatial` },
 
 { q:`X = -9, Y = -6`,
@@ -87,12 +89,12 @@ C.mock.push({ part:`M19: Table Reading`, formName:`Test 2: Table Reading`, quest
 
 { q:`X = 10, Y = 1`,
   fig:`<prop type="chart" kind="xytable" title="Table Reading" seed="5309" n="10"></prop>`,
-  opts:[`64`,
+  opts:[`46`,
         `62`,
         `61`,
         `63`,
         `60`],
-  a:1, why:`62. One row up, one column left you'd have hit 60.`,
+  a:1, why:`62. One row up, one column left you'd have hit 60. 46 comes from a far part of the grid.`,
   task:`TR`, domain:`Speed and Spatial` },
 
 { q:`X = -7, Y = 10`,
@@ -120,9 +122,9 @@ C.mock.push({ part:`M19: Table Reading`, formName:`Test 2: Table Reading`, quest
   opts:[`39`,
         `41`,
         `38`,
-        `42`,
+        `51`,
         `40`],
-  a:4, why:`40. One row up, one column right you'd have hit 38.`,
+  a:4, why:`40. One row up, one column right you'd have hit 38. 51 comes from a far part of the grid.`,
   task:`TR`, domain:`Speed and Spatial` },
 
 { q:`X = -3, Y = 1`,
@@ -149,10 +151,10 @@ C.mock.push({ part:`M19: Table Reading`, formName:`Test 2: Table Reading`, quest
   fig:`<prop type="chart" kind="xytable" title="Table Reading" seed="5309" n="10"></prop>`,
   opts:[`54`,
         `52`,
-        `56`,
+        `69`,
         `53`,
         `55`],
-  a:0, why:`54. One row up you'd have hit 52.`,
+  a:0, why:`54. One row up you'd have hit 52. 69 comes from a far part of the grid.`,
   task:`TR`, domain:`Speed and Spatial` },
 
 { q:`X = 5, Y = 4`,
@@ -178,11 +180,11 @@ C.mock.push({ part:`M19: Table Reading`, formName:`Test 2: Table Reading`, quest
 { q:`X = -5, Y = -6`,
   fig:`<prop type="chart" kind="xytable" title="Table Reading" seed="5309" n="10"></prop>`,
   opts:[`53`,
-        `52`,
+        `65`,
         `55`,
         `51`,
         `54`],
-  a:0, why:`53. Swap X and Y and you'd have hit 51.`,
+  a:0, why:`53. Swap X and Y and you'd have hit 51. 65 comes from a far part of the grid.`,
   task:`TR`, domain:`Speed and Spatial` },
 
 { q:`X = 0, Y = 0`,
@@ -208,11 +210,11 @@ C.mock.push({ part:`M19: Table Reading`, formName:`Test 2: Table Reading`, quest
 { q:`X = 2, Y = 1`,
   fig:`<prop type="chart" kind="xytable" title="Table Reading" seed="5309" n="10"></prop>`,
   opts:[`55`,
-        `52`,
+        `37`,
         `56`,
         `53`,
         `54`],
-  a:3, why:`53. One row down, one column right you'd have hit 55.`,
+  a:3, why:`53. One row down, one column right you'd have hit 55. 37 comes from a far part of the grid.`,
   task:`TR`, domain:`Speed and Spatial` },
 
 { q:`X = -3, Y = 3`,
@@ -241,8 +243,8 @@ C.mock.push({ part:`M19: Table Reading`, formName:`Test 2: Table Reading`, quest
         `56`,
         `54`,
         `55`,
-        `52`],
-  a:0, why:`53. One row down you'd have hit 56.`,
+        `38`],
+  a:0, why:`53. One row down you'd have hit 56. 38 comes from a far part of the grid.`,
   task:`TR`, domain:`Speed and Spatial` },
 
 { q:`X = -4, Y = -6`,
@@ -268,11 +270,11 @@ C.mock.push({ part:`M19: Table Reading`, formName:`Test 2: Table Reading`, quest
 { q:`X = -3, Y = 10`,
   fig:`<prop type="chart" kind="xytable" title="Table Reading" seed="5309" n="10"></prop>`,
   opts:[`39`,
-        `43`,
+        `54`,
         `42`,
         `41`,
         `40`],
-  a:3, why:`41. One column right you'd have hit 40.`,
+  a:3, why:`41. One column right you'd have hit 40. 54 comes from a far part of the grid.`,
   task:`TR`, domain:`Speed and Spatial` },
 
 { q:`X = 2, Y = -7`,
@@ -299,10 +301,10 @@ C.mock.push({ part:`M19: Table Reading`, formName:`Test 2: Table Reading`, quest
   fig:`<prop type="chart" kind="xytable" title="Table Reading" seed="5309" n="10"></prop>`,
   opts:[`57`,
         `60`,
-        `59`,
+        `43`,
         `56`,
         `58`],
-  a:0, why:`57. One row down, one column right you'd have hit 60.`,
+  a:0, why:`57. One row down, one column right you'd have hit 60. 43 comes from a far part of the grid.`,
   task:`TR`, domain:`Speed and Spatial` },
 
 { q:`X = -3, Y = 9`,
@@ -328,11 +330,11 @@ C.mock.push({ part:`M19: Table Reading`, formName:`Test 2: Table Reading`, quest
 { q:`X = -6, Y = -1`,
   fig:`<prop type="chart" kind="xytable" title="Table Reading" seed="5309" n="10"></prop>`,
   opts:[`48`,
-        `45`,
+        `36`,
         `46`,
         `49`,
         `47`],
-  a:4, why:`47. One row up, one column right you'd have hit 48.`,
+  a:4, why:`47. One row up, one column right you'd have hit 48. 36 comes from a far part of the grid.`,
   task:`TR`, domain:`Speed and Spatial` },
 
 { q:`X = -5, Y = 6`,
@@ -358,11 +360,11 @@ C.mock.push({ part:`M19: Table Reading`, formName:`Test 2: Table Reading`, quest
 { q:`X = -7, Y = 7`,
   fig:`<prop type="chart" kind="xytable" title="Table Reading" seed="5309" n="10"></prop>`,
   opts:[`41`,
-        `42`,
+        `50`,
         `40`,
         `39`,
         `38`],
-  a:2, why:`40. One row down, one column left you'd have hit 38.`,
+  a:2, why:`40. One row down, one column left you'd have hit 38. 50 comes from a far part of the grid.`,
   task:`TR`, domain:`Speed and Spatial` },
 
 { q:`X = -4, Y = 3`,
@@ -390,9 +392,9 @@ C.mock.push({ part:`M19: Table Reading`, formName:`Test 2: Table Reading`, quest
   opts:[`47`,
         `46`,
         `48`,
-        `50`,
+        `36`,
         `49`],
-  a:2, why:`48. One row down, one column left you'd have hit 47.`,
+  a:2, why:`48. One row down, one column left you'd have hit 47. 36 comes from a far part of the grid.`,
   task:`TR`, domain:`Speed and Spatial` },
 
 { q:`X = 7, Y = 2`,

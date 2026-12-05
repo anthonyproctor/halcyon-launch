@@ -413,6 +413,13 @@ h2 .prog{font-family:var(--ui);font-size:var(--fs-meta);font-weight:400;margin-l
 .qopt:has(.qpic):has(input:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 @media (min-width:760px){.qopt:has(.qpic){width:calc(25% - 8px)}}
 .choice .qpic{width:160px}
+/* picture drill (engine.js drillPicsHTML, AFOQT Instrument Comprehension, 2026-12-04): the dials, then four aircraft tiles, two across on a phone and four on a wide screen; the whole tile is the tap target */
+.drill .dpics{margin:var(--s-4) 0}.dpics .dpicrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+@media (min-width:760px){.dpics .dpicrow{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.drill .dpics .dpic{display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:auto;margin:0;min-height:var(--tap);padding:8px;background:var(--page);border:1px solid var(--line);border-radius:var(--r-md);cursor:pointer}
+.dpic>span[aria-hidden]{flex:1 0 100%;display:block}.dpic .qpic{display:block;width:100%;max-width:200px;margin:0 auto}
+.dpic input{width:20px;height:20px;margin:0}.dpic:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.dpics>.pill{display:inline-block;margin-top:4px}
 /* image figures (FAA-CT-8080-2H pictures, 2026-11-07): the picture in a frame that follows the theme, a tap opens .fzoom full size */
 .pimg{max-width:100%;padding:0;border-left:0}
 .pimg .pzhint{color:var(--muted);font-size:var(--fs-meta);white-space:nowrap}
