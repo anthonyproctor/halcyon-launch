@@ -3,7 +3,7 @@
   "1": {
    "story": {
     "src": "audio/story/full-ch01.mp3",
-    "min": 26.9
+    "min": 27.0
    },
    "study": {
     "src": "audio/full-ch01.mp3",
@@ -23,7 +23,7 @@
   "3": {
    "story": {
     "src": "audio/story/full-ch03.mp3",
-    "min": 25.8
+    "min": 25.7
    },
    "study": {
     "src": "audio/full-ch03.mp3",
@@ -47,7 +47,7 @@
    },
    "study": {
     "src": "audio/full-ch05.mp3",
-    "min": 64.5
+    "min": 64.4
    }
   },
   "6": {
@@ -77,13 +77,13 @@
    },
    "study": {
     "src": "audio/full-ch08.mp3",
-    "min": 85.5
+    "min": 85.6
    }
   },
   "9": {
    "story": {
     "src": "audio/story/full-ch09.mp3",
-    "min": 29.3
+    "min": 29.4
    },
    "study": {
     "src": "audio/full-ch09.mp3",

@@ -250,7 +250,7 @@
           after:`<span class="said" data-who="Vern">"It's a tool,"</span> Vern said. <span class="said" data-who="Vern">"What does a sextant do?"</span> <span class="said" data-who="Kit">"Measures,"</span> I said. <span class="said" data-who="Vern">"What does a headset do?"</span> I crossed it out.`,
           why:`Close, and that's how the test gets you. A headset is a crew chief's tool, but it talks. A sextant measures. When two answers fit the loose relationship, the tighter one wins.`},
         {t:`Write TORQUE WRENCH in the blank.`, s:3, best:true, d:{trust:3,conf:4,health:2},
-          after:`<span class="said" data-who="Kit">"A navigator measures with a sextant. A crew chief measures with a torque wrench,"</span> I said. I wrote it under his capitals, smaller. Vern looked at it for a long time, for something that simple. <span class="said" data-who="Vern">"That's the sentence,"</span> he said. <span class="said" data-who="Vern">"Most people write airplane and can't tell me why."</span>`,
+          after:`<span class="said" data-who="Kit">"A navigator measures with a sextant. A crew chief measures with a torque wrench,"</span> I said. I wrote it under his capitals, smaller. Vern looked at it for a long time, for something that simple. <span class="said" data-who="Vern" data-tone="Dry, level, sure.">"That's the sentence,"</span> he said. <span class="said" data-who="Vern">"Most people write airplane and can't tell me why."</span>`,
           why:`What does a sextant do? Measures. So what does a crew chief measure with? You had it before I finished asking. Verbal Analogies is a relationship test. Say the first pair as a sentence, a navigator measures with a sextant, and the second pair has to fit the same sentence. Name the relationship and the wrong answers fall away.`},
         {t:`Write AIRCRAFT in the blank.`, s:0, d:{trust:-1,conf:-2,health:-1},
           after:`<span class="said" data-who="Vern">"Everybody writes that,"</span> Vern said, not unkindly. <span class="said" data-who="Vern">"The navigator didn't use the airplane to measure anything. Well. Not on purpose."</span>`,
@@ -313,7 +313,7 @@
   ],
   closing:(s,all,G)=>[
     `Graham had the kitchen warm and the radio on low, a basketball game nobody was winning. He was at the fridge whiteboard with a marker, moving my plant shifts around his lab nights for the week, same as every Sunday. In the corner of Saturday he'd drawn his little cartoon tanker. He always did on drill weekends.`,
-    `<span class="said" data-who="Graham">"How was drill?"</span> he asked.`,
+    `<span class="said" data-who="Graham" data-tone="Easy, warm, unhurried.">"How was drill?"</span> he asked.`,
     `I set Vern's napkin on the counter by the mail. ${((s.picks||{})[7]===0||(s.picks||{})[7]===2)?`Then the posting, flattened out with the side of my hand.`:(s.picks||{})[7]===1?`Then my phone, the posting still open on it.`:`I didn't have the posting. I told him what it said anyway, line by line, and found I had nearly all of it by heart.`}`,
     `Graham read it standing up, the way he read lab reports, all the way to the end. He got to the birthday and I watched him do the same math I had. He taught physics. He was faster at it than I was.`,
     (s.score>=27
