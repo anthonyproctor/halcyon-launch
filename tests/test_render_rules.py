@@ -32,9 +32,9 @@ class Env:
             out = {}
             for (t, v, st) in dict.fromkeys(items):
                 p = G._cache_path(t, v, st, G.current_take(t, v, st))
-                if not os.path.exists(p + ".wav"):
+                if not G.has_clip(p):  # .wav or .flac, like the real synth_many (2026-12-05)
                     os.makedirs(os.path.dirname(p), exist_ok=True); open(p + ".wav", "wb").write(silent_wav()); self.synthesized.append((t, v, st))
-                out[(t, v, st)] = G._wav_to_float(open(p + ".wav", "rb").read())
+                out[(t, v, st)] = G.read_clip(p)
             return out
         G.synth_many = fake
 
@@ -80,7 +80,7 @@ class HintedTakeTests(unittest.TestCase):
         self.assertIn(rk, g["NEW_HERE"]); self.assertTrue(g["hint_is_old"](rk, hk))
         g["fresh_hint"](rk, hk)
         self.assertEqual(G.current_take(hk[2], hk[0], hk[1]), 1)
-        self.assertFalse(os.path.exists(g["_take_wav"](hk)), "the hinted request now points at a take with no audio: a fresh one")
+        self.assertFalse(G.has_clip(g["_take_path"](hk)), "the hinted request now points at a take with no audio: a fresh one")
         self.assertEqual(len(g["OLD_HINTS"]), 1)
 
     def test_unchanged_rerender_reuses_the_hinted_take(self):

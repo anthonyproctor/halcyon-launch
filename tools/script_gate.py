@@ -373,9 +373,10 @@ def main():
             todo, skipped = [], []
             for (v, st, t), users in reqs.items():
                 cur = G.current_take(t, v, st)
-                takes = [k for k in range(cur + 1) if os.path.exists(G._cache_path(t, v, st, k) + ".wav")] if a.all_takes else [cur]
-                p = G._cache_path(t, v, st, cur) + ".wav"
-                if not os.path.exists(p): skipped.append({"text": t[:80], "who": users[0][2], "why": "current take not cached"}); continue
+                # a take is cached as .wav or .flac (2026-12-05): G.has_clip / G.clip_file / G.read_clip, never + ".wav"
+                takes = [k for k in range(cur + 1) if G.has_clip(G._cache_path(t, v, st, k))] if a.all_takes else [cur]
+                p = G.clip_file(G._cache_path(t, v, st, cur))
+                if p is None: skipped.append({"text": t[:80], "who": users[0][2], "why": "current take not cached"}); continue
                 if since is not None:
                     bh = G.base_hash(t, v, st)
                     if since.get(bh, 0) == cur and os.path.getmtime(p) <= since_t: continue
@@ -383,7 +384,7 @@ def main():
             clips = []
             for rk, k, users in todo:
                 if (rk, k) in done: continue
-                aud, sr = read_wav(G._cache_path(rk[2], rk[0], rk[1], k) + ".wav"); clips.append(((rk, k), aud, sr))
+                aud, sr = G.read_clip(G._cache_path(rk[2], rk[0], rk[1], k)), G.SR; clips.append(((rk, k), aud, sr))
             log(f"ch{ch} {ed}: {len(todo)} takes to check, {len(clips)} not heard yet in this run")
             heard = transcribe(clips, log) if clips else {}
             audio = {ck: (aud, sr) for ck, aud, sr in clips}

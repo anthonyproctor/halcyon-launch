@@ -75,14 +75,14 @@ def fill(items, log=print):
     need = []
     for (t, v, st, tk) in items:
         p = G._cache_path(t, v, st, tk)
-        if not os.path.exists(p + ".wav"): need.append((p, t, v, st, tk))
+        if not G.has_clip(p): need.append((p, t, v, st, tk))  # .wav or .flac (2026-12-05)
         else: G.STATS["cached"] += 1
     if need and G.MODE == "batch":
         for _ in range(3):
             need = G._batch_run(need, log)
             if not need: break
     for it in need: G._live(*it)
-    return {it: G._wav_to_float(open(G._cache_path(*it) + ".wav", "rb").read()) for it in items}
+    return {it: G.read_clip(G._cache_path(*it)) for it in items}
 
 
 def centroid(course, who, audio_key):

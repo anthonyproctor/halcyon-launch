@@ -264,8 +264,8 @@ def v3_levels(get):
 _CC = {}
 def _cached_clean(k):
     if k not in _CC:
-        p = G._cache_path(k[2], k[0], k[1], _take(k)) + ".wav"
-        _CC[k] = clean(G._wav_to_float(open(p, "rb").read())) if os.path.exists(p) else None
+        p = G._cache_path(k[2], k[0], k[1], _take(k))
+        _CC[k] = clean(G.read_clip(p)) if G.has_clip(p) else None  # .wav or .flac (2026-12-05)
     return _CC[k]
 def _last_gains():  # the speaker gains this chapter edition's last v3 render used, when it leveled the same way (A3.hold_gains)
     r = A3.report_v3(course, key, G.CACHE) or {}
@@ -340,7 +340,7 @@ if not os.environ.get("RETIME"):
           + (f", {len(HELD)} unchanged requests held" if HELD else "")), file=sys.stderr, flush=True)
 def run_jobs(keys):
     for k in keys:  # takes this render makes new (a re-roll asked for before the render, or one made in the rounds below)
-        if not os.path.exists(G._cache_path(k[2], k[0], k[1], G.current_take(k[2], k[0], k[1])) + ".wav"): NEW_HERE.add(k)
+        if not G.has_clip(G._cache_path(k[2], k[0], k[1], G.current_take(k[2], k[0], k[1]))): NEW_HERE.add(k)
     got = G.synth_many([(t, v, st) for (v, st, t) in keys], workers=int(os.environ.get("GEMINI_WORKERS", "4")), log=lambda m: print(m, file=sys.stderr, flush=True))
     for (t, v, st), a in got.items(): jobs[(v, st, t)] = clean(a)
 NEW_HERE = set()  # request keys whose current take was synthesized by this render
@@ -360,7 +360,7 @@ ALIGN = os.environ.get("ALIGN", "ctc")
 if RETIME:  # cache only, never a Gemini call
     for (v, st, t) in list(jobs):
         p = G._cache_path(t, v, st, G.current_take(t, v, st))
-        jobs[(v, st, t)] = clean(G._wav_to_float(open(p + ".wav", "rb").read())) if os.path.exists(p + ".wav") else None
+        jobs[(v, st, t)] = clean(G.read_clip(p)) if G.has_clip(p) else None
 else:
     try: _nt = json.load(open(NT_P))
     except Exception: _nt = {}
@@ -380,8 +380,8 @@ def take_like(text, v, st, page, at):
     best, bc = None, 0.6
     for k in range(G.current_take(text, v, st) + 1):
         p = G._cache_path(text, v, st, k)
-        if not os.path.exists(p + ".wav"): continue
-        a = clean(G._wav_to_float(open(p + ".wav", "rb").read())); i0 = int(at * SR); seg = page[i0:i0 + len(a)]
+        if not G.has_clip(p): continue
+        a = clean(G.read_clip(p)); i0 = int(at * SR); seg = page[i0:i0 + len(a)]
         if len(seg) < len(a) * 0.9: continue
         c = float(np.dot(seg, a[:len(seg)]) / (np.linalg.norm(seg) * np.linalg.norm(a[:len(seg)]) + 1e-9))
         if c > bc: best, bc = a, c
@@ -418,8 +418,8 @@ def run_piece(run, v, st, page=None, at=0.0):
     best, bc = None, 0.6
     for tk in range(G.current_take(text, v, st) + 1):
         p = G._cache_path(text, v, st, tk)
-        if not os.path.exists(p + ".wav"): continue
-        a = split_run(clean(G._wav_to_float(open(p + ".wav", "rb").read())), texts)[n]; i0 = int(at * SR); seg = page[i0:i0 + len(a)]
+        if not G.has_clip(p): continue
+        a = split_run(clean(G.read_clip(p)), texts)[n]; i0 = int(at * SR); seg = page[i0:i0 + len(a)]
         if len(seg) < len(a) * 0.9: continue
         c = float(np.dot(seg, a[:len(seg)]) / (np.linalg.norm(seg) * np.linalg.norm(a[:len(seg)]) + 1e-9))
         if c > bc: best, bc = a, c
@@ -720,12 +720,11 @@ def _pb_load():
 def _pb_save(upd):
     with G._lock:
         d = _pb_load(); d.update(upd); tmpf = f"{PB_P}.{os.getpid()}.tmp"; json.dump(d, open(tmpf, "w")); os.replace(tmpf, PB_P)
-def _take_wav(k, take=None):
-    v, st, t = k; return G._cache_path(t, v, st, G.current_take(t, v, st) if take is None else take) + ".wav"
+def _take_path(k, take=None):  # no extension: the take may be cached as .wav or .flac (2026-12-05), check with G.has_clip
+    v, st, t = k; return G._cache_path(t, v, st, G.current_take(t, v, st) if take is None else take)
 def hint_is_old(rk, hk, rec=None):
     """True when the cached take of hinted request hk was made before the current take of its base request rk"""
-    p = _take_wav(hk)
-    if not os.path.exists(p): return False
+    if not G.has_clip(_take_path(hk)): return False
     r = (rec if rec is not None else _pb_load()).get(G.base_hash(hk[2], hk[0], hk[1]))
     if r and r.get("hinted") == G.current_take(hk[2], hk[0], hk[1]): return r.get("base") != G.current_take(rk[2], rk[0], rk[1])
     return rk in NEW_HERE
@@ -733,7 +732,7 @@ OLD_HINTS = []  # hinted requests whose cached take was passed over for a fresh 
 def fresh_hint(rk, hk):
     if not hint_is_old(rk, hk): return
     v, st, t = hk; was = G.current_take(t, v, st)
-    while os.path.exists(_take_wav(hk)): G.bump_take(t, v, st)
+    while G.has_clip(_take_path(hk)): G.bump_take(t, v, st)
     OLD_HINTS.append({"style": st, "text": t[:80], "take_was": was, "take_now": G.current_take(t, v, st), "base_take": G.current_take(rk[2], rk[0], rk[1])})
     print(f"pace: hinted take {was} of \"{t[:60]}\" predates its base take, making a fresh one", file=sys.stderr, flush=True)
 def record_hints():
@@ -893,7 +892,7 @@ if pin or reverted:
             for (v, st, t), k in pin.items(): tk[G.base_hash(t, v, st)] = k
             tmpf = f"{G._TAKES_P}.{os.getpid()}.tmp"; json.dump(tk, open(tmpf, "w")); os.replace(tmpf, G._TAKES_P)
     for (v, st, t), k in pin.items():
-        p = G._cache_path(t, v, st, k); jobs[(v, st, t)] = clean(G._wav_to_float(open(p + ".wav", "rb").read()))
+        p = G._cache_path(t, v, st, k); jobs[(v, st, t)] = clean(G.read_clip(p))
     redo = sorted({pid for pid in pids for i, seg in enumerate(spec["pages"][pid]) if "t" in seg and seg_key(pid, i, seg) in pin} | reverted)
     print(f"kept an earlier, better take for {len(pin)} requests on {len(redo)} pages", file=sys.stderr, flush=True)
     load_jobs(redo)

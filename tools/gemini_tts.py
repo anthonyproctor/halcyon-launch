@@ -69,11 +69,53 @@ def _cache_path(text, voice, style, take):
 def _wav_to_float(b):
     with wave.open(io.BytesIO(b)) as w:
         sr, ch, raw = w.getframerate(), w.getnchannels(), w.readframes(w.getnframes())
+    return _pcm_to_float(raw, sr, ch)
+
+
+def _pcm_to_float(raw, sr, ch):
     a = np.frombuffer(raw, "<i2").astype(np.float32) / 32768
     if ch > 1: a = a.reshape(-1, ch).mean(1)
     if sr != SR:  # never seen (API returns 24 kHz), but resample linearly to be safe
         a = np.interp(np.arange(0, len(a), sr / SR), np.arange(len(a)), a).astype(np.float32)
     return a
+
+
+# FLAC cache (2026-12-05): a cached clip is <path>.wav or, once tools/cache_compress.py has run, a lossless <path>.flac.
+# New clips are still written as WAV (_store). Readers go through these three, never p + ".wav" directly.
+def clip_file(p):
+    """The cached clip file for path p (no extension), preferring .wav; None if neither exists."""
+    for ext in (".wav", ".flac"):
+        if os.path.exists(p + ext): return p + ext
+    return None
+
+
+def has_clip(p):
+    return clip_file(p) is not None
+
+
+def _flac_pcm(f):
+    """(raw s16le bytes, rate, channels) of a FLAC file: soundfile if installed, else ffmpeg."""
+    try:
+        import soundfile as sf
+    except ImportError:
+        sf = None
+    if sf is not None:
+        d, sr = sf.read(f, dtype="int16", always_2d=True)
+        return d.astype("<i2").tobytes(), sr, d.shape[1]
+    probe = subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries", "stream=sample_rate,channels",
+                                     "-of", "default=nw=1", f]).decode()
+    info = dict(l.split("=", 1) for l in probe.split())
+    raw = subprocess.check_output(["ffmpeg", "-nostdin", "-loglevel", "error", "-i", f, "-f", "s16le", "-acodec", "pcm_s16le", "-"])
+    return raw, int(info["sample_rate"]), int(info["channels"])
+
+
+def read_clip(p):
+    """Float32 audio at SR for the cached clip at p (no extension); bit-identical whether it is stored as WAV or FLAC."""
+    f = clip_file(p)
+    if f is None: raise FileNotFoundError(p + ".wav")
+    if f.endswith(".wav"):
+        with open(f, "rb") as fh: return _wav_to_float(fh.read())
+    return _pcm_to_float(*_flac_pcm(f))
 
 
 def _request(text, voice, style):
@@ -109,10 +151,10 @@ def synth(text, voice, style="", take=None):
     """Return (float32 audio at 24 kHz, info). Cached: a re-render of unchanged text costs nothing."""
     if take is None: take = current_take(text, voice, style)
     p = _cache_path(text, voice, style, take)
-    if os.path.exists(p + ".wav"):
+    if has_clip(p):
         meta = json.load(open(p + ".json")) if os.path.exists(p + ".json") else {}
         with _lock: STATS["cached"] += 1; STATS["cached_audio_tokens"] += meta.get("audio_tokens", 0)
-        return _wav_to_float(open(p + ".wav", "rb").read()), meta
+        return read_clip(p), meta
     wav, usage = _request(text, voice, style)
     meta = _store(p, wav, usage, text, voice, style, take, "standard")
     return _wav_to_float(wav), meta
@@ -209,7 +251,7 @@ def _batch_run(items, log):
                 if data is None: continue
                 p, t, v, sty, tk = row
                 _store(p, base64.b64decode(data["data"]), o["response"].get("usageMetadata", {}), t, v, sty, tk, "batch"); got.add(k)
-            failed += [tuple(x) for k, x in rows.items() if k not in got and not os.path.exists(x[0] + ".wav")]
+            failed += [tuple(x) for k, x in rows.items() if k not in got and not has_clip(x[0])]
             with _lock: _update_batches(lambda pend: pend.pop(name, None))
             log(f"gemini batch {name.split('/')[-1][:10]} {st}: {len(got)}/{len(rows)} ok, {len(mine)} jobs left, {int(time.time() - t0)}s")
     return [it for it in failed if it[0] in want]
@@ -220,7 +262,7 @@ def synth_many(items, workers=6, log=lambda m: None):
     items = list(dict.fromkeys(items)); need = []; paths = {}
     for (t, v, st) in items:
         tk = current_take(t, v, st); p = _cache_path(t, v, st, tk); paths[(t, v, st)] = p
-        if not os.path.exists(p + ".wav"): need.append((p, t, v, st, tk))
+        if not has_clip(p): need.append((p, t, v, st, tk))
         else:
             try: at = json.load(open(p + ".json")).get("audio_tokens", 0)
             except Exception: at = 0
@@ -241,7 +283,7 @@ def synth_many(items, workers=6, log=lambda m: None):
     if need:  # live mode, or batch leftovers
         import concurrent.futures as cf
         with cf.ThreadPoolExecutor(workers) as ex: list(ex.map(lambda it: _live(*it), need))
-    return {it: _wav_to_float(open(paths[it] + ".wav", "rb").read()) for it in items}
+    return {it: read_clip(paths[it]) for it in items}
 
 
 def cost(audio_tokens, text_tokens, tier="standard"):
