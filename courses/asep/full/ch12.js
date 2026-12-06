@@ -334,7 +334,7 @@
     `Amara climbed onto the Centennial Lighting crate. She didn't do the numbers this time. I took the card out of my badge holder and handed it up, and Amara read it out loud. Six weeks late. Four people out.`+(back?` She turned it over. Her three conditions from the board vote were on the back in her own pen, and all three had held.`:``)+` She put it in her shirt pocket.`,
     `<span class="said" data-who="Amara">"I told you six,"</span> she said. <span class="said" data-who="Amara">"It's six."</span> She got down. That was the speech.`,
     (s.picks&&s.picks[8]===3
-      ?`On the dock Mallory uncapped his pen and looked past Amara, at me. <span class="said" data-who="Ken">"Still ready?"</span> he asked. <span class="said" data-who="Nadia">"Still ready,"</span> I said. He signed.`
+      ?`On the dock Mallory uncapped his pen and looked past Amara, at me. <span class="said" data-who="Ken" data-tone="Level, plain, deliberate.">"Still ready?"</span> he asked. <span class="said" data-who="Nadia">"Still ready,"</span> I said. He signed.`
       :`On the dock Mallory uncapped his pen and looked past Amara, at me. <span class="said" data-who="Nadia">"Ready,"</span> I said. I didn't say I thought so. He signed.`),
     `Wes rode in the escort truck. Before he climbed in he walked once around the container with his palm flat on its side, as he'd held it on the cell window during proof.`,
     `At ten to midnight the trailer pulled out under the old sign and its little space station sticker, and turned toward the airport at walking speed behind two police cars. A cargo plane big enough to swallow it was waiting there to take it to the coast.`,

@@ -10,7 +10,7 @@
     `<span class="said" data-who="Tiago">"Monday it goes back in,"</span> Tiago said. <span class="said" data-who="Tiago">"Six o'clock. I'll be here."</span>`,
     `<span class="said" data-who="Nadia">"Tonight it goes on the list,"</span> I said.`,
     `I wrote the discrepancy report at his desk with my coat still on: what was installed, since when, how it got there, and that the rack had run a week of checks on a harness built for a box of ballast. At twenty to six the as-built list said so. Putting the flight harness back became a numbered step, with a check after it and two names beside it.`,
-    `Tiago read it over my shoulder. <span class="said" data-who="Tiago">"It's Friday night,"</span> he said. <span class="said" data-who="Tiago">"It could've waited till Monday."</span>`,
+    `Tiago read it over my shoulder. <span class="said" data-who="Tiago" data-tone="Mild, easy, a little tired.">"It's Friday night,"</span> he said. <span class="said" data-who="Tiago">"It could've waited till Monday."</span>`,
     `<span class="said" data-who="Nadia">"That's how it got to nine days,"</span> I said.`,
     `Gus was in at six on Monday. Ines stood at the rack bay with the report on a clipboard while he made the swap, and she read the flight harness's label out loud before it went in. Then Tiago ran the power stage again from the top, ten percent, half, full, as if the rack had never been switched on. Every reading came up inside the band Jun had written down for it.`,
     `Wes read Brannock's email at the coffee urn with his glasses down his nose. He folded them and put them in his shirt pocket.`,

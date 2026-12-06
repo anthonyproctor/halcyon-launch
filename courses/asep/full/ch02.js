@@ -229,7 +229,7 @@
           why:`A stakeholder requirement turns the need into a checkable, solution independent statement with conditions and a measure, traced to where it came from. "To be determined" with a reason is honest. A design hidden in the requirement isn't.`}
       ]},
     { id:`f2s11`, domain:`Technical`, task:`T11`, title:`How we'll know`, q:`Nothing's built yet, so there's only the floor outline and Jun's model. What's my answer?`,
-      text:(s,all,G)=>[`Tiago found me at the edge of the tape on Monday of week four, still in his coat. <span class="said" data-who="Tiago">"So. Helen's going to ask how we prove it,"</span> he said. <span class="said" data-who="Tiago">"What do we show her?"</span>`],
+      text:(s,all,G)=>[`Tiago found me at the edge of the tape on Monday of week four, still in his coat. <span class="said" data-who="Tiago" data-tone="Easy, thinking it through.">"So. Helen's going to ask how we prove it,"</span> he said. <span class="said" data-who="Tiago" data-tone="Easy, thinking it through.">"What do we show her?"</span>`],
       opts:[
         {t:`Plan timed crew runs on the tape now and in the flight module later.`, s:3, best:true, d:{trust:4,conf:5,health:5},
           after:`We write validation criteria for each emergency scenario: who runs it, in what conditions, and what counts as success, tied to the MOEs. The first runs can happen on the tape in a month. Tiago circles the last line. <span class="said" data-who="Tiago">"In the flight module. With crew. Lights out,"</span> he says.`,
