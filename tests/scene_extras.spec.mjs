@@ -1,0 +1,47 @@
+// Scene extras (2026-12-08): each book's lesson teacher shows in the "In this scene" strip on lesson pages (it was PMP's Ruth only),
+// Danny's Logbook picks its own ambience loops (cockpit, ramp, hangar, airfield, a briefing room for lessons), and a lesson,
+// decision or debrief page shows its scene picture when courses/<id>/art/scenes/<key>.svg exists (assets.js lists it).
+import { test, expect } from "@playwright/test";
+
+async function toLesson(page, route) {
+  await page.goto(route);
+  const next = page.locator("#fnext");
+  await expect(next).toBeVisible({ timeout: 15_000 });
+  await next.click();
+  await expect(page.locator("#page .lesson").first()).toBeVisible();
+}
+
+test("Danny's Logbook ch1 lesson: Abby is in the In this scene strip, first", async ({ page }) => {
+  await toLesson(page, "/#pilot/full/1");
+  const first = page.locator("#page .xray .xp").first();
+  await expect(first).toHaveAttribute("data-x", "abby");
+});
+
+test("Commission ch1 lesson: Vern is in the In this scene strip", async ({ page }) => {
+  await toLesson(page, "/#afoqt/full/1");
+  await expect(page.locator('#page .xray .xp[data-x="vern"]')).toHaveCount(1);
+});
+
+test("Danny's Logbook ambience: lessons in the briefing room, flying in the cockpit, the ramp for a run-up; other books unchanged", async ({ page }) => {
+  await page.goto("/#pilot/full/1");
+  await expect(page.locator("#fnext")).toBeVisible({ timeout: 15_000 });
+  const r = await page.evaluate(() => [window.__amb("", "lesson"), window.__amb("We leveled off at 5,500 feet and I trimmed for cruise.", ""),
+    window.__amb("I did the run-up at the end of the taxiway and checked the mags.", ""), window.__amb("Biscuit sat in the hangar.", ""),
+    window.__amb("The walkaround took twenty minutes on the ramp.", ""), window.__amb("I read the will in a conference room.", "")]);
+  expect(r).toEqual(["briefing", "cockpit", "ramp", "hangar", "airfield", "briefing"]);
+  await page.goto("/#asep/full/1");
+  await expect(page.locator("#fnext")).toBeVisible({ timeout: 15_000 });
+  expect(await page.evaluate(() => [window.__amb("", "lesson"), window.__amb("nothing to match here", "")])).toEqual(["boardroom", "office"]);
+});
+
+test("a scene picture shows on the lesson page when its file is listed, and nothing shows when it isn't", async ({ page }) => {
+  await toLesson(page, "/#pilot/full/1");
+  const listed = await page.evaluate(() => (window.HALCYON_ASSETS || []).includes("courses/pilot/art/scenes/f1-lesson.svg"));
+  const pic = page.locator("#page .scenepic img");
+  if (listed) await expect(pic).toHaveAttribute("src", /courses\/pilot\/art\/scenes\/f1-lesson\.svg$/);
+  else await expect(pic).toHaveCount(0);
+  await page.goto("/#cphims/full/1");
+  await expect(page.locator("#fnext")).toBeVisible({ timeout: 15_000 });
+  await page.locator("#fnext").click();
+  await expect(page.locator("#page .scenepic")).toHaveCount(0);
+});

@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export function assetList() {
   const dirs = ["art", "art/v2", "cast", "cast/v2"];
-  for (const c of fs.readdirSync(path.join(ROOT, "courses"))) for (const d of ["art", "cast"]) dirs.push(`courses/${c}/${d}`);
+  for (const c of fs.readdirSync(path.join(ROOT, "courses"))) for (const d of ["art", "art/scenes", "cast"]) dirs.push(`courses/${c}/${d}`);
   const out = [];
   for (const d of dirs) { let names = []; try { names = fs.readdirSync(path.join(ROOT, d)) } catch (e) { continue }
     for (const f of names) if (/\.(jpg|jpeg|png|webp|svg)$/i.test(f) && fs.statSync(path.join(ROOT, d, f)).isFile()) out.push(`${d}/${f}`) }

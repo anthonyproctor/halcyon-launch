@@ -1,9 +1,13 @@
 {
 "about":"Written by tools/r2_sync.py, never by hand. Each entry: an mp3's repo path and the first 12 hex of the MD5 of the take this code plays. engine.js AU() plays it from HALCYON_AUDIO_BASE/<path with .<hash> before .mp3>; anything unlisted plays from this site. See docs/AUDIO_HOSTING.md.",
 "files":{
+"audio/amb/airfield.mp3":"2b944d60d545",
 "audio/amb/boardroom.mp3":"a5946adab7db",
+"audio/amb/briefing.mp3":"59d499f42cb0",
 "audio/amb/car.mp3":"3fc216b41320",
+"audio/amb/cockpit.mp3":"22623c4db9f9",
 "audio/amb/coffee.mp3":"b9cbfabe3207",
+"audio/amb/hangar.mp3":"406f14bc8be8",
 "audio/amb/hospital.mp3":"91669f9afaf6",
 "audio/amb/jet.mp3":"607f24a688ef",
 "audio/amb/launch.mp3":"6c23be04afe1",
@@ -12,6 +16,7 @@
 "audio/amb/night.mp3":"ce1fddf85e6f",
 "audio/amb/office.mp3":"314ec5469cbe",
 "audio/amb/rain.mp3":"17236bcbe766",
+"audio/amb/ramp.mp3":"d7e300630e80",
 "audio/amb/servers.mp3":"7c28ed47c632",
 "audio/amb/surf.mp3":"bfa1893109e3",
 "audio/amb/wind.mp3":"0aa46ca6e852",

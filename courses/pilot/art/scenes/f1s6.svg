@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" role="img"><style>@media (prefers-reduced-motion:no-preference){
+.steam{animation:steam 3s ease-in-out infinite}@keyframes steam{0%{opacity:0;transform:translateY(6px)}50%{opacity:.8}100%{opacity:0;transform:translateY(-10px)}}
+.glow{animation:glow 3s ease-in-out infinite}@keyframes glow{50%{opacity:.55}}
+.draw{stroke-dasharray:200;animation:draw 6s ease-out infinite}@keyframes draw{0%{stroke-dashoffset:200}45%,100%{stroke-dashoffset:0}}
+.sock{animation:sock 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:0 50%}@keyframes sock{50%{transform:rotate(6deg) scaleX(.94)}}
+.drift{animation:drift 18s ease-in-out infinite alternate}@keyframes drift{to{transform:translateX(30px)}}
+.drift2{animation:drift 13s ease-in-out infinite alternate-reverse}
+.rock{animation:rock 7s ease-in-out infinite;transform-box:view-box;transform-origin:var(--o)}@keyframes rock{50%{transform:rotate(-3deg)}}
+.jig{animation:jig 2.6s ease-in-out infinite;transform-box:view-box;transform-origin:var(--o)}@keyframes jig{0%,40%,100%{transform:rotate(0)}55%{transform:rotate(4deg)}70%{transform:rotate(1deg)}}
+.creep{animation:creep 9s ease-in-out infinite alternate;transform-box:view-box;transform-origin:var(--o)}@keyframes creep{to{transform:rotate(14deg)}}
+.shine{animation:shine 5s ease-in-out infinite}@keyframes shine{50%{opacity:.35}}
+}</style><defs><linearGradient id="f1s6-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f8fb8"/><stop offset="0.7" stop-color="#9fc0d6"/><stop offset="1" stop-color="#dfe6e2"/></linearGradient><linearGradient id="f1s6-ramp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b7f80"/><stop offset="1" stop-color="#55595c"/></linearGradient><radialGradient id="f1s6-light"><stop offset="0" stop-color="#fff6d8" stop-opacity=".8"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient></defs><rect width="640" height="220" fill="url(#f1s6-sky)"/><g transform="translate(0 30)"><path d="M0 110L40 92L72 100L110 78L150 96L190 84L232 66L270 88L318 72L360 92L400 80L440 98L480 76L520 90L560 70L600 88L640 80V150H0Z" fill="#7c87a5"/><g fill="#eef1f5" opacity=".9"><path d="M110 78L126 89L117 86L111 91L104 86L96 88Z"/><path d="M232 66L248 77L239 74L233 79L226 74L218 76Z"/><path d="M318 72L334 83L325 80L319 85L312 80L304 82Z"/><path d="M480 76L496 87L487 84L481 89L474 84L466 86Z"/><path d="M560 70L576 81L567 78L561 83L554 78L546 80Z"/></g><path d="M0 124L60 112L120 122L180 108L240 120L300 110L360 122L420 112L480 124L540 114L600 122L640 116V160H0Z" fill="#5d6c80"/></g><rect y="160" width="640" height="60" fill="url(#f1s6-ramp)"/>
+<path d="M0 0H640V30Q470 52 300 50Q140 48 0 40Z" fill="#e8e6e0"/><path d="M0 34Q150 44 300 44Q470 46 640 26V30Q470 52 300 50Q140 48 0 40Z" fill="#c9ccd1"/>
+<path d="M520 44L600 220" stroke="#c9ccd1" stroke-width="10"/>
+<rect x="306" y="48" width="12" height="8" rx="2" fill="#8a8f96"/>
+<circle class="glow" cx="330" cy="120" r="80" fill="url(#f1s6-light)"/>
+<g transform="rotate(-5 330 130)"><rect x="328" y="40" width="4" height="34" rx="2" fill="#9aa4ad"/><rect x="316" y="70" width="28" height="10" rx="3" fill="#d9dde3"/>
+<rect x="298" y="78" width="64" height="122" rx="10" fill="#eaf3f8" opacity=".55" stroke="#b7c8d4" stroke-width="2.5"/>
+<path d="M302 116Q330 112 358 116V188Q358 196 350 196H310Q302 196 302 188Z" fill="#7fb6e2" opacity=".85"/>
+<ellipse cx="330" cy="116" rx="28" ry="4" fill="#a8d0ee"/>
+<ellipse cx="332" cy="188" rx="10" ry="7.5" fill="#f2f8fc" stroke="#4a86b8" stroke-width="1.6"/><ellipse cx="329" cy="185.5" rx="3" ry="2" fill="#ffffff"/>
+<path d="M306 86V188" stroke="#ffffff" stroke-width="5" opacity=".5" stroke-linecap="round"/></g></svg>

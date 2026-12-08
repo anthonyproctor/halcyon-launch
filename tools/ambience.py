@@ -74,3 +74,27 @@ write("launch", (0.9*shaped(band(15,250,1.3),19)+0.25*crack)*roar,0.5)
 waves=shaped(band(80,3000,0.8),21)*(0.25+env_events(np.arange(0,L,8)+rng.uniform(0,1.5,5),6,"sin"))
 drops2=shaped(band(1500,9000),23)*np.clip(env_events(rng.uniform(0,L,600),0.015),0,1)
 write("surf", 0.8*waves+0.35*shaped(band(300,8000,0.4),22)+0.25*drops2,0.45)
+
+# ===== Danny's Logbook (pilot) settings, 2026-12-08: a small airport on the Colorado Front Range in daylight =====
+def engine(rpm,seed,cyl=4,rough=0.04):
+    """a piston engine heard from outside: firing harmonics (4 cylinder: two fires per turn) with a little cycle to cycle wobble; the
+    firing frequency is rounded so whole cycles fit the loop and it stays seamless"""
+    ff=round(rpm/60*cyl/2*L)/L; wob=1+rough*shaped(band(0.5,6),seed)
+    return sum((0.9**h)*np.sin(2*np.pi*ff*h*t*wob) for h in range(1,14))
+# ramp: a 172 idling on the ramp at about 1,000 RPM, prop buzz, light wind
+write("ramp", 0.55*engine(1000,30)+0.25*shaped(band(150,2500,0.6),31)+0.3*shaped(band(30,500,1.1),32),0.4)
+# cockpit: cruise at 2,400 RPM through a headset: a low, steady drone and airflow, the highs rolled off
+drone=engine(2400,33,rough=0.015); lo=np.fft.irfft(np.fft.rfft(drone)*(f<700),n=N)
+write("cockpit", 0.7*lo/np.max(np.abs(lo))+0.35*shaped(band(60,1200,1.0),34),0.48)
+# airfield: wind across the field, spring birds, a small plane passing in the pattern twice a loop
+pass_=shaped(band(60,1800,0.8),35)*env_events([6,26],10,"sin")
+birds2=sum(chirp(s,rng.uniform(.08,.18),rng.uniform(2600,3800),rng.uniform(3200,5200),rng.uniform(.2,.6)) for s in rng.uniform(0,L,25))
+write("airfield", 0.55*shaped(band(40,900,1.1),36)*(0.7+0.3*np.sin(2*np.pi*t*2/L))+0.45*pass_+0.3*birds2/np.max(np.abs(birds2)),0.48)
+# hangar: a big quiet metal room, a far door's wind, now and then a tool set down
+clink=np.zeros(N)
+for s in rng.uniform(0,L,7): n=int(.6*SR); i=int(s*SR); k=np.arange(n)/SR; clink[(i+np.arange(n))%N]+=(np.sin(2*np.pi*rng.uniform(1800,2600)*k)+0.5*np.sin(2*np.pi*rng.uniform(3800,4600)*k))*np.exp(-k*9)
+write("hangar", 0.7*shaped(band(25,350,1.2),37)+0.2*shaped(band(300,2000,0.7),38)+0.18*clink,0.58)
+# briefing: the club's briefing room for lessons: room tone and a wall clock
+tick=np.zeros(N)
+for s in np.arange(0,L,1.0): n=int(.012*SR); i=int(s*SR); tick[(i+np.arange(n))%N]+=shaped(band(2000,6000),39)[:n]*np.hanning(n)
+write("briefing", 0.85*roomtone+0.12*tick,0.5)
