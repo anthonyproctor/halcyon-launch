@@ -407,6 +407,94 @@ A[8] = frame2(f'''<g class="drift" fill="#e9eef1" opacity=".9"><path d="M230 70q
  '.flat{animation:flat 10s infinite}@keyframes flat{0%,52%{opacity:0}54%,64%{opacity:1}68%,100%{opacity:0}}\n'
  '}</style>')
 
+# Chapters 9 to 12 follow Anthony's standing rule for pictures: daylight, the everyday look of the place in that chapter's
+# season, objects and places, people only as small silhouettes, no storms, no night.
+far_range = ('<path d="M0 300L70 270L130 286L210 252L290 280L360 262L440 240L520 268L600 250L690 274L760 256L840 282L910 270L980 248L1060 270L1130 256L1200 272V320H0Z" fill="#7f8aaa"/>'
+             '<path d="M440 240L462 254L450 252L430 246ZM210 252L228 264L214 262ZM980 248L1000 260L986 258ZM600 250L618 262L606 260Z" fill="#f3f1ec" opacity=".9"/>')
+
+# 9 Cross-Country: a clear November morning over the plains north of Denver. Biscuit cruising east of Greeley, her shadow on
+#   brown fields and pale center pivots, a county road ruled north, a grain elevator by the railroad, and the Front Range far
+#   behind with fresh snow on it. Biscuit rides the air gently, her shadow follows, the clouds drift.
+fields = "".join(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{c}"/>' for x, y, w, h, c in (
+    (0, 318, 300, 40, "#a8956c"), (300, 318, 260, 40, "#b9a77f"), (560, 318, 340, 40, "#9c8a62"), (900, 318, 300, 40, "#b3a173"),
+    (0, 358, 420, 56, "#b9a77f"), (420, 358, 380, 56, "#a8956c"), (800, 358, 400, 56, "#c4b48d"),
+    (0, 414, 520, 66, "#9c8a62"), (520, 414, 380, 66, "#b3a173"), (900, 414, 300, 66, "#a8956c")))
+pivots = "".join(f'<ellipse cx="{x}" cy="{y}" rx="{r}" ry="{r*.3:.1f}" fill="#8f9a6a"/>' for x, y, r in ((160, 340, 46), (760, 336, 36), (1040, 388, 64), (330, 446, 70)))
+A[9] = frame2(f'''{far_range}<rect x="0" y="312" width="{W}" height="168" fill="#a8956c"/>{fields}{pivots}
+<path d="M640 312L560 480" stroke="#d9cfb6" stroke-width="5"/><path d="M0 398L1200 372" stroke="#6b5a4a" stroke-width="3"/>
+<g transform="translate(880 330)"><rect x="0" y="-62" width="26" height="62" fill="#c9ccd1"/><rect x="28" y="-48" width="16" height="48" fill="#b9bec4"/><path d="M-2 -62l15-12 15 12z" fill="#9aa4ad"/><rect x="8" y="-86" width="10" height="14" fill="#9aa4ad"/></g>
+<g fill="#7d6f5a"><rect x="828" y="318" width="40" height="14"/><rect x="930" y="316" width="30" height="16"/></g>
+<g class="drift" fill="#f3f5f6" opacity=".9"><path d="M120 92q20-30 60-18q24-22 56 -2q34-6 40 22q-80 12-156-2z"/><path d="M800 60q22-26 58-12q30-18 54 6q30 0 32 20q-74 10-144-14z"/></g>
+<g class="drift2"><g class="fade"><ellipse cx="560" cy="430" rx="120" ry="8" fill="#000" opacity=".16"/></g></g>
+<g class="rock" style="--o:600px 120px"><g transform="translate(400 -70) scale(2)">{biscuit_r()}</g></g>''',
+ f'<defs><linearGradient id="sky9" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f84b8"/><stop offset=".72" stop-color="#b3cde0"/><stop offset="1" stop-color="#e4e8e2"/></linearGradient></defs>'
+ f'<rect width="{W}" height="{H}" fill="url(#sky9)"/>')
+
+# 10 The No-Go: a gray, still December afternoon at the tie down, the day Jordan drove instead. Biscuit tied down with her
+#   cover on, ropes and chocks set, a high thin overcast over the Front Range and nothing dramatic in it. In front, the hood of
+#   Jordan's car with her keys and a paper coffee on it. The coffee steams and the windsock stirs.
+cover10 = '<path d="M56 90L72 76L84 67H132L142 84L138 100H60Z" fill="#4f6f8a"/><path d="M84 67H132" stroke="#3f5a72" stroke-width="2"/>'
+row10 = "".join(f'<g transform="translate({x} 236) scale(.5)" opacity=".75">{biscuit()}{cover10}</g>' for x in (-30, 70, 930, 1030))
+A[10] = frame2(f'''{far_range}<path d="M0 306L100 290L190 300L290 286L380 298L480 282L580 296L700 284L800 296L900 286L1000 298L1100 288L1200 296V320H0Z" fill="#5f6c82"/>
+<rect x="0" y="316" width="{W}" height="164" fill="url(#ramp10)"/><path d="M0 318H1200" stroke="#e9eef1" stroke-width="5" opacity=".8"/>
+{row10}
+<g transform="translate(330 70) scale(2.6)">{biscuit()}{cover10}</g>
+<g stroke="#d9d2bf" stroke-width="3"><path d="M565 300L590 448M762 300L792 446M456 324L440 450"/></g><g fill="#5a6470"><rect x="580" y="444" width="24" height="8" rx="2"/><rect x="782" y="442" width="24" height="8" rx="2"/></g>
+<g fill="#e0b25c"><path d="M432 418l10-14h14l10 14z"/><path d="M596 420l10-14h14l10 14z"/></g>
+<path d="M1110 250V420" stroke="#9aa4ad" stroke-width="5"/><circle cx="1110" cy="248" r="4" fill="#9aa4ad"/>
+<g class="limp"><path d="M1116 254Q1134 254 1132 268L1128 312Q1124 318 1118 316L1112 270Q1104 256 1116 254Z" fill="#e8743b"/><path d="M1114 272L1131 270M1118 292L1130 291" stroke="{CRM}" stroke-width="7"/></g>
+<path d="M0 480V412Q300 370 640 384Q900 394 1000 480Z" fill="#7a3434"/><path d="M0 418Q300 378 640 392" stroke="#9a4a46" stroke-width="5" fill="none"/>
+<g transform="translate(250 418)"><circle r="12" fill="none" stroke="#c9ccd1" stroke-width="5"/><rect x="8" y="-4" width="46" height="9" rx="3" fill="#c9ccd1"/><rect x="-28" y="-10" width="22" height="30" rx="6" fill="#2b2f36"/></g>
+<g transform="translate(430 404)"><path d="M-16 0L-20 -50H20L16 0Z" fill="#f3f1ec"/><path d="M-19 -34H19L18 -18H-18Z" fill="#9a6a44"/><rect x="-23" y="-58" width="46" height="10" rx="4" fill="#e2ddd2"/></g>
+<path class="steam" d="M420 340q8-14 0-26M440 340q8-14 0-26" stroke="{CRM}" stroke-width="4" fill="none" opacity=".6"/>''',
+ f'<defs><linearGradient id="sky10" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a98a8"/><stop offset=".7" stop-color="#c2cbd2"/><stop offset="1" stop-color="#dde2e4"/></linearGradient>'
+ f'<linearGradient id="ramp10" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b7f80"/><stop offset="1" stop-color="#4f5457"/></linearGradient></defs>'
+ f'<rect width="{W}" height="{H}" fill="url(#sky10)"/>')
+
+# 11 The Written: the club table in January, the study pile before the knowledge test. The fat regulations paperback, the
+#   spiral bound testing supplement open to a made up chart (never an FAA figure), Danny's heavy metal E6B and a plastic one,
+#   a highlighter, Abby's green pen, coffee, and the snowy ramp out the window with Biscuit on it. The highlighter stroke
+#   draws itself and the coffee steams.
+A[11] = frame2(f'''<rect width="{W}" height="{H}" fill="#d9cfbd"/>
+<rect x="700" y="30" width="420" height="230" fill="#bfb29c"/><g clip-path="url(#win11)"><rect x="712" y="42" width="396" height="206" fill="url(#sky11)"/>
+<g transform="translate(712 50) scale(.7 .9)"><path d="M0 120L70 90L130 106L210 72L290 100L360 82L440 60L520 88L600 70V200H0Z" fill="#8a95b2"/><path d="M440 60L464 76L450 74L430 68ZM210 72L230 86L214 84Z" fill="#f6f8fa"/></g>
+<rect x="712" y="186" width="396" height="62" fill="#7b7f80"/><path d="M712 186H1108" stroke="#eef1f4" stroke-width="10"/>
+<g transform="translate(800 110) scale(.8)">{biscuit()}</g></g><path d="M910 42V248M712 145H1108" stroke="#bfb29c" stroke-width="10"/>
+<rect x="0" y="292" width="{W}" height="188" fill="#a77d55"/><path d="M0 292H1200" stroke="#8a6444" stroke-width="5"/><g stroke="#946a46" stroke-width="2" opacity=".7"><path d="M0 340H1200M0 400H1200M0 452H1200"/></g>
+<g transform="rotate(-5 240 300)"><rect x="110" y="140" width="250" height="190" rx="4" fill="#2d4f7a"/><rect x="110" y="140" width="22" height="190" fill="#23395b"/><rect x="152" y="172" width="170" height="44" fill="{CRM}"/>
+<text x="237" y="203" text-anchor="middle" font-family="Arial" font-weight="900" font-size="24" fill="#23395b">FAR / AIM</text><rect x="110" y="326" width="250" height="14" fill="{CRM}"/></g>
+<g transform="rotate(3 600 380)"><rect x="440" y="300" width="160" height="150" fill="#f2efe6"/><rect x="604" y="300" width="160" height="150" fill="#efece4"/>
+<path d="M452 312h136v126h-136zM616 312h136v126h-136z" fill="#e2e6c8"/><path d="M452 380q50-20 90 4t46-10v64h-136z" fill="#cfd7a6"/><path d="M616 350q70 26 136 -6v94h-136z" fill="#d3dcae"/>
+<circle cx="540" cy="350" r="22" fill="none" stroke="#c060a0" stroke-width="3" opacity=".8"/><path d="M640 420L740 330" stroke="#9cc3dc" stroke-width="3"/>
+{"".join(f'<circle cx="602" cy="{310+i*14}" r="4" fill="none" stroke="#5a6470" stroke-width="2"/>' for i in range(10))}</g>
+<g transform="translate(900 380)"><circle r="76" fill="#b9bec4"/><circle r="76" fill="none" stroke="#8a8f96" stroke-width="5"/><circle r="58" fill="#e8e6e0"/><circle r="5" fill="#5a6470"/>
+<g stroke="#9aa4ad" stroke-width="2">{"".join(f'<path d="M0 -58V-46" transform="rotate({a})"/>' for a in range(0, 360, 15))}</g><circle cx="18" cy="-22" r="3" fill="#6b6f75"/></g>
+<g transform="translate(1080 420)"><circle r="46" fill="#f3f1ec" stroke="#c9ccd1" stroke-width="3"/><circle r="30" fill="none" stroke="#b9bfc6" stroke-width="2"/></g>
+<path class="scrawl" d="M180 430H400" stroke="#f2df52" stroke-width="16" opacity=".6"/><g transform="rotate(-18 420 440)"><rect x="380" y="430" width="120" height="18" rx="6" fill="#e9d84a"/><rect x="490" y="430" width="24" height="18" rx="3" fill="#d6c23a"/></g>
+<g transform="rotate(10 120 420)"><rect x="40" y="414" width="140" height="11" rx="4" fill="#2f8a56"/><path d="M180 414l16 5.5-16 5.5z" fill="#c9ccd1"/></g>
+<path d="M1080 234h70v60q0 16-16 16h-38q-16 0-16-16z" fill="{TEAL}" transform="translate(-480 -20)"/><path d="M670 234q22 0 22 18t-22 18" fill="none" stroke="{TEAL}" stroke-width="8"/>
+<path class="steam" d="M620 196q8-14 0-26M644 196q8-14 0-26" stroke="#ffffff" stroke-width="4" fill="none" opacity=".6"/>''',
+ f'<defs><linearGradient id="sky11" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f88c0"/><stop offset=".7" stop-color="#a3c4de"/><stop offset="1" stop-color="#e6edf1"/></linearGradient>'
+ f'<clipPath id="win11"><rect x="712" y="42" width="396" height="206"/></clipPath></defs>')
+
+# 12 Checkride: Monday morning, March 22, clear and still after the upslope snow. Biscuit climbing away from 35R northbound,
+#   eight inches of new snow banked along the runway, and by the FBO door, behind the painted line, three small figures with
+#   one hand up; one more at the fence by the gate. Biscuit climbs, her beacon blinks, the windsock hangs in the calm.
+A[12] = frame2(f'''{far_range}<path d="M0 306L100 290L190 300L290 286L380 298L480 282L580 296L700 284L800 296L900 286L1000 298L1100 288L1200 296V320H0Z" fill="#5f6c82"/>
+<path d="M0 300q100-12 200 0t200 0t200 0t200 0t200 0t200 0v20H0z" fill="#eef1f4"/>
+<rect x="0" y="316" width="{W}" height="164" fill="#eef1f4"/><rect x="0" y="388" width="{W}" height="56" fill="#5e6266"/><path d="M0 390H1200M0 442H1200" stroke="{CRM}" stroke-width="3" opacity=".85"/><path d="M0 416H1200" stroke="{CRM}" stroke-width="3" stroke-dasharray="60 40" opacity=".8"/>
+<path d="M0 384q300-10 600 0t600 0v6H0zM0 446q300 10 600 0t600 0v8H0z" fill="#f8fafb"/>
+<rect x="760" y="300" width="300" height="56" fill="#c9b99a"/><rect x="760" y="292" width="300" height="10" fill="#8a7a62"/>{"".join(f'<rect x="{776+i*40}" y="312" width="26" height="18" fill="#7f97a8"/>' for i in range(7))}<rect x="900" y="326" width="30" height="30" fill="#5a6a74"/>
+<path d="M780 372H1040" stroke="#e0b25c" stroke-width="3"/>
+<g fill="#2f3a44"><rect x="890" y="352" width="7" height="18" rx="2"/><circle cx="893.5" cy="348" r="4"/><path d="M908 372l3-20h8l3 20z"/><circle cx="915" cy="348" r="4"/><path d="M920 354l8-12" stroke="#2f3a44" stroke-width="3"/><rect x="930" y="352" width="7" height="18" rx="2"/><circle cx="933.5" cy="348" r="4"/>
+<rect x="1110" y="346" width="7" height="18" rx="2"/><circle cx="1113.5" cy="342" r="4"/></g><path d="M1070 330V368M1064 336h136M1064 350h136M1064 364h136" stroke="#9aa4ad" stroke-width="2"/>
+<g class="fade"><ellipse cx="420" cy="438" rx="200" ry="8" fill="#000" opacity=".18"/></g>
+<g class="climb"><g transform="translate(150 -150) rotate(-8 520 390) scale(3)">{biscuit_r()}<circle class="blink" cx="28" cy="49" r="2.4" fill="#e04a3b"/></g></g>
+<path d="M60 250V380" stroke="#9aa4ad" stroke-width="5"/><circle cx="60" cy="248" r="4" fill="#9aa4ad"/>
+<g class="limp"><path d="M66 254Q84 254 82 268L78 312Q74 318 68 316L62 270Q54 256 66 254Z" fill="#e8743b"/><path d="M64 272L81 270M68 292L80 291" stroke="{CRM}" stroke-width="7"/></g>''',
+ f'<defs><linearGradient id="sky12" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a7ec4"/><stop offset=".7" stop-color="#9cc4e4"/><stop offset="1" stop-color="#e8f0f6"/></linearGradient></defs>'
+ f'<rect width="{W}" height="{H}" fill="url(#sky12)"/>')
+
 out = os.path.join(ROOT, "courses", "pilot", "art")
 os.makedirs(out, exist_ok=True)
 for n, s in A.items():

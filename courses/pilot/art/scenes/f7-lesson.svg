@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" role="img"><style>@media (prefers-reduced-motion:no-preference){
+.steam{animation:steam 3s ease-in-out infinite}@keyframes steam{0%{opacity:0;transform:translateY(6px)}50%{opacity:.8}100%{opacity:0;transform:translateY(-10px)}}
+.glow{animation:glow 3s ease-in-out infinite}@keyframes glow{50%{opacity:.55}}
+.draw{stroke-dasharray:200;animation:draw 6s ease-out infinite}@keyframes draw{0%{stroke-dashoffset:200}45%,100%{stroke-dashoffset:0}}
+.sock{animation:sock 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:0 50%}@keyframes sock{50%{transform:rotate(6deg) scaleX(.94)}}
+.drift{animation:drift 18s ease-in-out infinite alternate}@keyframes drift{to{transform:translateX(30px)}}
+.drift2{animation:drift 13s ease-in-out infinite alternate-reverse}
+.rock{animation:rock 7s ease-in-out infinite;transform-box:view-box;transform-origin:var(--o)}@keyframes rock{50%{transform:rotate(-3deg)}}
+.jig{animation:jig 2.6s ease-in-out infinite;transform-box:view-box;transform-origin:var(--o)}@keyframes jig{0%,40%,100%{transform:rotate(0)}55%{transform:rotate(4deg)}70%{transform:rotate(1deg)}}
+.creep{animation:creep 9s ease-in-out infinite alternate;transform-box:view-box;transform-origin:var(--o)}@keyframes creep{to{transform:rotate(14deg)}}
+.shine{animation:shine 5s ease-in-out infinite}@keyframes shine{50%{opacity:.35}}
+}</style><defs><linearGradient id="f7-lesson-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a82be"/><stop offset="0.7" stop-color="#9dc3dc"/><stop offset="1" stop-color="#e6ece9"/></linearGradient><clipPath id="f7l-w"><rect x="446" y="32" width="148" height="88"/></clipPath></defs><rect width="640" height="220" fill="#d9cfbd"/><rect y="186" width="640" height="34" fill="#7a6a58"/><rect y="182" width="640" height="5" fill="#bfb29c"/>
+<rect x="40" y="14" width="360" height="126" rx="4" fill="#9aa4ad"/><rect x="45" y="19" width="350" height="116" fill="#f3f1ec"/><rect x="54" y="140" width="332" height="6" rx="2" fill="#8a8f96"/>
+<circle cx="130" cy="74" r="38" fill="none" stroke="#2d6b7a" stroke-width="2.6" stroke-dasharray="10 6"/><circle cx="130" cy="74" r="4" fill="#23395b"/><path d="M168 74l-5 9h10z" fill="#2d6b7a"/>
+<path d="M230 84Q260 60 330 70Q300 82 230 84Z" fill="none" stroke="#23395b" stroke-width="2.6"/><path d="M200 96L236 84" stroke="#c0473b" stroke-width="2.4"/><path d="M200 96l8-6v8z" fill="#c0473b"/>
+<path d="M230 84L340 84" stroke="#9aa4ad" stroke-width="1.6" stroke-dasharray="4 4"/>
+<g stroke="#9aa4ad" stroke-width="3" stroke-linecap="round"><path d="M70 120h60M220 116h90M220 126h60"/></g>
+<rect x="440" y="26" width="160" height="100" fill="#bfb29c"/><g clip-path="url(#f7l-w)"><rect x="446" y="32" width="148" height="88" fill="url(#f7-lesson-sky)"/>
+<g transform="translate(320 4) scale(.5) translate(0 60)"><g transform="translate(0 0)"><path d="M0 110L40 92L72 100L110 78L150 96L190 84L232 66L270 88L318 72L360 92L400 80L440 98L480 76L520 90L560 70L600 88L640 80V150H0Z" fill="#7c87a5"/><g fill="#eef1f5" opacity=".9"><path d="M110 78L126 89L117 86L111 91L104 86L96 88Z"/><path d="M232 66L248 77L239 74L233 79L226 74L218 76Z"/><path d="M318 72L334 83L325 80L319 85L312 80L304 82Z"/><path d="M480 76L496 87L487 84L481 89L474 84L466 86Z"/><path d="M560 70L576 81L567 78L561 83L554 78L546 80Z"/></g><path d="M0 124L60 112L120 122L180 108L240 120L300 110L360 122L420 112L480 124L540 114L600 122L640 116V160H0Z" fill="#5d6c80"/></g></g><rect x="446" y="102" width="148" height="18" fill="#6b6f72"/></g><path d="M520 32V120M446 76H594" stroke="#bfb29c" stroke-width="4"/>
+<path d="M300 170h300l-6 8H306z" fill="#e6e1d6"/><g stroke="#8a8f96" stroke-width="4"><path d="M330 178L370 214M370 178L330 214M530 178L570 214M570 178L530 214"/></g>
+<rect x="436" y="160" width="40" height="10" rx="3" fill="#3a3f46"/><path d="M456 160V128" stroke="#5a5f66" stroke-width="3"/>
+<g class="rock" style="--o:456px 120px"><g transform="translate(456 122) rotate(-16) scale(.72)">
+<path d="M-56 -4H56L54 2H-54Z" fill="#f3f1ec"/><path d="M-56 -4H-44V2H-54Z" fill="#7a2e3a"/><path d="M-10 -6Q0 -12 10 -6V12Q0 16 -10 12Z" fill="#e8e6e0"/><path d="M-4 12L-3 26H3L4 12Z" fill="#e8e6e0"/><path d="M-14 24H14" stroke="#f3f1ec" stroke-width="3"/><path d="M-1 24V16H1V24Z" fill="#7a2e3a"/>
+<path d="M-7 -4H7V2H-7Z" fill="#2a4a5c"/></g></g></svg>

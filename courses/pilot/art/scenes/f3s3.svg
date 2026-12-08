@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" role="img"><style>@media (prefers-reduced-motion:no-preference){
+.steam{animation:steam 3s ease-in-out infinite}@keyframes steam{0%{opacity:0;transform:translateY(6px)}50%{opacity:.8}100%{opacity:0;transform:translateY(-10px)}}
+.glow{animation:glow 3s ease-in-out infinite}@keyframes glow{50%{opacity:.55}}
+.draw{stroke-dasharray:200;animation:draw 6s ease-out infinite}@keyframes draw{0%{stroke-dashoffset:200}45%,100%{stroke-dashoffset:0}}
+.sock{animation:sock 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:0 50%}@keyframes sock{50%{transform:rotate(6deg) scaleX(.94)}}
+.drift{animation:drift 18s ease-in-out infinite alternate}@keyframes drift{to{transform:translateX(30px)}}
+.drift2{animation:drift 13s ease-in-out infinite alternate-reverse}
+.rock{animation:rock 7s ease-in-out infinite;transform-box:view-box;transform-origin:var(--o)}@keyframes rock{50%{transform:rotate(-3deg)}}
+.jig{animation:jig 2.6s ease-in-out infinite;transform-box:view-box;transform-origin:var(--o)}@keyframes jig{0%,40%,100%{transform:rotate(0)}55%{transform:rotate(4deg)}70%{transform:rotate(1deg)}}
+.creep{animation:creep 9s ease-in-out infinite alternate;transform-box:view-box;transform-origin:var(--o)}@keyframes creep{to{transform:rotate(14deg)}}
+.shine{animation:shine 5s ease-in-out infinite}@keyframes shine{50%{opacity:.35}}
+}</style><rect width="640" height="220" fill="#d9cfbd"/><rect x="0" y="16" width="640" height="6" fill="#bfb29c"/>
+<rect y="88" width="640" height="132" fill="#e6e1d6"/><path d="M0 88H640" stroke="#c9c1b0" stroke-width="3"/>
+<path d="M150 112H430L460 206H120Z" fill="#f3e6cc"/><path d="M150 112H430L432 118H148Z" fill="#e0cfa8"/><path d="M150 112L170 40H410L430 112Z" fill="#f6ecd6" stroke="#e0cfa8" stroke-width="2"/>
+<rect x="250" y="60" width="80" height="26" rx="3" fill="#c0473b" opacity=".85"/><path d="M262 73h56" stroke="#f3f1ec" stroke-width="3" stroke-linecap="round"/>
+<g transform="translate(190 136)"><ellipse rx="34" ry="16" fill="#c98a4a"/><ellipse rx="30" ry="13" fill="#f2b6c4"/><ellipse rx="9" ry="4" fill="#f3e6cc"/></g><g transform="translate(270 136)"><ellipse rx="34" ry="16" fill="#c98a4a"/><ellipse rx="30" ry="13" fill="#5a3a24"/><ellipse rx="9" ry="4" fill="#f3e6cc"/></g><g transform="translate(350 136)"><ellipse rx="34" ry="16" fill="#c98a4a"/><ellipse rx="30" ry="13" fill="#e8d9b8"/><ellipse rx="9" ry="4" fill="#f3e6cc"/></g><g transform="translate(410 176)"><ellipse rx="34" ry="16" fill="#c98a4a"/><ellipse rx="30" ry="13" fill="#5a3a24"/><ellipse rx="9" ry="4" fill="#f3e6cc"/></g><g transform="translate(230 178)"><ellipse rx="34" ry="16" fill="#c98a4a"/><ellipse rx="30" ry="13" fill="#f3f1ec"/><ellipse rx="9" ry="4" fill="#f3e6cc"/></g>
+<g transform="rotate(14 500 180)"><rect x="470" y="174" width="70" height="12" rx="5" fill="#c0473b"/><rect x="540" y="176" width="10" height="8" rx="2" fill="#8f2c24"/></g>
+<path d="M60 150h34v32q0 8-8 8H68q-8 0-8-8z" fill="#2d6b7a"/><path d="M94 156q10 0 10 8t-10 8" fill="none" stroke="#2d6b7a" stroke-width="3.5"/><path class="steam" d="M68 140q5-8 0-16M80 140q5-8 0-16" stroke="#ffffff" stroke-width="2.5" fill="none" opacity=".6"/></svg>

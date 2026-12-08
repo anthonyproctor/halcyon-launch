@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" role="img"><style>@media (prefers-reduced-motion:no-preference){
+.steam{animation:steam 3s ease-in-out infinite}@keyframes steam{0%{opacity:0;transform:translateY(6px)}50%{opacity:.8}100%{opacity:0;transform:translateY(-10px)}}
+.glow{animation:glow 3s ease-in-out infinite}@keyframes glow{50%{opacity:.55}}
+.draw{stroke-dasharray:200;animation:draw 6s ease-out infinite}@keyframes draw{0%{stroke-dashoffset:200}45%,100%{stroke-dashoffset:0}}
+.sock{animation:sock 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:0 50%}@keyframes sock{50%{transform:rotate(6deg) scaleX(.94)}}
+.drift{animation:drift 18s ease-in-out infinite alternate}@keyframes drift{to{transform:translateX(30px)}}
+.drift2{animation:drift 13s ease-in-out infinite alternate-reverse}
+.rock{animation:rock 7s ease-in-out infinite;transform-box:view-box;transform-origin:var(--o)}@keyframes rock{50%{transform:rotate(-3deg)}}
+.jig{animation:jig 2.6s ease-in-out infinite;transform-box:view-box;transform-origin:var(--o)}@keyframes jig{0%,40%,100%{transform:rotate(0)}55%{transform:rotate(4deg)}70%{transform:rotate(1deg)}}
+.creep{animation:creep 9s ease-in-out infinite alternate;transform-box:view-box;transform-origin:var(--o)}@keyframes creep{to{transform:rotate(14deg)}}
+.shine{animation:shine 5s ease-in-out infinite}@keyframes shine{50%{opacity:.35}}
+}</style><rect width="640" height="220" fill="#d9cfbd"/><rect y="186" width="640" height="34" fill="#7a6a58"/><rect y="182" width="640" height="5" fill="#bfb29c"/>
+<rect x="70" y="14" width="420" height="148" rx="4" fill="#9aa4ad"/><rect x="75" y="19" width="410" height="138" fill="#f3f1ec"/>
+<g stroke="#c0473b" stroke-width="3" stroke-linecap="round" fill="none"><path d="M96 52h34M140 52q6-6 12 0t12 0t12 0M190 52h46M248 52q6-6 12 0t12 0M286 52h30M326 52h40M378 52q6-6 12 0t12 0t12 0"/>
+<path d="M96 82h30M136 82q6-6 12 0t12 0M178 82h40M228 82h24M262 82q6-6 12 0t12 0M300 82h30"/><path d="M346 82h28M384 82q6-6 12 0t12 0M422 82h30"/>
+<path d="M96 112h40M146 112q6-6 12 0t12 0"/><path d="M196 112h40M246 112q6-6 12 0M276 112h48"/></g>
+<path class="draw" d="M336 66Q470 58 466 96Q464 126 330 124Q180 130 186 102Q184 72 336 66Z" stroke="#c0473b" stroke-width="4" fill="none"/>
+<rect x="88" y="162" width="384" height="6" rx="2" fill="#8a8f96"/><rect x="150" y="157" width="24" height="6" rx="2" fill="#c0473b"/><rect x="174" y="158" width="6" height="4" fill="#e8e6e0"/>
+<rect x="530" y="80" width="40" height="58" rx="3" fill="#ecebe6" stroke="#c9ccd1" stroke-width="2"/><rect x="545" y="96" width="10" height="20" rx="2" fill="#d9dde3"/>
+<g transform="rotate(-3 550 62)"><rect x="508" y="40" width="86" height="38" fill="#f4e48a"/><g font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="7.5" fill="#2b2b2b" text-anchor="middle"><text x="551" y="54">DO NOT TOUCH</text><text x="551" y="64">THERMOSTAT</text><text x="551" y="73">(RUSS)</text></g>
+<rect x="540" y="36" width="22" height="8" fill="#e9dfb0" opacity=".8"/></g></svg>

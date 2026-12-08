@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" role="img"><style>@media (prefers-reduced-motion:no-preference){
+.steam{animation:steam 3s ease-in-out infinite}@keyframes steam{0%{opacity:0;transform:translateY(6px)}50%{opacity:.8}100%{opacity:0;transform:translateY(-10px)}}
+.glow{animation:glow 3s ease-in-out infinite}@keyframes glow{50%{opacity:.55}}
+.draw{stroke-dasharray:200;animation:draw 6s ease-out infinite}@keyframes draw{0%{stroke-dashoffset:200}45%,100%{stroke-dashoffset:0}}
+.sock{animation:sock 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:0 50%}@keyframes sock{50%{transform:rotate(6deg) scaleX(.94)}}
+.drift{animation:drift 18s ease-in-out infinite alternate}@keyframes drift{to{transform:translateX(30px)}}
+.drift2{animation:drift 13s ease-in-out infinite alternate-reverse}
+.rock{animation:rock 7s ease-in-out infinite;transform-box:view-box;transform-origin:var(--o)}@keyframes rock{50%{transform:rotate(-3deg)}}
+.jig{animation:jig 2.6s ease-in-out infinite;transform-box:view-box;transform-origin:var(--o)}@keyframes jig{0%,40%,100%{transform:rotate(0)}55%{transform:rotate(4deg)}70%{transform:rotate(1deg)}}
+.creep{animation:creep 9s ease-in-out infinite alternate;transform-box:view-box;transform-origin:var(--o)}@keyframes creep{to{transform:rotate(14deg)}}
+.shine{animation:shine 5s ease-in-out infinite}@keyframes shine{50%{opacity:.35}}
+}</style><defs><linearGradient id="f4s5-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a8fc4"/><stop offset="0.7" stop-color="#a9c8de"/><stop offset="1" stop-color="#e2eaee"/></linearGradient></defs><rect width="640" height="220" fill="url(#f4s5-sky)"/><g class="drift" opacity=".9"><g transform="translate(90 40) scale(1)"><path d="M0 14q8-14 26-8q10-12 28-2q18-2 20 12q-36 6-74-2z" fill="#f6f8f9"/></g><g transform="translate(420 28) scale(0.8)"><path d="M0 14q8-14 26-8q10-12 28-2q18-2 20 12q-36 6-74-2z" fill="#f6f8f9"/></g></g><g transform="translate(0 4)"><path d="M0 110L40 92L72 100L110 78L150 96L190 84L232 66L270 88L318 72L360 92L400 80L440 98L480 76L520 90L560 70L600 88L640 80V150H0Z" fill="#7c87a5"/><g fill="#d3d9e4" opacity=".9"><path d="M110 78L126 89L117 86L111 91L104 86L96 88Z"/><path d="M232 66L248 77L239 74L233 79L226 74L218 76Z"/><path d="M318 72L334 83L325 80L319 85L312 80L304 82Z"/><path d="M480 76L496 87L487 84L481 89L474 84L466 86Z"/><path d="M560 70L576 81L567 78L561 83L554 78L546 80Z"/></g><path d="M0 124L60 112L120 122L180 108L240 120L300 110L360 122L420 112L480 124L540 114L600 122L640 116V160H0Z" fill="#5d6c80"/></g>
+<rect y="130" width="640" height="90" fill="#a3a874"/>
+<path d="M-60 220L180 132H460L700 220Z" fill="#5f6365"/><path d="M180 132H460" stroke="#f3f1ec" stroke-width="1.5"/>
+<path d="M320 134V220" stroke="#f3f1ec" stroke-width="3" stroke-dasharray="14 12"/>
+<path d="M-80 220L200 150H440L720 220" fill="none"/>
+<g stroke="#e8c23a"><path d="M40 196H600" stroke-width="4"/><path d="M50 188H590" stroke-width="4"/><path d="M60 178H580" stroke-width="4" stroke-dasharray="16 10"/><path d="M68 170H572" stroke-width="4" stroke-dasharray="16 10"/></g>
+<rect x="560" y="140" width="64" height="22" fill="#c0473b"/><text x="592" y="156" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="12" fill="#ffffff">35R</text><path d="M570 162v14M614 162v14" stroke="#6b6f75" stroke-width="3"/>
+<path d="M0 220Q320 206 640 220Z" fill="#e8e6e0"/><path d="M290 220Q320 200 350 220Z" fill="#d9dde3"/></svg>

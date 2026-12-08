@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" role="img"><style>@media (prefers-reduced-motion:no-preference){
+.steam{animation:steam 3s ease-in-out infinite}@keyframes steam{0%{opacity:0;transform:translateY(6px)}50%{opacity:.8}100%{opacity:0;transform:translateY(-10px)}}
+.glow{animation:glow 3s ease-in-out infinite}@keyframes glow{50%{opacity:.55}}
+.draw{stroke-dasharray:200;animation:draw 6s ease-out infinite}@keyframes draw{0%{stroke-dashoffset:200}45%,100%{stroke-dashoffset:0}}
+.sock{animation:sock 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:0 50%}@keyframes sock{50%{transform:rotate(6deg) scaleX(.94)}}
+.drift{animation:drift 18s ease-in-out infinite alternate}@keyframes drift{to{transform:translateX(30px)}}
+.drift2{animation:drift 13s ease-in-out infinite alternate-reverse}
+.rock{animation:rock 7s ease-in-out infinite;transform-box:view-box;transform-origin:var(--o)}@keyframes rock{50%{transform:rotate(-3deg)}}
+.jig{animation:jig 2.6s ease-in-out infinite;transform-box:view-box;transform-origin:var(--o)}@keyframes jig{0%,40%,100%{transform:rotate(0)}55%{transform:rotate(4deg)}70%{transform:rotate(1deg)}}
+.creep{animation:creep 9s ease-in-out infinite alternate;transform-box:view-box;transform-origin:var(--o)}@keyframes creep{to{transform:rotate(14deg)}}
+.shine{animation:shine 5s ease-in-out infinite}@keyframes shine{50%{opacity:.35}}
+}</style><defs><linearGradient id="f11s4-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f88c0"/><stop offset="0.7" stop-color="#a3c4de"/><stop offset="1" stop-color="#e6edf1"/></linearGradient><clipPath id="f11s4-w"><rect x="386" y="20" width="198" height="96"/></clipPath></defs><rect width="640" height="220" fill="#d6cdbd"/>
+<rect x="380" y="14" width="210" height="108" fill="#c7b9a0"/><g clip-path="url(#f11s4-w)"><rect x="386" y="20" width="198" height="96" fill="url(#f11s4-sky)"/>
+<g transform="translate(330 4) scale(.5) translate(0 60)"><g transform="translate(0 0)"><path d="M0 110L40 92L72 100L110 78L150 96L190 84L232 66L270 88L318 72L360 92L400 80L440 98L480 76L520 90L560 70L600 88L640 80V150H0Z" fill="#8a95b2"/><g fill="#f6f8fa" opacity=".9"><path d="M110 78L126 89L117 86L111 91L104 86L96 88Z"/><path d="M232 66L248 77L239 74L233 79L226 74L218 76Z"/><path d="M318 72L334 83L325 80L319 85L312 80L304 82Z"/><path d="M480 76L496 87L487 84L481 89L474 84L466 86Z"/><path d="M560 70L576 81L567 78L561 83L554 78L546 80Z"/></g><path d="M0 124L60 112L120 122L180 108L240 120L300 110L360 122L420 112L480 124L540 114L600 122L640 116V160H0Z" fill="#66758a"/></g></g><rect x="386" y="94" width="198" height="22" fill="#eef1f4"/>
+<g fill="#8b7d6a"><rect x="410" y="80" width="18" height="16"/><rect x="520" y="76" width="26" height="20"/></g></g>
+<g stroke="#e8e2d2" stroke-width="3"><path d="M386 26H584"/><path d="M386 36H584"/><path d="M386 46H584"/><path d="M386 56H584"/><path d="M386 66H584"/><path d="M386 76H584"/><path d="M386 86H584"/><path d="M386 96H584"/><path d="M386 106H584"/></g>
+<g class="shine"><path d="M386 116L300 220H440L520 116Z" fill="#fff4d0" opacity=".25"/></g>
+<path d="M20 90q0-16 16-16h300q16 0 16 16v40H20z" fill="#5f7d8c"/><rect x="0" y="126" width="376" height="66" rx="12" fill="#6d8c9b"/><rect x="10" y="190" width="18" height="20" fill="#3a3f46"/><rect x="348" y="190" width="18" height="20" fill="#3a3f46"/>
+<path d="M18 126q80-10 160 0M190 126q80-10 160 0" stroke="#5a7886" stroke-width="2" fill="none"/>
+<g transform="rotate(-6 150 140)"><rect x="96" y="114" width="96" height="64" fill="#fbfaf6" stroke="#d9d4c8"/><rect x="108" y="108" width="96" height="64" fill="#fbfaf6" stroke="#d9d4c8"/>
+<g stroke="#b9bfc6" stroke-width="2.5" stroke-linecap="round"><path d="M116 120h76M116 130h66M116 140h80M116 150h70M116 160h60"/></g>
+<rect x="114" y="136" width="84" height="8" fill="#f0913a" opacity=".55"/></g>
+<g transform="rotate(30 244 160)"><rect x="210" y="156" width="64" height="9" rx="4" fill="#f0913a"/><rect x="270" y="157" width="10" height="7" rx="2" fill="#c96b22"/></g>
+<rect x="400" y="150" width="140" height="10" rx="3" fill="#8a6444"/><path d="M412 160v50M528 160v50" stroke="#8a6444" stroke-width="6"/><rect y="208" width="640" height="12" fill="#9a8a70"/>
+<path d="M446 118h32v26q0 6-6 6h-20q-6 0-6-6z" fill="#f3f1ec"/><path d="M478 124q10 0 10 7t-10 7" fill="none" stroke="#f3f1ec" stroke-width="3.5"/><path class="steam" d="M454 110q5-8 0-16M466 110q5-8 0-16" stroke="#ffffff" stroke-width="2.5" fill="none" opacity=".6"/></svg>
