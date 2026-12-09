@@ -1,0 +1,4 @@
+# Not needed to serve the site (2026-12-08): build tools, tests and docs stay in git but out of each Vercel deploy.
+/tools
+/tests
+/docs

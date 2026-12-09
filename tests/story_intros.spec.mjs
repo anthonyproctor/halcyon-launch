@@ -11,7 +11,7 @@ async function open(page, route) { await page.goto("about:blank"); await page.go
 
 test("Danny's Logbook chapter 1 opens with a Before you start card from intros.js, and no Where am I?", async ({ page }) => {
   await page.goto("/#pilot/full/1");
-  await expect(page.locator("#recapcard .rct")).toHaveText("Before you start", { timeout: 15_000 });
+  await expect(page.locator("#recapcard .rct")).toHaveText("Before you start", { timeout: 30_000 }) // first test of the file: a cold server under a parallel full run can take past 15 s;
   await expect(page.locator("#recapcard")).toHaveClass(/open/); // the first time, it opens itself
   const I = await introOf(page, "pilot", 1);
   const body = await textOf(page.locator("#rcbody"));
