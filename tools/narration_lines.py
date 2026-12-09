@@ -134,7 +134,7 @@ def planned_gaps(course, segs, lines, v3=False, ch=None):
     by_i = {L["i"]: L for L in lines}; prev_v, sil, prev_short = None, 0.0, False
     ctx = A3.turns_of(v3)  # v3 is the render's params (rendered_v3): its "turns", never this shell's AUDIO_V3_TURNS
     for i, seg in enumerate(segs):
-        if "pause" in seg: sil += A3.laid_pause(segs, i, ctx) if v3 else seg["pause"]; prev_v = None; continue
+        if "pause" in seg: sil += A3.pause_s(segs, i, v3, ctx); prev_v = None; continue  # a pause with a sound effect (tools/sfx.py) is laid long enough for it
         if "t" not in seg: continue
         v = voice_of(course, seg["v"], ch); g = sil + (0.08 if prev_short else 0.0); turn = prev_v is not None and prev_v != v
         if turn: g += A3.turn_s(segs, i, ctx) if v3 else 0.18  # TURN_S unless the chapter was rendered with AUDIO_V3_TURNS=context

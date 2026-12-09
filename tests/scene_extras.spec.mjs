@@ -29,6 +29,7 @@ test("Danny's Logbook ambience: lessons in the briefing room, flying in the cock
     window.__amb("I did the run-up at the end of the taxiway and checked the mags.", ""), window.__amb("Biscuit sat in the hangar.", ""),
     window.__amb("The walkaround took twenty minutes on the ramp.", ""), window.__amb("I read the will in a conference room.", "")]);
   expect(r).toEqual(["briefing", "cockpit", "ramp", "hangar", "airfield", "briefing"]);
+  await page.goto("about:blank"); // a hash only change keeps the old page (and its #fnext) up for a moment; load Hearth fresh
   await page.goto("/#asep/full/1");
   await expect(page.locator("#fnext")).toBeVisible({ timeout: 15_000 });
   expect(await page.evaluate(() => [window.__amb("", "lesson"), window.__amb("nothing to match here", "")])).toEqual(["boardroom", "office"]);

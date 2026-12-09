@@ -393,7 +393,7 @@ function figZoom(btn){figZoomClose();const t=btn.dataset.ztitle||"Figure",alt=bt
   $("fzclose").focus()}
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest(".pzoom");if(b){e.preventDefault();figZoom(b)}});
 window.addEventListener("hashchange",figZoomClose);
-const SCENE_MARK=/^\s*<!--scene-->\s*$/;  // a scene break marker (tools/pages.mjs, docs/NARRATION_GATES.md AUDIO_V3): narration only, never a paragraph on screen
+const SCENE_MARK=/^\s*<!--(?:scene|sfx:[a-z0-9-]+)-->\s*$/;  // a scene break or sound effect marker (tools/pages.mjs, docs/NARRATION_GATES.md AUDIO_V3, tools/sfx.py): narration only, never a paragraph on screen
 function paras(arr){return `<div class="story">${arr.filter(p=>!SCENE_MARK.test(String(p))).map(p=>/^<prop\s/.test(p)?propHTML(p):`<p>${p}</p>`).join("")}</div>`}
 function videoCard(v,label){if(!v||!v[0])return "";return `<div class="video"><div class="vhead"><span class="tag dom">${label}</span><b>${esc(v[1])}</b><span class="prog">${esc(v[2])} · ${esc(v[3])}</span></div><div class="vframe"><button type="button" data-vid="${esc(v[0])}" aria-label="Play video: ${esc(v[1])}" style="background-image:url('https://i.ytimg.com/vi/${esc(v[0])}/hqdefault.jpg')"><span class="play">▶ Play here</span></button></div></div>`}
 function wireVideos(){$("page").querySelectorAll("[data-vid]").forEach(b=>b.onclick=()=>{const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.vid+"?autoplay=1&rel=0";f.title=b.getAttribute("aria-label");f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;b.replaceWith(f)})}
@@ -1771,6 +1771,14 @@ async function renderMe(){setTimeout(ambSync,0);TRACK="me";CH=null;$("railgame")
 /* ===== page narration: sticky player, per-page clips, word highlight ===== */
 const NAR={seekTok:0,want:null,car:false,audio:audioGuard(new Audio()),timings:{},key:null,page:null,listening:false,auto:store.get("auto2",false),rate:store.get("rate",1),map:[],words:[],raf:0,cur:-1};
 NAR.audio.preload="auto";
+/* story sound effects (2026-12-08, tools/sfx.py): a page's timings entry lists them as "fx": [[name, seconds into the page]]. The page mp3
+   holds a silent pause there (the renderer lays it long enough), and narFx plays audio/sfx/<name>.mp3 once as the narration crosses that
+   second, at the reader's speed. A seek or a resume past it doesn't play it. The Audiobook and car mode mp3s have it mixed in already. */
+NAR.fx=audioGuard(new Audio());NAR.fxT=null;NAR.fxN=0;
+function narFx(){const t=NAR.audio.currentTime,l=NAR.fxT;NAR.fxT=t;const T=NAR.timings[NAR.key],P=T&&NAR.page&&T[NAR.page];if(!P||!P.fx||l==null||NAR.audio.paused||!(t>l))return;
+  for(const [n,at] of P.fx)if(l<at&&at<=t&&t-at<1.5){const a=NAR.fx;a.src=AU(`audio/sfx/${n}.mp3`);a.playbackRate=NAR.rate;a.play().catch(()=>{});NAR.fxN++}}
+NAR.audio.addEventListener("timeupdate",narFx); // about 4 times a second, and in a background tab too, where the highlight's frames stop
+NAR.audio.addEventListener("seeking",()=>{NAR.fxT=null});NAR.audio.addEventListener("pause",()=>{try{NAR.fx.pause()}catch(e){}});
 /* listening position: per course, saved to the account so any device picks up where you stopped */
 /* PMP v2 keeps its Audiobook and page positions and Labs waiting under 904 (v1's were 903); its prefs carry over once */
 function LKEY(){return COURSE.base+(PMP2()?904:903)}
@@ -1877,7 +1885,7 @@ function bookSec(){if(NAR.page!=="book"||!NAR.book)return;const pid=pidAt(NAR.bo
 function narHighlight(){if(NAR.page==="book"){bookSec();bfTick();const pr=$("narprog");if(pr&&NAR.audio.duration)pr.style.width=(NAR.audio.currentTime/NAR.audio.duration*100)+"%";narTick();if(!NAR.audio.paused)NAR.raf=requestAnimationFrame(narHighlight);return}if(NAR.page==="car"){const pr=$("narprog");if(pr&&NAR.audio.duration)pr.style.width=(NAR.audio.currentTime/NAR.audio.duration*100)+"%";if(Math.round(NAR.audio.currentTime)%5===0)store.set("carpos."+NAR.key,NAR.audio.currentTime);narTick();if(!NAR.audio.paused)NAR.raf=requestAnimationFrame(narHighlight);return}const T=NAR.timings[NAR.key];const t=NAR.audio.currentTime;const W=T&&T[NAR.page]?T[NAR.page].w:[];
   let lo=0,hi=W.length-1,idx=-1;while(lo<=hi){const mid=(lo+hi)>>1;if(W[mid][1]<=t){idx=mid;lo=mid+1}else hi=mid-1}
   const di=idx>=0?NAR.map[idx]:null;if(di!==NAR.cur){if(NAR.cur!=null&&NAR.words[NAR.cur])NAR.words[NAR.cur].classList.remove("hl");if(di!=null&&NAR.words[di]){const w=NAR.words[di];NAR.lastw=w;w.classList.add("hl");const r=w.getBoundingClientRect(),off=r.top<70||r.bottom>innerHeight-110;if(off&&!NAR.free&&!scrBusy()){scrMine(700);w.scrollIntoView({block:"center",behavior:"smooth"})}narFollowUI(off,r.top<70)}NAR.cur=di}
-  const pr=$("narprog");if(pr&&NAR.audio.duration)pr.style.width=(NAR.audio.currentTime/NAR.audio.duration*100)+"%";narTick();
+  narFx();const pr=$("narprog");if(pr&&NAR.audio.duration)pr.style.width=(NAR.audio.currentTime/NAR.audio.duration*100)+"%";narTick();
   if(!NAR.audio.paused)NAR.raf=requestAnimationFrame(narHighlight)}
 // Scrolling by hand while a page reads stops the auto follow; "Follow the reading" brings it back.
 function narFollowUI(off,up){const p=$("narfollow");if(!p)return;const h=!(NAR.free&&off),t=(up?"↑":"↓")+" Follow the reading";if(p.hidden!==h)p.hidden=h;if(!h&&p.textContent!==t)p.textContent=t} // write only on a change: no churn on the bar during a scroll
@@ -1908,7 +1916,7 @@ async function narAttach(){
     NAR.key=key0;NAR.page="car";const src=new URL(AU(R(CH.episode.src)),location.href).href;
     if(NAR.audio.src!==src){NAR.audio.pause();NAR.audio.src=src;NAR.audio.playbackRate=NAR.rate;const pos=store.get("carpos."+key0,0);NAR.audio.addEventListener("loadedmetadata",()=>{if(pos>5)NAR.audio.currentTime=pos},{once:true});if(NAR.listening)NAR.audio.play().then(narUI).catch(()=>{})}
     $("page").querySelectorAll(".episode").forEach(e=>e.hidden=true);narUI();return}
-  NAR.audio.pause();cancelAnimationFrame(NAR.raf);NAR.cur=-1;
+  NAR.audio.pause();cancelAnimationFrame(NAR.raf);NAR.cur=-1;NAR.fxT=null;
   const key=narKey();NAR.key=key;if(!key){NAR.page=null;narUI();return}
   let [pid,sel]=narPageId();NAR.page=pid;if(pid!=="open")NAR.introFor=null;
   const T=await narTimings(key);if(!T||!pid||!T[pid]){NAR.page=null;narUI();return}

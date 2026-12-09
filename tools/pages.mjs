@@ -46,7 +46,12 @@ C.scenes.forEach((sc,i)=>{const p=BEST[BEST.length-1],o=sc.opts.find(x=>x.best),
 const FINAL=BEST[BEST.length-1];const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const pages={};
 // a paragraph that is exactly <!--scene--> (proposed 2026-11-29, docs/NARRATION_GATES.md AUDIO_V3) says nothing: it marks the pause before it as a scene break and drops the pause after it; Hearth and Danny's Logbook ch1 carry them (2026-11-30)
-const SCENE=/^\s*<!--scene-->\s*$/;const mk=()=>{const segs=[];let skip=false;const say=(v,t)=>{if(SCENE.test(String(t))){const k=segs.length-1;if(k>=0&&'pause' in segs[k])segs[k]={...segs[k],scene:true};skip=true;return}segments(String(t),v).forEach(x=>segs.push(x))};const pause=s=>{if(skip){skip=false;return}segs.push({pause:s})};return {segs,say,pause}};
+// a paragraph that is exactly <!--sfx:NAME--> (2026-12-08, tools/sfx.py) says nothing either: it puts the effect audio/sfx/NAME.mp3 on the pause
+// before it ({"pause": s, "sfx": NAME}, laid long enough to hold it: tools/audio_v3.py sfx_gap) and drops the pause after it. With no pause
+// before it (the first thing on a page), it adds a zero pause to carry the effect
+const SCENE=/^\s*<!--scene-->\s*$/,SFX=/^\s*<!--sfx:([a-z0-9-]+)-->\s*$/;const mk=()=>{const segs=[];let skip=false;const say=(v,t)=>{if(SCENE.test(String(t))){const k=segs.length-1;if(k>=0&&'pause' in segs[k])segs[k]={...segs[k],scene:true};skip=true;return}
+  const fx=String(t).match(SFX);if(fx){const k=segs.length-1;if(k>=0&&'pause' in segs[k])segs[k]={...segs[k],sfx:fx[1]};else segs.push({pause:0,sfx:fx[1]});skip=true;return}
+  segments(String(t),v).forEach(x=>segs.push(x))};const pause=s=>{if(skip){skip=false;return}segs.push({pause:s})};return {segs,say,pause}};
 // opening
 {const {segs,say,pause}=mk();say('narrator',`Chapter ${W[C.num]}. ${C.title}.`);pause(0.8);C.opening.forEach(p=>{say('narrator',p);pause(0.5)});pages.open=segs}
 // lesson (full only)

@@ -47,10 +47,49 @@ BEAT_MIN_S = 0.75    # page pauses this long or longer are already structure bea
 TURN_OLD_S = 0.18
 TITLE_RE = re.compile(r"^Chapter [A-Za-z-]+\.")
 
+# ---- story sound effects (2026-12-08, tools/sfx.py). A chapter paragraph that is exactly <!--sfx:NAME--> marks the pause before
+# it {"pause": s, "sfx": NAME} (tools/pages.mjs). That pause is lengthened to SFX_PRE_S + the effect + SFX_POST_S when it is shorter,
+# with or without AUDIO_V3, and the effect sits SFX_PRE_S into it (centered when the pause was already longer, as a scene break is),
+# so it never plays over a voice. A pause with no "sfx" is laid exactly as before.
+SFX_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "audio", "sfx")
+SFX_PRE_S = 0.35     # after the last word, before the effect starts
+SFX_POST_S = 0.6     # after the effect ends, a breath before the next word
+SFX_RE = re.compile(r"^\s*<!--sfx:([a-z0-9-]+)-->\s*$")
+_SFX = {}
+def sfx_audio(name, sr=24000):
+    """the effect audio/sfx/<name>.mp3 as float mono at sr (decoded once). A missing effect is an error, never a silent skip"""
+    if (name, sr) not in _SFX:
+        p = os.path.join(SFX_DIR, f"{name}.mp3")
+        if not os.path.exists(p): raise FileNotFoundError(f"no sound effect {p} (tools/sfx.py makes them): <!--sfx:{name}--> can't be placed")
+        raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", p, "-f", "s16le", "-ac", "1", "-ar", str(sr), "-"], capture_output=True, check=True).stdout
+        a = [x / 32768 for x in memoryview(raw).cast("h")] if np is None else np.frombuffer(raw, "<i2").astype(np.float32) / 32768
+        _SFX[(name, sr)] = a
+    return _SFX[(name, sr)]
+def sfx_len(name, sr=24000): return round(len(sfx_audio(name, sr)) / sr, 3)
+def sfx_gap(seg, sr=24000):
+    """the shortest pause that holds the segment's effect with a breath each side; 0 for a pause with no effect"""
+    return round(SFX_PRE_S + sfx_len(seg["sfx"], sr) + SFX_POST_S, 3) if seg.get("sfx") else 0.0
+def sfx_at(gap, name, sr=24000):
+    """seconds into a laid pause of gap seconds where the effect starts"""
+    return round(SFX_PRE_S + max(0.0, gap - (SFX_PRE_S + sfx_len(name, sr) + SFX_POST_S)) / 2, 3)
+def sfx_params(segs, sr=24000):
+    """what decides a page's effects (for its fingerprint), or None for a page with none, so its fingerprint stays as it was"""
+    names = sorted({s["sfx"] for s in segs if "pause" in s and s.get("sfx")})
+    return {"pre": SFX_PRE_S, "post": SFX_POST_S, "len": {n: sfx_len(n, sr) for n in names}} if names else None
+def pause_s(segs, i, v3, context=None):
+    """the silence the renderer lays for the pause segment segs[i]: laid_pause under AUDIO_V3, the page's own pause without it,
+    either way no shorter than its effect needs"""
+    return laid_pause(segs, i, context) if v3 else max(float(segs[i]["pause"]), sfx_gap(segs[i]))
+
 def laid_pause(segs, i, context=None):
     """the silence AUDIO_V3 lays for the pause segment segs[i] (a dict with "pause"), from the pause and the line before it.
     context (default: AUDIO_V3_TURNS=context in the environment): a single page pause under BEAT_MIN_S between two lines in
-    different voices is a turn, and lays context_turn_s instead of PARA_S or LIST_S"""
+    different voices is a turn, and lays context_turn_s instead of PARA_S or LIST_S. A pause carrying a sound effect is no
+    shorter than sfx_gap"""
+    base = _laid_pause(segs, i, context)
+    return max(base, sfx_gap(segs[i])) if segs[i].get("sfx") else base
+
+def _laid_pause(segs, i, context=None):
     s = float(segs[i]["pause"])
     if segs[i].get("scene"): return SCENE_S
     prev = next((segs[k] for k in range(i - 1, -1, -1) if "t" in segs[k] or "pause" in segs[k]), None)

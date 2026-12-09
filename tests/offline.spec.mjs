@@ -372,10 +372,13 @@ test("exam figure pictures are in the offline cache and load with no network", a
   expect(figs.length).toBeGreaterThan(15);
   await expect.poll(() => page.evaluate(async fs => { let n = 0; for (const f of fs) if (await caches.match(new URL(f, location.href).href, { ignoreVary: true })) n++; return n }, figs), { timeout: 45_000 }).toBe(figs.length);
   await goOffline(page, browserName);
-  const got = await page.evaluate(async f => { const r = await fetch(f); return { ok: r.ok, type: r.headers.get("content-type"), size: (await r.blob()).size } }, figs[0]);
+  const get = f => page.evaluate(async f => { const r = await fetch(f); return { ok: r.ok, type: r.headers.get("content-type"), size: (await r.blob()).size } }, f);
+  const got = await get(figs.find(f => f.endsWith(".webp"))); // a real FAA figure
   expect(got.ok).toBe(true);
   expect(got.type).toBe("image/webp");
   expect(got.size).toBeGreaterThan(5000);
+  const dia = figs.find(f => f.endsWith(".svg")); // a drawn teaching diagram (2026-12-08)
+  if (dia) { const d = await get(dia); expect(d.ok).toBe(true); expect(d.type).toBe("image/svg+xml"); expect(d.size).toBeGreaterThan(1000) }
 });
 
 test("a server error or a captive portal's page isn't a sign out; only the server saying so is, and even that wipes nothing", async ({ page }) => {

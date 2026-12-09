@@ -275,6 +275,7 @@ def page_fp(pid):
     """the page's fingerprint: everything that decides its audio, timings and gate result before the gates run"""
     who = sorted({s["v"] for s in spec["pages"][pid] if "t" in s})
     v3 = [[A3.params(course, spec.get("num")), {w: VOICE_DB.get(w) for w in who}]] if V3 else []  # nothing is added with AUDIO_V3 off: fingerprints as before
+    fx = A3.sfx_params(spec["pages"][pid], SR); v3 += [["sfx", fx]] if fx else []  # a page with no effect: fingerprint as before
     return hashlib.sha256(json.dumps([RENDER_VERSION, G.MODEL, course, key, FP_ENV, pid, RAW[pid], [[list(k), _take(k)] for _, k in BASE_KEYS[pid]],
                                       {w: _cfg(w) for w in who}] + v3, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 def _sha(b): return hashlib.sha256(b).hexdigest()
@@ -438,13 +439,17 @@ def v3_shape(a, seg):
     db = VOICE_DB.get(who)
     if db is None: L = A3.speech_lufs(a, SR); db = A3.TARGET_LUFS - L if L is not None else 0.0
     return A3.edge_fade(A3.apply_gain(a, A3.clip_gain_db(a, db, seg.get("tone"), SR)), SR)
+FX = {}  # pid -> [[effect name, seconds into the page]] (tools/sfx.py): the effects assemble() laid a pause for, in page order
 def assemble(segs, page=None):
     parts, spans, t0, prev = [], [], 0.0, None
-    pid = PID_OF.get(id(segs))
+    pid = PID_OF.get(id(segs)); fx = []
     def sil(s):
         nonlocal t0; a = np.zeros(int(SR * s), np.float32); parts.append(a); t0 += len(a) / SR
     for i, seg in enumerate(segs):
-        if "pause" in seg: sil(A3.laid_pause(segs, i) if V3 else seg["pause"]); prev = None; continue
+        if "pause" in seg:
+            g = A3.pause_s(segs, i, V3)  # A3.laid_pause under AUDIO_V3, the page pause without; a pause with an effect fits it
+            if seg.get("sfx"): fx.append([seg["sfx"], round(t0 + A3.sfx_at(int(SR * g) / SR, seg["sfx"], SR), 3)])
+            sil(g); prev = None; continue
         v, st = cast_seg(seg)
         if prev is not None and prev != v: sil(A3.turn_s(segs, i) if V3 else 0.18)  # turn_s is TURN_S unless AUDIO_V3_TURNS=context
         text = gem_text(seg); short = seg["v"] not in MENTORS and len(text.split()) <= 2
@@ -459,7 +464,13 @@ def assemble(segs, page=None):
         if short: sil(0.08)
         prev = v
     audio = np.concatenate(parts) if parts else np.zeros(SR // 10, np.float32)
+    if pid is not None: FX[pid] = fx
     return audio, spans
+def with_fx(pid, entry):
+    """a page's timings entry with its effects ("fx": [[name, start s], ...], read by engine.js and the episode join); a page with
+    none gets no key, so its entry is byte for byte what it was"""
+    if FX.get(pid): entry["fx"] = FX[pid]
+    return entry
 
 # ---- whisper + alignment
 ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
@@ -639,7 +650,7 @@ if RETIME:  # timings only, from the rendered page mp3s; nothing else is written
         if spans is None or abs(len(page) - len(audio)) > SR * 0.05: audio, spans = assemble(spec["pages"][pid], page)  # match takes to the mp3
         if spans is None: miss.append(pid + " (segment not in cache: text changed since the render?)"); continue
         if abs(len(page) - len(audio)) > SR * 0.05: miss.append(f"{pid} (cache {len(audio) / SR:.2f}s vs mp3 {len(page) / SR:.2f}s)"); continue
-        timings[pid] = {"d": round(len(audio) / SR, 2), "w": ctc_words(page, spans)}
+        timings[pid] = with_fx(pid, {"d": round(len(audio) / SR, 2), "w": ctc_words(page, spans)})
         print("retimed", pid, len(timings[pid]["w"]), "words", file=sys.stderr, flush=True)
     if os.path.exists(f"{outdir}/timings.json"):
         old = json.load(open(f"{outdir}/timings.json")); old.update(timings); timings = old
@@ -924,7 +935,7 @@ with ph("encode"):
         if pid in REUSED: continue  # a reused page keeps its mp3 as it is
         if pid in spec["plan"]: PCM[pid] = q16(clips[pid])
         enc(clips[pid], f"{outdir}/{pid}.mp3")
-timings = {pid: timings[pid] for pid in pids if pid in timings}  # page order, the order a full render writes
+timings = {pid: (timings[pid] if pid in REUSED else with_fx(pid, timings[pid])) for pid in pids if pid in timings}  # page order, the order a full render writes
 def state_save(pid):
     """the record that lets the next render reuse this page (see "incremental render" above)"""
     audio, spans = built_all[pid]; emb = []
@@ -953,10 +964,19 @@ json.dump({"course": course, "key": key, "model": G.MODEL, "gate": gate, "pages"
 nbad = sum(len(r["bad"]) for r in report.values())
 # whole-chapter episode: page clips in plan order; after each decision, a pause to pick. Joined as 16 bit samples (the same bytes
 # the float join gave: the conversion is per sample), so a reused page goes in exactly as it was rendered
-ep = []
+ep = []; fx_at = []
 for pid in spec["plan"]:
+    at = sum(len(b) for b in ep) // 2
+    fx_at += [(n, at + int(round(s * SR))) for n, s in timings.get(pid, {}).get("fx", [])]
     ep.append(PCM[pid]); ep.append(b"\0\0" * int(SR * (4 if (pid.startswith("s") and pid != "story") else 1.2)))
 whole = b"".join(ep)
+if fx_at:  # story sound effects (tools/sfx.py) go into the Audiobook editions here, inside the pauses laid for them; the page mp3s stay
+    # speech only (the reading page plays the effect itself, engine.js narFx), so the gates, which read the page mp3s, never hear one
+    w = np.frombuffer(whole, "<i2").astype(np.int32)
+    for n, i in fx_at:
+        a = (A3.sfx_audio(n, SR) * 32767).astype(np.int32); j = min(len(w), i + len(a)); w[i:j] += a[:j - i]
+    whole = np.clip(w, -32768, 32767).astype("<i2").tobytes()
+    print("sound effects:", ", ".join(f"{n} at {i / SR:.2f} s" for n, i in fx_at), file=sys.stderr, flush=True)
 dest = sys.argv[2] if len(sys.argv) > 2 else None
 with ph("encode"):
     if dest: enc_pcm(whole, dest, title=f"The Halcyon Launch: {spec['title']}")

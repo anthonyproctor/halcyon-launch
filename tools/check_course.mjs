@@ -16,7 +16,7 @@ const FLAGS=new Set(course.flags||[]);const WHO=new Set([...(course.speakers||[]
 const NOPT=course.options||4;
 let bad=0;const err=m=>{console.log("  ERROR "+m);bad++};
 const dash=t=>/[–—]/.test(t);
-const SCENE_MARK=/^\s*<!--scene-->\s*$/;  // a scene break marker paragraph (tools/pages.mjs) is not prose: engine.js does not show it, and it is left out of the prose checks
+const SCENE_MARK=/^\s*<!--(?:scene|sfx:[a-z0-9-]+)-->\s*$/;  // a scene break or sound effect marker paragraph (tools/pages.mjs) is not prose: engine.js does not show it, and it is left out of the prose checks
 const TELLS=/\b(delve|tapestry|it's worth noting|in today's fast.paced)\b/i;
 // a figure or picture option (engine.js figChart, figs.js): one <prop>; the picture kinds (dials, plane, blocks, xytable) checked by figs.js
 new Function('window',fs.readFileSync('figs.js','utf8'))(window);
