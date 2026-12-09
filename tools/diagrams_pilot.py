@@ -1129,7 +1129,7 @@ def c4_airspace():
     g += f'<rect x="30" y="{gy}" width="580" height="14" fill="#c9b98f"/>'
     s, y = rows(gy + 40, [("Class A", "18,000 MSL up to and including FL600. IFR only, not drawn on the sectional.", "#6a5a9a"),
                           ("Class B", "Busiest airports. Surface area plus wider, higher shelves. Solid blue. Clearance required.", BLUE),
-                          ("Class C", "Usually a 5 mile core from the surface and a 10 mile shelf from 1,200, both to 4,000 above the airport. Solid magenta.", MAG),
+                          ("Class C", "Usually a 5 nautical mile core from the surface and a 10 nautical mile shelf from 1,200, both to 4,000 above the airport. Solid magenta.", MAG),
                           ("Class D", "Usually surface to 2,500 above an airport with a working tower. Dashed blue.", BLUE),
                           ("Class E", "The rest of controlled airspace. Floor 1,200 AGL over most of the country, 700 AGL near instrument approaches (magenta vignette), the surface (dashed magenta), or 14,500 MSL where nothing else is charted.", MAG),
                           ("Class G", "Uncontrolled, from the ground up to the Class E floor. The weather minimums and Part 91 still apply.", GRN)], 44)
@@ -1890,7 +1890,7 @@ def c7_room():
     g += line(316, Y(8000), 316, Y(5300) + 20, CRM, 8)
     s, y = rows(Y(5300) + 50, [("Slow flight and stalls", "The ACS has you finish no lower than 1,500 feet AGL. A stall recovery is allowed to lose altitude.", RED),
                                ("Over the field", "5,885 plus 1,500 is 7,385. Under an 8,000 floor, that's only 615 feet of room. Too tight.", MAR),
-                               ("Over Bennett", "Ground about 5,500, floor 7,006: 994 feet of room. Enter at 7,700, 300 under the shelf.", TEAL),
+                               ("Over Bennett", "Ground about 5,500. 1,500 AGL is 7,006: 994 feet of room. Enter at 7,700, 300 under the shelf.", TEAL),
                                ("Ground reference", "Flown low on purpose, 600 to 1,000 AGL: about 6,100 to 6,500 over Bennett.", DARKER[GRN])], 44)
     g += s
     h = y + 12
@@ -1929,7 +1929,7 @@ def c7_leftturning():
             g += f'<path d="M{cx} {cy - 70}A70 70 0 0 1 {cx} {cy + 70}Z" fill="#f2d6d2"/>'
             g += line(cx, cy - 70, cx, cy + 70, INK, 3)
             g += arrow(cx + 40, cy - 30, cx + 40, cy + 30, RED, 6, 18) + arrow(cx - 40, cy + 20, cx - 40, cy - 20, TEAL, 4, 14)
-            g += T(cx + 50, cy - 82, "bigger bite", 22, "start", RED) + T(cx - 50, cy - 82, "smaller", 22, "end", TEAL)
+            g += T(cx + 50, cy - 82, "bigger", 22, "start", RED) + T(cx - 50, cy - 82, "smaller", 22, "end", TEAL)
             g += T(cx, cy + 96, "from the seat, nose high", 22, "middle", INK2, 400)
         else:
             k = 1.05
@@ -1993,7 +1993,7 @@ def c7_loadfactor():
         x = 30 + i * 148
         g += box(x, y, 136, 90, "#ffffff", MAR, 3) + T(x + 68, y + 36, f"{b}° bank", 22, "middle", INK2, 400) + T(x + 68, y + 74, f"{v}", 32, "middle", MAR)
     y += 110
-    s, y = rows(y, [("The rule", "Stall speed in the turn is the 1 G stall speed times the square root of the load factor. Level to 30° costs under 4 knots. 45° to 60° costs 11.", MAR),
+    s, y = rows(y, [("The rule", "Stall speed in the turn is the 1 G stall speed times the square root of the load factor. Level to 30° costs under 4 knots. 45° to 60° costs about 12.", MAR),
                     ("Maneuvering speed, VA", "Lower when lighter. Biscuit: 97 knots at 2,300 pounds, 89 at 1,950, 80 at 1,600. You solo light.", TEAL)], 44)
     g += s
     h = y + 12
@@ -2022,7 +2022,7 @@ def c7_spin():
         y += h + 12
     s, y = rows(y + 10, [("When it stops", "Neutralize the rudder, then ease out of the dive without pulling hard enough to stall again.", INK),
                          ("Four phases", "Entry, incipient, developed, recovery.", INK2),
-                         ("Why we don't spin Biscuit", "Spins eat altitude fast. Over Bennett there isn't room above the 7,006 floor, so the ACS asks you to know spins, not fly one.", RED)], 44)
+                         ("Why we don't spin Biscuit", "Spins eat altitude fast. Over Bennett there isn't room above 7,006, the 1,500 AGL minimum, so the ACS asks you to know spins, not fly one.", RED)], 44)
     g += s
     h = y + 12
     return card(h, g, "Spin recovery"), h
@@ -2161,7 +2161,7 @@ DIAGRAMS["c8-illusions"] = c8_illusions
 
 
 def att_ind(cx, cy, r, pitch, bank):
-    """A small attitude indicator: horizon shifted by pitch (positive = nose up shows more ground) and tilted by bank."""
+    """A small attitude indicator: horizon shifted by pitch (positive = nose up: the horizon drops and shows more sky) and tilted by bank."""
     cid = f"ai{cx}{cy}"
     off = pitch * 2.2
     return (f'<clipPath id="{cid}"><circle cx="{cx}" cy="{cy}" r="{r}"/></clipPath>'
@@ -2215,7 +2215,7 @@ def c8_unusual():
         x = 30 + i * 296
         g += box(x, 80, 284, 520, "#ffffff", c, 3)
         g += T(x + 142, 120, a, 27, "middle", c) + T(x + 142, 150, b, 22, "middle", INK2, 400)
-        g += att_ind(x + 142, 250, 70, -p, bk)
+        g += att_ind(x + 142, 250, 70, p, bk)
         yy = 360
         for n, t in steps:
             g += num(x + 32, yy, n, c, 18) + T(x + 60, yy + 8, wrap(t, 17), 22, "start", INK, 700, lh=26)
@@ -2317,7 +2317,7 @@ DIAGRAMS["c9-windtriangle"] = c9_windtriangle
 
 def c9_chain():
     g = title("From the plotter to the compass")
-    steps = [("True course", "off the plotter", "± wind correction angle"), ("True heading", "071 in the example", "± variation: east is least, west is best"),
+    steps = [("True course", "off the plotter", "± wind correction angle"), ("True heading", "071 on Danny's leg one", "± variation: east is least, west is best"),
              ("Magnetic heading", "071 minus 7 east = 064", "± deviation, from the card under the compass"), ("Compass heading", "what you steer", None)]
     y = 84
     for i, (a, b, op) in enumerate(steps):
@@ -2489,13 +2489,15 @@ def c10_navlights():
     y = 390
     cases = [([R_, G_], "Red on your left, green on your right", "It's headed the way you are. You're seeing its back. Keep your spacing."),
              ([G_, R_], "Green on your left, red on your right", "That's its face. It's coming toward you."),
+             ([R_], "Red alone", "It's crossing to your left."),
+             ([G_], "Green alone", "It's crossing to your right."),
              (["#ffffff"], "One white light alone", "Its tail, going away.")]
     for cols, a, b in cases:
         g += f'<rect x="30" y="{y}" width="170" height="100" rx="10" fill="#16303f"/>'
         if len(cols) == 2:
             g += f'<circle cx="75" cy="{y + 50}" r="13" fill="{cols[0]}"/><circle cx="155" cy="{y + 50}" r="13" fill="{cols[1]}"/>'
         else:
-            g += f'<circle cx="115" cy="{y + 50}" r="11" fill="#ffffff"/>'
+            g += f'<circle cx="115" cy="{y + 50}" r="{11 if cols[0] == "#ffffff" else 13}" fill="{cols[0]}"/>'
         la, lb = wrap(a, 30), wrap(b, 32)
         g += T(220, y + 32, la, 22, "start", INK, 700, lh=26) + T(220, y + 32 + 26 * len(la), lb, 22, "start", INK2, 400, lh=25)
         y += max(116, 40 + 26 * len(la) + 25 * len(lb))
@@ -2553,8 +2555,8 @@ def c10_eye():
     g += f'<circle cx="60" cy="486" r="7" fill="{TEAL}"/>' + T(76, 494, "Rods: dim light, no color, the edges", 22, "start", INK, 400)
     s, y = rows(524, [("The night blind spot", "5 to 10 degrees wide, right where you point your eyes. A dim light straight ahead can vanish.", RED),
                       ("Keep moving", "Even off center the picture fades in 2 or 3 seconds. Scan in pieces of 10 degrees or less, a second or more on each.", TEAL),
-                      ("Dark adaptation", "About 30 minutes for the full set, about 20 under dim red light. One second of bright light undoes it: shut one eye.", MAR),
-                      ("Worse with", "Altitude, from about 5,000 feet cabin altitude. Carbon monoxide and smoking. Low vitamin A. Fatigue.", INK)], 44)
+                      ("Dark adaptation", "About 30 minutes for the full set, about 20 under dim red light. A bright light wipes it out within a few seconds: shut one eye.", MAR),
+                      ("Worse with", "Altitude, from about 5,000 feet cabin altitude. Carbon monoxide and smoking. Low vitamin A. Long exposure to bright sunlight.", INK)], 44)
     g += s
     h = y + 12
     return card(h, g, "Night vision"), h
@@ -2594,9 +2596,9 @@ def c10_keypos():
     tdx = 230
     g += f'<circle cx="{tdx}" cy="{ry}" r="9" fill="{RED}"/>' + T(tdx, ry + 42, "touchdown spot", 22, "middle", RED)
     # high key over the field, a descending turn to downwind, the downwind key abeam the spot, base, final
-    hk = (330, 300)
-    g += f'<circle cx="{hk[0]}" cy="{hk[1]}" r="10" fill="{TEAL}"/>' + T(hk[0] + 18, hk[1] + 34, "High key, over the field", 22, "start", TEAL)
-    path = f"M{hk[0]} {hk[1]}Q{hk[0] + 160} {hk[1]} 520 220Q540 170 480 170H{tdx}Q100 170 90 300Q90 {ry} 140 {ry}"
+    hk = (400, ry)   # over the runway, high
+    g += f'<circle cx="{hk[0]}" cy="{hk[1]}" r="10" fill="{TEAL}" stroke="#ffffff" stroke-width="3"/>' + T(hk[0], hk[1] + 42, ["High key,", "over the field"], 22, "middle", TEAL, lh=26)
+    path = f"M{hk[0]} {hk[1]}C600 {hk[1]} 580 170 480 170H{tdx}Q100 170 90 300Q90 {ry} 140 {ry}"
     g += f'<path d="{path}" fill="none" stroke="{MAR}" stroke-width="5"/>'
     g += head(360, 170, 330, 170, MAR, 18) + head(110, 370, 128, 392, MAR, 18)
     g += f'<circle cx="{tdx}" cy="170" r="11" fill="{MAR}"/>' + T(tdx, 146, "Downwind key position", 22, "middle", MAR)
@@ -2631,7 +2633,7 @@ def c11_acs():
         y += 56
     y += 14
     s, y = rows(y, [("It tells you where, not what", "Nobody will tell you the question. Go back and learn the whole element.", INK),
-                    ("It follows you", "Your instructor reviews the missed areas before signing you off for the checkride, and the examiner has to test them on the oral.", MAR)], 44)
+                    ("It follows you", "Your instructor reviews the missed areas before signing you off for the checkride, and the examiner has to test them on the checkride.", MAR)], 44)
     g += s
     h = y + 12
     return card(h, g, "ACS codes"), h
@@ -2693,13 +2695,16 @@ def c11_minalt():
     g += sky(30, 76, 580, 300)
     gy = 350
     g += f'<rect x="30" y="{gy}" width="580" height="26" fill="#c9b98f"/>'
-    for x, hgt in ((180, 60), (220, 90), (260, 140), (300, 80), (340, 110), (380, 70), (420, 100), (460, 60)):
+    # a horizontal radius: the airplane centered over the city, 2,000 ft out on each side
+    cx = 320
+    for x, hgt in ((163, 60), (203, 90), (243, 140), (283, 80), (323, 110), (363, 70), (403, 100), (443, 60)):
         g += f'<rect x="{x}" y="{gy - hgt}" width="34" height="{hgt}" fill="#8f9aa3"/>'
+    g += line(110, gy - 140, 110, gy, INK2, 2, "4 5") + line(530, gy - 140, 530, gy, INK2, 2, "4 5")
     g += line(110, gy - 140, 530, gy - 140, INK2, 2, "4 5")
-    g += bis(410, 128, 0.45, True)
-    g += arrow(366, gy - 144, 366, 150, MAR, 5, 16) + T(354, 154, ["1,000 ft above", "the highest", "obstacle"], 22, "end", MAR, lh=25)
-    g += f'<path d="M110 {gy + 34}V{gy + 54}M530 {gy + 34}V{gy + 54}M110 {gy + 44}H530" stroke="{INK}" stroke-width="3"/>'
-    g += T(320, gy + 80, "within 2,000 ft horizontally of the airplane", 22, "middle", INK)
+    g += bis(cx, 128, 0.45, True)
+    g += arrow(cx + 62, gy - 144, cx + 62, 136, MAR, 5, 16) + T(cx + 76, 150, ["1,000 ft above", "the highest", "obstacle"], 22, "start", MAR, lh=24)
+    g += f'<path d="M110 {gy + 34}V{gy + 54}M{cx} {gy + 30}V{gy + 58}M530 {gy + 34}V{gy + 54}M110 {gy + 44}H530" stroke="{INK}" stroke-width="3"/>'
+    g += T((110 + cx) / 2, gy + 80, "2,000 ft", 22, "middle", INK) + T((cx + 530) / 2, gy + 80, "2,000 ft", 22, "middle", INK)
     g += T(40, 104, "Congested area: a city, a crowd", 23, "start", INK)
     s, y = rows(450, [("Anywhere", "High enough that if the engine quits you can land without undue hazard to people or property below.", INK),
                       ("Congested area", "1,000 feet above the highest obstacle within 2,000 feet horizontally of the airplane.", MAR),
@@ -2717,7 +2722,7 @@ DIAGRAMS["c11-minalt"] = c11_minalt
 def c11_ntsb():
     g = title("Sorting it under 49 CFR 830")
     cols = [("Accident", RED, ["Anyone dies within 30 days", "Serious injury", "Substantial damage"], "Notify the NTSB immediately. Written report within 10 days."),
-            ("Serious incident", AMB, ["Flight control failure", "Crewmember can't do the job", "Fire in flight", "Collision in flight", "Property damage over $25,000", "Prop blade released, not from ground contact", "Overdue, believed in an accident"], "Notify immediately. Report only if the NTSB asks."),
+            ("Serious incident", AMB, ["Flight control failure", "Crewmember can't do the job", "Fire in flight", "Collision in flight", "Property damage over $25,000", "Prop blade released, not from ground contact", "Overdue, believed in an accident"], "Notify immediately. Report only if the NTSB asks. Overdue and still missing after 7 days: written report."),
             ("Neither", DARKER[GRN], ["Engine failure by itself", "Flat tire, brakes, wheels", "Dented skin, bent cowling", "Dented wingtip, flaps", "Prop blade ground damage", "Simple broken finger"], "Nothing to the NTSB. A NASA report is still smart.")]
     y = 84
     for nm, c, items, act in cols:
