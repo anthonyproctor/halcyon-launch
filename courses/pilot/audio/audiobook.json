@@ -73,21 +73,21 @@
   "8": {
    "story": {
     "src": "audio/story/full-ch08.mp3",
-    "min": 45.2
+    "min": 45.3
    },
    "study": {
     "src": "audio/full-ch08.mp3",
-    "min": 90.3
+    "min": 90.5
    }
   },
   "9": {
    "story": {
     "src": "audio/story/full-ch09.mp3",
-    "min": 45.2
+    "min": 45.4
    },
    "study": {
     "src": "audio/full-ch09.mp3",
-    "min": 86.5
+    "min": 86.7
    }
   },
   "10": {
