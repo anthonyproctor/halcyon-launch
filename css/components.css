@@ -293,6 +293,8 @@ body.withbar .toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 body.withbar{padding-bottom:84px}
 .w{border-radius:var(--r-sm);transition:background-color .12s}
 .w.hl{background:var(--accent-soft);box-shadow:0 0 0 2px var(--accent-soft)}
+/* tap to listen: narrated text on a page with audio (engine.js narMarks). A pointer says it's tappable; iOS also needs it to send the tap at all */
+.ntap{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .chmap{display:flex;flex-wrap:wrap;gap:0;list-style:none;padding:0;margin:0 0 10px;font-size:var(--fs-meta);font-family:var(--ui);color:var(--muted)}
 .chmap li{display:flex;align-items:center}
 .chmap li+li::before{content:"›";margin:0 8px;color:var(--line)}

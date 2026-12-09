@@ -1,6 +1,6 @@
 // Intros card (2026-12-03): a course with no recaps but a spoken intros.js (courses.js intros) shows its chapter's intro as the opening
 // page card: "Before you start" on chapter 1, "Previously on <book>" after, the prev lines, then who's who. Only the card: Where am I?,
-// Story so far and the notes stay PMP's. Listen on the opening page reads the open card first (the intro clip), then the opening.
+// Story so far and the notes stay PMP's. Listen on the opening page reads the card first (the intro clip), open or closed, then the opening, unless the reader's saved spot is past it.
 // Expected text comes from the course's intros.js itself, never from the engine's DOM.
 import { test, expect } from "@playwright/test";
 
@@ -55,7 +55,7 @@ test("PMP's card still comes from its recaps, with no who's who list", async ({ 
   await expect(page.locator("#chsheetbtn")).toHaveAttribute("aria-label", /Where am I/);
 });
 
-test("Listen on Danny's Logbook chapter 1 reads the open card's intro first, then the opening; a closed card is skipped", async ({ page }) => {
+test("Listen on Danny's Logbook chapter 1 reads the card's intro first, then the opening", async ({ page }) => {
   await page.goto("/#pilot/full/1");
   await expect(page.locator("#recapcard")).toHaveClass(/open/);
   await page.waitForFunction(() => window.__nar && window.__nar.page === "intro", null, { timeout: 15_000 });
@@ -65,15 +65,63 @@ test("Listen on Danny's Logbook chapter 1 reads the open card's intro first, the
   await page.evaluate(() => window.__nar.audio.dispatchEvent(new Event("ended")));
   await page.waitForFunction(() => window.__nar.page === "open", null, { timeout: 15_000 });
   expect(await page.evaluate(() => window.__nar.audio.src)).toMatch(/pages\/f1\/open(\.[0-9a-f]+)?\.mp3/);
+});
 
-  // the next visit the card stays closed (it opens itself only the first time): straight to the opening. Opened, the intro is first again; closed, skipped
+// Anthony, 2026-12-08: he'd closed the card once (that's remembered) and Listen on chapter 1 skipped Before you start. The rule now: from the
+// top of the opening, nothing played yet, the intro plays first whether the card is open or closed. Closing the card doesn't skip it.
+test("with the card closed, Listen on chapter 1 still plays Before you start first", async ({ page }) => {
+  await page.goto("/#pilot/full/1");
+  await expect(page.locator("#recapcard")).toHaveClass(/open/);
+  await page.locator("#rctoggle").click(); // closed, and remembered
+  await expect(page.locator("#rcbody")).toBeHidden();
+  await page.waitForTimeout(300);
+  expect(await page.evaluate(() => window.__nar.page), "closing the card doesn't skip the intro").toBe("intro");
   await open(page, "/#pilot/full/1");
   await expect(page.locator("#recapcard")).not.toHaveClass(/open/);
+  await page.waitForFunction(() => window.__nar && window.__nar.page === "intro", null, { timeout: 15_000 });
+  await expect(page.locator("#narlabel")).toHaveText("Before you start");
+  await page.locator("#chlisten, #narplay").filter({ visible: true }).first().click();
+  await page.waitForFunction(() => !window.__nar.audio.paused && window.__nar.page === "intro", null, { timeout: 15_000 });
+  expect(await page.evaluate(() => window.__nar.audio.src)).toMatch(/pages\/f1\/intro(\.[0-9a-f]+)?\.mp3/);
+  // the card opens on screen so the follow along shows: a word in it lights up
+  await expect(page.locator("#recapcard")).toHaveClass(/open/);
+  await expect(page.locator("#rcbody")).toBeVisible();
+  await page.evaluate(() => { const a = window.__nar.audio; a.currentTime = 3 });
+  await expect(page.locator("#rcbody .w.hl")).toHaveCount(1, { timeout: 10_000 });
+  // not remembered: the next visit it's closed again
+  await page.locator("#narplay").click();
+  await open(page, "/#pilot/full/1");
+  await expect(page.locator("#recapcard")).not.toHaveClass(/open/);
+  // the same for Previously on a later chapter
+  await page.goto("/#asep/full/2");
+  await expect(page.locator("#recapcard .rct")).toHaveText("Previously on Hearth");
+  if (await page.locator("#recapcard.open").count()) await page.locator("#rctoggle").click();
+  await open(page, "/#asep/full/2");
+  await expect(page.locator("#recapcard")).toBeAttached({ timeout: 15_000 });
+  await expect(page.locator("#recapcard")).not.toHaveClass(/open/);
+  const hasIntro = await page.waitForFunction(() => window.__nar && window.__nar.timings.f2 && window.__nar.page, null, { timeout: 15_000 }).then(() => page.evaluate(() => !!window.__nar.timings.f2.intro));
+  if (hasIntro) expect(await page.evaluate(() => window.__nar.page)).toBe("intro");
+});
+
+test("a reader with a saved spot past the intro resumes there, card or no card", async ({ page }) => {
+  await page.goto("/#pilot/full/1");
+  await page.waitForFunction(() => window.__nar && window.__nar.page === "intro", null, { timeout: 15_000 });
+  await page.locator("#chlisten, #narplay").filter({ visible: true }).first().click();
+  await page.waitForFunction(() => !window.__nar.audio.paused, null, { timeout: 15_000 });
+  // past the intro: into the opening, 20 s in, then pause (the pause saves the spot)
+  await page.evaluate(() => window.__nar.audio.dispatchEvent(new Event("ended")));
+  await page.waitForFunction(() => window.__nar.page === "open" && !window.__nar.audio.paused && window.__nar.audio.duration > 25, null, { timeout: 15_000 });
+  await page.evaluate(() => new Promise(ok => { const a = window.__nar.audio; a.addEventListener("seeked", () => ok(), { once: true }); a.currentTime = 20; setTimeout(ok, 3000) }));
+  await page.locator("#narplay").click();
+  await page.waitForFunction(() => window.__nar.audio.paused, null, { timeout: 10_000 });
+  // back later, the card open: the opening, at the saved spot (2 s before it), not the intro
+  await open(page, "/#pilot/full/1");
   await page.waitForFunction(() => window.__nar && window.__nar.page === "open", null, { timeout: 15_000 });
-  await page.locator("#rctoggle").click();
-  await page.waitForFunction(() => window.__nar.page === "intro", null, { timeout: 15_000 });
-  await page.locator("#rctoggle").click();
-  await page.waitForFunction(() => window.__nar.page === "open", null, { timeout: 15_000 });
+  await page.waitForTimeout(500);
+  expect(await page.evaluate(() => window.__nar.page)).toBe("open");
+  await page.locator("#chlisten, #narplay").filter({ visible: true }).first().click();
+  await expect.poll(() => page.evaluate(() => window.__nar.audio.currentTime), { timeout: 15_000 }).toBeGreaterThan(17);
+  expect(await page.evaluate(() => window.__nar.audio.currentTime)).toBeLessThan(23);
 });
 
 test("a failed intros.js load leaves the chapter page working, with no card", async ({ page }) => {

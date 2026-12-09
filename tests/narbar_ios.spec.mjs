@@ -82,9 +82,14 @@ for (const [size, viewport] of Object.entries(SIZES)) {
       await page.goto("/#pilot/full/1");
       await expect(page.locator("#page .chhead")).toBeVisible();
       await barAtBottom(page, "chapter loaded");
-      // the Before you start card (intros.js) opens itself on a first visit and Listen would read it first; closed, Listen reads the opening page this test turns
-      if (await page.locator("#recapcard.open").count()) { await page.locator("#rctoggle").tap(); await page.waitForFunction(() => window.__nar && window.__nar.page === "open", null, { timeout: 15_000 }); }
+      // the Before you start card (intros.js) opens itself on a first visit: closed, out of the way. Listen reads its intro first either way
+      // (2026-12-08); the intro's end moves on to the opening page this test turns
+      if (await page.locator("#recapcard.open").count()) await page.locator("#rctoggle").tap();
       await startListening(page);
+      if (await page.evaluate(() => window.__nar.page === "intro")) {
+        await page.evaluate(() => window.__nar.audio.dispatchEvent(new Event("ended")));
+        await page.waitForFunction(() => window.__nar.page === "open" && !window.__nar.audio.paused, null, { timeout: 15_000 });
+      }
       await barAtBottom(page, "listening");
       // the reading moves past the window: the follow scroll runs (nobody is touching)
       await page.waitForFunction(() => window.__nar.audio.duration > 0, null, { timeout: 15_000 });

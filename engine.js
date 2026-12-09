@@ -620,9 +620,10 @@ function recapCardHTML(){const RC=recapCh(),I=RC?null:introCh();if(!RC&&!I)retur
   else open=!!rec.open;
   const V=window.HalcyonRecapVoice,voice=V&&typeof V.speak==="function"?`<button type="button" class="btn ghost small" id="rcvoice">▶ Listen</button>`:"";
   return `<div class="recap${open?" open":""}" id="recapcard"><button type="button" class="rchead" id="rctoggle" aria-expanded="${open}" aria-controls="rcbody" aria-label="${esc(recapTitle(n))}"><span class="rct">${esc(recapTitle(n))}</span><span class="rcpre">${esc(pre)}</span><span class="rcact" aria-hidden="true">${open?"Hide":"Show"}</span></button><div class="rcbody" id="rcbody"${open?"":" hidden"}>${recapP(lines)}${I?introWhoHTML(I,n):voice}</div></div>`}
-function recapCardSet(open,focus){const c=$("recapcard");if(!c)return;const b=$("rctoggle");c.classList.toggle("open",open);b.setAttribute("aria-expanded",String(open));$("rcbody").hidden=!open;b.querySelector(".rcact").textContent=open?"Hide":"Show";
+function recapCardShow(open){const c=$("recapcard"),b=$("rctoggle");if(!c||!b)return;c.classList.toggle("open",open);b.setAttribute("aria-expanded",String(open));$("rcbody").hidden=!open;b.querySelector(".rcact").textContent=open?"Hide":"Show"}
+function recapCardSet(open,focus){const c=$("recapcard");if(!c)return;const b=$("rctoggle");recapCardShow(open);
   RECAP.auto.delete(CH.num);store.set(`recap.${BID()}.${CH.num}`,{open,seen:Date.now()});
-  if(NAR.audio.paused&&TRACK==="full"&&(open?NAR.page==="open"&&!(NAR.audio.currentTime>0.5):NAR.page==="intro")){NAR.introFor=open?null:NAR.key;narAttach()} /* Listen follows the card: an open card is read first, a closed one is skipped */
+  if(open&&NAR.audio.paused&&TRACK==="full"&&NAR.page==="open"&&!(NAR.audio.currentTime>0.5))narAttach({want:"intro"}) /* Listen reads the intro first from the top of the opening, card open or closed (narAttach, 2026-12-08). Opening the card at the top of the opening queues the intro again even after it's been heard; closing it changes nothing */
   if(focus){b.focus();scrMine(700);c.scrollIntoView({block:"start",behavior:"smooth"})}}
 /* orientation notes: shown at the top of the page after the one they name, once */
 /* back after 3 or more days and not on the opening page (where the card does this job): one line pointing at Where am I?, once per visit */
@@ -1851,9 +1852,13 @@ function narPageId(){
 }
 const norm=w=>w.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g,"");
 function readAll(sel){const c=$("ctx");return [...$("page").querySelectorAll(sel),...(c&&!c.hidden?c.querySelectorAll(sel):[])]} // the page, then the side panel
-function wrapWords(sel){const all=readAll(sel),els=all.filter(e=>!all.some(o=>o!==e&&o.contains(e)));const words=[]; // outermost only: a prop body's <p>s are wrapped once
-  els.forEach(el=>{const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
-    nodes.forEach(nd=>{if(!nd.nodeValue.trim())return;const frag=document.createDocumentFragment();nd.nodeValue.split(/(\s+)/).forEach(part=>{if(!part)return;if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(part));return}const sp=document.createElement("span");sp.className="w";sp.textContent=part;frag.appendChild(sp);words.push(sp)});nd.parentNode.replaceChild(frag,nd)})});
+const outermost=all=>all.filter(e=>!all.some(o=>o!==e&&o.contains(e)));
+function wrapWords(sel){const words=[];outermost(readAll(sel)).forEach(el=>wrapIn(el,words));return words} // outermost only: a prop body's <p>s are wrapped once
+// wrap an element's words in span.w, in text order. A word already wrapped (an earlier attach, or a tap: narJump) is kept as it is, so
+// wrapping twice never nests spans and a span found under the finger before an attach is the same span the attach maps
+function wrapIn(el,words){const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+  nodes.forEach(nd=>{if(!nd.nodeValue.trim())return;const up=nd.parentNode;if(up.classList&&up.classList.contains("w")&&up.childNodes.length===1&&!/\s/.test(nd.nodeValue)){words.push(up);return}
+    const frag=document.createDocumentFragment();nd.nodeValue.split(/(\s+)/).forEach(part=>{if(!part)return;if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(part));return}const sp=document.createElement("span");sp.className="w";sp.textContent=part;frag.appendChild(sp);words.push(sp)});up.replaceChild(frag,nd)});
   return words}
 // Map each narrated word (timings) to a word on the page. A global, order-keeping alignment (weighted LCS): words read aloud
 // but not shown (the "Chapter one" heading, "A log from", spelled-out times) stay unmapped instead of pulling every later word off
@@ -1909,7 +1914,47 @@ function narSheet(on,focus){const b=$("narbar");if(!b)return;on=!!on&&!b.hidden&
 function narUI(){const b=$("narbar");if(!b)return;const has=NAR.page==="car"||NAR.page==="book"||!!(NAR.key&&NAR.timings[NAR.key]&&NAR.page&&NAR.timings[NAR.key][NAR.page]);b.hidden=!has;document.body.classList.toggle("withbar",has);if(!has){narSheet(false);const cl=$("chlisten");if(cl&&!(NAR.key&&!NAR.timings[NAR.key]))cl.hidden=true;return} /* while the page's timings load, the header's Listen stays as it was: no flicker */
   if(NAR.page==="book"||!NAR.audio.paused)NAR.seen=true;b.classList.toggle("dormant",!NAR.seen);{const cl=$("chlisten");if(cl){cl.hidden=!!NAR.seen;cl.onclick=()=>$("narplay").click()}} /* before Listen, the chapter header carries it */document.body.classList.toggle("withmini",!!NAR.seen);narSlot();const gh=$("gohf");if(gh)gh.hidden=TRACK==="book"; // no "Audiobook" button while already on the Audiobook page
   $("narplay").textContent=NAR.audio.paused?"▶ Listen":"❚❚ Pause";b.classList.toggle("book",NAR.page==="book");$("narlabel").textContent=NAR.page==="book"?`Ch ${NAR.book.n} · ${NAR.bsec?pidLabel(NAR.bsec,NAR.book.n):(NAR.book.ed==="story"?"Story only":"Story + lessons")}`:NAR.page==="car"?"Car mode · whole chapter":({intro:CH&&CH.num===1?"Before you start":"Previously",open:"Opening",lesson:LESSON(),end:"Chapter ending"}[NAR.page.replace(/_(alt|fixed|v\d+)$/,"")]||(NAR.page[0]==="s"?"Decision":"Outcome"));narTitle();}
-async function narAttach(){
+const INTROSEL="#recapcard .rct, #rcbody p, #rcbody li";
+// past the intro: this chapter's saved spot is in the opening (a real spot, as narAttach resumes it) or on a later page
+function narPastIntro(key){const P=lget().page;if(!P||P.key!==key||!P.pid||P.pid==="intro")return false;return P.pid.replace(/_(alt|fixed|v\d+)$/,"")!=="open"||P.t>2}
+/* tap to listen (Anthony, 2026-12-08: "i wish i could click on a word or section and would take me there"). On a chapter page with audio,
+   narMarks marks each narrated block (.ntap: the outermost elements narAttach reads, and on the opening page the intros card's text too).
+   A click or tap on a word plays the page from that word; anywhere else in the block, from the block's start. The word's time comes from
+   the same alignment the highlight uses (NAR.map: narrated word -> page word), read backwards. Never on links, buttons, form controls,
+   glossary links, the cast strip, props and figures (a figure still zooms), decision options, quiz and drill items, a text selection or a drag. */
+const NTAP_NO="a,button,input,select,textarea,label,summary,option,[role=button],[contenteditable],.prop,figure,.pzoom,.choice,.choices,.xray,.qitem,.qopt,.drill,.exitem,.terms,#fgsheet,.episode";
+function narMarks(T,pid,sel){const roots=[$("page"),$("ctx")].filter(Boolean);roots.forEach(r=>r.querySelectorAll(".ntap").forEach(e=>e.classList.remove("ntap")));if(!T||!pid||!T[pid])return;
+  const mark=s=>outermost(readAll(s)).forEach(e=>{if(!e.closest(NTAP_NO))e.classList.add("ntap")});
+  mark(sel);if(pid==="open"&&T.intro&&introCh()&&$("recapcard"))mark(INTROSEL)}
+// the time of a tapped word (or the block's first word): the earliest narrated word mapped to it, else to the next mapped word in the block, else the one before
+function narTapTime(blk,word){const T=NAR.timings[NAR.key],W=T&&T[NAR.page]&&T[NAR.page].w;if(!W)return null;
+  const rev=new Map();NAR.map.forEach((d,i)=>{if(d!=null&&!rev.has(d))rev.set(d,i)});
+  const ds=[];NAR.words.forEach((w,d)=>{if(blk.contains(w))ds.push(d)});if(!ds.length)return null;
+  let k=word?ds.indexOf(NAR.words.indexOf(word)):0;if(k<0)k=0;const at=d=>Math.max(0,W[rev.get(d)][1]-0.05); // a hair early: the word's first sound isn't clipped
+  for(let j=k;j<ds.length;j++)if(rev.has(ds[j]))return at(ds[j]);
+  for(let j=k-1;j>=0;j--)if(rev.has(ds[j]))return at(ds[j]);return null}
+function narJump(blk,x,y){const intro=!!blk.closest("#recapcard");
+  wrapIn(blk,[]); // the block's words in spans now, before anything can move: the hit test below finds the word, and narAttach keeps these spans
+  const hit=document.elementFromPoint(x,y),w=hit&&hit.closest&&hit.closest(".w"),word=w&&blk.contains(w)?w:null;
+  if(NAR.soft)softEnd("tap");dlog("tap:jump",{intro,word:word?word.textContent.slice(0,20):""});
+  NAR.seen=true;NAR.free=false;narFollowUI(false);
+  const base=(NAR.page||"").replace(/_(alt|fixed|v\d+)$/,""),first=blk.querySelector(".w");
+  const here=NAR.key===narKey()&&(intro?NAR.page==="intro":base===narPageId()[0])&&first&&NAR.words.includes(first)&&!!NAR.audio.src;
+  if(!here){NAR.listening=true;narAttach({want:intro?"intro":"page",at:()=>narTapTime(blk,word)});return} // the Listen bar's path: the page loads and plays from the word
+  const t=narTapTime(blk,word);if(t==null)return;seekTo(t,"tap");NAR.listening=true;
+  if(NAR.audio.paused)NAR.audio.play().then(()=>{narUI();narHighlight()}).catch(()=>{NAR.listening=false;narUI()});
+  narSavePos(true);narHighlight()}
+const NTAP={x:0,y:0,sy:0};
+document.addEventListener("pointerdown",e=>{NTAP.x=e.clientX;NTAP.y=e.clientY;NTAP.sy=scrollY},{passive:true,capture:true});
+document.addEventListener("click",e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const tg=e.target;if(!tg||!tg.closest)return;
+  const blk=tg.closest(".ntap");if(!blk||tg.closest(NTAP_NO)||!(TRACK==="full"||TRACK==="ref"))return;
+  if(e.detail&&(Math.hypot(e.clientX-NTAP.x,e.clientY-NTAP.y)>10||Math.abs(scrollY-NTAP.sy)>10))return; // a drag or a scroll, not a tap
+  const sel=getSelection&&getSelection();if(sel&&!sel.isCollapsed&&String(sel).trim())return; // selecting text, not jumping
+  if(NAR.car||NAR.page==="book"&&!NAR.audio.paused)return; // car mode and a playing Audiobook keep going
+  narJump(blk,e.clientX,e.clientY)});
+/* narAttach(o): load the page's narration. o.want "intro" reads the intros card on the opening page, "page" the page itself (a tap: narJump);
+   o.at(), when given, is where to start (called once the words are mapped) instead of the saved spot */
+async function narAttach(o){o=o||{};
   if(NAR.page==="book"&&!NAR.audio.paused){narUI();return}
   const key0=narKey();
   if(NAR.car&&key0&&CH.episode){ // car mode: one continuous track per chapter, page changes don't interrupt it
@@ -1918,16 +1963,20 @@ async function narAttach(){
     $("page").querySelectorAll(".episode").forEach(e=>e.hidden=true);narUI();return}
   NAR.audio.pause();cancelAnimationFrame(NAR.raf);NAR.cur=-1;NAR.fxT=null;
   const key=narKey();NAR.key=key;if(!key){NAR.page=null;narUI();return}
-  let [pid,sel]=narPageId();NAR.page=pid;if(pid!=="open")NAR.introFor=null;
-  const T=await narTimings(key);if(!T||!pid||!T[pid]){NAR.page=null;narUI();return}
+  let [pid,sel]=narPageId();NAR.page=pid;if(pid!=="open")NAR.introFor=null;else if(o.want==="intro")NAR.introFor=null;else if(o.want==="page")NAR.introFor=key;
+  const T=o.at&&NAR.timings[key]&&offNet()?NAR.timings[key]:await narTimings(key);if(!T||!pid||!T[pid]){NAR.page=null;narMarks(null);narUI();return} // a tap (o.at) with the timings in doesn't wait: its play() stays inside the tap (iOS). A page turn does, so its scroll isn't held up by the word mapping
   if(NAR.key!==key||NAR.page!==pid)return;
-  if(pid==="open"&&T.intro&&NAR.introFor!==key&&introCh()&&$("recapcard")&&!$("rcbody").hidden){pid="intro";sel="#recapcard .rct, #rcbody p, #rcbody li";NAR.page=pid} // the intros card, open: Listen reads it first, as the Audiobook does, then the opening (the ended handler)
+  narMarks(T,pid,sel);
+  /* the intros card ("Before you start", "Previously"): Listen reads it first from the top of the opening page, as the Audiobook does, then the
+     opening (the ended handler). Open or closed, the card doesn't matter (Anthony, 2026-12-08: he'd closed it once and Listen skipped it).
+     A reader with a saved spot inside the opening or later in this chapter has heard it: they resume where they were (narPastIntro) */
+  if(pid==="open"&&T.intro&&introCh()&&$("recapcard")&&NAR.introFor!==key&&(o.want==="intro"||!narPastIntro(key))){pid="intro";sel=INTROSEL;NAR.page=pid}
   $("page").querySelectorAll(".episode").forEach(e=>e.hidden=true);NAR.free=false;NAR.lastw=null;narFollowUI(false);NAR.words=wrapWords(sel);NAR.map=alignWords(T[pid].w,NAR.words);
   {const alts=Object.keys(T).filter(k=>k===pid+"_alt"||k===pid+"_fixed"||k.startsWith(pid+"_v"));if(alts.length){ // several narrations of a page whose wording depends on the reader (tools/pages.mjs): play one that says nothing that isn't on the screen, and of those the one that covers the most of the page. Every narration of a page shares the spoken header and option letters (never page words), so the fewest unmatched words among them is that baseline; a narration with more than one word over it is reading another reader's text
     const hdr=propHeaders(),c=[[pid,NAR.map],...alts.map(k=>[k,alignWords(T[k].w,NAR.words)])],miss=([k,m])=>narMiss(T[k].w,m,hdr),base=Math.min(...c.map(miss));
     const [k,m]=c.filter(x=>miss(x)<=base+1).reduce((a,b)=>b[1].exact>a[1].exact?b:a);NAR.cands=c.map(x=>[x[0],miss(x),x[1].exact]);NAR.cands_for=k;NAR.page=k;NAR.map=m}}
   NAR.audio.src=AU(R(V2(`audio/pages/${key}/${NAR.page}.mp3`)));NAR.audio.playbackRate=NAR.rate;
-  {const P=lget().page;if(P&&P.key===key&&P.pid===NAR.page&&P.t>2)seekTo(Math.max(0,P.t-2))}
+  {const at=o.at?o.at():null,P=lget().page;if(at!=null)seekTo(at,"tap");else if(P&&P.key===key&&P.pid===NAR.page&&P.t>2)seekTo(Math.max(0,P.t-2))}
   narUI();
   if(NAR.listening){NAR.audio.play().then(()=>{narUI();narHighlight()}).catch(()=>{NAR.listening=false;narUI()})}
 }
@@ -1985,6 +2034,9 @@ function narInit(){
   $("narexp").onclick=()=>narSheet(!$("narbar").classList.contains("open"),true);$("narclose").onclick=()=>narSheet(false,true);
   addEventListener("keydown",e=>{if(e.key==="Escape"&&!e.defaultPrevented&&$("narbar").classList.contains("open")){e.preventDefault();narSheet(false,true)}});
   NAR.audio.addEventListener("play",()=>{if(!NAR.seen){NAR.seen=true;narUI()}});
+  // the intro playing with its card closed: the card opens on screen so the highlight shows. Not remembered: the next visit it's closed as
+  // before, unless the reader closes it while it plays (recapCardSet stores that)
+  NAR.audio.addEventListener("play",()=>{if(NAR.page==="intro"&&$("rcbody")&&$("rcbody").hidden)recapCardShow(true)});
   NAR.audio.addEventListener("timeupdate",()=>{const f=$("narlinefill"),d=NAR.audio.duration;if(f&&d)f.style.transform=`scaleX(${Math.min(1,NAR.audio.currentTime/d).toFixed(4)})`});
   $("narfollow").onclick=()=>{NAR.free=false;$("narfollow").hidden=true;const w=NAR.lastw;if(!w||!w.isConnected)return;if(NAR.page==="book"&&BF.box&&BF.box.contains(w)){const r=BF.box.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)BF.box.scrollIntoView({block:"nearest",behavior:"smooth"});bfScrollTo(w)}else{scrMine(700);w.scrollIntoView({block:"center",behavior:"smooth"})}};
   $("narplay").onclick=()=>{plog("tap Listen");NAR.seen=true;dlog(NAR.audio.paused?"tap:play":"tap:pause");if(NAR.soft){softEnd("tap");return}if(NAR.audio.paused){NAR.listening=true;NAR.free=false;if(NAR.audio.ended)NAR.audio.currentTime=0;NAR.audio.play().then(()=>{plog("play() ok");narUI();narHighlight()}).catch(e=>{plog("play() REJECTED "+e.name+": "+e.message);dlog("play:rejected",{name:e.name,where:"bar"})})}else{NAR.listening=false;NAR.audio.pause();narUI()}};
@@ -2236,7 +2288,7 @@ function renderGuide(){setTimeout(ambSync,0);TRACK="guide";setTimeout(navSync,0)
    <dt>Coming next</dt><dd>New chapters and new books. We won't spoil any of it. <button class="linkbtn" type="button" id="guideup">See what's coming</button></dd>
   </dl>
   <h2>Reading a chapter</h2><dl>
-   <dt>▶ Listen (bar at the bottom)</dt><dd>Reads the page you're on aloud and highlights each word as it goes. Pausing, switching pages or switching devices keeps your spot.</dd>
+   <dt>▶ Listen (bar at the bottom)</dt><dd>Reads the page you're on aloud and highlights each word as it goes. Pausing, switching pages or switching devices keeps your spot. Tap any word to listen from there.</dd>
    <dt><span class="key">⟲ 10</span> and <span class="key">30 ⟳</span></dt><dd>Back 10 seconds for a quick refresher, or ahead 30. Your lock screen and car controls skip too.</dd>
    <dt>Speed</dt><dd>0.8x to 1.5x. Remembered for next time.</dd>
    <dt>Contents</dt><dd>Tap Contents under the chapter steps, or use the list under the chapter in the side menu, to jump to any part. The lesson, drills, labs and quiz are always open. Decisions open in order as you answer them, so the story doesn't spoil.</dd>
