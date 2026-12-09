@@ -13,61 +13,61 @@
   "2": {
    "story": {
     "src": "audio/story/full-ch02.mp3",
-    "min": 28.2
+    "min": 28.4
    },
    "study": {
     "src": "audio/full-ch02.mp3",
-    "min": 64.8
+    "min": 65.0
    }
   },
   "3": {
    "story": {
     "src": "audio/story/full-ch03.mp3",
-    "min": 32.5
+    "min": 32.6
    },
    "study": {
     "src": "audio/full-ch03.mp3",
-    "min": 69.8
+    "min": 69.9
    }
   },
   "4": {
    "story": {
     "src": "audio/story/full-ch04.mp3",
-    "min": 33.4
+    "min": 33.5
    },
    "study": {
     "src": "audio/full-ch04.mp3",
-    "min": 72.8
+    "min": 72.9
    }
   },
   "5": {
    "story": {
     "src": "audio/story/full-ch05.mp3",
-    "min": 37.9
+    "min": 38.0
    },
    "study": {
     "src": "audio/full-ch05.mp3",
-    "min": 68.6
+    "min": 68.9
    }
   },
   "6": {
    "story": {
     "src": "audio/story/full-ch06.mp3",
-    "min": 34.6
+    "min": 34.7
    },
    "study": {
     "src": "audio/full-ch06.mp3",
-    "min": 74.1
+    "min": 74.3
    }
   },
   "7": {
    "story": {
     "src": "audio/story/full-ch07.mp3",
-    "min": 44.1
+    "min": 44.3
    },
    "study": {
     "src": "audio/full-ch07.mp3",
-    "min": 79.7
+    "min": 80.0
    }
   },
   "8": {

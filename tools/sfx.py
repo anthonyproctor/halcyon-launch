@@ -175,3 +175,37 @@ def drain():
     place(x, 0.8 * click(54, 0.025), 0.84)
     return x
 write("fuel-drain", drain(), 0.002, 0.12)
+
+# ---- stall-horn: a light airplane's stall warning, the reed in the wing root that air sucks through near the stall: one short,
+# sour, reedy chirp (a kazoo, more or less). A buzzy pulse wave around 600 Hz that slides up a little as it speaks, through two
+# nasal formants, with a ragged edge. 0.5 s
+def stall_horn():
+    dur = 0.42; t = T(dur); n = len(t)
+    f = 560 + 90 * np.minimum(1, t / 0.08) + 6 * lowpass(noise(n, 61), 30) / 0.05 * 0.05
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    reed = np.sign(np.sin(ph)) * (0.5 + 0.5 * np.abs(np.sin(ph))) ** 3          # a narrow buzzy pulse, like a reed slapping shut
+    voice = bandpass(reed, 900, 1500) + 0.7 * bandpass(reed, 2200, 3200) + 0.25 * lowpass(reed, 800)
+    air = bandpass(noise(n, 62), 1200, 6000) * 0.08                              # the air rushing through the reed
+    env = np.minimum(1, t / 0.03) * np.clip((dur - t) / 0.08, 0, 1) * (1 + 0.15 * np.sin(2 * np.pi * 23 * t))
+    x = np.zeros(int(0.5 * SR)); place(x, (voice / (np.max(np.abs(voice)) + 1e-12) + air) * env, 0.0)
+    return x
+write("stall-horn", stall_horn(), 0.01, 0.06)
+
+# ---- engine-idle: the throttle pulled to idle in flight, heard from the cabin: the engine at cruise, then the rpm and the noise
+# falling away in about a second to a loose, lumpy idle, the prop windmilling. 2.4 s
+def engine_idle():
+    dur = 2.4; t = T(dur); n = len(t)
+    rpm = np.interp(t, [0, 0.35, 0.65, 1.3, dur], [2350, 2350, 1500, 1000, 950])
+    load = np.interp(t, [0, 0.35, 0.6, 1.2, dur], [1.0, 1.0, 0.55, 0.38, 0.35])   # how loud the exhaust is: falls with the power
+    fire = rpm / 60 * 2
+    ph = 2 * np.pi * np.cumsum(fire) / SR
+    wob = 1 + 0.04 * lowpass(noise(n, 71), 6) / 0.05
+    harm = sum((0.82 ** h) * np.sin(h * ph * wob) for h in range(1, 10)); harm /= np.max(np.abs(harm))
+    pulses = np.maximum(0, np.sin(ph)) ** 6
+    body = bandpass(noise(n, 72), 40, 1800, 0.6); body /= np.max(np.abs(body))
+    rough = 1 + 0.25 * np.clip((1.0 - load) / 0.6, 0, 1) * lowpass(noise(n, 73), 4) / 0.05   # idle runs a little lumpy
+    exhaust = (0.55 * harm + 0.45 * body * (0.4 + pulses)) * load * rough
+    prop = np.sin(2 * np.pi * np.cumsum(rpm / 60 * 2) / SR) * 0.2 * load
+    wind = bandpass(noise(n, 74), 300, 2500) * 0.12                              # slipstream, steady under it all
+    return lowpass(0.9 * exhaust + prop + wind, 5000)
+write("engine-idle", engine_idle(), 0.2, 0.5)
