@@ -258,7 +258,7 @@ C.cast.push(
     {unlock:7, title:`Alone`, body:[`On day seven the seal on the station side of its forward vestibule was leaking faster every orbit. They closed HEARTH's hatch to the old station five days early, and it lived on its own air for the first time.`]},
     {unlock:11, title:`Cold and hot`, body:[`An orbit takes about ninety two minutes, so the hull goes through sixteen sunrises a day, each one a hot and cold cycle. The Keel rolled HEARTH to face deep space for a cold soak, then back to the sun, so every reopened item could be checked at its coldest.`]},
     {unlock:12, title:`Day twelve`, body:[`On an orbital night pass the arm let go, the Keel's thrusters pulsed, and HEARTH drifted off the old station with Tess and Nadia aboard, certified. Weeks later it crossed the sky over Pueblo, steady, not blinking, and went into Earth's shadow.`]}],
-   quote:{unlock:1, text:`It was smaller than the tape on the floor. It was the same size. It was smaller.`},
+   quote:{unlock:1, text:`It looked smaller than the tape on the floor. It wasn't. It just felt smaller.`},
    ties:[{unlock:1,id:`nadia`,text:`Her first system.`},{unlock:1,id:`tiago`,text:`Laid it out in tape first.`},{unlock:1,id:`abe`,text:`Calls it your can.`},{unlock:1,id:`tess`,text:`Her crew's module.`},{unlock:4,id:`pavel`,text:`Built its air rack.`},{unlock:4,id:`ansel`,text:`Berthed it with the arm.`}] }
 );
 })();

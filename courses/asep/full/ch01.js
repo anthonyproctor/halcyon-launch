@@ -36,7 +36,7 @@
     `<!--sfx:docking-capture-->`,
     `A bump you feel in your back teeth, then the hooks driving home one at a time, each one a deep clunk through the hull. <span class="said" data-who="Tess">"Capture,"</span> Tess said, like she was ordering lunch.`,
     `It took three hours of leak checks before anybody opened anything. Then Tess opened the capsule's hatch, and the Keel's, and the last one, HEARTH's aft hatch, she held open for me.`,
-    `Tiago Ferreira, FRO's test lead, had laid HEARTH out in blue tape on the high bay floor my first month on the job: full size, every quarter, the galley, both hatches. I'd walked that tape a thousand times. Now I floated through the real hatch, with my hair drifting in front of my face, into the real thing. It was smaller than the tape on the floor. It was the same size. It was smaller.`,
+    `Tiago Ferreira, FRO's test lead, had laid HEARTH out in blue tape on the high bay floor my first month on the job: full size, every quarter, the galley, both hatches. I'd walked that tape a thousand times. Now I floated through the real hatch, with my hair drifting in front of my face, into the real thing. It looked smaller than the tape on the floor. It wasn't. I knew every measurement. It just felt smaller.`,
     `<!--sfx:radio-squelch-->`,
     `<span class="said" data-who="Tiago" data-tone="Warm, easy.">"FRO copies hatch open,"</span> Tiago said. He had FRO's ground loop that afternoon, from the support room back in Centennial. <span class="said" data-who="Tiago" data-tone="Warm, easy.">"Tell me it's the size of my tape."</span>`,
     `<span class="said" data-who="Nadia">"It's smaller,"</span> I said.`,
