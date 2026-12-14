@@ -131,3 +131,16 @@ test("a failed intros.js load leaves the chapter page working, with no card", as
   await expect(page.locator("#page")).toContainText("The lawyer read the will");
   await expect(page.locator("#recapcard")).toHaveCount(0);
 });
+
+// 12/14: a book that loads whole first (its home page, Continue, a resume) skipped intros.js, so the card never came.
+// Open each book from its home page, never by a chapter address, and the card is there.
+for (const [id, n, title] of [["asep", 1, "Before you start"], ["pilot", 3, /^Previously on /]]) {
+  test(`${id} chapter ${n} opened from the book's home page still shows its intro card`, async ({ page }) => {
+    await page.goto(`/#${id}`);
+    await page.waitForSelector("#page h1");
+    await expect.poll(() => page.evaluate(() => document.querySelectorAll("[data-open]").length), { timeout: 30_000 }).toBeGreaterThan(0);
+    await page.waitForTimeout(1500); // let the whole book finish loading behind the home page, the path that skipped the intros
+    await page.locator(`[data-open="full:${n}"]`).first().click();
+    await expect(page.locator("#recapcard .rct")).toHaveText(title, { timeout: 15_000 });
+  });
+}

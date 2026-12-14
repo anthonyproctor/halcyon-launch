@@ -141,11 +141,11 @@ function recapsLoad(c,src){return RECAPS_Q=RECAPS_Q.then(()=>{if(c._recaps!==und
 function bookRecaps(c){const src=bookFiles(c).recaps;if(!src||c._recaps!==undefined)return Promise.resolve(true);return recapsLoad(c,src)}
 // a course's spoken intros (intros.js, courses.js intros) set window.HALCYON_INTROS[id], one key per course, so books never share them.
 // They're only the opening page's card (introCh), so a file that didn't come never holds up the page: the card just isn't there
-function bookIntros(c){const src=bookFiles(c).intros;if(!src||(window.HALCYON_INTROS||{})[c.id])return Promise.resolve(true);return loadScript(src,false).then(()=>true)}
+function bookIntros(c){const src=bookFiles(c).intros;if(!src||c._intros||(window.HALCYON_INTROS||{})[c.id])return Promise.resolve(true);return loadScript(src,false).then(()=>{c._intros=true;return true})} // c._intros: tried once, so a missing file never reopens the book
 function bookChapter(c,n){const p=bookFiles(c).ch.find(x=>chOf(x)===n);if(!p)return Promise.resolve(false);return loadScript(p,false).then(ok=>{if(ok&&COURSE===c)buildOrders();return ok})}
 function bookOpen(c,n){return bookPre(c).then(ok=>ok&&Promise.all([bookCore(c),bookChapter(c,n),bookRecaps(c),bookIntros(c)]).then(r=>r.every(Boolean)))} // what one chapter page needs, all at once
 function bookWhole(c){if(c._whole)return Promise.resolve(true);
-  return c._wholeP||(c._wholeP=(async()=>{c._wholeBad=false;let ok=await bookCore(c);if(ok){const F=bookFiles(c);const mk=F.later.filter(x=>MOCK_FILE.test(x));ok=(await Promise.all([loadScripts(F.ch,true),loadScripts(mk),loadScripts(F.later.filter(x=>!mk.includes(x)),true),bookRecaps(c)])).flat().every(Boolean)}
+  return c._wholeP||(c._wholeP=(async()=>{c._wholeBad=false;let ok=await bookCore(c);if(ok){const F=bookFiles(c);const mk=F.later.filter(x=>MOCK_FILE.test(x));ok=(await Promise.all([loadScripts(F.ch,true),loadScripts(mk),loadScripts(F.later.filter(x=>!mk.includes(x)),true),bookRecaps(c),bookIntros(c)])).flat().every(Boolean)}
     c._wholeP=null;if(ok){c._whole=true;wholeArrived(c)}else{c._wholeBad=true;wholeMissed(c)}return ok})())}
 /* the address asked for last wins: every page the reader opens takes a new number (navNext), and anything that waited for files (a book's
    core, a chapter, the whole book) draws only if no newer page was asked for meanwhile. #cphims, then #pmp/home, then #pmp/mock lands on the mock. */
@@ -2754,7 +2754,7 @@ function renderHome(){setTimeout(ambSync,0);setTimeout(navSync,0);
   if($("planbtn")){const a=plan[0][2];$("planbtn").onclick=()=>{if(a.bm)return bmJump(bmFind(a.bm));if(a.mock)return openMock();if(a.task)return startPractice(a.task);openChapter("full",a.open)}}if($("seeplan"))$("seeplan").onclick=()=>{renderDash();top()};
 }
 function openChapter(tr,n){const tok=navNext(),c=COURSE;
-  if(tr==="full"&&(!c._core||!TRACKS.full.list().find(x=>x.num===n)||c._recaps===undefined&&bookFiles(c).recaps)){if(!chNums(c).includes(n))return;bookWait(c,`Chapter ${n}`);
+  if(tr==="full"&&(!c._core||!TRACKS.full.list().find(x=>x.num===n)||c._recaps===undefined&&bookFiles(c).recaps||!c._intros&&bookFiles(c).intros&&!(window.HALCYON_INTROS||{})[c.id])){if(!chNums(c).includes(n))return;bookWait(c,`Chapter ${n}`);
     return bookOpen(c,n).then(ok=>{if(tok!==NAV||COURSE!==c)return;if(!ok||!TRACKS.full.list().find(x=>x.num===n))return bookFail(c,()=>openChapter(tr,n));buildOrders();chapterOpen(tr,n)})}
   chapterOpen(tr,n)}
 function chapterOpen(tr,n){libTouch({t:tr,n});store.set("lastplace."+COURSE.id,{t:tr,n});TRACK=tr;store.set("track",tr);store.set("lastch."+COURSE.id+"."+tr,n);CH=chapters().find(c=>c.num===n);S=load(tr,n)||(tr==="ref"?freshRef():freshFull());store.set("cur",keyOf(tr,n));recapResumeMark();render();top();if(FIRST)bookWhole(COURSE)}
