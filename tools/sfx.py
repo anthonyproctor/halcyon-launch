@@ -316,3 +316,63 @@ def fan_spindown():
     click = np.zeros(n); q = int(0.015 * SR); place(click, bandpass(noise(q, 122), 1500, 6000) * np.hanning(q), 0.02)
     return 0.45 * blade / (np.max(np.abs(blade)) + 1e-9) + 0.6 * air + 0.5 * click
 write("fan-spindown", fan_spindown(), 0.002, 0.4)
+
+# fan-spinup: the air rack's fans coming back: a relay click, then the fan whine and airflow winding up over about three seconds
+# to a steady run (the mirror of fan-spindown)
+def fan_spinup():
+    dur = 3.6; t = T(dur); n = len(t)
+    spd = np.clip((t - 0.15) / 2.8, 0, 1) ** 0.7
+    f = 40 + 260 * spd
+    blade = sum((0.6 ** h) * np.sin(2 * np.pi * np.cumsum(f * h) / SR) for h in range(1, 6)) * spd
+    air = bandpass(noise(n, 131), 200, 5000, 0.4); air = air / np.max(np.abs(air)) * spd ** 1.3
+    click = np.zeros(n); q = int(0.015 * SR); place(click, bandpass(noise(q, 132), 1500, 6000) * np.hanning(q), 0.05)
+    return 0.45 * blade / (np.max(np.abs(blade)) + 1e-9) + 0.6 * air + 0.5 * click
+write("fan-spinup", fan_spinup(), 0.002, 0.5)
+
+# oxygen-hiss: a medical oxygen bag and mask opened up: the valve's soft pop, then a steady breathy hiss that eases off
+def oxygen_hiss():
+    dur = 2.6; t = T(dur); n = len(t)
+    env = np.clip(t / 0.12, 0, 1) * np.interp(t, [0, 0.4, 2.0, dur], [1.0, 1.0, 0.7, 0.0])
+    hiss = bandpass(noise(n, 141), 1500, 10000, 0.3); hiss /= np.max(np.abs(hiss))
+    pop = np.zeros(n); q = int(0.03 * SR); kk = np.arange(q) / SR; place(pop, np.sin(2 * np.pi * 220 * kk) * np.exp(-kk * 80), 0.0)
+    return 0.55 * hiss * env + 0.4 * pop
+write("oxygen-hiss", oxygen_hiss(), 0.005, 0.4)
+
+# defib-prompt: an automated defibrillator analyzing: a rising charge whine that stops, then two short neutral prompt tones
+# (no words: the chapter's text carries "No shock advised")
+def defib_prompt():
+    dur = 2.8; t = T(dur); n = len(t); out = np.zeros(n)
+    m = int(1.2 * SR); k = np.arange(m) / SR
+    place(out, 0.35 * np.sin(2 * np.pi * np.cumsum(900 + 1800 * k / 1.2) / SR) * np.clip(k / 0.05, 0, 1) * np.clip((1.2 - k) / 0.03, 0, 1), 0.05)
+    for s in (1.75, 2.2):
+        q = int(0.18 * SR); kk = np.arange(q) / SR
+        place(out, 0.5 * np.sin(2 * np.pi * 880 * kk) * np.clip(kk / 0.01, 0, 1) * np.clip((0.18 - kk) / 0.02, 0, 1), s)
+    return out
+write("defib-prompt", defib_prompt(), 0.005, 0.2)
+
+# ammonia-alarm: the house's toxic atmosphere alarm: two high notes alternating fast, harsher than caution-tone (square edged), repeating
+def ammonia_alarm():
+    dur = 3.0; t = T(dur); out = np.zeros(len(t))
+    for j in range(12):
+        seg = T(0.24); f0 = 1480 if j % 2 == 0 else 1180
+        env = np.clip(seg / 0.005, 0, 1) * np.clip((0.24 - seg) / 0.01, 0, 1)
+        tone = 0.6 * np.sign(np.sin(2 * np.pi * f0 * seg)) + 0.6 * np.sin(2 * np.pi * f0 * seg)
+        place(out, lowpass(tone, 6000) * env, 0.02 + j * 0.245)
+    m = int(0.3 * SR); k = np.arange(m) / SR; ir = noise(m, 151) * np.exp(-k * 18)
+    return out + np.convolve(out, ir)[:len(t)] * 0.012
+write("ammonia-alarm", ammonia_alarm(), 0.003, 0.1)
+
+# separation: HEARTH let go: a soft mechanical release (latches drawing back, a hiss of the seal), then four dull thruster thumps through the hull
+def separation():
+    dur = 4.0; t = T(dur); n = len(t); out = np.zeros(n)
+    rng = np.random.default_rng(161)
+    for s in np.linspace(0.05, 0.6, 5):
+        q = int(0.12 * SR); kk = np.arange(q) / SR
+        place(out, (np.sin(2 * np.pi * rng.uniform(140, 190) * kk) + 0.4 * bandpass(noise(q, 162), 200, 2500)) * np.exp(-kk * 30) * 0.6, s)
+    m = int(0.6 * SR); k = np.arange(m) / SR
+    place(out, 0.25 * bandpass(noise(m, 163), 1500, 8000) * np.sin(np.pi * k / 0.6), 0.75)
+    for j, s in enumerate((1.7, 2.25, 2.8, 3.35)):
+        q = int(0.45 * SR); kk = np.arange(q) / SR
+        place(out, (np.sin(2 * np.pi * 55 * kk) + 0.5 * bandpass(noise(q, 164 + j), 40, 400)) * np.exp(-kk * 9), s)
+    return lowpass(out, 5000)
+write("separation", separation(), 0.005, 0.4)

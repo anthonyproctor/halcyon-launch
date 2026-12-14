@@ -1946,31 +1946,17 @@ A["f5-end"] = svg("f5-end", c1_wall("f5-end", red=False) + c3_galley() + c4_ligh
                   + rig + c5_slate)
 
 # ---------------------------------------------------------------- Chapter 6
-# Chapter 6 keys: f6-lesson, f6s1, f6s2, f6s4, f6s5, f6s6, f6s7, f6s9, f6s11, f6s12, f6-end. Weeks 11 to 14, late March into April:
-# the plains starting to green, snow on the peaks. Skipped: f6s3 (Amara's agenda for Halo's review; a page with a line missing would
-# be a screen of nothing new), f6s8 (Helen's note asking for ground commanding; a note at a desk) and f6s10 (the acceptance section and
-# its certificate page would repeat the agreement page in f6s2).
-
-def c6_bag(x, y, w, h, inner, label=True):
-    """A clear zip bag with a printed label, holding one part."""
-    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="#e9f0f4" opacity=".75" stroke="#b9c6cf"/><path d="M{x} {y+6}H{x+w}" stroke="#7fa8c6" stroke-width="2"/>'
-            + inner + (f'<rect x="{x+w*.15:.1f}" y="{y+h-12}" width="{w*.7:.1f}" height="8" fill="#fff"/><path d="M{x+w*.2:.1f} {y+h-8}h{w*.5:.1f}" stroke="#5b636b" stroke-width="1.5"/>' if label else ''))
-
-
-def c6_tamarack(x, y, s=1.0):
-    """Tamarack Life Systems: a low metal building that sold tractors once, three old service bay doors, a small office end. 300 wide at s=1."""
-    ribs = "".join(f'<path d="M{i*10} 22V90" stroke="#a9b0b4" stroke-width="1.2"/>' for i in range(31))
-    bays = "".join(f'<rect x="{110+k*58}" y="40" width="46" height="50" fill="#d8dcde"/>' + "".join(f'<path d="M{110+k*58} {46+j*7}h46" stroke="#b9bfc3" stroke-width="1.5"/>' for j in range(6)) for k in range(3))
-    return (f'<g transform="translate({x} {y}) scale({s})"><path d="M0 22L150 6L300 22V90H0Z" fill="#c4c9cc"/>{ribs}<path d="M0 22L150 6L300 22" stroke="#8d969f" stroke-width="3" fill="none"/>'
-            f'<rect x="10" y="38" width="80" height="52" fill="#b9c0c4"/><rect x="18" y="48" width="28" height="24" fill="#6f8fa6"/><rect x="54" y="48" width="28" height="24" fill="#6f8fa6"/><rect x="40" y="74" width="16" height="16" fill="#5b636b"/>'
-            f'{bays}<rect x="10" y="26" width="80" height="10" fill="#2f6a5a"/></g>')
-
-
-def c6_elevator(x, y, s=1.0):
-    """A concrete grain elevator: a row of silos and the head house on top."""
-    return (f'<g transform="translate({x} {y}) scale({s})">' + "".join(f'<rect x="{i*18}" y="20" width="18" height="90" fill="#d9d6cc"/><path d="M{i*18+18} 20V110" stroke="#bdb9ad" stroke-width="2"/>' for i in range(4))
-            + f'<rect x="20" y="0" width="34" height="22" fill="#cfccc0"/><rect x="26" y="6" width="8" height="8" fill="#8d969f"/></g>')
-
+# Chapter 6 (redrawn 2026-12-14 for the commissioning frame). Flight day 6, Four in the Morning: the agency switches off the house's
+# command path, every load to the rack now has to go through Halo's uplink board, and Pavel's patch has to reach the rack before the
+# CO2 reaches six at half past five tomorrow morning. The present is aboard all day and all night (Nadia's tablet at the galley table
+# with Halo's queue, Amara's support agreement, Pavel's plan and the twin rack, the Keel's alarm table, Jun's forecast and the passes,
+# the load center behind the galley wall and Tess's inhibit switch, Eli's slate and his blue fleece, Pavel's acceptance sheet); the
+# flashbacks are weeks 12 to 14 of the build on the ground, spring in Frederick and Centennial. Aboard pictures keep ch1 to ch5's
+# look: the padded wall, one light source, nobody hurt.
+# Keys: f6-lesson (the avionics shop at Erie, Colleen's work order, unchanged), f6s1, f6s2, f6s3, f6s4 (aboard), f6s5, f6s6 (ground,
+# Frederick; f6s6 unchanged), f6s7 (aboard), f6s8, f6s9 (ground), f6s10, f6s11, f6s12 (aboard), f6-end (aboard).
+# Nothing skipped. f6-end is the debrief after the turn: it shows only Eli's fleece folded on the galley table in low light, an
+# everyday thing in the everyday place. The quarter, the smoke and Eli are never drawn.
 
 def c6_magnets(x, y, n=20, green=4, cols=10, gap=22):
     """Pavel's hand drawn work package grid: twenty boxes in marker, a magnet in each, the finished ones green."""
@@ -1982,16 +1968,32 @@ def c6_magnets(x, y, n=20, green=4, cols=10, gap=22):
     return out
 
 
-def c6_rack(x, y, s=1.0, cover=True):
-    """Tamarack's air revitalization rack: a tall gray frame with drawers, a fan grille and connectors on its face."""
+def c6_rack(x, y, s=1.0):
+    """Tamarack's twin rack on the bench: a tall gray frame with drawers, a fan grille and a status light."""
     return (f'<g transform="translate({x} {y}) scale({s})"><rect x="0" y="0" width="56" height="110" fill="#8d969f"/><rect x="4" y="4" width="48" height="102" fill="#b4bcc4"/>'
             + "".join(f'<rect x="8" y="{10+k*20}" width="40" height="16" fill="#9aa3ab"/><rect x="24" y="{16+k*20}" width="8" height="3" fill="#5b636b"/>' for k in range(3))
             + f'<circle cx="28" cy="84" r="12" fill="#5b636b"/>' + "".join(f'<path d="M18 {78+j*4}h20" stroke="#8d969f" stroke-width="1.5"/>' for j in range(4))
             + f'<circle class="blink" cx="46" cy="10" r="2" fill="{GRN}"/></g>')
 
 
+def c6_head(w, title):
+    """A loop's title bar across the top of a tablet screen."""
+    return f'<rect width="{w}" height="19" fill="{NAVY}"/><text x="8" y="13.5" {FONT} font-size="8.8" fill="#fff">{title}</text>'
+
+
+def c6_fleece(x, y, s=1.0, rot=0):
+    """Eli's loud blue fleece liner folded into a soft square, the way a diver packs kit: the hood on top, the zip pull, two fold lines,
+    and one stitched foot tucked at the corner. Folded on purpose, so it never reads as anything but a piece of clothing."""
+    return (f'<g transform="translate({x} {y}) rotate({rot}) scale({s})">'
+            f'<rect x="-52" y="-34" width="104" height="68" rx="14" fill="#2f7fd8"/><path d="M-52 -4H52" stroke="#2670c2" stroke-width="3"/>'
+            f'<path d="M-30 -34Q0 -54 30 -34Z" fill="#2a72c4"/><path d="M-20 -38Q0 -48 20 -38" stroke="#1f5a9e" stroke-width="2.4" fill="none"/>'
+            f'<path d="M0 -34V30" stroke="#c9ccd1" stroke-width="2" stroke-dasharray="3 2"/><rect x="-3" y="-30" width="6" height="9" rx="1.5" fill="#c9ccd1"/>'
+            f'<path d="M30 22Q44 22 46 32H26Z" fill="#2564ad"/><path d="M-46 16H-14M14 16H46" stroke="#2670c2" stroke-width="2" opacity=".8"/></g>')
+
+
 # Lesson: the avionics shop at the Erie airport on a Saturday. Colleen's blue and white airplane with its instrument panel open and an
-# empty slot where the new radio goes, a tech's cart beside it, and on the workbench two coffees and one typed work order. The coffees steam.
+# empty slot where the new radio goes, a tech's cart beside it, and on the workbench two coffees and one typed work order. Unchanged from
+# the first drawing: the lesson is still her story, on FRO's loop in the afternoon. The coffees steam.
 panel = (f'<g transform="translate(150 40)"><rect width="220" height="96" rx="6" fill="#2b2f36"/><rect x="8" y="8" width="204" height="80" rx="4" fill="#3a3f46"/>'
          + "".join(f'<circle cx="{34+c*38}" cy="{30+r*34}" r="13" fill="#15181c" stroke="#5b636b" stroke-width="2"/><path d="M{34+c*38} {30+r*34}l0 -9" stroke="#e8e6e0" stroke-width="1.5" transform="rotate({c*50+r*30-40} {34+c*38} {30+r*34})"/>' for r in range(2) for c in range(3))
          + f'<rect x="146" y="14" width="56" height="16" fill="#15181c"/><rect x="146" y="36" width="56" height="16" fill="#0f1114" stroke="#e0a83c" stroke-width="1.2" stroke-dasharray="3 2"/><rect x="146" y="58" width="56" height="16" fill="#15181c"/>'
@@ -2008,55 +2010,114 @@ A["f6-lesson"] = svg("f6-lesson", f'<rect width="{W}" height="{H}" fill="#d9dcd8
                      + f'<rect x="440" y="40" width="160" height="80" fill="#a9aead"/>' + "".join(f'<circle cx="{450+(i%13)*12}" cy="{50+(i//13)*12}" r="1.5" fill="#7d8488"/>' for i in range(78))
                      + f'<path d="M470 60l0 30M500 54v40M540 58v28" stroke="#3a3f46" stroke-width="3"/>')
 
-# s1 Four bags: eight in the morning in the HEARTH room. Pavel's gray plastic crate on the table with its lid off, and out of it four
-# clear bags with neat printed labels: the converter with a fan grille, a short cable with a different plug at each end, two brass fittings.
-conv = f'<rect x="166" y="150" width="50" height="28" rx="2" fill="#7d868f"/>' + "".join(f'<path d="M172 {155+j*5}h12" stroke="#4c565e" stroke-width="2"/>' for j in range(4)) + '<rect x="196" y="158" width="14" height="10" fill="#4c565e"/>'
-cable = f'<path d="M262 166q20-20 40 0t40 0" stroke="#2b2f36" stroke-width="4" fill="none"/><rect x="252" y="160" width="12" height="12" fill="#5b636b"/><rect x="340" y="161" width="16" height="10" rx="2" fill="#3f7fc8"/>'
-brass = lambda x: f'<g transform="translate({x} 166)"><rect x="-10" y="-6" width="12" height="12" fill="#c9a04a"/><rect x="2" y="-4" width="10" height="8" fill="#b88a34"/><path d="M-10 -6v12M-4 -6v12" stroke="#a57a2a"/></g>'
-A["f6s1"] = svg("f6s1", office_wall("#dfdbd2") + window_view("f6s1", 430, 22, 170, 92, ground="#a7a87a") + c5_board133(60, 24, 150, 86)
-                + table(20, 126, 600, legs=False) + f'<rect x="20" y="137" width="600" height="83" fill="#8a6a4c"/>'
-                + f'<path d="M40 136L56 98H154L170 136Z" fill="#6b737b"/><path d="M56 98H154L150 106H60Z" fill="#454c53"/><path d="M50 140L58 128H160L168 140Z" fill="#7d868f" transform="translate(-4 -4) rotate(-3 108 134)" opacity="0"/>'
-                + c6_bag(158, 140, 66, 56, conv) + c6_bag(246, 140, 118, 56, cable) + c6_bag(384, 142, 50, 52, brass(410)) + c6_bag(450, 144, 50, 52, brass(476))
-                + mug(560, 136, TEAL, .9))
+# Tess's air plan on the galley board, written in the opening and carried through the day.
+c6_plan = ("HOUSE AIR, FANS ON IT", "NO MORE CANISTERS", ("PATCH BEFORE 0530", RED))
 
-# s2 What we bought: Tuesday afternoon, FRO's purchase agreement with Tamarack on Amara's desk. Line one highlighted, one rack in
-# standard configuration per proposal, a delivery date in week twenty two, and nowhere a line naming an interface control document.
-agree = (f'<g transform="rotate(-2 300 116)"><rect x="170" y="14" width="260" height="200" fill="#fbfaf6" stroke="#d9d4c8"/><text x="184" y="34" {FONT} font-size="9" fill="{NAVY}">PURCHASE AGREEMENT</text>'
-         f'<text x="184" y="46" {FONT} font-size="6.5" fill="#5b636b">FRO / TAMARACK LIFE SYSTEMS</text>'
-         f'<rect x="180" y="58" width="240" height="14" fill="#f4e66b" opacity=".85"/><text x="184" y="68" {FONT} font-size="7.5" fill="#2b2b2b">1. One air revitalization rack, standard configuration.</text>'
-         + "".join(f'<path d="M184 {86+i*12}h{170+(i*31)%50}" stroke="#b9c0c6" stroke-width="3" stroke-linecap="round"/>' for i in range(4))
-         + f'<text x="184" y="146" {FONT} font-size="7.5" fill="#2b2b2b">4. Delivery: program week 22.</text>'
-         + "".join(f'<path d="M184 {162+i*12}h{150+(i*23)%60}" stroke="#b9c0c6" stroke-width="3" stroke-linecap="round"/>' for i in range(3)) + '</g>')
-A["f6s2"] = svg("f6s2", f'<rect width="{W}" height="{H}" fill="#b9a383"/>' + "".join(f'<path d="M0 {y}H640" stroke="#a8916f" stroke-width="1.5"/>' for y in range(14, 220, 22))
-                + agree + paper(450, 40, 140, 110, rot=4, lines=0, inner=f'<text x="462" y="58" {FONT} font-size="7" fill="{NAVY}">TAMARACK PROPOSAL</text>' + "".join(f'<path d="M462 {72+i*12}h{90+(i*19)%30}" stroke="#9aa4ad" stroke-width="2.5" stroke-linecap="round"/>' for i in range(6)))
-                + f'<path d="M70 196L150 172" stroke="#2b2f36" stroke-width="4" stroke-linecap="round"/>' + mug(90, 120, "#c0473b"))
+# s1 Nine days: 0715, Halo's uplink queue up where all three loops can see it, on Nadia's tablet at the galley table. Six boxes in a row,
+# software, safety, flight operations, the crew office, ground systems and the board, drawn the way Jun drew FRO's own queue years ago:
+# a short dark bar of work in each box and the days between them in red. Beside it Tess's three lines on the galley board. The light on
+# the rail; the marker swings.
+q_names = (("SOFTWARE", ""), ("SAFETY", ""), ("FLIGHT", "OPS"), ("CREW", "OFFICE"), ("GROUND", "SYSTEMS"), ("THE", "BOARD"))
+c6_queue = (f'<rect width="404" height="136" fill="#f6f8fa"/>' + c6_head(404, "HALO LOOP  ·  UPLINK QUEUE  ·  ONE LOAD")
+            + "".join(f'<rect x="{10+i*66}" y="32" width="54" height="56" rx="3" fill="#dfe9f2" stroke="{NAVY}" stroke-width="1.2"/>'
+                      f'<text x="{37+i*66}" y="47" text-anchor="middle" {FONT} font-size="7.4" fill="{NAVY}">{a}</text><text x="{37+i*66}" y="57" text-anchor="middle" {FONT} font-size="7.4" fill="{NAVY}">{b}</text>'
+                      f'<rect x="{18+i*66}" y="70" width="10" height="9" fill="{NAVY}"/><path d="M{18+i*66} 82h38" stroke="#9fb2c4" stroke-width="1"/>'
+                      for i, (a, b) in enumerate(q_names))
+            + "".join(f'<path d="M{64+i*66} 60h12" stroke="{RED}" stroke-width="4"/><path d="M{72+i*66} 55l5 5l-5 5" stroke="{RED}" stroke-width="2" fill="none"/>' for i in range(5))
+            + f'<path d="M14 100H394" stroke="{RED}" stroke-width="1.4"/><path d="M14 96V104M394 96V104" stroke="{RED}" stroke-width="1.4"/>'
+            + f'<rect x="14" y="110" width="10" height="9" fill="{NAVY}"/><text x="30" y="118.5" {FONT} font-size="9" fill="{NAVY}">WORK  40 MIN</text>'
+            + f'<path d="M150 114.5h22" stroke="{RED}" stroke-width="4"/><text x="178" y="118.5" {FONT} font-size="9" fill="{RED}">WAITING  9 DAYS</text>')
+A["f6s1"] = svg("f6s1", c1_wall("f6s1", red=False) + c3_galley() + c4_light()
+                + c3_tablet(18, 18, 404, 136, c6_queue, rot=-1)
+                + c5_board(458, 26, 166, 118, c6_plan, 10.5, 26))
 
-# s4 Two week pieces: Monday of week thirteen, the flight software lead's plan on the HEARTH room whiteboard. Six two week boxes in a
-# row, a sticky note card or three in each, a demo star at the end of every box, and the rack simulator on a cart under it, its light blinking.
-spr = ""
-for i in range(6):
-    bx = 86 + i * 78
-    spr += f'<rect x="{bx}" y="50" width="70" height="86" fill="none" stroke="{NAVY}" stroke-width="2"/><text x="{bx+35}" y="64" text-anchor="middle" {HAND} font-size="9" fill="{NAVY}">S{i+1}</text>'
-    for j in range(3 - (i % 2)):
-        spr += f'<rect x="{bx+8+(j%2)*28}" y="{72+j*18}" width="24" height="14" fill="{("#f4dd6b", "#9fd0b4", "#f2b6a6")[(i+j)%3]}" transform="rotate({(j*5)%7-3} {bx+20} {79+j*18})"/>'
-    spr += f'<path d="M{bx+60} 128l3 6l6 1l-5 4l2 6l-6 -3l-6 3l2 -6l-5 -4l6 -1z" fill="#e0a83c"/>'
-A["f6s4"] = svg("f6s4", office_wall("#dfdbd2") + whiteboard(60, 22, 520, 132, f'<text x="86" y="42" {HAND} font-size="10" fill="{NAVY}">RACK LINK · 2 WEEK SPRINTS · DEMO EACH</text>' + spr)
-                + f'<rect x="250" y="176" width="140" height="8" fill="#5b636b"/><rect x="262" y="150" width="116" height="26" rx="2" fill="#3a3f46"/>' + "".join(f'<rect x="{270+k*14}" y="158" width="8" height="10" fill="#5b636b"/>' for k in range(5))
-                + f'<circle class="blink" cx="366" cy="163" r="3" fill="{GRN}"/><path d="M260 184V214M380 184V214" stroke="#5b636b" stroke-width="4"/><circle cx="260" cy="216" r="3.5" fill="#2a2d33"/><circle cx="380" cy="216" r="3.5" fill="#2a2d33"/>')
+# s2 What we bought: 0800, Amara on FRO's loop from her kitchen with Tamarack's support agreement on Nadia's tablet. Its one line
+# highlighted, per Tamarack's standard terms, then a response time, an hourly rate and a cap, and under them nothing at all: no line for
+# what a patch must do or how anyone will know it's right. Eli's phone beside it with his mother's morning text from Galveston. The light
+# on the rail; a coffee pouch.
+c6_agree = (f'<rect width="380" height="140" fill="#f6f8fa"/>' + c6_head(380, "FRO LOOP  ·  AMARA  ·  SUPPORT AGREEMENT")
+            + f'<rect x="12" y="26" width="356" height="108" fill="#fff" stroke="#d6dce1"/><text x="22" y="42" {FONT} font-size="8" fill="{NAVY}">TAMARACK LIFE SYSTEMS  ·  FRO</text>'
+            + f'<rect x="18" y="48" width="344" height="28" fill="#f4e66b" opacity=".8"/>'
+            + f'<text x="24" y="60" {FONT} font-size="8.4" fill="#2b2b2b">Sustaining support for the air revitalization rack,</text>'
+            + f'<text x="24" y="72" {FONT} font-size="8.4" fill="#2b2b2b">per Tamarack\'s standard terms.</text>'
+            + "".join(f'<text x="24" y="{92+i*13}" {FONT} font-size="7.6" fill="#5b636b">{t}</text><path d="M118 {89+i*13}h{40+i*14}" stroke="#b9c0c6" stroke-width="5" stroke-linecap="round"/>'
+                      for i, t in enumerate(("RESPONSE TIME", "HOURLY RATE", "CAP"))))
+c6_text = (f'<rect width="26" height="50" fill="#eef1f4"/><rect width="26" height="8" fill="#5b636b"/><text x="13" y="6" text-anchor="middle" {FONT} font-size="3.8" fill="#fff">GALVESTON</text>'
+           f'<rect x="2" y="11" width="18" height="9" rx="3" fill="#d6dce1"/><rect x="2" y="22" width="16" height="11" rx="3" fill="#d6dce1"/><rect x="9" y="36" width="15" height="7" rx="3" fill="#5f93c4"/>')
+A["f6s2"] = svg("f6s2", c1_wall("f6s2", red=False) + c3_galley() + c4_light()
+                + c3_tablet(20, 16, 380, 140, c6_agree, rot=-2)
+                + phone(486, 98, 2.0, c6_text, rot=6)
+                + c3_pouch(590, 152, -6))
 
-# s5 Sixty one: Wednesday in Frederick. Tamarack's low metal building past the grain elevator, three old service bay doors where the clean
-# room is now, a few cars in the lot, the plains turning green and the Range far off in the west. The clouds drift.
-A["f6s5"] = svg("f6s5", f'<rect width="{W}" height="{H}" fill="url(#f6s5-sky)"/>' + clouds(pts=((120, 24, .9), (430, 34, .7)))
-                + f'<g transform="translate(0 18) scale(1 .8)">{mountains(far="#8a95b0", near="#76849a")}</g>'
-                + f'<rect y="130" width="{W}" height="90" fill="#a3ab78"/><path d="M0 130H640" stroke="#8f9866" stroke-width="2"/>'
-                + c6_elevator(70, 48, .9) + c6_tamarack(250, 64, 1.08) + f'<rect y="162" width="{W}" height="30" fill="#7d8184"/><path d="M0 177H640" stroke="#e8e6e0" stroke-width="1.5" stroke-dasharray="14 12"/>'
-                + f'<rect x="250" y="160" width="330" height="4" fill="#9a9e96"/>'
-                + "".join(f'<g transform="translate({x} 152)"><rect x="-14" y="-8" width="28" height="9" rx="3" fill="{c}"/><rect x="-8" y="-13" width="16" height="6" rx="2" fill="{c}"/><circle cx="-8" cy="2" r="2.6" fill="#222"/><circle cx="8" cy="2" r="2.6" fill="#222"/></g>' for x, c in ((290, "#8a3a32"), (330, "#d6dade"), (370, "#3f5a78"), (530, "#5f6a5a")))
-                + f'<path d="M0 200H640" stroke="#8f9866" stroke-width="2"/>' + "".join(f'<path d="M{x} 192v20M{x-4} 196h8" stroke="#6b5a44" stroke-width="2"/>' for x in range(20, 640, 60)),
-                sky("f6s5", "#5f93c4", "#a6c6dc", "#e3eadf"))
+# s3 Two days in pieces: 0900, Pavel's plan on FRO's loop. On Nadia's tablet, the camera in Tamarack's shop in the middle of the night
+# there: the twin rack on its bench under a shop light, a cable running off to the link Jun wired overnight to FRO's ground twin. Beside
+# it Pavel's list, all of it at once, and along the bottom one long bar of two days with Tess's half past five a red line most of the way
+# short of its end. Tess's board beside it. The twin's light blinks.
+cam = (f'<rect x="10" y="26" width="232" height="96" fill="#3a3f47"/><rect x="10" y="26" width="232" height="10" fill="#2e3239"/>'
+       f'<path d="M60 36L40 64H96Z" fill="#fff4d0" opacity=".1"/><rect x="62" y="30" width="12" height="6" fill="#c9ccd1"/>'
+       f'<rect x="20" y="98" width="212" height="8" fill="{WOOD2}"/><path d="M30 106V122M222 106V122" stroke="#2b2f36" stroke-width="4"/>'
+       + c6_rack(44, 40, .53)
+       + f'<path d="M74 92Q120 112 160 92T196 84" stroke="#2b2f36" stroke-width="3" fill="none"/><rect x="186" y="74" width="40" height="24" rx="2" fill="#5b636b"/>'
+       f'<circle class="blink" cx="219" cy="80" r="2" fill="{GRN}"/><text x="206" y="93" text-anchor="middle" {FONT} font-size="5.6" fill="#e9e6df">LINK</text>'
+       f'<rect x="14" y="110" width="110" height="10" rx="2" fill="#000" opacity=".45"/><text x="18" y="117.5" {FONT} font-size="6.2" fill="#e9e6df">TAMARACK SHOP  ·  TWIN RACK</text>')
+c6_pieces = ("FAULT CLEARING", "LONGER RIDE THROUGH", "BOTH SORBENT BEDS", "NEW TELEMETRY", "A YEAR OF CLEANUP")
+c6_pp = (f'<rect width="420" height="160" fill="#f6f8fa"/>' + c6_head(420, "FRO LOOP  ·  PAVEL  ·  THE PATCH") + cam
+         + f'<text x="256" y="40" {FONT} font-size="8.4" fill="#5b636b">PAVEL\'S PLAN</text>'
+         + "".join(f'<rect x="256" y="{48+i*15}" width="8" height="8" fill="none" stroke="{NAVY}" stroke-width="1.2"/><text x="270" y="{55.5+i*15}" {FONT} font-size="7.8" fill="#2b2f36">{t}</text>' for i, t in enumerate(c6_pieces))
+         + f'<rect x="14" y="136" width="392" height="14" rx="3" fill="{NAVY}"/><text x="400" y="146" text-anchor="end" {FONT} font-size="8" fill="#fff">ALL AT ONCE  ·  2 DAYS  ·  ONE LOAD</text>'
+         + f'<path d="M100 128V156" stroke="{RED}" stroke-width="2.4" stroke-dasharray="4 3"/><rect x="104" y="125" width="26" height="10" fill="#f6f8fa"/><text x="106" y="133" {FONT} font-size="8" fill="{RED}">0530</text>')
+A["f6s3"] = svg("f6s3", c1_wall("f6s3", red=False) + c3_galley() + c4_light()
+                + c3_tablet(14, 6, 420, 160, c6_pp, rot=-1)
+                + c5_board(468, 30, 158, 112, c6_plan, 10, 26))
 
-# s6 The wall: Pavel's office in Frederick. The hand drawn whiteboard schedule, twenty work packages with a magnet in each and four of
-# them green, two weeks of acceptance testing, delivery in week twenty two circled twice, and the chamber booking sheet taped by the door.
+# s4 The change notice: 1100, piece one running on the twin. Nadia's tablet with FRO's ground twin of the Keel's alarm page: the message
+# line posting the patch's new message as an unknown rack fault, in amber, and under it Jun's alarm table built from the ICD, every rack
+# message it knows and what each one posts as, with no row for FAULT CLEARED, ONE BED. Pavel's tile on the loop beside it, a plain
+# initials tile. The light on the rail; the amber line blinks.
+c6_tbl = (("RESTART INHIBITED", "RACK CAUTION"), ("CONTROLLER FAULT", "RACK CAUTION"), ("· · ·", ""))
+c6_alarm = (f'<rect width="420" height="148" fill="#f6f8fa"/>' + c6_head(420, "FRO GROUND TWIN  ·  KEEL ALARM PAGE")
+            + f'<rect x="12" y="26" width="396" height="22" rx="3" fill="#1b1f25"/><text class="blink" x="20" y="41.5" {MONO} font-size="11" fill="#e2a531">UNKNOWN RACK FAULT</text>'
+            + f'<text x="220" y="41.5" {MONO} font-size="8.6" fill="#9aa3ab">MSG: FAULT CLEARED, ONE BED</text>'
+            + f'<text x="12" y="64" {FONT} font-size="8" fill="{NAVY}">KEEL ALARM TABLE  ·  BUILT FROM THE ICD</text>'
+            + f'<text x="16" y="78" {FONT} font-size="7" fill="#5b636b">RACK MESSAGE</text><text x="250" y="78" {FONT} font-size="7" fill="#5b636b">POSTS AS</text>'
+            + "".join(f'<path d="M12 {82+i*16}H408" stroke="#d6dce1"/><text x="16" y="{94+i*16}" {FONT} font-size="8.4" fill="#2b2f36">{a}</text><text x="250" y="{94+i*16}" {FONT} font-size="8.4" fill="#2b2f36">{b}</text>'
+                      for i, (a, b) in enumerate(c6_tbl))
+            + f'<rect x="12" y="132" width="396" height="14" fill="#f4e66b" opacity=".75"/><text x="16" y="142.5" {FONT} font-size="8.4" fill="#2b2f36">FAULT CLEARED, ONE BED</text>'
+            + f'<text x="250" y="142.5" {FONT} font-size="8.4" fill="{RED}">NOT IN TABLE</text>')
+A["f6s4"] = svg("f6s4", c1_wall("f6s4", red=False) + c3_galley() + c4_light()
+                + c3_tablet(14, 8, 420, 148, c6_alarm, rot=-1)
+                + c3_tablet(484, 34, 116, 100, c5_tile(0, 0, 116, 100, "PR", "P. RUZICKA", "TAMARACK, FREDERICK", "#7a8f6a"), rot=4))
+
+# s5 Sixty one (flashback): almost three years back, the Wednesday of week twelve at Tamarack in Frederick. The hallway of photos, one
+# for every rack Tamarack has flown, each with the people who built it lined up behind it: six in the first, forty in the last. Three
+# small figures from behind walking it, Pavel ahead, and out the window at the end the plains going green with the Range far off.
+def c6_photo(x, y, n, w=78, h=60):
+    """A framed photo in Tamarack's hallway: a rack on a stand with its builders lined up behind, n of them, tiny and faceless."""
+    out = (f'<rect x="{x-4}" y="{y-4}" width="{w+8}" height="{h+8}" fill="#5a4a3a"/><rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#e6e2d6"/>'
+           f'<rect x="{x}" y="{y+h-14}" width="{w}" height="14" fill="#b9b4a4"/>')
+    rows = 1 if n <= 12 else 2
+    per = -(-n // rows)
+    gap = min(6.0, (w - 8) / per)
+    for r in range(rows):
+        k = per if r < rows - 1 else n - per * (rows - 1)
+        x0 = x + w / 2 - (k - 1) * gap / 2
+        yy = y + 30 + r * 8
+        out += "".join(f'<circle cx="{x0+i*gap:.1f}" cy="{yy-6}" r="1.7" fill="{SKIN[(i+r)%4]}"/><rect x="{x0+i*gap-1.8:.1f}" y="{yy-4}" width="3.6" height="7" fill="{JK6[(i*3+r)%6]}"/>' for i in range(k))
+    out += f'<rect x="{x+w/2-8}" y="{y+h-34}" width="16" height="26" fill="#9aa3ab"/><rect x="{x+w/2-6}" y="{y+h-32}" width="12" height="22" fill="#b4bcc4"/><circle cx="{x+w/2}" cy="{y+h-14}" r="3" fill="#5b636b"/>'
+    return out + f'<rect x="{x+w/2-14}" y="{y+h+8}" width="28" height="6" fill="#c9a04a"/>'
+
+
+JK6 = ("#3f5f7f", "#7a4a3a", "#4f6b4a", "#2f3a46", "#8a6a3a", "#5a4f7a")
+A["f6s5"] = svg("f6s5", office_wall("#e2ddd2", 168, "#8e928a") + f'<rect width="{W}" height="12" fill="#cfc9bc"/>'
+                + "".join(c6_photo(24 + i * 92, 34, n) for i, n in enumerate((6, 10, 16, 22, 30, 40)))
+                + window_view("f6s5", 580, 30, 50, 112, top="#5f93c4", low="#e3eadf", ground="#a3ab78", frame="#b9b4a4", bars=False)
+                + figure(196, 210, 60, top="#5a6f86", legs="#2f3a46", skin=SKIN[0], hair="#9a9a9a")
+                + figure(268, 212, 66, top="#8a9096", legs="#2f3a46", skin=SKIN[2], hair="#1e1a18")
+                + figure(318, 210, 60, top="#7a4a3a", legs="#2f3a46", skin=SKIN[1], hair="#2b2420"))
+
+# s6 The wall (flashback, unchanged): Pavel's office in Frederick before they leave. The hand drawn whiteboard schedule, twenty work
+# packages with a magnet in each and four of them green, two weeks of acceptance testing, delivery in week twenty two circled twice, and
+# the chamber booking sheet taped by the door.
 A["f6s6"] = svg("f6s6", office_wall("#e2ded4", 176, "#8a8e86") + whiteboard(40, 22, 440, 140,
                 f'<text x="60" y="44" {HAND} font-size="10" fill="{NAVY}">REWORK · 20 WORK PACKAGES</text>' + c6_magnets(60, 54, 20, 4, 10, 22)
                 + f'<rect x="290" y="56" width="70" height="44" fill="none" stroke="{NAVY}" stroke-width="1.6"/><text x="296" y="74" {HAND} font-size="8" fill="{NAVY}">ACCEPT</text><text x="296" y="88" {HAND} font-size="8" fill="{NAVY}">TEST 2 WK</text>'
@@ -2067,73 +2128,172 @@ A["f6s6"] = svg("f6s6", office_wall("#e2ded4", 176, "#8a8e86") + whiteboard(40, 
                 + paper(490, 46, 46, 60, rot=3, lines=6, inner=f'<text x="495" y="58" {FONT} font-size="5.5" fill="{NAVY}">CHAMBER</text><rect x="492" y="82" width="42" height="10" fill="#f2b6a6" opacity=".7"/>')
                 + f'<rect x="508" y="44" width="12" height="5" fill="#e9dfb0" opacity=".9"/>' + mug(80, 196, "#2f6a5a"))
 
-# s7 Nine days: Thursday morning in the high bay. Plywood walls stood up on the tape around quarter four and the hygiene station, a
-# bunk inside with a blanket, a tablet on a stand by the red X acting as the station's caution panel, and the rack simulator on Tiago's bench.
-A["f6s7"] = svg("f6s7", highbay("f6s7", floor_y=150) + tape_rect(40, 158, 600, 214, .06) + red_x(56, 186, 8)
-                + f'<path d="M330 70H600V196H330Z" fill="#d8b98a"/><path d="M330 70H600" stroke="#c4a374" stroke-width="3"/><path d="M420 70V196M510 70V196" stroke="#c4a374" stroke-width="2"/>'
-                + f'<path d="M340 90H410V196H340Z" fill="#a37f52" opacity=".55"/><rect x="346" y="150" width="60" height="18" rx="3" fill="#7a8fa6"/><rect x="346" y="146" width="18" height="8" rx="3" fill="#eef1f4"/>'
-                + f'<text x="530" y="100" {HAND} font-size="9" fill="#6b4e2e">HYG</text><text x="440" y="100" {HAND} font-size="9" fill="#6b4e2e">Q4</text>'
-                + f'<path d="M100 196V140" stroke="#5b636b" stroke-width="3"/><path d="M90 196h20" stroke="#5b636b" stroke-width="3"/><rect x="80" y="112" width="44" height="30" rx="3" fill="#2b2f36"/><rect x="84" y="116" width="36" height="22" fill="#2a3440"/><rect class="blink" x="88" y="120" width="28" height="7" fill="#e0a83c"/><path d="M90 132h22" stroke="#9aa4ad" stroke-width="2"/>'
-                + table(160, 150, 130, h=46) + f'<rect x="176" y="128" width="90" height="22" rx="2" fill="#3a3f46"/>' + "".join(f'<rect x="{184+k*14}" y="134" width="8" height="10" fill="#5b636b"/>' for k in range(4))
-                + f'<circle class="blink" cx="256" cy="139" r="3" fill="{GRN}"/>')
+# s7 The long pole: 1700, three point nine, the twin on its fifth case of twelve. Jun's plan beside the actual on Nadia's tablet: twelve
+# cases at twenty minutes done by five, against four done in four hours and the rest drawn out at an hour each to two in the morning,
+# then Halo's review and the load build; under it the Keel's passes over Halo's ground station, 0240 and 0412 missed, 0544 circled.
+# Tess's board beside it with 0544 written under her half past five. The light on the rail; the forecast line draws.
+def c6_t(hh, mm=0):
+    """Hours from noon on day six to x across the forecast, 20 px an hour."""
+    h = hh + mm / 60
+    return 60 + ((h - 12) % 24) * 20
 
-# s9 The long pole: Monday of week fourteen, Tiago's integration sequence laid across the conference table. A long strip of steps with
-# the rack's install marked in week twenty four, a stand-in box sketched beside it in pencil, and Amara's index card in a badge holder.
-seq = "".join(f'<rect x="{60+i*42}" y="{124+(i%2)*4}" width="38" height="18" rx="2" fill="{"#e0a83c" if i == 7 else "#dfe9f2"}" stroke="{NAVY}" stroke-width=".8"/>' for i in range(12))
-A["f6s9"] = svg("f6s9", office_wall("#d9d4c8", 110, "#6a5a48") + f'<path d="M0 110H640V220H0Z" fill="#8a6a4c"/>'
-                + f'<g transform="rotate(-1.5 320 140)"><rect x="40" y="108" width="540" height="56" fill="#fbfaf6" stroke="#d9d4c8"/><text x="50" y="120" {FONT} font-size="7" fill="{NAVY}">HEARTH INTEGRATION SEQUENCE</text>{seq}'
-                + f'<text x="358" y="158" {FONT} font-size="6.5" fill="#8a5a1a">WK 24 RACK IN</text></g>'
-                + f'<g transform="rotate(4 420 190)"><rect x="380" y="172" width="90" height="40" fill="#fbfaf6" stroke="#d9d4c8"/><path d="M398 186l20 -8l30 6l-20 8z M398 186v14l20 8v-14 M418 192v14l30 -6v-14" stroke="#6b6f75" stroke-width="1.4" fill="none"/>'
-                + f'<text x="388" y="208" {HAND} font-size="6.5" fill="#5b636b">stand-in?</text></g>'
-                + f'<g transform="rotate(-8 160 186)"><rect x="120" y="164" width="70" height="46" rx="5" fill="#cfe0ea" opacity=".8" stroke="#9fb4c4"/><rect x="128" y="172" width="54" height="32" fill="#fbfaf6"/>'
-                + f'<text x="132" y="184" {HAND} font-size="6" fill="#3a3f46">6 WEEKS LATE</text><text x="132" y="196" {HAND} font-size="6" fill="#3a3f46">4 OUT</text><rect x="148" y="158" width="14" height="8" rx="2" fill="#5b636b"/></g>'
-                + window_view("f6s9", 240, 14, 180, 80, ground="#a7a87a") + mug(560, 196, TEAL, .9))
 
-# s11 The next one: Wednesday, Jun's chart of every change notice so far on the HEARTH room screen. Each notice a short dark bar of
-# forty minutes of work and a long pale stretch of days waiting in the signature queue, row after row. A sticky with Amara's question.
+c6_fc = (f'<rect width="432" height="150" fill="#f6f8fa"/>' + c6_head(432, "FRO LOOP  ·  JUN  ·  TWIN TEST, PLAN AND ACTUAL")
+         + "".join(f'<path d="M{c6_t(h):.0f} 26V140" stroke="#e1e5e8"/><text x="{c6_t(h):.0f}" y="34" text-anchor="middle" {FONT} font-size="6.6" fill="#5b636b">{h:02d}00</text>' for h in (12, 16, 20, 0, 4))
+         + f'<g {FONT} font-size="7.6" fill="#2b2f36"><text x="8" y="56">PLAN</text><text x="8" y="84">ACTUAL</text><text x="8" y="122">PASSES</text></g>'
+         + f'<rect x="{c6_t(13):.0f}" y="47" width="{c6_t(17)-c6_t(13):.0f}" height="12" rx="2" fill="{TEAL}"/><text x="{c6_t(17)+8:.0f}" y="56" {FONT} font-size="7" fill="#2b2f36">12 CASES DONE BY 1700</text>'
+         + f'<rect x="{c6_t(13):.0f}" y="75" width="{c6_t(17)-c6_t(13):.0f}" height="12" rx="2" fill="{NAVY}"/><text x="{c6_t(13)+4:.0f}" y="84" {FONT} font-size="7" fill="#fff">4 OF 12</text>'
+         + f'<path class="draw" d="M{c6_t(17):.0f} 81H{c6_t(2):.0f}" stroke="{NAVY}" stroke-width="12" stroke-dasharray="6 3"/>'
+         + f'<rect x="{c6_t(2):.0f}" y="75" width="20" height="12" fill="#9fb4c4"/><text x="{c6_t(2)+10:.0f}" y="100" text-anchor="middle" {FONT} font-size="6.2" fill="#5b636b">REVIEW, LOAD</text>'
+         + f'<path d="M{c6_t(17):.0f} 40V140" stroke="{RED}" stroke-width="1.2"/><text x="{c6_t(17)+3:.0f}" y="44" {FONT} font-size="6.4" fill="{RED}">NOW</text>'
+         + "".join(f'<path d="M{c6_t(h, m):.1f} 108l6 6l-6 6l-6 -6z" fill="{NAVY}"/><text x="{c6_t(h, m):.1f}" y="136" text-anchor="middle" {FONT} font-size="6.6" fill="#2b2f36">{h:02d}{m:02d}</text>' for h, m in ((2, 40), (4, 12), (5, 44)))
+         + "".join(f'<path d="M{c6_t(h, m)-6:.1f} 108l12 12M{c6_t(h, m)+6:.1f} 108l-12 12" stroke="{RED}" stroke-width="2"/>' for h, m in ((2, 40), (4, 12)))
+         + f'<circle cx="{c6_t(5, 44):.1f}" cy="114" r="10" fill="none" stroke="{RED}" stroke-width="1.6"/>')
+A["f6s7"] = svg("f6s7", c1_wall("f6s7", red=False) + c3_galley() + c4_light()
+                + c3_tablet(10, 6, 432, 150, c6_fc, rot=-1)
+                + c5_board(470, 22, 156, 136, c6_plan + (("0544", RED),), 10, 26))
+
+# s8 Thursday at one (flashback): almost three years back, the Wednesday night of week twelve, Amara's desk in the HEARTH room. Her
+# agenda for Halo's monthly program review on Thursday at one, done, its items in a column and no rack among them; beside it HEARTH's
+# agreement with Halo open at the reporting clause, highlighted. A desk lamp, a mug, and the Range dark out the window.
+A["f6s8"] = svg("f6s8", f'<rect width="{W}" height="{H}" fill="#3e4250"/><rect width="{W}" height="140" fill="#4a4e5c"/>'
+                + window_view("f6s8", 500, 20, 120, 84, top="#141c30", low="#2a3450", snow=True, ground="#202634", frame="#5b5f6c", bars=True,
+                              extra="".join(f'<circle cx="{506+i*13}" cy="{96+(i%3)}" r="1.1" fill="#f2d58e" opacity=".7"/>' for i in range(9)))
+                + f'<path d="M0 140H640V220H0Z" fill="{WOOD}"/><path d="M0 140H640" stroke="{WOOD2}" stroke-width="3"/>'
+                + f'<path d="M440 14L414 64H466Z" fill="#c9a04a"/><path d="M440 14V0" stroke="#2a2d33" stroke-width="2"/><path class="glow" d="M330 220L414 64H466L560 220Z" fill="#fff4d0" opacity=".12"/>'
+                + paper(40, 26, 170, 186, rot=-3, lines=0, inner=f'<text x="52" y="46" {FONT} font-size="8.4" fill="{NAVY}">HALO MONTHLY PROGRAM REVIEW</text>'
+                        f'<text x="52" y="60" {FONT} font-size="8" fill="#5b636b">THURSDAY  1:00</text><text x="52" y="78" {FONT} font-size="7.4" fill="#5b636b">AGENDA</text>'
+                        + "".join(f'<text x="54" y="{98+i*20}" {FONT} font-size="8" fill="#2b2f36">{i+1}.</text><path d="M68 {95+i*20}h{70+(i*29)%50}" stroke="#9aa4ad" stroke-width="3" stroke-linecap="round"/>' for i in range(5)))
+                + paper(232, 40, 246, 112, rot=2, lines=0, inner=f'<text x="244" y="58" {FONT} font-size="7.6" fill="{NAVY}">HEARTH AGREEMENT  ·  FRO AND HALO</text>'
+                        + "".join(f'<path d="M244 {72+i*10}h{190-(i*23)%60}" stroke="#b9c0c6" stroke-width="3" stroke-linecap="round"/>' for i in range(2))
+                        + f'<rect x="240" y="92" width="230" height="30" fill="#f4e66b" opacity=".8"/>'
+                        f'<text x="244" y="104" {FONT} font-size="7.8" fill="#2b2b2b">Report at the next review anything that</text>'
+                        f'<text x="244" y="116" {FONT} font-size="7.8" fill="#2b2b2b">could touch cost, schedule or crew safety.</text>'
+                        + f'<path d="M244 134h150" stroke="#b9c0c6" stroke-width="3" stroke-linecap="round"/>')
+                + mug(560, 196, "#8a5bb5", 1.0, False))
+
+# s9 The next one (flashback): week fourteen, Jun's chart of every change notice so far on the HEARTH room screen. Each notice a short
+# dark bar of forty minutes of work and a long pale stretch of days waiting in the signature queue, row after row, the later rows shorter
+# since the six signers started meeting. A sticky with Amara's question for FRO's process owner.
 rows = ""
 for r in range(6):
     x = 60
     for k in range(4):
         rows += f'<rect x="{x}" y="{24+r*15}" width="5" height="9" fill="{NAVY}"/>'
-        wait = 20 + (r * 13 + k * 29) % 34
+        wait = (20 + (r * 13 + k * 29) % 34) if r < 4 else 6
         rows += f'<rect x="{x+6}" y="{27+r*15}" width="{wait}" height="3" fill="#c9d0d6"/>'
         x += wait + 8
 rows += f'<g {FONT} font-size="6" fill="#5b636b"><text x="8" y="12">CHANGE NOTICES · WORK VS. WAITING</text>' + "".join(f'<text x="8" y="{32+r*15}">CN-{r+1}</text>' for r in range(6)) + '</g>'
 rows += f'<rect x="200" y="112" width="5" height="6" fill="{NAVY}"/><text x="208" y="118" {FONT} font-size="5.5" fill="#5b636b">40 min work</text><rect x="248" y="114" width="16" height="3" fill="#c9d0d6"/><text x="268" y="118" {FONT} font-size="5.5" fill="#5b636b">days waiting</text>'
-A["f6s11"] = svg("f6s11", office_wall("#dcd8cf") + f'<rect x="150" y="14" width="340" height="140" rx="4" fill="#23272d"/><g transform="translate(170 23)"><rect width="300" height="122" fill="#fbfcfd"/>{rows}</g>'
-                 + f'<path d="M20 220L70 168H570L620 220Z" fill="#8a6a4c"/><path d="M70 168H570" stroke="#a5835f" stroke-width="3"/>'
-                 + sticky(510, 40, ("HEARTH's,", "or ours?", "- A"), rot=5, size=8, w=66, h=50) + laptop(240, 198, .5) + mug(470, 200, "#3f7fc8", .9))
+A["f6s9"] = svg("f6s9", office_wall("#dcd8cf") + f'<rect x="150" y="14" width="340" height="140" rx="4" fill="#23272d"/><g transform="translate(170 23)"><rect width="300" height="122" fill="#fbfcfd"/>{rows}</g>'
+                + f'<path d="M20 220L70 168H570L620 220Z" fill="#8a6a4c"/><path d="M70 168H570" stroke="#a5835f" stroke-width="3"/>'
+                + sticky(510, 40, ("HEARTH's,", "or ours?", "- A"), rot=5, size=8, w=66, h=50) + laptop(240, 198, .5) + mug(470, 200, "#3f7fc8", .9))
 
-# s12 Out loud: Thursday, Halo's schedule review just for the rack. Halo's assembly chart on the wall screen with the rack still pinned in
-# week twenty two, the speakerphone with Frederick on the line, and two empty chairs at FRO's end. The phone's light blinks.
-asm = (f'<rect width="300" height="120" fill="#fbfcfd"/><rect width="300" height="13" fill="#2f4a6a"/><text x="6" y="9.5" {FONT} font-size="7.5" fill="#fff">HALO STATION ASSEMBLY</text>'
-       + "".join(f'<text x="{64+i*46}" y="24" {FONT} font-size="6" fill="#5b636b">WK {16+i*6}</text><path d="M{62+i*46} 28V114" stroke="#e1e5e8"/>' for i in range(5))
-       + f'<g {FONT} font-size="6.5" fill="#3a3f46"><text x="6" y="44">HEARTH</text><text x="6" y="64">AIR RACK</text><text x="6" y="84">NODE</text><text x="6" y="104">CREW</text></g>'
-       + f'<rect x="64" y="37" width="200" height="8" rx="2" fill="{TEAL}"/><path d="M124 56l6 6l-6 6l-6-6z" fill="#e0a83c"/><rect x="200" y="77" width="70" height="8" rx="2" fill="#9fb4c4"/><path d="M280 96l5 5l-5 5l-5-5z" fill="{NAVY}"/>')
-A["f6s12"] = svg("f6s12", office_wall("#d9d4c8") + f'<rect x="150" y="16" width="340" height="138" rx="4" fill="#23272d"/><g transform="translate(170 26)">{asm}</g>'
-                 + f'<path d="M20 220L70 170H570L620 220Z" fill="#7e6248"/><path d="M70 170H570" stroke="#9a7a5a" stroke-width="3"/>'
-                 + f'<path d="M290 196L306 184H334L350 196Z" fill="#2b2f36"/><circle class="blink" cx="320" cy="189" r="3" fill="{GRN}"/>'
-                 + chair(110, 172, "#3b4450") + chair(530, 172, "#3b4450") + paper(180, 182, 60, 30, rot=-6, lines=3) + mug(430, 206, "#c0473b", .9, False))
+# s10 Small thing: 2100, four point four. Behind the galley wall, the load center with the night's sheds: the galley heater, half the cabin
+# lights and the empty science freezer switched off, each with a yellow tag. Eli's tablet clipped to the open panel door, his music
+# playing, the skip button under his thumb's reach. On the right Tess's new switch, RACK GROUND COMMAND INHIBIT, under its striped flip
+# cover, and her hand resting on the cover, not lifting it. Half the lights out; the play bar runs.
+c6_brk = (("GALLEY HTR", False), ("AIR RACK", True), ("CABIN LTS A", True), ("CABIN LTS B", False), ("SCI FREEZER", False),
+          ("FANS", True), ("C&amp;W", True), ("AVIONICS", True), ("HYGIENE", True), ("QTRS 1-4", True))
+def c6_breaker(x, y, label, on):
+    out = (f'<rect x="{x}" y="{y}" width="118" height="22" rx="3" fill="#2b2f36"/><rect x="{x+6}" y="{y+4}" width="14" height="14" rx="2" fill="#1b1f25"/>'
+           f'<rect x="{x+9}" y="{y+(5 if on else 11)}" width="8" height="6" rx="1" fill="{"#c9ccd1" if on else "#6b737b"}"/>'
+           f'<text x="{x+26}" y="{y+15}" {FONT} font-size="7.6" fill="#c9ccd1">{label}</text>')
+    if not on:
+        out += f'<rect x="{x+92}" y="{y+5}" width="22" height="12" rx="2" fill="#e8c94a"/><text x="{x+103}" y="{y+14}" text-anchor="middle" {FONT} font-size="6" fill="#2b2f36">SHED</text>'
+    return out
+c6_music = (f'<rect width="70" height="50" fill="#1f2a36"/><rect x="6" y="6" width="22" height="22" rx="2" fill="#c96a3a"/>'
+            f'<path d="M9 22h14v-5l-3 -4h-5v9M23 22h3v-4h-3" fill="#2b2f36"/><circle cx="12" cy="23" r="2" fill="#1e1a18"/><circle cx="22" cy="23" r="2" fill="#1e1a18"/>'
+            f'<path d="M34 12h30M34 20h22" stroke="#9fb2c4" stroke-width="2.4"/><rect x="6" y="34" width="58" height="2.4" fill="#4f5f74"/>'
+            f'<rect class="draw" x="6" y="34" width="20" height="2.4" fill="#e9e6df"/><path d="M28 40l6 4l-6 4zM36 40l6 4l-6 4zM43 40v8" fill="#e9e6df" stroke="#e9e6df" stroke-width="1.4"/>')
+A["f6s10"] = svg("f6s10", c1_wall("f6s10", red=False) + f'<rect width="{W}" height="{H}" fill="#000" opacity=".22"/>'
+                 + f'<rect x="26" y="26" width="270" height="182" rx="8" fill="#4a515e"/><rect x="34" y="34" width="254" height="20" rx="3" fill="#e9e6df"/>'
+                 + f'<text x="161" y="48" text-anchor="middle" {FONT} font-size="9.4" fill="#2b2f36">LOAD CENTER  ·  GALLEY WALL</text>'
+                 + "".join(c6_breaker(38 + (i // 5) * 126, 62 + (i % 5) * 28, l, on) for i, (l, on) in enumerate(c6_brk))
+                 + f'<path d="M296 30L356 46V196L296 204Z" fill="#5b636b"/><path d="M302 38L350 50V190L302 198Z" fill="#6b747c"/>'
+                 + f'<g transform="translate(302 92) rotate(4)"><rect x="-2" y="-4" width="52" height="64" rx="4" fill="#1e2126"/><g transform="translate(2 0) scale(.63 1.1)">{c6_music}</g></g>'
+                 + f'<rect x="300" y="86" width="8" height="10" rx="2" fill="#9aa3ab"/>'
+                 + f'<rect x="404" y="34" width="210" height="160" rx="8" fill="#3a3f48"/><rect x="414" y="44" width="190" height="34" rx="3" fill="#e9e6df"/>'
+                 + f'<text x="509" y="58" text-anchor="middle" {FONT} font-size="9" fill="#2b2f36">RACK GROUND COMMAND</text><text x="509" y="71" text-anchor="middle" {FONT} font-size="9" fill="#2b2f36">INHIBIT</text>'
+                 + f'<rect x="478" y="96" width="62" height="70" rx="5" fill="#2b2f36"/><rect x="500" y="110" width="18" height="40" rx="4" fill="#9aa3ab"/>'
+                 + f'<defs><pattern id="f6s10-st" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="10" fill="#e8c94a"/><rect x="5" width="5" height="10" fill="#2b2f36"/></pattern></defs>'
+                 + f'<rect x="472" y="90" width="74" height="82" rx="6" fill="url(#f6s10-st)" opacity=".9"/><rect x="482" y="100" width="54" height="62" rx="4" fill="#d9dde2" opacity=".35"/>'
+                 + f'<text x="509" y="186" text-anchor="middle" {FONT} font-size="7.4" fill="#9aa3ab">GUARDED  ·  CREW ONLY</text>'
+                 + c1_hand(578, 132, rot=180, s=.85, sleeve="#334e6e", skin=SKIN[2])
+                 + c1_beam(640, 0, 500, 120, 140, ".07", pool=False))
 
-# End, Revision B: Friday of week fourteen on a workbench outside Tamarack's clean room. The ICD folder open to its signature page with
-# two signatures, Jun's laptop showing four black MATCH lines, and through the clean room window two technicians in coveralls at the rack.
-icd = (f'<g transform="rotate(-3 220 176)"><rect x="140" y="140" width="80" height="70" fill="#3f6a9a"/><rect x="146" y="136" width="150" height="76" fill="#fbfaf6" stroke="#d9d4c8"/>'
-       f'<text x="154" y="150" {FONT} font-size="7" fill="{NAVY}">ICD REV B · SIGNATURES</text><path d="M156 172h60M156 196h60" stroke="#5b636b"/>'
-       f'<path d="M158 170q8-10 14 0t12 -4q6 6 12 -2" stroke="{NAVY}" stroke-width="1.4" fill="none"/><path d="M158 194q10-8 16 -2t14 -2q4 4 10 0" stroke="{NAVY}" stroke-width="1.4" fill="none"/></g>')
-match = "".join(f'<text x="6" y="{14+i*12}" {FONT} font-size="6.5" fill="#2b2b2b">{t}</text><text x="72" y="{14+i*12}" {FONT} font-size="6.5" fill="#1d1d1d">MATCH</text>' for i, t in enumerate(("Power", "Coolant", "Data", "Structure")))
-A["f6-end"] = svg("f6-end", f'<rect width="{W}" height="{H}" fill="#cfd3d4"/><rect x="40" y="16" width="560" height="104" fill="#8d969f"/>'
-                  + f'<rect x="48" y="24" width="544" height="88" fill="#e9f0f2"/><path d="M230 24V112M412 24V112" stroke="#8d969f" stroke-width="5"/>'
-                  + c6_rack(300, 34, .7) + figure(270, 108, 64, garb="bunny") + figure(372, 110, 62, garb="bunny")
-                  + f'<rect x="70" y="80" width="120" height="8" fill="#b4bcc4"/><rect x="460" y="70" width="80" height="40" fill="#cfd6da"/><circle class="glow" cx="140" cy="30" r="6" fill="#fff6dc"/>'
-                  + f'<rect y="130" width="{W}" height="12" fill="#6b5a44"/><rect y="142" width="{W}" height="78" fill="#a08460"/>' + icd
-                  + laptop(420, 190, .9, f'<rect width="100" height="62" fill="#fff"/>{match}') + mug(560, 190, TEAL, .9))
+# s11 What we owe Halo: 2300, four point nine, at the galley table. Eli's blue fleece, folded with the hood on top, held out across the
+# table in his hand; beside it his slate velcroed to the galley wall with the night's line written early in his capitals, DAY 6.
+# IOU PAID. WARM., and Tess's hand with the grease pencil off its string, writing her word under it. The light on the rail.
+c6_slate = (f'<g transform="rotate(3 538 104)"><rect x="456" y="30" width="164" height="132" rx="8" fill="#f2f2ec" stroke="#c9ccd1" stroke-width="3"/>'
+            f'<circle cx="468" cy="42" r="3.5" fill="none" stroke="#9aa4ad" stroke-width="2"/>'
+            + "".join(f'<text x="538" y="{64+k*22}" text-anchor="middle" {HAND} font-size="15" fill="#2b2f36">{t}</text>' for k, t in enumerate(("DAY 6.", "IOU PAID.", "WARM.")))
+            + f'<text x="546" y="146" text-anchor="middle" {HAND} font-size="12" fill="#3f5f7f" transform="rotate(-3 546 142)">EARNED.</text></g>'
+            f'<g class="sway" style="--o:468px 42px"><path d="M468 42Q450 110 466 176" stroke="#c9ccd1" stroke-width="1.4" fill="none"/><circle cx="466" cy="178" r="2.4" fill="none" stroke="#c9ccd1" stroke-width="1.2"/></g>')
+tess_pencil = (f'<path d="M574 150L604 166" stroke="#c0473b" stroke-width="5" stroke-linecap="round"/><path d="M574 150l-4 -2" stroke="#2b2f36" stroke-width="3"/>'
+               + c1_hand(650, 176, rot=200, s=.8, sleeve="#334e6e", skin=SKIN[2]))
+A["f6s11"] = svg("f6s11", c1_wall("f6s11", red=False) + c3_galley() + c4_light()
+                 + c6_fleece(250, 116, 1.3, rot=-4)
+                 + c1_hand(160, 126, rot=-6, s=.85, sleeve="#6b737b", skin=SKIN[1])
+                 + c3_pouch(380, 164, 6)
+                 + c6_slate + tess_pencil)
+
+# s12 Who signs for it: 0230, five point four, the twin green on all twelve. Pavel's acceptance sheet on Nadia's tablet with Jun's traces
+# beside it: four pressure traces, cases two, five, nine and eleven, each with its hiccup at a different minute and in a different shape,
+# within limits. The light on the rail.
+def c6_trace(x, y, w, h, case, minute, kind):
+    """One case's pressure trace over its hour on the twin: a steady line with one glitch at its own minute, in its own shape."""
+    gx = x + 6 + (w - 12) * minute / 60
+    base = y + h * .58
+    if kind == 0:
+        g = f'L{gx-2:.1f} {base:.1f}L{gx:.1f} {base-14:.1f}L{gx+2:.1f} {base:.1f}'
+    elif kind == 1:
+        g = f'L{gx-3:.1f} {base:.1f}L{gx:.1f} {base+10:.1f}L{gx+5:.1f} {base+3:.1f}L{gx+8:.1f} {base:.1f}'
+    elif kind == 2:
+        g = f'L{gx-2:.1f} {base:.1f}L{gx:.1f} {base-8:.1f}L{gx+2:.1f} {base+6:.1f}L{gx+4:.1f} {base-6:.1f}L{gx+6:.1f} {base:.1f}'
+    else:
+        g = f'L{gx:.1f} {base:.1f}L{gx:.1f} {base-6:.1f}L{gx+10:.1f} {base-6:.1f}L{gx+10:.1f} {base:.1f}'
+    wob = "".join(f'L{x+6+(gx-x-6)*k/8:.1f} {base+((k*7)%3-1)*.8:.1f}' for k in range(1, 8))
+    tail = "".join(f'L{gx+12+(x+w-6-gx-12)*k/6:.1f} {base+((k*5)%3-1)*.8:.1f}' for k in range(1, 7))
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="#16202a"/><path d="M{x+6} {y+h*.22:.1f}H{x+w-6}M{x+6} {y+h*.9:.1f}H{x+w-6}" stroke="#e2a531" stroke-width=".8" stroke-dasharray="3 3"/>'
+            f'<path d="M{x+6} {base:.1f}{wob}{g}{tail}" stroke="#7fe0a0" stroke-width="1.6" fill="none"/>'
+            f'<text x="{x+6}" y="{y+10}" {FONT} font-size="6.8" fill="#c9ccd1">CASE {case}  ·  MIN {minute}</text>')
+c6_acc_rows = (("FAULT CLEARS ON COMMAND", "PASS"), ("RESTART, ONE BED", "PASS"), ("RIDE THROUGH, 45 MS DIP", "PASS"), ("CASE 3, RERUN AFTER FIX", "PASS"))
+c6_acc = (f'<rect width="590" height="152" fill="#f6f8fa"/>' + c6_head(590, "FRO LOOP  ·  TWIN RACK  ·  ACCEPTANCE, PIECE 1")
+          + f'<rect x="10" y="26" width="226" height="120" fill="#fff" stroke="#d6dce1"/><text x="18" y="40" {FONT} font-size="7.6" fill="{NAVY}">PATCH, PIECE 1  ·  TWIN RACK  ·  12 CASES</text>'
+          + "".join(f'<text x="18" y="{58+i*15}" {FONT} font-size="7.6" fill="#2b2f36">{a}</text><text x="228" y="{58+i*15}" text-anchor="end" {FONT} font-size="7.6" fill="#2f7a4a">{b}</text>' for i, (a, b) in enumerate(c6_acc_rows))
+          + f'<text x="18" y="{58+4*15}" {FONT} font-size="6.8" fill="#5b636b">NOTES: SENSOR NOISE, CASES 2, 5, 9, 11</text>'
+          + f'<text x="18" y="138" {HAND} font-size="11" fill="{NAVY}">P. Ruzicka</text>'
+          + c6_trace(246, 26, 166, 56, 2, 4, 0) + c6_trace(418, 26, 166, 56, 5, 19, 1)
+          + c6_trace(246, 90, 166, 56, 9, 33, 2) + c6_trace(418, 90, 166, 56, 11, 6, 3))
+A["f6s12"] = svg("f6s12", c1_wall("f6s12", red=False) + c3_galley() + c4_light()
+                 + c3_tablet(8, 8, 590, 152, c6_acc, rot=-1))
+
+# End, the galley table: the debrief, after the turn. Eli's blue fleece folded on the galley table under a bungee, the way he left his
+# kit, with Nadia's headset velcroed beside it, in the low light of the rail lamp turned down. Nothing else: no quarter, no smoke, nobody.
+# The lamp breathes.
+A["f6-end"] = svg("f6-end", c1_wall("f6-end", red=False) + c3_galley()
+                  + f'<g class="glow">{c1_beam(330, 0, 330, 172, 300, ".05", pool=False)}</g><rect x="300" y="2" width="44" height="16" rx="5" fill="#2b2f36"/><rect x="290" y="6" width="64" height="5" rx="2" fill="#55504a"/>'
+                  + f'<rect width="{W}" height="{H}" fill="#0b0e14" opacity=".28"/>'
+                  + c6_fleece(300, 150, 1.25)
+                  + f'<path d="M226 168Q300 186 374 168" stroke="#2b2f36" stroke-width="4" fill="none"/><circle cx="226" cy="168" r="3" fill="#55504a"/><circle cx="374" cy="168" r="3" fill="#55504a"/>'
+                  + f'<g transform="translate(470 172)"><path d="M-40 -4Q-40 -40 0 -40Q40 -40 40 -4" stroke="#2b2f36" stroke-width="6" fill="none"/>'
+                  f'<rect x="-50" y="-14" width="20" height="26" rx="6" fill="#3a3f48"/><rect x="30" y="-14" width="20" height="26" rx="6" fill="#3a3f48"/>'
+                  f'<path d="M-40 10Q-20 28 10 20" stroke="#2b2f36" stroke-width="3" fill="none"/><circle cx="12" cy="20" r="3" fill="#3a3f48"/></g>')
 
 # ---------------------------------------------------------------- Chapter 7
-# Chapter 7 keys: f7-lesson, f7s1, f7s2, f7s3, f7s4, f7s5, f7s6, f7s8, f7s11, f7s12, f7-end. Weeks 14 to 17, April into May: green
-# plains, the snow pulling back up the peaks. Skipped: f7s7 (Tiago's photo of Tamarack's magnet board; f6s6 already shows that wall),
-# f7s9 (Helen's call about year twelve; a phone call, and the hatch she means is drawn in f7s4) and f7s10 (the chair's note asking for one
-# number; a note at a desk, and the board room has its own picture in f7s12).
+# Chapter 7 (redrawn 2026-12-14 for the commissioning frame). Flight day 7, My Signature: the morning after the fire in quarter four.
+# The present is aboard all day (quarter four sealed by OCSC, Abe's pressure readout at the forward hatch, Halo's scales and Jun's
+# vestibule leak line on Nadia's tablet, the forward hatch closed and Eli's canister rig on the galley table, Dad's email, the slate);
+# the flashbacks are weeks 14 to 17 of the build on the ground (the seal certificates, R-032's burn down, the one pumpdown, the parts
+# cage and the coffee urn, the HOLD tag on the seal fixture) and the night before ship in the test cell office. Aboard pictures keep
+# ch1 to ch6's look: the padded wall, one light source, no red caution light. This chapter has a death in it, and no picture shows the
+# fire, smoke, a body, the rescue, any medical gear or anyone hurt: only the ordinary things the day leaves on the table.
+# Keys: f7-lesson (the right seat of Colleen's airplane, her personal minimums card, unchanged), f7s1, f7s2, f7s3 (aboard), f7s4, f7s5,
+# f7s6, f7s7, f7s8 (ground, flashback; f7s5 to f7s8 are the earlier drawings of the same scenes, moved to their new keys), f7s9,
+# f7s10, f7s11 (aboard), f7s12 (the test cell office, flashback), f7-end (aboard).
+# Nothing skipped. Left out on purpose: the opening (the fire, the forty minutes and 0527) has no picture key and gets none; the
+# galley board is never drawn on this day, because it holds the times from the opening; Nadia's oxygen line is never drawn.
 
 def c7_ring(cx, cy, r=46, seal="#1d2024", traveler=False, hold=False):
     """The seal fixture: a machined steel ring with the hatch's groove cut into it and a black silicone seal pressed in."""
@@ -2166,9 +2326,27 @@ def c7_matrix(x, y, cell=18, dot=None):
     return out
 
 
+def c7_placard(x, y, a, b="", w=96):
+    """A cream placard on HEARTH's wall, one or two lines (f1s6's FWD HATCH TO HOUSE)."""
+    h = 34 if b else 24
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="4" fill="#e9e6df"/><text x="{x+w/2}" y="{y+16}" text-anchor="middle" {FONT} font-size="9.5" fill="#2b2f36">{a}</text>'
+            + (f'<text x="{x+w/2}" y="{y+29}" text-anchor="middle" {FONT} font-size="8.5" fill="#5b636b">{b}</text>' if b else ''))
+
+
+def c7_slate(x, y, lines, rot=3, s=1.0, ink="#2b2f36", size=15):
+    """Eli's dive slate (f6s11's drawing, movable): white plastic with a hole at the corner, lines in grease pencil, the pencil on its
+    string hanging free."""
+    out = (f'<g transform="translate({x} {y}) rotate({rot}) scale({s})"><rect x="-82" y="-66" width="164" height="132" rx="8" fill="#f2f2ec" stroke="#c9ccd1" stroke-width="3"/>'
+           f'<circle cx="-70" cy="-54" r="3.5" fill="none" stroke="#9aa4ad" stroke-width="2"/>'
+           + "".join(f'<text x="0" y="{-28+k*22+(len(lines)==1)*30}" text-anchor="middle" {HAND} font-size="{size}" fill="{ink}">{t}</text>' for k, t in enumerate(lines))
+           + f'<g class="sway" style="--o:-70px -54px"><path d="M-70 -54Q-88 14 -72 80" stroke="#c9ccd1" stroke-width="1.4" fill="none"/>'
+           f'<path d="M-72 80L-70 104" stroke="#c0473b" stroke-width="5" stroke-linecap="round"/><path d="M-70 104l0 4" stroke="#2b2f36" stroke-width="3"/></g></g>')
+    return out
+
+
 # Lesson: the right seat of Colleen's blue and white airplane on the Erie ramp, the morning she first flies it as its owner. Her
 # laminated personal minimums card on her knee, each line with a number, the panel and yoke, and the green plains and the Range out
-# the windshield. The clouds drift.
+# the windshield. Unchanged from the first drawing: the card in her notebook is the same card. The clouds drift.
 card = (f'<g transform="rotate(-6 470 176)"><rect x="410" y="132" width="122" height="84" rx="6" fill="#e9f2f6" stroke="#9fb4c4" stroke-width="2"/>'
         f'<text x="420" y="148" {FONT} font-size="8" fill="{NAVY}">PERSONAL MINIMUMS</text>'
         + "".join(f'<text x="420" y="{162+i*12}" {FONT} font-size="6.5" fill="#3a3f46">{t}</text><text x="522" y="{162+i*12}" text-anchor="end" {FONT} font-size="6.5" fill="{NAVY}">{v}</text>' for i, (t, v) in enumerate((("Ceiling", "3000"), ("Visibility", "5"), ("Crosswind", "12"), ("Sleep", "7 h"))))
@@ -2183,24 +2361,108 @@ A["f7-lesson"] = svg("f7-lesson", f'<rect width="{W}" height="{H}" fill="url(#f7
                      + f'<path d="M360 220Q380 160 470 158Q560 160 600 220Z" fill="#3a4a5c"/>' + card,
                      sky("f7-lesson", "#4f88c0", "#a3c4de", "#e3eadf"))
 
-# s1 Thirty one lines: Monday of week fifteen, HEARTH's risk register on Nadia's screen. Rows of cost and schedule lines with eleven empty
-# owner cells, Jun's new watch item near the top, and at the bottom one fresh line being typed. The cursor blinks.
-reg = f'<rect width="152" height="92" fill="#fff"/><rect width="152" height="10" fill="{NAVY}"/><text x="4" y="7.5" {FONT} font-size="5.5" fill="#fff">HEARTH RISK REGISTER</text>'
-for i in range(9):
-    y = 13 + i * 8
-    blank = i in (1, 3, 4, 6)
-    reg += f'<rect x="2" y="{y}" width="148" height="7" fill="{"#eef4f8" if i % 2 else "#fff"}"/><text x="4" y="{y+5.5}" {FONT} font-size="4.5" fill="#5b636b">R-0{10+i}</text>'
-    reg += f'<rect x="24" y="{y+2}" width="{60+(i*13)%30}" height="3" fill="#c9d0d6"/>'
-    reg += f'<rect x="116" y="{y+1}" width="30" height="5" fill="{"#fff" if blank else "#dfe9f2"}" stroke="{"#e0a83c" if blank else "none"}" stroke-width=".6"/>'
-reg += f'<rect x="2" y="85" width="148" height="7" fill="#fff8d8"/><text x="4" y="90.5" {FONT} font-size="4.5" fill="{NAVY}">R-032 hatch seal</text><rect class="cursor" x="48" y="86" width="1" height="5" fill="#333"/>'
-A["f7s1"] = svg("f7s1", office_wall("#e6e2d8") + window_view("f7s1", 470, 20, 140, 80, snow=True, ground="#9aae74")
-                + monitor(210, 30, 160, 100, reg) + table(0, 170, 640, legs=False) + f'<rect x="240" y="178" width="100" height="12" rx="3" fill="#3a3f46"/>'
-                + paper(60, 146, 110, 40, rot=-4, lines=4) + sticky(390, 120, ("aft node", "watch item", "- Jun"), rot=4, size=7, w=60, h=44) + paper_cup(590, 172, .9))
+# s1 Two of us: 0900, after Pruitt's call. Quarter four's privacy curtain drawn shut, two strips of OCSC's white seal tape across its
+# edge to the frame, and a paper tag on a wire from the curtain's pull: QTR 4, sealed as evidence, do not enter. The QTR 4 placard
+# above it. On the right Nadia's tablet with today's page of the commissioning plan as Jun put it up, written for three, twenty eight
+# hours, and under it the board's ten and the crew's two. Morning cabin light; the tag turns a little on its wire.
+c7_hours = (("RACK, PIECE 2", "8"), ("CABIN AIR CHECKS", "6"), ("LEAK CHECKS", "4"), ("STOWAGE", "4"), ("LOGS, REPORTS", "6"))
+c7_plan = (f'<rect width="262" height="150" fill="#f6f8fa"/>' + c6_head(262, "FRO LOOP  ·  JUN  ·  FD7 PLAN")
+           + f'<text x="10" y="34" {FONT} font-size="7.4" fill="#5b636b">WRITTEN FOR 3 CREW</text><text x="252" y="34" text-anchor="end" {FONT} font-size="7.4" fill="#5b636b">HOURS</text>'
+           + "".join(f'<path d="M10 {40+i*14}H252" stroke="#e1e5e8"/><text x="10" y="{50+i*14}" {FONT} font-size="8.4" fill="#2b2f36">{a}</text><text x="252" y="{50+i*14}" text-anchor="end" {FONT} font-size="8.4" fill="#2b2f36">{b}</text>'
+                     for i, (a, b) in enumerate(c7_hours))
+           + f'<path d="M10 112H252" stroke="#2b2f36" stroke-width="1.2"/><text x="10" y="124" {FONT} font-size="8.8" fill="#2b2f36">TOTAL</text><text x="252" y="124" text-anchor="end" {FONT} font-size="8.8" fill="#2b2f36">28</text>'
+           + f'<text x="10" y="141" {FONT} font-size="8.8" fill="{RED}">+ BOARD  10</text><text x="252" y="141" text-anchor="end" {FONT} font-size="8.8" fill="{RED}">CREW  2</text>')
+c7_curtain = (f'<rect x="28" y="40" width="300" height="170" rx="14" fill="#596070"/><rect x="38" y="50" width="280" height="160" rx="8" fill="#2a2e36"/>'
+              f'<path d="M34 46H322" stroke="{ALU3}" stroke-width="5" stroke-linecap="round"/>'
+              + "".join(f'<circle cx="{46+k*24}" cy="46" r="3" fill="#6b737b"/>' for k in range(12))
+              + f'<path d="M40 50H316V210H40Z" fill="#8a87a6"/>'
+              + "".join(f'<path d="M{52+k*22} 52Q{58+k*22} 130 {50+k*22} 208" stroke="#000" stroke-width="1.4" fill="none" opacity=".12"/>' for k in range(13))
+              + f'<path d="M316 50V210" stroke="#6f6c8a" stroke-width="4"/>'
+              + "".join(f'<g transform="rotate({r} 318 {yy})"><rect x="290" y="{yy-6}" width="56" height="12" fill="#f4f4f0" stroke="#d6d6cf"/><text x="318" y="{yy+3}" text-anchor="middle" {FONT} font-size="6.4" fill="{RED}">OCSC  SEAL</text></g>'
+                        for yy, r in ((88, -6), (168, 5)))
+              + f'<circle cx="300" cy="128" r="5" fill="none" stroke="#c9ccd1" stroke-width="2"/>'
+              + f'<g class="sway" style="--o:300px 133px"><path d="M300 133Q296 146 286 150" stroke="#9aa4ad" stroke-width="1.2" fill="none"/>'
+              f'<g transform="rotate(-5 250 168)"><rect x="210" y="148" width="84" height="48" rx="3" fill="#f2efe4" stroke="#c9c2b2"/><circle cx="286" cy="154" r="2.4" fill="none" stroke="#9aa4ad"/>'
+              f'<text x="218" y="161" {FONT} font-size="7.6" fill="{NAVY}">OCSC  ·  QTR 4</text><text x="218" y="173" {FONT} font-size="6.4" fill="#2b2f36">SEALED AS EVIDENCE</text>'
+              f'<text x="218" y="183" {FONT} font-size="6.4" fill="{RED}">DO NOT ENTER</text><text x="218" y="192" {FONT} font-size="5.6" fill="#5b636b">FD 7  0900  D. PRUITT</text></g></g>')
+A["f7s1"] = svg("f7s1", c1_wall("f7s1", red=False) + c7_curtain + c7_placard(132, 8, "QTR 4", w=92)
+                + c3_tablet(350, 22, 262, 150, c7_plan, rot=2))
 
-# s2 The cage: the parts cage off the test cell, chain link on a steel frame, shelves of bagged hardware, one old spare hatch seal coiled
-# in a bag with a paper tag, and the coffee urn on its table outside the door, empty now.
+# s2 The ring: 1100, HEARTH's forward hatch standing open into the vestibule, the house's node beyond (f2s6's hatchway). Abe's handheld
+# pressure readout in his hand in front of it, reading the vestibule's leak, and Lucia's three numbers from the morning's passes on the
+# little board by the hatch. The readout's lamp blinks.
+c7_readout = (f'<g transform="translate(452 142) rotate(-8)"><rect x="-40" y="-34" width="80" height="68" rx="9" fill="#5a6f86"/><rect x="-32" y="-26" width="64" height="30" rx="3" fill="#1c2a22"/>'
+              f'<text x="26" y="-4" text-anchor="end" {MONO} font-size="19" fill="#7fe0a0">4.5</text><text x="0" y="16" text-anchor="middle" {FONT} font-size="6.6" fill="#e9e6df">VESTIBULE  dP</text>'
+              f'<text x="0" y="26" text-anchor="middle" {FONT} font-size="5.8" fill="#c9ccd1">mmHg / DAY</text><circle class="blink" cx="30" cy="-30" r="2.4" fill="{GRN}"/></g>')
+A["f7s2"] = svg("f7s2", c1_wall("f7s2", red=False)
+                + c2_hatchway("f7s2", 220, 114, "house")
+                + c7_placard(374, 14, "FWD HATCH", "TO HOUSE")
+                + c1_hand(452, 196, rot=-80, s=.9, sleeve="#4f6b4a", skin=SKIN[1]) + c7_readout
+                + c5_board(504, 30, 124, 118, ("VESTIBULE", "0738   2", "0910   3", ("1042   4.5", RED)), 10.5, 22)
+                + c1_beam(640, 0, 452, 140, 120, ".07", pool=False))
+
+# s3 Where it sits: 1130, Halo's risk scales on Nadia's tablet as Jun put them up: the five by five grid with nothing placed on it yet,
+# the five likelihood bands beside it and the four kinds of consequence. On the galley board next to it, both sides of the argument in
+# Tess's hand: the ring's twenty three years, and the morning's three numbers. The light on the rail; the marker swings.
+c7_bands = (("5", "OVER 50%"), ("4", "25 TO 50%"), ("3", "10 TO 25%"), ("2", "1 TO 10%"), ("1", "UNDER 1%"))
+c7_scales = (f'<rect width="404" height="150" fill="#f6f8fa"/>' + c6_head(404, "FRO LOOP  ·  JUN  ·  HALO RISK SCALES")
+             + c7_matrix(40, 30, 20)
+             + f'<text x="26" y="80" text-anchor="middle" {FONT} font-size="7" fill="{NAVY}" transform="rotate(-90 26 80)">LIKELIHOOD</text>'
+             + f'<text x="88" y="143" text-anchor="middle" {FONT} font-size="7" fill="{NAVY}">CONSEQUENCE</text>'
+             + f'<text x="160" y="38" {FONT} font-size="7.4" fill="#5b636b">LIKELIHOOD</text>'
+             + "".join(f'<text x="160" y="{54+i*17}" {FONT} font-size="8.4" fill="#2b2f36">{n}</text><text x="174" y="{54+i*17}" {FONT} font-size="8.4" fill="#2b2f36">{t}</text>' for i, (n, t) in enumerate(c7_bands))
+             + f'<text x="276" y="38" {FONT} font-size="7.4" fill="#5b636b">CONSEQUENCE</text>'
+             + "".join(f'<rect x="276" y="{44+i*22}" width="10" height="10" rx="2" fill="{c}"/><text x="292" y="{53+i*22}" {FONT} font-size="8.4" fill="#2b2f36">{t}</text>'
+                       for i, (t, c) in enumerate((("COST", "#3f7fc8"), ("SLIP", "#e0b25c"), ("PERFORMANCE", "#5fa37a"), ("CREW", RED)))))
+A["f7s3"] = svg("f7s3", c1_wall("f7s3", red=False) + c3_galley() + c4_light()
+                + c3_tablet(14, 8, 404, 150, c7_scales, rot=-1)
+                + c5_board(462, 24, 164, 128, ("THE RING", "HELD 23 YEARS", ("2 · 3 · 4.5", RED), "COLD EVERY 92 MIN"), 10, 24))
+
+# s4 Four passes (flashback): Monday of week sixteen, Brannock's certificates for the last four lots fanned out on the receiving desk,
+# each with its compression set written large, 14, 16, 19 and 22 percent, against the 25 percent limit, and a PASS stamp on each. A
+# few aged test buttons of black compound in a dish, and a pair of calipers. (The earlier f7s5 drawing, with each lot's number added.)
+certs = ""
+for i, v in enumerate((14, 16, 19, 22)):
+    cx, rot = 150 + i * 70, -12 + i * 6
+    certs += (f'<g transform="rotate({rot} {cx+60} 110)"><rect x="{cx}" y="30" width="120" height="160" fill="#fbfaf6" stroke="#d9d4c8"/><text x="{cx+10}" y="48" {FONT} font-size="7" fill="{NAVY}">CERT. OF TEST</text>'
+              + "".join(f'<path d="M{cx+10} {60+k*12}h{40+(k*19)%30}" stroke="#b9c0c6" stroke-width="2.5" stroke-linecap="round"/>' for k in range(3))
+              + f'<text x="{cx+10}" y="104" {FONT} font-size="6" fill="#5b636b">COMPRESSION SET</text><text x="{cx+10}" y="130" {FONT} font-size="22" fill="#2b2f36">{v}%</text>'
+              + f'<text x="{cx+10}" y="142" {FONT} font-size="6" fill="#5b636b">LIMIT 25%</text>'
+              + f'<g transform="rotate(-14 {cx+80} 160)"><rect x="{cx+56}" y="148" width="50" height="22" rx="3" fill="none" stroke="{GRN}" stroke-width="2.5"/><text x="{cx+81}" y="164" text-anchor="middle" {FONT} font-size="11" fill="{GRN}">PASS</text></g></g>')
+A["f7s4"] = svg("f7s4", f'<rect width="{W}" height="{H}" fill="#9fa6a9"/>' + "".join(f'<path d="M0 {y}H640" stroke="#959c9f" stroke-width="1.5"/>' for y in range(10, 220, 20))
+                + certs + f'<ellipse cx="560" cy="170" rx="44" ry="14" fill="#e9ecef" stroke="#c9ced4"/>' + "".join(f'<ellipse cx="{540+k*14}" cy="{168+(k%2)*4}" rx="6" ry="3" fill="#1d2024"/>' for k in range(4))
+                + f'<g transform="rotate(-20 80 150)"><rect x="40" y="140" width="100" height="10" fill="#c9ced4"/><path d="M60 140V110h8v30M100 140V118h8v22" fill="#aeb5bd"/><rect x="70" y="142" width="40" height="6" fill="#2b2f36"/></g>')
+
+# s5 The line down (flashback, the earlier f7s6 drawing): Tuesday, R-032 on the HEARTH room screen. Its rating today, and a burn down
+# chart stepping the score down at three dated handling steps (the lot result, a backup compound, the fifteen year aging result) to the
+# line it can be called handled.
+bd = (f'<rect width="300" height="122" fill="#fbfcfd"/><rect width="300" height="13" fill="{NAVY}"/><text x="6" y="9.5" {FONT} font-size="7.5" fill="#fff">R-032 HATCH SEAL · BURN-DOWN</text>'
+      + c7_matrix(12, 26, 14, (4, 3))
+      + f'<path d="M100 104H290M100 104V26" stroke="#5b636b" stroke-width="1.2"/>'
+      + f'<path d="M100 40H150V60H200V78H260V92H290" stroke="{TEAL}" stroke-width="2.5" fill="none"/><path d="M100 94H290" stroke="{GRN}" stroke-width="1.4" stroke-dasharray="4 3"/>'
+      + "".join(f'<circle cx="{x}" cy="{y}" r="3" fill="{NAVY}"/><text x="{x-2}" y="114" {FONT} font-size="5.5" fill="#5b636b">{t}</text>' for x, y, t in ((150, 60, "LOT"), (200, 78, "BACKUP"), (260, 92, "15 YR")))
+      + f'<text x="106" y="36" {FONT} font-size="6" fill="#5b636b">12</text>')
+A["f7s5"] = svg("f7s5", office_wall("#dcd8cf") + f'<rect x="150" y="14" width="340" height="140" rx="4" fill="#23272d"/><g transform="translate(170 23)">{bd}</g>'
+                + f'<path d="M20 220L70 168H570L620 220Z" fill="#8a6a4c"/><path d="M70 168H570" stroke="#a5835f" stroke-width="3"/>'
+                + laptop(300, 198, .5) + paper(120, 176, 60, 36, rot=-8, lines=3) + mug(480, 200, TEAL, .9))
+
+# s6 One pumpdown (flashback, the earlier f7s8 drawing): Thursday in the test cell. The forward hatch's qualification article on its
+# stand, the seal fixture ring on the bench beside it, and Tiago's schedule on the whiteboard by the valve panel, two three day leak
+# tests with an arrow folding them into one. The tags sway.
+sched = (f'<text x="36" y="40" {HAND} font-size="8" fill="{NAVY}">CELL</text><rect x="36" y="48" width="44" height="14" fill="#9fb4c4"/><text x="40" y="58" {HAND} font-size="7" fill="{NAVY}">HATCH</text>'
+         f'<rect x="100" y="48" width="44" height="14" fill="#f2d27a"/><text x="103" y="58" {HAND} font-size="7" fill="{NAVY}">FIXTURE</text>'
+         f'<path class="draw" d="M122 66Q100 86 62 70" stroke="{RED}" stroke-width="2" fill="none"/><path d="M62 70l8 -1l-3 7z" fill="{RED}"/>'
+         f'<text x="36" y="96" {HAND} font-size="8" fill="{RED}">ONE PUMPDOWN?</text>')
+A["f7s6"] = svg("f7s6", test_cell("f7s6", floor_y=180) + whiteboard(24, 24, 160, 90, sched, tray=False) + valve_panel(40, 120, 110, 50) + lockout_tags(56, 170, 6, 14)
+                + test_stand(330, 196, 170, 22) + f'<g transform="translate(330 96) scale(.95)">{module_end(0, 0, 80)}</g>'
+                + f'<path d="M262 34H398" stroke="{TAPE}" stroke-width="4" opacity=".8"/>'
+                + f'<rect x="460" y="150" width="150" height="8" fill="#5b636b"/><path d="M470 158V200M600 158V200" stroke="#5b636b" stroke-width="5"/>' + c7_ring(535, 138, 50)
+                + f'<path d="M200 178Q240 186 252 196" stroke="#5b636b" stroke-width="3" fill="none"/>')
+
+# s7 The cage (flashback, the earlier f7s2 drawing): the parts cage off the test cell, chain link on a steel frame, shelves of bagged
+# hardware, one old spare hatch seal coiled in a bag with a paper tag, and the coffee urn on its table outside the door, empty now.
 mesh = "".join(f'<path d="M{x} 30L{x+60} 170M{x+60} 30L{x} 170"/>' for x in range(170, 444, 16))
-A["f7s2"] = svg("f7s2", highbay("f7s2", floor_y=170, lights=True)
+A["f7s7"] = svg("f7s7", highbay("f7s7", floor_y=170, lights=True)
                 + f'<rect x="170" y="44" width="330" height="126" fill="#c9cdd0" opacity=".6"/>'
                 + "".join(f'<rect x="180" y="{y}" width="200" height="4" fill="#7d868f"/>' for y in (80, 120, 160))
                 + "".join(f'<rect x="{186+k*30}" y="{62+((k*7)%3)*4}" width="24" height="{18-((k*7)%3)*4}" rx="2" fill="#e9f0f4" stroke="#b9c6cf"/>' for k in range(6))
@@ -2210,98 +2472,114 @@ A["f7s2"] = svg("f7s2", highbay("f7s2", floor_y=170, lights=True)
                 + f'<g stroke="#8d969f" stroke-width="1.1" opacity=".75">{mesh}</g><rect x="166" y="40" width="338" height="130" fill="none" stroke="#5b636b" stroke-width="5"/><path d="M400 40V170" stroke="#5b636b" stroke-width="4"/><rect x="390" y="100" width="6" height="14" fill="#e2a531"/>'
                 + c5_urn(570, 150, 1.0) + table(530, 150, 80, h=46) + paper_cup(540, 150, .7))
 
-# s3 Where it sits: Wednesday, rating the new lines. Amara's five by five scales on the HEARTH room whiteboard, the probability bands and
-# consequence columns written in beside them, and a magnet labeled SEAL waiting at the edge of the grid. The marker underline draws.
-scales = (c7_matrix(250, 46, 18) + f'<text x="236" y="98" {HAND} font-size="8" fill="{NAVY}" transform="rotate(-90 236 98)">LIKELIHOOD</text>'
-          f'<text x="272" y="152" {HAND} font-size="8" fill="{NAVY}">CONSEQUENCE</text>'
-          + "".join(f'<text x="360" y="{58+i*18}" {HAND} font-size="7.5" fill="#3a3f46">{n}: {t}</text>' for i, (n, t) in enumerate(((5, "over 50%"), (4, "25-50%"), (3, "10-25%"), (2, "1-10%"), (1, "under 1%"))))
-          + f'<text x="440" y="58" {HAND} font-size="8" fill="{NAVY}">COST · SLIP · PERF · CREW</text><path class="draw" d="M440 62H560" stroke="{NAVY}" stroke-width="1.5"/>'
-          + "".join(f'<path d="M440 {74+i*14}h{90+(i*17)%30}" stroke="#9aa4ad" stroke-width="2" stroke-linecap="round"/>' for i in range(5))
-          + f'<circle cx="186" cy="130" r="11" fill="{RED}"/><text x="186" y="133" text-anchor="middle" {FONT} font-size="6" fill="#fff">SEAL</text>')
-A["f7s3"] = svg("f7s3", office_wall("#dfdbd2") + whiteboard(150, 26, 440, 140, scales) + c5_board133(30, 30, 100, 64)
-                + table(20, 186, 600, legs=False) + mug(90, 186, "#c0473b") + paper(420, 176, 70, 30, rot=4, lines=3))
+# s8 Half again (flashback, the earlier f7-end drawing): Friday afternoon in the test cell. The seal fixture on the bench beside the
+# hatch stand, finished and leak checked that morning, its traveler tag wired on and Nadia's red HOLD tag added, the pumpdown lines
+# coiled, her phone face up with Brannock's email. The HOLD tag sways.
+A["f7s8"] = svg("f7s8", test_cell("f7s8", floor_y=150) + test_stand(150, 160, 170, 22) + f'<g transform="translate(150 70) scale(.8)">{module_end(0, 0, 80)}</g>'
+                + f'<rect y="150" width="{W}" height="70" fill="#6f767a"/><rect x="260" y="150" width="380" height="10" fill="#8a9094"/>'
+                + f'<rect x="250" y="160" width="390" height="60" fill="#5b636b"/>' + c7_ring(400, 150, 70, traveler=True, hold=True)
+                + f'<g fill="none" stroke="#3a3f46" stroke-width="4"><ellipse cx="560" cy="160" rx="26" ry="8"/><ellipse cx="560" cy="156" rx="24" ry="7"/></g>'
+                + phone(530, 196, .9, f'<rect width="26" height="50" fill="#fff"/><rect width="26" height="8" fill="{NAVY}"/>' + "".join(f'<rect x="3" y="{12+k*6}" width="{16+(k*5)%6}" height="2.5" fill="#b9c0c6"/>' for k in range(6)), rot=84)
+                + valve_panel(500, 30, 90, 60))
 
-# s4 Four ways: the forward hatch bolted to Tiago's stand in the test cell, bare aluminum with blue tape on its edges and the black
-# silicone seal around the door, the way it looked in the photo Nadia sent home. A leak test traveler on the stand lists two tests.
-A["f7s4"] = svg("f7s4", test_cell("f7s4", floor_y=184) + test_stand(290, 196, 220, 26)
-                + f'<rect x="210" y="166" width="160" height="6" fill="#24527e"/>' + module_end(290, 96, 84, hatch=True, seal=True)
-                + f'<path d="M226 34H354M226 158H354" stroke="{TAPE}" stroke-width="5" opacity=".85"/>'
-                + clipboard(440, 70, 70, 90, rot=4, lines=0, inner=f'<text x="452" y="94" {FONT} font-size="6.5" fill="{NAVY}">LEAK TESTS</text><text x="452" y="112" {FONT} font-size="6" fill="#3a3f46">1. QUAL</text><text x="452" y="126" {FONT} font-size="6" fill="#3a3f46">2. FLIGHT</text><rect x="494" y="105" width="7" height="7" fill="none" stroke="#5b636b"/><rect x="494" y="119" width="7" height="7" fill="none" stroke="#5b636b"/>')
-                + valve_panel(70, 70, 100, 70) + lockout_tags(84, 140, 6, 14) + f'<rect x="64" y="138" width="112" height="4" fill="#5b636b"/>')
+# s9 Four ways: 1346, the fifth point in. Jun's vestibule leak line on Nadia's tablet, one point a pass: 2, 3, 4.5, 7 and now 10.6, the
+# next passes marked along the bottom, and Flight's rule for the house dashed across the top at twenty, where the house closes every
+# hatch it has. The newest point blinks; the light on the rail.
+c7_pass = ("0738", "0910", "1042", "1214", "1346", "1518", "1650", "1822")
+c7_pts = (2, 3, 4.5, 7, 10.6)
+def c7_py(v):
+    return 132 - v * 4.4
+c7_leak = (f'<rect width="590" height="152" fill="#f6f8fa"/>' + c6_head(590, "FRO LOOP  ·  JUN  ·  VESTIBULE LEAK, ONE POINT A PASS")
+           + "".join(f'<path d="M50 {c7_py(v):.1f}H566" stroke="#e1e5e8"/><text x="42" y="{c7_py(v)+3:.1f}" text-anchor="end" {FONT} font-size="7" fill="#5b636b">{v}</text>' for v in (0, 5, 10, 15, 20))
+           + f'<text x="10" y="30" {FONT} font-size="6.6" fill="#5b636b">mmHg / DAY</text>'
+           + f'<path d="M50 {c7_py(20):.1f}H566" stroke="#e2a531" stroke-width="2.2" stroke-dasharray="8 5"/><text x="566" y="{c7_py(20)-5:.1f}" text-anchor="end" {FONT} font-size="7.6" fill="#b07a14">FLIGHT RULE 20  ·  HOUSE CLOSES ITS HATCHES</text>'
+           + "".join(f'<text x="{70+i*68}" y="146" text-anchor="middle" {FONT} font-size="7" fill="#5b636b">{t}</text>' for i, t in enumerate(c7_pass))
+           + f'<path d="M{70} {c7_py(2):.1f}' + "".join(f'L{70+i*68} {c7_py(v):.1f}' for i, v in enumerate(c7_pts)) + f'" stroke="{NAVY}" stroke-width="2.4" fill="none"/>'
+           + "".join(f'<circle cx="{70+i*68}" cy="{c7_py(v):.1f}" r="3.6" fill="{NAVY}"/><text x="{70+i*68}" y="{c7_py(v)-8:.1f}" text-anchor="middle" {FONT} font-size="8" fill="#2b2f36">{v}</text>' for i, v in enumerate(c7_pts[:-1]))
+           + f'<circle class="blink" cx="{70+4*68}" cy="{c7_py(10.6):.1f}" r="5" fill="{RED}"/><text x="{70+4*68}" y="{c7_py(10.6)-9:.1f}" text-anchor="middle" {FONT} font-size="9" fill="{RED}">10.6</text>'
+           + "".join(f'<circle cx="{70+i*68}" cy="{c7_py(0):.1f}" r="2.6" fill="none" stroke="#9aa3ab" stroke-width="1.4"/>' for i in range(5, 8)))
+A["f7s9"] = svg("f7s9", c1_wall("f7s9", red=False) + c3_galley() + c4_light()
+                + c3_tablet(8, 8, 590, 152, c7_leak, rot=-1))
 
-# s5 Four passes: Monday of week sixteen, Brannock's certificates for the last four lots fanned out on the receiving desk, a PASS stamp
-# on each, a few aged test buttons of black compound in a dish, and a pair of calipers.
-certs = ""
-for i in range(4):
-    cx, rot = 150 + i * 70, -12 + i * 6
-    certs += (f'<g transform="rotate({rot} {cx+60} 110)"><rect x="{cx}" y="30" width="120" height="160" fill="#fbfaf6" stroke="#d9d4c8"/><text x="{cx+10}" y="48" {FONT} font-size="7" fill="{NAVY}">CERT. OF TEST</text>'
-              + "".join(f'<path d="M{cx+10} {60+k*12}h{70+(k*19)%30}" stroke="#b9c0c6" stroke-width="2.5" stroke-linecap="round"/>' for k in range(5))
-              + f'<g transform="rotate(-14 {cx+80} 160)"><rect x="{cx+56}" y="148" width="50" height="22" rx="3" fill="none" stroke="{GRN}" stroke-width="2.5"/><text x="{cx+81}" y="164" text-anchor="middle" {FONT} font-size="11" fill="{GRN}">PASS</text></g></g>')
-A["f7s5"] = svg("f7s5", f'<rect width="{W}" height="{H}" fill="#9fa6a9"/>' + "".join(f'<path d="M0 {y}H640" stroke="#959c9f" stroke-width="1.5"/>' for y in range(10, 220, 20))
-                + certs + f'<ellipse cx="560" cy="170" rx="44" ry="14" fill="#e9ecef" stroke="#c9ced4"/>' + "".join(f'<ellipse cx="{540+k*14}" cy="{168+(k%2)*4}" rx="6" ry="3" fill="#1d2024"/>' for k in range(4))
-                + f'<g transform="rotate(-20 80 150)"><rect x="40" y="140" width="100" height="10" fill="#c9ced4"/><path d="M60 140V110h8v30M100 140V118h8v22" fill="#aeb5bd"/><rect x="70" y="142" width="40" height="6" fill="#2b2f36"/></g>')
+# s10 On our own air: 1430, the forward hatch shut and latched on the house, its handle down, the FWD HATCH TO HOUSE placard beside it.
+# On the galley table what Tess pulled out from under it: Eli's rig, the spare fan, the flex duct, the mesh bag from his dive kit and
+# most of a roll of gray tape, and Abe's last pouch of the house's coffee, for tonight. The light on the rail.
+c7_mesh = (f'<defs><clipPath id="f7s10-mb"><path d="M420 114Q420 98 450 96Q482 98 484 116L488 160Q452 170 418 160Z"/></clipPath></defs>'
+           f'<path d="M420 114Q420 98 450 96Q482 98 484 116L488 160Q452 170 418 160Z" fill="#3a4a5a" opacity=".35"/>'
+           f'<g clip-path="url(#f7s10-mb)" stroke="#e9e6df" stroke-width="1.2" opacity=".8">' + "".join(f'<path d="M{400+k*9} 90L{440+k*9} 170M{440+k*9} 90L{400+k*9} 170"/>' for k in range(12)) + '</g>'
+           f'<path d="M420 112Q452 104 484 112" stroke="#e2a531" stroke-width="3" fill="none"/><rect x="446" y="102" width="10" height="8" rx="2" fill="#2b2f36"/>')
+c7_tape = (f'<circle cx="530" cy="140" r="22" fill="#9aa3ab"/><circle cx="530" cy="140" r="17" fill="#b4bcc4"/><circle cx="530" cy="140" r="11" fill="#d8c9a6"/>'
+           f'<circle cx="530" cy="140" r="8" fill="#2e323b"/><path d="M548 152Q560 160 566 156" stroke="#9aa3ab" stroke-width="5" fill="none"/>')
+A["f7s10"] = svg("f7s10", c1_wall("f7s10", red=False) + c3_galley() + c4_light()
+                 + module_end(130, 100, R=90, hatch=True)
+                 + c7_placard(10, 8, "FWD HATCH", "TO HOUSE", w=84)
+                 + c5_fan(282, 128, 24) + c5_duct(312, 136, 404, 142, sag=22, w=18)
+                 + c7_mesh + c7_tape + c3_pouch(598, 120, 6))
 
-# s6 The line down: Tuesday, R-032 on the HEARTH room screen. Its rating today, and a burn-down chart stepping the score down at three
-# dated handling steps (the lot result, a backup compound, the fifteen year aging result) to the line it can be called handled.
-bd = (f'<rect width="300" height="122" fill="#fbfcfd"/><rect width="300" height="13" fill="{NAVY}"/><text x="6" y="9.5" {FONT} font-size="7.5" fill="#fff">R-032 HATCH SEAL · BURN-DOWN</text>'
-      + c7_matrix(12, 26, 14, (4, 3))
-      + f'<path d="M100 104H290M100 104V26" stroke="#5b636b" stroke-width="1.2"/>'
-      + f'<path d="M100 40H150V60H200V78H260V92H290" stroke="{TEAL}" stroke-width="2.5" fill="none"/><path d="M100 94H290" stroke="{GRN}" stroke-width="1.4" stroke-dasharray="4 3"/>'
-      + "".join(f'<circle cx="{x}" cy="{y}" r="3" fill="{NAVY}"/><text x="{x-2}" y="114" {FONT} font-size="5.5" fill="#5b636b">{t}</text>' for x, y, t in ((150, 60, "LOT"), (200, 78, "BACKUP"), (260, 92, "15 YR")))
-      + f'<text x="106" y="36" {FONT} font-size="6" fill="#5b636b">12</text>')
-A["f7s6"] = svg("f7s6", office_wall("#dcd8cf") + f'<rect x="150" y="14" width="340" height="140" rx="4" fill="#23272d"/><g transform="translate(170 23)">{bd}</g>'
-                + f'<path d="M20 220L70 168H570L620 220Z" fill="#8a6a4c"/><path d="M70 168H570" stroke="#a5835f" stroke-width="3"/>'
-                + laptop(300, 198, .5) + paper(120, 176, 60, 36, rot=-8, lines=3) + mug(480, 200, TEAL, .9))
+# s11 The second one: 1710 at the galley table. Dad's email on Nadia's tablet in his capitals, a meal pouch torn open beside it with its
+# spoon on a tether because he asked her to eat, and on a second tablet Amara's plain initials tile on FRO's loop from the conference
+# room over the lobby. The light on the rail.
+dad7 = (f'<rect width="250" height="120" fill="#f6f8fa"/><rect width="250" height="18" fill="#5b636b"/><text x="7" y="13" {FONT} font-size="9" fill="#fff">FROM: DAD  ·  8:02 AM</text>'
+        + "".join(f'<text x="12" y="{42+k*21}" {MONO} font-size="11" fill="#2b2f36">{t}</text>' for k, t in enumerate(("CALLIE CALLED ME.", "IM SORRY ABOUT YOUR FRIEND.", "EAT SOMETHING", "DAD"))))
+A["f7s11"] = svg("f7s11", c1_wall("f7s11", red=False) + c3_galley() + c4_light()
+                 + c3_tablet(20, 22, 250, 120, dad7, rot=-2)
+                 + f'<g transform="translate(366 128) rotate(-8)"><path d="M-24 -38H24L28 32H-28Z" fill="#d9c79a"/><path d="M-24 -38L-14 -46L-4 -38L6 -46L16 -38L24 -44" fill="none" stroke="#b9a77a" stroke-width="2"/>'
+                 f'<path d="M-24 -38H24L25 -20H-25Z" fill="#e9e6df"/><text x="0" y="-25" text-anchor="middle" {FONT} font-size="8" fill="#2b2f36">MEAL</text><rect x="-14" y="26" width="28" height="8" fill="#55504a"/>'
+                 f'<path d="M10 -40L22 -76" stroke="#c9ccd1" stroke-width="4" stroke-linecap="round"/><ellipse cx="23" cy="-80" rx="5" ry="7" fill="#c9ccd1" transform="rotate(20 23 -80)"/></g>'
+                 + f'<path d="M378 92Q420 70 432 120" stroke="#9aa4ad" stroke-width="1.2" fill="none"/>'
+                 + c3_tablet(462, 30, 134, 110, c5_tile(0, 0, 134, 110, "AO", "A. OSEI", "FRO, OVER THE LOBBY", "#8f7a5a"), rot=4))
 
-# s8 One pumpdown: Thursday in the test cell. The forward hatch's qualification article on its stand, the seal fixture ring on the bench
-# beside it, and Tiago's schedule on the whiteboard by the valve panel, two three day leak tests with an arrow folding them into one. The tags sway.
-sched = (f'<text x="36" y="40" {HAND} font-size="8" fill="{NAVY}">CELL</text><rect x="36" y="48" width="44" height="14" fill="#9fb4c4"/><text x="40" y="58" {HAND} font-size="7" fill="{NAVY}">HATCH</text>'
-         f'<rect x="100" y="48" width="44" height="14" fill="#f2d27a"/><text x="103" y="58" {HAND} font-size="7" fill="{NAVY}">FIXTURE</text>'
-         f'<path class="draw" d="M122 66Q100 86 62 70" stroke="{RED}" stroke-width="2" fill="none"/><path d="M62 70l8 -1l-3 7z" fill="{RED}"/>'
-         f'<text x="36" y="96" {HAND} font-size="8" fill="{RED}">ONE PUMPDOWN?</text>')
-A["f7s8"] = svg("f7s8", test_cell("f7s8", floor_y=180) + whiteboard(24, 24, 160, 90, sched, tray=False) + valve_panel(40, 120, 110, 50) + lockout_tags(56, 170, 6, 14)
-                + test_stand(330, 196, 170, 22) + f'<g transform="translate(330 96) scale(.95)">{module_end(0, 0, 80)}</g>'
-                + f'<path d="M262 34H398" stroke="{TAPE}" stroke-width="4" opacity=".8"/>'
-                + f'<rect x="460" y="150" width="150" height="8" fill="#5b636b"/><path d="M470 158V200M600 158V200" stroke="#5b636b" stroke-width="5"/>' + c7_ring(535, 138, 50)
-                + f'<path d="M200 178Q240 186 252 196" stroke="#5b636b" stroke-width="3" fill="none"/>')
+# s12 My statement (flashback): almost four months back, April, the night before ship, the test cell office. Through its one window the
+# dim cell, the hatch stand and the valve panel with its six lockout tags; the program schedule taped to the glass. On the desk under
+# the lamp the deferral Nadia wrote herself, signed N. Brooks, the pen slid back beside it, and Tiago's paper cup of coffee from the
+# hall machine, poured and forgotten, a skin on it and no steam. The tags stir.
+c7_def = (f'<text x="196" y="122" {FONT} font-size="8" fill="{NAVY}">VERIFICATION DEFERRAL</text>'
+          f'<text x="196" y="138" {FONT} font-size="6.8" fill="#2b2f36">ITEM: QTR 4 SMOKE TEST, AT THE PILLOW</text>'
+          f'<text x="196" y="151" {FONT} font-size="6.8" fill="#2b2f36">VERIFY AT POINT OF USE ON ORBIT, FD 5</text>'
+          f'<text x="196" y="164" {FONT} font-size="6.8" fill="#2b2f36">REASONS: TVAC-F-003; SMOKE MODEL</text>'
+          f'<path d="M196 192H300" stroke="#9aa4ad" stroke-width="1"/><text x="198" y="189" {HAND} font-size="12" fill="{NAVY}">N. Brooks</text>')
+A["f7s12"] = svg("f7s12", f'<rect width="{W}" height="{H}" fill="#cfcabf"/>'
+                 + f'<rect x="40" y="12" width="330" height="104" fill="#6b6f70"/><rect x="48" y="20" width="314" height="88" fill="#4a5056"/>'
+                 + f'<g opacity=".85"><rect x="48" y="20" width="314" height="70" fill="#8e928c"/><rect x="48" y="90" width="314" height="18" fill="#6e7478"/>'
+                 + valve_panel(232, 30, 96, 52) + lockout_tags(244, 84, 6, 12) + test_stand(120, 108, 120, 16) + f'<g transform="translate(120 66) scale(.42)">{module_end(0, 0, 80)}</g></g>'
+                 + f'<rect x="48" y="20" width="314" height="88" fill="#1c2430" opacity=".22"/>'
+                 + paper(60, 26, 92, 52, rot=-2, lines=0, inner="".join(f'<rect x="66" y="{36+k*10}" width="{20+(k*23)%50}" height="5" fill="{c}"/>' for k, c in enumerate(("#3f7fc8", "#5fa37a", "#e0b25c", RED)))
+                         + f'<path d="M140 30V76" stroke="{RED}" stroke-width="1.4"/>')
+                 + f'<rect x="54" y="22" width="12" height="5" fill="#e9dfb0" opacity=".9"/><rect x="140" y="22" width="12" height="5" fill="#e9dfb0" opacity=".9"/>'
+                 + f'<path d="M520 0V30" stroke="#2a2d33" stroke-width="2"/><path d="M500 30H540L552 52H488Z" fill="#3a3f46"/><path class="glow" d="M488 52L420 196H620L552 52Z" fill="#fff4d0" opacity=".14"/>'
+                 + f'<path d="M0 150H640V220H0Z" fill="{WOOD}"/><path d="M0 150H640" stroke="{WOOD2}" stroke-width="3"/>'
+                 + paper(184, 104, 150, 104, rot=-2, lines=0, inner=c7_def)
+                 + f'<path d="M352 184L410 166" stroke="#2b2f36" stroke-width="4" stroke-linecap="round"/><path d="M352 184l-5 2" stroke="#c9ccd1" stroke-width="2"/>'
+                 + paper_cup(470, 200, 1.1) + f'<ellipse cx="470" cy="155" rx="14.5" ry="3.2" fill="#7a5236"/><path d="M460 155q5 -2 10 0t9 0" stroke="#a98a6a" stroke-width="1.2" fill="none"/>'
+                 + paper(560, 170, 56, 40, rot=6, lines=3))
 
-# s11 Five lines: Tuesday, Amara's board deck printed and laid out on the HEARTH room table. Five risk cards in a row, the seal's card at
-# twelve among them, and Wes's sticky on it: RESULT FRI.
-cards = ""
-for i, (tag, sc) in enumerate((("R-004", "15"), ("R-011", "12"), ("R-032", "12"), ("R-019", "10"), ("R-027", "9"))):
-    cx = 70 + i * 104
-    cards += (f'<g transform="rotate({(i*3)%5-2} {cx+44} 120)"><rect x="{cx}" y="70" width="88" height="100" fill="#fbfaf6" stroke="#d9d4c8"/><text x="{cx+8}" y="86" {FONT} font-size="8" fill="{NAVY}">{tag}</text>'
-              f'<rect x="{cx+56}" y="76" width="24" height="14" rx="2" fill="{"#ee9a86" if int(sc) > 11 else "#f2d27a"}"/><text x="{cx+68}" y="86" text-anchor="middle" {FONT} font-size="8" fill="#2b2b2b">{sc}</text>'
-              + "".join(f'<path d="M{cx+8} {100+k*12}h{56+(k*13+i*7)%20}" stroke="#b9c0c6" stroke-width="2.5" stroke-linecap="round"/>' for k in range(5)) + '</g>')
-A["f7s11"] = svg("f7s11", f'<rect width="{W}" height="{H}" fill="#7e6248"/>' + "".join(f'<path d="M0 {y}H640" stroke="#76593f" stroke-width="1.5"/>' for y in range(12, 220, 24))
-                 + cards + sticky(278, 140, ("RESULT FRI.", "- W"), rot=8, size=8, w=64, h=34)
-                 + f'<path d="M560 196L612 182" stroke="#2b2f36" stroke-width="4" stroke-linecap="round"/>' + mug(40, 210, TEAL, .9))
-
-# s12 Thursday's vote: the board room over the lobby. A long table with seven chairs, the risk slide on the wall screen, the chair's pen
-# set down square to the table's edge, and through the window the lot and the old factory sign's frame against the Range.
-slide = (f'<rect width="172" height="96" fill="#fbfcfd"/><rect width="172" height="11" fill="{NAVY}"/><text x="5" y="8.5" {FONT} font-size="6" fill="#fff">HEARTH · TOP FIVE RISKS</text>'
-         + "".join(f'<rect x="8" y="{18+i*15}" width="120" height="10" fill="#eef2f6"/><rect x="134" y="{18+i*15}" width="28" height="10" fill="{"#ee9a86" if i < 3 else "#f2d27a"}"/>' for i in range(5)))
-A["f7s12"] = svg("f7s12", office_wall("#d9d4c8", 150, "#6a5a48") + window_view("f7s12", 420, 20, 190, 100, ground="#8f8f88",
-                 extra=f'<path d="M500 86V120M570 86V120" stroke="#5b5f66" stroke-width="3"/><rect x="494" y="72" width="82" height="16" fill="none" stroke="#5b5f66" stroke-width="3"/>')
-                 + f'<rect x="60" y="20" width="190" height="112" rx="4" fill="#23272d"/><g transform="translate(69 28)">{slide}</g>'
-                 + f'<path d="M80 220L150 160H500L570 220Z" fill="#5a3f2c"/><path d="M150 160H500" stroke="#6f513a" stroke-width="3"/>'
-                 + "".join(chair(x, 162, "#2f3640", .75) for x in (164, 218, 272, 326, 380, 434, 488))
-                 + f'<path d="M330 196H382" stroke="#1d1d1d" stroke-width="3" stroke-linecap="round"/><path d="M320 200H392" stroke="#7a5a42" stroke-width="1"/>'
-                 + paper(200, 182, 56, 28, rot=-4, lines=3) + paper(420, 184, 56, 28, rot=5, lines=3) + mug(520, 210, "#3f7fc8", .9, False))
-
-# End, the lot on hold: Friday afternoon in the test cell. The seal fixture on the bench beside the hatch stand, finished and leak checked
-# that morning, its traveler tag wired on and a red HOLD tag added, the pumpdown lines coiled for Monday, Nadia's phone face up with the email.
-A["f7-end"] = svg("f7-end", test_cell("f7-end", floor_y=150) + test_stand(150, 160, 170, 22) + f'<g transform="translate(150 70) scale(.8)">{module_end(0, 0, 80)}</g>'
-                  + f'<rect y="150" width="{W}" height="70" fill="#6f767a"/><rect x="260" y="150" width="380" height="10" fill="#8a9094"/>'
-                  + f'<rect x="250" y="160" width="390" height="60" fill="#5b636b"/>' + c7_ring(400, 150, 70, traveler=True, hold=True)
-                  + f'<g fill="none" stroke="#3a3f46" stroke-width="4"><ellipse cx="560" cy="160" rx="26" ry="8"/><ellipse cx="560" cy="156" rx="24" ry="7"/></g>'
-                  + phone(530, 196, .9, f'<rect width="26" height="50" fill="#fff"/><rect width="26" height="8" fill="{NAVY}"/>' + "".join(f'<rect x="3" y="{12+k*6}" width="{16+(k*5)%6}" height="2.5" fill="#b9c0c6"/>' for k in range(6)), rot=84)
-                  + valve_panel(500, 30, 90, 60))
+# End, DAY 7.: nine at night at the galley table. Eli's slate velcroed on the wall over the galley table where Tess put it, the night's
+# one line in her small block letters, DAY 7., the grease pencil back on its string, and the flashlight Nadia held for her laying its
+# pool on the slate. Low light, nothing else. The pencil turns a little on its string.
+A["f7-end"] = svg("f7-end", c1_wall("f7-end", red=False) + c3_galley()
+                  + f'<rect width="{W}" height="{H}" fill="#0b0e14" opacity=".3"/>'
+                  + c1_beam(70, 206, 320, 92, 170, ".1")
+                  + c7_slate(320, 92, ("DAY 7.",), rot=1, s=1.05, size=24)
+                  + f'<rect x="230" y="12" width="14" height="10" rx="2" fill="#55504a" opacity=".85"/><rect x="396" y="12" width="14" height="10" rx="2" fill="#55504a" opacity=".85"/>'
+                  + f'<g transform="translate(70 206) rotate(-26)"><rect x="-10" y="-34" width="20" height="44" rx="5" fill="#2b2f36"/><rect x="-12" y="-40" width="24" height="10" rx="3" fill="#55504a"/></g>')
 
 # ---------------------------------------------------------------- Chapter 8
-# Chapter 8 keys: f8-lesson, f8s1, f8s2, f8s3, f8s4, f8s7, f8s8, f8s9, f8s10, f8s11, f8s12, f8-end. Weeks 17 to 21, May: green
-# grass at the airports, the last snow on the high peaks. Skipped: f8s5 (a phone promise and a purchase order; the order and its
-# missing line are the picture in f8s7) and f8s6 (Ines scoping the audit in the HEARTH room; the same room and findings as f8s7).
+# Chapter 8 (redrawn 2026-12-14 for the commissioning frame). Flight day 8, Thinner Than It Looks: the house's main power feed is
+# secured at 0200 and HEARTH runs the night on the Keel's batteries. The present is aboard all day (the power page and battery through
+# the night, the morning plan and the fifty two rows, quarter three's heater zone, Tess's shed list on the galley board, Jun's
+# propellant line at thirty two over a floor of thirty, and quarter four released at 1900 with Rosie's rocket and Tess's photo); the
+# flashbacks are weeks 18 to 21 of the build on the ground (the PDR package, PDR's thirty one items, Ines's findings, the stand-in
+# rack's forty kilograms, CDR at ten past six, the article on the crane at 906). Aboard pictures keep ch1 to ch7's look: the padded
+# wall, one light source, no red caution light, the galley dark at night on the shed list. No picture shows the fire, the bag on the
+# Keel's cold side, or anyone's face: the toast at the 2114 sunrise is the banner (tools/chapter_art_asep.py), hands only.
+# Keys: f8-lesson (Colleen's airplane on the Erie scales, unchanged), f8s1 (aboard), f8s2 (ground, unchanged), f8s3 (ground, the
+# earlier f8s4 drawing), f8s4, f8s5, f8s6 (aboard), f8s8 (ground, the earlier f8s7 drawing with Ines's third finding added), f8s9
+# (aboard), f8s10 (ground, the earlier f8s8 drawing), f8s11 (ground, the earlier f8s12 drawing), f8s12 (ground, the earlier f8-end
+# drawing), f8-end (aboard, quarter four).
+# Skipped: f8s7 (the present half is Ines's voice on the loop, and the flashback is her scoping the audit in the HEARTH room off
+# Brannock's letter: the same room, oven and order that f8s8's screen shows the next day). Left out on purpose: the galley board's top
+# rows are never drawn, because they hold Abe's times from night six; Tess's slate line for day 8 has no key of its own (f8-end is
+# the closing's one picture, and quarter four is the new thing the closing shows; the slate itself is f7-end's drawing).
 
 
 def c8_room_over_lobby(key):
@@ -2311,20 +2589,23 @@ def c8_room_over_lobby(key):
             + f'<path d="M40 220L120 150H560L620 220Z" fill="#6e5440"/><path d="M120 150H560" stroke="#8c6c50" stroke-width="3"/>')
 
 
-def c8_hatch_article(cx, cy, R=58):
-    """The forward hatch qualification article: a short ring section of HEARTH's end with the hatch, standing on a yoke."""
-    return (f'<path d="M{cx-R-10} {cy}V{cy+R+20}M{cx+R+10} {cy}V{cy+R+20}" stroke="#2f6aa3" stroke-width="8"/>'
-            f'<circle cx="{cx}" cy="{cy}" r="{R+8}" fill="{ALU3}"/>' + module_end(cx, cy, R)
-            + test_stand(cx, cy + R + 34, w=R * 2.8, h=16))
-
-
 def c8_scale(x, y, w=46):
     """A low platform scale pad with its cord."""
     return f'<rect x="{x-w/2}" y="{y}" width="{w}" height="8" rx="2" fill="#4b5157"/><rect x="{x-w/2+3}" y="{y-2}" width="{w-6}" height="4" fill="#6b7279"/>'
 
 
+def c8_readout(x, y, label, value, unit="", w=120):
+    """A small wall readout aboard: a cream label over a dark green display (f7s2's look, flat on the wall)."""
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="58" rx="6" fill="#3a3f48"/><rect x="{x+6}" y="{y+6}" width="{w-12}" height="14" rx="2" fill="#e9e6df"/>'
+            f'<text x="{x+w/2}" y="{y+16.5}" text-anchor="middle" {FONT} font-size="7.4" fill="#2b2f36">{label}</text>'
+            f'<rect x="{x+6}" y="{y+24}" width="{w-12}" height="28" rx="3" fill="#1c2a22"/>'
+            f'<text x="{x+w-14}" y="{y+45}" text-anchor="end" {MONO} font-size="18" fill="#7fe0a0">{value}</text>'
+            + (f'<text x="{x+12}" y="{y+45}" {FONT} font-size="7" fill="#7fe0a0">{unit}</text>' if unit else ''))
+
+
 # Lesson: Colleen's blue and white airplane in a hangar at the Erie airport, drained and rolled onto three platform scales, one under
-# each wheel, cords running to the gray readout box on a cart, and the clipboard with the old paper empty weight. The readout blinks.
+# each wheel, cords running to the gray readout box on a cart, and the clipboard with the old paper empty weight. Unchanged from the
+# first drawing: her notebook still has the same slip stapled in. The readout blinks.
 A["f8-lesson"] = svg("f8-lesson", highbay("f8-lesson", floor_y=168, door=(380, 240))
                      + f'<path d="M0 204H640" stroke="#e0b25c" stroke-width="2" opacity=".5"/>'
                      + c8_scale(262, 179, 40) + c8_scale(250, 182) + c8_scale(160, 182, 32)
@@ -2334,18 +2615,39 @@ A["f8-lesson"] = svg("f8-lesson", highbay("f8-lesson", floor_y=168, door=(380, 2
                      + f'<rect x="470" y="142" width="60" height="32" rx="3" fill="#8a939b"/><rect x="476" y="148" width="48" height="16" fill="#1c2a22"/><text class="blink" x="520" y="161" text-anchor="end" {MONO} font-size="11" fill="#7fe0a0">1494</text>'
                      + clipboard(560, 150, 40, 52, rot=8, lines=5))
 
-# s1 Monday's pumpdown: the pressure test cell. The forward hatch qualification article on Tiago's blue stand, the round door of the
-# vacuum chamber open behind it, the valve panel with its lockout tags, and the seal fixture beside the stand under a red tag. Tags sway.
-A["f8s1"] = svg("f8s1", test_cell("f8s1") + f'<circle cx="520" cy="96" r="70" fill="#7d868f"/><circle cx="520" cy="96" r="60" fill="#2a3036"/><circle cx="520" cy="96" r="44" fill="#1e2328"/>'
-                + "".join(f'<circle cx="{520+65*math.cos(math.radians(a)):.1f}" cy="{96+65*math.sin(math.radians(a)):.1f}" r="2.4" fill="#5b636b"/>' for a in range(0, 360, 20))
-                + f'<path d="M454 96h-14" stroke="#7d868f" stroke-width="10"/>'
-                + c8_hatch_article(300, 86, 52)
-                + valve_panel(40, 50, 110, 76) + lockout_tags(52, 132, 6, 16)
-                + f'<rect x="392" y="146" width="44" height="24" rx="3" fill="#9aa3ab"/><circle cx="414" cy="146" r="14" fill="#1d2024"/><circle cx="414" cy="146" r="9" fill="#9aa3ab"/>'
-                + f'<g class="sway" style="--o:436px 150px"><path d="M436 150l10 8" stroke="#6b6f75" stroke-width="1.5"/><rect x="440" y="156" width="12" height="20" rx="2" fill="{RED}"/></g>')
+# s1 The night side: 0300, in the sun. HEARTH's power page on Nadia's tablet, the line she wrote at its top three years ago, BUS
+# MARGIN, NIGHT, at minus 1.1 kW, and under it the battery through the night: 62 percent going into the dark at 0214, 56 coming out
+# at 0250, climbing again now, the Keel's floor dashed at 40 and the next dark at 0346 marked ahead. On the wall beside it quarter
+# three's water line readout at 5.0. The light on the rail; the newest point blinks.
+def c8_bx(hh, mm):
+    return 40 + ((hh - 2) * 60 + mm) * 2.7
 
-# s2 The package: Amara's laptop on the HEARTH room table with the review package index, two rows marked open in red (aft loads,
-# seal lot), the contract schedule printed beside it with Thursday circled, and Wes's reading glasses on the stack. The cursor blinks.
+
+def c8_by(v):
+    return 150 - (v - 35) * 3.0
+
+
+c8_pts = ((2, 0, 62), (2, 14, 62), (2, 26, 60), (2, 38, 58), (2, 50, 56), (3, 0, 57))
+c8_power = (f'<rect width="392" height="160" fill="#f6f8fa"/>' + c6_head(392, "HEARTH  ·  POWER")
+            + f'<text x="10" y="34" {FONT} font-size="8" fill="#2b2f36">BUS MARGIN, NIGHT</text><text x="382" y="35" text-anchor="end" {MONO} font-size="12" fill="{RED}">-1.1 kW</text>'
+            + f'<path d="M10 40H382" stroke="#e1e5e8"/><text x="10" y="52" {FONT} font-size="6.8" fill="#5b636b">KEEL BATTERY  %</text>'
+            + f'<rect x="{c8_bx(2, 14):.1f}" y="56" width="{c8_bx(2, 50)-c8_bx(2, 14):.1f}" height="94" fill="#2b2f36" opacity=".1"/>'
+            + f'<rect x="{c8_bx(3, 46):.1f}" y="56" width="{c8_bx(4, 0)-c8_bx(3, 46)+10:.1f}" height="94" fill="none" stroke="#9aa3ab" stroke-dasharray="3 3"/>'
+            + f'<text x="{(c8_bx(2, 14)+c8_bx(2, 50))/2:.1f}" y="146" text-anchor="middle" {FONT} font-size="6.4" fill="#5b636b">DARK</text>'
+            + f'<text x="{c8_bx(3, 46)+4:.1f}" y="66" {FONT} font-size="6.4" fill="#5b636b">NEXT DARK 0346</text>'
+            + "".join(f'<path d="M40 {c8_by(v):.1f}H382" stroke="#eef0f2"/><text x="34" y="{c8_by(v)+3:.1f}" text-anchor="end" {FONT} font-size="6.6" fill="#5b636b">{v}</text>' for v in (40, 50, 60))
+            + f'<path d="M40 {c8_by(40):.1f}H382" stroke="{RED}" stroke-width="1.8" stroke-dasharray="6 4"/><text x="380" y="{c8_by(40)-4:.1f}" text-anchor="end" {FONT} font-size="6.8" fill="{RED}">KEEL FLOOR 40</text>'
+            + f'<path d="M{c8_bx(2, 0):.1f} {c8_by(62):.1f}' + "".join(f'L{c8_bx(h, m):.1f} {c8_by(v):.1f}' for h, m, v in c8_pts) + f'" stroke="{NAVY}" stroke-width="2.4" fill="none"/>'
+            + "".join(f'<text x="{c8_bx(h, m):.1f}" y="{c8_by(v)-7:.1f}" text-anchor="middle" {FONT} font-size="7.6" fill="#2b2f36">{v}</text>' for h, m, v in ((2, 14, 62), (2, 50, 56)))
+            + f'<circle class="blink" cx="{c8_bx(3, 0):.1f}" cy="{c8_by(57):.1f}" r="4" fill="{NAVY}"/>'
+            + "".join(f'<text x="{c8_bx(h, m):.1f}" y="157" text-anchor="middle" {FONT} font-size="6.6" fill="#5b636b">{h:02d}{m:02d}</text>' for h, m in ((2, 0), (2, 14), (2, 50), (3, 0), (3, 46))))
+A["f8s1"] = svg("f8s1", c1_wall("f8s1", red=False) + c3_galley() + c4_light()
+                + c3_tablet(14, 8, 392, 160, c8_power, rot=-1)
+                + c8_readout(470, 40, "QTR 3 WALL  ·  WATER LINE", "5.0", "°C", w=140)
+                + f'<path d="M540 98V120" stroke="#5b636b" stroke-width="2"/>' + c7_placard(492, 124, "QTR 3", w=96))
+
+# s2 The package (flashback, unchanged): Amara's laptop on the HEARTH room table with the review package index, two rows marked open in
+# red (aft loads, seal lot), the contract schedule printed beside it with Thursday circled, and Wes's reading glasses on the stack.
 pkg = (f'<rect width="100" height="64" fill="#fff"/><rect width="100" height="9" fill="{NAVY}"/><text x="4" y="7" {FONT} font-size="5" fill="#fff">PDR PACKAGE</text>'
        + "".join(f'<rect x="6" y="{13+i*7}" width="5" height="5" fill="{GRN if i not in (3, 5) else RED}"/><rect x="14" y="{14+i*7}" width="{50+(i*13)%30}" height="3" fill="#b9c0c6"/>' for i in range(7)))
 A["f8s2"] = svg("f8s2", office_wall("#dfe3e2", 140) + whiteboard(60, 16, 220, 110, f'<text x="78" y="44" {HAND} font-size="14" fill="{RED}">PDR THU</text><text x="78" y="70" {HAND} font-size="10" fill="{NAVY}">aft loads?</text><text x="78" y="88" {HAND} font-size="10" fill="{NAVY}">seal lot - HOLD</text>')
@@ -2355,108 +2657,197 @@ A["f8s2"] = svg("f8s2", office_wall("#dfe3e2", 140) + whiteboard(60, 16, 220, 11
                 + f'<g transform="translate(150 182)"><circle cx="-12" cy="0" r="9" fill="none" stroke="#3a3f46" stroke-width="2.5"/><circle cx="12" cy="0" r="9" fill="none" stroke="#3a3f46" stroke-width="2.5"/><path d="M-3 0h6M-21 -2l-12 -6M21 -2l12 -6" stroke="#3a3f46" stroke-width="2.5"/></g>'
                 + mug(600, 196, "#c0473b", .9))
 
-# s3 Fifty two rows: Jun's two screens. On the left the model's long table of technical measures, fifty two rows of predictions; on
-# the right the one slide he has to build, four empty measure tiles waiting to be filled. Rows highlight one at a time.
-rows = "".join(f'<rect x="4" y="{6+i*4.2:.1f}" width="{40+(i*17)%40}" height="2.4" fill="#b9c0c6"/><rect x="104" y="{6+i*4.2:.1f}" width="20" height="2.4" fill="#d0d6db"/>' for i in range(20))
-tiles = "".join(f'<rect x="{8+(i%2)*68}" y="{16+(i//2)*40}" width="60" height="34" rx="3" fill="#f2f5f8" stroke="#9aa4ad" stroke-dasharray="3 2"/>' for i in range(4))
-A["f8s3"] = svg("f8s3", office_wall("#e3e1da", 170) + monitor(110, 24, 200, 130, f'<rect width="192" height="122" fill="#fbfcfd"/>{rows}<rect class="shine" x="2" y="38" width="188" height="6" fill="{AMB}" opacity=".35"/>')
-                + monitor(330, 24, 200, 130, f'<rect width="192" height="122" fill="#fff"/><rect width="192" height="12" fill="{NAVY}"/><text x="6" y="9" {FONT} font-size="7" fill="#fff">TECHNICAL MEASURES</text>{tiles}')
-                + table(0, 170, 640, legs=False) + f'<rect x="270" y="180" width="110" height="12" rx="3" fill="#3a3f46"/>' + mug(80, 178, "#3f7fc8") + sticky(560, 120, ("mass", "power", "heat", "leak?"), rot=5, size=7, w=52, h=50))
-
-# s4 Thirty one items: PDR in the conference room over the lobby at five o'clock. The whiteboard full of numbered review items, 1
-# to 31 in three columns, the table with binders, name cards and water bottles, the long light of a May evening on the window wall.
+# s3 Thirty one items (flashback, the earlier f8s4 drawing): PDR in the conference room over the lobby at five o'clock. The whiteboard
+# full of numbered review items, 1 to 31 in three columns, the table with binders, name cards and water bottles, the long light of a
+# May evening on the window wall.
 items = "".join(f'<text x="{92+(i//11)*92}" y="{40+(i%11)*10}" {HAND} font-size="7" fill="{NAVY}">{i+1}.</text><path d="M{106+(i//11)*92} {38+(i%11)*10}h{40+(i*23)%34}" stroke="{NAVY}" stroke-width="1.3"/>' for i in range(31))
-A["f8s4"] = svg("f8s4", c8_room_over_lobby("f8s4") + whiteboard(76, 20, 300, 130, items)
+A["f8s3"] = svg("f8s3", c8_room_over_lobby("f8s3") + whiteboard(76, 20, 300, 130, items)
                 + binder(160, 162, 60, 16, "#2d4f7a") + binder(420, 166, 60, 14, "#c0473b")
                 + "".join(f'<path d="M{x} 182l10 -8h30l-6 8z" fill="#f3f1ec"/>' for x in (230, 340))
                 + "".join(f'<rect x="{x}" y="{y}" width="8" height="18" rx="3" fill="#bfe0ef" opacity=".85"/>' for x, y in ((300, 160), (500, 178), (130, 190)))
                 + f'<path d="M600 18L620 18L620 118L540 118Z" fill="#f0d79a" opacity=".35"/>')
 
-# s7 What the order asked: Ines's findings on the HEARTH room screen, one cause at each end of the order: on the left a molding
-# press and its post-cure oven with a timer, on the right FRO's purchase order with an empty line where aging should have been.
-oven = (f'<rect x="12" y="26" width="70" height="66" rx="3" fill="#9aa3ab"/><rect x="20" y="34" width="54" height="40" fill="#3a4148"/><rect x="26" y="40" width="42" height="28" fill="#c87a3a" opacity=".6"/>'
-        f'<circle cx="34" cy="82" r="5" fill="#5b636b"/><rect x="48" y="78" width="26" height="9" fill="#1c2a22"/><text x="72" y="85" text-anchor="end" {MONO} font-size="7" fill="#7fe0a0">2:10</text>')
-po = (f'<rect x="200" y="22" width="76" height="78" fill="#fbfaf6" stroke="#cfd5da"/><text x="206" y="34" {FONT} font-size="6.5" fill="{NAVY}">PURCHASE ORDER</text>'
-      + "".join(f'<rect x="206" y="{42+i*10}" width="{44+(i*11)%20}" height="3" fill="#b9c0c6"/>' for i in range(3))
-      + f'<rect x="205" y="72" width="66" height="10" fill="none" stroke="{RED}" stroke-dasharray="3 2"/><text x="208" y="94" {FONT} font-size="6" fill="{GRN}">C of C: PASS</text>')
-A["f8s7"] = svg("f8s7", office_wall("#dcd8cf") + f'<rect x="150" y="16" width="340" height="138" rx="4" fill="#23272d"/><g transform="translate(170 26)"><rect width="300" height="118" fill="#fbfcfd"/>'
-                + f'<rect width="300" height="13" fill="{NAVY}"/><text x="6" y="10" {FONT} font-size="7.5" fill="#fff">QUALITY AUDIT: HATCH SEAL LOT</text>{oven}{po}'
-                + f'<path d="M96 60H186" stroke="#5b636b" stroke-width="2" stroke-dasharray="5 4"/><path d="M186 60l-7 -4v8z" fill="#5b636b"/><text x="141" y="54" text-anchor="middle" {FONT} font-size="6.5" fill="#5b636b">ORDER</text>'
-                + f'<text x="47" y="110" text-anchor="middle" {FONT} font-size="7" fill="{RED}">CAUSE 1</text><text x="238" y="110" text-anchor="middle" {FONT} font-size="7" fill="{RED}">CAUSE 2</text></g>'
+# s4 Fifty two rows: 0800, today's page of the commissioning plan as Jun put it up on FRO's loop. Halfway down, the line in Nadia's
+# hand copied from the day five record, FAR QUARTER SMOKE TEST, AT THE PILLOW, and beside it Jun's one typed word, BOARD'S. Under the
+# plan the stand alone data, fifty two rows in four columns of small type, cabin noise, the hygiene station's flow and night power
+# among them, none picked out. The light on the rail.
+c8_named = {2: ("CABIN NOISE", "48 dBA"), 17: ("HYGIENE FLOW", "OK"), 33: ("NIGHT POWER", "-1.1 kW")}
+c8_rows = ""
+for i in range(52):
+    cx, cy = 8 + (i // 13) * 146, 72 + (i % 13) * 6.6
+    if i in c8_named:
+        a, b = c8_named[i]
+        c8_rows += f'<text x="{cx}" y="{cy+4:.1f}" {FONT} font-size="5" fill="#2b2f36">{a}</text><text x="{cx+136}" y="{cy+4:.1f}" text-anchor="end" {FONT} font-size="5" fill="#2b2f36">{b}</text>'
+    else:
+        c8_rows += f'<rect x="{cx}" y="{cy:.1f}" width="{34+(i*17)%44}" height="3" fill="#c9d0d6"/><rect x="{cx+118}" y="{cy:.1f}" width="18" height="3" fill="#dde2e6"/>'
+c8_plan = (f'<rect width="590" height="160" fill="#f6f8fa"/>' + c6_head(590, "FRO LOOP  ·  JUN  ·  FD8 PLAN")
+           + f'<text x="10" y="34" {FONT} font-size="7.4" fill="#5b636b">TODAY</text>'
+           + f'<path d="M8 38H582" stroke="#e1e5e8"/><text x="10" y="50" {HAND} font-size="10.5" fill="{NAVY}">Far quarter smoke test, at the pillow</text>'
+           + f'<text x="582" y="50" text-anchor="end" {FONT} font-size="9" fill="#2b2f36">BOARD\'S</text><path d="M8 56H582" stroke="#e1e5e8"/>'
+           + f'<text x="10" y="67" {FONT} font-size="7.4" fill="#5b636b">STAND ALONE DATA  ·  52 ROWS</text>' + c8_rows)
+A["f8s4"] = svg("f8s4", c1_wall("f8s4", red=False) + c3_galley() + c4_light()
+                + c3_tablet(8, 6, 590, 160, c8_plan, rot=-1))
+
+# s5 Two jumpers: 0930, three's wall at three degrees with its heater back on. HEARTH's load center behind the galley wall (f6s10's),
+# the night's sheds tagged yellow, and quarter three's one breaker still on with its tag spelled out: the cabin heater, the line heater
+# and the valve heater, all on one zone. Beside it the wall readout at 3.0, and Wes on the loop from the high bay as an initials tile.
+c8_brk = (("HTR QTR 1", False), ("HTR QTR 2", False), ("HTR QTR 3 ZONE", True), ("GALLEY HTR", False), ("CABIN LTS B", False),
+          ("AIR RACK", True), ("FANS", True), ("C&amp;W", True), ("AVIONICS", True), ("HYGIENE", True))
+A["f8s5"] = svg("f8s5", c1_wall("f8s5", red=False)
+                + f'<rect x="26" y="26" width="270" height="182" rx="8" fill="#4a515e"/><rect x="34" y="34" width="254" height="20" rx="3" fill="#e9e6df"/>'
+                + f'<text x="161" y="48" text-anchor="middle" {FONT} font-size="9.4" fill="#2b2f36">LOAD CENTER  ·  GALLEY WALL</text>'
+                + "".join(c6_breaker(38 + (i // 5) * 126, 62 + (i % 5) * 28, l, on) for i, (l, on) in enumerate(c8_brk))
+                + f'<path d="M156 129Q250 150 320 132" stroke="#9aa4ad" stroke-width="1" fill="none"/>'
+                + f'<g transform="rotate(-3 392 134)"><rect x="318" y="112" width="148" height="40" rx="3" fill="#f2efe4" stroke="#c9c2b2"/>'
+                f'<text x="326" y="125" {FONT} font-size="6.8" fill="{NAVY}">QTR 3 ZONE</text><text x="326" y="136" {FONT} font-size="6" fill="#2b2f36">CABIN HTR · LINE HTR · VALVE HTR</text>'
+                f'<text x="326" y="147" {FONT} font-size="6" fill="#5b636b">ONE BREAKER</text></g>'
+                + c8_readout(318, 36, "QTR 3 WALL  ·  WATER LINE", "3.0", "°C", w=140)
+                + c3_tablet(486, 40, 118, 104, c5_tile(0, 0, 118, 104, "WH", "W. HARLAND", "FRO, HIGH BAY", "#7a6a5a"), rot=3)
+                + c1_beam(640, 0, 160, 120, 150, ".06", pool=False))
+
+# s6 The shed list: noon, the change board on FRO's loop. The bottom of the galley board, its top rows above the picture, with Tess's
+# hand list from 0221 in marker: the heaters, warmest quarter first, then the galley, three last, and RACK STAYS ON underlined; the
+# marker swings on its tether. On the right Nadia's tablet with the board on the loop, four initials tiles and the rest in a count.
+c8_ccb = (f'<rect width="230" height="140" fill="#1f2a36"/>' + c6_head(230, "FRO LOOP  ·  CHANGE BOARD")
+          + c5_tile(4, 24, 108, 54, "AO", "A. OSEI", "CHAIR", "#8f7a5a") + c5_tile(118, 24, 108, 54, "JT", "J. TAKEDA", "SUPPORT ROOM", "#5a7a8a")
+          + c5_tile(4, 82, 108, 54, "HC", "H. CHO-RAMIREZ", "HALO CREW OFFICE", "#6b8fb0") + c5_tile(118, 82, 108, 54, "PR", "P. RUZICKA", "TAMARACK", "#7a8f6a"))
+A["f8s6"] = svg("f8s6", c1_wall("f8s6", red=False) + c3_galley() + c4_light()
+                + c5_board(40, -60, 300, 214, ("", "", "SHED  0221", "HTR 2", "HTR 1", "GALLEY", "HTR 3 LAST", ("RACK STAYS ON", RED)), 13, 22)
+                + f'<path d="M54 126H196" stroke="{RED}" stroke-width="2"/>'
+                + c3_tablet(370, 14, 230, 140, c8_ccb, rot=2))
+
+# s8 What the order asked (flashback, the earlier f8s7 drawing with the third finding added): Ines's findings on the HEARTH room screen.
+# Two causes for the seal, one at each end of the order: on the left the post-cure oven with its timer, in the middle FRO's purchase
+# order with an empty line where aging should have been; and on the right her third finding, a stack of test sheets under one witness
+# block that says by review of data.
+oven = (f'<rect x="12" y="26" width="64" height="62" rx="3" fill="#9aa3ab"/><rect x="19" y="33" width="50" height="38" fill="#3a4148"/><rect x="25" y="39" width="38" height="26" fill="#c87a3a" opacity=".6"/>'
+        f'<circle cx="30" cy="79" r="5" fill="#5b636b"/><rect x="44" y="75" width="26" height="9" fill="#1c2a22"/><text x="68" y="82" text-anchor="end" {MONO} font-size="7" fill="#7fe0a0">2:10</text>')
+po = (f'<rect x="116" y="22" width="72" height="72" fill="#fbfaf6" stroke="#cfd5da"/><text x="121" y="34" {FONT} font-size="6.2" fill="{NAVY}">PURCHASE ORDER</text>'
+      + "".join(f'<rect x="121" y="{42+i*9}" width="{42+(i*11)%18}" height="3" fill="#b9c0c6"/>' for i in range(3))
+      + f'<rect x="120" y="68" width="64" height="9" fill="none" stroke="{RED}" stroke-dasharray="3 2"/><text x="122" y="89" {FONT} font-size="5.8" fill="{GRN}">C of C: PASS</text>')
+stack = ("".join(f'<rect x="{220+k*3}" y="{30+k*3}" width="62" height="54" fill="#fbfaf6" stroke="#cfd5da"/>' for k in range(4))
+         + "".join(f'<rect x="234" y="{46+i*7}" width="{30+(i*9)%14}" height="2.6" fill="#b9c0c6"/>' for i in range(3))
+         + f'<rect x="232" y="68" width="46" height="14" fill="none" stroke="#5b636b"/><text x="234" y="74" {FONT} font-size="3.8" fill="#5b636b">WITNESS</text>'
+         f'<text x="234" y="80" {FONT} font-size="3.8" fill="{RED}">BY REVIEW OF DATA</text>')
+A["f8s8"] = svg("f8s8", office_wall("#dcd8cf") + f'<rect x="150" y="16" width="340" height="138" rx="4" fill="#23272d"/><g transform="translate(170 26)"><rect width="300" height="118" fill="#fbfcfd"/>'
+                + f'<rect width="300" height="13" fill="{NAVY}"/><text x="6" y="10" {FONT} font-size="7.5" fill="#fff">QUALITY AUDIT: HATCH SEAL LOT</text>{oven}{po}{stack}'
+                + f'<path d="M82 58H110" stroke="#5b636b" stroke-width="2" stroke-dasharray="5 4"/><path d="M110 58l-7 -4v8z" fill="#5b636b"/><text x="96" y="52" text-anchor="middle" {FONT} font-size="5.6" fill="#5b636b">ORDER</text>'
+                + f'<path d="M204 24V100" stroke="#d9dee2" stroke-width="1.5"/>'
+                + f'<text x="44" y="110" text-anchor="middle" {FONT} font-size="6.6" fill="{RED}">FINDING 1</text><text x="152" y="110" text-anchor="middle" {FONT} font-size="6.6" fill="{RED}">FINDING 2</text>'
+                + f'<text x="256" y="110" text-anchor="middle" {FONT} font-size="6.6" fill="{RED}">FINDING 3</text></g>'
                 + f'<path d="M20 220L70 168H570L620 220Z" fill="#8a6a4c"/><path d="M70 168H570" stroke="#a5835f" stroke-width="3"/>'
                 + clipboard(120, 170, 40, 46, rot=-10, lines=4) + mug(500, 200, TEAL, .9))
 
-# s8 Forty kilograms: the stand-in rack in the high bay, a steel frame being stacked with ballast plates to the ICD number, Tamarack's
-# real connectors bolted to its back, Tiago's clipboard with the ICD page on the frame, and a phone on the bench lit with a call.
+# s9 Measured, calculated, estimated: 1500, in the sun. Jun's propellant line on Nadia's tablet, plotted from launch: the planned line
+# stepping down at each burn to 45 kilograms at release, the real line a little under it since berthing, and since 0640 the roll's bend,
+# four kilograms a day. Today's point at 32 blinks over Halo's floor of 30, dashed, and tomorrow's is dotted under it.
+def c8_px(d):
+    return 60 + d * 6.2
+
+
+def c8_py(v):
+    return 146 - (v - 20) * 2.5
+
+
+c8_plan_pts = ((0, 66), (8, 66), (8, 60), (40, 60), (40, 54), (62, 54), (62, 50), (75, 50), (75, 45), (80, 45))
+c8_real = ((0, 64), (8, 63), (8, 57), (40, 56), (40, 50), (62, 49), (62, 45), (70, 44), (75, 40), (76, 38), (77, 36), (78, 34), (79, 32))
+c8_prop = (f'<rect width="590" height="160" fill="#f6f8fa"/>' + c6_head(590, "FRO LOOP  ·  JUN  ·  KEEL PROPELLANT LEFT AFTER SEPARATION + 90 DAYS")
+           + f'<text x="10" y="32" {FONT} font-size="6.6" fill="#5b636b">kg</text>'
+           + "".join(f'<path d="M60 {c8_py(v):.1f}H582" stroke="#e8ebee"/><text x="52" y="{c8_py(v)+3:.1f}" text-anchor="end" {FONT} font-size="7" fill="#5b636b">{v}</text>' for v in (20, 30, 40, 50, 60, 70))
+           + f'<path d="M60 {c8_py(30):.1f}H582" stroke="{RED}" stroke-width="2" stroke-dasharray="8 5"/><text x="{c8_px(60):.1f}" y="{c8_py(30)+12:.1f}" text-anchor="end" {FONT} font-size="7.4" fill="{RED}">HALO FLOOR 30</text>'
+           + f'<path d="M{c8_px(0):.1f} {c8_py(66):.1f}' + "".join(f'L{c8_px(d):.1f} {c8_py(v):.1f}' for d, v in c8_plan_pts) + f'" stroke="#9aa3ab" stroke-width="2" stroke-dasharray="5 3" fill="none"/>'
+           + f'<text x="{c8_px(80):.1f}" y="{c8_py(45)-6:.1f}" text-anchor="end" {FONT} font-size="7" fill="#5b636b">PLAN 45</text>'
+           + f'<path d="M{c8_px(0):.1f} {c8_py(64):.1f}' + "".join(f'L{c8_px(d):.1f} {c8_py(v):.1f}' for d, v in c8_real) + f'" stroke="{NAVY}" stroke-width="2.4" fill="none"/>'
+           + f'<path d="M{c8_px(79):.1f} {c8_py(32):.1f}L{c8_px(80):.1f} {c8_py(28):.1f}" stroke="{NAVY}" stroke-width="1.6" stroke-dasharray="2 3" fill="none"/><circle cx="{c8_px(80):.1f}" cy="{c8_py(28):.1f}" r="2.6" fill="none" stroke="{NAVY}" stroke-width="1.4"/>'
+           + f'<circle class="blink" cx="{c8_px(79):.1f}" cy="{c8_py(32):.1f}" r="4.6" fill="{RED}"/><text x="{c8_px(79)+8:.1f}" y="{c8_py(32)-6:.1f}" {FONT} font-size="10" fill="{RED}">32</text>'
+           + f'<text x="{c8_px(75)-4:.1f}" y="{c8_py(37):.1f}" text-anchor="end" {FONT} font-size="6.4" fill="#5b636b">ROLL 0640, 4 kg/DAY</text>'
+           + "".join(f'<text x="{c8_px(d):.1f}" y="156" text-anchor="middle" {FONT} font-size="6.6" fill="#5b636b">{t}</text>' for d, t in ((0, "LAUNCH"), (8, "BERTH"), (68, "FD 1"), (75, "FD 8"), (80, "RELEASE"))))
+A["f8s9"] = svg("f8s9", c1_wall("f8s9", red=False) + c3_galley() + c4_light()
+                + c3_tablet(8, 6, 590, 160, c8_prop, rot=-1))
+
+# s10 Forty kilograms (flashback, the earlier f8s8 drawing): the stand-in rack in the high bay, a steel frame being stacked with ballast
+# plates to the ICD number, Tamarack's real connectors bolted to its back, Tiago's clipboard with the ICD page on the frame, and a
+# phone on the bench lit with Pavel's call.
 plates = "".join(f'<rect x="248" y="{148-i*9}" width="84" height="7" fill="#5b636b"/><rect x="250" y="{148-i*9}" width="80" height="2" fill="#7d868f"/>' for i in range(6))
-A["f8s8"] = svg("f8s8", highbay("f8s8", floor_y=176) + f'<rect x="236" y="70" width="108" height="100" fill="none" stroke="#2f6aa3" stroke-width="7"/><path d="M236 120H344" stroke="#2f6aa3" stroke-width="5"/>'
-                + plates + f'<rect x="344" y="80" width="10" height="34" fill="#8d969f"/><circle cx="349" cy="88" r="3.5" fill="#e2a531"/><circle cx="349" cy="104" r="3.5" fill="#3f7fc8"/>'
-                + f'<rect x="230" y="168" width="120" height="8" fill="#24527e"/><circle cx="244" cy="180" r="5" fill="#2a2d33"/><circle cx="336" cy="180" r="5" fill="#2a2d33"/>'
-                + clipboard(256, 76, 40, 40, rot=0, lines=3, inner=f'<text x="276" y="110" text-anchor="middle" {FONT} font-size="8" fill="{NAVY}">560</text>')
-                + table(420, 140, 180, h=36) + phone(500, 113, .9, f'<rect width="26" height="50" fill="#20262e"/><text x="13" y="20" text-anchor="middle" {FONT} font-size="5" fill="#fff">PAVEL</text><text x="13" y="32" text-anchor="middle" {FONT} font-size="6" fill="#9fb">600 kg</text>', rot=0)
-                + tool_cart(80, 126, "#c0473b") + paper_cup(560, 140, .7))
+A["f8s10"] = svg("f8s10", highbay("f8s10", floor_y=176) + f'<rect x="236" y="70" width="108" height="100" fill="none" stroke="#2f6aa3" stroke-width="7"/><path d="M236 120H344" stroke="#2f6aa3" stroke-width="5"/>'
+                 + plates + f'<rect x="344" y="80" width="10" height="34" fill="#8d969f"/><circle cx="349" cy="88" r="3.5" fill="#e2a531"/><circle cx="349" cy="104" r="3.5" fill="#3f7fc8"/>'
+                 + f'<rect x="230" y="168" width="120" height="8" fill="#24527e"/><circle cx="244" cy="180" r="5" fill="#2a2d33"/><circle cx="336" cy="180" r="5" fill="#2a2d33"/>'
+                 + clipboard(256, 76, 40, 40, rot=0, lines=3, inner=f'<text x="276" y="110" text-anchor="middle" {FONT} font-size="8" fill="{NAVY}">560</text>')
+                 + table(420, 140, 180, h=36) + phone(500, 113, .9, f'<rect width="26" height="50" fill="#20262e"/><text x="13" y="20" text-anchor="middle" {FONT} font-size="5" fill="#fff">PAVEL</text><text x="13" y="32" text-anchor="middle" {FONT} font-size="6" fill="#9fb">600 kg</text>', rot=0)
+                 + tool_cart(80, 126, "#c0473b") + paper_cup(560, 140, .7))
 
-# s9 Measured, calculated, estimated: Jun's mass roll-up printed on Nadia's desk, three rows with their maturity and growth, and beside
-# it Halo's stowage list, a scanned printout with a coffee ring on one corner.
-roll = (f'<text x="98" y="44" {FONT} font-size="8" fill="{NAVY}">MASS ROLL-UP, CDR</text>'
-        + "".join(f'<text x="98" y="{66+i*20}" {FONT} font-size="7.5" fill="#3a3f46">{lab}</text><rect x="176" y="{59+i*20}" width="{bw}" height="8" fill="{c}"/><text x="{180+bw}" y="{66+i*20}" {FONT} font-size="7" fill="#5b636b">+{g}%</text>'
-                  for i, (lab, bw, c, g) in enumerate((("Measured", 34, "#5fa37a", 2), ("Calculated", 96, "#3f7fc8", 6), ("Estimated", 22, "#e0b25c", 15))))
-        + f'<path d="M98 126H270" stroke="#9aa4ad" stroke-width="1.5"/><text x="98" y="140" {FONT} font-size="7" fill="#3a3f46">Allocation 15,000 kg</text>')
-A["f8s9"] = svg("f8s9", f'<rect width="{W}" height="{H}" fill="#b9a383"/>' + "".join(f'<path d="M0 {y}H640" stroke="#a8916f" stroke-width="1.5"/>' for y in range(14, 220, 22))
-                + paper(86, 22, 220, 180, rot=-2, lines=0, inner=roll)
-                + paper(350, 30, 170, 170, rot=4, lines=11, col="#f1efe8", ink="#a9aeb3", inner=f'<text x="362" y="44" {FONT} font-size="7" fill="#5b636b">CREW STOWAGE LIST</text><circle cx="492" cy="176" r="18" fill="none" stroke="#a07848" stroke-width="3" opacity=".55"/>')
-                + mug(570, 200, "#3f7fc8") + f'<path d="M40 190L90 160" stroke="#2b2f36" stroke-width="4" stroke-linecap="round"/>')
-
-# s10 Wes's pocket: Jun's laptop open on the CDR mass slide. One bar, the margin, with the growth allowance drawn as its own segment
-# on top and the five percent floor as a dashed line, Jun's name small in the corner. The floor line glows.
-slide = (f'<rect width="100" height="64" fill="#fff"/><text x="5" y="9" {FONT} font-size="5.5" fill="{NAVY}">MASS MARGIN AT CDR</text>'
-         f'<rect x="30" y="46" width="22" height="10" fill="#3f7fc8"/><rect x="30" y="22" width="22" height="24" fill="#e0b25c"/>'
-         f'<path class="glow" d="M20 40H80" stroke="{RED}" stroke-width="1" stroke-dasharray="3 2"/><text x="56" y="38" {FONT} font-size="4" fill="{RED}">5% floor</text>'
-         f'<text x="56" y="30" {FONT} font-size="4" fill="#8a6a2a">growth</text><text x="56" y="54" {FONT} font-size="4" fill="#2d5a9a">margin</text><text x="95" y="61" text-anchor="end" {FONT} font-size="3.6" fill="#9aa4ad">J. Takeda</text>')
-A["f8s10"] = svg("f8s10", office_wall("#e6e2d8", 168) + window_view("f8s10", 450, 22, 150, 90, ground="#8fa070")
-                 + table(0, 168, 640, legs=False) + laptop(300, 172, 1.45, slide) + mug(110, 176, TEAL)
-                 + sticky(470, 128, ("growth is", "his pocket"), rot=5, size=7, w=60, h=34))
-
-# s11 What it's built with: the ground support gear left out of the CDR package, together on the high bay floor: the yellow lifting
-# fixture hanging from the crane hook, the blue transport cradle, and a round leak test fixture on its cart.
-A["f8s11"] = svg("f8s11", highbay("f8s11", floor_y=168) + f'<path d="M0 34H640" stroke="#5f6a72" stroke-width="6"/><rect x="132" y="30" width="40" height="14" fill="#e0a83c"/>'
-                 + f'<path d="M152 44V70" stroke="#3a3f46" stroke-width="2.5"/><path d="M146 70q6 10 12 0" stroke="#3a3f46" stroke-width="3" fill="none"/>'
-                 + f'<path d="M152 76L92 110M152 76L212 110" stroke="#3a3f46" stroke-width="2"/><rect x="70" y="108" width="164" height="12" fill="#e0b25c"/><rect x="70" y="108" width="164" height="3" fill="#f0c86a"/>'
-                 + "".join(f'<path d="M{x} 120v10" stroke="#3a3f46" stroke-width="2"/><circle cx="{x}" cy="132" r="3" fill="#3a3f46"/>' for x in (80, 224))
-                 + "".join(f'<path d="M{c-34} 140Q{c} 158 {c+34} 140L{c+30} 176H{c-30}Z" fill="#2f6aa3"/>' for c in (300, 410))
-                 + f'<rect x="262" y="172" width="186" height="8" fill="#24527e"/>' + "".join(f'<circle cx="{c}" cy="186" r="5" fill="#2a2d33"/>' for c in (272, 340, 372, 438))
-                 + f'<rect x="490" y="150" width="100" height="22" fill="#8a939b"/><circle cx="540" cy="124" r="32" fill="{ALU2}"/><circle cx="540" cy="124" r="24" fill="{ALU}"/><circle cx="540" cy="124" r="20" fill="none" stroke="#1d2024" stroke-width="3"/>'
-                 + f'<circle cx="500" cy="180" r="4.5" fill="#2a2d33"/><circle cx="580" cy="180" r="4.5" fill="#2a2d33"/>'
-                 + gauge(586, 104, 9, 20))
-
-# s12 Ten past six: CDR's second day in the room over the lobby, the wall clock at twenty to six, the mass chart up on the screen:
-# allocation line, the estimate with its growth on its own segment, the floor dashed, a hundred and ten kilograms between them.
+# s11 Ten past six (flashback, the earlier f8s12 drawing): CDR's second day in the room over the lobby, the wall clock at twenty to six,
+# the mass chart up on the screen: allocation line, the estimate with its growth on its own segment, the floor dashed, a hundred and
+# ten kilograms between them.
 mchart = (f'<rect width="230" height="110" fill="#fbfcfd"/><rect width="230" height="12" fill="{NAVY}"/><text x="6" y="9" {FONT} font-size="7" fill="#fff">HEARTH MASS, CDR</text>'
           f'<rect x="40" y="70" width="36" height="30" fill="#3f7fc8"/><rect x="40" y="44" width="36" height="26" fill="#e0b25c"/>'
           f'<path d="M24 54H210" stroke="{RED}" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M24 26H210" stroke="#3a3f46" stroke-width="1.5"/>'
           f'<text x="120" y="24" {FONT} font-size="6.5" fill="#3a3f46">allocation 15,000 kg</text><text x="120" y="52" {FONT} font-size="6.5" fill="{RED}">5% floor</text>'
           f'<text x="86" y="62" {FONT} font-size="7.5" fill="#3a3f46">margin 860 kg</text><text x="86" y="84" {FONT} font-size="6.5" fill="#5b636b">growth own line</text>')
-A["f8s12"] = svg("f8s12", c8_room_over_lobby("f8s12") + f'<rect x="96" y="16" width="250" height="128" rx="4" fill="#23272d"/><g transform="translate(106 24)">{mchart}</g>'
+A["f8s11"] = svg("f8s11", c8_room_over_lobby("f8s11") + f'<rect x="96" y="16" width="250" height="128" rx="4" fill="#23272d"/><g transform="translate(106 24)">{mchart}</g>'
                  + f'<circle cx="380" cy="40" r="20" fill="#f6f4ee" stroke="#3a3f46" stroke-width="3"/><path d="M380 40V26" stroke="#2b2b2b" stroke-width="2" transform="rotate(240 380 40)"/><path d="M380 40V30" stroke="#2b2b2b" stroke-width="2.5" transform="rotate(170 380 40)"/>'
                  + binder(200, 164, 70, 14, "#2d4f7a") + binder(380, 168, 64, 14, "#5fa37a")
                  + f'<path d="M300 186L340 178" stroke="#2b2f36" stroke-width="3" stroke-linecap="round"/>' + paper_cup(480, 196, .7) + paper_cup(150, 204, .7))
 
-# End, Nine oh six: the high bay after CDR, the forward hatch qualification article hanging from the crane on its sling, a load cell
-# between the hook and the sling with its readout at 906, a technician from behind holding the tag line. The readout blinks.
-A["f8-end"] = svg("f8-end", highbay("f8-end", floor_y=176, door=(470, 150)) + f'<path d="M0 34H640" stroke="#5f6a72" stroke-width="6"/><rect x="266" y="30" width="48" height="14" fill="#e0a83c"/>'
-                  + f'<path d="M290 44V58" stroke="#3a3f46" stroke-width="2.5"/><rect x="274" y="58" width="32" height="18" rx="3" fill="#8a939b"/><rect x="278" y="62" width="24" height="10" fill="#1c2a22"/>'
-                  + f'<text class="blink" x="300" y="70.5" text-anchor="end" {MONO} font-size="8" fill="#7fe0a0">906</text><path d="M290 76V84" stroke="#3a3f46" stroke-width="2.5"/><path d="M284 84q6 8 12 0" stroke="#3a3f46" stroke-width="3" fill="none"/>'
-                  + f'<path d="M290 88L262 110M290 88L318 110" stroke="#e0a83c" stroke-width="3"/>'
-                  + f'<g transform="translate(290 140)"><circle r="40" fill="{ALU3}"/>{module_end(0, 0, 36)}</g>'
-                  + f'<path d="M290 180Q340 188 380 168" stroke="#d9d2bf" stroke-width="1.6" fill="none"/>'
-                  + figure(392, 196, 58, top="#4a6a8a", legs="#2f3a46", hair="#6b6b6b")
-                  + test_stand(140, 192, 110, 18) + tool_cart(540, 140, "#c0473b"))
+# s12 Wes's pocket (flashback, the earlier f8-end drawing): the night after CDR in the high bay, the forward hatch qualification
+# article hanging from the crane on its sling, a load cell between the hook and the sling with its readout at 906, Gus from behind
+# holding the tag line. The readout blinks.
+A["f8s12"] = svg("f8s12", highbay("f8s12", floor_y=176, door=(470, 150)) + f'<path d="M0 34H640" stroke="#5f6a72" stroke-width="6"/><rect x="266" y="30" width="48" height="14" fill="#e0a83c"/>'
+                 + f'<path d="M290 44V58" stroke="#3a3f46" stroke-width="2.5"/><rect x="274" y="58" width="32" height="18" rx="3" fill="#8a939b"/><rect x="278" y="62" width="24" height="10" fill="#1c2a22"/>'
+                 + f'<text class="blink" x="300" y="70.5" text-anchor="end" {MONO} font-size="8" fill="#7fe0a0">906</text><path d="M290 76V84" stroke="#3a3f46" stroke-width="2.5"/><path d="M284 84q6 8 12 0" stroke="#3a3f46" stroke-width="3" fill="none"/>'
+                 + f'<path d="M290 88L262 110M290 88L318 110" stroke="#e0a83c" stroke-width="3"/>'
+                 + f'<g transform="translate(290 140)"><circle r="40" fill="{ALU3}"/>{module_end(0, 0, 36)}</g>'
+                 + f'<path d="M290 180Q340 188 380 168" stroke="#d9d2bf" stroke-width="1.6" fill="none"/>'
+                 + figure(392, 196, 58, top="#4a6a8a", legs="#2f3a46", hair="#6b6b6b")
+                 + test_stand(140, 192, 110, 18) + tool_cart(540, 140, "#c0473b"))
+
+# End, Somebody sleeps in it tonight: half past nine, quarter four released at 1900 and the galley dark on the shed list. The bunk in
+# the panel light, the detector head over the pillow inside OCSC's clear evidence bag with its seal, its light still green; beside it
+# Rosie's purple rocket on its velcro, one corner gone brown, and Tess's photo taped next to it, soft at the corners: two boys on a
+# dock and a very small fish held up in a bag of water. The carbon monoxide analyzer clipped to the curtain rail at the head of the
+# bunk reading 0, and Tess's bag clipped to the wall at all four corners. The green light blinks; the analyzer hangs a little.
+c8_rocket = (f'<g transform="translate(216 72) rotate(-5)"><rect x="-22" y="-30" width="44" height="58" fill="#fbfaf6"/><path d="M0 -22L8 -6V14H-8V-6Z" fill="#8a5bb5"/>'
+             f'<path d="M-8 6L-14 16H-8ZM8 6L14 16H8Z" fill="#8a5bb5"/>' + "".join(f'<circle cx="0" cy="{-8+k*6}" r="2" fill="#cfe4f2"/>' for k in range(3))
+             + f'<circle cx="0" cy="10" r="2.2" fill="#f6c84a"/><path d="M-4 18l4 6l4 -6" fill="#e8a33a"/>'
+             f'<path d="M22 28H6Q12 22 14 14Q18 8 22 6Z" fill="#8a6a3c" opacity=".55"/><path d="M22 28H12Q16 24 18 18L22 16Z" fill="#5a4026" opacity=".5"/>'
+             f'<rect x="-6" y="-34" width="12" height="6" fill="#55504a" opacity=".85"/></g>')
+c8_photo = (f'<g transform="rotate(4 274 70)"><rect x="252" y="52" width="44" height="34" rx="3" fill="#f3efe2"/><rect x="255" y="55" width="38" height="24" rx="2" fill="#8fbcd8"/>'
+            f'<rect x="255" y="71" width="38" height="8" fill="#7a5a3c"/><path d="M262 71v-9M286 71v-9" stroke="#3a3f46" stroke-width="3" stroke-linecap="round"/>'
+            f'<circle cx="262" cy="60" r="2.2" fill="#3a3f46"/><circle cx="286" cy="60" r="2.2" fill="#3a3f46"/>'
+            f'<path d="M271 58h6l1 8h-8z" fill="#e9f2f7" opacity=".8"/><ellipse cx="274" cy="63" rx="2.2" ry="1.2" fill="#e8843a"/>'
+            f'<rect x="266" y="49" width="16" height="6" fill="#f3efd8" opacity=".85"/></g>')
+c8_bagged = (f'<circle cx="122" cy="72" r="11" fill="#f3f1ec" stroke="#9aa4ad" stroke-width="2"/><circle cx="122" cy="72" r="5" fill="none" stroke="#c9ccd1" stroke-width="1.5"/>'
+             f'<circle class="blink" cx="128" cy="68" r="1.8" fill="{GRN}"/>'
+             f'<rect x="102" y="54" width="40" height="38" rx="5" fill="#e9f2f7" opacity=".22" stroke="#cfdbe3" stroke-width="1.5"/>'
+             f'<rect x="104" y="84" width="36" height="7" fill="#f4f4f0" opacity=".9"/><text x="122" y="89.5" text-anchor="middle" {FONT} font-size="4.6" fill="{RED}">OCSC SEAL</text>')
+c8_analyzer = (f'<g class="sway" style="--o:150px 22px"><path d="M150 22v8" stroke="#9aa4ad" stroke-width="1.5"/><rect x="140" y="30" width="20" height="30" rx="4" fill="#e2b23a"/>'
+               f'<rect x="143" y="34" width="14" height="10" rx="1.5" fill="#1c2a22"/><text x="155" y="42" text-anchor="end" {MONO} font-size="8" fill="#7fe0a0">0</text>'
+               f'<text x="150" y="54" text-anchor="middle" {FONT} font-size="4.6" fill="#2b2f36">CO</text></g>')
+c8_clips = "".join(f'<rect x="{x}" y="{y}" width="10" height="6" rx="2" fill="#2b2f36"/>' for x, y in ((156, 114), (540, 116), (152, 134), (548, 134)))
+A["f8-end"] = svg("f8-end", c11_quarter("f8-end", night=True, photo=False, detector=False) + c8_bagged + c8_rocket + c8_photo + c8_analyzer + c8_clips
+                  + f'<path d="M84 208H556" stroke="#f2e6c2" stroke-width="2" opacity=".25"/>')
 
 # ---------------------------------------------------------------- Chapter 9
-# Chapter 9 keys: f9-lesson, f9s1, f9s2, f9s3, f9s4, f9s6, f9s7, f9s8, f9s9, f9s10, f9s12, f9-end. Weeks 21 to 24, June: dry gold
-# grass around Pueblo, tomatoes ripening, only a little snow left on the high peaks. Skipped: f9s5 (a list of crew hours against a
-# budget, a spreadsheet with nothing new to see) and f9s11 (a stack of standard pages on the HEARTH room table, the same room and
-# paperwork as the hazard report pictures).
+# Chapter 9 (redrawn 2026-12-14 for the commissioning frame). Flight day 9, Pueblo: at 0301 the house's dying command computer two,
+# halfway down its shutdown script, sends a vent command addressed to HEARTH's cabin, and two of the three inhibits turn it away. The
+# present is aboard all day (0302 at the forward panel with Tess's hand on the guarded switch, the gateway and the house's log; 0330
+# with one event under three names; Odette's hazard report at 0800; the operations concept for a crew alone at 1100; Jun's crew hours
+# at 1300; the private family conference at 1500 on the tablet clipped to the panel door; the particle logger's file at 2214 in
+# quarter two). The flashbacks are weeks 21 to 24 of the build on the ground, the summer after CDR (the tailoring line, the six hundred
+# page standard, the fan's twenty thousand hours, the two fans on one box, the spare card, the drawing behind the card). Aboard pictures
+# keep ch1 to ch8's look: the padded wall, one light source, the dim red caution light only at 0302 while the tone is fresh. No face is
+# ever drawn: the call shows Frank's kitchen table, his left hand on the oilcloth, Callie's fleece and mug, and Rosie's rocket held up
+# to the camera, cropped below the chin. The slate, DAY 9. HOUSE TRIED THE DOOR. DOOR HELD., is the banner (tools/chapter_art_asep.py).
+# Keys: f9-lesson (the museum ramp at the Pueblo airport, Colleen's two magnetos, unchanged), f9s1, f9s2, f9s3 (aboard), f9s4 (ground,
+# the earlier f9s1 drawing), f9s5 (ground), f9s6 (aboard), f9s7 (ground, the earlier f9s2 drawing), f9s8 (ground, the earlier f9s6
+# drawing), f9s9 (aboard), f9s10 (ground, the earlier f9s3 drawing), f9s11 (ground, the earlier f9s4 drawing), f9s12 (aboard, the
+# call), f9-end (aboard, quarter two).
+# Left out on purpose: the vestibule vent breaker Abe tags "Brooks" at 1712 is the answer to f9s12's choice (and only on the walk),
+# so drawing it on that page would give the answer away, and the closing's new thing is the logger's graph. The earlier book's f9s7
+# (Saturday supper from above) is retired as a picture of its own: that scene is gone, and its rocket on the fridge was wrong for the
+# build (Rosie drew it the month before launch). Its window of tomatoes and Frank's hand are reused on the call's screen. The earlier
+# f9s8 (Halo's command path whiteboard), f9s9 (three screens for one fan), f9s10 (sleep period whiteboard), f9s12 (HR-22) and f9-end
+# (the relief plate) belong to the old chapter's scenes and are replaced.
 
 
 def c9_bomber(x, y, s=1.0, col="#6b6a4a"):
@@ -2468,16 +2859,25 @@ def c9_bomber(x, y, s=1.0, col="#6b6a4a"):
             f'<path d="M-20 3V14M40 4V12" stroke="#4a4a3a" stroke-width="2"/><circle cx="-20" cy="16" r="4" fill="#1e1a18"/><circle cx="40" cy="13" r="2.5" fill="#1e1a18"/></g>')
 
 
-def c9_valve(x, y, s=1.0, tag=True):
-    """A small spring loaded pressure relief valve with a vent cap and a bench test tag on a wire."""
-    return (f'<g transform="translate({x} {y}) scale({s})"><rect x="-10" y="-6" width="20" height="26" rx="3" fill="{ALU2}"/><rect x="-7" y="-26" width="14" height="22" rx="2" fill="{ALU}"/>'
-            f'<rect x="-11" y="-32" width="22" height="7" rx="3" fill="#3a3f46"/><path d="M-6 -20h12M-6 -14h12" stroke="{ALU3}" stroke-width="1.4"/>'
-            + (f'<g class="sway" style="--o:{x+10}px {y-6}px"><path d="M10 -2q10 2 12 12" stroke="#6b6f75" stroke-width="1" fill="none"/><rect x="16" y="10" width="14" height="10" rx="1.5" fill="#f6f1d6" stroke="#b8ae86"/></g>' if tag else '')
+def c9_cover(x, y, s=1.0, label=True):
+    """The guarded switch at the bottom of HEARTH's forward panel: a little red cover the size of a matchbox on its hinge over the
+    vent valve's motor power switch, normally off, with its placard."""
+    return (f'<g transform="translate({x} {y}) scale({s})"><rect x="-34" y="-30" width="68" height="60" rx="6" fill="#3a3f48"/>'
+            f'<rect x="-20" y="-16" width="40" height="30" rx="4" fill="#c0473b"/><rect x="-20" y="-16" width="40" height="7" rx="3" fill="#a33a30"/>'
+            f'<path d="M-16 -9H16" stroke="#e8968c" stroke-width="1.4" opacity=".8"/><circle cx="-14" cy="-13" r="1.6" fill="#55504a"/><circle cx="14" cy="-13" r="1.6" fill="#55504a"/>'
+            + (f'<rect x="-46" y="-56" width="92" height="22" rx="3" fill="#e9e6df"/><text x="0" y="-46" text-anchor="middle" {FONT} font-size="7.2" fill="#2b2f36">VENT VALVE POWER</text>'
+               f'<text x="0" y="-37" text-anchor="middle" {FONT} font-size="6.4" fill="#5b636b">NORMALLY OFF</text>' if label else '')
             + '</g>')
 
 
-# Lesson: the museum ramp at the Pueblo airport on a June afternoon. Old bombers in a row on the dry grass, the big sky, Pikes Peak far
-# to the north, and Colleen's blue and white airplane tied down in front with its cowling, where the two magnetos live. Clouds drift.
+def c9_tess_hand(x, y, rot=-80, s=1.0):
+    """Tess's hand laid flat over something, her navy sleeve (f6s11's)."""
+    return c1_hand(x, y, rot=rot, s=s, sleeve="#334e6e", skin=SKIN[2])
+
+
+# Lesson: the museum ramp at the Pueblo airport, the spring weekend before launch when Colleen flew down and walked Nadia out to her
+# airplane. Old bombers in a row on the dry grass, the big sky, Pikes Peak far to the north, and Colleen's blue and white airplane tied
+# down in front with its cowling, where the two magnetos live. Unchanged from the first drawing. Clouds drift.
 A["f9-lesson"] = svg("f9-lesson", f'<rect width="{W}" height="{H}" fill="url(#f9-lesson-sky)"/>{clouds(pts=((60, 30, .9), (380, 18, .7)))}'
                      + f'<path d="M0 120L150 112L230 96L262 84L300 98L380 110L640 114V130H0Z" fill="#8a94b0"/><path d="M262 84L276 92L268 91L258 90Z" fill="#eef1f5"/>'
                      + f'<rect y="124" width="{W}" height="96" fill="#c9b27a"/><rect y="150" width="{W}" height="70" fill="#9a9a94"/><path d="M0 150H640" stroke="#b9b49e" stroke-width="2"/>'
@@ -2487,19 +2887,123 @@ A["f9-lesson"] = svg("f9-lesson", f'<rect width="{W}" height="{H}" fill="url(#f9
                      + f'<path d="M570 126V176" stroke="#9aa4ad" stroke-width="3"/><path d="M570 128L604 132L603 140L570 143Z" fill="#e8743b"/>',
                      sky("f9-lesson", "#4f88c0", "#a3c4de", "#ede6d2"))
 
-# s1 Eleven modules: the hallway outside the HEARTH room. Eleven framed photos of FRO's cargo modules in a row, each a plain white
-# cylinder on its cradle, and the tailoring draft open on a laptop on the credenza below, one line highlighted.
+# s1 Who's asking: 0302, the forward panel. Across the top the galley panel's two lines from 0301, four seconds apart, the arm
+# rejected at the flight computer and the open refused at the valve. Bottom left the forward panel: the house's pages going gray row by
+# row, and the little red cover over VENT VALVE POWER with Tess's hand flat on it. In the middle Nadia's tablet with Jun's view of the
+# house's log, step forty one still running and forty two a blank. On the right the gateway, HEARTH's side of the house link, with its
+# table of who may say what (the house still allowed everything), the house's data cable coming in from the vestibule and its breaker.
+# The dim caution light from the corner; step forty one blinks.
+BLINK = 'class="blink"'
+c9_log = (f'<rect width="150" height="88" fill="#f6f8fa"/>' + c6_head(150, "FRO LOOP  ·  JUN  ·  HOUSE LOG")
+          + "".join(f'<text x="8" y="{34+i*14}" {MONO} font-size="8.2" fill="{c}" {BLINK if b else ""}>{t}</text>'
+                    for i, (t, c, b) in enumerate((("STEP 39  DONE", "#5b636b", False), ("STEP 40  DONE", "#5b636b", False), ("STEP 41  RUNNING", "#c07a1a", True), ("STEP 42  - - -", "#2b2f36", False)))))
+c9_gw_rows = (("CREW PANEL", "CMD + TLM", "#7fe0a0"), ("HALO SIGNED", "CMD + TLM", "#7fe0a0"), ("HOUSE", "CMD + TLM", "#e2a531"))
+c9_gateway = (f'<rect x="438" y="88" width="184" height="96" rx="7" fill="#3a3f48"/><rect x="446" y="95" width="168" height="16" rx="3" fill="#e9e6df"/>'
+              f'<text x="530" y="106.5" text-anchor="middle" {FONT} font-size="8.2" fill="#2b2f36">GATEWAY  ·  HOUSE LINK</text>'
+              f'<rect x="446" y="116" width="168" height="60" rx="3" fill="#1b1f25"/>'
+              f'<text x="452" y="127" {MONO} font-size="6.6" fill="#9aa3ab">SOURCE</text><text x="608" y="127" text-anchor="end" {MONO} font-size="6.6" fill="#9aa3ab">MAY SEND</text>'
+              + "".join(f'<text x="452" y="{141+i*13}" {MONO} font-size="7.6" fill="{c}">{a}</text><text x="608" y="{141+i*13}" text-anchor="end" {MONO} font-size="7.6" fill="{c}">{b}</text>' for i, (a, b, c) in enumerate(c9_gw_rows))
+              + f'<path d="M622 150Q640 152 640 176" stroke="#5a6f86" stroke-width="9" fill="none"/><rect x="612" y="143" width="14" height="14" rx="3" fill="#8d969f"/>'
+              + c6_breaker(470, 192, "HOUSE DATA CABLE", True))
+c9_pages = (f'<rect x="20" y="104" width="120" height="96" rx="7" fill="#3a3f48"/><rect x="26" y="110" width="108" height="14" rx="2" fill="#e9e6df"/>'
+            f'<text x="80" y="120" text-anchor="middle" {FONT} font-size="7" fill="#2b2f36">HOUSE PAGES</text><rect x="26" y="128" width="108" height="66" rx="2" fill="#1c2a22"/>'
+            + "".join(f'<rect x="32" y="{133+k*8}" width="{60+(k*23)%36}" height="3.4" fill="{"#5b636b" if k < 5 else "#7fe0a0"}" opacity="{".8" if k < 5 else ".85"}"/>' for k in range(7)))
+A["f9s1"] = svg("f9s1", c1_wall("f9s1", red=True)
+                + c4_msg(20, 22, 404, (("0301:10  HAZ CMD REJECTED. CABIN VENT ARM.", "#e2a531"), ("         SRC HOUSE CMD 2", "#e2a531"),
+                                       ("0301:14  VENT VLV. OPEN CMD WITHOUT ARM.", "#e2a531"), ("         REFUSED", "#e2a531")), size=9.4)
+                + c9_pages + c9_cover(196, 152)
+                + c9_tess_hand(194, 170, rot=-86, s=.82)
+                + c3_tablet(262, 96, 150, 88, c9_log, rot=-3)
+                + c9_gateway)
+
+# s2 Sleep period: 0330, computer two dark for twenty minutes, nobody asleep. Nadia's tablet with Helen on Halo's loop and the first
+# minute laid side by side: one event under three names, HAZ CMD REJECTED on HEARTH's panel, CMD AUTH FAIL 2C on Halo's ground screens,
+# SEQ 41 STEP 2 NAK on the house's. On the wall the one tone speaker, tagged with both things it means: the cabin filter wanting a
+# change and a hazardous command. The light on the rail; the caution light is off.
+def c9_name(x, src, a, b, scr):
+    return (f'<rect x="{x}" y="30" width="126" height="84" rx="4" fill="#23272d"/><rect x="{x+5}" y="35" width="116" height="74" rx="2" fill="{scr}"/>'
+            f'<text x="{x+63}" y="50" text-anchor="middle" {FONT} font-size="7.4" fill="#9aa3ab">{src}</text>'
+            f'<text x="{x+63}" y="76" text-anchor="middle" {MONO} font-size="11" fill="#f0a24a">{a}</text>'
+            f'<text x="{x+63}" y="94" text-anchor="middle" {MONO} font-size="11" fill="#f0a24a">{b}</text>')
+c9_three = (f'<rect width="420" height="150" fill="#f6f8fa"/>' + c6_head(420, "HALO LOOP  ·  H. CHO-RAMIREZ  ·  0301, THE FIRST MINUTE")
+            + c9_name(10, "HEARTH PANEL", "HAZ CMD", "REJECTED", "#1c2a22") + c9_name(147, "HALO GROUND", "CMD AUTH", "FAIL 2C", "#1d2a3a")
+            + c9_name(284, "HOUSE", "SEQ 41", "STEP 2 NAK", "#2a2620")
+            + f'<path d="M73 122V130H347V122M210 130V136" stroke="#5b636b" stroke-width="1.6" fill="none"/>'
+            + f'<text x="210" y="146" text-anchor="middle" {FONT} font-size="8" fill="#2b2f36">SAME TWO COMMANDS</text>')
+c9_tag = lambda x, y, t, rot: (f'<g transform="rotate({rot} {x} {y})"><rect x="{x-46}" y="{y}" width="92" height="20" rx="3" fill="#f2efe4" stroke="#c9c2b2"/>'
+                               f'<text x="{x}" y="{y+13.5}" text-anchor="middle" {FONT} font-size="7.4" fill="#2b2f36">{t}</text></g>')
+A["f9s2"] = svg("f9s2", c1_wall("f9s2", red=False) + c3_galley() + c4_light()
+                + c3_tablet(14, 8, 420, 150, c9_three, rot=-1)
+                + c4_speaker(540, 64, r=28, label="")
+                + f'<text x="540" y="106" text-anchor="middle" {FONT} font-size="8" fill="#c9ccd1">CAUTION TONE</text>'
+                + f'<path d="M540 110V122M500 128L540 122L580 128" stroke="#9aa4ad" stroke-width="1.3" fill="none"/>'
+                + c9_tag(500, 128, "CABIN FILTER DUE", -4) + c9_tag(584, 132, "HAZ CMD", 3))
+
+# s3 Three names: 0800, Odette on FRO's loop from the support room at two in the morning her time. Her hazard report for the vent path
+# on Nadia's tablet: HR-14, inadvertent cabin depressurization, catastrophic, two fault tolerant, and its three inhibits by name. On
+# a second tablet the loop's tiles, Odette and Pruitt for OCSC, Pruitt not yet speaking. Morning cabin light.
+c9_inh = (("INHIBIT 1", "FLIGHT COMPUTER COMMAND AUTHORITY", "Crew panel and Halo signed link only"),
+          ("INHIBIT 2", "VENT VALVE CONTROLLER", "Arm, then open, within 30 s"),
+          ("INHIBIT 3", "VENT VALVE MOTOR POWER", "Guarded switch, crew panel, normally off"))
+c9_hr = (f'<rect width="404" height="160" fill="#f6f8fa"/>' + c6_head(404, "FRO LOOP  ·  ODETTE  ·  HAZARD REPORT")
+         + f'<text x="10" y="36" {FONT} font-size="9.6" fill="{NAVY}">HR-14  INADVERTENT CABIN DEPRESSURIZATION</text>'
+         + f'<text x="10" y="50" {FONT} font-size="8" fill="{RED}">CATASTROPHIC</text><text x="86" y="50" {FONT} font-size="8" fill="#2b2f36">TWO FAULT TOLERANT</text>'
+         + "".join(f'<rect x="8" y="{58+i*33}" width="388" height="29" rx="3" fill="#e9eef3"/><text x="16" y="{71+i*33}" {FONT} font-size="7.6" fill="{NAVY}">{a}</text>'
+                   f'<text x="72" y="{71+i*33}" {FONT} font-size="7.6" fill="#2b2f36">{b}</text><text x="72" y="{82+i*33}" {FONT} font-size="6.8" fill="#5b636b">{c}</text>' for i, (a, b, c) in enumerate(c9_inh)))
+c9_tiles = (f'<rect width="140" height="150" fill="#1f2a36"/>' + c5_tile(4, 4, 132, 70, "O", "ODETTE", "FRO SUPPORT ROOM", "#8a6a8a")
+            + c5_tile(4, 76, 132, 70, "DP", "D. PRUITT", "OCSC", "#6a7a5a"))
+A["f9s3"] = svg("f9s3", c1_wall("f9s3", red=False) + c3_galley(dark=False) + c4_light()
+                + c3_tablet(10, 6, 404, 160, c9_hr, rot=-1)
+                + c3_tablet(462, 20, 140, 150, c9_tiles, rot=3))
+
+# s4 Eleven modules (flashback, the earlier f9s1 drawing): the hallway outside the HEARTH room the Monday after CDR. Eleven framed
+# photos of FRO's cargo modules in a row, each a plain white cylinder on its cradle, and the tailoring draft open on a laptop on the
+# credenza below, Wes's one line highlighted.
 frames = "".join(f'<rect x="{20+i*48}" y="{40+(i%2)*6}" width="46" height="34" fill="#3a3f46"/><rect x="{23+i*48}" y="{43+(i%2)*6}" width="40" height="28" fill="#dfe7ee"/>'
                  f'<rect x="{29+i*48}" y="{52+(i%2)*6}" width="28" height="11" rx="5" fill="#f3f1ec" stroke="#9aa4ad"/><rect x="{32+i*48}" y="{63+(i%2)*6}" width="22" height="3" fill="#2f6aa3"/>' for i in range(11))
 tail = (f'<rect width="100" height="64" fill="#fff"/><rect width="100" height="9" fill="{NAVY}"/><text x="4" y="7" {FONT} font-size="5" fill="#fff">TAILORING</text>'
         + "".join(f'<rect x="6" y="{14+i*8}" width="{60+(i*13)%28}" height="3" fill="#b9c0c6"/>' for i in range(6))
         + '<rect x="4" y="28" width="92" height="7" fill="#f4e66b" opacity=".8"/>')
-A["f9s1"] = svg("f9s1", office_wall("#e4e0d6", 176, "#7f7466") + frames + f'<rect x="200" y="124" width="300" height="52" fill="{WOOD2}"/><rect x="200" y="120" width="300" height="6" fill="{WOOD}"/>'
+A["f9s4"] = svg("f9s4", office_wall("#e4e0d6", 176, "#7f7466") + frames + f'<rect x="200" y="124" width="300" height="52" fill="{WOOD2}"/><rect x="200" y="120" width="300" height="6" fill="{WOOD}"/>'
                 + laptop(350, 122, .7, tail) + mug(460, 120, "#5fa37a") + f'<rect x="560" y="60" width="50" height="116" fill="#c4a47e"/><circle cx="568" cy="120" r="2.5" fill="#d9c08a"/>')
 
-# s2 Twenty thousand hours: the rack's main fan on Nadia's desk, a squat round blower with its connector, beside Tamarack's data sheet
-# with 20,000 HRS circled and Halo's requirement page with the same number highlighted. The fan's blades turn slowly.
-A["f9s2"] = svg("f9s2", f'<rect width="{W}" height="{H}" fill="#b9a383"/>' + "".join(f'<path d="M0 {y}H640" stroke="#a8916f" stroke-width="1.5"/>' for y in range(14, 220, 22))
+# s5 Six hundred pages (flashback): Monday of week twenty four on the HEARTH room table. OCSC's crew certification standard, six hundred
+# pages in a ream thick stack with Amara's flags sticking out of its edge, forty two pages she says FRO can't staff, and beside it the
+# binder of FRO's own procedures Ines brought up from quality. A paper cup at Pruitt's end of the table. The coffee steams.
+c9_flags = "".join(f'<rect x="{338+(k%3)*3}" y="{82+k*4.2:.1f}" width="{12+(k*5)%7}" height="3" fill="{("#e8c94a", "#e07a6a", "#7ab0d8", "#8fc07a")[k%4]}"/>' for k in range(21))
+A["f9s5"] = svg("f9s5", office_wall("#dfe3e2", 150) + window_view("f9s5", 470, 20, 140, 84, top="#6fa0cc", low="#e8ecdf", snow=False, ground="#b9ab7c")
+                + f'<path d="M0 150H640V220H0Z" fill="#8a6a4c"/><path d="M0 150H640" stroke="#a5835f" stroke-width="3"/>'
+                + "".join(f'<rect x="{196+(k%2)}" y="{168-k*1.6:.1f}" width="146" height="2.2" fill="{"#f6f4ee" if k % 3 else "#e4e0d4"}"/>' for k in range(52))
+                + f'<rect x="196" y="78" width="146" height="8" fill="#fbfaf6" stroke="#d9d4c8"/>' + c9_flags
+                + f'<rect x="210" y="56" width="118" height="30" fill="#fbfaf6" stroke="#d9d4c8"/><text x="269" y="68" text-anchor="middle" {FONT} font-size="6.6" fill="{NAVY}">OCSC CREW CERTIFICATION</text>'
+                + f'<text x="269" y="79" text-anchor="middle" {FONT} font-size="6.6" fill="{NAVY}">STANDARD  ·  600 PP</text>'
+                + binder(386, 118, 124, 52, "#2d4f7a", label="FRO PROCEDURES")
+                + paper(120, 176, 60, 34, rot=-8, lines=3) + paper_cup(560, 196, .9) + steam(556, 158))
+
+# s6 Nobody next door: 1100, Helen on Halo's loop with the operations concept up. On Nadia's tablet the day after day twelve laid out
+# in lanes across twenty four hours: the crew of two asleep from 2200 to 0600 under a little moon, Halo's ground staffed all the way
+# across, FRO's engineer on call, and the house's lane empty. A fault marked at 0300, the question Helen asked. Morning cabin light.
+def c9_hx(h):
+    return 112 + h * 19.4
+
+
+c9_lanes = (("CREW, TWO", 46), ("HALO GROUND", 74), ("FRO ON CALL", 102), ("HOUSE", 130))
+c9_ops = (f'<rect width="590" height="160" fill="#f6f8fa"/>' + c6_head(590, "HALO LOOP  ·  OPS CONCEPT  ·  AFTER DAY 12")
+          + "".join(f'<text x="10" y="{y+3}" {FONT} font-size="8" fill="{"#9aa3ab" if t == "HOUSE" else "#2b2f36"}">{t}</text><path d="M{c9_hx(0):.1f} {y}H{c9_hx(24):.1f}" stroke="#e1e5e8" stroke-width="1.4"/>' for t, y in c9_lanes)
+          + f'<rect x="{c9_hx(0):.1f}" y="38" width="{c9_hx(6)-c9_hx(0):.1f}" height="16" fill="#c9d6e8"/><rect x="{c9_hx(22):.1f}" y="38" width="{c9_hx(24)-c9_hx(22):.1f}" height="16" fill="#c9d6e8"/>'
+          + f'<path d="M{c9_hx(2.6):.1f} 41a5 5 0 1 0 5 9a4 4 0 1 1 -5 -9z" fill="{NAVY}"/><text x="{c9_hx(3.4):.1f}" y="50" {FONT} font-size="7" fill="{NAVY}">ASLEEP</text>'
+          + f'<path d="M{c9_hx(0):.1f} 74H{c9_hx(24):.1f}" stroke="{TEAL}" stroke-width="8" opacity=".55"/>'
+          + f'<path d="M{c9_hx(0):.1f} 102H{c9_hx(24):.1f}" stroke="#e0b25c" stroke-width="3" stroke-dasharray="8 6"/>'
+          + f'<text x="{c9_hx(12):.1f}" y="133" text-anchor="middle" {FONT} font-size="7.4" fill="#9aa3ab">NOBODY NEXT DOOR</text>'
+          + f'<path class="blink" d="M{c9_hx(3):.1f} 32V140" stroke="{RED}" stroke-width="2" stroke-dasharray="4 3"/><text x="{c9_hx(3)+5:.1f}" y="66" {FONT} font-size="8" fill="{RED}">0300  FAULT</text>'
+          + "".join(f'<text x="{c9_hx(h):.1f}" y="153" text-anchor="middle" {FONT} font-size="6.8" fill="#5b636b">{h:02d}00</text>' for h in (0, 3, 6, 9, 12, 15, 18, 21, 24)))
+A["f9s6"] = svg("f9s6", c1_wall("f9s6", red=False) + c3_galley(dark=False) + c4_light()
+                + c3_tablet(8, 6, 590, 160, c9_ops, rot=-1))
+
+# s7 Twenty thousand hours (flashback, the earlier f9s2 drawing): the Tuesday after CDR. The rack's main fan on Nadia's desk, a squat
+# round blower with its connector, beside Tamarack's data sheet with 20,000 HRS circled and Halo's requirement page with the same
+# number highlighted. The fan's blades turn slowly.
+A["f9s7"] = svg("f9s7", f'<rect width="{W}" height="{H}" fill="#b9a383"/>' + "".join(f'<path d="M0 {y}H640" stroke="#a8916f" stroke-width="1.5"/>' for y in range(14, 220, 22))
                 + paper(60, 24, 170, 170, rot=-3, lines=8, inner=f'<text x="72" y="40" {FONT} font-size="8" fill="{NAVY}">FAN DATA SHEET</text><text x="80" y="174" {FONT} font-size="11" fill="#2b2b2b">MTBF 20,000 HRS</text><ellipse cx="146" cy="170" rx="72" ry="12" fill="none" stroke="{RED}" stroke-width="2"/>')
                 + paper(250, 34, 150, 160, rot=3, lines=7, inner=f'<text x="262" y="50" {FONT} font-size="7" fill="{NAVY}">HALO REQUIREMENT</text><rect x="258" y="150" width="134" height="12" fill="#f4e66b" opacity=".85"/><text x="262" y="159" {FONT} font-size="7.5" fill="#2b2b2b">vent. MTBF ≥ 20,000 h</text>')
                 + f'<g transform="translate(510 120)"><rect x="-56" y="-56" width="112" height="112" rx="10" fill="#5b636b"/><circle r="46" fill="#2a2d33"/>'
@@ -2507,19 +3011,54 @@ A["f9s2"] = svg("f9s2", f'<rect width="{W}" height="{H}" fill="#b9a383"/>' + "".
                 + f'<circle r="12" fill="#9aa3ab"/>' + "".join(f'<circle cx="{dx}" cy="{dy}" r="3" fill="#9aa3ab"/>' for dx, dy in ((-46, -46), (46, -46), (-46, 46), (46, 46))) + '</g>'
                 + f'<path d="M566 150q30 10 40 40" stroke="#2a2d33" stroke-width="4" fill="none"/><rect x="598" y="186" width="18" height="12" rx="2" fill="#e0a83c"/>')
 
-# s3 Ninety days: the rack's spare controller card in its pink antistatic bag on a bench scale reading 9 kg, and a wall calendar with
-# supply flights marked every ninety days, long empty gaps between the rocket stickers.
+# s8 Two fans, one box (flashback, the earlier f9s6 drawing): week twenty three, Jun's reliability block diagram on the HEARTH room
+# screen. Fan A and fan B in parallel, both feeding into the one fan controller in series, and the loop's number under the
+# requirement's. The parallel paths light in turn.
+rbd = (f'<rect width="300" height="118" fill="#fbfcfd"/><rect width="300" height="13" fill="{NAVY}"/><text x="6" y="10" {FONT} font-size="7.5" fill="#fff">CABIN AIR LOOP, ONE MISSION</text>'
+       f'<path d="M14 62H44M44 36V88M44 36H64M44 88H64M124 36H144M124 88H144M144 36V88M144 62H176M246 62H286" stroke="#3a3f46" stroke-width="2" fill="none"/>'
+       f'<rect x="64" y="24" width="60" height="24" fill="#dfe9f2" stroke="{NAVY}"/><text x="94" y="40" text-anchor="middle" {FONT} font-size="8" fill="{NAVY}">FAN A .90</text>'
+       f'<rect x="64" y="76" width="60" height="24" fill="#dfe9f2" stroke="{NAVY}"/><text x="94" y="92" text-anchor="middle" {FONT} font-size="8" fill="{NAVY}">FAN B .90</text>'
+       f'<rect x="176" y="48" width="70" height="28" fill="#fbe3df" stroke="{RED}"/><text x="211" y="66" text-anchor="middle" {FONT} font-size="7.5" fill="{RED}">CTRL .98</text>'
+       f'<rect class="shine" x="64" y="24" width="60" height="24" fill="{AMB}" opacity=".2"/>'
+       f'<text x="14" y="112" {FONT} font-size="7.5" fill="#3a3f46">loop .9702   need .98</text>')
+A["f9s8"] = svg("f9s8", office_wall("#dcd8cf") + f'<rect x="150" y="16" width="340" height="138" rx="4" fill="#23272d"/><g transform="translate(170 26)">{rbd}</g>'
+                + f'<path d="M20 220L70 168H570L620 220Z" fill="#8a6a4c"/><path d="M70 168H570" stroke="#a5835f" stroke-width="3"/>'
+                + paper(130, 174, 70, 36, rot=-6, lines=3) + mug(480, 200, "#c0473b", .9))
+
+# s9 Hours in a week: 1300, Jun's list on FRO's loop. Everything left to do aboard before day twelve with its crew hours: the stand
+# alone checkouts, the board's detector removal, packing the agency capsule, the vestibule walkthrough, water sampling, the logs, the
+# particle logger download for quarters one to three, and near the bottom Nadia's own line copied off the galley board in her hand,
+# CO check, quarter four, every pass. Under it the total, forty eight hours, against the rest rule's thirty six, dashed. Afternoon light.
+c9_hours = (("STAND ALONE CHECKOUTS", "12", False), ("BOARD EVIDENCE, QTR 4 DETECTOR", "6", False), ("PACK AGENCY CAPSULE", "8", False),
+            ("VESTIBULE CABLE WALKTHROUGH", "4", False), ("WATER SAMPLING", "3", False), ("LOGS, REPORTS", "6", False),
+            ("PARTICLE LOGGERS, QTRS 1-3, DOWNLOAD", "1.5", False), ("CO check, quarter four, every pass", "7.5", True))
+c9_crew = (f'<rect width="590" height="160" fill="#f6f8fa"/>' + c6_head(590, "FRO LOOP  ·  JUN  ·  CREW TIME TO DAY 12")
+           + "".join((f'<text x="12" y="{36+i*12}" {HAND} font-size="9" fill="{NAVY}">{a}</text>' if hand else f'<text x="12" y="{36+i*12}" {FONT} font-size="7.4" fill="#2b2f36">{a}</text>')
+                     + f'<text x="300" y="{36+i*12}" text-anchor="end" {FONT} font-size="7.6" fill="#2b2f36">{b}</text>' for i, (a, b, hand) in enumerate(c9_hours))
+           + f'<path d="M12 133H300" stroke="#c9d0d6"/><text x="12" y="146" {FONT} font-size="8.4" fill="#2b2f36">TOTAL</text><text x="300" y="146" text-anchor="end" {FONT} font-size="9" fill="{RED}">48 h</text>'
+           + f'<text x="330" y="40" {FONT} font-size="7" fill="#5b636b">CREW HOURS, NOW TO DEPARTURE</text>'
+           + f'<rect x="330" y="58" width="{36*5.4:.1f}" height="22" fill="#9fbcd6"/><text x="336" y="73" {FONT} font-size="8" fill="#23395b">REST RULE  36</text>'
+           + f'<rect x="330" y="92" width="{48*5.4:.1f}" height="22" fill="#e2a49a"/><text x="336" y="107" {FONT} font-size="8" fill="#6b2a22">LIST  48</text>'
+           + f'<path d="M{330+36*5.4:.1f} 50V124" stroke="{RED}" stroke-width="1.8" stroke-dasharray="5 3"/>'
+           + f'<text class="blink" x="{330+42*5.4:.1f}" y="138" text-anchor="middle" {FONT} font-size="8.4" fill="{RED}">12 OVER</text>')
+A["f9s9"] = svg("f9s9", c1_wall("f9s9", red=False) + c3_galley(dark=False) + c4_light()
+                + c3_tablet(8, 6, 590, 160, c9_crew, rot=-1))
+
+# s10 Ninety days (flashback, the earlier f9s3 drawing): the Wednesday after CDR. The rack's spare controller card in its pink
+# antistatic bag on a bench scale reading 9 kg, and a wall calendar with supply flights marked every ninety days, long empty gaps
+# between the rocket stickers.
 cal3 = "".join(f'<rect x="{352+(i%6)*44}" y="{50+(i//6)*48}" width="40" height="44" fill="#fbfcfd" stroke="#cfd5da"/><text x="{356+(i%6)*44}" y="{60+(i//6)*48}" {FONT} font-size="6.5" fill="#5b636b">{("JUL","AUG","SEP","OCT","NOV","DEC","JAN","FEB","MAR","APR","MAY","JUN")[i]}</text>' for i in range(12))
 rockets = "".join(f'<path d="M{374+(i%6)*44} {70+(i//6)*48}l5 8v14h-10v-14z" fill="{RED}"/><path d="M{369+(i%6)*44} {88+(i//6)*48}h10l-5 6z" fill="#e0a83c"/>' for i in (0, 3, 6, 9))
-A["f9s3"] = svg("f9s3", office_wall("#dfe3e2", 160) + f'<rect x="340" y="24" width="276" height="130" fill="#e8ecef"/><text x="346" y="40" {FONT} font-size="8" fill="{NAVY}">SUPPLY FLIGHTS</text>{cal3}{rockets}'
-                + table(0, 160, 640, legs=False)
-                + f'<rect x="80" y="140" width="150" height="20" rx="3" fill="#8a939b"/><rect x="92" y="128" width="126" height="12" fill="#5b636b"/><rect x="190" y="143" width="32" height="12" fill="#1c2a22"/><text x="218" y="153" text-anchor="end" {MONO} font-size="9" fill="#7fe0a0">9.0</text>'
-                + f'<g transform="rotate(-4 155 104)"><rect x="100" y="76" width="110" height="56" rx="3" fill="#e8a6b4" opacity=".85"/><rect x="108" y="84" width="94" height="40" fill="#2f6a4a"/>'
-                + "".join(f'<rect x="{114+(i%5)*17}" y="{90+(i//5)*14}" width="10" height="8" fill="#1e2328"/>' for i in range(10)) + f'<rect x="108" y="120" width="94" height="4" fill="#c9a04a"/></g>'
-                + paper_cup(270, 160, .8))
+A["f9s10"] = svg("f9s10", office_wall("#dfe3e2", 160) + f'<rect x="340" y="24" width="276" height="130" fill="#e8ecef"/><text x="346" y="40" {FONT} font-size="8" fill="{NAVY}">SUPPLY FLIGHTS</text>{cal3}{rockets}'
+                 + table(0, 160, 640, legs=False)
+                 + f'<rect x="80" y="140" width="150" height="20" rx="3" fill="#8a939b"/><rect x="92" y="128" width="126" height="12" fill="#5b636b"/><rect x="190" y="143" width="32" height="12" fill="#1c2a22"/><text x="218" y="153" text-anchor="end" {MONO} font-size="9" fill="#7fe0a0">9.0</text>'
+                 + f'<g transform="rotate(-4 155 104)"><rect x="100" y="76" width="110" height="56" rx="3" fill="#e8a6b4" opacity=".85"/><rect x="108" y="84" width="94" height="40" fill="#2f6a4a"/>'
+                 + "".join(f'<rect x="{114+(i%5)*17}" y="{90+(i//5)*14}" width="10" height="8" fill="#1e2328"/>' for i in range(10)) + f'<rect x="108" y="120" width="94" height="4" fill="#c9a04a"/></g>'
+                 + paper_cup(270, 160, .8))
 
-# s4 Behind the card: Tamarack's maintenance drawing spread on the HEARTH room table, an exploded view of the rack: the 120 volt card
-# lifted off the front with its ring of fasteners, the main fan sitting behind it, and two odd tools drawn in the margin.
+# s11 Behind the card (flashback, the earlier f9s4 drawing): that Thursday, Tamarack's maintenance drawing spread on the HEARTH room
+# table, an exploded view of the rack: the 120 volt card lifted off the front with its ring of fasteners, the main fan sitting behind
+# it, and two odd tools drawn in the margin.
 expl = (f'<rect x="150" y="40" width="120" height="130" fill="none" stroke="{NAVY}" stroke-width="2"/><circle cx="210" cy="104" r="34" fill="none" stroke="{NAVY}" stroke-width="2"/>'
         + "".join(f'<path d="M210 104l{28*math.cos(math.radians(a)):.1f} {28*math.sin(math.radians(a)):.1f}" stroke="{NAVY}" stroke-width="1.2"/>' for a in range(0, 360, 60))
         + f'<g transform="translate(110 -16)"><rect x="196" y="60" width="96" height="110" fill="#e9f0f6" stroke="{NAVY}" stroke-width="2"/>'
@@ -2529,102 +3068,114 @@ expl = (f'<rect x="150" y="40" width="120" height="130" fill="none" stroke="{NAV
         + f'<path d="M272 104H300" stroke="{NAVY}" stroke-width="1" stroke-dasharray="4 3"/><text x="210" y="186" text-anchor="middle" {FONT} font-size="8" fill="{NAVY}">MAIN FAN</text>'
         + f'<text x="320" y="186" {FONT} font-size="8" fill="{RED}">22 FASTENERS</text>'
         + f'<g stroke="#5b636b" stroke-width="2" fill="none"><path d="M460 60v40M452 60h16"/><path d="M490 60l8 40l8-40z"/></g><text x="452" y="118" {FONT} font-size="6.5" fill="#5b636b">SPECIAL TOOLS</text>')
-A["f9s4"] = svg("f9s4", f'<rect width="{W}" height="{H}" fill="#7e6248"/>' + f'<rect x="120" y="20" width="420" height="190" fill="#eef3f7" stroke="#c9d3db" transform="rotate(-1 330 115)"/>'
-                + f'<g transform="rotate(-1 330 115)">{expl}<rect x="440" y="170" width="94" height="34" fill="none" stroke="{NAVY}"/><text x="446" y="184" {FONT} font-size="6" fill="{NAVY}">TAMARACK LIFE SYSTEMS</text><text x="446" y="196" {FONT} font-size="6" fill="{NAVY}">RACK MAINT. DWG</text></g>'
-                + mug(70, 200, TEAL) + f'<path d="M560 200L610 180" stroke="#2b2f36" stroke-width="4" stroke-linecap="round"/>')
+A["f9s11"] = svg("f9s11", f'<rect width="{W}" height="{H}" fill="#7e6248"/>' + f'<rect x="120" y="20" width="420" height="190" fill="#eef3f7" stroke="#c9d3db" transform="rotate(-1 330 115)"/>'
+                 + f'<g transform="rotate(-1 330 115)">{expl}<rect x="440" y="170" width="94" height="34" fill="none" stroke="{NAVY}"/><text x="446" y="184" {FONT} font-size="6" fill="{NAVY}">TAMARACK LIFE SYSTEMS</text><text x="446" y="196" {FONT} font-size="6" fill="{NAVY}">RACK MAINT. DWG</text></g>'
+                 + mug(70, 200, TEAL) + f'<path d="M560 200L610 180" stroke="#2b2f36" stroke-width="4" stroke-linecap="round"/>')
 
-# s6 Two fans, one box: Jun's reliability block diagram on the HEARTH room screen. Fan A and fan B in parallel, both feeding into the one
-# fan controller in series, and the loop's number under the requirement's. The parallel paths light in turn.
-rbd = (f'<rect width="300" height="118" fill="#fbfcfd"/><rect width="300" height="13" fill="{NAVY}"/><text x="6" y="10" {FONT} font-size="7.5" fill="#fff">CABIN AIR LOOP, ONE MISSION</text>'
-       f'<path d="M14 62H44M44 36V88M44 36H64M44 88H64M124 36H144M124 88H144M144 36V88M144 62H176M246 62H286" stroke="#3a3f46" stroke-width="2" fill="none"/>'
-       f'<rect x="64" y="24" width="60" height="24" fill="#dfe9f2" stroke="{NAVY}"/><text x="94" y="40" text-anchor="middle" {FONT} font-size="8" fill="{NAVY}">FAN A .90</text>'
-       f'<rect x="64" y="76" width="60" height="24" fill="#dfe9f2" stroke="{NAVY}"/><text x="94" y="92" text-anchor="middle" {FONT} font-size="8" fill="{NAVY}">FAN B .90</text>'
-       f'<rect x="176" y="48" width="70" height="28" fill="#fbe3df" stroke="{RED}"/><text x="211" y="66" text-anchor="middle" {FONT} font-size="7.5" fill="{RED}">CTRL .98</text>'
-       f'<rect class="shine" x="64" y="24" width="60" height="24" fill="{AMB}" opacity=".2"/>'
-       f'<text x="14" y="112" {FONT} font-size="7.5" fill="#3a3f46">loop .9702   need .98</text>')
-A["f9s6"] = svg("f9s6", office_wall("#dcd8cf") + f'<rect x="150" y="16" width="340" height="138" rx="4" fill="#23272d"/><g transform="translate(170 26)">{rbd}</g>'
-                + f'<path d="M20 220L70 168H570L620 220Z" fill="#8a6a4c"/><path d="M70 168H570" stroke="#a5835f" stroke-width="3"/>'
-                + paper(130, 174, 70, 36, rot=-6, lines=3) + mug(480, 200, "#c0473b", .9))
+# s12 Cabin to vacuum: 1500, the private family conference, nine in the morning in Pueblo. Nadia's tablet clipped to the galley's
+# panel door where Eli used to clip his, and on it her father's kitchen: the oilcloth with the lemons, Mom's chair empty by the window,
+# the tomatoes tall past the top ring of their cages outside, the trout magnet on the fridge. Frank in his ironed collared shirt with his
+# left hand out on the table where the camera can see it, the scar from the wrist most of the way to the elbow and the fingers stopped
+# short of a fist (the earlier book's drawing of his hand). Callie beside him in her work fleece with her badge, a travel mug. Rosie's
+# purple rocket held up to the camera in two small hands, drawn again: four windows and a stick person in the last one. Everyone cropped
+# below the chin. The timer in the corner. The light on the rail; the tomatoes stir.
+c9_lemons = "".join(f'<g transform="translate({x} {y})"><ellipse rx="6" ry="4.2" fill="#f2d24a"/><path d="M5 -3l4 -3" stroke="#6f9a4a" stroke-width="2"/></g>'
+                    for x, y in ((16, 132), (60, 144), (104, 130), (150, 150), (196, 136), (244, 152), (292, 132), (338, 148), (384, 136), (30, 160), (124, 162), (220, 166), (316, 164), (404, 160)))
+c9_rocket2 = (f'<g transform="translate(70 92) rotate(-6)"><rect x="-36" y="-50" width="72" height="96" fill="#fbfaf6"/>'
+              f'<path d="M0 -42L13 -20V26H-13V-20Z" fill="#8a5bb5"/><path d="M-13 14L-23 30H-13ZM13 14L23 30H13Z" fill="#8a5bb5"/>'
+              + "".join(f'<circle cx="0" cy="{-16+k*11}" r="4" fill="#cfe4f2"/>' for k in range(4))
+              + f'<path d="M0 15.5v3.2M-2 17.4h4M0 18.7l-1.8 2.4M0 18.7l1.8 2.4" stroke="#2b2f36" stroke-width="1"/><circle cx="0" cy="14.5" r="1.2" fill="#2b2f36"/>'
+              f'<path d="M-6 30l6 10l6 -10" fill="#e8a33a"/>'
+              f'<ellipse cx="-34" cy="40" rx="9" ry="7" fill="{SKIN[3]}"/><ellipse cx="34" cy="38" rx="9" ry="7" fill="{SKIN[3]}"/></g>')
+c9_frank_hand = (f'<g transform="translate(258 139) rotate(-22) scale(.7)"><path d="M120 -18L0 -14Q-30 -14 -40 -6L-52 -6Q-60 -4 -58 2L-40 4Q-28 12 0 14L120 16Z" fill="{SKIN[1]}"/>'
+                 f'<path d="M-52 -6q-8 2-12 8M-50 -1q-10 3-12 8M-46 4q-8 4-8 10" stroke="{SKIN[1]}" stroke-width="7" stroke-linecap="round" fill="none"/>'
+                 f'<path d="M10 -10q20 4 40 -2q24 6 46 0M14 2q22 6 44 0q20 4 40 2" stroke="#9a6248" stroke-width="3" fill="none" opacity=".85"/>'
+                 f'<path d="M96 -19H124V17H96Z" fill="#9fbcd6"/><path d="M96 -19V17" stroke="#7f9cb6" stroke-width="2"/></g>')
+c9_kitchen = (f'<defs><clipPath id="f9s12-k"><rect width="420" height="170"/></clipPath></defs><g clip-path="url(#f9s12-k)">'
+              f'<rect width="420" height="170" fill="#efe3c6"/>'
+              f'<rect x="4" y="0" width="74" height="122" rx="4" fill="#eef0ee"/><path d="M4 54H78" stroke="#cfd3d0" stroke-width="2"/><rect x="66" y="16" width="4" height="26" rx="2" fill="#b9bdbb"/>'
+              f'<g transform="translate(36 30)"><ellipse rx="10" ry="4" fill="#7a9a6a"/><path d="M9 0l7 -5v10z" fill="#7a9a6a"/><circle cx="-6" cy="-1" r="1" fill="#2b2f36"/>'
+              + "".join(f'<circle cx="{dx}" cy="{dy}" r=".9" fill="#c0473b"/>' for dx, dy in ((-1, -1), (3, 1), (6, -1)))
+              + '</g>'
+              + window_view("f9s12", 300, 6, 110, 64, top="#8fbadb", low="#e6eef0", snow=False, ground="#8a9a5a", frame="#f3efe4",
+                            extra=f'<g class="sway" style="--o:355px 70px">{tomato_plants(312, 74, 4, 28, .95)}</g>'
+                            + "".join(f'<path d="M{x-12} 74L{x-9} 30M{x+12} 74L{x+9} 30M{x-11} 52H{x+11}M{x-10} 38H{x+10}" stroke="#9aa0a6" stroke-width="1.6" fill="none"/>' for x in (312, 340, 368, 396)))
+              + f'<g transform="translate(372 118)"><rect x="-16" y="-50" width="32" height="40" rx="5" fill="#9a7a52"/><rect x="-18" y="-12" width="36" height="7" rx="2" fill="#8a6a46"/></g>'
+              + f'<path d="M98 120Q100 40 140 30L172 24Q196 30 200 48L204 120Z" fill="#2f5a6a"/><path d="M150 30L160 50L170 26" stroke="#24485a" stroke-width="3" fill="none"/>'
+              f'<rect x="114" y="60" width="18" height="24" rx="2" fill="#f4f4f0"/><rect x="117" y="64" width="12" height="8" fill="#9fb2c4"/><path d="M123 56V60" stroke="#5b636b" stroke-width="1.4"/>'
+              f'<rect x="170" y="86" width="18" height="34" rx="4" fill="#3a3f46"/><rect x="168" y="82" width="22" height="7" rx="3" fill="#2b2f36"/>'
+              f'<ellipse cx="166" cy="104" rx="9" ry="7" fill="{SKIN[0]}"/>'
+              + f'<path d="M206 124Q206 36 244 20L262 14L282 14L300 20Q336 36 336 124Z" fill="#9fbcd6"/>'
+              f'<path d="M262 14L272 32L282 14Z" fill="#f3efe4"/><path d="M258 12L272 34L262 14ZM286 12L272 34L282 14Z" fill="#bcd2e4" stroke="#7f9cb6" stroke-width="1"/>'
+              f'<path d="M272 34V124" stroke="#7f9cb6" stroke-width="1.4"/>' + "".join(f'<circle cx="275" cy="{48+k*20}" r="1.6" fill="#f3efe4"/>' for k in range(4))
+              + f'<path d="M232 40V120M312 40V120" stroke="#b4cadd" stroke-width="1.2" opacity=".9"/>'
+              + f'<path d="M0 124H420V170H0Z" fill="#f4f1e6"/><path d="M0 124H420" stroke="#d9d2bf" stroke-width="2"/>{c9_lemons}'
+              + c9_frank_hand + c9_rocket2
+              + f'<rect x="330" y="146" width="84" height="18" rx="3" fill="#1b1f25" opacity=".72"/><text x="372" y="158.5" text-anchor="middle" {MONO} font-size="8.4" fill="#e9e6df">PRIVATE 04:00</text>'
+              + '</g>')
+A["f9s12"] = svg("f9s12", c1_wall("f9s12", red=False) + c3_galley() + c4_light()
+                 + f'<rect x="96" y="2" width="448" height="212" rx="12" fill="#4a515e"/><rect x="104" y="10" width="432" height="196" rx="8" fill="#3a3f48"/>'
+                 + "".join(f'<circle cx="{x}" cy="{y}" r="2.2" fill="#596070"/>' for x in (112, 528) for y in (18, 198))
+                 + c3_tablet(98, 10, 420, 170, c9_kitchen, rot=0)
+                 + f'<rect x="300" y="4" width="40" height="14" rx="3" fill="#9aa3ab"/><rect x="306" y="12" width="28" height="8" rx="2" fill="#7a828a"/>')
 
-# s7 Separate how: Saturday supper at the kitchen table in Pueblo, from above. Three plates, Mom's good yellow bowl of potato salad,
-# a fork laid tines down, and Frank's left hand flat on the table, the fingers not quite closed and the old burn scar up the forearm.
-# Rosie's purple rocket on the fridge, the tomatoes outside the window in the evening light.
-A["f9s7"] = svg("f9s7", f'<rect width="{W}" height="{H}" fill="#e6d7b8"/>' + window_view("f9s7", 40, 12, 170, 66, top="#e9b77a", low="#f3dfb4", snow=False, ground="#7a8a4a", extra=tomato_plants(64, 78, 4, 40, .6))
-                + f'<rect x="520" y="0" width="90" height="80" rx="6" fill="#e8ebe8"/><g transform="translate(565 40) rotate(6)"><rect x="-16" y="-24" width="32" height="42" fill="#fbfaf6"/><path d="M0 -18L6 -6V10H-6V-6Z" fill="#8a5bb5"/><circle cx="0" cy="-2" r="3" fill="#cfe4f2"/></g>'
-                + f'<rect y="84" width="{W}" height="136" fill="#c9a77a"/>' + "".join(f'<path d="M0 {y}H640" stroke="#b8956a" stroke-width="1.2"/>' for y in range(100, 220, 24))
-                + "".join(f'<ellipse cx="{x}" cy="{y}" rx="44" ry="20" fill="#f6f4ee" stroke="#d9d4c8" stroke-width="2"/><ellipse cx="{x}" cy="{y}" rx="28" ry="12" fill="#efeadd"/>' for x, y in ((150, 120), (470, 120), (310, 196)))
-                + f'<ellipse cx="310" cy="124" rx="50" ry="22" fill="#e8c23a"/><ellipse cx="310" cy="120" rx="40" ry="15" fill="#f1e2a8"/>'
-                + "".join(f'<circle cx="{296+(i*13)%30}" cy="{116+(i*7)%9}" r="2.4" fill="#d9c27a"/>' for i in range(8))
-                + f'<path d="M372 192h42M414 189v6M414 192l10 -3M414 192l10 0M414 192l10 3" stroke="#9aa4ad" stroke-width="2.4" stroke-linecap="round"/>'
-                + f'<g transform="translate(500 178) rotate(-8) scale(1.35)"><path d="M120 -18L0 -14Q-30 -14 -40 -6L-52 -6Q-60 -4 -58 2L-40 4Q-28 12 0 14L120 16Z" fill="{SKIN[1]}"/>'
-                + f'<path d="M-52 -6q-8 2-12 8M-50 -1q-10 3-12 8M-46 4q-8 4-8 10" stroke="{SKIN[1]}" stroke-width="7" stroke-linecap="round" fill="none"/>'
-                + f'<path d="M10 -10q20 4 40 -2q24 6 46 0M14 2q22 6 44 0q20 4 40 2" stroke="#9a6248" stroke-width="3" fill="none" opacity=".85"/>'
-                + f'<path d="M70 -18H120V16H70Z" fill="#6a5a48"/></g>'
-                + f'<path d="M0 220L40 176H92L80 220Z" fill="#c9b7e0" opacity=".0"/>')
+# End, it never told anyone: 2214, quarter two, Nadia in her bag clipped to the wall at all four corners, with the file from four's
+# particle logger open on her tablet at last. One line of particle count at the head of four's bunk: above, the run from day one, night
+# one's spike just after three and four flat nights with a small bump each morning at seven; below, night six, flat at 2300 and at
+# midnight and at three, off the floor at 0331, across her dotted red line from the detector's data sheet at 0336, four times it by
+# 0352 and flat across the top until 0440. Dark quarter, the tablet's light. Nothing else moves.
+def c9_ex(hh, mm):
+    m = (hh - 23) * 60 + mm if hh >= 23 else (hh + 1) * 60 + mm
+    return 40 + m * 1.14
 
-# s8 Who's asking: the flight software lead's sketch on the HEARTH room whiteboard: Halo's ground antenna, an arrow up to the station's
-# network, across to HEARTH and down to the rack, every command arriving the same way, with a question mark where nobody checks.
-cmd = (f'<path d="M100 150l18 -30l18 30z" fill="none" stroke="{NAVY}" stroke-width="2.5"/><path d="M104 120q14 -16 28 0" stroke="{NAVY}" stroke-width="2.5" fill="none"/><text x="96" y="166" {HAND} font-size="9" fill="{NAVY}">GROUND</text>'
-       f'<rect x="200" y="48" width="90" height="34" stroke="{NAVY}" stroke-width="2.5" fill="none"/><text x="212" y="70" {HAND} font-size="9" fill="{NAVY}">STATION NET</text>'
-       f'<rect x="340" y="48" width="70" height="34" stroke="{NAVY}" stroke-width="2.5" fill="none"/><text x="352" y="70" {HAND} font-size="9" fill="{NAVY}">HEARTH</text>'
-       f'<rect x="440" y="110" width="60" height="34" stroke="{NAVY}" stroke-width="2.5" fill="none"/><text x="452" y="132" {HAND} font-size="9" fill="{NAVY}">RACK</text>'
-       f'<path class="draw" d="M126 116L200 70M290 65H340M410 70L470 110" stroke="{NAVY}" stroke-width="2" fill="none"/>'
-       f'<text x="420" y="104" {HAND} font-size="18" fill="{RED}">?</text><text x="214" y="122" {HAND} font-size="9" fill="{TEAL}">mode cmds</text>')
-A["f9s8"] = svg("f9s8", office_wall() + whiteboard(70, 24, 500, 150, cmd) + table(40, 190, 560, legs=False) + laptop(560, 192, .45) + mug(90, 190, "#5fa37a"))
 
-# s9 Three names: three screens side by side for one fan: the rack's own panel showing E-47, Halo's ground display reading ARS FLT 47,
-# and HEARTH's draft procedure page titled RACK FAN TRIP. The fault boxes blink together.
-def c9_scr(x, title, text, col):
-    return (f'<rect x="{x}" y="40" width="170" height="104" rx="4" fill="#23272d"/><rect x="{x+5}" y="45" width="160" height="94" fill="{col}"/>'
-            f'<text x="{x+12}" y="60" {FONT} font-size="7" fill="#9aa4ad">{title}</text>')
-A["f9s9"] = svg("f9s9", office_wall("#d9dbd6", 168) + c9_scr(30, "RACK PANEL", "", "#1c2a22") + f'<text class="blink" x="115" y="108" text-anchor="middle" {MONO} font-size="24" fill="#f0a24a">E-47</text>'
-                + c9_scr(235, "HALO GROUND", "", "#1d2a3a") + f'<rect class="blink" x="252" y="88" width="126" height="26" fill="#7a2e2e"/><text x="315" y="106" text-anchor="middle" {MONO} font-size="13" fill="#fff">ARS FLT 47</text>'
-                + c9_scr(440, "HEARTH PROCEDURE", "", "#fbfcfd") + f'<text x="525" y="84" text-anchor="middle" {FONT} font-size="11" fill="{NAVY}">RACK FAN TRIP</text>'
-                + "".join(f'<rect x="456" y="{96+i*9}" width="{90+(i*17)%40}" height="3" fill="#b9c0c6"/>' for i in range(4))
-                + table(0, 168, 640, legs=False) + paper_cup(320, 168, .8))
+def c9_ey(v):
+    return 140 - v * 12.5
 
-# s10 Sleep period: the HEARTH room whiteboard with three swim lanes across a 24 hour line, the crew's eight hours of sleep shaded
-# with a small moon, Halo's ground staffed all the way across, FRO on call, and a fault mark at two in the morning. Helen's untouched
-# coffee in a travel cup on the table.
-lanes = (f'<text x="80" y="54" {HAND} font-size="9" fill="{NAVY}">CREW</text><text x="80" y="88" {HAND} font-size="9" fill="{NAVY}">GROUND</text><text x="80" y="122" {HAND} font-size="9" fill="{NAVY}">FRO</text>'
-         f'<rect x="200" y="42" width="140" height="18" fill="#c9d6e8"/><path d="M220 46a6 6 0 1 0 6 10a5 5 0 1 1 -6 -10z" fill="{NAVY}"/>'
-         f'<path d="M140 50H520M140 84H520M140 118H520" stroke="{NAVY}" stroke-width="2"/><path d="M140 84H520" stroke="{TEAL}" stroke-width="7" opacity=".5"/>'
-         f'<path d="M140 118H520" stroke="#e0b25c" stroke-width="3" stroke-dasharray="8 6"/>'
-         f'<path d="M262 36V130" stroke="{RED}" stroke-width="2" stroke-dasharray="4 3"/><text x="252" y="146" {HAND} font-size="9" fill="{RED}">0200</text>'
-         + "".join(f'<path d="M{140+i*47.5:.1f} 132v6" stroke="#9aa4ad" stroke-width="1.5"/>' for i in range(9)))
-A["f9s10"] = svg("f9s10", office_wall() + whiteboard(60, 22, 500, 140, lanes) + table(30, 186, 580, legs=False)
-                 + f'<rect x="440" y="150" width="20" height="36" rx="5" fill="#3f6a8a"/><rect x="438" y="146" width="24" height="7" rx="3" fill="#2a2d33"/>'
-                 + mug(150, 186, "#e0b25c") + paper(250, 176, 80, 30, rot=3, lines=3))
 
-# s12 Cabin to vacuum: hazard report HR-22 on Odette's desk with its three controls, and beside it an old cargo module drawing marked
-# up in pencil: one relief valve on the shell, and a second one sketched in on a tee behind it.
-A["f9s12"] = svg("f9s12", f'<rect width="{W}" height="{H}" fill="#b9a383"/>' + "".join(f'<path d="M0 {y}H640" stroke="#a8916f" stroke-width="1.5"/>' for y in range(14, 220, 22))
-                 + paper(60, 20, 220, 186, rot=-2, lines=0, inner=f'<text x="74" y="40" {FONT} font-size="8" fill="{RED}">HR-22 CABIN OVERPRESSURE</text><text x="74" y="54" {FONT} font-size="7" fill="#5b636b">Severity: catastrophic</text>'
-                         + "".join(f'<text x="74" y="{82+i*34}" {FONT} font-size="7.5" fill="{NAVY}">Control {i+1}</text><rect x="74" y="{88+i*34}" width="{150-(i*20)}" height="3" fill="#b9c0c6"/><rect x="74" y="{96+i*34}" width="{120}" height="3" fill="#d0d6db"/>' for i in range(3)))
-                 + paper(320, 30, 260, 170, rot=2, lines=0, col="#eef3f7", inner=f'<rect x="350" y="80" width="190" height="70" rx="30" fill="none" stroke="{NAVY}" stroke-width="2"/>'
-                         + f'<path d="M440 80V58M440 58h-14M440 58h36" stroke="{NAVY}" stroke-width="2"/><rect x="420" y="48" width="12" height="16" fill="none" stroke="{NAVY}" stroke-width="2"/>'
-                         + f'<rect x="470" y="48" width="12" height="16" fill="none" stroke="#7a6a4a" stroke-width="2" stroke-dasharray="3 2"/><text x="486" y="44" {HAND} font-size="8" fill="#7a6a4a">2nd (PDR)</text>'
-                         + f'<text x="334" y="186" {FONT} font-size="6.5" fill="{NAVY}">CARGO MODULE SHELL, RELIEF PORT</text>')
-                 + f'<path d="M560 210L610 186" stroke="#e8c84a" stroke-width="6" stroke-linecap="round"/>')
-
-# End, the relief plate: inside HEARTH by the forward hatch at shoulder height after the stand-in rack goes in. Two relief valves side
-# by side on one short pipe, each with its vent cap and bench test tag, and upstream of both a manual valve with a red handle and a
-# tag; Tiago's procedure clipped to the bulkhead beside it, open at step one. The tags sway.
-A["f9-end"] = svg("f9-end", f'<rect width="{W}" height="{H}" fill="#e4e1d8"/>' + "".join(f'<path d="M{x} 0V220" stroke="#d2cec3" stroke-width="2"/>' for x in range(0, 640, 80))
-                  + f'<path d="M0 196H640" stroke="#c9c4b6" stroke-width="3"/>'
-                  + f'<g transform="translate(-40 0)"><circle cx="110" cy="110" r="96" fill="{ALU2}"/>' + module_end(110, 110, 88, ring=False) + '</g>'
-                  + f'<rect x="250" y="50" width="250" height="130" rx="6" fill="{ALU}"/><rect x="250" y="50" width="250" height="130" rx="6" fill="none" stroke="{ALU3}" stroke-width="2"/>'
-                  + "".join(f'<circle cx="{x}" cy="{y}" r="3" fill="{ALU3}"/>' for x in (262, 488) for y in (62, 168))
-                  + f'<path d="M280 130H460M380 130V100M440 130V100" stroke="#8d969f" stroke-width="9" stroke-linecap="round"/>'
-                  + c9_valve(380, 96, 1.1) + c9_valve(440, 96, 1.1)
-                  + f'<rect x="300" y="120" width="26" height="20" rx="4" fill="#9aa3ab"/><rect x="290" y="114" width="46" height="7" rx="3" fill="{RED}"/>'
-                  + f'<g class="sway" style="--o:313px 140px"><path d="M313 140v10" stroke="#6b6f75" stroke-width="1"/><rect x="298" y="150" width="30" height="20" rx="2" fill="#f4dd6b" stroke="#b8a040"/><path d="M302 156h22M302 162h16" stroke="#7a6a2a" stroke-width="1.4"/></g>'
-                  + clipboard(540, 54, 66, 90, rot=2, lines=8, inner=f'<text x="551" y="80" {FONT} font-size="7" fill="{NAVY}">STEP 1</text><rect x="548" y="83" width="50" height="7" fill="#f4e66b" opacity=".6"/>'))
+c9_n6 = ((23, 0, .12), (0, 0, .12), (1, 0, .1), (2, 0, .12), (3, 0, .1), (3, 31, .14), (3, 33, .5), (3, 36, 1.0), (3, 40, 1.9), (3, 46, 3.2), (3, 52, 4.0),
+         (4, 10, 4.0), (4, 30, 4.0), (4, 40, 4.0), (4, 44, 3.0), (4, 50, 1.6), (5, 0, .9))
+c9_over = ("M12 60" + "".join(f"L{12+x} {y}" for x, y in ((8, 60), (10, 46), (12, 52), (14, 59), (20, 60), (34, 60), (35, 57), (36, 60), (48, 60), (49, 57), (50, 60),
+                                                         (62, 60), (63, 57), (64, 60), (76, 60), (77, 57), (78, 60), (88, 60), (92, 59), (93, 42), (98, 42), (99, 54), (102, 60))))
+c9_graph = (f'<rect width="470" height="160" fill="#f6f8fa"/>' + c6_head(470, "PARTICLE LOGGER  ·  QTR 4  ·  HEAD OF BUNK")
+            + f'<rect x="8" y="24" width="102" height="40" fill="#eef1f4"/><path d="{c9_over}" transform="translate(-4 0)" stroke="{NAVY}" stroke-width="1.4" fill="none"/>'
+            + f'<path d="M8 51H110" stroke="{RED}" stroke-width="1" stroke-dasharray="2 2"/>'
+            + "".join(f'<text x="{8+k*16.5:.1f}" y="72" {FONT} font-size="5.6" fill="#5b636b">N{k+1}</text>' for k in range(6))
+            + f'<rect x="88" y="26" width="20" height="38" fill="none" stroke="#5b636b" stroke-width="1"/>'
+            + f'<text x="122" y="34" {FONT} font-size="7.4" fill="#2b2f36">NIGHT 6</text><text x="122" y="45" {FONT} font-size="6.4" fill="#5b636b">COUNT, EVERY 10 S</text>'
+            + "".join(f'<path d="M40 {c9_ey(v):.1f}H452" stroke="#e8ebee"/><text x="34" y="{c9_ey(v)+3:.1f}" text-anchor="end" {FONT} font-size="6.4" fill="#5b636b">{t}</text>' for v, t in ((0, "0"), (1, "1x"), (2, "2x"), (3, "3x"), (4, "4x")))
+            + f'<path d="M40 {c9_ey(1):.1f}H452" stroke="{RED}" stroke-width="1.8" stroke-dasharray="5 4"/><text x="110" y="{c9_ey(1)-4:.1f}" {FONT} font-size="6.6" fill="{RED}">ALARM LEVEL, DETECTOR DATA SHEET</text>'
+            + f'<path d="M{c9_ex(23, 0):.1f} {c9_ey(.12):.1f}' + "".join(f'L{c9_ex(h, m):.1f} {c9_ey(v):.1f}' for h, m, v in c9_n6) + f'" stroke="{NAVY}" stroke-width="2.2" fill="none"/>'
+            + "".join(f'<path d="M{c9_ex(h, m):.1f} {c9_ey(v)-3:.1f}V{c9_ey(v)-10:.1f}" stroke="#5b636b" stroke-width="1"/><text x="{c9_ex(h, m)+dx:.1f}" y="{c9_ey(v)-13:.1f}" text-anchor="middle" {FONT} font-size="6.8" fill="#2b2f36">{t}</text>'
+                      for h, m, v, t, dx in ((3, 36, 1.0, "0336", -12), (3, 52, 4.0, "0352", -2), (4, 40, 4.0, "0440", 0)))
+            + "".join(f'<text x="{c9_ex(h, 0):.1f}" y="154" text-anchor="middle" {FONT} font-size="6.4" fill="#5b636b">{h:02d}00</text>' for h in (23, 0, 1, 2, 3, 4, 5)))
+c8_clips9 = "".join(f'<rect x="{x}" y="{y}" width="10" height="6" rx="2" fill="#2b2f36"/>' for x, y in ((156, 114), (540, 116), (152, 134), (548, 134)))
+A["f9-end"] = svg("f9-end", c11_quarter("f9-end", night=True, photo=False, detector=False) + c8_clips9
+                  + f'<rect width="{W}" height="{H}" fill="#0b0e14" opacity=".35"/>'
+                  + f'<ellipse cx="320" cy="96" rx="290" ry="100" fill="#dfe8f2" opacity=".06"/>'
+                  + c3_tablet(74, 14, 470, 160, c9_graph, rot=-.6))
 
 # ---------------------------------------------------------------- Chapter 10
-# Chapter 10 keys: f10-lesson, f10s1, f10s2, f10s3, f10s4, f10s5, f10s6, f10s8, f10s9, f10s10, f10s12, f10-end. Weeks 24 to 28,
-# July: summer haze, the peaks nearly bare. Skipped: f10s7 (a software build on a branch, nothing to see but a screen) and f10s11
-# (the same rack bay and harnesses as f10s9 and f10s10; the swapped harness itself is the debrief picture).
+# Chapter 10 (redrawn 2026-12-14 for the commissioning frame, "The Harness"). Flight day 10: the house turns itself off one module an
+# hour from 0700, and every stage jumps HEARTH's bus. The present is aboard all day (0718 the galley panel after the arc; 0912 the
+# open wall behind four, the head turned over in the inspection mirror, and the wall's temperature on night one, night six and last
+# night; 1040 the vestibule, Abe coming through with his head in a paper towel and Lucia's watch running; 1112 Jun's pigtail drawing
+# and the house's crimp tool; 1400 Rosa Navarro's private family conference on the tablet clipped to the galley's panel door; 2000
+# four's wall still open with the house's head in it; 2112 Gus's photo of the tag). The flashbacks are weeks 25 to 28 of the build on
+# the ground (Tiago's twenty one steps, the harnesses off the pegboard, the rack bay after first power, W-114 dash three in its bag,
+# the cargo built test cell) and the high bay today, where Gus picks up. Aboard pictures keep ch1 to ch9's look: the padded wall, one
+# light source, no fire ever drawn; the arc's only marks are a brown cover and a thumbprint of soot. No face is ever drawn: Rosa is
+# cropped below the chin, her glasses hanging on their cord. The slate, DAY 10. SHE GOT THEM., is the banner (tools/chapter_art_asep.py).
+# Keys: f10-lesson (the avionics shop at Erie, Colleen's Saturday, unchanged), f10s1 (aboard), f10s2 (ground, the earlier f10s1 wall
+# redrawn as taped sheets), f10s3 (ground, the earlier f10s2 shop), f10s4, f10s5, f10s6 (aboard), f10s7 (aboard, the call), f10s8
+# (ground, the earlier f10s9 rack bay with f10s10's page), f10s9 (ground, the earlier f10-end drawing), f10s10 (ground, the earlier
+# f10s4 drawing), f10s11 (aboard), f10s12 (the high bay today), f10-end (aboard, the photo).
+# Left out on purpose: s7's first power flashback has no picture of its own, because Rosa's call is the scene and the rack bay where
+# first power happened is f10s8's. Nothing drawn shows an answer: no bench tester in f10s3 (bench testing is s3's answer), no spring
+# scale in f10s6 (the pull test is s6's), the rack's power harness in f10s8 runs under its cover with no dash showing (which dash is in
+# there is s9's reveal), no yellow tape on the stand-in's harness (that comes only from s3's best pick), no tag among Gus's thumbnails
+# in f10s12 (the tag is the closing's), and no record line in f10s11 (capturing the change is s11's answer). The galley connector in
+# f10s1 shows its soot, not the pushed back contact the plan finds.
 
 
 def c10_pegboard(x, y, w, h, wires=True):
@@ -2648,6 +3199,20 @@ def c10_spool(x, y, r=26, col=RED, full=True):
             + f'<circle cx="{x}" cy="{y}" r="{r*.36:.1f}" fill="#d3d8dd"/><circle cx="{x}" cy="{y}" r="{r*.12:.1f}" fill="#3a3f46"/>')
 
 
+def c10_caps(x, y, t, size=12, ink="#2b2f36", skew=-8):
+    """Tiago's square capitals, leaning a little forward, with a bar through every seven (he crosses his sevens, like his father in
+    Porto). Arial's digits and capitals are measured so the bar lands on the seven; only digits, slashes, dots, spaces and capitals."""
+    adv = {"/": .278, ".": .278, " ": .278, "1": .556, "I": .278, "M": .833, "W": .944, "O": .778, "Q": .778, "G": .778, "C": .722,
+           "D": .722, "H": .722, "N": .722, "R": .722, "U": .722, "A": .722, "B": .722, "K": .722, "V": .667, "E": .667, "P": .667,
+           "S": .667, "X": .667, "Y": .667, "T": .611, "F": .611, "Z": .611, "L": .611, "J": .556, "-": .333}
+    bars, cx = "", 0.0
+    for ch in t:
+        if ch == "7":
+            bars += f'<path d="M{cx*size+size*.13:.1f} {-size*.36:.1f}H{cx*size+size*.5:.1f}" stroke="{ink}" stroke-width="{size*.11:.1f}"/>'
+        cx += adv.get(ch, .556)
+    return f'<g transform="translate({x} {y}) skewX({skew})"><text x="0" y="0" {FONT} font-size="{size}" fill="{ink}">{t}</text>{bars}</g>'
+
+
 # Lesson: the avionics shop at the Erie airport on a Saturday. A technician's harness board: the drawing taped above, a nail at every
 # branch, wires cut, labeled and tied in place; beyond it Colleen's blue and white airplane with its instrument panel open. A wire draws in.
 A["f10-lesson"] = svg("f10-lesson", highbay("f10-lesson", floor_y=176, door=(470, 150))
@@ -2658,138 +3223,379 @@ A["f10-lesson"] = svg("f10-lesson", highbay("f10-lesson", floor_y=176, door=(470
                       + table(40, 180, 340, h=40) + f'<rect x="300" y="168" width="40" height="12" rx="2" fill="#c0473b"/><path d="M90 176l22 -8" stroke="#2b2f36" stroke-width="3"/>'
                       + c10_spool(400, 160, 18, "#e0a83c"))
 
-# s1 Twenty one steps: Tiago's office off the high bay. Twenty one numbered cards across the wall in a winding line from FIRST BREAKER
-# to RACK MAKING AIR, and through his window HEARTH on its cradle with the stand-in rack inside.
-cards = "".join(f'<rect x="{30+(i%7)*62}" y="{24+(i//7)*44}" width="50" height="32" fill="{("#f4dd6b", "#bfe0ef", "#f6c7b6")[i//7]}" transform="rotate({(i*7)%5-2} {55+(i%7)*62} {40+(i//7)*44})"/><text x="{36+(i%7)*62}" y="{38+(i//7)*44}" {HAND} font-size="9" fill="#4a4030">{i+1}</text>' for i in range(21))
-A["f10s1"] = svg("f10s1", office_wall("#e2ddd2", 170) + cards
-                 + f'<path d="M80 72V68M420 116V112" stroke="#9aa4ad"/><text x="34" y="164" {HAND} font-size="9" fill="{NAVY}">first breaker</text><text x="360" y="164" {HAND} font-size="9" fill="{NAVY}">rack makes air</text>'
+# s1 One an hour: 0718, masks still on, the galley dark. The back of the galley's power panel open: the fat round connector that
+# carries the galley's power in from the bus, a thumbprint of soot fanned across the metal behind it, and the galley branch breaker
+# open below. On the right Tess's navy sleeve and gloved hand holding the panel's back cover at arm's length, its inside gone brown.
+# No flame, no smoke left. One flashlight beam; the panel's fault lamp blinks.
+def c10_breaker(x, y, label, closed):
+    """A branch breaker in its guard: the toggle up for closed, down for open, and its label."""
+    return (f'<rect x="{x}" y="{y}" width="112" height="26" rx="3" fill="#2b2f36"/><rect x="{x+6}" y="{y+4}" width="14" height="18" rx="2" fill="#1b1f25"/>'
+            f'<rect x="{x+9}" y="{y+(6 if closed else 13)}" width="8" height="7" rx="1" fill="{"#c9ccd1" if closed else "#8d969f"}"/>'
+            f'<text x="{x+26}" y="{y+11.5}" {FONT} font-size="7.2" fill="#c9ccd1">{label}</text>'
+            f'<text x="{x+26}" y="{y+21.5}" {FONT} font-size="7" fill="{"#7fe0a0" if closed else "#e2a531"}">{"CLOSED" if closed else "OPEN"}</text>')
+
+
+c10_pins = "".join(f'<circle cx="{238+15*math.cos(math.radians(a)):.1f}" cy="{112+15*math.sin(math.radians(a)):.1f}" r="2.4" fill="#c9ccd1"/>' for a in range(0, 360, 45))
+c10_soot = (f'<defs><radialGradient id="f10s1-soot" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#241a12" stop-opacity=".75"/><stop offset=".55" stop-color="#3a2a1c" stop-opacity=".35"/>'
+            f'<stop offset="1" stop-color="#3a2a1c" stop-opacity="0"/></radialGradient>'
+            f'<radialGradient id="f10s1-brown" cx=".45" cy=".5" r=".6"><stop offset="0" stop-color="#5a4026"/><stop offset=".7" stop-color="#8a6a4a"/><stop offset="1" stop-color="#a08a6a"/></radialGradient></defs>'
+            f'<ellipse cx="262" cy="94" rx="70" ry="44" fill="url(#f10s1-soot)" transform="rotate(-18 262 94)"/>'
+            + "".join(f'<path d="M248 104L{248+62*math.cos(math.radians(a)):.1f} {104+62*math.sin(math.radians(a)):.1f}" stroke="#2a2018" stroke-width="2.2" opacity=".14" stroke-linecap="round"/>' for a in range(-80, 10, 14)))
+c10_panel = (f'<rect x="92" y="24" width="292" height="176" rx="8" fill="#3a3f48"/><rect x="102" y="34" width="272" height="156" rx="4" fill="#6b737d"/>'
+             f'<rect x="102" y="34" width="272" height="18" rx="3" fill="#e9e6df"/><text x="238" y="47" text-anchor="middle" {FONT} font-size="9" fill="#2b2f36">GALLEY POWER  ·  BACK</text>'
+             + c10_soot
+             + f'<path d="M102 140Q150 140 176 124Q196 114 206 112" stroke="#2a2d33" stroke-width="16" fill="none" stroke-linecap="round"/>'
+             f'<path d="M102 140Q150 140 176 124Q196 114 206 112" stroke="#4a5058" stroke-width="2" fill="none" stroke-dasharray="3 6"/>'
+             f'<circle cx="238" cy="112" r="34" fill="#8d969f"/><circle cx="238" cy="112" r="27" fill="#5b636b"/><circle cx="238" cy="112" r="22" fill="#2b2f36"/>'
+             + c10_pins + f'<circle cx="238" cy="112" r="2.4" fill="#c9ccd1"/>'
+             + "".join(f'<rect x="{231+44*math.cos(math.radians(a)):.1f}" y="{108+44*math.sin(math.radians(a)):.1f}" width="14" height="8" rx="2" fill="#7d868f" transform="rotate({a} {238+44*math.cos(math.radians(a)):.1f} {112+44*math.sin(math.radians(a)):.1f})"/>' for a in (45, 135, 225, 315))
+             + f'<rect x="300" y="64" width="62" height="40" rx="4" fill="#4a5058"/><text x="331" y="82" text-anchor="middle" {FONT} font-size="6.4" fill="#c9ccd1">WATER HTR</text><text x="331" y="92" text-anchor="middle" {FONT} font-size="6.4" fill="#c9ccd1">CTRL</text>'
+             f'<path d="M272 112Q300 112 314 104" stroke="#2a2d33" stroke-width="6" fill="none"/>'
+             f'<circle class="blink" cx="362" cy="42" r="3" fill="#e2a531"/>'
+             + c10_breaker(256, 158, "GALLEY BRANCH", False))
+c10_cover = (f'<g transform="rotate(-9 512 108)"><rect x="428" y="40" width="168" height="136" rx="8" fill="#7d868f"/><rect x="436" y="48" width="152" height="120" rx="5" fill="url(#f10s1-brown)"/>'
+             + "".join(f'<circle cx="{x}" cy="{y}" r="3.2" fill="#5b636b"/>' for x, y in ((442, 46), (582, 46), (442, 170), (582, 170)))
+             + f'<ellipse cx="490" cy="104" rx="30" ry="20" fill="#2a2018" opacity=".3"/></g>')
+A["f10s1"] = svg("f10s1", c1_wall("f10s1", red=False) + f'<rect width="{W}" height="{H}" fill="#000" opacity=".3"/>' + c3_galley()
+                 + c10_panel + c10_cover
+                 + c1_hand(614, 104, rot=186, s=.95, sleeve="#334e6e", skin="#4a515e")
+                 + c1_beam(0, 0, 238, 110, 170, ".09"))
+
+# s2 Twenty one steps (flashback, the earlier f10s1 wall redrawn): Monday of week twenty five, Tiago's office off the high bay. His
+# integration sequence across the wall, twenty one sheets of paper taped edge to edge, from FIRST BREAKER to RACK MAKES AIR, every
+# number in his square capitals leaning a little forward, and the sevens crossed, step seven and step seventeen. Through his window
+# HEARTH on its cradle in the high bay. His desk, a mug, a clipboard. The coffee steams.
+c10_sheets = ""
+for i in range(21):
+    sx, sy = 24 + (i % 7) * 60, 16 + (i // 7) * 44
+    c10_sheets += (f'<rect x="{sx}" y="{sy}" width="60" height="44" fill="#fbfaf6" stroke="#dcd7cb" stroke-width=".8"/>'
+                   + c10_caps(sx + 5, sy + 15, str(i + 1), size=13))
+    if i == 0:
+        c10_sheets += c10_caps(sx + 5, sy + 28, "FIRST", 7) + c10_caps(sx + 5, sy + 37, "BREAKER", 7)
+    elif i == 20:
+        c10_sheets += c10_caps(sx + 5, sy + 28, "RACK MAKES", 6.4) + c10_caps(sx + 5, sy + 37, "AIR", 6.4)
+    else:
+        c10_sheets += "".join(f'<path d="M{sx+6} {sy+25+k*7}h{22+((i*13+k*7)%24)}" stroke="#8d949b" stroke-width="2" stroke-linecap="round"/>' for k in range(3))
+c10_tape = "".join(f'<rect x="{24+c*60-6}" y="{16+r*44-3}" width="12" height="6" fill="#e9dfb0" opacity=".9"/>' for c in range(0, 8, 2) for r in range(0, 4, 3))
+A["f10s2"] = svg("f10s2", office_wall("#e2ddd2", 170) + c10_sheets + c10_tape
                  + f'<rect x="466" y="20" width="160" height="120" fill="#c9c2b2"/><rect x="472" y="26" width="148" height="108" fill="#d7dad5"/>'
-                 + f'<g transform="translate(470 26) scale(.55)">{module_side("f10s1m", 60, 40, L=170, D=80)}</g><rect x="472" y="120" width="148" height="14" fill="#9aa0a3"/>'
+                 + f'<g transform="translate(470 26) scale(.55)">{module_side("f10s2m", 60, 40, L=170, D=80)}</g><rect x="472" y="120" width="148" height="14" fill="#9aa0a3"/>'
                  + table(0, 176, 640, legs=False) + mug(560, 176, "#3f7fc8") + clipboard(250, 150, 40, 30, rot=-8, lines=2))
 
-# s2 Cargo stock: the harness shop door. Pegboards with harnesses half laid, the flight wire spool on the shelf nearly empty and
-# tagged, and beside it a full spool of cargo stock, same gauge, same colors.
-A["f10s2"] = svg("f10s2", office_wall("#d9dbd6", 176, "#8a9094") + c10_pegboard(30, 30, 230, 120) + c10_pegboard(280, 30, 150, 120, wires=False)
-                 + f'<path d="M290 80H420" stroke="#e8e6e0" stroke-width="6" stroke-linecap="round"/>'
-                 + f'<rect x="450" y="118" width="170" height="8" fill="{WOOD2}"/><path d="M460 126V176M610 126V176" stroke="{WOOD2}" stroke-width="5"/>'
-                 + c10_spool(490, 92, 26, "#3f7fc8", full=False) + c10_spool(568, 90, 28, "#3f7fc8", True)
-                 + f'<rect x="474" y="122" width="34" height="12" fill="#f6f1d6" stroke="#b8ae86"/><text x="491" y="131" text-anchor="middle" {FONT} font-size="6.5" fill="{NAVY}">FLIGHT</text>'
-                 + f'<rect x="550" y="122" width="36" height="12" fill="#f6f1d6" stroke="#b8ae86"/><text x="568" y="131" text-anchor="middle" {FONT} font-size="6.5" fill="{NAVY}">CARGO</text>'
-                 + table(30, 160, 400, h=50) + f'<path d="M120 156q30 -14 60 0t60 0" stroke="#e8e6e0" stroke-width="5" fill="none"/>')
+# s3 Off the pegboard (flashback, the earlier f10s2 shop): two weeks later at the harness shop door. Flight harnesses on their
+# pegboards, each with its label, W-114 dash three for the rack's power and W-117 dash three for its data, and a third board still bare
+# but for its drawing, W-131, quarter four's detector, at revision C after two changes. On the shelf a spool of cargo wire and a spool
+# of flight wire, and on the table one finished harness coiled with its label. No tester on the bench.
+def c10_label(x, y, t, size=7.4, w=None):
+    w = w or len(t) * size * .62 + 10
+    return (f'<rect x="{x}" y="{y}" width="{w:.1f}" height="{size+6:.1f}" rx="1.5" fill="#fbfaf6" stroke="#9aa4ad" stroke-width=".8"/>'
+            f'<text x="{x+w/2:.1f}" y="{y+size+2.2:.1f}" text-anchor="middle" {FONT} font-size="{size}" fill="{NAVY}">{t}</text>')
 
-# s3 Document two hundred and fifteen: the shelf over Wes's desk, the red handled valve from the relief line sitting there with its
-# tag still on, and on his monitor below the lessons learned folder, two hundred and fourteen files and an empty new one.
-files = "".join(f'<rect x="8" y="{14+i*9}" width="7" height="6" fill="#e0b25c"/><rect x="19" y="{15+i*9}" width="{60+(i*17)%50}" height="3" fill="#b9c0c6"/><text x="140" y="{19+i*9}" {FONT} font-size="5" fill="#9aa4ad">{2016-i % 3}</text>' for i in range(5))
-A["f10s3"] = svg("f10s3", office_wall("#e6e2d8", 170) + window_view("f10s3", 470, 30, 140, 90, snow=False, ground="#8fa070")
-                 + f'<rect x="120" y="60" width="260" height="8" fill="{WOOD2}"/>'
-                 + f'<g transform="translate(250 52)"><rect x="-22" y="-8" width="44" height="12" rx="3" fill="#9aa3ab"/><rect x="-14" y="-20" width="28" height="14" rx="4" fill="#8d969f"/><rect x="-28" y="-26" width="56" height="7" rx="3" fill="{RED}"/></g>'
-                 + f'<g class="sway" style="--o:270px 50px"><path d="M270 50v10" stroke="#6b6f75" stroke-width="1"/><rect x="258" y="60" width="38" height="22" rx="2" fill="#f4dd6b" stroke="#b8a040"/><text x="262" y="69" {FONT} font-size="4.6" fill="#5a4a2a">CLOSE FOR</text><text x="262" y="76" {FONT} font-size="4.6" fill="#5a4a2a">PROOF TEST</text></g>'
-                 + binder(140, 26, 30, 34, "#2d4f7a") + binder(172, 30, 26, 30, "#5fa37a")
-                 + monitor(150, 90, 200, 74, f'<rect width="192" height="66" fill="#fff"/><rect width="192" height="9" fill="#dfe5ea"/><text x="4" y="7" {FONT} font-size="5.5" fill="{NAVY}">Lessons Learned (214)</text>{files}', stand=False)
-                 + table(0, 170, 640, legs=False) + f'<rect x="200" y="176" width="100" height="10" rx="3" fill="#3a3f46"/>' + mug(420, 176, "#5a6f86"))
 
-# s4 Built for cargo: outside the pressure test cell. The nitrogen supply, a row of tall gas cylinders on a manifold, the line running
-# into the cell wall, the compressor on its pad, and the cell's gauge with its calibration sticker. A facilities calendar by the door.
-A["f10s4"] = svg("f10s4", test_cell("f10s4") + "".join(f'<rect x="{40+i*26}" y="60" width="20" height="110" rx="9" fill="#5f8a6a"/><rect x="{44+i*26}" y="52" width="12" height="10" rx="2" fill="#8d969f"/>' for i in range(6))
-                 + f'<path d="M50 56H186V40H330V96" stroke="#9aa3ab" stroke-width="5" fill="none"/><rect x="320" y="96" width="20" height="16" fill="#7d868f"/>'
-                 + f'<rect x="360" y="70" width="100" height="100" fill="#6b747c"/><rect x="366" y="76" width="88" height="94" fill="#7d868f"/><rect x="440" y="116" width="8" height="20" rx="2" fill="#e2a531"/>'
-                 + gauge(520, 70, 22, 50, red_from=95) + f'<rect x="506" y="96" width="28" height="12" fill="#f4f1d0" stroke="#c9b86a"/><text x="520" y="104.5" text-anchor="middle" {FONT} font-size="5.5" fill="#5a4a2a">CAL DUE</text>'
-                 + f'<rect x="210" y="130" width="96" height="40" rx="4" fill="#3f6a8a"/><rect x="216" y="136" width="40" height="28" fill="#2f5a7a"/>' + "".join(f'<path d="M{264+k*8} 136v28" stroke="#2f5a7a" stroke-width="3"/>' for k in range(5))
-                 + f'<rect x="560" y="40" width="64" height="70" fill="#fbfcfd"/><rect x="560" y="40" width="64" height="12" fill="{RED}"/>' + "".join(f'<rect x="{564+(i%5)*12}" y="{56+(i//5)*12}" width="10" height="10" fill="#eef1f3"/>' for i in range(20))
-                 + f'<rect x="588" y="80" width="10" height="10" fill="#f6c7b6"/><rect x="600" y="80" width="10" height="10" fill="#f6c7b6"/>')
+def c10_dwg(x, y, w, a, b=""):
+    """The harness drawing taped above its board: drawing number and title, and its revision."""
+    out = f'<rect x="{x}" y="{y}" width="{w}" height="22" fill="#eef3f7" stroke="#c9d3db"/><text x="{x+5}" y="{y+9}" {FONT} font-size="6.4" fill="{NAVY}">{a}</text>'
+    if b:
+        out += f'<text x="{x+5}" y="{y+18}" {FONT} font-size="6" fill="#5b636b">{b}</text>'
+    return out
 
-# s5 Off the pegboard: a Sunday in July north of Pueblo. The utility's control center, a low tan building with no sign on it, a chain
-# link fence all the way around and a gate, a few cars in the lot, the dry plains and the mountains to the west. Clouds drift.
-mesh = "".join(f'<path d="M{x} 140L{x+20} 176M{x+20} 140L{x} 176"/>' for x in range(0, 640, 10))
-A["f10s5"] = svg("f10s5", f'<rect width="{W}" height="{H}" fill="url(#f10s5-sky)"/>{clouds(pts=((60, 26, .9), (440, 18, .7)))}'
-                 + mountains(0, far="#9aa4bc", near="#8a8f9a", snowy=False)
-                 + f'<rect y="132" width="{W}" height="88" fill="#cbb98a"/>'
-                 + f'<rect x="150" y="96" width="340" height="44" fill="#d6c3a0"/><rect x="150" y="92" width="340" height="6" fill="#b9a684"/>'
-                 + "".join(f'<rect x="{170+i*42}" y="108" width="22" height="10" fill="#6f7f8a"/>' for i in range(8)) + f'<rect x="300" y="116" width="26" height="24" fill="#8a7a62"/>'
-                 + f'<rect x="440" y="76" width="4" height="20" fill="#8d969f"/><path d="M430 80h24" stroke="#8d969f" stroke-width="2"/>'
-                 + f'<rect y="176" width="{W}" height="44" fill="#6b6f72"/><path d="M0 196H640" stroke="#e8e6e0" stroke-width="1.5" stroke-dasharray="20 14"/>'
-                 + "".join(f'<rect x="{x}" y="146" width="30" height="12" rx="4" fill="{c}"/><circle cx="{x+7}" cy="158" r="3" fill="#222"/><circle cx="{x+23}" cy="158" r="3" fill="#222"/>' for x, c in ((190, "#8a3a32"), (240, "#d6dade"), (420, "#3f5a7a")))
-                 + f'<g stroke="#8a9096" stroke-width="1" opacity=".75">{mesh}</g><path d="M0 140H280M360 140H640" stroke="#8a9096" stroke-width="2.5"/>'
-                 + "".join(f'<rect x="{x}" y="138" width="3" height="38" fill="#7a8088"/>' for x in range(0, 640, 70))
-                 + f'<rect x="280" y="138" width="4" height="40" fill="#7a8088"/><rect x="356" y="138" width="4" height="40" fill="#7a8088"/>'
-                 + f'<rect x="80" y="168" width="34" height="14" rx="5" fill="#5f6f7a"/><circle cx="88" cy="182" r="3.5" fill="#222"/><circle cx="106" cy="182" r="3.5" fill="#222"/>',
-                 sky("f10s5", "#5d92c4", "#b1cde0", "#ece6d4"))
 
-# s6 Fit isn't function: Tamarack's rack in FRO's high bay on its dolly under a clean tent, the box truck backed up at the open door
-# behind it with the summer haze on the Range, and Irena's own torque wrench on the rack's crate lid. The tent's light glows.
-A["f10s6"] = svg("f10s6", highbay("f10s6", floor_y=170, door=(400, 220))
-                 + f'<rect x="420" y="96" width="120" height="74" fill="#e8e6e0"/><rect x="540" y="114" width="60" height="56" fill="#d3d6da"/><rect x="552" y="122" width="34" height="22" fill="#5f7f9a"/><circle cx="452" cy="172" r="9" fill="#222"/><circle cx="572" cy="172" r="9" fill="#222"/>'
-                 + f'<path d="M110 60H330L346 176H94Z" fill="#eef4f8" opacity=".75"/><path d="M110 60H330" stroke="#9aa4ad" stroke-width="3"/><path d="M110 60L94 176M330 60L346 176" stroke="#9aa4ad" stroke-width="2"/>'
-                 + f'<rect class="glow" x="150" y="64" width="140" height="4" fill="#fff6dc"/>'
-                 + f'<rect x="170" y="80" width="100" height="82" fill="#9aa3ab"/><g fill="#6c7680">' + "".join(f'<rect x="178" y="{88+k*14}" width="84" height="9"/>' for k in range(5)) + '</g>'
-                 + f'<rect x="246" y="90" width="14" height="10" fill="#1c2a22"/><rect x="160" y="162" width="120" height="8" fill="#24527e"/><circle cx="172" cy="174" r="4" fill="#222"/><circle cx="268" cy="174" r="4" fill="#222"/>'
-                 + f'<rect x="20" y="150" width="70" height="26" fill="#c9a06c"/><path d="M28 146l40 -6" stroke="#5b636b" stroke-width="4" stroke-linecap="round"/><circle cx="70" cy="140" r="5" fill="#5b636b"/>')
+A["f10s3"] = svg("f10s3", office_wall("#d9dbd6", 176, "#8a9094")
+                 + c10_pegboard(20, 40, 200, 112) + c10_dwg(30, 14, 180, "W-114  RACK POWER", "REV B")
+                 + c10_label(150, 112, "W-114-3")
+                 + c10_pegboard(232, 40, 176, 112) + c10_dwg(242, 14, 156, "W-117  RACK DATA", "REV B")
+                 + c10_label(338, 112, "W-117-3")
+                 + c10_pegboard(420, 40, 96, 112, wires=False)
+                 + f'<g transform="rotate(-2 468 76)"><rect x="428" y="52" width="80" height="50" fill="#eef3f7" stroke="#c9d3db"/>'
+                 f'<text x="434" y="64" {FONT} font-size="7" fill="{NAVY}">W-131</text><text x="434" y="74" {FONT} font-size="5.8" fill="#5b636b">QTR 4 DETECTOR</text>'
+                 f'<path d="M436 84H500M452 84L446 78M484 84L490 90" stroke="{NAVY}" stroke-width="1.4" fill="none"/>'
+                 f'<text x="434" y="99" {FONT} font-size="5.6" fill="#9aa4ad">REV A</text><path d="M433 97h18" stroke="{RED}" stroke-width="1"/>'
+                 f'<text x="458" y="99" {FONT} font-size="5.6" fill="#9aa4ad">REV B</text><path d="M457 97h18" stroke="{RED}" stroke-width="1"/>'
+                 f'<text x="504" y="99" text-anchor="end" {FONT} font-size="6.4" fill="{RED}">REV C</text></g>'
+                 + f'<rect x="528" y="118" width="104" height="8" fill="{WOOD2}"/><path d="M536 126V176M624 126V176" stroke="{WOOD2}" stroke-width="5"/>'
+                 + c10_spool(554, 96, 21, "#8d969f", True) + c10_spool(606, 96, 21, "#3f7fc8", True)
+                 + c10_label(536, 128, "CARGO", 6.4, 36) + c10_label(588, 128, "FLIGHT", 6.4, 36)
+                 + table(20, 164, 400, h=50)
+                 + "".join(f'<ellipse cx="300" cy="{160+k*2}" rx="{56-k*7}" ry="{9-k}" fill="none" stroke="#e8e6e0" stroke-width="4"/>' for k in range(3))
+                 + c10_label(336, 150, "W-108-3", 6.4) + mug(90, 164, "#5a6f86", hot=False))
 
-# s8 Three hundred photos: the integration table at noon on install day. Tiago's as-run binder open with pencil marks, Gus's phone with
-# a grid of photos, Jun's laptop on the model check, and Tamarack's thumb drive lying beside its stamped printout.
-grid = "".join(f'<rect x="{2+(i%3)*8}" y="{4+(i//3)*8}" width="7" height="7" fill="{("#9fb4c4", "#c9b48a", "#8d969f")[i%3]}"/>' for i in range(15))
-A["f10s8"] = svg("f10s8", f'<rect width="{W}" height="{H}" fill="#9aa0a3"/>' + f'<rect x="20" y="10" width="600" height="200" rx="6" fill="#c8b89a"/>'
-                 + f'<path d="M60 40L200 30L204 190L56 196Z" fill="#fbfaf6"/><path d="M200 30L330 40L334 194L204 190Z" fill="#f6f4ee"/><path d="M200 30L204 190" stroke="#2d4f7a" stroke-width="6"/>'
-                 + "".join(f'<path d="M{72+(i%2)*142} {54+(i//2)*14}h{70+(i*13)%40}" stroke="#7d868f" stroke-width="1.6"/>' for i in range(18))
-                 + f'<path d="M90 110l8 6l14 -14M230 82l8 6l14 -14" stroke="#555" stroke-width="2" fill="none"/>'
-                 + laptop(450, 150, 1.0, model_blocks([(10, 10, 24, 12, "RACK"), (60, 10, 30, 12, "HEARTH"), (10, 40, 24, 12, "PWR"), (60, 40, 30, 12, "DATA")], [(0, 1), (2, 3), (0, 2), (1, 3)]))
-                 + phone(380, 168, 1.1, f'<rect width="26" height="50" fill="#20262e"/>{grid}', rot=-14)
-                 + paper(510, 160, 90, 44, rot=6, lines=3, inner=f'<text x="520" y="174" {FONT} font-size="7" fill="{RED}">PROPRIETARY</text>')
-                 + f'<rect x="470" y="186" width="22" height="9" rx="2" fill="#3a3f46"/><rect x="492" y="188" width="8" height="5" fill="#9aa4ad"/>')
+# s4 She won't need it: 0912, step ten. Quarter four's wall open behind the pillow: the head's empty mount, the short gray harness with
+# the shop's label, W-131 dash three, and a tie wrap with Gus's G on its tab. Tess's photo and Rosie's rocket taped a hand from the
+# hole. Nadia's right hand holds the head, turned over, in OCSC's clear bag; her left holds the inspection mirror, and in the mirror
+# the back of the head: four posts under their clear coating, three bright, the fourth (the alarm line) wearing a hairline gray ring
+# around its solder. On the right Jun's page of the wall's temperature behind the pillow: night one 11, night six 7, last night 5.
+# Morning cabin light; the head's light blinks green in its bag.
+c10_hole = (f'<rect x="20" y="38" width="128" height="80" rx="5" fill="#2a2e36"/><rect x="26" y="44" width="116" height="68" rx="3" fill="#16191e"/>'
+            + "".join(f'<path d="M{26+k*29} 112L{40+k*29} 44M{54+k*29} 112L{40+k*29} 44" stroke="#2c3138" stroke-width="2"/>' for k in range(4))
+            + f'<path d="M26 98H142" stroke="#5f7f9a" stroke-width="7"/><path d="M26 98H142" stroke="#8fb0c8" stroke-width="1.4" opacity=".6"/>'
+            f'<circle cx="74" cy="66" r="14" fill="none" stroke="#9aa4ad" stroke-width="3"/><circle cx="74" cy="66" r="3" fill="#9aa4ad"/>'
+            f'<path d="M74 80Q76 100 110 108" stroke="#8d969f" stroke-width="5" fill="none"/>'
+            f'<rect x="90" y="96" width="4" height="12" rx="1" fill="#f6f4ee" transform="rotate(20 92 102)"/><rect x="94" y="92" width="9" height="7" fill="#f6f4ee"/>'
+            f'<text x="98.5" y="98" text-anchor="middle" {HAND} font-size="6" fill="#2b2f36">G</text>'
+            + c10_label(100, 120, "W-131-3", 6.4))
+c10_head_back = (f'<g transform="translate(300 150) rotate(-12)"><circle r="24" fill="#e9e6df" stroke="#c9ccd1" stroke-width="2"/>'
+                 + "".join(f'<circle cx="{dx}" cy="{dy}" r="3.2" fill="#9aa3ab"/><circle cx="{dx}" cy="{dy}" r="1.4" fill="#eef1f3"/>' for dx, dy in ((-7, -7), (7, -7), (-7, 7), (7, 7)))
+                 + f'<rect x="-30" y="-30" width="60" height="60" rx="8" fill="#e9f2f7" opacity=".2" stroke="#cfdbe3" stroke-width="1.5"/>'
+                 f'<circle class="blink" cx="18" cy="-18" r="2" fill="{GRN}"/>'
+                 f'<rect x="-22" y="22" width="44" height="7" fill="#f4f4f0" opacity=".9"/><text x="0" y="27.5" text-anchor="middle" {FONT} font-size="4.6" fill="{RED}">OCSC SEAL</text></g>')
+c10_wire_cols = ("#f3f1ec", "#2b2b2b", "#3f7fc8", RED)
+c10_mirror = (f'<path d="M398 214L372 132" stroke="#9aa3ab" stroke-width="5" stroke-linecap="round"/><path d="M398 214L386 176" stroke="#5b636b" stroke-width="8" stroke-linecap="round"/>'
+              f'<defs><radialGradient id="f10s4-mir" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#f2f6f8"/><stop offset="1" stop-color="#b9c6cf"/></radialGradient>'
+              f'<clipPath id="f10s4-mc"><circle cx="378" cy="88" r="44"/></clipPath></defs>'
+              f'<circle cx="378" cy="88" r="49" fill="#7d868f"/><circle cx="378" cy="88" r="44" fill="url(#f10s4-mir)"/>'
+              f'<g clip-path="url(#f10s4-mc)"><circle cx="378" cy="88" r="36" fill="#e9e6df"/>'
+              + "".join(f'<path d="M{378+dx} {88+dy}L{378+dx*4} {88+dy*4}" stroke="{c}" stroke-width="5"/>' for (dx, dy), c in zip(((-13, -13), (13, -13), (-13, 13), (13, 13)), c10_wire_cols))
+              + "".join(f'<circle cx="{378+dx}" cy="{88+dy}" r="7.5" fill="#cfd5da"/><circle cx="{378+dx}" cy="{88+dy}" r="5" fill="#eef1f3"/><ellipse cx="{378+dx-1.5}" cy="{88+dy-2}" rx="2.2" ry="1.4" fill="#fff" opacity=".9"/>'
+                        for dx, dy in ((-13, -13), (13, -13), (-13, 13), (13, 13)))
+              + f'<circle cx="378" cy="88" r="30" fill="#dfe9ef" opacity=".22"/>'
+              f'<circle cx="391" cy="101" r="8.6" fill="none" stroke="#4a5058" stroke-width="1.3"/></g>'
+              f'<path d="M334 68Q352 46 380 44" stroke="#fff" stroke-width="3" fill="none" opacity=".5"/>')
+c10_temps = (f'<rect width="150" height="150" fill="#f6f8fa"/>' + c6_head(150, "FRO LOOP  ·  JUN  ·  QTR 4")
+             + f'<text x="8" y="34" {FONT} font-size="7.4" fill="#5b636b">HULL BEHIND PILLOW, °C</text>'
+             + "".join(f'<text x="8" y="{56+i*32}" {FONT} font-size="8.4" fill="#2b2f36">{a}</text>'
+                       f'<rect x="8" y="{61+i*32}" width="{v*9}" height="10" fill="{c}"/><text x="{14+v*9}" y="{70+i*32}" {MONO} font-size="11" fill="#2b2f36">{v}</text>'
+                       for i, (a, v, c) in enumerate((("NIGHT 1", 11, "#9fbcd6"), ("NIGHT 6", 7, "#7fa2c4"), ("LAST NIGHT", 5, "#5f84aa")))))
+A["f10s4"] = svg("f10s4", c1_wall("f10s4", red=False, base="#8b8f97", pad="#a2a6ae")
+                 + c10_hole
+                 + f'<g transform="translate(-82 -8)">{c8_photo}</g><g transform="translate(-2 2)">{c8_rocket}</g>'
+                 + c1_hand(272, 196, rot=-62, s=1.0, sleeve="#3f6fa0", skin=SKIN[1]) + c10_head_back
+                 + c1_hand(420, 212, rot=-110, s=.9, sleeve="#3f6fa0", skin=SKIN[1]) + c10_mirror
+                 + c3_tablet(446, 22, 150, 150, c10_temps, rot=2))
 
-# s9 First power: inside HEARTH at the rack bay in the evening. The power panel with its row of breakers and the procedure clipped open
-# beside it, the two flight harnesses running down from the overhead channel to the rack's back, and the rack controller's screen dark,
-# waiting. One breaker's light blinks.
-A["f10s9"] = svg("f10s9", f'<rect width="{W}" height="{H}" fill="#e4e1d8"/><rect width="{W}" height="26" fill="#cfcbbf"/><rect x="0" y="22" width="{W}" height="8" fill="#b4ad9f"/>'
+# s5 First dark of the month: 1040, the vestibule pressed up and checked. HEARTH's forward hatch open (f2s6's hatchway, f7s2's
+# angle), the house's node beyond. Abe's hand in his faded blue sweatshirt coming through head first, the head in his palm wrapped in a
+# paper towel with the little bag of screws taped to it. Beyond him at the house's hatch, Lucia's hand holding up her watch, its timer
+# counting down twelve minutes. Lucia's whiteboard numbers beside the hatch. The watch's colon blinks.
+c10_watch = (f'<defs><clipPath id="f10s5-in"><rect x="128" y="57" width="164" height="116" rx="20"/></clipPath></defs><g clip-path="url(#f10s5-in)">'
+             + c1_hand(300, 82, rot=180, s=.95, sleeve="#7a4a3a", skin=SKIN[2])
+             + f'<g transform="translate(262 82)"><rect x="-5" y="-26" width="10" height="52" rx="3" fill="#2b2f36"/><rect x="-16" y="-14" width="32" height="28" rx="6" fill="#3a3f46"/>'
+             f'<rect x="-13" y="-11" width="26" height="22" rx="3" fill="#c9d3b8"/><text x="0" y="4" text-anchor="middle" {MONO} font-size="10" fill="#1e2328">12</text>'
+             f'<text x="0" y="-4" text-anchor="middle" {FONT} font-size="4.2" fill="#3a4030">TIMER</text><text x="0" y="10" text-anchor="middle" {FONT} font-size="4" fill="#3a4030">MIN</text></g></g>')
+c10_bundle = (c1_hand(150, 138, rot=-8, s=.8, sleeve="#7f9cb6", skin=SKIN[1])
+              + f'<g transform="translate(178 132)"><path d="M-12 -6Q-14 -14 -4 -13Q4 -18 10 -11Q18 -10 15 -1Q18 8 8 9Q0 14 -8 8Q-17 6 -12 -6Z" fill="#f6f4ee"/>'
+              f'<path d="M-8 -8Q0 -4 10 -8M-10 2Q0 6 12 2" stroke="#d9d4c8" stroke-width="1" fill="none"/>'
+              f'<rect x="2" y="-22" width="14" height="11" rx="1.5" fill="#e9f2f7" opacity=".55" stroke="#cfdbe3"/><circle cx="7" cy="-16" r="1.2" fill="#9aa3ab"/><circle cx="11" cy="-15" r="1.2" fill="#9aa3ab"/>'
+              f'<rect x="4" y="-14" width="10" height="4" fill="#e9dcae" opacity=".9"/></g>')
+A["f10s5"] = svg("f10s5", c1_wall("f10s5", red=False)
+                 + c2_hatchway("f10s5", 210, 114, "house")
+                 + c10_watch + c10_bundle
+                 + c7_placard(360, 14, "FWD HATCH", "TO HOUSE")
+                 + c5_board(486, 30, 136, 122, ("VESTIBULE", "1040  PRESS OK", ("DOOR TO DOOR", RED), ("25 MIN", RED)), 10.5, 22)
+                 + c1_beam(640, 0, 260, 100, 120, ".06", pool=False))
+
+# s6 Thirty centimeters: 1112 at the galley table. Jun's one page drawing on Nadia's tablet: four wires, three hundred millimeters, the
+# house's plug at one end and the mate to our harness at the other, and the table of which pin goes to which. Beside it the house's
+# crimp tool, older than Jun, its red grips taped where they cracked, its two jaws; on the table the house's beige plug off a dead head,
+# our half of the connector and four cut wires from HEARTH's spares. Tess's light on the tool. No scale, no tester.
+c10_pig = (f'<rect width="330" height="150" fill="#fbfcfd"/>' + c6_head(330, "FRO LOOP  ·  JUN  ·  PIGTAIL, QTR 4 HEAD")
+           + f'<rect x="12" y="54" width="44" height="44" rx="6" fill="#efe6cf" stroke="{NAVY}" stroke-width="1.4"/><text x="34" y="110" text-anchor="middle" {FONT} font-size="6.4" fill="{NAVY}">HOUSE PLUG</text>'
+           + "".join(f'<path d="M56 {62+k*9}H186" stroke="{NAVY}" stroke-width="1.4"/><text x="60" y="{60+k*9}" {FONT} font-size="5.4" fill="{NAVY}">{k+1}</text><text x="176" y="{60+k*9}" {FONT} font-size="5.4" fill="{NAVY}">{"ABCD"[k]}</text>' for k in range(4))
+           + f'<rect x="186" y="54" width="34" height="44" rx="17" fill="#e1e6ea" stroke="{NAVY}" stroke-width="1.4"/><text x="203" y="110" text-anchor="middle" {FONT} font-size="6.4" fill="{NAVY}">TO W-131</text>'
+           + f'<path d="M56 124H186M56 118V130M186 118V130" stroke="{NAVY}" stroke-width="1"/><path d="M56 124l6 -3v6zM186 124l-6 -3v6z" fill="{NAVY}"/>'
+           + f'<rect x="100" y="118" width="42" height="12" fill="#fbfcfd"/><text x="121" y="127.5" text-anchor="middle" {FONT} font-size="8" fill="{NAVY}">300 mm</text>'
+           + f'<rect x="236" y="34" width="86" height="80" fill="none" stroke="#c9d0d6"/><text x="242" y="46" {FONT} font-size="6.4" fill="#5b636b">HOUSE   HEARTH</text>'
+           + "".join(f'<path d="M236 {50+k*16}H322" stroke="#e1e5e8"/><text x="250" y="{62+k*16}" {MONO} font-size="8.4" fill="#2b2f36">{k+1}</text><text x="290" y="{62+k*16}" {MONO} font-size="8.4" fill="#2b2f36">{"ABCD"[k]}</text>' for k in range(4))
+           + f'<text x="236" y="132" {FONT} font-size="6.4" fill="#5b636b">4 WIRES  ·  1 PAGE</text>')
+c10_crimp = (f'<g transform="translate(436 98) rotate(-6)">'
+             f'<path d="M0 -6L150 -30L156 -18L4 6Z" fill="#8d969f"/><path d="M0 6L150 30L156 18L4 -6Z" fill="#7d868f"/>'
+             f'<path d="M66 -18L150 -30L158 -16L72 -6Z" fill="#a8453a"/><path d="M66 18L150 30L158 16L72 6Z" fill="#9a3e34"/>'
+             + "".join(f'<rect x="{x}" y="-24" width="6" height="14" fill="#d9d2bf" transform="rotate(-9 {x+3} -17)"/><rect x="{x}" y="10" width="6" height="14" fill="#d9d2bf" transform="rotate(9 {x+3} 17)"/>' for x in (92, 122))
+             + f'<path d="M-46 -14Q-58 0 -46 14L4 8L4 -8Z" fill="#6b747c"/><path d="M-46 -14Q-58 0 -46 14" stroke="#5b636b" stroke-width="2" fill="none"/>'
+             f'<path d="M-40 -1H-6" stroke="#2a2d33" stroke-width="1.6"/><circle cx="-30" cy="-1" r="3.6" fill="none" stroke="#2a2d33" stroke-width="1.6"/><circle cx="-16" cy="-1" r="2.8" fill="none" stroke="#2a2d33" stroke-width="1.6"/>'
+             f'<circle cx="10" cy="0" r="5" fill="#5b636b"/><circle cx="10" cy="0" r="2" fill="#c9ccd1"/>'
+             f'<path d="M34 -4Q46 0 34 4" stroke="#5b636b" stroke-width="2" fill="none"/></g>')
+c10_parts = (f'<g transform="translate(470 180)"><rect x="-16" y="-12" width="32" height="20" rx="4" fill="#e6dcc0" stroke="#a89f86"/>'
+             + "".join(f'<circle cx="{-9+k*6}" cy="-2" r="1.6" fill="#7a6e56"/>' for k in range(4)) + '</g>'
+             f'<g transform="translate(528 180)"><rect x="-14" y="-12" width="28" height="22" rx="11" fill="#9aa3ab" stroke="#6b747c"/><circle r="6" fill="#2b2f36"/></g>'
+             + "".join(f'<path d="M{566+k*3} {190-k*6}l{50-k*4} -6" stroke="{c}" stroke-width="3" stroke-linecap="round"/>' for k, c in enumerate(c10_wire_cols)))
+A["f10s6"] = svg("f10s6", c1_wall("f10s6", red=False) + c3_galley(dark=False) + c4_light()
+                 + c3_tablet(12, 6, 330, 150, c10_pig, rot=-1.5)
+                 + f'<path d="M436 98Q420 140 452 168" stroke="#9aa4ad" stroke-width="1.4" fill="none"/>'
+                 + c10_crimp + c10_parts
+                 + c1_beam(640, 10, 470, 96, 110, ".09"))
+
+# s7 First power (the call): 1400, the private family conference, nine in the morning in Galveston. Nadia's tablet clipped to the
+# galley's panel door (f9s12's), and on it Rosa Navarro's kitchen: yellow walls, a window unit going in the window, the school
+# district's calendar with its bus routes, and Rosa at the table cropped below the chin, her reading glasses hanging on their beaded
+# cord. In front of her the white three ring binder, two inches thick, open and turned to the camera: the first page, a printed photo
+# of the slate in its sheet protector, DAY 1. DOCKED. BROOKS DIDN'T TOUCH ANYTHING., with DAY 1 on a strip of masking tape across the
+# top. Her TRANSPORTATION mug. The timer in the corner at one minute. The window unit's ribbon flutters.
+c10_cal = (f'<rect x="14" y="10" width="78" height="86" fill="#fbfaf6"/><rect x="14" y="10" width="78" height="22" fill="#f2c230"/>'
+           f'<g transform="translate(22 14)"><rect width="30" height="13" rx="2" fill="#e8a91c"/><rect x="24" y="4" width="8" height="7" rx="1" fill="#e8a91c"/>'
+           + "".join(f'<rect x="{3+k*6}" y="2" width="4" height="4" fill="#cfe4f2"/>' for k in range(4))
+           + f'<circle cx="7" cy="14" r="2.4" fill="#2b2f36"/><circle cx="25" cy="14" r="2.4" fill="#2b2f36"/></g>'
+           f'<text x="86" y="24" text-anchor="end" {FONT} font-size="5.4" fill="#5a4010">ROUTES</text>'
+           + "".join(f'<path d="{d}" stroke="{c}" stroke-width="2" fill="none"/>' for d, c in (("M20 44H50V60H82", "#c0473b"), ("M20 52H38V74H70V88", "#3f7fc8"), ("M30 40V68H86", "#4f8a4a"))))
+c10_ac = (f'<rect x="300" y="44" width="112" height="34" fill="#d9d4c4"/>' + "".join(f'<path d="M306 {50+k*5}H372" stroke="#b9b2a0" stroke-width="2"/>' for k in range(5))
+          + f'<rect x="380" y="50" width="24" height="10" rx="2" fill="#bcb5a2"/><g class="sway" style="--o:340px 76px"><path d="M340 76q2 10 -4 18" stroke="#7fb0d8" stroke-width="2.4" fill="none"/></g>')
+c10_slate_photo = (f'<rect x="242" y="78" width="92" height="64" fill="#3e4350"/><rect x="250" y="84" width="76" height="52" rx="4" fill="#f2f2ec"/>'
+                   + "".join(f'<text x="288" y="{98+k*11}" text-anchor="middle" {HAND} font-size="7.2" fill="#2b2f36">{t}</text>' for k, t in enumerate(("DAY 1. DOCKED.", "BROOKS DIDN'T", "TOUCH ANYTHING.")))
+                   + f'<rect x="258" y="72" width="60" height="11" fill="#e9dcae" opacity=".95"/><text x="288" y="80.5" text-anchor="middle" {HAND} font-size="7.4" fill="#2b2f36">DAY 1</text>')
+c10_rosa = (f'<defs><clipPath id="f10s7-k"><rect width="420" height="170"/></clipPath></defs><g clip-path="url(#f10s7-k)">'
+            f'<rect width="420" height="170" fill="#ead48e"/><rect y="0" width="420" height="4" fill="#d9c070"/>'
+            + c10_cal + window_view("f10s7", 300, 8, 112, 70, top="#8fbadb", low="#e6eef0", snow=False, ground="#9aa86a", frame="#f3efe4", bars=False) + c10_ac
+            + f'<path d="M216 0H250V22H216Z" fill="{SKIN[1]}"/>'
+            f'<path d="M130 130Q132 40 176 26L214 16Q233 26 252 16L290 26Q334 40 336 130Z" fill="#6a7f9a"/>'
+            f'<path d="M214 16Q233 34 252 16" stroke="#5a6f8a" stroke-width="3" fill="none"/>'
+            f'<path d="M214 18Q210 50 222 62M252 18Q256 50 244 62" stroke="#b08a5a" stroke-width="1.2" fill="none" stroke-dasharray="1.5 2"/>'
+            f'<g transform="translate(233 64)"><ellipse cx="-9" cy="0" rx="8" ry="5.4" fill="#e6eef2" opacity=".55" stroke="#5a4a3a" stroke-width="1.4"/>'
+            f'<ellipse cx="9" cy="0" rx="8" ry="5.4" fill="#e6eef2" opacity=".55" stroke="#5a4a3a" stroke-width="1.4"/><path d="M-1 -1h2" stroke="#5a4a3a" stroke-width="1.4"/></g>'
+            f'<path d="M0 118H420V170H0Z" fill="#c9a77a"/><path d="M0 118H420" stroke="#b08e60" stroke-width="2"/>'
+            f'<path d="M126 70L234 66L236 152L122 156Z" fill="#f4f4f0" stroke="#d6d6cf"/><path d="M234 66L342 70L346 156L236 152Z" fill="#fbfbf8" stroke="#d6d6cf"/>'
+            f'<path d="M234 66L236 152" stroke="#c9ccd1" stroke-width="3"/>'
+            + "".join(f'<ellipse cx="240" cy="{86+k*24}" rx="5" ry="3" fill="none" stroke="#9aa4ad" stroke-width="2"/>' for k in range(3))
+            + "".join(f'<path d="M136 {84+k*8}h{80-((k*17)%30)}" stroke="#d9dce0" stroke-width="2"/>' for k in range(8))
+            + c10_slate_photo + f'<rect x="246" y="72" width="94" height="78" fill="#fff" opacity=".12"/>'
+            + f'<ellipse cx="128" cy="150" rx="11" ry="8" fill="{SKIN[1]}"/><ellipse cx="342" cy="150" rx="11" ry="8" fill="{SKIN[1]}"/>'
+            + f'<g transform="translate(386 150)"><rect x="-24" y="-40" width="48" height="40" rx="4" fill="#2d5a8a"/><path d="M24 -32q12 0 12 12t-12 12" fill="none" stroke="#2d5a8a" stroke-width="4"/>'
+            f'<text x="0" y="-18" text-anchor="middle" {FONT} font-size="5.2" fill="#f3efe4">TRANSPORTATION</text></g>'
+            + f'<rect x="330" y="4" width="84" height="18" rx="3" fill="#1b1f25" opacity=".72"/><text x="372" y="16.5" text-anchor="middle" {MONO} font-size="8.4" fill="#e9e6df">PRIVATE 01:00</text>'
+            + '</g>')
+A["f10s7"] = svg("f10s7", c1_wall("f10s7", red=False) + c3_galley() + c4_light()
+                 + f'<rect x="96" y="2" width="448" height="212" rx="12" fill="#4a515e"/><rect x="104" y="10" width="432" height="196" rx="8" fill="#3a3f48"/>'
+                 + "".join(f'<circle cx="{x}" cy="{y}" r="2.2" fill="#596070"/>' for x in (112, 528) for y in (18, 198))
+                 + c3_tablet(98, 10, 420, 170, c10_rosa, rot=0)
+                 + f'<rect x="300" y="4" width="40" height="14" rx="3" fill="#9aa3ab"/><rect x="306" y="12" width="28" height="8" rx="2" fill="#7a828a"/>')
+
+# s8 Dash one (flashback, the earlier f10s9 and f10s10 drawings together): first shift on Wednesday of week twenty seven, inside HEARTH
+# at the rack bay where first power ran the evening before. The power panel with its row of breakers, the rack in standby, and the two
+# harnesses down from the overhead channel: the power harness runs under its maintenance cover, no label showing; the data harness is
+# the stand-in's now, W-117 dash one, its label turned out. On the clipboard second shift's page: the controller off HEARTH's network
+# nine times in fourteen hours, and a little strip chart of the drops landing on the fan steps. One breaker light blinks.
+c10_strip = ("".join(f'<path d="M{8+i*13} 26h8v-8h5" stroke="#3f7fc8" stroke-width="1.3" fill="none"/>' for i in range(7))
+             + "".join(f'<path d="M{8+i*13} 46h9v5h3v-5h1" stroke="{RED}" stroke-width="1.3" fill="none"/>' for i in range(7)))
+c10_page = (f'<text x="238" y="82" {HAND} font-size="8" fill="{NAVY}">2ND SHIFT</text>'
+            f'<text x="238" y="94" {HAND} font-size="6.6" fill="#2b2f36">ctrl off network</text><text x="238" y="104" {HAND} font-size="6.6" fill="#2b2f36">9x in 14 h, 4-6 s</text>'
+            f'<g transform="translate(232 108)">{c10_strip}</g><text x="236" y="130" {FONT} font-size="5" fill="#3f7fc8">FANS</text><text x="236" y="150" {FONT} font-size="5" fill="{RED}">NET</text>')
+A["f10s8"] = svg("f10s8", f'<rect width="{W}" height="{H}" fill="#e4e1d8"/><rect width="{W}" height="26" fill="#cfcbbf"/><rect x="0" y="22" width="{W}" height="8" fill="#b4ad9f"/>'
                  + f'<path d="M0 196H640" stroke="#c9c4b6" stroke-width="3"/>'
-                 + f'<rect x="60" y="50" width="150" height="120" rx="4" fill="#5b636b"/><rect x="68" y="58" width="134" height="104" fill="#7d868f"/>'
-                 + "".join(f'<rect x="{78+(i%6)*20}" y="{70+(i//6)*30}" width="12" height="20" rx="2" fill="#2a2d33"/><rect x="{81+(i%6)*20}" y="{74+(i//6)*30}" width="6" height="7" fill="#d3d8dd"/>' for i in range(12))
-                 + f'<circle class="blink" cx="84" cy="138" r="3" fill="{GRN}"/><text x="135" y="155" text-anchor="middle" {FONT} font-size="7" fill="#eef1f3">PDU</text>'
-                 + clipboard(230, 70, 54, 76, rot=-3, lines=7, inner=f'<text x="240" y="92" {FONT} font-size="6" fill="{NAVY}">FIRST POWER</text>')
-                 + f'<rect x="380" y="40" width="200" height="150" fill="#9aa3ab"/><g fill="#6c7680">' + "".join(f'<rect x="392" y="{56+k*26}" width="176" height="18"/>' for k in range(5)) + '</g>'
-                 + f'<rect x="500" y="52" width="60" height="36" fill="#1c2a22"/>'
-                 + f'<path d="M330 30V120Q330 140 380 140" stroke="#2a2d33" stroke-width="7" fill="none"/><path d="M350 30V100Q350 116 380 116" stroke="#4a5058" stroke-width="7" fill="none"/>'
-                 + f'<rect x="312" y="60" width="34" height="11" fill="#fbfaf6" stroke="#9aa4ad"/><text x="329" y="68.5" text-anchor="middle" {FONT} font-size="6.5" fill="{NAVY}">W-114</text>'
-                 + f'<rect x="336" y="84" width="34" height="11" fill="#fbfaf6" stroke="#9aa4ad"/><text x="353" y="92.5" text-anchor="middle" {FONT} font-size="6.5" fill="{NAVY}">W-117</text>')
+                 + f'<rect x="40" y="50" width="150" height="120" rx="4" fill="#5b636b"/><rect x="48" y="58" width="134" height="104" fill="#7d868f"/>'
+                 + "".join(f'<rect x="{58+(i%6)*20}" y="{70+(i//6)*30}" width="12" height="20" rx="2" fill="#2a2d33"/><rect x="{61+(i%6)*20}" y="{74+(i//6)*30}" width="6" height="7" fill="#d3d8dd"/>' for i in range(12))
+                 + f'<circle class="blink" cx="64" cy="138" r="3" fill="{GRN}"/><text x="115" y="155" text-anchor="middle" {FONT} font-size="7" fill="#eef1f3">PDU</text>'
+                 + clipboard(222, 62, 128, 104, rot=-3, lines=0, inner=c10_page)
+                 + f'<rect x="390" y="40" width="200" height="150" fill="#9aa3ab"/><g fill="#6c7680">' + "".join(f'<rect x="402" y="{56+k*26}" width="176" height="18"/>' for k in range(5)) + '</g>'
+                 + f'<rect x="506" y="50" width="64" height="38" fill="#1c2a22"/><text x="538" y="73" text-anchor="middle" {MONO} font-size="8.6" fill="#e2a531">STANDBY</text>'
+                 + f'<path d="M360 30V112" stroke="#2a2d33" stroke-width="7" fill="none"/><rect x="346" y="112" width="44" height="64" rx="3" fill="#b4ad9f"/>'
+                 + "".join(f'<circle cx="{x}" cy="{y}" r="1.8" fill="#8a8476"/>' for x in (352, 384) for y in (118, 170))
+                 + f'<path d="M374 30V100Q374 116 390 116" stroke="#4a5058" stroke-width="7" fill="none"/>'
+                 + c10_label(366, 66, "W-117-1", 6.6))
 
-# s10 Nine drops: first shift on Wednesday. The anomaly report left on the clipboard at the rack bay, a small strip chart of the network
-# dropping out each time the fan speed steps up, and Gus's spare harness coiled over the cart rail.
-strip = ("".join(f'<path d="M{20+i*28} 70h18v-14h10" stroke="#3f7fc8" stroke-width="1.6" fill="none"/>' for i in range(8))
-         + "".join(f'<path d="M{20+i*28} 104h18v8h4v-8h6" stroke="{RED}" stroke-width="1.6" fill="none"/>' for i in range(8)))
-A["f10s10"] = svg("f10s10", highbay("f10s10", floor_y=176) + f'<rect x="40" y="10" width="290" height="196" rx="5" fill="{WOOD2}" transform="rotate(-2 185 108)"/><rect x="165" y="4" width="40" height="14" rx="3" fill="#9aa4ad"/>' + paper(50, 24, 270, 170, rot=-2, lines=0, inner=f'<text x="62" y="44" {FONT} font-size="8" fill="{RED}">IAR-27-03  OPEN</text><text x="62" y="58" {FONT} font-size="7" fill="#5b636b">rack controller drops off network</text>'
-                                                                                                 + f'<g transform="translate(46 30)">{strip}</g><text x="66" y="96" {FONT} font-size="6" fill="#3f7fc8">fans</text><text x="66" y="132" {FONT} font-size="6" fill="{RED}">network</text>'
-                                                                                                 + "".join(f'<rect x="62" y="{150+i*10}" width="{180-(i*30)}" height="3" fill="#b9c0c6"/>' for i in range(3)))
-                  + tool_cart(420, 126, "#c0473b") + f'<path d="M412 126H500" stroke="#7d868f" stroke-width="4"/>'
-                  + "".join(f'<ellipse cx="456" cy="{140+k*2}" rx="{30-k*3}" ry="{18-k*2}" fill="none" stroke="#2a2d33" stroke-width="3"/>' for k in range(3))
-                  + f'<rect x="470" y="150" width="20" height="10" fill="#e0a83c"/>' + paper_cup(560, 176, .8))
-
-# s12 What's in it: HEARTH on its cradle outside the test cell door the week before proof, access panels open along the side and a
-# printed as-built list on a stand beside it, every line checked. The clean tent lights glow.
-A["f10s12"] = svg("f10s12", highbay("f10s12", floor_y=176) + f'<rect x="460" y="40" width="160" height="136" fill="#b9bbb4"/><rect x="510" y="76" width="70" height="100" fill="#6b747c"/><path d="M460 40H620" stroke="#e0a83c" stroke-width="5" stroke-dasharray="14 10"/>'
-                  + module_side("f10s12m", 90, 54, L=280, D=86, aft=True, panels_open=True)
-                  + f'<path d="M420 196V130" stroke="#5b636b" stroke-width="3"/><rect x="398" y="108" width="50" height="62" fill="#fbfaf6" stroke="#9aa4ad"/>'
-                  + "".join(f'<path d="M404 {118+i*9}l3 3l5 -5" stroke="{GRN}" stroke-width="1.5" fill="none"/><rect x="414" y="{117+i*9}" width="28" height="3" fill="#b9c0c6"/>' for i in range(5))
-                  + f'<text x="423" y="105" text-anchor="middle" {FONT} font-size="6" fill="{NAVY}">AS-BUILT</text>')
-
-# End, Dash three: Tiago's desk on Friday afternoon. The rack's flight power harness coiled in a clear bag with its traveler folded inside
-# and the label turned up, W-114-3, lying between the proof test procedure and Nadia's phone face down; the wiped whiteboard behind now
-# holds only the proof test schedule.
-A["f10-end"] = svg("f10-end", office_wall("#e3e1da", 150) + whiteboard(120, 14, 400, 104, f'<text x="140" y="44" {HAND} font-size="13" fill="{NAVY}">PROOF TEST WK 29</text>'
+# s9 Into the Keel (flashback, the earlier f10-end drawing): the Friday before the proof test, Tiago's desk. The rack's flight power
+# harness coiled in a clear bag where Gus set it down, its label turned up, W-114-3, beside the proof test procedure and Nadia's phone
+# face down; the whiteboard behind wiped down to the proof test schedule.
+A["f10s9"] = svg("f10s9", office_wall("#e3e1da", 150) + whiteboard(120, 14, 400, 104, f'<text x="140" y="44" {HAND} font-size="13" fill="{NAVY}">PROOF TEST WK 29</text>'
                                                                                          + "".join(f'<path d="M140 {62+i*14}h{200-(i*40)%120}" stroke="{NAVY}" stroke-width="1.6"/>' for i in range(3)) + f'<path d="M400 40q40 30 80 0" stroke="#d9dadc" stroke-width="12" fill="none" opacity=".6"/>')
-                  + f'<rect y="150" width="{W}" height="70" fill="#8a6a4c"/><path d="M0 150H640" stroke="#a5835f" stroke-width="3"/>'
-                  + paper(70, 160, 120, 52, rot=-4, lines=4, inner=f'<text x="80" y="172" {FONT} font-size="6.5" fill="{NAVY}">PROOF PROCEDURE</text>')
-                  + f'<rect x="230" y="156" width="170" height="58" rx="6" fill="#e9f2f7" opacity=".7" stroke="#b9cbd6"/>'
-                  + "".join(f'<ellipse cx="315" cy="{185+k}" rx="{70-k*8}" ry="{20-k*2}" fill="none" stroke="#2a2d33" stroke-width="4"/>' for k in range(3))
-                  + f'<rect x="276" y="168" width="22" height="16" fill="#f6f1d6" stroke="#b8ae86"/>'
-                  + f'<rect x="318" y="182" width="58" height="16" fill="#fbfaf6" stroke="#9aa4ad"/><text x="347" y="193.5" text-anchor="middle" {FONT} font-size="8" fill="{NAVY}">W-114-3</text>'
-                  + f'<rect x="440" y="160" width="34" height="54" rx="5" fill="#1e2126" transform="rotate(-8 457 187)"/>' + paper_cup(560, 196, .8))
+                 + f'<rect y="150" width="{W}" height="70" fill="#8a6a4c"/><path d="M0 150H640" stroke="#a5835f" stroke-width="3"/>'
+                 + paper(70, 160, 120, 52, rot=-4, lines=4, inner=f'<text x="80" y="172" {FONT} font-size="6.5" fill="{NAVY}">PROOF PROCEDURE</text>')
+                 + f'<rect x="230" y="156" width="170" height="58" rx="6" fill="#e9f2f7" opacity=".7" stroke="#b9cbd6"/>'
+                 + "".join(f'<ellipse cx="315" cy="{185+k}" rx="{70-k*8}" ry="{20-k*2}" fill="none" stroke="#2a2d33" stroke-width="4"/>' for k in range(3))
+                 + f'<rect x="276" y="168" width="22" height="16" fill="#f6f1d6" stroke="#b8ae86"/>'
+                 + f'<rect x="318" y="182" width="58" height="16" fill="#fbfaf6" stroke="#9aa4ad"/><text x="347" y="193.5" text-anchor="middle" {FONT} font-size="8" fill="{NAVY}">W-114-3</text>'
+                 + f'<rect x="440" y="160" width="34" height="54" rx="5" fill="#1e2126" transform="rotate(-8 457 187)"/>' + paper_cup(560, 196, .8))
+
+# s10 Built for cargo (flashback, the earlier f10s4 drawing): Thursday of week twenty six, outside the pressure test cell. The nitrogen
+# supply, a row of tall cylinders on a manifold, the line running into the cell wall, the compressor on its pad, the cell's gauge with
+# its calibration sticker, the facilities calendar by the door, and Tiago's clipboard hung beside it with his list in his capitals,
+# the last line the rented chamber in Longmont, fourteen days, booked.
+c10_list = (c10_caps(480, 136, "N2 FILL 14 H", 5.6) + c10_caps(480, 146, "GAUGES CAL DUE", 5.6) + c10_caps(480, 156, "COMPRESSOR SVC", 5.6)
+            + c10_caps(480, 170, "LONGMONT TVAC", 5.6) + c10_caps(480, 179, "14 DAYS BOOKED", 5.6))
+A["f10s10"] = svg("f10s10", test_cell("f10s10") + "".join(f'<rect x="{40+i*26}" y="60" width="20" height="110" rx="9" fill="#5f8a6a"/><rect x="{44+i*26}" y="52" width="12" height="10" rx="2" fill="#8d969f"/>' for i in range(6))
+                  + f'<path d="M50 56H186V40H330V96" stroke="#9aa3ab" stroke-width="5" fill="none"/><rect x="320" y="96" width="20" height="16" fill="#7d868f"/>'
+                  + f'<rect x="360" y="70" width="100" height="100" fill="#6b747c"/><rect x="366" y="76" width="88" height="94" fill="#7d868f"/><rect x="440" y="116" width="8" height="20" rx="2" fill="#e2a531"/>'
+                  + gauge(520, 70, 22, 50, red_from=95) + f'<rect x="506" y="96" width="28" height="12" fill="#f4f1d0" stroke="#c9b86a"/><text x="520" y="104.5" text-anchor="middle" {FONT} font-size="5.5" fill="#5a4a2a">CAL DUE</text>'
+                  + f'<rect x="210" y="130" width="96" height="40" rx="4" fill="#3f6a8a"/><rect x="216" y="136" width="40" height="28" fill="#2f5a7a"/>' + "".join(f'<path d="M{264+k*8} 136v28" stroke="#2f5a7a" stroke-width="3"/>' for k in range(5))
+                  + f'<rect x="560" y="40" width="64" height="70" fill="#fbfcfd"/><rect x="560" y="40" width="64" height="12" fill="{RED}"/>' + "".join(f'<rect x="{564+(i%5)*12}" y="{56+(i//5)*12}" width="10" height="10" fill="#eef1f3"/>' for i in range(20))
+                  + f'<rect x="588" y="80" width="10" height="10" fill="#f6c7b6"/><rect x="600" y="80" width="10" height="10" fill="#f6c7b6"/>'
+                  + f'<path d="M514 116V122" stroke="#5b636b" stroke-width="2"/>' + clipboard(472, 120, 84, 70, rot=2, lines=0, inner=c10_list))
+
+# s11 What's in it: 2000, four's panel still off. The bunk in the panel light, and in the hole behind the pillow the house's head on
+# its mount, an older beige puck with its light blinking slow and a little yellower green than ours; the pigtail's bag with Nadia's
+# index card in it clipped at the hole's edge; HEARTH's own head beside the hole in OCSC's evidence bag, still green, waiting for the
+# box home. Rosie's rocket and Tess's photo where they were. The panel itself floats on its tether with its four quarter turn
+# fasteners. The house's light blinks.
+c10_hole11 = (f'<rect x="90" y="42" width="66" height="60" rx="4" fill="#15181d"/>'
+              + "".join(f'<path d="M{90+k*22} 102L{101+k*22} 42M{112+k*22} 102L{101+k*22} 42" stroke="#22262c" stroke-width="1.6"/>' for k in range(3))
+              + f'<path d="M90 94H156" stroke="#3f5a72" stroke-width="5"/>'
+              f'<circle cx="120" cy="66" r="12" fill="#e6dcc0" stroke="#a89f86" stroke-width="2"/><circle cx="120" cy="66" r="5" fill="#d6cba8"/><circle class="blink" cx="127" cy="61" r="2" fill="#c8e05a"/>'
+              f'<path d="M120 78Q122 88 140 90" stroke="#8d969f" stroke-width="3" fill="none"/>'
+              f'<g transform="rotate(8 150 104)"><rect x="134" y="92" width="34" height="30" rx="3" fill="#e9f2f7" opacity=".3" stroke="#cfdbe3" stroke-width="1.2"/>'
+              f'<rect x="138" y="98" width="26" height="18" fill="#fbfaf6"/><path d="M141 103h18M141 108h14M141 112h16" stroke="#9aa4ad" stroke-width="1.2"/>'
+              f'<rect x="146" y="88" width="10" height="6" rx="1.5" fill="#2b2f36"/></g>')
+c10_panel11 = (f'<path d="M110 22Q118 40 392 60" stroke="#9aa4ad" stroke-width="1.2" fill="none"/>'
+               f'<g transform="rotate(7 440 92)"><rect x="390" y="56" width="104" height="80" rx="8" fill="#434855"/><rect x="390" y="56" width="104" height="80" rx="8" fill="none" stroke="#596070" stroke-width="2"/>'
+               + "".join(f'<circle cx="{x}" cy="{y}" r="4.2" fill="#6b737b"/><path d="M{x-2.6} {y-2.6}l5.2 5.2" stroke="#2b2f36" stroke-width="1.6"/>' for x, y in ((400, 66), (484, 66), (400, 126), (484, 126)))
+               + '</g>')
+A["f10s11"] = svg("f10s11", c11_quarter("f10s11", night=True, photo=False, detector=False) + c10_hole11
+                  + f'<g transform="translate(44 0)">{c8_bagged}</g>'
+                  + f'<g transform="translate(26 0)">{c8_rocket}</g><g transform="translate(30 0)">{c8_photo}</g>'
+                  + c10_panel11
+                  + f'<path d="M84 208H556" stroke="#f2e6c2" stroke-width="2" opacity=".25"/>')
+
+# s12 Three hundred photos: 2040 station time, twenty to three in the afternoon in Centennial, Gus's bench in the high bay by the ground
+# twin. His phone face up on the steel bench on speaker with HEARTH's call running, its photo library open, a grid of Longmont, the
+# loading dock, the chamber door, the racks going in. Half a sandwich in its wax paper, a bundle of tie wraps and his marker, one tie's
+# tab with his G on it. No tag among the thumbnails. The high bay lights breathe.
+c10_thumbs = ("#9aa3ab", "#b9a383", "#7fa7c9", "#6b747c", "#c9c6bd", "#5f8a6a", "#8d969f", "#a8a49c", "#7d868f", "#b4bcc4", "#9fb4c4", "#6f7f8a")
+c10_gallery = (f'<rect width="84" height="150" fill="#f2f4f5"/><rect x="12" y="4" width="60" height="12" rx="6" fill="#3a9a5a"/><text x="42" y="12.5" text-anchor="middle" {FONT} font-size="6" fill="#fff">HEARTH  00:41</text>'
+               f'<text x="6" y="28" {FONT} font-size="8" fill="#2b2f36">Longmont</text>'
+               + "".join(f'<rect x="{3+(i%4)*20}" y="{34+(i//4)*20}" width="19" height="19" fill="{c10_thumbs[(i*5)%12]}"/>' for i in range(24))
+               + "".join(f'<rect x="{6+(i%4)*20}" y="{44+(i//4)*20}" width="{8+(i*3)%8}" height="5" fill="#00000022"/>' for i in range(0, 24, 3)))
+A["f10s12"] = svg("f10s12", highbay("f10s12", floor_y=96)
+                  + f'<path d="M0 84H640V220H0Z" fill="#9aa3ab"/><path d="M0 84H640" stroke="#7d868f" stroke-width="5"/>'
+                  + "".join(f'<path d="M0 {110+k*36}H640" stroke="#8d969f" stroke-width="1"/>' for k in range(3))
+                  + f'<g transform="translate(270 62) rotate(-5)"><rect x="-6" y="-6" width="96" height="164" rx="12" fill="#1e2126"/><g transform="translate(0 2)">{c10_gallery}</g></g>'
+                  + f'<g transform="translate(132 158) rotate(-10)"><path d="M-54 -26L50 -30L56 24L-48 30Z" fill="#f2ecd8"/><path d="M-40 -14Q-44 -2 -36 12L32 10Q40 -4 34 -16Z" fill="#d9b47a"/>'
+                  f'<path d="M-38 -6H34" stroke="#a8644a" stroke-width="5"/><path d="M-36 2H32" stroke="#7a9a4a" stroke-width="3"/><path d="M28 -16Q40 -2 32 10" stroke="#f2ecd8" stroke-width="7" fill="none"/></g>'
+                  + "".join(f'<rect x="{452+k*5}" y="{132-k}" width="3" height="54" rx="1" fill="#f6f4ee" transform="rotate({-14+k*3} {453+k*5} 159)"/>' for k in range(7))
+                  + f'<g transform="translate(540 120) rotate(32)"><rect x="-4" y="-2" width="8" height="12" fill="#f6f4ee"/><rect x="-6" y="-14" width="12" height="12" fill="#f6f4ee"/>'
+                  f'<text x="0" y="-4.5" text-anchor="middle" {HAND} font-size="9" fill="#2b2f36">G</text></g>'
+                  + f'<g transform="translate(560 176) rotate(-24)"><rect x="-34" y="-5" width="60" height="10" rx="5" fill="#2b2f36"/><rect x="26" y="-6" width="16" height="12" rx="3" fill="#1e2126"/></g>')
+
+# End, the handwriting: 2112 at the galley table. Gus's one photo on Nadia's tablet, close and square: the chamber's vacuum pump, a
+# gray steel box the size of a washing machine with its hoses on a concrete floor, and a red tag hung on its switch by a loop of wire,
+# every word readable, in square capitals leaning a little forward: PUMP 2, OUT OF SERVICE, 3/7 THRU 3/18, T. FERREIRA, the seven
+# crossed. Beside the tablet the knee pad on her thigh, J-40, COLD SIDE, DATASHEET, and her own ELEVEN DAYS from the night of day six.
+# The light on the rail; nothing else moves.
+c10_pump = (f'<rect width="420" height="170" fill="#c9c6bd"/><rect y="118" width="420" height="52" fill="#a8a49c"/>'
+            + "".join(f'<path d="M{x} 118L{x-18} 170" stroke="#9a968e" stroke-width="1"/>' for x in range(30, 440, 70))
+            + f'<rect x="22" y="38" width="166" height="108" rx="6" fill="#7d868f"/><rect x="22" y="38" width="166" height="14" rx="5" fill="#8d969f"/>'
+            + "".join(f'<path d="M36 {66+k*8}H118" stroke="#6b747c" stroke-width="3"/>' for k in range(8))
+            + f'<rect x="22" y="140" width="166" height="8" fill="#5b636b"/>'
+            f'<path d="M80 38Q80 6 130 8Q170 10 176 0" stroke="#2a2d33" stroke-width="12" fill="none"/><path d="M150 38Q156 18 196 14H230" stroke="#3a3f46" stroke-width="9" fill="none"/>'
+            f'<rect x="138" y="62" width="38" height="46" rx="4" fill="#3a3f46"/><rect x="152" y="72" width="10" height="16" rx="2" fill="#1e2126"/><rect x="154" y="80" width="6" height="7" fill="#9aa3ab"/>'
+            f'<path d="M157 88Q162 106 214 46" stroke="#9aa4ad" stroke-width="1.6" fill="none"/>'
+            f'<g transform="rotate(4 300 92)"><rect x="210" y="40" width="186" height="110" rx="6" fill="#c0392b"/><rect x="218" y="56" width="170" height="86" rx="3" fill="#f6f2e8"/>'
+            f'<circle cx="222" cy="48" r="4.4" fill="#f6f2e8" stroke="#8a2a20" stroke-width="1.4"/>'
+            + c10_caps(228, 76, "PUMP 2", 15) + c10_caps(228, 96, "OUT OF SERVICE", 15) + c10_caps(228, 116, "3/7 THRU 3/18", 15) + c10_caps(228, 136, "T. FERREIRA", 15)
+            + '</g>')
+c10_pad = (f'<g transform="translate(76 128) rotate(-7)"><rect x="-80" y="-10" width="160" height="16" rx="4" fill="#2f3a46"/>'
+           f'<rect x="-58" y="-68" width="116" height="128" rx="4" fill="#fbfaf6"/><rect x="-14" y="-74" width="28" height="10" rx="2" fill="#7a828a"/>'
+           f'<text x="-48" y="-46" {HAND} font-size="13" fill="#3a3f46">J-40</text><rect x="-52" y="-60" width="44" height="19" fill="none" stroke="#3a3f46" stroke-width="1.6"/>'
+           + "".join(f'<text x="-48" y="{-22+k*20}" {HAND} font-size="10.5" fill="#3a3f46">{t}</text>' for k, t in enumerate(("COLD SIDE", "DATASHEET")))
+           + f'<text x="-48" y="34" {HAND} font-size="10.5" fill="#3a3f46">ELEVEN DAYS</text></g>')
+A["f10-end"] = svg("f10-end", c1_wall("f10-end", red=False) + c3_galley() + c4_light()
+                   + f'<path d="M0 150Q60 140 150 150V220H0Z" fill="#3f6fa0"/>' + c10_pad
+                   + c3_tablet(166, 8, 420, 170, c10_pump, rot=-1))
 
 # ---------------------------------------------------------------- Chapter 11
-# Chapter 11 keys: f11-lesson, f11s1, f11s2, f11s3, f11s4, f11s5, f11s7, f11s8, f11s9, f11s11, f11s12, f11-end. Weeks 28 to 33,
-# July into August: dry summer plains, a little snow left only on the highest peaks.
-# Skipped: f11s6 (a phone call while Halo's verification lead sits with the matrix laptop; f11s1 already shows the matrix) and
-# f11s10 (Jun asks Nadia a question at the coffee urn; no new place or object, and the review itself is the debrief's room).
-
+# Chapter 11 (redrawn 2026-12-14 for the commissioning frame), Test Like You Fly. Flight day 11, from the 0440 loop to 0300 on day
+# twelve. The present is aboard almost all day: Nadia's pencil letter to Rosa at the galley table (0840), Jun's text before his review
+# (1240), his open items (1320), quarter four under Abe's head, J-40 in the second dark (1741), quarter three's wall at the coldest
+# dark (0126) with Tiago's page eleven over it. The ground is FRO's support room at night (Colleen's pie at 0440, Jun's desk at 1100
+# with Tiago's envelope on the keyboard, the green board at 0300 with Gus's phone up) and Wes's bench in the high bay with the twin
+# valve in its cold box. The flashbacks are week twenty nine's proof test (the earlier f11s2 and f11s3 drawings, unchanged but for
+# Ines's tags on the plugs). Tiago is never drawn: his part is his handwriting, square capitals leaning a little forward, every seven
+# crossed (c10_caps). Aboard pictures keep ch1 to ch10's look: the padded wall, one light source, no fire, no strobe drawn. No faces.
+# The slate, DAY 11. GREEN., is the banner (tools/chapter_art_asep.py).
+# Keys: f11-lesson (Colleen's check flight over Barr Lake, unchanged), f11s1 (ground), f11s2 (aboard), f11s3 (ground), f11s5 (the
+# earlier f11s2 drawing), f11s6 (the earlier f11s3 drawing), f11s7, f11s8, f11s9, f11s10, f11s11 (aboard), f11s12 (ground), f11-end
+# (ground, the board on the loop's camera).
+# Left out on purpose: f11s4 (Ines asks for the loop; the only new object is the procedure's last page with her name in his hand in
+# the witness block, the same handwriting f11s3 and f11s11 show, and drawing that block points at the answer). Nothing drawn shows an
+# answer: the matrix in f11s3 shows only items and OPEN, no method, level or criteria columns (filling those is s2's answer); f11s8's
+# list is unsorted with no criteria at its top (writing criteria first is s8's answer); quarter four in f11s9 is empty in the
+# afternoon (who lies in it is s9's answer); f11s10 is J-40, not four's curtain, lights or fans (the setup is s10's answer); f11s12's
+# cold box carries no heater number (the fix is s12's).
 # Lesson: the right seat of Colleen's blue and white airplane on the radio check flight at 6,500 feet over Barr Lake. The glare
 # shield and the new radio in the stack, a borrowed headset hanging off the yoke, the lake and the summer plains below, the
 # mountains far off to the west. The clouds drift and the radio's display blinks.
@@ -2808,31 +3614,89 @@ A["f11-lesson"] = svg("f11-lesson", f'''<rect width="{W}" height="{H}" fill="url
 <rect x="508" y="172" width="14" height="22" rx="6" fill="#3a3f46"/><rect x="558" y="172" width="14" height="22" rx="6" fill="#3a3f46"/>''',
  sky("f11-lesson", "#4a86bf", "#9cc2de", "#e3ead8"))
 
-# s1 Six hundred and twelve rows: Jun's verification matrix on the laptop, turned around on the conference table. Columns for
-# requirement, method, level, event and pass criteria; most rows filled, and a run of rows that say TEST and nothing else,
-# their empty cells tinted. The cursor blinks in an empty cell.
-cols = (("REQ", 8), ("METHOD", 46), ("LEVEL", 92), ("EVENT", 132), ("PASS CRITERIA", 176))
-rows = ""
-for i in range(9):
-    y = 31 + i * 11
-    bare = i in (3, 4, 5, 7)
-    rows += f'<rect x="4" y="{y-8}" width="292" height="10" fill="{"#fbf1d6" if bare else ("#f6f8fa" if i % 2 else "#fff")}"/>'
-    rows += f'<text x="8" y="{y}" {MONO} font-size="6.4" fill="#3a3f46">3.{4+i//3}.{i%3+1}</text><text x="46" y="{y}" {FONT} font-size="6.4" fill="{NAVY}">{"TEST" if i % 3 != 1 else "ANALYSIS"}</text>'
-    if not bare:
-        rows += f'<rect x="92" y="{y-5}" width="28" height="3.5" rx="1" fill="#b9c0c6"/><rect x="132" y="{y-5}" width="34" height="3.5" rx="1" fill="#b9c0c6"/><rect x="176" y="{y-5}" width="{70+(i*13)%40}" height="3.5" rx="1" fill="#b9c0c6"/>'
-mtx = (f'<rect width="300" height="128" fill="#fff"/><rect width="300" height="12" fill="{NAVY}"/><text x="5" y="9" {FONT} font-size="7" fill="#fff">HEARTH VERIFICATION MATRIX · 612 ROWS</text>'
-       + "".join(f'<text x="{x}" y="20" {FONT} font-size="5.6" fill="#5b636b">{n}</text>' for n, x in cols) + rows
-       + f'<rect class="cursor" x="93" y="60" width="1.4" height="7" fill="#333"/>')
-A["f11s1"] = svg("f11s1", office_wall("#dcd8cf") + window_view("f11s1", 30, 20, 120, 80, snow=False, ground="#b9ab7c")
-                 + f'<path d="M0 220L40 160H600L640 220Z" fill="#8a6a4c"/><path d="M40 160H600" stroke="#a5835f" stroke-width="3"/>'
-                 + f'<g transform="translate(320 168)"><path d="M-170 0H170L184 14H-184Z" fill="#8a929a"/><rect x="-166" y="-138" width="332" height="138" rx="5" fill="#4a4f57"/>'
-                 + f'<g transform="translate(-150 -132)">{mtx}</g></g>'
-                 + paper_cup(560, 200, .9) + paper(56, 176, 80, 34, rot=-6, lines=3))
+# s1 My row: 0440 station time, twenty to eleven at night in Centennial, Colleen's place in FRO's support room. On the left monitor
+# HEARTH's galley camera, dark but for the light on the rail and the tablet face down on the table; beside it the loop panel. On the
+# desk her spiral notebook open to a page of her small notes, a slice of diner pie from the place on Arapahoe in its clear clamshell with
+# a corner gone and the plastic fork laid across, her thermos and its cup, a headset. The cup steams and the loop light blinks.
+c11_cam = (f'<rect width="152" height="92" fill="#1b1e24"/>' + "".join(f'<rect x="{6+i*38}" y="18" width="32" height="26" rx="3" fill="#262a32"/>' for i in range(4))
+           + f'<path d="M76 16L28 76H124Z" fill="#fff4d0" opacity=".13"/><rect x="66" y="12" width="20" height="6" rx="2" fill="#3a3f46"/>'
+           f'<rect y="74" width="152" height="18" fill="#3a3f48"/><path d="M0 74H152" stroke="#5d6573" stroke-width="2"/><rect x="62" y="70" width="34" height="5" rx="1.5" fill="#101215"/>'
+           f'<rect width="152" height="12" fill="#5b636b"/><text x="5" y="9" {FONT} font-size="6.5" fill="#fff">HEARTH  GALLEY CAM</text>'
+           f'<circle class="blink" cx="142" cy="6" r="2.4" fill="#e0574c"/>')
+c11_loops = (f'<rect width="152" height="92" fill="#eef2f6"/><rect width="152" height="12" fill="#5b636b"/><text x="5" y="9" {FONT} font-size="6.5" fill="#fff">FRO GROUND LOOP</text>'
+             + "".join(f'<circle cx="10" cy="{24+k*14}" r="3" fill="{GRN if k < 2 else "#b9c0c6"}"/><text x="18" y="{27+k*14}" {FONT} font-size="7" fill="#2b2f36">{t}</text>' for k, t in enumerate(("HEARTH", "SUPPORT ROOM", "HOUSE", "HALO OPS", "OCSC"))))
+c11_notebook = (f'<g transform="rotate(-3 210 168)"><rect x="120" y="128" width="190" height="80" fill="#fbfaf6" stroke="#d9d4c8"/>'
+                + "".join(f'<path d="M126 {140+k*9}H304" stroke="#cfe0ee" stroke-width="1"/>' for k in range(7))
+                + "".join(f'<ellipse cx="{130+k*12}" cy="128" rx="3" ry="5" fill="none" stroke="#8d969f" stroke-width="1.6"/>' for k in range(15))
+                + f'<text x="130" y="146" {HAND} font-size="8.5" fill="{NAVY}">FLIGHT NOTES</text>'
+                + "".join(f'<path d="M130 {157+k*9}q8 -3 16 0t16 0t16 0t{10+(k*7)%14} 0" stroke="#5a6f86" stroke-width="1.3" fill="none"/>' for k in range(5)) + '</g>')
+c11_pie = (f'<g transform="translate(400 172)"><path d="M-62 -36L-50 -66H50L62 -36Z" fill="#e9f2f7" opacity=".35" stroke="#cfdbe3" stroke-width="1.4"/>'
+           f'<rect x="-62" y="-36" width="124" height="44" rx="6" fill="#e9f2f7" opacity=".4" stroke="#cfdbe3" stroke-width="1.4"/>'
+           f'<path d="M-36 -4L26 -16L28 -4L-34 6Z" fill="#e8c27a"/><path d="M-36 -4L26 -16L26 -26L-36 -14Z" fill="#a8384a"/><path d="M-36 -14L26 -26L28 -30L-36 -18Z" fill="#d9a35a"/>'
+           f'<path d="M26 -16L28 -4L28 -30L26 -26Z" fill="#b8763a"/><path d="M-36 -18L-26 -20L-24 6L-34 6Z" fill="#e9f2f7"/>'
+           f'<path d="M-50 18L30 -2" stroke="#f6f6f2" stroke-width="3.4" stroke-linecap="round"/><path d="M30 -2l10 -3M30 -2l10 -1M30 -2l10 1" stroke="#f6f6f2" stroke-width="1.4"/></g>')
+c11_thermos = (f'<rect x="512" y="96" width="34" height="96" rx="8" fill="#8d969f"/><rect x="512" y="96" width="34" height="16" rx="6" fill="#3a3f46"/><rect x="518" y="112" width="5" height="76" fill="#a9b0b8"/>'
+               f'<path d="M560 192L556 166H588L584 192Z" fill="#3a3f46"/><ellipse cx="572" cy="166" rx="16" ry="3.5" fill="#6b4a2a"/>' + steam(566, 160, 2, 8))
+A["f11s1"] = svg("f11s1", office_wall("#c9ccc6", 118, "#5a5f66")
+                 + monitor(40, 10, 160, 100, c11_cam, stand=False) + monitor(214, 10, 160, 100, c11_loops, stand=False)
+                 + f'<circle class="blink" cx="362" cy="22" r="3" fill="{GRN}"/>' + c3_clock(420, 14, "STATION GMT", "04:40")
+                 + f'<rect y="110" width="{W}" height="10" fill="#3a3f46"/><rect y="118" width="{W}" height="102" fill="#8a8f94"/><path d="M0 118H640" stroke="#6b7177" stroke-width="3"/>'
+                 + c11_notebook + c11_pie + c11_thermos
+                 + f'<g transform="translate(62 170)"><path d="M-26 0Q-26 -28 0 -28Q26 -28 26 0" stroke="#2b2f36" stroke-width="5" fill="none"/><rect x="-32" y="-8" width="13" height="22" rx="5" fill="#2b2f36"/><rect x="19" y="-8" width="13" height="22" rx="5" fill="#2b2f36"/></g>')
 
-# s2 Witness: Ines's proof procedure on a clipboard at the cell's valve panel, five steps marked in green, and beside it a
+# s2 Six hundred and twelve rows: 0840 at the galley table. A page out of the back of Colleen's notebook, torn along its spiral, held
+# flat to the table with a strip of tape: both sides in pencil, not neat, and only its last line readable, Tonight we test it where
+# he slept. I'll write you what it says., then her signature. The pencil floats on its tether. On the wall above the table Eli's slate
+# still has last night's line, and on the right her hand holds the tablet up over the page, seen from the back, its camera on the
+# letter, the way he photographed the slate. The light on the rail; the pencil turns on its string.
+c11_letter = (f'<g transform="rotate(-3 262 120)"><path d="M150 26H372V206H150Z" fill="#fbfaf6"/>'
+              + "".join(f'<circle cx="{156+k*12}" cy="26" r="2.6" fill="#3a3f48"/><path d="M{150+k*12} 26l6 -3l6 3" stroke="#fbfaf6" stroke-width="2" fill="none"/>' for k in range(19))
+              + "".join(f'<path d="M150 {44+k*12}H372" stroke="#cfe0ee" stroke-width="1"/>' for k in range(14)) + f'<path d="M172 30V206" stroke="#e8b4b4" stroke-width="1"/>'
+              + "".join(f'<path d="M178 {42+k*12}q6 -3 12 0t12 0t11 1t12 -1t{12+(k*11)%30} 0{"t14 0t12 1" if k % 3 else ""}" stroke="#6b6f76" stroke-width="1.3" fill="none"/>' for k in range(8))
+              + f'<text x="178" y="150" {HAND} font-size="10.5" fill="#55595f">Tonight we test it where he slept.</text>'
+              f'<text x="178" y="164" {HAND} font-size="10.5" fill="#55595f">I\'ll write you what it says.</text>'
+              f'<text x="250" y="190" {HAND} font-size="12" fill="#55595f">Nadia Brooks</text><path d="M246 194q30 4 74 -2" stroke="#6b6f76" stroke-width="1.2" fill="none"/>'
+              f'<rect x="236" y="198" width="52" height="12" fill="#e9dcae" opacity=".9"/></g>')
+c11_pencil = (f'<g class="sway" style="--o:120px 150px"><path d="M120 150Q118 176 128 190" stroke="#c9ccd1" stroke-width="1.2" fill="none"/>'
+              f'<g transform="translate(128 190) rotate(-24)"><rect x="-3" y="0" width="6" height="34" fill="#e2b23a"/><path d="M-3 34L0 42L3 34Z" fill="#d9c4a0"/><rect x="-3" y="-5" width="6" height="5" fill="#d98a8a"/></g></g>')
+c11_tab_back = (f'<g transform="translate(520 104) rotate(-7)"><rect x="-62" y="-86" width="124" height="172" rx="13" fill="#1e2126"/>'
+                f'<rect x="-58" y="-82" width="116" height="164" rx="10" fill="#2a2e35"/><circle cx="-40" cy="-64" r="7.5" fill="#0f1114" stroke="#4a515e" stroke-width="2"/>'
+                f'<circle cx="-40" cy="-64" r="2.8" fill="#3a4a6a"/><circle cx="-24" cy="-64" r="2.6" fill="#e9e6df" opacity=".6"/></g>')
+A["f11s2"] = svg("f11s2", c1_wall("f11s2", red=False) + c3_galley(dark=False) + c4_light()
+                 + f'<g transform="translate(76 76) scale(.5)">{c7_slate(0, 0, ("", "DAY 10.", "SHE GOT THEM."), rot=-3, size=15)}</g>'
+                 + c11_letter + c11_pencil + c11_tab_back
+                 + c1_hand(598, 150, rot=188, s=1.0, sleeve="#3f6fa0", skin=SKIN[1]))
+
+# s3 Cold side: 1100 station time, five in the morning in Centennial, Jun's desk in the support room. The matrix up on his monitor,
+# thirty eight rows red now (the fan, J-40, the main coolant valve, the four detector heads, and thirty one more), and on his keyboard
+# a brown envelope with nothing written on the outside, opened, twenty two pages off a yellow legal pad sliding out of it: the top
+# page in square capitals leaning a little forward, a numbered list with the seven crossed. His mug, his headset, his chair pushed
+# back. Nobody in the picture. The clock's colon blinks.
+c11_items = ("FAN, AIR RACK", "J-40, C&amp;W PANEL", "MAIN COOLANT VALVE", "QTR 1 DETECTOR HEAD", "QTR 2 DETECTOR HEAD", "QTR 3 DETECTOR HEAD", "QTR 4 DETECTOR HEAD")
+c11_mtx = (f'<rect width="292" height="96" fill="#fff"/><rect width="292" height="12" fill="{NAVY}"/><text x="5" y="9" {FONT} font-size="7" fill="#fff">HEARTH VERIFICATION MATRIX · 612 ROWS</text>'
+           f'<rect x="236" y="2" width="52" height="8" rx="2" fill="{RED}"/><text x="262" y="8.6" text-anchor="middle" {FONT} font-size="6" fill="#fff">38 OPEN</text>'
+           + "".join(f'<rect x="3" y="{15+k*10}" width="286" height="9" fill="#fbe3df"/><text x="8" y="{22+k*10}" {FONT} font-size="6.4" fill="#2b2f36">{t}</text>'
+                     f'<text x="284" y="{22+k*10}" text-anchor="end" {FONT} font-size="6.4" fill="{RED}">OPEN</text>' for k, t in enumerate(c11_items))
+           + f'<text x="8" y="92" {FONT} font-size="6.4" fill="{RED}">+ 31 MORE</text>')
+c11_legal = (f'<g transform="translate(0 -14) rotate(-8 230 168)">' + "".join(f'<rect x="{150+k*5}" y="{118+k*3}" width="150" height="96" fill="{("#efe08a", "#f4e78f", "#f7ec9c")[k]}" stroke="#d6c66a" stroke-width=".8"/>' for k in range(3))
+             + f'<path d="M180 124V220M184 124V220" stroke="#e29a8a" stroke-width=".9"/>' + "".join(f'<path d="M160 {136+k*10}H310" stroke="#9fb8cf" stroke-width=".8"/>' for k in range(8))
+             + c10_caps(190, 136, "COLD TEST IN ORBIT", 8.6)
+             + "".join(c10_caps(190, 150 + k * 10, f"{n}.", 7.4) + f'<path d="M{204} {147+k*10}h{40+(k*17)%50}" stroke="#3a3f46" stroke-width="1.4" stroke-linecap="round" transform="skewX(-8)"/>' for k, n in enumerate((1, 2, 3, 4, 5, 6, 7)) if k < 7)
+             + '</g>')
+c11_env = (f'<g transform="rotate(4 380 176)"><rect x="300" y="146" width="168" height="62" rx="2" fill="#b08a5e"/><path d="M300 146L384 182L468 146" fill="#a07a4e" stroke="#8f6c46" stroke-width="1"/>'
+           f'<path d="M300 146L384 118L468 146" fill="#c49a68" stroke="#8f6c46" stroke-width="1"/></g>')
+A["f11s3"] = svg("f11s3", office_wall("#c9ccc6", 118, "#5a5f66")
+                 + monitor(150, 8, 300, 104, c11_mtx, stand=False) + c3_clock(500, 14, "STATION GMT", "11:00")
+                 + f'<rect y="110" width="{W}" height="10" fill="#3a3f46"/><rect y="118" width="{W}" height="102" fill="#8a8f94"/><path d="M0 118H640" stroke="#6b7177" stroke-width="3"/>'
+                 + f'<path d="M190 128H450L462 160H178Z" fill="#2b2f36"/>' + "".join(f'<rect x="{196+c*20+r*3}" y="{132+r*7}" width="16" height="5" rx="1" fill="#4a4f57"/>' for r in range(4) for c in range(12) if 196 + c * 20 + r * 3 < 440)
+                 + c11_env + c11_legal + mug(540, 196, "#5a7a8a", hot=False)
+                 + f'<g transform="translate(584 152)"><path d="M-20 0Q-20 -22 0 -22Q20 -22 20 0" stroke="#2b2f36" stroke-width="4" fill="none"/><rect x="-25" y="-6" width="10" height="18" rx="4" fill="#2b2f36"/><rect x="15" y="-6" width="10" height="18" rx="4" fill="#2b2f36"/></g>'
+                 + chair(70, 214, "#3b4450", 1.3))
+
+# s5 Witness (flashback, the earlier f11s2 drawing, unchanged): Ines's proof procedure on a clipboard at the cell's valve panel, five steps marked in green, and beside it a
 # pressure gauge with a fresh calibration sticker. The cell's heavy door and window behind. The tags on the panel sway.
 proc = "".join(f'<path d="M150 {72+i*14}h{60+(i*17)%30}" stroke="#9aa4ad" stroke-width="2.4" stroke-linecap="round"/>' + (f'<rect x="136" y="{66+i*14}" width="9" height="9" fill="none" stroke="{GRN}" stroke-width="2"/><path d="M138 {70+i*14}l3 3l5 -6" stroke="{GRN}" stroke-width="1.8" fill="none"/>' if i in (0, 2, 4, 5, 7) else f'<rect x="136" y="{66+i*14}" width="9" height="9" fill="none" stroke="#b9c0c6" stroke-width="1.5"/>') for i in range(8))
-A["f11s2"] = svg("f11s2", test_cell("f11s2") + f'<rect x="420" y="40" width="90" height="130" fill="#6b747c"/><rect x="426" y="46" width="78" height="124" fill="#7d868f"/><rect x="490" y="96" width="8" height="22" rx="2" fill="#e2a531"/>'
+A["f11s5"] = svg("f11s5", test_cell("f11s5") + f'<rect x="420" y="40" width="90" height="130" fill="#6b747c"/><rect x="426" y="46" width="78" height="124" fill="#7d868f"/><rect x="490" y="96" width="8" height="22" rx="2" fill="#e2a531"/>'
                  + f'<rect x="530" y="50" width="90" height="56" fill="#2c3a46"/><rect x="535" y="55" width="80" height="46" fill="#4b5d6b"/>'
                  + valve_panel(250, 70, 140, 90) + lockout_tags(268, 50, 6, 16)
                  + f'<g transform="rotate(-4 175 112)"><rect x="120" y="40" width="112" height="146" rx="4" fill="{WOOD2}"/><rect x="126" y="52" width="100" height="128" fill="#fbfaf6"/>'
@@ -2840,134 +3704,165 @@ A["f11s2"] = svg("f11s2", test_cell("f11s2") + f'<rect x="420" y="40" width="90"
                  + f'<rect x="34" y="150" width="50" height="40" rx="3" fill="#3a3f46"/>' + gauge(59, 168, 15, -60)
                  + f'<rect x="72" y="176" width="22" height="12" fill="{GRN}"/><text x="83" y="184.5" text-anchor="middle" {FONT} font-size="6" fill="#fff">CAL</text>')
 
-# s3 Plugs: HEARTH in the pressure test cell during the hold, the nitrogen line running in, the cell's pressure gauge steady
+# s6 Plugs (flashback, the earlier f11s3 drawing): Thursday afternoon of week twenty nine. HEARTH in the pressure test cell during the hold, the nitrogen line running in, the cell's pressure gauge steady
 # on its mark. On Tiago's bench, the two flight relief valves with bench test tags, and the ground plugs' long red handles
-# sticking out of the relief ports on the forward bulkhead. The gauge needle barely moves.
-A["f11s3"] = svg("f11s3", test_cell("f11s3", floor_y=176) + module_side("f11s3m", 150, 50, L=250, D=104, aft=True, cradle=True)
+# sticking out of the relief ports on the forward bulkhead, Ines's initials on the tag of each. The gauge needle barely moves.
+A["f11s6"] = svg("f11s6", test_cell("f11s6", floor_y=176) + module_side("f11s6m", 150, 50, L=250, D=104, aft=True, cradle=True)
                  + f'<path d="M0 64H90Q110 64 110 84V98H128" stroke="#5f8a5a" stroke-width="7" fill="none"/><path d="M0 64H90Q110 64 110 84V98H128" stroke="#7fae78" stroke-width="2" fill="none"/>'
                  + f'<rect x="120" y="92" width="10" height="14" fill="#6b737b"/>'
                  + f'<path d="M122 120h-30M122 132h-30" stroke="{RED}" stroke-width="5" stroke-linecap="round"/><rect x="118" y="114" width="10" height="24" fill="#5b636b"/>'
+                 + "".join(f'<g transform="rotate({r} {x} {y})"><path d="M{x} {y}v6" stroke="#9aa4ad" stroke-width="1"/><rect x="{x-7}" y="{y+6}" width="14" height="10" rx="1.5" fill="#f2efe4" stroke="#c9c2b2"/><path d="M{x-4} {y+12}q2 -4 4 0t4 -1" stroke="#3a5a8a" stroke-width="1.1" fill="none"/></g>' for x, y, r in ((96, 122, 8), (96, 134, -6)))
                  + f'<rect x="440" y="40" width="80" height="80" rx="4" fill="#3a3f46"/>' + gauge(480, 80, 30, 52, cls="creep")
                  + f'<text x="480" y="132" text-anchor="middle" {FONT} font-size="7" fill="#3a3f46">HOLD 24 H</text>'
                  + f'<rect x="460" y="168" width="170" height="8" fill="{WOOD2}"/><path d="M474 176v30M616 176v30" stroke="#5a5f66" stroke-width="5"/>'
                  + "".join(f'<g transform="translate({500+i*60} 168)"><rect x="-12" y="-26" width="24" height="26" rx="3" fill="{ALU2}"/><rect x="-7" y="-36" width="14" height="10" fill="{ALU3}"/>'
                            f'<path d="M12 -18l10 6" stroke="#6b6f75" stroke-width="1"/><rect x="20" y="-14" width="12" height="16" rx="1.5" fill="#f4dd6b"/></g>' for i in range(2)))
 
-# s4 Cold side: the flight forward hatch riding north on a flatbed up the highway to Longmont, wrapped in moving blankets and
-# strapped down, a summer morning with the foothills to the west. The road dashes roll by.
-A["f11s4"] = svg("f11s4", f'''<rect width="{W}" height="{H}" fill="url(#f11s4-sky)"/>{clouds()}
-<g transform="translate(0 10) scale(1 .8)">{mountains(snowy=False, far="#8a93ad", near="#6f7d84")}</g>
-<rect y="128" width="{W}" height="92" fill="#c2b583"/><path d="M0 150H640V200H0Z" fill="#5b5f64"/><path d="M0 152H640M0 198H640" stroke="#e8e6e0" stroke-width="2"/>
-<g class="roll">{"".join(f'<rect x="{x}" y="174" width="34" height="3" fill="#e8d27a"/>' for x in range(0, 760, 80))}</g>
-<g transform="translate(150 0)"><rect x="0" y="152" width="250" height="12" fill="#3a3f46"/><rect x="250" y="112" width="70" height="52" rx="5" fill="#e8e6e0"/>
-<path d="M262 118H300L312 136H262Z" fill="#2a4a5c"/><rect x="316" y="144" width="8" height="12" fill="#f2d58e"/>
-{"".join(f'<circle cx="{cx}" cy="168" r="10" fill="#1e1a18"/><circle cx="{cx}" cy="168" r="4" fill="#6b6f75"/>' for cx in (30, 56, 200, 290))}
-<rect x="40" y="80" width="160" height="72" rx="10" fill="#4f6d8f"/>{"".join(f'<path d="M{52+k*22} 82V150" stroke="#43607f" stroke-width="2"/>' for k in range(7))}
-<path d="M40 104H200M40 128H200" stroke="#e0a83c" stroke-width="4"/><path d="M48 80L30 152M192 80L214 152" stroke="#e0a83c" stroke-width="3"/>
-<rect x="30" y="146" width="180" height="6" fill="#24527e"/></g>''', sky("f11s4", "#4f8cc6", "#a9cbe2", "#ecebd6"))
+# s7 On the line: 1240 at the galley table, the review twenty minutes out. Nadia's tablet with one message from Jun in the support
+# room, Will you be on the line?, under the day's one calendar strip, 1300 ON ORBIT READINESS. A coffee pouch velcroed by it and her
+# hand at the screen's edge. The light on the rail; the reply cursor blinks.
+c11_msg = (f'<rect width="300" height="140" fill="#f6f8fa"/>' + c6_head(300, "MESSAGES  ·  J. TAKEDA  ·  FRO SUPPORT ROOM")
+           + f'<rect x="10" y="26" width="280" height="16" rx="3" fill="#e1e8ef"/><text x="18" y="37.5" {FONT} font-size="7.4" fill="{NAVY}">1300  ON ORBIT READINESS REVIEW  ·  LEAD J. TAKEDA</text>'
+           + f'<text x="150" y="58" text-anchor="middle" {FONT} font-size="6.6" fill="#8d969f">TODAY 12:40</text>'
+           + f'<rect x="14" y="64" width="172" height="30" rx="12" fill="#dfe4ea"/><text x="26" y="83.5" {FONT} font-size="11.5" fill="#2b2f36">Will you be on the line?</text>'
+           + f'<rect x="10" y="112" width="280" height="20" rx="10" fill="#fff" stroke="#cfd5da"/><rect class="cursor" x="22" y="117" width="1.4" height="10" fill="#333"/>')
+A["f11s7"] = svg("f11s7", c1_wall("f11s7", red=False) + c3_galley(dark=False) + c4_light()
+                 + c3_tablet(170, 18, 300, 140, c11_msg, rot=-2) + c3_pouch(96, 112, 6, "COFFEE")
+                 + c1_hand(152, 176, rot=-14, s=.9, sleeve="#3f6fa0", skin=SKIN[1]))
 
-# s5 Green: the galley ceiling inside HEARTH. The cabin smoke sensor in the main air return grille above the galley table, a
-# calibrated smoke source on a pole held up under it, a thin gray wisp, and the stopwatch on the table at four seconds.
-A["f11s5"] = svg("f11s5", aisle("f11s5", rack=False) + f'<rect x="250" y="62" width="140" height="18" rx="3" fill="#aab3ba"/>' + "".join(f'<path d="M{258+k*10} 64v14" stroke="#7d868f" stroke-width="2"/>' for k in range(13))
-                 + f'<circle cx="320" cy="88" r="9" fill="#f3f1ec" stroke="#9aa4ad" stroke-width="2"/><circle class="blink" cx="325" cy="85" r="2" fill="{RED}"/>'
-                 + f'<path d="M314 160V112" stroke="#6b6f75" stroke-width="4"/><path d="M304 100h20l-4 12h-12z" fill="#3a3f46"/>'
-                 + f'<path class="steam" d="M312 98q4-4 0-8q-4-4 2-6" stroke="#9aa0a6" stroke-width="3" fill="none" opacity=".55"/>'
-                 + f'<g transform="translate(348 107)"><circle r="12" fill="#e8e6e0" stroke="#5b636b" stroke-width="2.5"/><rect x="-3" y="-17" width="6" height="5" fill="#5b636b"/><path d="M0 0L5 -7" stroke="{RED}" stroke-width="1.6"/><text x="0" y="8" text-anchor="middle" {MONO} font-size="5" fill="#333">0:04</text></g>')
+# s8 The gate: 1320, Jun's open items on the tablet at the galley table, fourteen of them in the order they came in, no sorting and
+# no criteria over them yet: the redline on page nine nobody signed, the Keel's turns not loaded, J-40 to close on day four's warm
+# checks and the twin, the rest grayed lines; under them his plan's pillow run at the third dark, 1930. The light on the rail.
+c11_named = {0: "REDLINE, PAGE 9, NOT SIGNED", 4: "J-40  CLOSE ON DAY 4 WARM + TWIN", 13: "KEEL TURNS NOT LOADED"}
+c11_open = (f'<rect width="480" height="150" fill="#f6f8fa"/>' + c6_head(480, "FRO LOOP  ·  J. TAKEDA  ·  ON ORBIT READINESS  ·  OPEN ITEMS 14")
+            + "".join(f'<text x="{10+(k//7)*236}" y="{36+(k%7)*14}" {MONO} font-size="8" fill="#5b636b">{k+1:>2}</text>'
+                      + (f'<text x="{30+(k//7)*236}" y="{36+(k%7)*14}" {FONT} font-size="7.6" fill="#2b2f36">{c11_named[k]}</text>' if k in c11_named
+                         else f'<rect x="{30+(k//7)*236}" y="{30+(k%7)*14}" width="{90+(k*37)%90}" height="5" rx="2" fill="#c5ccd2"/>') for k in range(14))
+            + f'<rect x="8" y="132" width="464" height="14" rx="2" fill="#e1e8ef"/><text x="16" y="142" {FONT} font-size="7.6" fill="{NAVY}">PLAN  ·  PILLOW RUN, QTR 4  ·  DARK 3  ·  1930</text>')
+A["f11s8"] = svg("f11s8", c1_wall("f11s8", red=False) + c3_galley(dark=False) + c4_light()
+                 + c3_tablet(66, 8, 480, 150, c11_open, rot=-1))
 
-# s7 Bunk four: the far quarter on Wednesday morning. The bunk made up, Tess's duffel dropped on it, and taped to the wall
-# beside the pillow a small snapshot of a dock on a lake. The reading light breathes.
-A["f11s7"] = svg("f11s7", c11_quarter("f11s7", photo=True, duffel=True))
+# s9 Who sleeps there: the afternoon, quarter four with nobody in it. The bunk in the cabin light, the curtain pulled open, and over
+# the pillow on the closed wall panel Abe's head, the house's older beige puck with its light a little yellower green than ours and
+# his pencil dates on its rim; Rosie's rocket and Tess's photo of her boys and their fish taped where they were. The light blinks.
+c11_abe = (f'<circle cx="122" cy="72" r="12" fill="#e6dcc0" stroke="#a89f86" stroke-width="2"/><circle cx="122" cy="72" r="5" fill="#d6cba8"/>'
+           + "".join(f'<path d="M{122+10*math.cos(math.radians(a)):.1f} {72+10*math.sin(math.radians(a)):.1f}l{1.6*math.cos(math.radians(a+90)):.1f} {1.6*math.sin(math.radians(a+90)):.1f}" stroke="#6b6f76" stroke-width=".9"/>' for a in (150, 170, 190, 210))
+           + f'<circle class="blink" cx="129" cy="67" r="2" fill="#c8e05a"/>')
+A["f11s9"] = svg("f11s9", c11_quarter("f11s9", night=False, photo=False, detector=False) + c11_abe
+                 + f'<g transform="translate(26 0)">{c8_rocket}</g><g transform="translate(30 0)">{c8_photo}</g>')
 
-# s8 Sleep period: Thursday night in the high bay. HEARTH dark on its cradle with the aft hatch open to a duct fan, and at
-# Tiago's console four small screens, one particle counter per quarter: three lines flat, the fourth rising gently. A headset
-# on the desk, a stop button with its cover. The screens' status lights blink.
-def c11_trace(rise):
-    pts = " ".join(f"{4+i*4},{40 - (0 if (not rise or i < 9) else min(26, (i-9)**1.6)):.1f}" for i in range(19))
-    return f'<rect width="80" height="48" fill="#121a22"/><polyline points="{pts}" fill="none" stroke="{"#e0b25c" if rise else "#7fe0a0"}" stroke-width="1.6"/>'
-A["f11s8"] = svg("f11s8", f'<rect width="{W}" height="{H}" fill="#2a2f38"/>' + "".join(f'<path d="M{x} 0V150" stroke="#323843" stroke-width="2"/>' for x in range(0, 640, 28))
-                 + f'<rect y="150" width="{W}" height="70" fill="#3a3f47"/>' + module_side("f11s8m", 70, 30, L=220, D=96, aft=True)
-                 + f'<rect x="318" y="62" width="18" height="30" rx="3" fill="#5b636b"/><circle cx="327" cy="77" r="7" fill="#3a3f46" stroke="#8a929a"/>'
-                 + f'<rect x="0" y="0" width="{W}" height="150" fill="#000" opacity=".25"/>'
-                 + table(360, 150, 270, top="#5a5f66", edge="#4a4f56", h=60)
-                 + "".join(f'<g transform="translate({372+i*64} 78)"><rect x="25" y="40" width="6" height="32" fill="#1b1d21"/><rect x="14" y="68" width="28" height="4" fill="#1b1d21"/><rect x="-2" y="-2" width="60" height="44" rx="2" fill="#1b1d21"/><g transform="scale(.7)">{c11_trace(i == 3)}</g>'
-                           f'<text x="4" y="48" {FONT} font-size="7" fill="#c9ccd1">Q{i+1}</text><circle class="blink" cx="52" cy="46" r="2" fill="{GRN}"/></g>' for i in range(4))
-                 + f'<path d="M420 146Q440 128 460 146" stroke="#5b636b" stroke-width="4" fill="none"/><rect x="414" y="140" width="10" height="11" rx="4" fill="#3a3f46"/><rect x="456" y="140" width="10" height="11" rx="4" fill="#3a3f46"/>'
-                 + f'<rect x="560" y="138" width="30" height="12" fill="#e0b25c"/><circle cx="575" cy="141" r="5" fill="{RED}"/>' + mug(520, 150, "#5b636b", .7, False))
+# s10 Sleep period: 1741, the second dark. The caution and warning panel's back, its access cover off: J-40 demated, the receptacle on
+# the bulkhead with its tag, the plug floating on its harness with the backshell slid back and one contact pulled out on its wire.
+# Tess's hand crimping a new contact from the spares card with HEARTH's own crimp tool, navy grips. The galley window beside it black,
+# the Keel holding HEARTH's long side to deep space. A cold cast over everything. The stars twinkle; the panel lamp blinks.
+def c11_crimp(x, y, rot=-6, grip="#2d4f7a"):
+    """HEARTH's own crimp tool, newer than the house's: plain steel jaws and navy grips, no tape."""
+    return (f'<g transform="translate({x} {y}) rotate({rot})"><path d="M0 -6L150 -30L156 -18L4 6Z" fill="#8d969f"/><path d="M0 6L150 30L156 18L4 -6Z" fill="#7d868f"/>'
+            f'<path d="M66 -18L150 -30L158 -16L72 -6Z" fill="{grip}"/><path d="M66 18L150 30L158 16L72 6Z" fill="{grip}"/>'
+            f'<path d="M-40 -12Q-52 0 -40 12L4 8L4 -8Z" fill="#6b747c"/><circle cx="-24" cy="0" r="3.4" fill="none" stroke="#2a2d33" stroke-width="1.6"/>'
+            f'<circle cx="10" cy="0" r="5" fill="#5b636b"/><circle cx="10" cy="0" r="2" fill="#c9ccd1"/></g>')
+c11_j40 = (f'<rect x="40" y="26" width="300" height="172" rx="8" fill="#3a3f48"/><rect x="50" y="36" width="280" height="152" rx="4" fill="#5b636b"/>'
+           f'<rect x="50" y="36" width="280" height="18" rx="3" fill="#e9e6df"/><text x="190" y="49" text-anchor="middle" {FONT} font-size="9" fill="#2b2f36">CAUTION &amp; WARNING  ·  BACK</text>'
+           + "".join(f'<path d="M60 {74+k*9}H120" stroke="{c}" stroke-width="3"/>' for k, c in enumerate(("#f3f1ec", "#2b2b2b", "#3f7fc8", RED)))
+           + f'<circle cx="130" cy="96" r="26" fill="#8d969f"/><circle cx="130" cy="96" r="20" fill="#2b2f36"/>'
+           + "".join(f'<circle cx="{130+11*math.cos(math.radians(a)):.1f}" cy="{96+11*math.sin(math.radians(a)):.1f}" r="2.2" fill="#c9ccd1"/>' for a in range(0, 360, 60))
+           + f'<g transform="rotate(-6 92 132)"><rect x="80" y="126" width="32" height="12" rx="2" fill="#fbfaf6" stroke="#9aa4ad" stroke-width=".8"/><text x="96" y="135" text-anchor="middle" {FONT} font-size="7.4" fill="{NAVY}">J-40</text></g>'
+           f'<circle class="blink" cx="318" cy="45" r="3" fill="#e2a531"/>'
+           f'<path d="M340 150Q300 170 250 150" stroke="#2a2d33" stroke-width="14" fill="none" stroke-linecap="round"/>'
+           f'<g transform="translate(228 136) rotate(-20)"><rect x="-8" y="-24" width="40" height="40" rx="8" fill="#7d868f"/><rect x="-26" y="-18" width="22" height="28" rx="3" fill="#9aa3ab"/>'
+           f'<circle cx="12" cy="-4" r="15" fill="#6b747c"/><circle cx="12" cy="-4" r="11" fill="#2b2f36"/>' + "".join(f'<circle cx="{12+6*math.cos(math.radians(a)):.1f}" cy="{-4+6*math.sin(math.radians(a)):.1f}" r="1.6" fill="#c9a04a"/>' for a in range(0, 360, 72)) + '</g>'
+           f'<path d="M222 118Q214 96 236 80" stroke="#3f7fc8" stroke-width="2.4" fill="none"/>')
+c11_spares = (f'<g transform="rotate(5 404 182)"><rect x="360" y="160" width="90" height="44" rx="3" fill="#fbfaf6" stroke="#9aa4ad"/><text x="368" y="172" {FONT} font-size="6.4" fill="{NAVY}">SPARE CONTACTS</text>'
+              + "".join(f'<rect x="{370+k*10}" y="{180}" width="3" height="14" fill="{"#c9a04a" if k != 3 else "#e9e6df"}"/>' for k in range(7)) + '</g>')
+c11_win = (f'<circle cx="566" cy="70" r="50" fill="#7d868f"/><circle cx="566" cy="70" r="42" fill="#05070c"/>'
+           + "".join(f'<circle class="twinkle" style="animation-delay:-{k*.4:.1f}s" cx="{566+(k*23)%60-30}" cy="{70+(k*37)%56-28}" r="1" fill="#e8ecf4"/>' for k in range(9))
+           + f'<path d="M532 44Q548 32 566 30" stroke="#fff" stroke-width="3" fill="none" opacity=".18"/>')
+A["f11s10"] = svg("f11s10", c1_wall("f11s10", red=False, base="#323843", pad="#434a57") + f'<rect width="{W}" height="{H}" fill="#6f9ee0" opacity=".05"/>'
+                  + c11_j40 + c11_win + c11_spares + c11_crimp(276, 80, rot=-12)
+                  + c1_hand(446, 54, rot=170, s=.9, sleeve="#334e6e", skin=SKIN[2])
+                  + c1_beam(640, 0, 180, 110, 150, ".07"))
 
-# s9 What kind of problem: a quarter to one in the morning, parked in FRO's lot. Through the windshield, the old lighting works
-# with the high bay lights still on, the sodium lamps over the lot, and a phone on the vent with a call to CAL running.
-A["f11s9"] = svg("f11s9", f'<rect width="{W}" height="{H}" fill="url(#f11s9-sky)"/>'
-                 + "".join(f'<circle class="twinkle" cx="{(i*97)%640}" cy="{12+(i*23)%50}" r="1" fill="#e8ecf4" opacity=".7"/>' for i in range(12))
-                 + factory(140, 34, 1.15, lit=True) + f'<rect y="158" width="{W}" height="62" fill="#2b2e33"/>'
-                 + "".join(f'<path d="M{x} 70V160" stroke="#3a3f46" stroke-width="3"/><path d="M{x-8} 70h16" stroke="#3a3f46" stroke-width="3"/><ellipse class="glow" cx="{x}" cy="74" rx="10" ry="3" fill="#f2c27a"/><path d="M{x-6} 76L{x-30} 160H{x+30}L{x+6} 76Z" fill="#f2c27a" opacity=".08"/>' for x in (80, 560))
-                 + f'<g fill="#e8e6e0"><path d="M120 156h40M240 156h40M360 156h40"/></g><path d="M100 160H500" stroke="#e8e6e0" stroke-width="1.2" stroke-dasharray="30 30" opacity=".5"/>'
-                 + car_dash("f11s9")
-                 + phone(470, 140, 1.5, f'<rect width="26" height="50" fill="#20262e"/><text x="13" y="18" text-anchor="middle" {FONT} font-size="6" fill="#fff">CAL</text><text x="13" y="27" text-anchor="middle" {FONT} font-size="4" fill="#9fb">3:10</text><circle cx="13" cy="40" r="5" fill="#c0473b"/>')
-                 + f'<rect x="440" y="186" width="60" height="7" fill="#1b1d21"/>',
-                 vgrad("f11s9-sky", (0, "#0e1424"), (1, "#2a3552")))
+# s11 Bunk four: 0126, the coldest dark, every light off but the panels. Quarter three's access panel off the wall above Eli's empty
+# bunk, the coolant lines behind it beaded cold, the main coolant valve and its little T handle override, and Nadia's arm in the wall
+# to the shoulder, her hand on the T. Over it on the rail her tablet with Tiago's page eleven, yellow legal paper in his capitals, the
+# one boxed line: IF MAIN COOLANT VALVE STICKS: OVERRIDE, Q3 WALL. QUARTER TURNS. DON'T FORCE IT. IT'LL BREAK BEFORE IT GIVES.
+# No strobe, no quarter four: only the dark and the tablet's glow. The beads glint and the tablet's light breathes.
+c11_page = (f'<rect width="270" height="128" fill="#f3e58e"/><path d="M22 0V128M25 0V128" stroke="#e29a8a" stroke-width=".9"/>'
+            + "".join(f'<path d="M0 {14+k*12}H270" stroke="#a9bfd2" stroke-width=".7"/>' for k in range(10))
+            + c10_caps(34, 14, "11", 8) + f'<path d="M34 24h90M34 34h120" stroke="#3a3f46" stroke-width="1.3" transform="skewX(-8)"/>'
+            + f'<rect x="28" y="42" width="236" height="78" fill="none" stroke="#2b2f36" stroke-width="1.8"/>'
+            + c10_caps(36, 60, "IF MAIN COOLANT VALVE STICKS:", 11) + c10_caps(36, 76, "OVERRIDE, Q3 WALL.", 11)
+            + c10_caps(36, 94, "QUARTER TURNS. DON'T FORCE IT.", 11) + c10_caps(36, 110, "IT'LL BREAK BEFORE IT GIVES.", 11))
+c11_hole3 = (f'<rect x="24" y="40" width="250" height="140" rx="10" fill="#4a515e"/><rect x="32" y="48" width="234" height="124" rx="6" fill="#0d0f13"/>'
+             f'<path d="M32 84H266M32 134H266" stroke="#8d949b" stroke-width="12"/><path d="M32 88H266M32 138H266" stroke="#6b737b" stroke-width="2"/>'
+             + "".join(f'<circle {"class=" + chr(34) + "glow" + chr(34) + " " if k % 3 == 0 else ""}cx="{40+(k*31)%220}" cy="{91 if k < 7 else 141}" r="2" fill="#cfe0ee" opacity=".8"/>' for k in range(14))
+             + f'<rect x="150" y="66" width="44" height="84" rx="5" fill="#8d969f"/><rect x="156" y="54" width="32" height="16" rx="3" fill="#4a5058"/><text x="172" y="65" text-anchor="middle" {FONT} font-size="6" fill="#c9ccd1">MCV</text>'
+             f'<circle cx="172" cy="108" r="8" fill="#6b737b"/>')
+c11_arm = (f'<path d="M0 220L0 188Q60 176 112 156L146 130L158 142L126 172Q70 206 30 220Z" fill="#2e4c70"/>'
+           f'<g transform="translate(160 112) rotate(-32)"><rect x="-22" y="-4.5" width="44" height="9" rx="3" fill="#aeb4bb"/></g>'
+           f'<path d="M148 130Q156 116 168 112Q178 112 176 120Q172 128 160 136Z" fill="{SKIN[1]}" opacity=".85"/><circle cx="172" cy="108" r="3" fill="#3a3f46"/>')
+A["f11s11"] = svg("f11s11", c1_wall("f11s11", red=False, base="#1c2027", pad="#262b33")
+                  + f'<path d="M0 190H640V220H0Z" fill="#2a2f38"/><path d="M0 190H640" stroke="#353b45" stroke-width="3"/>'
+                  + c11_hole3 + c11_arm
+                  + f'<g class="glow"><path d="M470 160L300 220H640Z" fill="#f3e58e" opacity=".05"/></g>'
+                  + c3_tablet(316, 6, 270, 128, c11_page, rot=2) + f'<path d="M300 8H630" stroke="#3a404a" stroke-width="6" stroke-linecap="round"/>')
 
-# s11 Pie: Thursday night at the diner on Arapahoe Road, the window dark and the road lit. Two slices, one with a corner cut
-# off and left on the plate, a fork set down, two coffees. The coffee steams and headlights pass.
-A["f11s11"] = svg("f11s11", diner_booth("f11s11", night=True) + f'''<rect x="40" y="18" width="560" height="100" fill="#0e1424" opacity=".25"/>
-<g class="roll"><rect x="200" y="99" width="40" height="13" rx="4" fill="#3a3f46"/><circle cx="238" cy="104" r="2.5" fill="#fff4c0"/><circle cx="208" cy="113" r="3.2" fill="#111"/><circle cx="232" cy="113" r="3.2" fill="#111"/></g>
-{pie_plate(200, 190, 1.15)}{pie_plate(450, 190, 1.15)}
-<path d="M462 184l8 -2l1 4l-8 2z" fill="#e8c27a"/><path d="M462 184l8 -2v-4l-8 2z" fill="#c98a4a"/>
-<path d="M380 204L420 196" stroke="#b9bec4" stroke-width="3" stroke-linecap="round"/>
-<g transform="translate(300 200)"><ellipse rx="22" ry="6" fill="#f6f4ee" stroke="#d9d4c8"/><path d="M-12 -2L-14 -24H14L12 -2Z" fill="#f6f4ee" stroke="#d9d4c8"/><ellipse cx="0" cy="-23" rx="13" ry="3" fill="#5a3a24"/></g>{steam(296, 170)}
-<g transform="translate(560 198) rotate(-8)"><ellipse rx="22" ry="6" fill="#f6f4ee" stroke="#d9d4c8"/><path d="M-12 -2L-14 -24H14L12 -2Z" fill="#f6f4ee" stroke="#d9d4c8"/><ellipse cx="0" cy="-23" rx="13" ry="3" fill="#5a3a24"/></g>''', sky("f11s11"))
+# s12 Green: 0140 station time, twenty to eight at night in Centennial, Wes's bench in the high bay. The twin valve in his cold box,
+# the box's lid gone white with frost, the twin's T handle through the little window, the thermocouple leads out to a readout at two
+# degrees, his phone on the bench on HEARTH's loop. No number for the heater anywhere. The frost glints and the readout blinks.
+c11_frost = "".join(f'<circle {"class=" + chr(34) + "twinkle" + chr(34) + " " if k % 4 == 0 else ""}cx="{214+(k*37)%214}" cy="{70+(k*13)%16}" r="{1+(k%3)*.6:.1f}" fill="#fff"/>' for k in range(34))
+A["f11s12"] = svg("f11s12", highbay("f11s12", floor_y=110)
+                  + f'<rect x="0" y="150" width="640" height="10" fill="#8d969f"/><path d="M40 160V220M600 160V220" stroke="#5b636b" stroke-width="8"/>'
+                  + f'<rect x="200" y="78" width="240" height="72" rx="6" fill="#dfe4e8"/><rect x="200" y="78" width="240" height="8" fill="#c9d0d6"/>'
+                  + f'<path d="M196 66H444V82H196Z" fill="#f4f7f9"/><path d="M196 66H444" stroke="#e8eef2" stroke-width="3"/>{c11_frost}'
+                  + f'<rect x="276" y="94" width="88" height="44" rx="4" fill="#9fb4c4" stroke="#7d868f" stroke-width="2"/>'
+                  + f'<rect x="306" y="98" width="28" height="40" rx="3" fill="{ALU2}"/><rect x="314" y="94" width="12" height="8" fill="{ALU3}"/>'
+                  + f'<g transform="translate(320 116) rotate(-28)"><rect x="-14" y="-3" width="28" height="6" rx="2" fill="#c9ccd1"/></g><rect x="276" y="94" width="88" height="44" rx="4" fill="#fff" opacity=".18"/>'
+                  + f'<path d="M440 120Q470 120 482 132" stroke="#e0a83c" stroke-width="2" fill="none"/><path d="M440 126Q466 128 482 138" stroke="#3f7fc8" stroke-width="2" fill="none"/>'
+                  + f'<rect x="480" y="112" width="70" height="38" rx="4" fill="#2b2f36"/><rect x="486" y="118" width="58" height="18" fill="#1c2a22"/>'
+                  + f'<text x="540" y="132" text-anchor="end" {MONO} font-size="12" fill="#7fe0a0">2.0</text><text x="515" y="146" text-anchor="middle" {FONT} font-size="5.6" fill="#c9ccd1">BOX  °C</text>'
+                  + f'<circle class="blink" cx="544" cy="143" r="1.8" fill="{GRN}"/>'
+                  + f'<g transform="translate(120 140) rotate(-8)"><rect x="-26" y="-9" width="52" height="18" rx="4" fill="#1e2126"/><rect x="-23" y="-6" width="46" height="12" rx="2" fill="#3a9a5a"/>'
+                  f'<text x="0" y="2.4" text-anchor="middle" {FONT} font-size="5.6" fill="#fff">HEARTH LOOP</text></g>' + mug(590, 150, "#3f7fc8", hot=False))
 
-# s12 My row: Sunday evening at Nadia's kitchen table. The laptop split between a video call, where a child's hand holds up a
-# purple paper rocket with its green door open, and the TRR package open at the fire detection row: PASS, N. BROOKS.
-call = (f'<rect width="50" height="62" fill="#e9dcc4"/><rect x="0" y="40" width="50" height="22" fill="#c9b48e"/>'
-        f'<g transform="translate(25 30) rotate(-10)"><rect x="-13" y="-22" width="26" height="40" fill="#fbfaf6"/><path d="M0 -17L6 -6V10H-6V-6Z" fill="#8a5bb5"/><path d="M-6 4L-10 10H-6ZM6 4L10 10H6Z" fill="#8a5bb5"/>'
-        f'<rect x="-3" y="-2" width="6" height="8" fill="{GRN}"/><path d="M3 -2L8 0V8L3 6Z" fill="#4f8a5e"/></g><path d="M18 62Q16 48 22 44L30 46Q34 54 32 62Z" fill="{SKIN[1]}"/>')
-pkg = (f'<rect width="50" height="62" fill="#fff"/><rect width="50" height="8" fill="{NAVY}"/><text x="2" y="6" {FONT} font-size="4.5" fill="#fff">TRR PACKAGE</text>'
-       + "".join(f'<rect x="3" y="{12+i*7}" width="{30+(i*7)%14}" height="2.6" rx="1" fill="#b9c0c6"/>' for i in range(3))
-       + f'<rect x="1" y="33" width="48" height="12" fill="#e7f3ea"/><text x="3" y="38" {FONT} font-size="3.6" fill="#2b2b2b">FIRE DETECTION</text><text x="3" y="43" {FONT} font-size="3.6" fill="#2f7a44">PASS · N. BROOKS</text>'
-       + "".join(f'<rect x="3" y="{50+i*6}" width="{26+(i*9)%14}" height="2.6" rx="1" fill="#b9c0c6"/>' for i in range(2)))
-A["f11s12"] = svg("f11s12", f'<rect width="{W}" height="{H}" fill="#4a4e5c"/>' + window_view("f11s12", 40, 20, 150, 92, top="#3b4f78", low="#d69a6a", snow=False, ground="#3a3f4a", frame="#5b5f6c")
-                  + f'<rect x="520" y="10" width="90" height="140" rx="6" fill="#d9dde0"/><path d="M520 60H610" stroke="#b9bec4" stroke-width="2"/>'
-                  + f'<g transform="translate(560 64) rotate(8)"><rect x="-22" y="-34" width="44" height="58" fill="#fbfaf6"/><path d="M0 -26L8 -10V12H-8V-10Z" fill="#8a5bb5"/><circle cx="0" cy="-4" r="4" fill="#cfe4f2"/></g>'
-                  + f'<path d="M0 150H640V220H0Z" fill="{WOOD}"/><path d="M0 150H640" stroke="{WOOD2}" stroke-width="3"/>'
-                  + laptop(330, 196, 1.45, f'<rect width="100" height="62" fill="#20262e"/>{call}<g transform="translate(50 0)">{pkg}</g>') + mug(500, 200, "#8a5bb5"))
-
-# End, the TRR: Monday of week thirty three in the big conference room off the lobby. The long table and its chairs, the wall
-# screen on one row of the matrix, the glass wall with the old lighting works' emblem still etched in it (a plain lamp shape),
-# a coffee service by the wall. The screen's cursor blinks.
-row = (f'<rect width="260" height="110" fill="#fbfcfd"/><rect width="260" height="13" fill="{NAVY}"/><text x="6" y="9.5" {FONT} font-size="7.5" fill="#fff">TEST READINESS REVIEW · OPEN ITEMS 23</text>'
-       + "".join(f'<rect x="6" y="{20+i*12}" width="248" height="9" fill="{"#f1f4f6" if i % 2 else "#fff"}"/><rect x="10" y="{23+i*12}" width="{80+(i*31)%90}" height="3" rx="1" fill="#b9c0c6"/>' for i in range(7))
-       + f'<rect x="6" y="56" width="248" height="10" fill="#fbeed0"/><text x="10" y="63.5" {FONT} font-size="6.5" fill="#2b2b2b">3.6.2 FIRE DETECTION</text><rect class="cursor" x="100" y="58" width="1.3" height="7" fill="#333"/>')
-A["f11-end"] = svg("f11-end", office_wall("#d6d2c8", 160, "#6f6458")
-                   + f'<rect x="0" y="0" width="150" height="160" fill="#c7d6dc" opacity=".55"/><path d="M150 0V160" stroke="#9aa4ad" stroke-width="5"/>'
-                   + f'<g fill="none" stroke="#f6fafb" stroke-width="3" opacity=".9"><circle cx="75" cy="62" r="22"/><path d="M63 84h24M65 92h20M69 100h12M75 40v-10M53 48l-8-6M97 48l8-6"/></g>'
-                   + f'<rect x="200" y="14" width="280" height="122" rx="4" fill="#23272d"/><g transform="translate(210 20)">{row}</g>'
-                   + f'<path d="M60 220L150 166H560L640 220Z" fill="#7e6248"/><path d="M150 166H560" stroke="#9a7a5a" stroke-width="3"/>'
-                   + "".join(chair(x, 172, "#3b4450", .8) for x in (190, 260, 330, 400, 470, 540))
-                   + "".join(paper(x, 186, 44, 22, rot=(x % 7) - 3, lines=2) for x in (200, 330, 460))
-                   + f'<rect x="560" y="120" width="70" height="40" fill="{WOOD2}"/>' + paper_cup(578, 120, .7) + paper_cup(596, 120, .7) + f'<rect x="604" y="92" width="18" height="28" rx="3" fill="#b9bec4"/>')
+# End, the board: 0300 station time, nine at night in Centennial, the support room's big screen with all six hundred and twelve rows
+# green and none open, and Gus's hand up in front of it with his phone, the board small and green again on its screen, his thumb on the
+# shutter, the way he photographs every tag. Headsets and cups on the desk below. Nobody cheering, no faces.
+c11_green = (f'<rect width="452" height="142" fill="#f6f8fa"/><rect width="452" height="14" fill="{NAVY}"/><text x="6" y="10.5" {FONT} font-size="8" fill="#fff">HEARTH VERIFICATION MATRIX · 612 ROWS</text>'
+             f'<rect x="392" y="3" width="56" height="9" rx="2" fill="#3a9a5a"/><text x="420" y="10" text-anchor="middle" {FONT} font-size="6.4" fill="#fff">0 OPEN</text>'
+             + "".join(f'<rect x="{6+c*112}" y="{19+r*4.3:.1f}" width="{60+((r*7+c*13)%40)}" height="2.4" fill="#9fd0a4"/><rect x="{98+c*112}" y="{19+r*4.3:.1f}" width="10" height="2.4" fill="#3a9a5a"/>' for c in range(4) for r in range(28)))
+c11_phone_scr = (f'<rect width="26" height="50" fill="#2a2e35"/><rect x="1" y="12" width="24" height="16" fill="#f6f8fa"/><rect x="1" y="12" width="24" height="2" fill="{NAVY}"/>'
+                 + "".join(f'<rect x="{2+c*6}" y="{16+r*2}" width="4" height="1" fill="#3a9a5a"/>' for c in range(4) for r in range(6))
+                 + f'<circle cx="13" cy="42" r="4" fill="#f6f6f2"/>')
+A["f11-end"] = svg("f11-end", office_wall("#b9bcb7", 162, "#4f545b")
+                   + monitor(94, 8, 460, 150, c11_green, stand=False)
+                   + f'<rect y="158" width="{W}" height="10" fill="#3a3f46"/><rect y="166" width="{W}" height="54" fill="#7d8287"/>'
+                   + paper_cup(60, 206, .8) + paper_cup(250, 210, .8)
+                   + f'<g transform="translate(160 196)"><path d="M-20 0Q-20 -22 0 -22Q20 -22 20 0" stroke="#2b2f36" stroke-width="4" fill="none"/><rect x="-25" y="-6" width="10" height="18" rx="4" fill="#2b2f36"/><rect x="15" y="-6" width="10" height="18" rx="4" fill="#2b2f36"/></g>'
+                   + phone(474, 150, 1.3, c11_phone_scr, rot=-6)
+                   + c1_hand(482, 200, rot=-84, s=1.0, sleeve="#5a6a52", skin=SKIN[0]))
 
 # ---------------------------------------------------------------- Chapter 12
-# Chapter 12 keys: f12-lesson, f12s1 to f12s8, f12s10, f12s11, f12s12, f12-end. Weeks 33 to 38, August into late September:
-# the first snow back on the high peaks, cold nights.
-# Skipped: f12s9 (the pre-ship review is another table and screen in the big conference room, already drawn for the chapter 11
-# debrief and for f12s5; its result, the weigh, is f12s7).
-
-def c12_container(x, y, s=1.0, nitro=True, trailer=True):
-    """HEARTH's shipping container on a low multi-axle trailer: a ribbed white environmental container with lifting points,
-    two shock and humidity recorders with blinking lights, and a dry nitrogen purge line coming off one end. 300 wide at s=1."""
-    out = (f'<rect x="0" y="0" width="300" height="96" rx="8" fill="#e9ecee"/>'
-           + "".join(f'<path d="M{20+k*26} 4V92" stroke="#cfd4d8" stroke-width="3"/>' for k in range(11))
-           + f'<path d="M0 46H300" stroke="#cfd4d8" stroke-width="2"/><rect x="0" y="86" width="300" height="10" rx="3" fill="#b4bcc4"/>'
-           + "".join(f'<rect x="{lx}" y="-8" width="14" height="10" rx="2" fill="#e0a83c"/>' for lx in (30, 256))
-           + f'<rect x="120" y="54" width="26" height="18" rx="2" fill="#3a3f46"/><circle class="blink" cx="140" cy="60" r="2.4" fill="{RED}"/>'
-           f'<rect x="156" y="54" width="26" height="18" rx="2" fill="#3a3f46"/><circle class="blink" cx="176" cy="60" r="2.4" fill="{GRN}" style="animation-delay:-.9s"/>'
-           f'<rect x="40" y="20" width="50" height="14" fill="#f4dd6b"/><path d="M46 27h38" stroke="#7a6a2a" stroke-width="2"/>')
-    if nitro:
-        out += f'<rect x="300" y="30" width="10" height="14" fill="#6b737b"/><path d="M310 37Q340 37 340 70V110" stroke="#5f8a5a" stroke-width="5" fill="none"/>'
-    if trailer:
-        out += (f'<rect x="-20" y="96" width="340" height="12" fill="#3a3f46"/><rect x="320" y="90" width="40" height="10" fill="#3a3f46"/>'
-                + "".join(f'<circle cx="{wx}" cy="116" r="9" fill="#1e1a18"/><circle cx="{wx}" cy="116" r="3.5" fill="#6b6f75"/>' for wx in (10, 34, 58, 82, 220, 244, 268, 292)))
-    return f'<g transform="translate({x} {y}) scale({s})">{out}</g>'
+# Chapter 12 (redrawn 2026-12-14 for the commissioning frame), Hearth. Flight day 12, the house's last hours, from the 0600 Stand
+# Alone Readiness Review to HEARTH's first night alone; then a coda weeks later in Pueblo. The present is aboard almost all day: the
+# restored record at the galley table (0600), the pile by the shut forward hatch (0945), the demate procedure (1200), the vestibule
+# (1300), quarter four's wall with Ines's as-flown list (1420). The ground is FRO in the middle of the night (Amara's three asks at
+# 0900 station time, three in the morning in Centennial; Ines with the binder at half past five), and the flashbacks are the
+# disposal planner's February visit and Wes's drawing tree from April. Aboard pictures keep ch1 to ch11's look: the padded wall, one
+# light source, no faces. Anthony's rule for this chapter: the everyday look in the real setting, no drama, so no ammonia, no injury,
+# nobody in a bag, nobody's face; the house beyond the vestibule is only dark.
+# The banner is HEARTH alone in orbit after release (tools/chapter_art_asep.py).
+# Keys: f12-lesson (the flatbed at the air museum, flashback, unchanged), f12s1 (aboard), f12s4, f12s5 (ground), f12s6 (aboard),
+# f12s7 (the earlier f12s6 drawing, flashback), f12s8 (the earlier f12s4 drawing, flashback), f12s9 (the earlier f12s10 drawing,
+# at night now), f12s10, f12s11, f12s12 (aboard), f12-end (the coda, Pueblo).
+# Left out on purpose: f12s2 (Ready, then Halo's acceptance form; the review is f12s1's picture and the form's two signature lines
+# and what goes with them are s2's answer) and f12s3 (Halo's control room is never drawn in the book, and the one new object, Jun's
+# twin, is s3's answer). Nothing drawn shows an answer: the pile in f12s6 has no dispositions on it, the procedure in f12s10 has
+# no step marked and no meter beside it, and the as-flown list in f12s12 is the one Ines reads aloud.
+# The opening (the house going dark, Abe's palm on unit one's dent, the patch hatch) has no picture key; the closing has one, and
+# it goes to the coda, the book's last scene (the galley window at 1600, the towel and quarter three stay in the words).
+# Lesson: the air museum at old Lowry on a Saturday in April. A flatbed backed up to the hangar door with a retired trainer jet on
+# it, its wings off and strapped down alongside, and Colleen's clipboard on the fender. The clouds drift.
 
 
 def c12_jet(x, y, s=1.0):
@@ -2978,8 +3873,6 @@ def c12_jet(x, y, s=1.0):
             f'<rect x="150" y="12" width="40" height="8" rx="2" fill="#3a3f46"/></g>')
 
 
-# Lesson: the air museum at old Lowry on a Saturday. A flatbed backed up to the hangar door with a retired trainer jet on it,
-# its wings off and strapped down alongside, and Colleen's clipboard on the fender. The clouds drift.
 A["f12-lesson"] = svg("f12-lesson", f'''<rect width="{W}" height="{H}" fill="url(#f12-lesson-sky)"/>{clouds()}
 <path d="M300 150V60Q450 20 640 60V150Z" fill="#9aa1a6"/><path d="M300 60Q450 20 640 60" stroke="#7d868f" stroke-width="4" fill="none"/>
 <rect x="400" y="80" width="200" height="70" fill="#3a3f46"/><rect x="400" y="80" width="200" height="70" fill="#000" opacity=".2"/>{"".join(f'<path d="M{400+k*40} 80V150" stroke="#2b2f36" stroke-width="2"/>' for k in range(6))}
@@ -2991,25 +3884,31 @@ A["f12-lesson"] = svg("f12-lesson", f'''<rect width="{W}" height="{H}" fill="url
 <path d="M120 112L106 150M280 110L300 148" stroke="#e0a83c" stroke-width="3"/>
 {clipboard(388, 150, 36, 46, rot=8, lines=5)}''', sky("f12-lesson", "#4f8cc6", "#a9cbe2", "#e9ebe0"))
 
-# s1 A crate and a truck: the HEARTH room whiteboard with SHIP and the date in Wes's square capitals, underlined twice, and the
-# launch site team's forty questions printed and taped beside it. The marker underline draws.
-qs = "".join(f'<text x="420" y="{58+i*11}" {FONT} font-size="6.4" fill="#3a3f46">{i+1}.</text><rect x="432" y="{53+i*11}" width="{60+(i*23)%50}" height="3" rx="1" fill="#b9c0c6"/>' for i in range(9))
-A["f12s1"] = svg("f12s1", office_wall() + whiteboard(60, 26, 330, 140, f'''<text x="225" y="92" text-anchor="middle" {HAND} font-size="46" fill="{NAVY}">SHIP</text>
-<text x="225" y="124" text-anchor="middle" {HAND} font-size="15" fill="{NAVY}">FRI · WEEK 38</text>
-<path class="draw" d="M140 134H310M146 142H304" stroke="{RED}" stroke-width="3" stroke-linecap="round"/>''')
-                 + paper(410, 30, 140, 132, rot=2, lines=0, inner=f'<text x="420" y="44" {FONT} font-size="7" fill="{NAVY}">LAUNCH SITE · 40 QUESTIONS</text>{qs}<rect x="460" y="26" width="40" height="8" fill="#f3efd8" opacity=".85"/>')
-                 + table(0, 184, 640, legs=False) + mug(570, 184) + binder(90, 160, 60, 24, "#5fa37a"))
+# s1 Ready: 0600 at the galley table, every light HEARTH has on (the house is dark on the far side of two shut hatches). The record
+# that replaced the fake one, TVAC-F-003R, open on Nadia's tablet: verified by test, on orbit, at the head of each bunk, cold, then
+# its signature block, conducted J. Takeda, witnessed Ines, accepted D. Pruitt, and on the line under Jun's her own name going in.
+# Her hand with the stylus at the edge. The light on the rail; her signature draws.
+c12_rec = (f'<rect width="300" height="150" fill="#fbfcfd"/><rect width="300" height="20" fill="{NAVY}"/>'
+           f'<text x="8" y="14" {FONT} font-size="10" fill="#fff">TVAC-F-003R  ·  CLOSURE</text>'
+           f'<text x="292" y="14" text-anchor="end" {FONT} font-size="8" fill="#9fe0b4">CLOSED</text>'
+           f'<text x="10" y="38" {FONT} font-size="9.6" fill="#2b2f36">Verified by test, on orbit,</text>'
+           f'<text x="10" y="51" {FONT} font-size="9.6" fill="#2b2f36">at the head of each bunk, cold.</text>'
+           f'<path d="M10 60H290" stroke="#d9dee3" stroke-width="1"/>'
+           + "".join(f'<text x="10" y="{76+k*18}" {FONT} font-size="7.6" fill="#5b636b">{r}</text><text x="92" y="{77+k*18}" {HAND} font-size="11" fill="{NAVY}">{n}</text>'
+                     f'<path d="M88 {80+k*18}H250" stroke="#b9c0c6" stroke-width="1"/>' for k, (r, n) in enumerate((("CONDUCTED", "J. Takeda"), ("WITNESSED", "Ines"), ("ACCEPTED", "D. Pruitt"))))
+           + f'<path d="M88 134H250" stroke="#b9c0c6" stroke-width="1"/>'
+           f'<path class="draw" d="M94 130q4 -14 8 -2q3 8 7 -4q4 -10 7 2q2 6 6 -1q5 -9 9 0q3 6 8 -2q6 -8 10 1q4 7 10 -1q8 -6 18 -2" stroke="{NAVY}" stroke-width="1.8" fill="none" stroke-linecap="round"/>'
+           f'<text x="256" y="132" {FONT} font-size="7" fill="#5b636b">N. BROOKS</text>')
+c12_stylus = (f'<path d="M372 150L436 200" stroke="#c9ccd1" stroke-width="7" stroke-linecap="round"/><path d="M372 150l-4 -3" stroke="#6b737b" stroke-width="4" stroke-linecap="round"/>'
+              + c1_hand(462, 214, rot=-142, s=.95, sleeve="#3f6fa0", skin=SKIN[1]))
+A["f12s1"] = svg("f12s1", c1_wall("f12s1", red=False) + c3_galley(dark=False) + c4_light()
+                 + c3_tablet(160, 14, 300, 150, c12_rec, rot=-2) + c3_pouch(80, 112, rot=-8) + c12_stylus)
 
-# s2 Who flies it: inside HEARTH, a visitor from Halo's control center walking the aisle with a notebook, seen from behind,
-# stopped at quarter four. The galley table and the aft hatch beyond. The ceiling lights breathe.
-A["f12s2"] = svg("f12s2", aisle("f12s2") + figure(452, 196, 92, top="#4f6a52", legs="#2f3a46", hair="#2b2420")
-                 + f'<rect x="466" y="132" width="14" height="18" rx="1.5" fill="#f3f1ec" transform="rotate(10 473 141)"/>'
-                 + f'<path d="M548 46l14 10" stroke="#e0a83c" stroke-width="2" stroke-dasharray="3 3"/><circle cx="562" cy="40" r="7" fill="none" stroke="#e0a83c" stroke-width="2" stroke-dasharray="3 3"/>')
-
-# s3 Six and a half fans: Tamarack's parts list spread on the HEARTH room table, one of the rack's spare fans and a controller
-# card on it, a calculator showing 6.5, and a pencil. Seen from above.
-A["f12s3"] = svg("f12s3", f'<rect width="{W}" height="{H}" fill="#b9a383"/>' + "".join(f'<path d="M0 {y}H640" stroke="#a8916f" stroke-width="1.5"/>' for y in range(14, 220, 22))
-                 + paper(60, 20, 200, 180, rot=-3, lines=12, inner=f'<text x="72" y="38" {FONT} font-size="8" fill="{NAVY}">RACK SPARES · PARTS LIST</text><rect x="68" y="70" width="180" height="12" fill="#f4e66b" opacity=".7"/>')
+# s4 Six and a half fans: 0815 station time, a quarter past two in the morning in Centennial, the rack's spares spread on FRO's
+# table for Amara's sustaining price (the earlier f12s3 drawing). Tamarack's parts list, one of the rack's spare fans and a
+# controller card on it, a calculator showing 6.5 (each fan's failures in fifteen years, as the scene says it), and a pencil.
+A["f12s4"] = svg("f12s4", f'<rect width="{W}" height="{H}" fill="#b9a383"/>' + "".join(f'<path d="M0 {y}H640" stroke="#a8916f" stroke-width="1.5"/>' for y in range(14, 220, 22))
+                 + paper(60, 20, 200, 180, rot=-3, lines=12, inner=f'<rect x="66" y="28" width="134" height="14" fill="#fbfaf6"/><text x="72" y="38" {FONT} font-size="8" fill="{NAVY}">RACK SPARES · PARTS LIST</text>')
                  + f'<g transform="translate(330 60)"><rect width="110" height="110" rx="8" fill="#5b636b"/><circle cx="55" cy="55" r="44" fill="#3a3f46"/>'
                  + "".join(f'<path d="M55 55L{55+40*math.cos(math.radians(a)):.1f} {55+40*math.sin(math.radians(a)):.1f}" stroke="#8a929a" stroke-width="9" stroke-linecap="round"/>' for a in range(0, 360, 60))
                  + f'<circle cx="55" cy="55" r="12" fill="#9aa4ad"/>' + "".join(f'<circle cx="{cx}" cy="{cy}" r="4" fill="#3a3f46"/>' for cx, cy in ((10, 10), (100, 10), (10, 100), (100, 100))) + '</g>'
@@ -3018,8 +3917,68 @@ A["f12s3"] = svg("f12s3", f'<rect width="{W}" height="{H}" fill="#b9a383"/>' + "
                  + "".join(f'<rect x="{516+(i%4)*12}" y="{160+(i//4)*12}" width="9" height="8" rx="1.5" fill="#6b737b"/>' for i in range(16)) + '</g>'
                  + f'<path d="M290 200L420 180" stroke="#e8c84a" stroke-width="7" stroke-linecap="round"/><path d="M416 181L426 179" stroke="#555" stroke-width="7"/>')
 
-# s4 The second one: the hallway wall where Wes taped HEARTH's drawing tree in a long strip, boxes and branches, and at its
-# start a new sticky note for the second module: three quarters. The hallway lights glow.
+# s5 Three asks, one cell: three in the morning in Centennial, FRO's board room over the lobby with the lights on and the window
+# black. The screen shows the three asks (the mishap board's tests, the sustaining service, the cargo customer's two modules), each
+# with lines running to the same three shared resources at the bottom: the test cell, the high bay, Wes and Jun. No order, no
+# weights. Seven empty chairs, a water pitcher.
+board = model_blocks([(6, 6, 26, 12, "MISHAP BD"), (37, 6, 26, 12, "SUSTAIN"), (68, 6, 26, 12, "CARGO x2"),
+                      (6, 44, 26, 12, "TEST CELL"), (37, 44, 26, 12, "HIGH BAY"), (68, 44, 26, 12, "WES, JUN")],
+                     [(a, b) for a in (0, 1, 2) for b in (3, 4, 5)], w=100, h=64)
+A["f12s5"] = svg("f12s5", office_wall("#d6d0c4", 160, "#6f6458")
+                 + window_view("f12s5", 30, 24, 110, 90, top="#0c1428", low="#22305a", snow=False, ground="#1e2330", frame="#b9b2a2")
+                 + "".join(f'<circle cx="{x}" cy="{y}" r="1.4" fill="#f2d58e" opacity=".8"/>' for x, y in ((44, 108), (62, 104), (96, 107), (118, 103), (130, 108)))
+                 + f'<rect x="190" y="12" width="290" height="140" rx="4" fill="#23272d"/><g transform="translate(198 20) scale(2.74 1.94)">{board}</g>'
+                 + f'<path d="M80 220L170 166H520L600 220Z" fill="#6e5440"/><path d="M170 166H520" stroke="#8d6d50" stroke-width="3"/>'
+                 + "".join(chair(x, 172, "#4a3a32", .8) for x in (200, 250, 300, 350, 400, 450, 500))
+                 + f'<path d="M326 206L330 186H346L350 206Z" fill="#cfe0ea" opacity=".9"/>' + paper(220, 190, 44, 22, rot=-4, lines=2) + paper(410, 190, 44, 22, rot=3, lines=2))
+
+# s6 What's left on the floor: 0945, by HEARTH's forward hatch, shut on the house since 0436. The pile Tess and Nadia made, held to
+# the wall by a bungee and velcro: the fan from night one in its clear bag with its tag (f1-end's), J-40's old contact in a small
+# vial, HEARTH's own head, serial four, sealed in the board's bag, two spare aerosol cans, the house's logger with the house's label,
+# and a pigtail Tess crimped and never needed. No dispositions written on anything. Day lights; the fan's bag turns a little.
+c12_vial = (f'<g transform="translate(330 64) rotate(-10)"><rect x="-8" y="-22" width="16" height="40" rx="5" fill="#e9f2f7" opacity=".45" stroke="#cfdbe3" stroke-width="1.5"/>'
+            f'<rect x="-9" y="-28" width="18" height="8" rx="2" fill="#5b636b"/><path d="M-2 6h4v6h-4z" fill="#c9a04a"/><path d="M0 6V-2" stroke="#c9a04a" stroke-width="1.5"/>'
+            f'<rect x="-14" y="22" width="28" height="12" rx="2" fill="#f6f4ee"/><text x="0" y="31" text-anchor="middle" {FONT} font-size="7" fill="#2b2f36">J-40</text></g>')
+c12_head4 = (f'<g transform="translate(410 70)"><rect x="-30" y="-30" width="60" height="62" rx="6" fill="#e9f2f7" opacity=".22" stroke="#cfdbe3" stroke-width="1.5"/>'
+             f'<circle r="20" fill="#f3f1ec" stroke="#9aa4ad" stroke-width="2"/><circle r="9" fill="none" stroke="#c9ccd1" stroke-width="2"/>'
+             f'<rect x="-28" y="20" width="56" height="10" fill="#f4f4f0" opacity=".95"/><text x="0" y="28" text-anchor="middle" {FONT} font-size="6.4" fill="{RED}">OCSC SEAL</text>'
+             f'<rect x="-20" y="-42" width="40" height="12" rx="2" fill="#f6f4ee"/><text x="0" y="-33" text-anchor="middle" {FONT} font-size="7" fill="#2b2f36">S/N 4</text></g>')
+c12_cans = "".join(f'<g transform="translate({x} 150) rotate({r})"><rect x="-10" y="-30" width="20" height="56" rx="5" fill="#d7dade"/><rect x="-10" y="-12" width="20" height="18" fill="#c0473b"/>'
+                   f'<rect x="-6" y="-38" width="12" height="9" rx="2" fill="#5b636b"/><rect x="-3" y="-42" width="6" height="5" fill="#2b2f36"/></g>' for x, r in ((300, -8), (326, 6)))
+c12_logger = (f'<g transform="translate(410 160) rotate(4)"><rect x="-34" y="-22" width="68" height="44" rx="5" fill="#cfc6ac"/><rect x="-26" y="-14" width="34" height="14" rx="2" fill="#1c2a22"/>'
+              f'<rect x="-24" y="-12" width="22" height="4" fill="#7fe0a0" opacity=".5"/><rect x="14" y="-14" width="12" height="12" rx="2" fill="#7a828a"/>'
+              f'<rect x="-28" y="6" width="56" height="11" fill="#efe6cf" stroke="#a9a48f" stroke-width=".8"/><text x="0" y="14.5" text-anchor="middle" {FONT} font-size="6.4" fill="#5a4a2a">HOUSE · LOGGER</text></g>')
+c12_pig = (f'<g transform="translate(486 168) rotate(-8)"><rect x="-26" y="-9" width="18" height="18" rx="4" fill="#efe6cf" stroke="#7a828a" stroke-width="1.2"/>'
+           + "".join(f'<path d="M-8 {-4+k*3}Q14 {-10+k*4} 34 {-2+k*3}" stroke="{c}" stroke-width="1.8" fill="none"/>' for k, c in enumerate(("#c0473b", "#2b2f36", "#e8e6e0", "#3f7fc8")))
+           + f'<rect x="32" y="-8" width="14" height="16" rx="7" fill="#d6dade" stroke="#7a828a" stroke-width="1.2"/></g>')
+c12_fan = (f'<g class="sway" style="--o:560px 70px"><rect x="512" y="70" width="96" height="74" rx="12" fill="#e9f2f7" opacity=".28" stroke="#cfdbe3" stroke-width="2"/>'
+           f'<circle cx="560" cy="108" r="24" fill="#5b636b"/><circle cx="560" cy="108" r="19" fill="#3a3f48"/>'
+           + "".join(f'<path d="M560 108L{560+17*math.cos(math.radians(a)):.1f} {108+17*math.sin(math.radians(a)):.1f}" stroke="#8a929a" stroke-width="4.5" stroke-linecap="round"/>' for a in range(15, 360, 72))
+           + f'<circle cx="560" cy="108" r="5" fill="#9aa3ab"/><path d="M598 86L612 62" stroke="#e9e6df" stroke-width="1.6"/></g>'
+           f'<g transform="rotate(-3 560 40)"><rect x="500" y="22" width="132" height="38" rx="4" fill="#f6f4ee" stroke="#c9ccd1"/><circle cx="510" cy="41" r="3.5" fill="none" stroke="#9aa4ad" stroke-width="2"/>'
+           f'<text x="518" y="37" {FONT} font-size="8" fill="#2b2f36">HYGIENE FAN F002</text><text x="518" y="52" {FONT} font-size="8.4" fill="{NAVY}">ACCEPTED: TVAC-F-003</text></g>')
+c12_bungee = (f'<path d="M262 118Q420 128 630 118" stroke="#3f7fc8" stroke-width="3.5" fill="none"/>'
+              + "".join(f'<circle cx="{x}" cy="{y}" r="3" fill="#2b2f36"/>' for x, y in ((262, 118), (630, 118))))
+A["f12s6"] = svg("f12s6", c1_wall("f12s6", red=False, base="#8b8f97", pad="#a2a6ae")
+                 + module_end(130, 116, R=92, hatch=True)
+                 + c7_placard(20, 6, "FWD HATCH", "TO HOUSE")
+                 + c12_bungee + c12_vial + c12_head4 + c12_cans + c12_logger + c12_pig + c12_fan)
+
+# s7 The last box (flashback, the earlier f12s6 drawing): a Friday in February, the HEARTH room. The disposal planner's laptop open
+# on a chart of the South Pacific, the open ocean in blue with no land in the middle, a long thin reentry footprint drawn far from
+# any coast, and her short list of three on a notepad.
+pac = (f'<rect width="100" height="62" fill="#3d76a6"/><path d="M0 0H22Q16 14 8 18Q2 22 0 30Z" fill="#c9b98a"/><path d="M100 0V40Q92 30 88 18Q90 6 84 0Z" fill="#c9b98a"/>'
+       f'<path d="M0 50Q8 48 12 62H0Z" fill="#c9b98a"/>' + "".join(f'<path d="M0 {y}H100" stroke="#5a8fbc" stroke-width=".5"/>' for y in (15, 31, 47))
+       + "".join(f'<path d="M{x} 0V62" stroke="#5a8fbc" stroke-width=".5"/>' for x in (25, 50, 75))
+       + f'<ellipse cx="52" cy="34" rx="22" ry="3.5" fill="#e0b25c" opacity=".55" transform="rotate(-18 52 34)"/><ellipse cx="52" cy="34" rx="22" ry="3.5" fill="none" stroke="#e0b25c" stroke-width=".8" transform="rotate(-18 52 34)"/>')
+A["f12s7"] = svg("f12s7", office_wall("#dcd8cf") + table(0, 168, 640, legs=False) + laptop(300, 170, 1.55, pac)
+                 + f'<g transform="rotate(-5 120 160)"><rect x="70" y="118" width="100" height="74" fill="#fbf6d8"/>'
+                 + "".join(f'<text x="80" y="{136+i*16}" {HAND} font-size="9" fill="#3a3f46">{i+1}.</text><path d="M92 {133+i*16}h{50+(i*13)%20}" stroke="#7d868f" stroke-width="2"/>' for i in range(3)) + '</g>'
+                 + mug(520, 172, "#2d6b7a"))
+
+# s8 The second one (flashback, the earlier f12s4 drawing): the week HEARTH shipped, in April. The hallway wall where Wes taped
+# HEARTH's drawing tree in a long strip, boxes and branches, and at its start a sticky note for Halo's one page ask: three quarters.
+# The hallway lights glow.
 def c12_tree():
     out = ""
     for lvl, n in enumerate((1, 3, 7, 12)):
@@ -3031,93 +3990,131 @@ def c12_tree():
                 px = 320 - ((1, 3, 7, 12)[lvl-1] - 1) * 26 + min(i * (1, 3, 7, 12)[lvl-1] // n, (1, 3, 7, 12)[lvl-1] - 1) * 52
                 out += f'<path d="M{x} {y}V{y-8}H{px}V{y-16}" stroke="#7d868f" stroke-width="1.2" fill="none"/>'
     return out
-A["f12s4"] = svg("f12s4", office_wall("#e8e4da", 180, "#8a8e86") + f'<rect x="0" y="34" width="640" height="2" fill="#d0c9bb"/>'
+A["f12s8"] = svg("f12s8", office_wall("#e8e4da", 180, "#8a8e86") + f'<rect x="0" y="34" width="640" height="2" fill="#d0c9bb"/>'
                  + "".join(f'<ellipse class="glow" cx="{x}" cy="8" rx="30" ry="4" fill="#fff6dc"/>' for x in (110, 320, 530))
                  + f'<rect x="0" y="36" width="640" height="130" fill="#f6f5f0" opacity=".6"/>' + c12_tree()
                  + "".join(f'<rect x="{x}" y="34" width="22" height="7" fill="#f3efd8" opacity=".9"/>' for x in (40, 300, 590))
                  + sticky(14, 50, ("NEXT ONE:", "3 QUARTERS"), rot=-4, size=7.5, w=72, h=38, col="#a8d8a0"))
 
-# s5 Three asks, one cell: the board room over the lobby. The screen shows three boxes (second module, sustaining option,
-# cargo modules) with lines all running to the same three shared resources at the bottom. Seven chairs, a water pitcher.
-board = model_blocks([(6, 6, 26, 12, "MODULE 2"), (37, 6, 26, 12, "SUSTAIN"), (68, 6, 26, 12, "CARGO x2"),
-                      (6, 44, 26, 12, "TEST CELL"), (37, 44, 26, 12, "HIGH BAY"), (68, 44, 26, 12, "PEOPLE")],
-                     [(a, b) for a in (0, 1, 2) for b in (3, 4, 5)], w=100, h=64)
-A["f12s5"] = svg("f12s5", office_wall("#d6d0c4", 160, "#6f6458") + window_view("f12s5", 30, 24, 110, 90, snow=True, ground="#b8aa7a")
-                 + f'<rect x="190" y="12" width="290" height="140" rx="4" fill="#23272d"/><g transform="translate(198 20) scale(2.74 1.94)">{board}</g>'
-                 + f'<path d="M80 220L170 166H520L600 220Z" fill="#6e5440"/><path d="M170 166H520" stroke="#8d6d50" stroke-width="3"/>'
-                 + "".join(chair(x, 172, "#4a3a32", .8) for x in (200, 250, 300, 350, 400, 450, 500))
-                 + f'<path d="M326 206L330 186H346L350 206Z" fill="#cfe0ea" opacity=".9"/>' + paper(220, 190, 44, 22, rot=-4, lines=2) + paper(410, 190, 44, 22, rot=3, lines=2))
+# s9 The binder (the earlier f12s10 drawing, at night now): half past five in the morning in Centennial, before first light, the
+# window still dark. Wes's three inch Product Development Process binder from the cargo days, its crewed programs tab grown fat
+# with added pages. A coffee steams.
+A["f12s9"] = svg("f12s9", office_wall("#e3dfd5")
+                 + window_view("f12s9", 460, 20, 150, 90, top="#101a30", low="#3a4466", snow=False, ground="#22283a")
+                 + "".join(f'<circle cx="{x}" cy="{y}" r="1.4" fill="#f2d58e" opacity=".8"/>' for x, y in ((476, 104), (502, 100), (560, 103), (590, 99)))
+                 + table(0, 160, 640, legs=False)
+                 + "".join(f'<rect x="{x}" y="{y}" width="{w}" height="22" rx="2" fill="{c}"/>' for x, y, w, c in ((170, 78, 14, "#e0b25c"), (196, 80, 14, "#5fa37a"), (222, 78, 14, "#3f7fc8"), (300, 82, 14, "#8a5bb5")))
+                 + f'<rect x="246" y="70" width="44" height="30" rx="2" fill="#c0473b"/><text x="268" y="84" text-anchor="middle" {FONT} font-size="7" fill="#fff">CREWED</text>'
+                 + f'<path d="M150 96H360V106H150Z" fill="#fbfaf6"/>' + "".join(f'<path d="M150 {98+k*2}H360" stroke="#d9d4c8" stroke-width=".8"/>' for k in range(4))
+                 + f'<path d="M244 96Q268 88 292 96V106H244Z" fill="#fbfaf6"/>'
+                 + f'<rect x="146" y="104" width="218" height="58" rx="5" fill="#2d4f7a"/><rect x="146" y="104" width="218" height="8" fill="#24406a"/>'
+                 + f'<rect x="170" y="122" width="170" height="24" fill="{CRM}"/><text x="255" y="138" text-anchor="middle" {FONT} font-size="9" fill="{NAVY}">PRODUCT DEVELOPMENT PROCESS</text>'
+                 + mug(540, 162, TEAL))
 
-# s6 The last box: the disposal planner's laptop open on a chart of the South Pacific, the open ocean in blue with no land in the
-# middle, a long thin reentry footprint drawn far from any coast, and her short list of three on a notepad.
-pac = (f'<rect width="100" height="62" fill="#3d76a6"/><path d="M0 0H22Q16 14 8 18Q2 22 0 30Z" fill="#c9b98a"/><path d="M100 0V40Q92 30 88 18Q90 6 84 0Z" fill="#c9b98a"/>'
-       f'<path d="M0 50Q8 48 12 62H0Z" fill="#c9b98a"/>' + "".join(f'<path d="M0 {y}H100" stroke="#5a8fbc" stroke-width=".5"/>' for y in (15, 31, 47))
-       + "".join(f'<path d="M{x} 0V62" stroke="#5a8fbc" stroke-width=".5"/>' for x in (25, 50, 75))
-       + f'<ellipse cx="52" cy="34" rx="22" ry="3.5" fill="#e0b25c" opacity=".55" transform="rotate(-18 52 34)"/><ellipse cx="52" cy="34" rx="22" ry="3.5" fill="none" stroke="#e0b25c" stroke-width=".8" transform="rotate(-18 52 34)"/>')
-A["f12s6"] = svg("f12s6", office_wall("#dcd8cf") + table(0, 168, 640, legs=False) + laptop(300, 170, 1.55, pac)
-                 + f'<g transform="rotate(-5 120 160)"><rect x="70" y="118" width="100" height="74" fill="#fbf6d8"/>'
-                 + "".join(f'<text x="80" y="{136+i*16}" {HAND} font-size="9" fill="#3a3f46">{i+1}.</text><path d="M92 {133+i*16}h{50+(i*13)%20}" stroke="#7d868f" stroke-width="2"/>' for i in range(3)) + '</g>'
-                 + mug(520, 172, "#2d6b7a"))
+# s10 Dead at our switch: 1200 at the galley table. The demate procedure on Nadia's tablet the way Jun reads it, written in March
+# with the house and Flight and reviewed twice: its six steps, plain, none marked. A drink pouch; the light on the rail.
+c12_steps = ("1  Press up the vestibule. Check it.", "2  House opens main and aux feed.", "3  Crew confirms with the house.",
+             "4  Demate data, then main, then aux.", "5  Stow them on the house's side.", "6  Close up.")
+c12_proc = (f'<rect width="300" height="150" fill="#fbfcfd"/><rect width="300" height="20" fill="{NAVY}"/>'
+            f'<text x="8" y="14" {FONT} font-size="10" fill="#fff">DEMATE  ·  VESTIBULE JUMPERS</text>'
+            f'<text x="292" y="14" text-anchor="end" {FONT} font-size="8" fill="#c9d6e6">MARCH</text>'
+            + "".join(f'<text x="12" y="{42+k*19}" {FONT} font-size="10" fill="#2b2f36">{t}</text>' for k, t in enumerate(c12_steps)))
+A["f12s10"] = svg("f12s10", c1_wall("f12s10", red=False) + c3_galley(dark=False) + c4_light()
+                  + c3_tablet(168, 14, 300, 150, c12_proc, rot=-2) + c3_pouch(560, 112, rot=8))
 
-# s7 On a scale: HEARTH in flight configuration, white shielding on, hanging level from its lifting fixture under the crane, with
-# the three load cells between fixture and hook and the readout box on a cable. Technicians in clean room garb at the edges.
-A["f12s7"] = svg("f12s7", highbay("f12s7", floor_y=178) + f'<rect x="0" y="22" width="640" height="10" fill="#e0a83c"/><rect x="300" y="22" width="40" height="22" fill="#5b636b"/>'
-                 + f'<path d="M320 44V60" stroke="#2b2f36" stroke-width="3"/><path d="M320 60L240 80M320 60L320 80M320 60L400 80" stroke="#2b2f36" stroke-width="2"/>'
-                 + "".join(f'<rect x="{x-7}" y="78" width="14" height="12" rx="2" fill="#2f6aa3"/>' for x in (240, 320, 400))
-                 + f'<rect x="200" y="88" width="240" height="8" fill="#e0a83c"/><path d="M220 96V106M420 96V106" stroke="#2b2f36" stroke-width="2"/>'
-                 + module_side("f12s7m", 210, 104, L=220, D=60, aft=True, finish="blanket", cradle=False)
-                 + f'<path d="M400 84Q470 100 500 130" stroke="#2b2f36" stroke-width="1.5" fill="none"/><rect x="494" y="126" width="46" height="30" rx="3" fill="#3a3f46"/><rect x="499" y="131" width="36" height="14" fill="#1c2a22"/>'
-                 + f'<text x="533" y="142" text-anchor="end" {MONO} font-size="9" fill="#7fe0a0" class="blink">- - - -</text><text x="517" y="153" text-anchor="middle" {FONT} font-size="5" fill="#c9ccd1">kg</text>'
-                 + figure(110, 200, 70, garb="bunny") + figure(580, 202, 70, garb="bunny"))
+# s11 Remove before flight: 1300, the vestibule, a meter and a half of gray ring, cables and cold. The auxiliary feed's connector on
+# HEARTH's side of the ring, the meter on its lanyard from Nadia's wrist, its probes on the pins where her fingers would go, reading
+# 119 V. Across the ring the house's hatch stands open onto the dark house, and beside it the vestibule vent's breaker, open, with
+# Abe's tag on it in his hand: Brooks in the vestibule. Castellano. Her flashlight on the connector. Nobody else in the picture, no
+# haze. The meter's lamp blinks; the tag hangs a little.
+c12_ring = (f'<rect width="{W}" height="{H}" fill="#4b5058"/>'
+            + "".join(f'<path d="M{x} 0V220" stroke="#40454d" stroke-width="2"/>' for x in range(20, 640, 40))
+            + f'<path d="M0 0H640V24Q320 44 0 24Z" fill="#5d636c"/><path d="M0 220H640V196Q320 176 0 196Z" fill="#3d4148"/>'
+            + "".join(f'<path d="M0 {y}Q320 {y+c} 640 {y}" stroke="{col}" stroke-width="{w}" fill="none"/>' for y, c, col, w in ((40, 14, "#2b2f36", 6), (52, 12, "#5a5d62", 4), (186, -12, "#2b2f36", 7))))
+c12_house = (f'<g transform="translate(470 102)"><rect x="-100" y="-88" width="200" height="176" rx="34" fill="{ALU3}"/><rect x="-90" y="-78" width="180" height="156" rx="28" fill="#9aa1a8"/>'
+             f'<rect x="-74" y="-62" width="148" height="124" rx="20" fill="#0c0f14"/>'
+             f'<rect x="-40" y="-20" width="6" height="4" rx="1" fill="#5ee08a" opacity=".85"/><rect x="22" y="8" width="5" height="4" rx="1" fill="#5ee08a" opacity=".7"/>'
+             f'<rect x="-10" y="30" width="5" height="3" rx="1" fill="#5ee08a" opacity=".6"/>'
+             f'<path d="M-74 -62L-82 -70M74 -62L82 -70M-74 62L-82 70M74 62L82 70" stroke="#7a828a" stroke-width="3"/></g>')
+c12_tag = (f'<g class="sway" style="--o:600px 52px"><path d="M600 46V58" stroke="#c9ccd1" stroke-width="1.5"/>'
+           f'<rect x="548" y="58" width="90" height="104" rx="5" fill="#f6f1e0" stroke="#c9b98a" stroke-width="1"/><circle cx="593" cy="66" r="3" fill="#4b5058"/>'
+           f'<rect x="548" y="72" width="90" height="16" fill="{RED}"/><text x="593" y="84" text-anchor="middle" {FONT} font-size="8.4" fill="#fff">DO NOT OPERATE</text>'
+           + "".join(f'<text x="554" y="{102+k*13}" {HAND} font-size="{s}" fill="#2b2f36">{t}</text>' for k, (t, s) in enumerate((("VESTIBULE VENT.", 7.4), ("BREAKER OPEN.", 7.4), ("BROOKS IN THE", 9.6), ("VESTIBULE.", 9.6), ("CASTELLANO.", 9.6)))) + '</g>')
+c12_brk = (f'<g transform="translate(548 14)"><rect width="90" height="34" rx="3" fill="#2b2f36"/><rect x="6" y="6" width="14" height="22" rx="2" fill="#1b1f25"/>'
+           f'<rect x="9" y="18" width="8" height="7" rx="1" fill="#8d969f"/><text x="25" y="16" {FONT} font-size="6.6" fill="#c9ccd1">VEST VENT</text>'
+           f'<text x="25" y="26" {FONT} font-size="6.6" fill="#e2a531">OPEN</text></g>')
+c12_conn = (f'<g transform="translate(170 120)"><path d="M-170 26Q-90 30 -46 10" stroke="#2a2d33" stroke-width="18" fill="none" stroke-linecap="round"/>'
+            f'<circle r="44" fill="#8d969f"/><circle r="36" fill="#5b636b"/><circle r="29" fill="#2b2f36"/>'
+            + "".join(f'<circle cx="{18*math.cos(math.radians(a)):.1f}" cy="{18*math.sin(math.radians(a)):.1f}" r="3" fill="#c9ccd1"/>' for a in range(0, 360, 60))
+            + f'<circle r="3" fill="#c9ccd1"/><rect x="-30" y="-64" width="60" height="14" rx="2" fill="#e9e6df"/><text x="0" y="-54" text-anchor="middle" {FONT} font-size="8" fill="#2b2f36">AUX FEED</text></g>')
+c12_meter = (f'<g transform="translate(320 112) rotate(6)"><rect x="-38" y="-56" width="76" height="112" rx="10" fill="#e2a531"/><rect x="-30" y="-48" width="60" height="34" rx="3" fill="#1c2a22"/>'
+             f'<text x="20" y="-23" text-anchor="end" {MONO} font-size="20" fill="#7fe0a0">119</text><text x="25" y="-23" {FONT} font-size="8" fill="#7fe0a0">V</text>'
+             f'<circle cx="0" cy="18" r="17" fill="#3a3f46"/><path d="M0 18L0 4" stroke="#e9e6df" stroke-width="3" stroke-linecap="round"/>'
+             f'<circle cx="-16" cy="44" r="5" fill="{RED}"/><circle cx="16" cy="44" r="5" fill="#2b2f36"/><circle class="blink" cx="28" cy="-6" r="2.2" fill="{RED}"/></g>'
+             f'<path d="M300 154Q250 180 196 132" stroke="{RED}" stroke-width="2.4" fill="none"/><path d="M334 156Q290 200 180 140" stroke="#2b2f36" stroke-width="2.4" fill="none"/>'
+             f'<path d="M196 132l-8 -8M180 140l-9 -5" stroke="#c9ccd1" stroke-width="2.4" stroke-linecap="round"/>'
+             f'<path d="M340 168Q360 196 392 204" stroke="#d6dade" stroke-width="1.6" fill="none"/>')
+A["f12s11"] = svg("f12s11", c12_ring + c12_house + c12_brk + c12_tag + c12_conn + c12_meter
+                  + c1_hand(150, 164, rot=-20, s=.9, sleeve="#3f6fa0", skin=SKIN[1])
+                  + c1_hand(430, 204, rot=-160, s=.9, sleeve="#3f6fa0", skin=SKIN[1])
+                  + c1_beam(0, 0, 186, 124, 120, ".09"))
 
-# s8 What's left on the floor: the end of acceptance, the high bay emptying. The steel stand-in rack with connectors on its back,
-# the coiled cargo wire harness set, the forward hatch qualification article on its stand, the seal fixture, two pallets of foam.
-A["f12s8"] = svg("f12s8", highbay("f12s8", floor_y=150, door=(430, 160))
-                 + f'<rect x="40" y="96" width="70" height="100" fill="#6b737b"/><rect x="46" y="102" width="58" height="88" fill="#7d868f"/>' + "".join(f'<rect x="54" y="{110+k*16}" width="42" height="8" fill="#5b636b"/>' for k in range(5))
-                 + f'<rect x="100" y="120" width="14" height="10" fill="#e0a83c"/><rect x="100" y="140" width="14" height="10" fill="#3f7fc8"/><rect x="36" y="196" width="78" height="8" fill="#3a3f46"/>'
-                 + "".join(f'<ellipse cx="170" cy="{198-k*6}" rx="{32-k*2}" ry="8" fill="none" stroke="{("#c0473b","#e8e6e0","#3a3f46")[k%3]}" stroke-width="3"/>' for k in range(4))
-                 + test_stand(280, 196, 110, 18) + module_end(280, 132, R=48, hatch=True, open_=False)
-                 + f'<rect x="360" y="160" width="70" height="38" rx="3" fill="#9aa3ab"/><rect x="372" y="168" width="46" height="22" rx="8" fill="none" stroke="#1d2024" stroke-width="4"/>'
-                 + "".join(f'<g transform="translate({470+i*80} 0)"><rect x="0" y="186" width="66" height="10" fill="{WOOD}"/><rect x="2" y="146" width="62" height="40" fill="#e6dcc0"/><path d="M2 160H64M2 172H64" stroke="#3a3f46" stroke-width="2"/></g>' for i in range(2)))
+# s12 Thirty nine lessons: 1420, quarter four's wall, the last page of the as-flown list going onto the loop in Ines's torque value
+# voice. Abe's head over the pillow, Tess's photo of her boys and their fish under its tape, Rosie's purple rocket with one corner
+# sooted (f8-end's drawings), the bunk made. On the tablet at the curtain, the list: quarter four, three lines, FLOWN ITEM each
+# (the slate on its line too, though it lives on the galley wall). The reading light breathes; the detector blinks.
+c12_list = (f'<rect width="190" height="104" fill="#fbfcfd"/><rect width="190" height="18" fill="{NAVY}"/>'
+            f'<text x="6" y="12.5" {FONT} font-size="8.4" fill="#fff">AS-FLOWN  ·  QUARTER 4</text>'
+            + "".join(f'<text x="6" y="{34+k*26}" {FONT} font-size="8" fill="#2b2f36">{t}</text><text x="184" y="{45+k*26}" text-anchor="end" {FONT} font-size="7.4" fill="#2f7a4a">FLOWN ITEM</text>'
+                      f'<path d="M6 {49+k*26}H184" stroke="#e1e5e8" stroke-width="1"/>' for k, t in enumerate(("Photograph, two boys and a fish", "Dive slate, grease pencil", "Drawing, purple rocket")))
+            )
+A["f12s12"] = svg("f12s12", c11_quarter("f12s12", photo=False, detector=True)
+                  + f'<g transform="translate(-82 -8)">{c8_photo}</g><g transform="translate(-2 2)">{c8_rocket}</g>'
+                  + c3_tablet(338, 40, 190, 104, c12_list, rot=3))
 
-# s10 The binder: Wes's three inch Product Development Process binder on Nadia's desk, its crewed programs tab grown fat with
-# added pages, and next to it a thin new folder for the second module. A coffee steams.
-A["f12s10"] = svg("f12s10", office_wall("#e3dfd5") + window_view("f12s10", 460, 20, 150, 90, snow=True, ground="#b9ab7c") + table(0, 160, 640, legs=False)
-                  + "".join(f'<rect x="{x}" y="{y}" width="{w}" height="22" rx="2" fill="{c}"/>' for x, y, w, c in ((170, 78, 14, "#e0b25c"), (196, 80, 14, "#5fa37a"), (222, 78, 14, "#3f7fc8"), (300, 82, 14, "#8a5bb5")))
-                  + f'<rect x="246" y="70" width="44" height="30" rx="2" fill="#c0473b"/><text x="268" y="84" text-anchor="middle" {FONT} font-size="7" fill="#fff">CREWED</text>'
-                  + f'<path d="M150 96H360V106H150Z" fill="#fbfaf6"/>' + "".join(f'<path d="M150 {98+k*2}H360" stroke="#d9d4c8" stroke-width=".8"/>' for k in range(4))
-                  + f'<path d="M244 96Q268 88 292 96V106H244Z" fill="#fbfaf6"/>'
-                  + f'<rect x="146" y="104" width="218" height="58" rx="5" fill="#2d4f7a"/><rect x="146" y="104" width="218" height="8" fill="#24406a"/>'
-                  + f'<rect x="170" y="122" width="170" height="24" fill="{CRM}"/><text x="255" y="138" text-anchor="middle" {FONT} font-size="9" fill="{NAVY}">PRODUCT DEVELOPMENT PROCESS</text>'
-                  + f'<rect x="400" y="150" width="90" height="12" fill="#e8c27a"/><rect x="400" y="146" width="40" height="6" fill="#e8c27a"/>'
-                  + mug(540, 162, TEAL))
+# End, the coda: Pueblo, the first week of September, eight fifty two at night, Frank's backyard. The sky over the mountains to the
+# west gone dark blue, the first stars, and one light coming up out of the west, steady, not blinking, brighter than any star:
+# HEARTH passing. Ernie's tomato cages leaning a little with the last tomatoes, the backs of two webbed lawn chairs and the dark
+# shapes of Frank and of Callie with Rosie on her lap against the sky, the back fence. Low on the right, Nadia's phone on her knee with Tess's photo on it, the slate:
+# DAY 52. KEEPING FOUR. AND A FAN. No faces. The stars twinkle and the light crosses the sky.
+c12_stars = "".join(f'<circle class="twinkle" style="animation-delay:-{(i*7)%25/10}s" cx="{(i*97)%640}" cy="{8+(i*41)%110}" r="{.8+(i%3)*.35:.2f}" fill="#eef2fa" opacity="{.5+(i%4)*.12:.2f}"/>' for i in range(30))
+c12_pass = (f'<g transform="rotate(-11 178 130)"><g class="walk" style="--d:330px"><circle cx="178" cy="130" r="8" fill="#fff6dc" opacity=".18"/>'
+            f'<circle cx="178" cy="130" r="3.4" fill="#fffaf0"/></g></g>')
+c12_cages = "".join(f'<g transform="translate({x} 210) rotate({r})"><path d="M-14 0L-10 -64M14 0L10 -64M0 0V-66" stroke="#7d8388" stroke-width="2"/>'
+                    + "".join(f'<ellipse cx="0" cy="{-y}" rx="{13-y/16:.1f}" ry="3" fill="none" stroke="#7d8388" stroke-width="1.6"/>' for y in (16, 38, 58))
+                    + f'<path d="M-2 -6Q-14 -30 -4 -50Q6 -60 2 -70M4 -10Q16 -30 8 -48" stroke="#2f4a2a" stroke-width="3" fill="none"/>'
+                    f'<g fill="#2f4a2a"><ellipse cx="-10" cy="-34" rx="7" ry="4"/><ellipse cx="10" cy="-44" rx="7" ry="4"/><ellipse cx="-4" cy="-58" rx="6" ry="3.5"/></g>'
+                    + (f'<circle cx="6" cy="-26" r="4" fill="#8a2f26"/>' if i % 2 == 0 else f'<circle cx="-6" cy="-20" r="3.6" fill="#8a2f26"/>') + '</g>'
+                    for i, (x, r) in enumerate(((34, -4), (76, 3), (116, -6))))
 
-# s11 Remove before flight: quarter four in its last week. The station smoke detector now over the pillow, the snapshot still
-# taped beside it, the bunk made, and a red REMOVE BEFORE FLIGHT streamer clipped to the handrail. The streamer sways.
-A["f12s11"] = svg("f12s11", c11_quarter("f12s11", photo=True, detector=True, streamer=True))
 
-# s12 Thirty nine lessons: the big room's whiteboard full of short lines in several hands, the first one readable at the top,
-# a count of 39 circled in the corner, marker caps on the tray. The first line draws.
-lines = "".join(f'<path d="M{110+(i%2)*230} {78+(i//2)*13}h{120+(i*29)%80}" stroke="{(NAVY, "#3a6a3a", RED, "#5a3a7a")[i%4]}" stroke-width="2.4" stroke-linecap="round"/>' for i in range(16))
-A["f12s12"] = svg("f12s12", office_wall("#dcd8cf") + whiteboard(70, 18, 500, 160, f'''<text x="96" y="52" {HAND} font-size="13" fill="{NAVY}">1. Put verification points where the crew will be</text>
-<path class="draw" d="M96 58H470" stroke="{NAVY}" stroke-width="1.5"/>{lines}<circle cx="534" cy="44" r="18" fill="none" stroke="{RED}" stroke-width="2.5"/><text x="534" y="50" text-anchor="middle" {HAND} font-size="16" fill="{RED}">39</text>''')
-                  + table(0, 194, 640, legs=False) + paper_cup(36, 194, .8) + paper_cup(606, 194, .8))
+def c12_sitter(x, s, lap=False):
+    """The back of a webbed lawn chair from behind, and the dark shape of whoever sits in it against the sky: head and shoulders,
+    never a face. lap=True puts a small head beside the big one (a child on a lap)."""
+    out = (f'<g transform="translate({x} 220) scale({s})"><path d="M-26 -2L-24 -46M26 -2L24 -46" stroke="#5b636b" stroke-width="3"/>'
+           f'<path d="M-30 -40Q-30 -60 0 -62Q30 -60 30 -40" fill="#0d121c"/><circle cx="0" cy="-72" r="11" fill="#0d121c"/>'
+           + (f'<circle cx="-17" cy="-60" r="7.5" fill="#0d121c"/>' if lap else '')
+           + f'<rect x="-24" y="-46" width="48" height="40" rx="3" fill="#1e2534"/>'
+           + "".join(f'<path d="M-24 {-40+k*8}H24" stroke="{("#3d5a7a", "#7a5a3a")[k%2]}" stroke-width="4" opacity=".75"/>' for k in range(5))
+           + "".join(f'<path d="M{-16+k*16} -46V-6" stroke="{("#3d5a7a", "#7a5a3a")[(k+1)%2]}" stroke-width="4" opacity=".6"/>' for k in range(3)) + '</g>')
+    return out
 
-# End, ship night: Friday of week thirty eight at ten. The big high bay doors rolled open on a cold clear night, HEARTH in its
-# container on the low trailer with the dry nitrogen line and the recorders blinking, the old crate by the door, people standing
-# around in jackets, small and seen from behind. Stars twinkle and the recorder lights blink.
-crowd = "".join(figure(x, 206, h, top=t, legs="#2a2f38", hair=hc) for x, h, t, hc in ((60, 58, "#5a4a6a", "#2b2420"), (88, 54, "#3f5a72", "#6b4a2a"), (112, 36, "#c0473b", "#3a2c24"),
-                                                                                        (520, 60, "#4f6a52", "#1e1a18"), (548, 56, "#6a5a3a", "#3a2c24"), (576, 40, "#3f7fc8", "#6b4a2a"), (604, 58, "#5a6f86", "#2b2420")))
-A["f12-end"] = svg("f12-end", f'<rect width="{W}" height="{H}" fill="#3a3f47"/>' + "".join(f'<path d="M{x} 0V150" stroke="#444a53" stroke-width="2"/>' for x in range(0, 640, 28))
-                   + f'<rect x="150" y="16" width="340" height="140" fill="url(#f12-end-sky)"/>'
-                   + "".join(f'<circle class="twinkle" cx="{160+(i*67)%320}" cy="{24+(i*29)%60}" r="1.1" fill="#e8ecf4"/>' for i in range(14))
-                   + f'<g transform="translate(150 70) scale(.53 .4)">{mountains(far="#20283c", near="#1a2030", snow="#5a6680")}</g><rect x="150" y="128" width="340" height="28" fill="#2a2e36"/>'
-                   + "".join(f'<ellipse class="glow" cx="{x}" cy="132" rx="8" ry="2.5" fill="#f2c27a"/>' for x in (180, 460))
-                   + f'<rect x="140" y="8" width="360" height="12" fill="#5b636b"/>' + "".join(f'<path d="M150 {10+k*2}H490" stroke="#6b747c" stroke-width="1"/>' for k in range(4))
-                   + f'<path d="M140 8V156M500 8V156" stroke="#5b636b" stroke-width="10"/><rect y="156" width="{W}" height="64" fill="#6f777c"/><path d="M0 156H640" stroke="#5a6266" stroke-width="2"/>'
-                   + c12_container(190, 70, .8)
-                   + f'<rect x="20" y="168" width="70" height="34" fill="#a58a62"/><path d="M20 176H90M20 194H90" stroke="#8a7050" stroke-width="2"/>'
-                   + crowd, vgrad("f12-end-sky", (0, "#0b1222"), (1, "#25304a")))
+
+c12_slate_phone = (f'<g transform="translate(560 160) rotate(-7)"><rect x="-50" y="-84" width="100" height="190" rx="12" fill="#15181d" stroke="#3a3f48" stroke-width="2"/>'
+                   f'<rect x="-44" y="-74" width="88" height="170" rx="5" fill="#252a33"/>'
+                   f'<rect x="-42" y="-50" width="84" height="68" rx="5" fill="#f2f2ec" stroke="#c9ccd1" stroke-width="1.5"/><circle cx="-33" cy="-43" r="2" fill="none" stroke="#9aa4ad" stroke-width="1.2"/>'
+                   + "".join(f'<text x="0" y="{-28+k*17}" text-anchor="middle" {HAND} font-size="9" fill="#2b2f36">{t}</text>' for k, t in enumerate(("DAY 52.", "KEEPING FOUR.", "AND A FAN.")))
+                   + f'<path d="M-33 -43Q-46 0 -34 30" stroke="#c9ccd1" stroke-width="1" fill="none"/><path d="M-34 30l1 10" stroke="#c0473b" stroke-width="3.5" stroke-linecap="round"/>'
+                   f'<text x="-38" y="-58" {FONT} font-size="6.6" fill="#c9ccd1">Tess</text><text x="38" y="-58" text-anchor="end" {FONT} font-size="6.6" fill="#9aa3ab">8:51 PM</text></g>')
+A["f12-end"] = svg("f12-end", f'<rect width="{W}" height="{H}" fill="url(#f12-end-sky)"/>' + c12_stars
+                   + f'<g transform="translate(0 92) scale(1 .7)">{mountains(far="#28345c", near="#1a2236", snowy=False)}</g>' + c12_pass
+                   + f'<rect y="178" width="{W}" height="42" fill="#121822"/>'
+                   + "".join(f'<path d="M{x} 152V180" stroke="#2a3040" stroke-width="5"/>' for x in range(150, 520, 70)) + f'<path d="M140 158H520M140 170H520" stroke="#2a3040" stroke-width="3"/>'
+                   + c12_cages + c12_sitter(250, 1.0) + c12_sitter(372, 1.12, lap=True)
+                   + c12_slate_phone
+                   + c1_hand(520, 236, rot=-64, s=1.0, sleeve="#5a6a52", skin=SKIN[1]),
+                   vgrad("f12-end-sky", (0, "#070d1c"), (.6, "#14204a"), (1, "#34447a")))
+
 
 if __name__ == "__main__":
     out = os.path.join(ROOT, "courses", "asep", "art", "scenes")
