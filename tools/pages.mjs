@@ -59,7 +59,7 @@ const SCENE=/^\s*<!--scene-->\s*$/,SFX=/^\s*<!--sfx:([a-z0-9-]+)-->\s*$/;const m
 // 2026-12-03: in a first-person chapter (narrator "as" the hero, this chapter in as_chapters) a lesson's <!--story--> paragraph is the
 // hero telling it ("I told her about Wes"), so it reads in the narrator voice, not the mentor's; the mentor's tagged lines keep hers. A decision's question there ("I've found three copies...") is the hero thinking too: narrator voice, options stay in the system voice
 const NAS=CID&&((VJ.courses[CID]||{}).narrator)||{};const FP=!!NAS.as&&(!NAS.as_chapters||NAS.as_chapters.map(Number).includes(Number(n)));
-if(C.lesson){const LV=CO.lessonVoice||MV;const {segs,say,pause}=mk();say(LV,CID||V2?`${C.lesson.title}.`:`Ruth's whiteboard. ${C.lesson.title}.`);pause(0.6);C.lesson.sections.forEach(s=>{say(LV,s.h+'.');pause(0.3);s.body.forEach(p=>{const st=String(p).startsWith('<!--story-->');say(FP&&st?'narrator':LV,String(p).replace('<!--story-->',''));pause(0.35)});if(s.exam){say(LV,'How the exam asks it. '+s.exam);pause(0.5)}});pages.lesson=segs}
+if(C.lesson){const LV=CO.lessonVoice||MV;const {segs,say,pause}=mk();say(LV,CID||V2?`${C.lesson.title}.`:`Ruth's whiteboard. ${C.lesson.title}.`);pause(0.6);C.lesson.sections.forEach(s=>{say(LV,s.h+'.');pause(0.3);s.body.forEach(p=>{const st=String(p).startsWith('<!--story-->');say(FP&&st?'narrator':LV,String(p).replace('<!--story-->','').replace('<!--full-->',''));pause(0.35)});if(s.exam){say(LV,'How the exam asks it. '+s.exam);pause(0.5)}});pages.lesson=segs}
 // scenes and outcomes
 C.scenes.forEach((sc,i)=>{
   {const {segs,say,pause}=mk();say(SV,`Decision ${W[i+1]}. ${sc.title||sc.task}.`);pause(0.5);sc.text(BEST[i],AB,GB).forEach(p=>{say('narrator',p);pause(0.35)});
@@ -122,9 +122,10 @@ if(STORY){ // novel edition: story only, best path, no options, no lesson, no de
     if(L.length){pause(1.8);if(BR){say(MV,BR);pause(0.8)}L.forEach(p=>{say(MV,BR?p.replace(/<prop /,'<prop bare="1" '):p);pause(0.6)});pause(2.4)}};
   const atClose=V2&&C.lesson&&C.lesson.storyAtClosing;
   if(V2&&C.lesson&&!atClose)consolePage();
-  // course books: the lesson's story paragraphs (marked <!--story--> at the start) play where the lesson sits, no teaching (Hearth, 2026-10-20)
+  // course books: the lesson's story paragraphs (marked <!--story--> at the start) play where the lesson sits, no teaching (Hearth, 2026-10-20).
+  // <!--story--><!--full--> marks a story paragraph for the Full edition only: the Story edition skips it, so the mentor's sayings don't stack (Hearth, 2026-12-13)
   // the narrator reads them and Colleen voices her own tagged lines; lesson.storyAt (a scene index) plays them before that scene, on her Saturday
-  const mentorBeat=()=>{const L=C.lesson.sections.flatMap(s=>s.body).filter(p=>typeof p==='string'&&p.startsWith('<!--story-->'));L.forEach(p=>{say('narrator',p.replace('<!--story-->',''));pause(0.5)});if(L.length)pause(0.8)};
+  const mentorBeat=()=>{const L=C.lesson.sections.flatMap(s=>s.body).filter(p=>typeof p==='string'&&p.startsWith('<!--story-->')&&!p.includes('<!--full-->'));L.forEach(p=>{say('narrator',p.replace('<!--story-->',''));pause(0.5)});if(L.length)pause(0.8)};
   const AT=CID&&C.lesson?(Number.isInteger(C.lesson.storyAt)?C.lesson.storyAt:0):-1;
   C.scenes.forEach((sc,i)=>{if(i===AT)mentorBeat();
     // short game prompts go; in course books a short question someone actually says (a data-who line) stays

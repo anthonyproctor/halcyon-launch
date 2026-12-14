@@ -25,7 +25,7 @@ const said=(who,t,tone)=>`<span class="said" data-who="${who}"${tone?` data-tone
 // A toned line swaps the character's delivery words for these (render_pages_gemini tone_style), so a prop that should keep a
 // character's manner (Walt's dry care) carries its own data-tone
 const PROP_TONE={doc:'Reading their own words aloud, measured, unhurried.',email:'Reading their own email aloud, plain, unhurried.',text:'Saying their own text out loud, natural, conversational.',chat:'Saying their own message out loud, natural, conversational.'};
-const APOS={DONT:"don't",CANT:"can't",WONT:"won't",ISNT:"isn't",ARENT:"aren't",WASNT:"wasn't",WERENT:"weren't",DOESNT:"doesn't",DIDNT:"didn't",HAVENT:"haven't",HASNT:"hasn't",HADNT:"hadn't",COULDNT:"couldn't",WOULDNT:"wouldn't",SHOULDNT:"shouldn't",IM:"I'm",IVE:"I've",YOURE:"you're",THEYRE:"they're",THATS:"that's",WHATS:"what's"};
+const APOS={ILL:"I'll",DONT:"don't",CANT:"can't",WONT:"won't",ISNT:"isn't",ARENT:"aren't",WASNT:"wasn't",WERENT:"weren't",DOESNT:"doesn't",DIDNT:"didn't",HAVENT:"haven't",HASNT:"hasn't",HADNT:"hadn't",COULDNT:"couldn't",WOULDNT:"wouldn't",SHOULDNT:"shouldn't",IM:"I'm",IVE:"I've",YOURE:"you're",THEYRE:"they're",THATS:"that's",WHATS:"what's"};
 // a body that is mostly capitals (at least 12 letters, 80% of them upper case); a normal message is returned as is
 const capsSpeech=h=>{const tx=h.replace(/<[^>]+>/g,' ').replace(/&\w+;/g,' '),L=(tx.match(/[A-Za-z]/g)||[]).length,U=(tx.match(/[A-Z]/g)||[]).length;if(L<12||U/L<0.8)return h;
   return h.split(/(<[^>]+>)/).map(x=>x.startsWith('<')?x:uncaps(x.replace(/\b[A-Z]+\b/g,w=>APOS[w]||w)).replace(/\bi\b/g,'I').replace(/\bI'm\b/gi,"I'm")).join('')

@@ -20,19 +20,19 @@ window.HALCYON_REVIEW.asep={
   sections:[["lifecycle","Life cycle and processes","list"],["terms","Key terms","terms"],["rules","What the exam wants","rules"],["contrasts","Easy to mix up","contrasts"]],
   lifecycle:[
     {group:"Life cycle stages", note:"Six generic stages, with a decision gate between each pair. A gate can go ahead, go ahead with actions, keep working, go back, hold or stop.", items:[
-      {name:"Concept", d:"Work out what's needed and whether it can be done.", ch:1, sec:1},
-      {name:"Development", d:"Define, design, build, verify and validate the system.", ch:1, sec:1},
-      {name:"Production", d:"Make it, one unit or many.", ch:1, sec:1},
-      {name:"Utilization", d:"People use it to do the job. It runs at the same time as Support.", ch:1, sec:1},
-      {name:"Support", d:"Keep it working while it's in use.", ch:1, sec:1},
-      {name:"Retirement", d:"Take it out of service and get rid of it safely.", ch:1, sec:1}
+      {name:"Concept", d:"Work out what's needed and whether it can be done.", ch:1, sec:2},
+      {name:"Development", d:"Define, design, build, verify and validate the system.", ch:1, sec:2},
+      {name:"Production", d:"Make it, one unit or many.", ch:1, sec:2},
+      {name:"Utilization", d:"People use it to do the job. It runs at the same time as Support.", ch:1, sec:2},
+      {name:"Support", d:"Keep it working while it's in use.", ch:1, sec:2},
+      {name:"Retirement", d:"Take it out of service and get rid of it safely.", ch:1, sec:2}
     ]},
     {group:"Agreement processes", items:[
       {name:"Acquisition", d:"The buyer's side: plan the buy, pick a supplier, agree terms, watch the work and accept the product.", ch:6, sec:0},
       {name:"Supply", d:"The supplier's side: answer the need, agree terms, do the work, deliver and support it.", ch:6, sec:0}
     ]},
     {group:"Organizational project enabling processes", items:[
-      {name:"Life cycle model management", d:"Set up the organization's processes and life cycle models, see how well they work, and improve them.", ch:12, sec:3},
+      {name:"Life cycle model management", d:"Set up the organization's processes and life cycle models, see how well they work, and improve them.", ch:12, sec:4},
       {name:"Infrastructure management", d:"Provide and look after the facilities, tools, IT and services projects need.", ch:10, sec:2},
       {name:"Portfolio management", d:"Decide which projects to start, keep, redirect or end, given the strategy and what the company can carry.", ch:5, sec:3},
       {name:"Human resource management", d:"Get projects the skilled people they need, by growing them or bringing them in.", ch:5, sec:3},
@@ -40,7 +40,7 @@ window.HALCYON_REVIEW.asep={
       {name:"Knowledge management", d:"Capture what the organization knows and put it where the next project will reuse it.", ch:10, sec:3}
     ]},
     {group:"Technical management processes", items:[
-      {name:"Project planning", d:"Build and keep the plans, including the SEMP that says how the technical work will run.", ch:1, sec:3},
+      {name:"Project planning", d:"Build and keep the plans, including the SEMP that says how the technical work will run.", ch:1, sec:4},
       {name:"Project assessment and control", d:"Compare progress with the plan, forecast where it's going, and act when it drifts.", ch:6, sec:3},
       {name:"Decision management", d:"Give choices a structured basis: options, criteria, evaluation and a recorded reason.", ch:5, sec:0},
       {name:"Risk management", d:"Find, rate, treat and watch risks, all the way through the life cycle.", ch:7, sec:0},
@@ -50,7 +50,7 @@ window.HALCYON_REVIEW.asep={
       {name:"Quality assurance", d:"Check, independently, that the project follows its plans, procedures and requirements.", ch:11, sec:3}
     ]},
     {group:"Technical processes", note:"In the order ISO/IEC/IEEE 15288 lists them, from the first question to the last day.", items:[
-      {name:"Business or mission analysis", d:"Pin down the problem or opportunity and the kinds of solution that could work.", ch:1, sec:3},
+      {name:"Business or mission analysis", d:"Pin down the problem or opportunity and the kinds of solution that could work.", ch:1, sec:4},
       {name:"Stakeholder needs and requirements definition", d:"Find out what the people with a stake need in the real setting, and turn that into stakeholder requirements.", ch:2, sec:0},
       {name:"System requirements definition", d:"Turn stakeholder requirements into what the system itself must do, ready to verify and baseline.", ch:3, sec:0},
       {name:"System architecture definition", d:"Come up with candidate architectures, pick one, and describe it in models and views that agree.", ch:4, sec:0},
@@ -72,7 +72,7 @@ window.HALCYON_REVIEW.asep={
       {t:"Emergent behavior", d:"Behavior that only shows up when the parts work together. It's where the value and the surprises live.", ch:1, sec:0},
       {t:"System of interest", d:"The system whose life cycle you're answerable for, as opposed to the systems and environment around it.", ch:2, sec:4},
       {t:"Enabling system", d:"Something that supports the system through its life without being part of it in use, like a test cell or a shipping fixture.", ch:2, sec:4},
-      {t:"Complex, not just complicated", d:"A complicated system has many parts you can understand one at a time. A complex one has adaptive parts and interactions that make the whole hard to predict.", mock:true},
+      {t:"Complex, not just complicated", d:"A complicated system has many parts you can understand one at a time. A complex one has adaptive parts and interactions that make the whole hard to predict.", ch:2, sec:4},
       {t:"System of systems", d:"A whole made of systems that each have their own owner, purpose and life. The four kinds, from most central control to least: directed, acknowledged, collaborative, virtual.", ch:4, sec:3}
     ]},
     {group:"Needs and requirements", items:[
@@ -111,22 +111,22 @@ window.HALCYON_REVIEW.asep={
       {t:"Availability", d:"The chance it's ready when it's called on. Inherent counts repair only; operational adds the waits for parts and people.", ch:9, sec:1},
       {t:"Maintainability", d:"How quickly and easily the people and tools really on hand can keep it working or bring it back.", ch:9, sec:1},
       {t:"Resilience", d:"Keeps giving the needed capability when something goes wrong, by seeing it coming, riding it out and recovering.", ch:7, sec:3},
-      {t:"Human systems integration", d:"Treating operators and maintainers as part of the system and designing around their tasks, workload and training.", ch:9, sec:3},
-      {t:"System security", d:"Protecting the system's function from threats, designed in from the requirements, with least access and layered defenses.", ch:9, sec:3},
+      {t:"Human systems integration", d:"Treating operators and maintainers as part of the system and designing around their tasks, workload and training.", ch:9, sec:4},
+      {t:"System security", d:"Protecting the system's function from threats, designed in from the requirements, with least access and layered defenses.", ch:9, sec:4},
       {t:"Affordability", d:"Whether the whole life cycle cost fits what stakeholders can pay while it still meets their needs.", ch:5, sec:2},
       {t:"EMC", d:"Electromagnetic compatibility. Working in its electromagnetic surroundings without causing or suffering interference. It's a whole system property.", ch:11, sec:2}
     ]},
     {group:"How SE gets applied", items:[
-      {t:"Tailoring", d:"Fitting the processes to the system's type, domain and size on purpose, with the reasons written down. It never drops what protects people.", ch:9, sec:3},
+      {t:"Tailoring", d:"Fitting the processes to the system's type, domain and size on purpose, with the reasons written down. It never drops what protects people.", ch:9, sec:4},
       {t:"Agile systems engineering", d:"Short iterations with working results and stakeholders in the loop, fitted into the program's life cycle.", ch:6, sec:2},
       {t:"Lean", d:"Find what the stakeholder values and strip out the waste. In engineering the biggest waste is often waiting.", ch:6, sec:2},
-      {t:"Product line engineering", d:"A family of products built from shared, controlled assets, with the differences managed as variation points.", ch:12, sec:3},
+      {t:"Product line engineering", d:"A family of products built from shared, controlled assets, with the differences managed as variation points.", ch:12, sec:4},
       {t:"SE competency framework", d:"INCOSE's map of what a systems engineer needs, in five groups and five levels from awareness to expert.", ch:4, sec:3}
     ]}
   ],
   rules:[
     {r:"Think whole system.", why:"An answer that looks at the whole, the interactions, the stakeholders and the full life is usually right. One that tunes one part alone usually isn't.", ch:1, sec:0},
-    {r:"Problem before solution.", why:"If a team jumps to a design before the problem is defined, the best answer goes back to mission analysis and stakeholder needs.", ch:1, sec:3},
+    {r:"Problem before solution.", why:"If a team jumps to a design before the problem is defined, the best answer goes back to mission analysis and stakeholder needs.", ch:1, sec:4},
     {r:"A gate can say not yet.", why:"Gate and review outcomes go beyond yes or no. Reviews are held when their entry criteria are met, not because a date showed up.", ch:8, sec:1},
     {r:"Vague words are a red flag.", why:"Quick, easy, adequate, safe or user friendly with no number or condition means the requirement can't be verified. Two behaviors joined by and means it isn't singular.", ch:3, sec:1},
     {r:"Pick the verification method when you write the requirement.", why:"Present or marked is inspection, can't be fully tested is analysis, observed pass or fail is demonstration, and measured under control is test.", ch:3, sec:2},
@@ -136,7 +136,7 @@ window.HALCYON_REVIEW.asep={
     {r:"Write risks as cause and consequence, and keep at it.", why:"Risk management runs the whole life. Avoid, mitigate, transfer or accept, and remember transfer moves the cost, not what happens.", ch:7, sec:2},
     {r:"Growth allowance isn't margin.", why:"Predicted value is the current estimate plus growth. Margin is what's left between that and the allocation.", ch:8, sec:2},
     {r:"Redundancy only counts if the branches are independent.", why:"A shared part, supply or procedure is a common cause, and it takes out both sides at once.", ch:9, sec:0},
-    {r:"Tailor, don't skip.", why:"Agile, Lean and tailoring change how the work is done. Interfaces, gates and safety requirements stay under control.", ch:9, sec:3},
+    {r:"Tailor, don't skip.", why:"Agile, Lean and tailoring change how the work is done. Interfaces, gates and safety requirements stay under control.", ch:9, sec:4},
     {r:"Integrate step by step.", why:"Add one element at a time so a new fault points at the last thing added. Use a stand in when an element is late.", ch:10, sec:1},
     {r:"A requirement closes on evidence, not on a test being run.", why:"The evidence is reviewed against the success criteria and accepted before the matrix says closed.", ch:11, sec:1},
     {r:"Test like you fly.", why:"Use the real configuration, environment and use. Where you can't, name the gap and cover it another way. Proof test comes before the leak test.", ch:11, sec:2},

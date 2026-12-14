@@ -98,3 +98,23 @@ write("hangar", 0.7*shaped(band(25,350,1.2),37)+0.2*shaped(band(300,2000,0.7),38
 tick=np.zeros(N)
 for s in np.arange(0,L,1.0): n=int(.012*SR); i=int(s*SR); tick[(i+np.arange(n))%N]+=shaped(band(2000,6000),39)[:n]*np.hanning(n)
 write("briefing", 0.85*roomtone+0.12*tick,0.5)
+# --- Hearth (ASEP, 12/13): the Centennial plant where the module is built ---
+# highbay: a tall old factory hall: deep HVAC rumble, air handler hiss, far voices, now and then an overhead crane's warning beeps and a tool clink
+crane=np.zeros(N)
+for s in (9.0,29.0):
+    for j in range(4):
+        n=int(.22*SR); i=int((s+j*.5)*SR); k=np.arange(n)/SR; crane[(i+np.arange(n))%N]+=np.sin(2*np.pi*1450*k)*np.sin(np.pi*k/.22)**2
+clink2=np.zeros(N)
+for s in rng.uniform(0,L,6): n=int(.7*SR); i=int(s*SR); k=np.arange(n)/SR; clink2[(i+np.arange(n))%N]+=(np.sin(2*np.pi*rng.uniform(1500,2300)*k)+0.4*np.sin(2*np.pi*rng.uniform(3300,4200)*k))*np.exp(-k*6)
+write("highbay", 0.75*shaped(band(20,300,1.3),40)+0.22*shaped(band(400,5000,0.5),41)+0.12*murmur(42)+0.05*crane+0.12*clink2,0.55)
+# testcell: the pressure test cell: pump motor hum (60 Hz and harmonics), a chiller's steady fan, a faint gas hiss
+hum=sum((0.6**h)*np.sin(2*np.pi*60*h*t) for h in range(1,7))
+write("testcell", 0.35*hum+0.6*shaped(band(40,700,1.0),43)+0.18*shaped(band(3000,9000,0.2),44),0.42)
+# cleanroom: laminar flow ceiling fans: a smooth, even airy hiss with little low end
+write("cleanroom", 0.85*shaped(band(250,7000,0.35),45)+0.25*shaped(band(60,250,0.8),46),0.32)
+# cabin: aboard the station (Hearth, Commissioning frame 12/13): steady ventilation fan roar, the air system's pump hum, a faint
+# high whine of electronics, now and then a relay click; no voices. Kept low and even: the crew lives in this sound
+clicks2=np.zeros(N)
+for s in rng.uniform(0,L,5): n=int(.02*SR); i=int(s*SR); clicks2[(i+np.arange(n))%N]+=shaped(band(1500,5000),47)[:n]*np.hanning(n)
+hum2=sum((0.55**h)*np.sin(2*np.pi*120*h*t) for h in range(1,5))
+write("cabin", 0.8*shaped(band(80,2500,0.7),48)+0.15*hum2+0.05*np.sin(2*np.pi*7400*t)+0.25*clicks2,0.36)

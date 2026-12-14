@@ -32,6 +32,13 @@ test("Danny's Logbook ambience: lessons in the briefing room, flying in the cock
   await page.goto("about:blank"); // a hash only change keeps the old page (and its #fnext) up for a moment; load Hearth fresh
   await page.goto("/#asep/full/1");
   await expect(page.locator("#fnext")).toBeVisible({ timeout: 15_000 });
+  // Hearth has its own plant sounds (12/13): lessons in the briefing room, the test cell, the clean room, the high bay
+  expect(await page.evaluate(() => [window.__amb("", "lesson"), window.__amb("nothing to match here", ""), window.__amb("Tiago ran the pumps up in the test cell.", ""),
+    window.__amb("We suited up for the clean room.", ""), window.__amb("The mockup sat in the high bay.", ""), window.__amb("I drove home down I-25.", ""), window.__amb("I floated back to my bunk in quarter four.", "")]))
+    .toEqual(["briefing", "office", "testcell", "cleanroom", "highbay", "car", "cabin"]);
+  await page.goto("about:blank");
+  await page.goto("/#cphims/full/1");
+  await expect(page.locator("#fnext")).toBeVisible({ timeout: 15_000 });
   expect(await page.evaluate(() => [window.__amb("", "lesson"), window.__amb("nothing to match here", "")])).toEqual(["boardroom", "office"]);
 });
 

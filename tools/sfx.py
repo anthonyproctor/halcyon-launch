@@ -209,3 +209,67 @@ def engine_idle():
     wind = bandpass(noise(n, 74), 300, 2500) * 0.12                              # slipstream, steady under it all
     return lowpass(0.9 * exhaust + prop + wind, 5000)
 write("engine-idle", engine_idle(), 0.2, 0.5)
+
+# ---- Hearth (ASEP, 12/13) ----
+# caution-tone: a spacecraft caution and warning alarm: a clean two tone (high, low, high, low), a little cabin reverb, a clean stop
+def caution_tone():
+    dur = 2.5; t = T(dur); out = np.zeros(len(t))
+    for j, f0 in enumerate((1250, 940, 1250, 940)):
+        seg = T(0.5); env = np.clip(seg / 0.01, 0, 1) * np.clip((0.5 - seg) / 0.02, 0, 1)
+        tone = np.sign(np.sin(2 * np.pi * f0 * seg)) * 0.35 + np.sin(2 * np.pi * f0 * seg)   # a little square edge, like a panel speaker
+        place(out, lowpass(tone, 5000) * env, 0.05 + j * 0.55)
+    tail = np.zeros(len(t)); m = int(0.25 * SR); k = np.arange(m) / SR; ir = noise(m, 81) * np.exp(-k * 22)   # small room
+    rev = np.convolve(out, ir)[:len(t)] * 0.015
+    return out + rev
+write("caution-tone", caution_tone(), 0.005, 0.15)
+
+# crane-hoist: an overhead bridge crane hoist: the motor whine rises, a gearbox clunk and a short chain rattle, the motor winds down
+def crane_hoist():
+    dur = 2.2; t = T(dur); n = len(t)
+    spd = np.interp(t, [0, 0.9, 1.5, dur], [0.0, 1.0, 1.0, 0.0])
+    f = 60 + 240 * spd
+    whine = sum((0.7 ** h) * np.sin(2 * np.pi * np.cumsum(f * h) / SR) for h in range(1, 7)) * (0.25 + 0.75 * spd)
+    hum = bandpass(noise(n, 82), 60, 900, 0.8); hum /= np.max(np.abs(hum))
+    clunk = np.zeros(n); m = int(0.35 * SR); k = np.arange(m) / SR
+    place(clunk, (np.sin(2 * np.pi * 95 * k) + 0.5 * np.sin(2 * np.pi * 310 * k)) * np.exp(-k * 18) + 0.4 * bandpass(noise(m, 83), 100, 2500) * np.exp(-k * 30), 0.95)
+    chain = np.zeros(n); rng = np.random.default_rng(84)
+    for s in np.arange(1.0, 1.6, 0.045) + rng.uniform(-0.01, 0.01, 14):
+        q = int(0.03 * SR); kk = np.arange(q) / SR
+        place(chain, np.sin(2 * np.pi * rng.uniform(2500, 4200) * kk) * np.exp(-kk * 120), s)
+    return 0.5 * whine / np.max(np.abs(whine)) + 0.25 * hum * (0.3 + spd) + 0.6 * clunk + 0.12 * chain
+write("crane-hoist", crane_hoist(), 0.08, 0.35)
+
+# rocket-launch: liftoff heard through a living room TV: a low crackling roar that builds, thin and boxed in, fading as it climbs
+def rocket_launch():
+    dur = 3.0; t = T(dur); n = len(t)
+    env = np.interp(t, [0, 0.8, 1.8, dur], [0.0, 1.0, 0.85, 0.0]) ** 1.2
+    roar = bandpass(noise(n, 85), 120, 3500, 0.5); roar /= np.max(np.abs(roar))
+    crackle = noise(n, 86) * (np.random.default_rng(87).random(n) < 0.004) * 6
+    tv = bandpass(roar * (1 + 0.3 * lowpass(noise(n, 88), 12) / 0.05) + 0.3 * crackle, 180, 4500)   # a TV speaker: no deep bass
+    return tv * env
+write("rocket-launch", rocket_launch(), 0.3, 0.6)
+
+# docking-capture: two spacecraft meeting: a soft hull bump, then a run of heavy latch clunks felt through the structure
+def docking_capture():
+    dur = 4.0; t = T(dur); n = len(t); out = np.zeros(n)
+    m = int(0.6 * SR); k = np.arange(m) / SR
+    place(out, (np.sin(2 * np.pi * 48 * k) + 0.6 * np.sin(2 * np.pi * 96 * k)) * np.exp(-k * 7) + 0.3 * bandpass(noise(m, 91), 40, 600) * np.exp(-k * 12), 0.05)
+    rng = np.random.default_rng(92)
+    for j, s in enumerate(np.linspace(0.9, 3.4, 11) + rng.uniform(-0.04, 0.04, 11)):
+        q = int(0.22 * SR); kk = np.arange(q) / SR; f0 = rng.uniform(120, 170)
+        clunk = (np.sin(2 * np.pi * f0 * kk) + 0.5 * np.sin(2 * np.pi * f0 * 2.7 * kk) + 0.25 * np.sin(2 * np.pi * rng.uniform(900, 1400) * kk)) * np.exp(-kk * 22)
+        clunk += 0.35 * bandpass(noise(q, 93 + j), 200, 3000) * np.exp(-kk * 60)
+        place(out, clunk * rng.uniform(0.6, 1.0), s)
+    return lowpass(out, 4000)   # heard through the hull: no bright air sound
+write("docking-capture", docking_capture(), 0.005, 0.3)
+
+# depress-tone: the station's depressurization alarm: lower and slower than caution-tone, a two note low warble that repeats
+def depress_tone():
+    dur = 3.4; t = T(dur); out = np.zeros(len(t))
+    for j in range(4):
+        seg = T(0.8); f = np.where(seg < 0.4, 620, 470); env = np.clip(seg / 0.02, 0, 1) * np.clip((0.8 - seg) / 0.03, 0, 1)
+        ph = 2 * np.pi * np.cumsum(f * (1 + 0.01 * np.sin(2 * np.pi * 7 * seg))) / SR
+        place(out, lowpass(np.sin(ph) + 0.25 * np.sign(np.sin(ph)), 4500) * env, 0.04 + j * 0.84)
+    m = int(0.3 * SR); k = np.arange(m) / SR; ir = noise(m, 94) * np.exp(-k * 18)
+    return out + np.convolve(out, ir)[:len(t)] * 0.012
+write("depress-tone", depress_tone(), 0.005, 0.2)

@@ -55,7 +55,7 @@ export function loadCourse(cid, {ref} = {}) {
 
 // ---------- text ----------
 const ENT = {'&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&nbsp;': ' ', '&rsquo;': "'", '&lsquo;': "'", '&ldquo;': '"', '&rdquo;': '"', '&middot;': ' '};
-export const strip = s => String(s ?? '').replace(/<!--story-->/g, '').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, ' ')
+export const strip = s => String(s ?? '').replace(/<!--story-->|<!--full-->/g, '').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, ' ')
   .replace(/&[a-z#0-9]+;/gi, m => ENT[m] ?? ' ').replace(/\s+/g, ' ').trim();
 export const wc = s => (strip(s).match(/[A-Za-z0-9][A-Za-z0-9'’.-]*/g) || []).length;
 export const isStory = raw => typeof raw === 'string' && (raw.startsWith('<!--story-->') || /<prop\b/.test(raw));
