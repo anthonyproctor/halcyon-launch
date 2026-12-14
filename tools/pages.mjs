@@ -111,7 +111,9 @@ if(!same(C.closing(FINAL,AB,GB),C.closing(st,{},{}))){const {segs,say,pause}=mk(
 // a first-person book's hero reads a first-person recap (tools/intro_v2.mjs, tools/casting.py narrator "as"), in every chapter: ch2's recap of ch1 is in the first person too
 const HERO=CID&&((VJ.courses[CID]||{}).narrator||{}).as||null;
 if(track==='full'){const I=V2?introSegs(n,false,mk):CID?courseIntroSegs(CID,n,false,mk,SV,HERO):null;if(I)pages.intro=I}
-const plan=[...(pages.intro?['intro']:[]),'open',...(C.lesson?['lesson']:[]),...C.scenes.flatMap((sc,i)=>['s'+i,`o${i}_${sc.opts.findIndex(o=>o.best)}`]),'end'];
+// lesson.after (a scene id): the Full edition plays the lesson after that scene's outcome, matching engine.js stepsBase (Hearth, 2026-12-14)
+const LA=C.lesson&&C.lesson.after&&C.scenes.some(sc=>sc.id===C.lesson.after)?C.lesson.after:null;
+const plan=[...(pages.intro?['intro']:[]),'open',...(C.lesson&&!LA?['lesson']:[]),...C.scenes.flatMap((sc,i)=>['s'+i,`o${i}_${sc.opts.findIndex(o=>o.best)}`,...(LA===sc.id?['lesson']:[])]),'end'];
 if(STORY){ // novel edition: story only, best path, no options, no lesson, no debriefs
   const {segs,say,pause}=mk();if(track==='full'){const I=V2?introSegs(n,true,mk):CID?courseIntroSegs(CID,n,true,mk,'narrator',HERO):null;if(I){segs.push(...I)}}say('narrator',`Chapter ${W[C.num]}. ${C.title}.`);pause(1);C.opening.forEach(p=>{say('narrator',p);pause(0.5)});pause(1.2);
   // Ruth's console page (PMP v2): the story leans on its lines, so the novel edition plays the page alone where the lesson sits, no teaching (2026-10-20)

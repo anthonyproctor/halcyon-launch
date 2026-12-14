@@ -458,7 +458,9 @@ function refEnd(){
 const STORY=()=>store.get("storymode",false);
 function steps(c,lx){const out=stepsBase(c);if(lx===undefined?labsOf(c).length:lx){const e=out.findIndex(x=>x.k==="exercise");out.splice(e>=0?e+1:out.findIndex(x=>x.k==="quiz"),0,{k:"labs"})}return out}
 function stepsBase(c){if(STORY()){const out=[{k:"open"}];c.scenes.forEach((sc,i)=>out.push({k:"scene",i}));out.push({k:"end"},{k:"lesson"});(c.drills||[]).forEach((d,j)=>out.push({k:"drill",j}));if(c.exercise)out.push({k:"exercise"});out.push({k:"quiz"});return out}
-  const out=[{k:"open"},{k:"lesson"}];c.scenes.forEach((sc,i)=>{out.push({k:"scene",i});(c.drills||[]).forEach((d,j)=>{if(d.after===sc.id)out.push({k:"drill",j})});if(c.exercise&&c.exercise.after===sc.id)out.push({k:"exercise"})});out.push({k:"quiz"},{k:"end"});return out}
+  // lesson.after (a scene id): the lesson plays after that scene and its drills, so a chapter that opens on a crisis doesn't stop for it (Hearth, 2026-12-14)
+  const LA=c.lesson&&c.lesson.after&&c.scenes.some(sc=>sc.id===c.lesson.after)?c.lesson.after:null;
+  const out=LA?[{k:"open"}]:[{k:"open"},{k:"lesson"}];c.scenes.forEach((sc,i)=>{out.push({k:"scene",i});(c.drills||[]).forEach((d,j)=>{if(d.after===sc.id)out.push({k:"drill",j})});if(c.exercise&&c.exercise.after===sc.id)out.push({k:"exercise"});if(LA===sc.id)out.push({k:"lesson"})});out.push({k:"quiz"},{k:"end"});return out}
 /* saved places are step indexes; when a chapter gains (or loses) its Labs step, map the old index to the same step in the new list (st.lx records which list it was saved with) */
 function relayout(n,st){const c=TRACKS.full.list().find(x=>x.num===n);if(!c)return;const want=labsOf(c).length?1:0;if((st.lx||0)===want)return;
   const kf=x=>x?x.k+(x.i??x.j??""):"",a=steps(c,!!st.lx),b=steps(c,!!want),mp=p=>Math.max(0,b.findIndex(x=>kf(x)===kf(a[Math.min(p||0,a.length-1)])));st.pos=mp(st.pos);st.max=mp(st.max);st.lx=want}
@@ -2639,7 +2641,7 @@ const AMB_PILOT=[["cockpit",/\b(cruise|cruising|climb(ed|ing)?|descen(t|ding)|do
 // Hearth (ASEP): aboard the station (the cabin, 12/13 Commissioning frame), then the Centennial plant in the flashbacks: the pressure test cell, the clean room, the high bay; the rest falls back to the shared rules
 const AMB_ASEP=[["cabin",/\b(aboard|the Keel|the house|quarter (one|two|three|four)|bunk|floated|floating|float|weightless|the lifeboat|capsule|in orbit|orbit)\b/i],["testcell",/test cell|\bchamber\b|pressure test|proof test|leak (test|check|rate)|\bpumps?\b|\bpsi\b/i],["cleanroom",/clean ?room|bunny suit|cleanroom/i],["highbay",/high bay|mockup|overhead crane|\bcrane\b|forklift|shop floor|the floor of the plant/i],...AMB_RULES.filter(([k])=>k!=="jet"&&k!=="servers"&&k!=="hospital")];
 function ambFor(text,kind){const id=COURSE&&COURSE.id,pilot=id==="pilot",asep=id==="asep";if(kind==="lesson")return PMP2()?"mission":pilot||asep?"briefing":"boardroom";for(const [k,re] of (PMP2()?AMB_PMP:pilot?AMB_PILOT:asep?AMB_ASEP:AMB_RULES))if(re.test(text))return k;return pilot?"briefing":"office"}
-window.__amb=(t,k)=>ambFor(t,k); // for tests/scene_extras.spec.mjs
+window.__amb=(t,k)=>ambFor(t,k); window.__steps=c=>stepsBase(c); // for tests/scene_extras.spec.mjs
 function fade(a,to,ms){const from=a.volume,t0=performance.now();const step=()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k<1)requestAnimationFrame(step);else if(to===0)a.pause()};requestAnimationFrame(step)}
 function ambSync(){
   const inChapter=(TRACK==="full"||TRACK==="ref")&&CH;if(!AMB.on||!inChapter){AMB.els.forEach(a=>fade(a,0,800));AMB.cur=null;return}

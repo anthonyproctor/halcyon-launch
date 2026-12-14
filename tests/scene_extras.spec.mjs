@@ -53,3 +53,14 @@ test("a scene picture shows on the lesson page when its file is listed, and noth
   await page.locator("#fnext").click();
   await expect(page.locator("#page .scenepic")).toHaveCount(0);
 });
+
+test("lesson.after: Hearth's Full edition plays the lesson after the crisis scene, not straight after the opening (2026-12-14)", async ({ page }) => {
+  await page.goto("/#asep/full/2");
+  await expect(page.locator("#fnext")).toBeVisible({ timeout: 15_000 });
+  const r = await page.evaluate(() => {
+    const D = window.HALCYON_DATA.asep.full;
+    return [1, 2].map(n => { const c = D.find(x => x.num === n); const L = window.__steps(c).map(x => x.k === "scene" ? c.scenes[x.i].id : x.k);
+      return { after: c.lesson.after, second: L[1], at: L.indexOf("lesson"), prev: L[L.indexOf("lesson") - 1], count: L.filter(k => k === "lesson").length }; });
+  });
+  for (const x of r) { expect(x.second).not.toBe("lesson"); expect(x.count).toBe(1); expect(x.prev === x.after || x.prev === "drill" || x.prev === "exercise").toBeTruthy(); }
+});

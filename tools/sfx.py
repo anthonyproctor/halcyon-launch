@@ -273,3 +273,46 @@ def depress_tone():
     m = int(0.3 * SR); k = np.arange(m) / SR; ir = noise(m, 94) * np.exp(-k * 18)
     return out + np.convolve(out, ir)[:len(t)] * 0.012
 write("depress-tone", depress_tone(), 0.005, 0.2)
+
+# hatch-close: a heavy station hatch closing: the door swings to with a soft thud, half a turn of the handle (a geared ratchet),
+# then three latches clunking home through the metal
+def hatch_close():
+    dur = 3.0; t = T(dur); n = len(t); out = np.zeros(n)
+    m = int(0.4 * SR); k = np.arange(m) / SR
+    place(out, (np.sin(2 * np.pi * 70 * k) + 0.4 * np.sin(2 * np.pi * 190 * k)) * np.exp(-k * 14) + 0.25 * bandpass(noise(m, 101), 60, 900) * np.exp(-k * 20), 0.05)
+    rng = np.random.default_rng(102)
+    for s in np.arange(0.6, 1.5, 0.07):   # the handle's gear teeth
+        q = int(0.02 * SR); kk = np.arange(q) / SR
+        place(out, 0.35 * np.sin(2 * np.pi * rng.uniform(1800, 2600) * kk) * np.exp(-kk * 160), s)
+    for j, s in enumerate((1.75, 2.1, 2.42)):
+        q = int(0.3 * SR); kk = np.arange(q) / SR; f0 = rng.uniform(130, 175)
+        place(out, (np.sin(2 * np.pi * f0 * kk) + 0.5 * np.sin(2 * np.pi * f0 * 2.6 * kk) + 0.2 * np.sin(2 * np.pi * rng.uniform(1000, 1500) * kk)) * np.exp(-kk * 18)
+              + 0.3 * bandpass(noise(q, 103 + j), 200, 3000) * np.exp(-kk * 50), s)
+    return lowpass(out, 4500)
+write("hatch-close", hatch_close(), 0.005, 0.25)
+
+# lid-slam: a small pressurized test lid released behind a shield: a sharp pneumatic crack, the steel lid slamming onto its stop,
+# and the stand ringing for a moment (heard in the test cell, a hard concrete room)
+def lid_slam():
+    dur = 1.8; t = T(dur); n = len(t); out = np.zeros(n)
+    m = int(0.12 * SR); k = np.arange(m) / SR
+    place(out, bandpass(noise(m, 111), 300, 8000) * np.exp(-k * 45), 0.03)
+    m = int(1.2 * SR); k = np.arange(m) / SR
+    ring = (np.sin(2 * np.pi * 410 * k) + 0.6 * np.sin(2 * np.pi * 1130 * k) + 0.35 * np.sin(2 * np.pi * 2240 * k)) * np.exp(-k * 5)
+    thump = (np.sin(2 * np.pi * 85 * k) + 0.5 * bandpass(noise(m, 112), 60, 1500)) * np.exp(-k * 18)
+    place(out, 0.9 * thump + 0.35 * ring, 0.06)
+    ir = noise(int(0.4 * SR), 113) * np.exp(-np.arange(int(0.4 * SR)) / SR * 9)
+    return out + np.convolve(out, ir)[:n] * 0.02
+write("lid-slam", lid_slam(), 0.002, 0.3)
+
+# fan-spindown: the air rack's fans losing power: a steady fan whine and airflow that winds down over about three seconds to silence,
+# a relay click at the start
+def fan_spindown():
+    dur = 3.4; t = T(dur); n = len(t)
+    spd = np.clip(1 - t / 3.0, 0, 1) ** 1.6
+    f = 40 + 260 * spd
+    blade = sum((0.6 ** h) * np.sin(2 * np.pi * np.cumsum(f * h) / SR) for h in range(1, 6)) * spd
+    air = bandpass(noise(n, 121), 200, 5000, 0.4); air = air / np.max(np.abs(air)) * spd ** 1.3
+    click = np.zeros(n); q = int(0.015 * SR); place(click, bandpass(noise(q, 122), 1500, 6000) * np.hanning(q), 0.02)
+    return 0.45 * blade / (np.max(np.abs(blade)) + 1e-9) + 0.6 * air + 0.5 * click
+write("fan-spindown", fan_spindown(), 0.002, 0.4)

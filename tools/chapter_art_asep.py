@@ -5,9 +5,10 @@ Same approach as tools/chapter_art_pilot.py: the palette, STYLE animation classe
 so a reader who asks for less motion gets a still picture. The drawing helpers for the HEARTH module, the high bay, the test cell,
 the Front Range and small faceless figures are borrowed from tools/scene_art_asep.py (its library section only), scaled up.
 Everyday settings only: Front Range Orbital in a former lighting factory in Centennial, Colorado, real looking hardware, no
-real logos, brands or people. Run from the repo root or anywhere: python3 tools/chapter_art_asep.py
+real logos, brands or people. Run from the repo root or anywhere: python3 tools/chapter_art_asep.py (add 4 to write only chapter 4's banner)
 """
 import os
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _src = open(os.path.join(ROOT, "tools", "chapter_art.py")).read()
@@ -202,118 +203,118 @@ A[1] = frame(f'''{b1_stars}
  f'<linearGradient id="earth1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b3358"/><stop offset=".04" stop-color="#0c1c36"/><stop offset="1" stop-color="#050b18"/></linearGradient></defs>'
  f'<rect width="{W}" height="{H}" fill="url(#sky1)"/>')
 
-# 2 What They Actually Need: Tiago's blue tape on the high bay floor, HEARTH laid out flat at full size, 8 m by 4.4 m, the red X for
-#   the hatch, quarters one and two by it, the galley, three and four past it, four tucked half behind the hygiene wall. A folding table
-#   with Jun's laptop and a stopwatch, snow outside the bay door. The walk from quarter four to the hatch draws itself and the stopwatch ticks.
-P2 = quad((420, 268), (1030, 268), (330, 440), (1150, 440))
-tp = dict(fill="none", stroke=TAPE, stroke_width="5", stroke_linejoin="round")
-tape2 = (poly(P2, [(0, 0), (1, 0), (1, 1), (0, 1)], **tp)
-         + poly(P2, [(.05, 0), (.22, 0), (.22, .3), (.05, .3)], **tp) + poly(P2, [(.05, .7), (.22, .7), (.22, 1), (.05, 1)], **tp)
-         + poly(P2, [(.3, 0), (.5, 0), (.5, .28), (.3, .28)], **tp)
-         + poly(P2, [(.58, 0), (.74, 0), (.74, .3), (.58, .3)], **tp) + poly(P2, [(.58, .7), (.74, .7), (.74, 1), (.58, 1)], **tp)
-         + poly(P2, [(.8, .4), (1, .4), (1, 1), (.8, 1)], **tp) + line(P2, [(.8, .62), (.7, .62)], **tp))
-lab2 = "".join(f'<text x="{P2(u, v)[0]:.0f}" y="{P2(u, v)[1]+6:.0f}" text-anchor="middle" {HAND} font-size="{14+v*10:.0f}" fill="#2a5d9a" opacity=".85">{t}</text>'
-               for u, v, t in ((.135, .15, "1"), (.135, .85, "2"), (.4, .14, "GALLEY"), (.66, .15, "3"), (.66, .85, "4"), (.9, .72, "HYG")))
-hx, hy = P2(0, .5)
-walk2 = line(P2, [(.66, .7), (.62, .5), (.3, .5), (.03, .5)], fill="none", stroke="#2b2f36", stroke_width="3", stroke_dasharray="3 9", stroke_linecap="round")
-walk2b = line(P2, [(.66, .7), (.62, .5), (.3, .5), (.03, .5)], fill="none", stroke=AMB, stroke_width="4", stroke_linecap="round", opacity=".9")
-SW = (150, 382)
-A[2] = frame(f'''{hbwall(250)}
-{L["window_view"]("b2d", 860, 110, 260, 140, top="#c9d1d8", low="#e9edf0", ground="#f3f5f7", frame="#7d8790", bars=False)}
-<rect x="854" y="100" width="272" height="12" fill="#7d8790"/>
-{floor(250)}
-{"".join(f'<path d="M0 {y}H1200" stroke="#9aa0a3" stroke-width="1" opacity=".5"/>' for y in (300, 360, 430))}
-{tape2}{lab2}
-<path d="M{hx-30} {hy-20}L{hx+6} {hy+20}M{hx+6} {hy-20}L{hx-30} {hy+20}" stroke="{RED}" stroke-width="8" stroke-linecap="round"/>
-{walk2}<path class="draw" d="{walk2b.split('d="')[1].split('"')[0]}" fill="none" stroke="{AMB}" stroke-width="4" stroke-linecap="round" opacity=".9"/>
-<g transform="translate(300 300)"><circle r="16" fill="none" stroke="{TAPE}" stroke-width="9"/><circle cx="34" cy="10" r="14" fill="none" stroke="{TAPE}" stroke-width="8"/></g>
-<rect x="20" y="380" width="250" height="10" fill="#c8b89a"/><rect x="20" y="390" width="250" height="5" fill="#a8977a"/><path d="M40 395L70 480M250 395L220 480M70 480L250 395" stroke="#5a5f66" stroke-width="5"/>
-{L["laptop"](82, 380, 1.2, L["screen_doc"]("ConOps E2", 5))}
-<circle cx="{SW[0]+40}" cy="{SW[1]-22}" r="20" fill="#2b2f36"/><circle cx="{SW[0]+40}" cy="{SW[1]-22}" r="16" fill="#f6f4ee"/><rect x="{SW[0]+36}" y="{SW[1]-48}" width="8" height="6" fill="#2b2f36"/>
-<g class="tick" style="--o:{SW[0]+40}px {SW[1]-22}px"><path d="M{SW[0]+40} {SW[1]-22}V{SW[1]-35}" stroke="{RED}" stroke-width="2.5" stroke-linecap="round"/></g>
-{L["clipboard"](232, 336, 30, 40, rot=6, lines=4)}''',
- f'<rect width="{W}" height="{H}" fill="#d7dad5"/>')
+# 2 Twelve Days (redrawn 2026-12-14 for the commissioning frame): flight day two, a little after five in the morning, from HEARTH's
+#   side of its forward hatch. The hatch is shut and latched on the house, its handle down, a faint emergency blue in its little
+#   window from the house's node beyond. Beside it the caution and warning panel, channel three reading the cabin at 101.2 and
+#   holding, and the placard FWD HATCH TO HOUSE (the J-40 pad is kept for the f2s2 picture). HEARTH's padded
+#   wall in the dim red caution light, one flashlight beam across the panel. The caution light breathes and the readout's lamp blinks.
+def b2_wall():
+    out = '<rect width="1200" height="480" fill="#2e323b"/>'
+    out += "".join(f'<rect x="{14+i*296}" y="{62+j*208}" width="282" height="196" rx="16" fill="#3e4350"/>'
+                   + "".join(f'<circle cx="{14+i*296+dx}" cy="{62+j*208+dy}" r="3.4" fill="#596070"/>' for dx, dy in ((14, 14), (268, 14), (14, 182), (268, 182)))
+                   for i in range(4) for j in range(2))
+    out += '<path d="M0 34H1200" stroke="#5d6573" stroke-width="13" stroke-linecap="round"/>' + "".join(f'<rect x="{x}" y="22" width="11" height="24" rx="3" fill="#4a515e"/>' for x in (110, 410, 710, 1010))
+    out += ('<defs><radialGradient id="b2rd" cx="1" cy="0" r="1"><stop offset="0" stop-color="#d8433a" stop-opacity=".42"/><stop offset=".6" stop-color="#d8433a" stop-opacity=".1"/>'
+            '<stop offset="1" stop-color="#d8433a" stop-opacity="0"/></radialGradient></defs><rect class="glow" width="1200" height="480" fill="url(#b2rd)"/>'
+            '<rect x="1130" y="4" width="56" height="22" rx="5" fill="#3a3f48"/><rect class="blink" x="1137" y="9" width="42" height="12" rx="3" fill="#e0574c"/>')
+    return out
+rows2 = (("1", "O2 %", "21.0"), ("2", "CO2 mmHg", "2.4"), ("3", "CABIN kPa", "101.2"), ("4", "TEMP C", "22.1"))
+cw2 = (f'<rect x="640" y="70" width="330" height="320" rx="14" fill="#3a3f48"/><rect x="654" y="84" width="302" height="36" rx="5" fill="#e9e6df"/>'
+       f'<text x="805" y="109" text-anchor="middle" {FONT} font-size="19" fill="#2b2f36">CAUTION &amp; WARNING</text>'
+       + "".join(f'<text x="664" y="{168+i*56}" {FONT} font-size="18" fill="#c9ccd1">{n}  {l}</text><rect x="842" y="{140+i*56}" width="114" height="40" rx="3" fill="{"#16261c" if n == "3" else "#1c2a22"}" stroke="{"#7fe0a0" if n == "3" else "none"}" stroke-width="1.5"/>'
+                 f'<text x="948" y="{169+i*56}" text-anchor="end" {MONO} font-size="{26 if n == "3" else 22}" fill="#7fe0a0">{v}</text>' for i, (n, l, v) in enumerate(rows2))
+       + "".join(f'<rect x="{664+k*74}" y="{372}" width="60" height="10" rx="3" fill="#5b636b"/>' for k in range(4))
+       + f'<circle class="blink" cx="826" cy="272" r="5" fill="{GRN}"/><text x="664" y="360" {FONT} font-size="13" fill="#9aa3ab">HOLDING</text>')
+A[2] = frame(f'''{b2_wall()}
+{lib("module_end", 0, 0, R=100, hatch=True, s=1.95, x=330, y=248)}
+<circle class="glow" cx="330" cy="209" r="13" fill="#6f9ee0" opacity=".8"/>
+<rect x="36" y="80" width="150" height="66" rx="7" fill="#e9e6df"/><text x="111" y="109" text-anchor="middle" {FONT} font-size="18" fill="#2b2f36">FWD HATCH</text><text x="111" y="133" text-anchor="middle" {FONT} font-size="15" fill="#5b636b">TO HOUSE</text>
+{cw2}
+<path d="M1200 40L760 220L800 330Z" fill="#fff4d0" opacity=".1"/><ellipse cx="790" cy="270" rx="90" ry="70" fill="#fff4d0" opacity=".1"/>''', '<rect width="1200" height="480" fill="#2e323b"/>')
 
-# 3 Good Requirements: the HEARTH room, week five. 133 in red marker on the whiteboard with Wes's box around it, the depressurization
-#   target under it, Jun's nineteen page draft on the desk with Nadia's red pen marks, the red pen, and Wes's sticky note of three
-#   obvious things. Snow on the Range out the window. The red marks write themselves and the coffee steams.
-draft = ("".join(f'<rect x="{462+k*5}" y="{352-k*4}" width="250" height="118" fill="#fbfaf6" stroke="#d9d4c8" transform="rotate(-4 590 410)"/>' for k in range(3))
-         + f'<g transform="rotate(-4 590 410)"><text x="490" y="362" {FONT} font-size="10" fill="{NAVY}">HEARTH SYSTEM REQUIREMENTS DRAFT 1</text>'
-         + "".join(f'<path d="M490 {376+i*10}h{150+(i*37)%70}" stroke="#b9c0c6" stroke-width="3" stroke-linecap="round"/>' for i in range(9))
-         + f'<path class="scrawl" d="M486 393q60 -4 120 0M486 433q40 3 90 -2M640 380l20 14M660 380l-20 14M598 416a26 9 0 1 1 1 0" stroke="{RED}" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>')
-A[3] = frame(f'''{L["window_view"]("b3w", 50, 60, 230, 180, ground="#eef1f3", frame="#c9c2b2")}
-<rect x="330" y="30" width="700" height="290" rx="5" fill="#9aa4ad"/><rect x="340" y="40" width="680" height="270" fill="#f6f6f2"/>
-<path d="M380 120H600Q624 120 624 150Q624 180 600 180H380Q356 180 356 150Q356 120 380 120Z" stroke="#9fb0c4" stroke-width="3" fill="none" opacity=".7"/>
-{"".join(f'<path d="M{400+i*52} 124V176" stroke="#9fb0c4" stroke-width="2" opacity=".6"/>' for i in range(4))}
-<text x="380" y="220" {HAND} font-size="17" fill="{NAVY}">E2 DEPRESS</text><text x="380" y="248" {HAND} font-size="17" fill="{NAVY}">TARGET 120 s</text>
-<text x="380" y="282" {HAND} font-size="14" fill="#5b636b">11 TBD</text>
-<text x="830" y="196" text-anchor="middle" {HAND} font-size="104" fill="{RED}">133</text>
-<path class="scrawl" d="M714 90L948 84L952 220L712 226Z" stroke="{NAVY}" stroke-width="5" fill="none" stroke-linejoin="round"/>
-<rect x="380" y="320" width="600" height="8" rx="3" fill="#8a949c"/><rect x="420" y="314" width="34" height="7" rx="3" fill="{RED}"/>
-<rect x="0" y="330" width="{W}" height="150" fill="{WOOD}"/><path d="M0 330H1200" stroke="{WOOD2}" stroke-width="5"/>
-{draft}<path d="M750 452L840 420" stroke="{RED}" stroke-width="7" stroke-linecap="round"/><path d="M836 421L846 418" stroke="#2b2b2b" stroke-width="7"/>
-<rect x="160" y="400" width="240" height="40" rx="5" fill="#3a3f46"/>{"".join(f'<rect x="{168+(i%14)*16}" y="{406+(i//14)*11}" width="13" height="8" rx="2" fill="#5b636b"/>' for i in range(42))}
-<g transform="rotate(-6 300 380)"><rect x="210" y="330" width="190" height="104" fill="#f4dd6b"/><rect x="210" y="330" width="190" height="12" fill="#000" opacity=".05"/>
-<g {FONT} font-size="12.5" fill="#3a3324"><text x="222" y="362">HATCH HANDLE BOTH SIDES</text><text x="222" y="386">SEAT TRACK BOTH SIDES</text><text x="222" y="410">HARNESS OVERHEAD</text></g></g>
-{L["mug"](1010, 440, TEAL, 2.0)}''',
- f'<rect width="{W}" height="{H}" fill="#e3ded3"/>')
+# 3 Signed (redrawn 2026-12-14 for the commissioning frame): flight day three, a little before three in the morning, quarter three.
+#   The access panel is off the wall above Eli's bunk: the coolant lines behind it beaded with condensation, the main coolant valve
+#   with its little T handle manual override, the heater jumper, a headlamp on its strap lighting the hole, Tess's towel tethered by the
+#   opening. Beside it HEARTH's thermal loop page: the exchanger outlet trend come down toward the dashed isolate line at 2.0 and
+#   turning back up at 2.5, quarter three's air at 14, the valve stuck a third open. HEARTH's padded wall in the dim caution light (ch2's
+#   wall), a cold blue cast. No frost damage, nobody hurt. The beads glint, the trend draws, the readout lamp blinks, the towel stirs.
+b3_beads = "".join(f'<circle {"class=" + chr(34) + "glow" + chr(34) + " style=" + chr(34) + "animation-delay:-" + str(round(k * .31 % 2.4, 2)) + "s" + chr(34) + " " if k % 3 == 0 else ""}'
+                   f'cx="{140+(k*53)%420}" cy="{(206 if k < 12 else 316)+(k%3)*3}" r="{3+(k%2)}" fill="#dfeaf3" opacity=".9"/>' for k in range(24))
+b3_rows = (("EXCH OUT C", "2.5", "#7fe0a0"), ("QTR 3 AIR C", "14.0", "#e2a531"), ("MAIN VALVE", "33%", "#e2a531"))
+b3_panel = (f'<rect x="650" y="70" width="510" height="340" rx="14" fill="#3a3f48"/><rect x="664" y="84" width="482" height="36" rx="5" fill="#e9e6df"/>'
+            f'<text x="905" y="109" text-anchor="middle" {FONT} font-size="19" fill="#2b2f36">THERMAL LOOP</text>'
+            f'<rect x="670" y="134" width="270" height="260" rx="5" fill="#16202a"/>'
+            f'<path d="M684 330H926" stroke="{RED}" stroke-width="2.2" stroke-dasharray="9 7"/><text x="926" y="352" text-anchor="end" {FONT} font-size="13" fill="{RED}">ISOLATE 2.0</text>'
+            f'<path class="scrawl" d="M684 160C740 168 790 300 830 318C850 326 872 300 926 270" stroke="#7fe0a0" stroke-width="3.5" fill="none"/>'
+            f'<text x="684" y="380" {FONT} font-size="12" fill="#9aa3ab">EXCH OUTLET</text>'
+            + "".join(f'<text x="958" y="{170+i*76}" {FONT} font-size="15" fill="#c9ccd1">{l}</text><rect x="958" y="{180+i*76}" width="180" height="40" rx="3" fill="#1c2a22"/>'
+                      f'<text x="1128" y="{210+i*76}" text-anchor="end" {MONO} font-size="24" fill="{c}">{v}</text>' for i, (l, v, c) in enumerate(b3_rows))
+            + f'<path d="M972 200l8 -12l8 12z" fill="#7fe0a0"/><circle class="blink" cx="1126" cy="160" r="5" fill="{GRN}"/>')
+A[3] = frame(f'''{b2_wall()}<rect width="1200" height="480" fill="#6f9ee0" opacity=".06"/>
+<rect x="40" y="70" width="560" height="44" rx="6" fill="#e9e6df"/><text x="320" y="99" text-anchor="middle" {FONT} font-size="18" fill="#2b2f36">QTR 3  MAIN COOLANT VALVE  ·  MANUAL OVERRIDE</text>
+<rect x="100" y="134" width="480" height="300" rx="18" fill="#5b636b"/><rect x="114" y="148" width="452" height="272" rx="10" fill="#1b1f25"/>
+<path d="M114 206H566M114 316H566" stroke="#c9ccd1" stroke-width="24"/><path d="M114 214H566M114 324H566" stroke="#a9b0b8" stroke-width="4"/>{b3_beads}
+<rect x="290" y="176" width="96" height="176" rx="9" fill="{ALU2}"/><rect x="302" y="150" width="72" height="34" rx="5" fill="#5b636b"/><text x="338" y="173" text-anchor="middle" {FONT} font-size="13" fill="#e9e6df">MCV</text>
+<circle cx="338" cy="264" r="17" fill="{ALU3}"/><rect x="-46" y="-9" width="92" height="18" rx="6" fill="#c9ccd1" transform="translate(338 264) rotate(-28)"/><circle cx="338" cy="264" r="6" fill="#5b636b"/>
+<rect x="380" y="318" width="26" height="18" rx="3" fill="#2b2f36"/><path d="M406 327Q500 336 556 376Q584 396 600 404" stroke="#e0702a" stroke-width="6" fill="none"/><rect x="596" y="390" width="46" height="30" rx="4" fill="#3a3f48"/><text x="619" y="410" text-anchor="middle" {FONT} font-size="11" fill="#e9e6df">HTR</text>
+<g transform="translate(520 166) rotate(12)"><rect x="-30" y="-15" width="60" height="30" rx="11" fill="#2b2f36"/><circle cx="-26" cy="0" r="11" fill="#55504a"/><circle cx="-26" cy="0" r="6" fill="#fff4d0"/><path d="M26 0Q70 -10 78 26" stroke="#3f7fc8" stroke-width="5" fill="none"/></g>
+<path d="M494 160L300 220L330 300Z" fill="#fff4d0" opacity=".12"/><ellipse cx="338" cy="262" rx="70" ry="54" fill="#fff4d0" opacity=".1"/>
+<g class="sway" style="--o:60px 250px"><path d="M100 250Q70 252 62 268" stroke="#c9ccd1" stroke-width="2.4" fill="none"/><g transform="translate(54 304) rotate(-8)"><rect x="-36" y="-30" width="72" height="62" rx="10" fill="#e8e1d2"/>{"".join(f'<path d="M-30 {-20+k*10}H30" stroke="#cfc6b4" stroke-width="3"/>' for k in range(5))}</g></g>
+{b3_panel}''', '<rect width="1200" height="480" fill="#2e323b"/>')
 
 
-# 4 Shape of the System: the big conference room, week seven. Jun's N-squared diagram on a plotter sheet covering the table, eight
-#   elements on the diagonal, the old lighting company's wiring diagram still ghosted under the whiteboard, and on the wall screen the
-#   model's interface check with Tamarack's rack: four port lines, three of them red. Cells light up in turn and the red lines blink.
-P4 = quad((330, 236), (900, 236), (150, 470), (1080, 470))
-ele = ("STRUCT", "AIR", "THERM", "POWER", "AVION", "FIRE", "CREW", "HALO")
-n2 = poly(P4, [(0, 0), (1, 0), (1, 1), (0, 1)], fill="#fbfaf6", stroke="#d9d4c8", stroke_width="2")
-n2 += "".join(line(P4, [(i / 8, 0), (i / 8, 1)], stroke="#b9c0c6", stroke_width="1.5") + line(P4, [(0, i / 8), (1, i / 8)], stroke="#b9c0c6", stroke_width="1.5") for i in range(1, 8))
-n2 += "".join(poly(P4, [(i / 8 + .006, i / 8 + .008), ((i + 1) / 8 - .006, i / 8 + .008), ((i + 1) / 8 - .006, (i + 1) / 8 - .008), (i / 8 + .006, (i + 1) / 8 - .008)], fill=NAVY) for i in range(8))
-n2 += "".join(f'<text x="{P4((i+.5)/8, (i+.62)/8)[0]:.0f}" y="{P4((i+.5)/8, (i+.62)/8)[1]:.0f}" text-anchor="middle" {FONT} font-size="{8+i*1.1:.1f}" fill="{CRM}">{t}</text>' for i, t in enumerate(ele))
-marks = ((1, 2), (2, 1), (1, 4), (4, 1), (3, 1), (3, 2), (3, 4), (3, 5), (2, 7), (7, 2), (0, 7), (6, 1), (5, 4), (4, 7), (7, 3), (1, 6), (5, 6))
-n2 += "".join(f'<circle cx="{P4((c+.5)/8, (r+.5)/8)[0]:.0f}" cy="{P4((c+.5)/8, (r+.5)/8)[1]:.0f}" r="{3+r*.5:.1f}" fill="#5b636b"/>' for r, c in marks)
-hl = "".join(poly(P4, [(c / 8, r / 8), ((c + 1) / 8, r / 8), ((c + 1) / 8, (r + 1) / 8), (c / 8, (r + 1) / 8)], fill=AMB, opacity=".45", **{"class": k}) for (r, c), k in (((1, 2), "c2"), ((3, 1), "c3"), ((1, 6), "c4")))
-ports = (f'<rect width="472" height="164" fill="#f7f9fb"/><rect width="472" height="16" fill="{NAVY}"/><text x="8" y="12" {FONT} font-size="10" fill="#fff">HEARTH MODEL · INTERFACE CHECK · AIR RACK</text>'
-         + "".join(f'<rect x="20" y="{28+i*33}" width="120" height="24" fill="#dfe9f2" stroke="{NAVY}"/><text x="80" y="{44+i*33}" text-anchor="middle" {FONT} font-size="9" fill="{NAVY}">{t}</text><rect x="136" y="{36+i*33}" width="8" height="8" fill="{NAVY}"/>'
-                   for i, t in enumerate(("POWER 120 V", "COOLANT LOOP", "AVIONICS NET", "STRUCTURE")))
-         + f'<rect x="320" y="28" width="130" height="122" fill="#eef0e6" stroke="{NAVY}"/><text x="385" y="92" text-anchor="middle" {FONT} font-size="10" fill="{NAVY}">AIR RACK</text>'
-         + "".join(f'<rect x="316" y="{36+i*33}" width="8" height="8" fill="{NAVY}"/>' for i in range(4))
-         + "".join(f'<path {"class=" + chr(34) + "blink" + chr(34) if i < 3 else ""} d="M144 {40+i*33}H316" stroke="{RED if i < 3 else GRN}" stroke-width="3"/>' for i in range(4))
-         + f'<text x="230" y="36" text-anchor="middle" {FONT} font-size="8" fill="{RED}">28 V / 120 V</text>')
-ghost = ("".join(f'<circle cx="{110+i*80}" cy="{100+(i%2)*40}" r="12" fill="none" stroke="#7a8590" stroke-width="2"/><path d="M{102+i*80} {92+(i%2)*40}l16 16M{118+i*80} {92+(i%2)*40}l-16 16" stroke="#7a8590" stroke-width="2"/>' for i in range(5))
-         + '<path d="M70 70H450M70 70V170M130 70V100M210 70V140M290 70V100M370 70V140M450 70V100" stroke="#7a8590" stroke-width="2" fill="none"/>')
-A[4] = frame(f'''<rect width="{W}" height="230" fill="#dcd8cf"/>
-<rect x="50" y="30" width="420" height="170" rx="4" fill="#9aa4ad"/><rect x="58" y="38" width="404" height="154" fill="#f6f6f2"/><g opacity=".2">{ghost}</g>
-<g {HAND} font-size="16" fill="{NAVY}"><text x="80" y="66">VERBS:</text><text x="80" y="96">SUPPLY AIR</text><text x="80" y="122">REJECT HEAT</text><text x="260" y="96">DETECT FIRE</text><text x="260" y="122">MAKE POWER SAFE</text></g>
-<rect x="640" y="18" width="490" height="190" rx="5" fill="#23272d"/><g transform="translate(649 27)">{ports}</g>
-<path d="M0 230H1200V480H0Z" fill="#6f553f"/><path d="M0 230H1200" stroke="#8a6a4c" stroke-width="5"/>
-{n2}{hl}
-<path d="M1000 452L1090 414" stroke="#e0b25c" stroke-width="8" stroke-linecap="round"/><path d="M1086 416L1098 411" stroke="#2b2b2b" stroke-width="8"/>
-{L["mug"](110, 420, "#3f7fc8", 2.2)}{L["paper_cup"](1130, 360, 1.6)}''',
- f'<rect width="{W}" height="{H}" fill="#dcd8cf"/>')
+# 4 Deaf (redrawn 2026-12-14 for the commissioning frame): flight day four, ten to five in the morning, HEARTH's galley. On the left
+#   the galley's hot water with its heater lamp lit and Eli's hand in his loud blue fleece reaching for it, two coffee pouches velcroed
+#   to the table under the light on the rail. On the right the caution and warning panel by the forward hatch: the morning's caution
+#   on its message line, GALLEY HEATER OVERTEMP, amber and steady, all four channels reading, and beside it the tone speaker, still,
+#   with the station clock under it at 04:50. HEARTH's padded wall in the dim caution light (ch2's wall). No sound, so nothing moves
+#   but the light: the caution light breathes and the corner lamp blinks.
+def b4_pouch(x, y, rot=6, s=1.9, label="COFFEE"):
+    return (f'<g transform="translate({x} {y}) rotate({rot}) scale({s})"><path d="M-26 -44H26L30 46H-30Z" fill="#b9cbd6"/><path d="M-26 -44H26L27 -20H-27Z" fill="#e9e6df"/>'
+            f'<text x="0" y="-28" text-anchor="middle" {FONT} font-size="8" fill="#2b2f36">{label}</text>'
+            f'<path d="M14 -44V-72" stroke="#c0473b" stroke-width="4"/><rect x="-14" y="38" width="28" height="9" fill="#55504a"/></g>')
+rows4 = (("1", "O2 %", "21.0"), ("2", "CO2 mmHg", "2.4"), ("3", "CABIN kPa", "101.3"), ("4", "TEMP C", "18.2"))
+cw4 = (f'<rect x="650" y="56" width="350" height="58" rx="8" fill="#1b1f25" stroke="#3a3f48" stroke-width="5"/>'
+       f'<text x="666" y="95" {MONO} font-size="24" fill="#e2a531">GALLEY HEATER OVERTEMP</text>'
+       f'<rect x="660" y="120" width="330" height="320" rx="14" fill="#3a3f48"/><rect x="674" y="134" width="302" height="36" rx="5" fill="#e9e6df"/>'
+       f'<text x="825" y="159" text-anchor="middle" {FONT} font-size="19" fill="#2b2f36">CAUTION &amp; WARNING</text>'
+       + "".join(f'<text x="684" y="{218+i*56}" {FONT} font-size="18" fill="#c9ccd1">{n}  {l}</text><rect x="862" y="{190+i*56}" width="114" height="40" rx="3" fill="#1c2a22"/>'
+                 f'<text x="968" y="{219+i*56}" text-anchor="end" {MONO} font-size="22" fill="#7fe0a0">{v}</text>' for i, (n, l, v) in enumerate(rows4))
+       + "".join(f'<rect x="{684+k*74}" y="422" width="60" height="10" rx="3" fill="#5b636b"/>' for k in range(4)))
+spk4 = ('<circle cx="1094" cy="230" r="56" fill="#4a515e" stroke="#3a3f48" stroke-width="8"/>'
+        + "".join(f'<circle cx="{1094+dx}" cy="{230+dy}" r="3.6" fill="#23262d"/>' for dx in range(-40, 41, 13) for dy in range(-40, 41, 13) if dx * dx + dy * dy < 44 ** 2)
+        + f'<text x="1094" y="312" text-anchor="middle" {FONT} font-size="16" fill="#9aa3ab">TONE</text>'
+        f'<rect x="1030" y="340" width="128" height="62" rx="6" fill="#1e2126"/><text x="1094" y="380" text-anchor="middle" {MONO} font-size="30" fill="#e0574c">04:50</text>'
+        f'<text x="1094" y="396" text-anchor="middle" {FONT} font-size="10" fill="#9aa3ab">STATION GMT</text>')
+water4 = (f'<rect x="70" y="84" width="250" height="250" rx="14" fill="#4a515e"/><rect x="84" y="98" width="222" height="34" rx="5" fill="#e9e6df"/>'
+          f'<text x="195" y="121" text-anchor="middle" {FONT} font-size="17" fill="#2b2f36">GALLEY  HOT WATER</text>'
+          f'<rect x="104" y="150" width="120" height="160" rx="10" fill="#2b2f36"/><rect x="150" y="150" width="28" height="44" rx="4" fill="#8d969f"/><path d="M164 194V214" stroke="#6b737b" stroke-width="10" stroke-linecap="round"/>'
+          f'<rect x="244" y="150" width="56" height="30" rx="4" fill="#1c2a22"/><text x="272" y="171" text-anchor="middle" {MONO} font-size="15" fill="#7fe0a0">91 C</text>'
+          f'<circle cx="256" cy="212" r="10" fill="#e2a531"/><text x="276" y="218" {FONT} font-size="14" fill="#e9e6df">HTR</text>'
+          f'<circle cx="256" cy="250" r="10" fill="#5b636b"/><text x="276" y="256" {FONT} font-size="14" fill="#e9e6df">DISP</text>')
+hand4 = ('<g transform="translate(150 300) rotate(-56) scale(2)"><rect x="-70" y="-13" width="56" height="26" rx="6" fill="#2f7fd8"/>'
+         '<rect x="-18" y="-14" width="8" height="28" rx="3" fill="#2f3a46"/>'
+         f'<path d="M-12 -11Q6 -14 22 -9Q30 -6 30 -1Q30 4 22 4L8 5Q10 12 2 13Q-8 13 -12 9Z" fill="{SKIN[1]}"/>'
+         '<path d="M8 -4H24M6 1H22" stroke="#00000022" stroke-width="1.2"/></g>')
+A[4] = frame(f'''{b2_wall()}
+<path d="M470 0L250 380H700Z" fill="#fff4d0" opacity=".07"/><rect x="430" y="4" width="84" height="30" rx="9" fill="#2b2f36"/><rect x="412" y="12" width="120" height="10" rx="4" fill="#55504a"/>
+<path d="M0 378H620V480H0Z" fill="#5d6573"/><path d="M0 378H620" stroke="#7a828f" stroke-width="8"/>
+{water4}{hand4}
+{b4_pouch(410, 330, 6)}{b4_pouch(530, 336, -5)}
+<path d="M40 440H300" stroke="{ALU3}" stroke-width="13" stroke-linecap="round"/>
+{cw4}{spk4}''', '<rect width="1200" height="480" fill="#2e323b"/>')
 
-# 5 The Trade: the first Monday of the month in the high bay, everyone in jackets because the heaters don't catch up until noon. Amara
-#   on the old stenciled crate with an index card, four hundred people around it, the coffee urn on a folding table, and Tiago's blue
-#   tape on the floor with its second red X at the aft end. The radiant heaters glow, the urn steams and someone hurries in late.
-P5 = quad((720, 262), (1150, 262), (700, 318), (1190, 318))
-A[5] = frame(f'''{hbwall(250, lights=(140, 600, 1060))}
-{"".join(f'<rect x="{x}" y="70" width="120" height="12" rx="4" fill="#5b636b"/><rect class="glow" x="{x+6}" y="80" width="108" height="5" rx="2" fill="#f08a3a" opacity=".85"/>' for x in (300, 780))}
-{L["window_view"]("b5d", 880, 120, 230, 130, top="#9fb8cc", low="#e3e8ea", ground="#c9c4ae", frame="#7d8790", bars=False)}
-<path d="M880 230q30-6 60 0t60 0t60 0t50 0v20H880z" fill="#f3f5f7"/>
-{floor(250)}
-{poly(P5, [(0, 0), (1, 0), (1, 1), (0, 1)], fill="none", stroke=TAPE, stroke_width="4")}
-{"".join(f'<path d="M{P5(u, .5)[0]-14} {P5(u, .5)[1]-7}L{P5(u, .5)[0]+14} {P5(u, .5)[1]+7}M{P5(u, .5)[0]+14} {P5(u, .5)[1]-7}L{P5(u, .5)[0]-14} {P5(u, .5)[1]+7}" stroke="{RED}" stroke-width="5" stroke-linecap="round"/>' for u in (0, 1))}
-<rect x="80" y="300" width="200" height="8" fill="#c8b89a"/><path d="M96 308V360M264 308V360" stroke="#5a5f66" stroke-width="5"/>
-<rect x="110" y="244" width="46" height="56" rx="6" fill="#b9c0c6"/><rect x="104" y="240" width="58" height="8" rx="3" fill="#8a929a"/><rect x="128" y="286" width="12" height="8" fill="#3a3f46"/>
-<path class="steam" d="M126 232q8-14 0-28M142 232q8-14 0-28" stroke="#f3f1ec" stroke-width="4" fill="none"/>
-{"".join(L["paper_cup"](x, 300, .9) for x in (186, 212, 238))}
-<rect x="500" y="300" width="160" height="96" fill="#9a7a52"/><path d="M500 300h160M500 348h160M500 396h160" stroke="#7d6040" stroke-width="4"/><path d="M500 300v96M660 300v96" stroke="#7d6040" stroke-width="6"/>
-<text x="580" y="332" text-anchor="middle" font-family="Courier New, monospace" font-weight="700" font-size="17" fill="#3a2a1a" opacity=".75">CENTENNIAL</text><text x="580" y="378" text-anchor="middle" font-family="Courier New, monospace" font-weight="700" font-size="17" fill="#3a2a1a" opacity=".75">LIGHTING</text>
-{fig(580, 300, h=104, top="#7a3a4a", legs="#2f3a46", skin=SKIN[2], hair="#1e1a18", back=False)}<rect x="594" y="234" width="16" height="11" fill="{CRM}" transform="rotate(-10 602 240)"/>
-{crowd([(352, 50, 20, 470, 52), (352, 50, 700, 1190, 52)], 1)}
-{crowd([(400, 62, 0, 460, 58), (400, 62, 720, 1200, 58)], 5)}
-{crowd([(446, 76, -10, 1210, 66)], 9)}
-{crowd([(486, 92, -20, 1220, 84)], 13)}
-<g class="walk" style="--d:-140px">{fig(1170, 470, h=86, top="#c0473b", legs="#2a2f38", skin=SKIN[1], hair="#6b4a2a")}</g>''',
- f'<rect width="{W}" height="{H}" fill="#d7dad5"/>')
+# 5 Air (redrawn 2026-12-14 for the commissioning frame): flight day five, a little after two in the morning, behind HEARTH's galley
+#   wall. On the left the air revitalization rack, its fan grille still and its little display reading RESTART INHIBITED, CONTROLLER
+#   FAULT (f4-end's drawing, scaled up). On the right HEARTH's environment display: the CO2 trend at two point four and a bit, Halo's
+#   flight rule dashed at six, the readout's amber arrow pointing up. HEARTH's padded wall in the dim caution light (ch2's wall). The
+#   caution light breathes and the arrow blinks. The scene pictures' own drawings are reused (tools/scene_art_asep.py, run as a module).
+S5 = {"__name__": "scene_art_asep", "__file__": os.path.join(ROOT, "tools", "scene_art_asep.py")}
+exec(open(S5["__file__"]).read(), S5)
+A[5] = frame(f'''{b2_wall()}
+<g transform="translate(-6 12) scale(2.1)">{S5["c4_rack"]}</g>
+<g transform="translate(566 92) scale(1.8)">{S5["c5_env"](0, 0, 330, 168, val=2.4, frac=.85, start=2.4)}</g>
+<path d="M1200 40L760 200L820 330Z" fill="#fff4d0" opacity=".08"/>''', '<rect width="1200" height="480" fill="#2e323b"/>')
 
 # 6 Tamarack: Tamarack Life Systems in Frederick on a spring afternoon, a low metal building that was a tractor dealership once, past
 #   the grain elevator, the empty frame of the old dealer sign still on its pole. Through the service bay window, the clean room: the air
@@ -538,6 +539,8 @@ A[12] = frame(f'''<rect width="{W}" height="330" fill="#cfd2cc"/>{"".join(f'<pat
 
 out = os.path.join(ROOT, "courses", "asep", "art")
 os.makedirs(out, exist_ok=True)
-for n, s in A.items():
-    open(os.path.join(out, f"full-ch{n:02d}.svg"), "w").write(s)
-print(len(A), "asep banners ->", out)
+only = {int(a) for a in sys.argv[1:]}  # optional chapter numbers, e.g. 4 writes only full-ch04.svg
+keys = [n for n in A if not only or n in only]
+for n in keys:
+    open(os.path.join(out, f"full-ch{n:02d}.svg"), "w").write(A[n])
+print(len(keys), "asep banners ->", out)
