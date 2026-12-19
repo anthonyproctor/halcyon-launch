@@ -413,9 +413,10 @@ def run_piece(run, v, st, page=None, at=0.0):
     if page is None:
         a = jobs.get((v, st, text))
         if a is None: return None
-        k = (text, v, st, id(a))
-        if k not in _SPLITS: _SPLITS[k] = split_run(a, texts)
-        return _SPLITS[k][n]
+        k = (text, v, st, tuple(texts))  # keyed by the run's lines, and the array kept with it: id(a) alone was reused after GC
+        ent = _SPLITS.get(k)             # and handed a different run's split (Hearth ch10 IndexError, 2026-12-18)
+        if ent is None or ent[0] is not a: ent = _SPLITS[k] = (a, split_run(a, texts))
+        return ent[1][n]
     best, bc = None, 0.6
     for tk in range(G.current_take(text, v, st) + 1):
         p = G._cache_path(text, v, st, tk)
