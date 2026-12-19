@@ -1,4 +1,6 @@
-// CPHIMS course: "One Chart". Domains, task codes (HIMSS CPHIMS Candidate Handbook outline, effective May 1, 2024), and base cast.
+// CPHIMS course: "One Chart" (the book "The Cascade Chair", Islands frame, bible approved 2026-12-18). Domains, task codes (HIMSS CPHIMS
+// Candidate Handbook outline, effective May 1, 2024), and base cast. Parts live on the chapters: Part One: Islands (ch1 to ch4),
+// Part Two: The Count (ch5 to ch7), Part Three: Cutover (ch8 to ch10), Part Four: The Chair (ch11 and ch12).
 (function(){
 const D=window.HALCYON_DATA=window.HALCYON_DATA||{};
 const C=D.cphims=D.cphims||{};
@@ -21,15 +23,15 @@ C.meta={
   TASK_CHAPTERS:{E1:[1,2,6,12],E2:[1,2,4,11],E3:[1,2,7,12],E4:[2,10],E5:[4,5,8,11],E6:[1,3,4,8],E7:[3,8,9,10],C1:[4],C2:[2,3,4],C3:[4,5,11],C4:[4,5,7,9],C5:[5,6,11,12],C6:[5,8,9],
     SA1:[6],SA2:[6],SA3:[6],SA4:[4,6],SA5:[5,6],SA6:[6],SA7:[1,12],SA8:[6],SA9:[6,12],SA10:[7],SB1:[3,8],SB2:[3],SB3:[8],SB4:[8],SB5:[8],SB6:[8],
     SC1:[7],SC2:[9],SC3:[11],SC4:[9],SC5:[11],SC6:[3,9,11],SD1:[9],SD2:[9],SD3:[7,9],SD4:[11],SE1:[2,10],SE2:[10],SE3:[10],SE4:[10],SE5:[10],SE6:[10],SE7:[10],
-    L1:[1],L2:[1],L3:[8],L4:[12],L5:[11],L6:[4,11],L7:[12],L8:[2,12],L9:[2,10],L10:[2,7],L11:[12],L12:[1,10],L13:[5,12],L14:[11],L15:[11],L16:[12],L17:[10],
+    L1:[1],L2:[1],L3:[8],L4:[12],L5:[11],L6:[4,11],L7:[12],L8:[2,12],L9:[2,10],L10:[2,7],L11:[12],L12:[1,10,12],L13:[5,12],L14:[11],L15:[11],L16:[12],L17:[10],
     L18:[7],L19:[6,12],L20:[11],L21:[12],L22:[3,9],L23:[9,12],L24:[7],L25:[6,12]},
   BASE_CAST:[
-    ["Maria Santos","You. Vice President of Clinical Systems, Cascade Valley Health. Fourteen years an ICU nurse."],
-    ["Dr. Raymond Ochoa","CIO, Cascade Valley Health. Your boss. Wants the truth early and the numbers real."],
-    ["Kiran Bhatt","Senior EHR analyst, ex-pharmacy tech. Builds the order sets. Never says no."],
-    ["Marcus Bell","Interface engineer. Twenty-two years of HL7. Built Relay, and nobody else understands it."],
-    ["Dr. Aisha Rahman","Chief Medical Information Officer. Hospitalist. Wants an alert for every risk."]
+    ["Maria Santos","The narrator. Vice president of clinical systems, Cascade Valley Health, 36. Started at the Greeley ICU desk at eighteen, then eight years a nurse on that unit."],
+    ["Dr. Raymond Ochoa","CIO, Cascade Valley Health. Maria's boss. Wants the truth early and the numbers real."],
+    ["Marcus Bell","Interface engineer, about sixty. Built Relay, the interface engine, and nobody else understands it."],
+    ["Kiran Bhatt","Maria's deputy, ex pharmacy tech. Takes the chair when she's on the road. Never says no."]
   ],
-  FULL_CAST_EXTRA:[["Lucia Santos","Maria's daughter, 17. Applying to nursing school. Asks the questions Maria avoids."]]
+  // The Full edition adds no one: Ochoa's Legal Pad is the only Full-only voice, and he's in the base cast. Lucia was cut (bible 2026-12-18).
+  FULL_CAST_EXTRA:[]
 };
 })();

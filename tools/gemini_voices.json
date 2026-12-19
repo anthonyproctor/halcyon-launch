@@ -124,10 +124,10 @@
    "Teresa": {"voice": "en-us-kira", "style": "A woman's voice. Calm, crisp, exact.", "run": true, "gender": "f"}
   },
   "cphims": {
-     "narrator": {"voice": "Sulafat", "style": "General American accent. Warm, steady audiobook narrator. Unhurried, clear, quietly engaged."},
+     "narrator": {"as": "Maria", "as_chapters": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "as_style": "A woman's voice. Dry, direct, plainspoken, telling her own story to one listener. Unhurried audiobook pace, room between sentences.", "_as": "2026-12-19: Islands rewrite, all twelve chapters first person in Maria's voice (tools/casting.py); the voice fields here are the old third person narrator's", "voice": "Sulafat", "style": "General American accent. Warm, steady audiobook narrator. Unhurried, clear, quietly engaged."},
      "man": {"voice": "Umbriel", "style": "A man's voice. Natural and conversational.", "run": true, "gender": "m"},
      "woman": {"voice": "en-us-tutor-18", "style": "A woman's voice. Natural and conversational.", "run": true, "gender": "f"},
-     "Maria": {"voice": "Aoede", "style": "A woman's voice. Quick, warm, direct.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88},
+     "Maria": {"voice": "Aoede", "style": "A woman's voice. Direct, dry, steady.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88, "_restyle": "2026-12-18 from 'Quick, warm, direct.': Maria is 36 and narrates; quick pushes pace, warm lifts a wide voice"},
      "Ochoa": {"voice": "Charon", "style": "A man's voice. Measured, dry, warm underneath.", "run": true, "gender": "m", "sim_min": 0.92, "tone_sim_min": 0.88},
      "Kiran": {"voice": "Sadaltager", "style": "A man's voice. Quick, precise, eager to help.", "run": true, "gender": "m", "sim_min": 0.92, "tone_sim_min": 0.88},
      "Marcus": {"voice": "Algenib", "style": "A man's voice. Gruff, dry, funny.", "run": true, "gender": "m", "sim_min": 0.92, "tone_sim_min": 0.88},
@@ -138,12 +138,20 @@
      "Tasha": {"voice": "Kore", "style": "A woman's voice. Direct, brisk, matter of fact.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88},
      "Glenn": {"voice": "Algieba", "style": "A man's voice. Even, dry, exacting.", "run": true, "gender": "m", "sim_min": 0.92, "tone_sim_min": 0.88},
      "Nate": {"voice": "Alnilam", "style": "A man's voice. Calm, firm, economical.", "run": true, "gender": "m", "sim_min": 0.92, "tone_sim_min": 0.88},
-     "Denise": {"voice": "Vindemiatrix", "style": "A woman's voice. Blunt, warm, plainspoken.", "run": true, "gender": "f"},
-     "Lucia": {"voice": "Callirrhoe", "style": "A young woman's voice. Quick, dry, curious.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88},
      "Theo": {"voice": "Achird", "style": "A man's voice. Warm, easy, a little teasing.", "run": true, "gender": "m"},
      "Irene": {"voice": "Gacrux", "style": "A woman's voice. Dry, kind, unhurried.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88},
-     "Gail": {"voice": "Laomedeia", "style": "A woman's voice. Plainspoken, steady, direct.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88},
-     "Henry": {"voice": "en-gb-tutor-9", "style": "Dry, precise, tired, understated.", "run": true, "gender": "m"}
+     "Gail": {"voice": "en-us-tutor-21", "style": "A woman's voice. Plainspoken, steady, direct.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88, "f0_char_low": 145, "_recast": "2026-12-18 from Laomedeia: 184 Hz median against Maria's 185, and Maria now narrates"},
+     "Henry": {"voice": "en-gb-tutor-9", "style": "Dry, precise, tired, understated.", "run": true, "gender": "m"},
+     "Sam": {"voice": "Orus", "style": "A man's voice. Dry, blunt, quick to joke.", "run": true, "gender": "m", "sim_min": 0.92, "tone_sim_min": 0.88, "_cast": "2026-12-18 Islands: Maria's ex, Greeley ICU night nurse, 38. 130 Hz median, clear of Marcus, Nate and Curt"},
+     "Yesenia": {"voice": "en-us-advisor-10", "style": "A woman's voice. Earnest, quick, a little stubborn.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88, "_cast": "2026-12-18 Islands: Relay analyst, 28. 198 Hz median, 1.2 st over Maria. Watch against Aisha (same median)"},
+     "Renee": {"voice": "en-us-tutor-23", "style": "A woman's voice. Clipped, guarded, plainspoken.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88, "f0_char_low": 150, "_cast": "2026-12-18 Islands: Laramie charge nurse, Dee's daughter. 168 Hz median, 3.2 st over Dee, 1.7 under Maria"},
+     "Dee": {"voice": "en-us-advisor-3", "style": "An older woman's voice. Bossy, fond, unhurried.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88, "f0_low": 110, "f0_char_low": 115, "_cast": "2026-12-18 Islands: Renee's mother, 66. 140 Hz median. Shares Hearth's Colleen voice"},
+     "Bev": {"voice": "Vindemiatrix", "style": "A woman's voice. Blunt, wry, unhurried.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88, "f0_char_low": 140, "_cast": "2026-12-18 Islands: Greeley ICU night charge, was tagged woman. Denise's old voice; warm dropped (it lifts)"},
+     "Connie": {"voice": "en-us-storyteller-11", "style": "A woman's voice. Calm, terse, unhurried.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88, "_cast": "2026-12-18 Islands: Rawlins night nurse. 176 Hz median, 0.9 st from Maria: watch that pair. Next move if it blurs: en-us-kira, Winona to en-us-tutor-13"},
+     "Curt": {"voice": "en-us-techagent-3", "style": "A man's voice with a light rural Western drawl. Tired, easy, helpful.", "run": true, "gender": "m", "sim_min": 0.92, "tone_sim_min": 0.88, "_cast": "2026-12-18 Islands: MedaLink support engineer, 54. 116 Hz median. Shares Hearth's Tiago voice. If the drawl overplays, drop the first clause"},
+     "Winona": {"voice": "en-us-kira", "style": "A woman's voice. Level, composed, exact.", "run": true, "gender": "f", "_cast": "2026-12-18 Islands: Snowy Range CEO, few lines, no sim floors"},
+     "Broker": {"voice": "Enceladus", "style": "A man's voice. Pleasant, precise, unhurried.", "run": true, "gender": "m", "_cast": "2026-12-18 Islands: chat props only, no sim floors"},
+     "Brooke": {"voice": "en-us-fola", "style": "A young woman's voice. Plain, steady, sure of herself.", "run": true, "gender": "f", "_cast": "2026-12-19 Islands: Greeley 4 West nurse, 23, was the walk-on woman voice (en-us-tutor-18, 182 Hz, 0.3 st from Maria). en-us-fola reads younger, about 219 Hz (PMP's Ilse, 6 lines, so a hint): about 3 st over Maria (185), 3.8 over Connie (176), 4.5 over Renee (168), 1.7 over Yesenia and Aisha (198). Near Winona's kira (216) but they never share a scene. Unused elsewhere in this book. Takes effect when ch5 and ch11 tag her Brooke"}
   },
   "asep": {
    "Rosa": {"voice": "en-us-advisor-1", "style": "A woman's voice. Level, low, plain, unhurried.", "run": true, "gender": "f", "f0_low": 115, "f0_char_low": 125, "sim_min": 0.92, "tone_sim_min": 0.88, "_cast": "2026-12-14 Rosa Navarro, Eli's mother, early sixties, ch10 family call only. Target 135 to 150 Hz, about 3 st under Nadia. Alternates en-us-storyteller-6, en-us-tutor-14"},

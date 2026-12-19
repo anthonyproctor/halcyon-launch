@@ -699,7 +699,7 @@ C.mock.push({ part:`M1: Practice exam 1`, questions:[
   a:1, why:`Disclosure and recusal under the conflict of interest policy protect the integrity of the decision while letting the bid compete on its merits. Disqualifying the firm outright penalizes a bidder for a conflict the process can manage, and disclosure alone doesn't help if the board member still votes. A review after the award comes too late to keep the conflict out of the decision.`,
   task:`L10`, domain:`Leadership`, level:`AN`, scored:true },
 
-{ q:`Cascade spends 2.6 percent of revenue on IT against a peer median of 3.1 percent, and the peers count costs the same way. Which conclusion does this benchmark support on its own?`,
+{ q:`Cascade spends 2.4 percent of revenue on IT against a peer median of 3.0 percent, and the peers count costs the same way. Which conclusion does this benchmark support on its own?`,
   opts:[`Cascade's IT is more efficient than its peers`,
         `Cascade's IT budget is too small for its needs`,
         `Cascade's clinicians like IT less than peers do`,

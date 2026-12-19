@@ -162,9 +162,11 @@ test("a course with no recaps file shows none of it", async ({ page }) => {
   await expect(page.locator("#page .chhead")).toBeVisible();
   await expect(page.locator("#recapcard, #rcatch, #rback, #wtab-story, #wtab-where, .rnote")).toHaveCount(0);
   await page.locator("#fnext").click();
-  await expect(page.locator("#page .kicker").first()).toContainText("lesson");
+  const kick = page.locator("#page .kicker").first();
+  await expect(kick).not.toHaveText("");
+  const where = await kick.textContent();
   await open(page, "/#cphims/full/2");
-  await expect(page.locator("#page .kicker").first()).toContainText("lesson");
+  await expect(page.locator("#page .kicker").first()).toHaveText(where);
   await expect(page.locator("#recapcard, #rcatch, #rback, #wtab-story, #wtab-where, .rnote, #wpanel")).toHaveCount(0);
   await expect(page.locator("#wherecard")).toBeHidden();
 });

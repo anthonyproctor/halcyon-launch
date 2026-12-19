@@ -232,7 +232,7 @@ const homeRead = async p => {
   return { h2: (await p.locator("#page h2").allTextContents()).join("|"), tiles: (await p.locator("#page .ctile").allTextContents()).join("|"), hero: await p.locator("#resume").textContent(), next: await p.locator("#page .nextstep").allTextContents() };
 };
 
-for (const [id, title, ch1] of [["pmp", "The Halcyon Launch", "Twenty Six Months"], ["cphims", "One Chart", "The Corner Office"]]) {
+for (const [id, title, ch1] of [["pmp", "The Halcyon Launch", "Twenty Six Months"], ["cphims", "One Chart", "Island"]]) {
   test(`a brand new reader's deep link to #${id}/home: the home draws before the book is in, and Start opens chapter 1`, async ({ page }) => {
     const errs = noErrors(page);
     const release = await holdBook(page, id, 1);
