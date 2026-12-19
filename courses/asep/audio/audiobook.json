@@ -53,31 +53,31 @@
   "6": {
    "story": {
     "src": "audio/story/full-ch06.mp3",
-    "min": 31.7
+    "min": 47.6
    },
    "study": {
     "src": "audio/full-ch06.mp3",
-    "min": 57.2
+    "min": 91.2
    }
   },
   "7": {
    "story": {
     "src": "audio/story/full-ch07.mp3",
-    "min": 31.1
+    "min": 56.6
    },
    "study": {
     "src": "audio/full-ch07.mp3",
-    "min": 55.5
+    "min": 97.0
    }
   },
   "8": {
    "story": {
     "src": "audio/story/full-ch08.mp3",
-    "min": 30.3
+    "min": 50.0
    },
    "study": {
     "src": "audio/full-ch08.mp3",
-    "min": 52.8
+    "min": 93.5
    }
   },
   "9": {
