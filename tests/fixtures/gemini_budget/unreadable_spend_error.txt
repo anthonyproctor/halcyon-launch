@@ -1,0 +1,17 @@
+Skip to main content
+menu_open
+Dashboard
+PROJECT
+key
+API Keys
+folder
+Projects
+USAGE & BILLING
+bar_chart
+Usage
+paid
+Spend
+receipt_long
+Billing
+Gemini API Spend
+Something went wrong. Try again later.

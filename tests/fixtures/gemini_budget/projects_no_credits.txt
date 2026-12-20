@@ -1,0 +1,33 @@
+Skip to main content
+menu_open
+Dashboard
+PROJECT
+key
+API Keys
+folder
+Projects
+USAGE & BILLING
+bar_chart
+Usage
+paid
+Spend
+receipt_long
+Billing
+Projects
+Project	Keys	
+Created
+	Monthly Spend	Billing Tier	Status	
+
+Default project
+example-project-0000
+	
+1 key
+	Jan 1, 2026	$40.00	Example billing account
+Tier 1 · Prepay
+	
+Buy credits
+No credits
+	
+content_copy
+paid
+bar_chart

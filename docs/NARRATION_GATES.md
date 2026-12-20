@@ -4,6 +4,10 @@ Six checks for the Gemini narration: five added 2026-11-07, and script_gate adde
 
 All six are read only. They never render, never call Gemini, never spend money and never write audio. They read what the renderer already left on disk: the page mp3s, `timings.json`, the cached takes and the page specs from `tools/pages.mjs`. Every one exits 0. They report; they don't block.
 
+## Spending guard (before render)
+
+Before any Gemini render, `tools/gemini_budget.py check <course> <chapters>` reads both AI Studio money meters (prepaid credits, net; monthly spend cap, gross) and stops the render unless each has room for the job. Unlike the gates below it blocks: exit 3 when a meter is short, exit 4 when one can't be read. The narrate scripts run it for you. See docs/BUDGET.md.
+
 ## Required before audio ships
 
 Run these on every chapter that was rendered or re-rendered, and have the voice director triage the reports. Save a copy of `~/.cache/halcyon-gemini-tts/takes.json` before each render; it is what `--changed-since` reads, and the takes it lists as changed include the ones the renderer's own pace rounds re-rolled.

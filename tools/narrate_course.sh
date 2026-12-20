@@ -4,6 +4,9 @@
 # TTS=gemini renders only the pages that changed since their last render (records in ~/.cache/halcyon-gemini-tts/pages/); FULL=1 renders every page
 cd "$(dirname "$0")/.."
 C=$1; n=$2; nn=$(printf %02d $n); T=/tmp/claude-501/$C; mkdir -p $T
+# Spending guard (docs/BUDGET.md): no Gemini render starts until both AI Studio meters (prepaid credits, monthly spend cap) are read live
+# and have room for this job. A meter that is short or can't be read stops here. GEMINI_BUDGET_SKIP=1 = emergency override, loud.
+[[ ${TTS:-kokoro} == gemini ]] && { python3 tools/gemini_budget.py check $C $n || { echo "STOPPED before any Gemini call: the budget check for $C ch$n failed (see above). Fix what it names (top up, raise the cap, or make the meters readable), then re-run." >&2; exit 3 } }
 mkdir -p courses/$C/audio/story # a new course has no story edition folder yet (the Hearth ch1 render failed on it, 2026-10-17)
 node tools/pages.mjs full $n $T/p$n.json --course $C >/dev/null && node tools/pages.mjs full $n $T/p${n}s.json --course $C --story >/dev/null || exit 1
 # TTS=gemini uses tools/render_pages_gemini.py (Gemini, casting in tools/gemini_voices.json, its log in $T/tts.log); TTS=kokoro or unset = Kokoro

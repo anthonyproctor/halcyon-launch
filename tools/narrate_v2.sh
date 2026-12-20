@@ -8,6 +8,9 @@
 # usage: tools/narrate_v2.sh <first> [last]      state: /tmp/claude-501/revoice/pmp-v2.done (FORCE=1 redoes listed chapters)
 cd "$(dirname "$0")/.."
 A=$1; B=${2:-$1}; [[ -z $A ]] && { echo "usage: tools/narrate_v2.sh <first> [last]"; exit 1 }
+# Spending guard (docs/BUDGET.md): no Gemini render starts until both AI Studio meters (prepaid credits, monthly spend cap) are read live
+# and have room for this job. A meter that is short or can't be read stops here. GEMINI_BUDGET_SKIP=1 = emergency override, loud.
+python3 tools/gemini_budget.py check pmp $A-$B || { echo "STOPPED before any Gemini call: the budget check for pmp v2 ch$A-$B failed (see above). Fix what it names (top up, raise the cap, or make the meters readable), then re-run." >&2; exit 3 }
 S=/tmp/claude-501/revoice; mkdir -p $S; touch $S/pmp-v2.done; T=/tmp/claude-501/pmp-v2; mkdir -p $T audio/v2/story
 P=$PWD/.ttsvenv/bin/python; export GEMINI_COURSE=pmp
 # fill the cache for one spec; true only when this run's own usage line says nothing was left to synthesize

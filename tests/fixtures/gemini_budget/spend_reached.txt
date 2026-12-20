@@ -1,0 +1,36 @@
+Skip to main content
+menu_open
+Dashboard
+PROJECT
+key
+API Keys
+folder
+Projects
+USAGE & BILLING
+bar_chart
+Usage
+paid
+Spend
+receipt_long
+Billing
+Gemini API Spend
+Tier 1
+Project
+Default project
+Monthly spend capExperimental
+Edit spend cap
+$100.00
+/
+$100.00
+You’ve reached the spend cap amount.
+Overages may occur during ~10 minute latency. Resets on the first day of each month (PST). Learn more
+28 Days
+Your Total Cost
+Cost
+$1,234.56
+-
+Savings
+$600.00
+=
+Total cost
+$634.56
