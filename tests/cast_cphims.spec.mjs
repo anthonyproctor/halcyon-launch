@@ -7,7 +7,7 @@ const open = async (page, hash) => { await page.goto("/" + hash); await page.rel
 test("cast grid: 26 cards, later characters wait for their chapter", async ({ page }) => {
   await open(page, "#cphims/cast");
   await expect(page.locator("#page h1")).toHaveText("World"); // the cast page is World's People tab; CPHIMS's guide is terms only, so its other tab is Glossary
-  await expect(page.locator("#page [role=tab]")).toHaveText(["People", "Glossary"]);
+  await expect(page.locator("#page [role=tab]")).toHaveText(["People", "Glossary", "Map"]); // and Map: CPHIMS has a network map (network_map.spec.mjs)
   const cards = page.locator("#page .castcard");
   await expect(cards).toHaveCount(26);
   await expect(page.locator('#page .castcard[data-c="maria"]')).toBeEnabled();

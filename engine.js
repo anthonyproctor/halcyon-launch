@@ -126,6 +126,7 @@ function bookFiles(c){if(c._files)return c._files;const core=[],ch=[],later=[],i
     (P.files||[]).forEach(f=>{const p="full/v2/"+f;if(/^ch\d+\.js$/.test(f))ch.push(p);else if(f==="cast.js")core.push(p);else if(f==="recaps.js")recaps=p;else later.push(p)});later.push("courses/pmp/guide.js","courses/pmp/review.js")}
   else (c.scripts||[]).forEach(x=>{const p=c.root+x;if(/(^|\/)full\/ch\d+\.js$/.test(x))ch.push(p);else if(/(^|\/)(meta|cast)\.js$/.test(x))core.push(p);else later.push(p)});
   if(c.guide&&c.id!=="pmp")later.push(c.root+c.guide); // a book's field guide or Glossary (courses.js guide: "guide.js"), with the rest of the book like PMP's
+  if(c.map&&c.id!=="pmp")later.push(c.root+c.map); // a book's network map (courses.js map: "map.js", World > Map), the same way
   if(c.labs)core.push(c.root+c.labs);
   ch.sort((a,b)=>chOf(a)-chOf(b));return c._files={core,ch,later,recaps,intros}}
 function chNums(c){return bookFiles(c||COURSE).ch.map(chOf)}
@@ -514,7 +515,7 @@ function fullRender(){PART_PAGE=false;
     h+=`<div class="kicker">Chapter ${CH.num} · Labs · optional</div><h1>Hands-on labs</h1><p class="labsintro">Practice with real tools and real data. It's optional: nothing here locks the story or counts toward your score. Get it right, or miss three times, and you'll see the worked answer.</p>${labsOf(CH).map(l=>`<section class="lab" id="lab-${esc(l.id)}"></section>`).join("")}<div class="bar"><button class="btn" id="fnext" type="button">Continue</button></div>`;
   }else if(cur.k==="quiz"){
     const q=CH.quiz,ans=S.quiz,cseen=new Set();
-    h+=`<div class="kicker">Chapter ${CH.num} · Exam-style quiz</div><h2>${q.length} questions</h2><p class="prog">Answer them all, then check. Written like the real exam.</p><form id="quizform" novalidate>${q.map((x,qi)=>{const ord=order("q"+CH.num+"_"+qi,x.opts.length);return `${passageBefore(CH.passages,x,q[qi-1])}${caseBefore(CH.cases,x,cseen)}${figHTML(x.fig)}<fieldset class="qitem"><legend><span class="qn">${qi+1}.</span> ${x.q}</legend>${ord.map((oi,pos)=>{const chosen=ans&&ans.v[qi]===oi;const right=ans&&oi===x.a;return `<label class="qopt ${ans?(right?"qright":chosen?"qwrong":""):""}"><input type="radio" name="q${qi}" value="${oi}" ${ans?"disabled":""} ${chosen?"checked":""}><span class="k">${"ABCDE"[pos]}</span> ${optHTML(x.opts[oi])}</label>`}).join("")}${ans?`<p class="qwhy"><b>${ans.v[qi]===x.a?"Correct.":"Not quite."}</b> ${x.why} <span class="tag">${x.task} ${TASKNAMES[x.task]||""}</span></p>`:""}</fieldset>`}).join("")}${ans?"":`<div class="qbar" id="qbar"><span class="qbcount" id="qbcount"></span><button type="button" class="btn small" id="qbgo"></button></div><div id="qerr"></div><button class="btn" type="submit">Check my answers</button>`}</form>${ans?`<div class="callout" id="qscore" tabindex="-1"><b>Quiz score: ${ans.right} of ${q.length}</b> (${Math.round(ans.right/q.length*100)} percent).</div><div class="bar"><button class="btn" id="fnext" type="button">Finish the chapter</button><button class="btn ghost" id="qretry" type="button">Retake the quiz</button></div>`:""}`;
+    h+=`<div class="kicker">Chapter ${CH.num} · Exam-style quiz</div><h2>${q.length} questions</h2><p class="prog">Answer them all, then check. Written like the real exam.</p><form id="quizform" novalidate>${q.map((x,qi)=>{const ord=order("q"+CH.num+"_"+qi,x.opts.length);return `${passageBefore(CH.passages,x,q[qi-1])}${caseBefore(CH.cases,x,cseen)}${figHTML(x.fig)}<fieldset class="qitem"><legend><span class="qn">${qi+1}.</span> ${x.q}</legend>${ord.map((oi,pos)=>{const chosen=ans&&ans.v[qi]===oi;const right=ans&&oi===x.a;return `<label class="qopt ${ans?(right?"qright":chosen?"qwrong":""):""}"><input type="radio" name="q${qi}" value="${oi}" ${ans?"disabled":""} ${chosen?"checked":""}><span class="k">${"ABCDE"[pos]}</span> ${optHTML(x.opts[oi])}</label>`}).join("")}${ans?`<p class="qwhy"><b>${ans.v[qi]===x.a?"Correct.":"Not quite."}</b> ${x.why} <span class="tag">${x.task} ${TASKNAMES[x.task]||""}</span></p>`:""}</fieldset>`}).join("")}${ans?"":`<div class="qbar" id="qbar"><span class="qbcount" id="qbcount"></span><button type="button" class="btn small" id="qbgo"></button></div><div id="qerr"></div><button class="btn" type="submit">Check my answers</button>`}</form>${ans?`<div class="callout" id="qscore" tabindex="-1"><b>Quiz score: ${ans.right} of ${q.length}</b> (${Math.round(ans.right/q.length*100)} percent).</div><div class="bar"><button class="btn" id="fnext" type="button">Finish the chapter</button><button class="btn ghost" id="qretry" type="button">Retake the quiz</button></div>${mapLinkHTML()}`:""}`;
   }else if(!whole(COURSE)){PART_PAGE=true;if(!COURSE._wholeBad)bookWhole(COURSE);
     h+=`<div class="kicker">${esc(CH.part)} · Chapter ${CH.num} · Debrief</div><h1>${CH.title}</h1><p class="mockwait" role="status" data-bookwait>${COURSE._wholeBad?"":`<span class="spin" aria-hidden="true"></span>`}${bookWaitLine()}</p>`;
   }else{
@@ -524,7 +525,7 @@ function fullRender(){PART_PAGE=false;
     h+=sceneArt(`f${CH.num}-end`)+`<div class="kicker">${esc(CH.part)} · Chapter ${CH.num} · Debrief</div><h1>${CH.title}</h1>${paras(CH.closing(S,allStates(),globalFlags()))}
      <div class="end-grid"><div class="card"><h3>Decisions</h3><div class="big">${S.score}/${n*3}</div></div><div class="card"><h3>Quiz</h3><div class="big">${S.quiz?S.quiz.right+"/"+CH.quiz.length:"·"}</div></div>${dr?`<div class="card"><h3>Drills</h3><div class="big">${drOk}/${dr}</div></div>`:""}${METERS_OF().map(([k,l])=>`<div class="card"><h3>${l}</h3><div class="big">${S.m[k]}</div></div>`).join("")}</div>
      <div class="story"><p>${weak[1]<1?`Weakest area this chapter: <b>${weak[0]}</b> at ${Math.round(weak[1]*100)} percent, counting decisions and quiz together.`:"Every area this chapter came in at 100 percent, counting decisions and quiz together."}</p></div>
-     ${episodeCard(CH)}<div class="bar">${STORY()&&S.pos<steps(CH).length-1?`<button class="btn ghost" id="fnext" type="button">${MENTOR()}'s notes (optional)</button>`:""}${nxt?`<button class="btn" id="nextch" type="button">Chapter ${nxt.num}: ${nxt.title}</button>`:`${COURSE.final?`<button class="btn" id="tofinal" type="button">Take the final assessment</button>`:""}${hasMock()?`<button class="btn${COURSE.final?" ghost":""}" id="tomock" type="button">Take the practice exam</button>`:""}`}<button class="btn ghost" id="replay" type="button">Replay chapter ${CH.num}</button></div>`;
+     ${episodeCard(CH)}<div class="bar">${STORY()&&S.pos<steps(CH).length-1?`<button class="btn ghost" id="fnext" type="button">${MENTOR()}'s notes (optional)</button>`:""}${nxt?`<button class="btn" id="nextch" type="button">Chapter ${nxt.num}: ${nxt.title}</button>`:`${COURSE.final?`<button class="btn" id="tofinal" type="button">Take the final assessment</button>`:""}${hasMock()?`<button class="btn${COURSE.final?" ghost":""}" id="tomock" type="button">Take the practice exam</button>`:""}`}<button class="btn ghost" id="replay" type="button">Replay chapter ${CH.num}</button></div>${mapLinkHTML()}`;
   }
   $("page").innerHTML=h;wireVideos();if(cur.k==="labs")labsMount();recapWire();bmWireChapter();
   {const cb=$("chsheetbtn");if(cb)cb.onclick=()=>whereOpen(cb,recapCh()?"where":"contents")}
@@ -542,6 +543,7 @@ function fullRender(){PART_PAGE=false;
       f.addEventListener("change",e=>{const it=e.target.closest&&e.target.closest(".qitem.qblank");if(!it)return;it.classList.remove("qblank");const n=it.querySelector(".qblanknote");if(n)n.remove();if(!f.querySelector(".qitem.qblank"))$("qerr").innerHTML=""})}
     const r=$("qretry");if(r)r.onclick=()=>{S.quiz.v.forEach((x,qi)=>{const d=q[qi].domain;S.dom[d][1]-=3;if(x===q[qi].a)S.dom[d][0]-=3});S.quiz=null;save();render();turnTo()}}
   const nc=$("nextch");if(nc){const nxt=chapters().find(c=>c.num===CH.num+1);nc.onclick=()=>openChapter("full",nxt.num)}
+  const tmap=$("tomap");if(tmap)tmap.onclick=()=>{save();openMap()};
   const tm=$("tomock");if(tm)tm.onclick=()=>openMock();const tf=$("tofinal");if(tf)tf.onclick=()=>openFinal();
   const rp=$("replay");if(rp)rp.onclick=()=>{if(confirm(`Replay chapter ${CH.num} from the start? This clears its decisions, drills, and quiz. Labs you finished stay finished.`)){const lb=S.labs,da=S.doneAt,rd=(S.rd||0)+1;S=freshFull();if(lb)S.labs=lb;if(da)S.doneAt=da;S.rd=rd;save();render();top()}}; // a replay keeps the completion date (the certificate reads it) and counts as a redo (rd)
 }
@@ -2145,12 +2147,13 @@ function avatar(c,size){const ini=c.name.split(" ").map(w=>w[0]).slice(0,2).join
 /* World page (nav button #worldlink): the People tab is the cast page (#<course>/cast) and Places and things is the field guide
    (#<course>/guide, #<course>/guide/<id>); a guide of terms only is named Glossary (fgName). The tab bar shows only when the book has a field guide (fgList()); otherwise World is just People.
    Each tab is its own route, so chapter links, the sheet's full page button and old #<course>/cast links land on the right tab. */
-function worldHead(tab){const k=`<div class="kicker">${esc(COURSE.full_title||COURSE.title)}</div><h1>World</h1>`;if(!fgList().length)return k;
+function worldHead(tab){const k=`<div class="kicker">${esc(COURSE.full_title||COURSE.title)}</div><h1>World</h1>`;if(!worldTabs())return k;
   const t=(id,label)=>`<button class="wtab" type="button" role="tab" id="wtab-${id}" data-wtab="${id}" aria-selected="${tab===id}" aria-controls="wpanel" tabindex="${tab===id?0:-1}">${label}</button>`;
-  return k+`<div class="wtabs" role="tablist" aria-label="World">${t("people","People")}${t("places",fgName())}</div>`}
-function worldPanel(tab,html){return fgList().length?`<div id="wpanel" role="tabpanel" aria-labelledby="wtab-${tab}">${html}</div>`:html}
+  return k+`<div class="wtabs" role="tablist" aria-label="World">${t("people","People")}${fgList().length?t("places",fgName()):""}${COURSE.map?t("map","Map"):""}</div>`}
+function worldTabs(){return fgList().length>0||!!(COURSE&&COURSE.map)} // World has tabs when the book has a field guide or a network map
+function worldPanel(tab,html){return worldTabs()?`<div id="wpanel" role="tabpanel" aria-labelledby="wtab-${tab}">${html}</div>`:html}
 function worldWire(){const tabs=[...$("page").querySelectorAll("[data-wtab]")];if(!tabs.length)return;
-  const go=(id,focus)=>{if(id==="people")renderCast();else renderFieldGuide();if(focus){const b=$("wtab-"+id);if(b)b.focus()}};
+  const go=async(id,focus)=>{if(id==="people")renderCast();else if(id==="map")await openMap();else renderFieldGuide();if(focus){const b=$("wtab-"+id);if(b)b.focus()}};
   tabs.forEach((b,i)=>{b.onclick=()=>{if(b.getAttribute("aria-selected")!=="true")go(b.dataset.wtab,true)};
     b.onkeydown=ev=>{const j=ev.key==="ArrowRight"?(i+1)%tabs.length:ev.key==="ArrowLeft"?(i-1+tabs.length)%tabs.length:ev.key==="Home"?0:ev.key==="End"?tabs.length-1:-1;if(j<0)return;ev.preventDefault();go(tabs[j].dataset.wtab,true)}})}
 function renderCast(id){setTimeout(ambSync,0);setTimeout(navSync,0);
@@ -2169,6 +2172,126 @@ function renderCast(id){setTimeout(ambSync,0);setTimeout(navSync,0);
   $("castback").onclick=()=>{if(window.__castAudio)window.__castAudio.pause();renderCast();top()};$("page").querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{renderCast(b.dataset.c);top()});
 }
 
+
+/* ===== network map (2026-12-20; the CPHIMS "Islands" map, concept 1 of the gamify pitch, Anthony's pick) =====
+   World > Map (#<course>/map) for a book whose courses.js entry has map:"map.js": courses/<id>/map.js sets window.HALCYON_MAP[id] (its header
+   has the shape) and loads with the rest of the book (bookFiles). Read only: every number comes from what the app already keeps, and the map
+   stores nothing of its own.
+   - Nodes are places, all named by chapter 1. An island (kind "island") is joined once a lit link touches it.
+   - A link is dark ("Opens in chapter N", no name) until its chapter is reached (mapReach: as far as the reader has opened, at least 1),
+     named but unlit until that chapter is finished (courseFacts, the same test the badges use), then lit. Lit, its color is its exam domain's
+     accuracy, the same number the Progress page shows per domain (courseFacts tasks, from mastery(): decisions, chapter quizzes, practice
+     exams and practice sets): 80 and up good, 60 to 79 the accent, under 60 frayed and red.
+   - A link or a domain chip opens a panel: the domain's accuracy, and the chapter quiz questions missed in that domain, each chapter with a
+     button to its quiz (bmJump, as a bookmark would).
+   - The gold route: Maria's place (map.here) for each chapter with a decision made, in order, and a marker per chapter there, filled when
+     every decision made was the best one. "You are here": the place of the chapter open last (lastplace), else the furthest reached.
+   - Fading (phase 2, from the sky concept): the study log (base+905) notes, per day, which chapters' quizzes (q) and decisions (s) were
+     worked, and practice exams (m) touch every domain. A lit link whose domain hasn't been worked in 7 days dims, and more after 14. Days
+     before the log existed say nothing, so with no log entry for a domain nothing fades. */
+const MAPLINE="The hospitals cut off, and the links you've rebuilt";
+const MAP={sel:null};
+function mapData(c){c=c||COURSE;const M=window.HALCYON_MAP;return c&&c.map&&M&&M[c.id]&&Array.isArray(M[c.id].nodes)?M[c.id]:null}
+function mapLinkHTML(){return COURSE&&COURSE.map?`<p class="maplink"><button class="linkbtn" type="button" id="tomap">See it on the network map</button></p>`:""}
+async function openMap(tok){const c=COURSE;if(tok==null)tok=navNext();if(TRACK==="full"||TRACK==="ref")save();
+  if(!whole(c)){bookWait(c);if(!(await bookWhole(c))){if(tok===NAV)bookFail(c,()=>openMap());return}if(tok!==NAV||COURSE!==c)return}
+  clearInterval(mockTimer);MAP.sel=null;renderMap();top()}
+function mapState(n){return store.get("c"+keyOf("full",n),null)}
+function mapReach(){let r=Math.max(1,storyReach());TRACKS.full.list().forEach(c=>{if(mapState(c.num))r=Math.max(r,c.num)});return r}
+function mapHere(reach){const lp=store.get("lastplace."+COURSE.id,null);return lp&&lp.t==="full"&&lp.n<=reach?lp.n:reach}
+function mapDoms(F){const out={};DOMS.forEach(d=>out[d]={got:0,max:0,n:0,pct:null});Object.values(F.tasks||{}).forEach(x=>{const o=out[x.d];if(!o)return;o.got+=x.got;o.max+=x.max;o.n+=x.n});
+  DOMS.forEach(d=>{const o=out[d];if(o.max)o.pct=Math.round(o.got/o.max*100)});return out}
+const mapBand=p=>p==null?"none":p<60?"weak":p<80?"fair":"good";
+function mapMissed(d,reach){const out=[];TRACKS.full.list().forEach(c=>{if(c.num>reach)return;const st=mapState(c.num);if(!st||!st.quiz||!Array.isArray(st.quiz.v))return;
+  const qs=c.quiz.map((q,qi)=>[q,qi]).filter(([q,qi])=>q.domain===d&&st.quiz.v[qi]>=0&&st.quiz.v[qi]!==q.a);if(qs.length)out.push({n:c.num,title:c.title,qs})});return out}
+/* the newest study log day each domain was worked: "YYYY-MM-DD", or nothing */
+function mapLast(){const by={};TRACKS.full.list().forEach(c=>{by["q"+c.num]=[...new Set(c.quiz.map(q=>q.domain))];by["s"+c.num]=[...new Set(c.scenes.map(x=>x.domain||taskDomain(x.task)))]});by.m=DOMS.slice();
+  const last={};Object.entries(logGet().days||{}).forEach(([day,D])=>((D&&D.a)||[]).forEach(code=>(by[code]||[]).forEach(d=>{if(!last[d]||day>last[d])last[d]=day})));return last}
+function mapAge(day){const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(day||""),t=/^(\d{4})-(\d\d)-(\d\d)$/.exec(dayKey(Date.now()));if(!m||!t)return null;return Math.round((Date.UTC(+t[1],+t[2]-1,+t[3])-Date.UTC(+m[1],+m[2]-1,+m[3]))/864e5)}
+const mapFade=age=>age==null?0:age>=14?2:age>=7?1:0;
+/* a link's curve: a quadratic from a to b, bent off the straight line by bend units */
+function mapCurve(A,B,bend){const mx=(A.x+B.x)/2,my=(A.y+B.y)/2,dx=B.x-A.x,dy=B.y-A.y,L=Math.hypot(dx,dy)||1,cx=mx-dy/L*(bend||0),cy=my+dx/L*(bend||0);
+  return {d:`M${A.x} ${A.y}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${B.x} ${B.y}`,at:t=>({x:(1-t)*(1-t)*A.x+2*(1-t)*t*cx+t*t*B.x,y:(1-t)*(1-t)*A.y+2*(1-t)*t*cy+t*t*B.y})}}
+/* frayed: the same curve as a zigzag, its points pushed off the line by turns */
+function mapFray(cv){const P=[];const n=28;for(let i=0;i<=n;i++){const t=i/n,p=cv.at(t),q=cv.at(Math.min(1,t+0.01)),r=cv.at(Math.max(0,t-0.01)),dx=q.x-r.x,dy=q.y-r.y,L=Math.hypot(dx,dy)||1,o=i===0||i===n?0:(i%2?3.2:-3.2);
+  P.push(`${(p.x-dy/L*o).toFixed(1)} ${(p.y+dx/L*o).toFixed(1)}`)}return "M"+P.join("L")}
+/* everything the page draws, worked out once */
+function mapModel(){const M=mapData(),F=courseFacts(),reach=mapReach(),hereN=mapHere(reach),doms=mapDoms(F),last=mapLast(),N={};M.nodes.forEach(x=>N[x.id]=x);
+  const ch=n=>F.chapters.find(x=>x.n===n);
+  const links=M.links.map(l=>{const c=ch(l.ch),state=l.ch>reach?"dark":c&&c.done?"lit":"open",D=doms[l.domain]||{pct:null},age=mapAge(last[l.domain]);
+    return {...l,A:N[l.a],B:N[l.b],state,pct:D.pct,band:state==="lit"?mapBand(D.pct):null,age,fade:state==="lit"?mapFade(age):0}});
+  const joined=new Set();links.filter(l=>l.state==="lit").forEach(l=>{joined.add(l.a);joined.add(l.b)});
+  const route=F.chapters.filter(c=>c.n<=reach&&Object.keys(c.picks||{}).length&&M.here[c.n]).sort((a,b)=>a.n-b.n).map(c=>{const made=Object.entries(c.picks).filter(([,p])=>p!=null);
+    return {n:c.n,title:c.title,node:M.here[c.n],made:made.length,best:made.filter(([i,p])=>c.best[+i]===p).length,of:c.ids.length,calls:made.map(([i,p])=>({i:+i,best:c.best[+i]===p}))}});
+  const first={};DOMS.forEach(d=>{const ls=M.links.filter(l=>l.domain===d).map(l=>l.ch);first[d]=ls.length?Math.min(...ls):null});
+  return {M,F,reach,hereN,here:M.here[hereN]?N[M.here[hereN]]:null,doms,last,N,links,joined,route,first}}
+function mapLinkLabel(l){const ends=`${l.A.name} to ${l.B.name}`;
+  if(l.state==="dark")return `${ends}. Dark. Opens in chapter ${l.ch}.`;
+  if(l.state==="open")return `${l.name}, ${ends}. ${l.domain}. Heals when you finish chapter ${l.ch}.`;
+  return `${l.name}, ${ends}. ${l.domain}, ${l.pct==null?"no answers yet":l.pct+" percent"}${l.band==="weak"?", frayed":""}${l.fade?`, fading: last worked ${l.age} days ago`:""}.`}
+function mapSVG(m){const [W,H]=m.M.view,M=m.M;let s="";
+  s+=(M.regions||[]).map(r=>`<text class="mreg" font-size="12" x="${r.x}" y="${r.y}">${esc(r.name)}</text>`).join("");
+  if(M.border)s+=`<path class="mborder" d="${M.border}"/>`;
+  // the gold route, under the links
+  const pts=[];m.route.forEach(r=>{const p=m.N[r.node];if(p&&(!pts.length||pts[pts.length-1]!==p))pts.push(p)});
+  const segs=new Set();s+=pts.slice(1).map((p,i)=>{const a=pts[i],k=[a.id,p.id].sort().join("|");if(segs.has(k))return "";segs.add(k);return `<path class="mroute" d="${mapCurve(a,p,16).d}" aria-hidden="true"/>`}).join(""); // each leg once, however often she travels it
+  s+=m.links.map(l=>{const cv=mapCurve(l.A,l.B,l.bend);const cls=`mlink s-${l.state}${l.band?" b-"+l.band:""}${l.fade?" fade"+l.fade:""}${MAP.sel&&MAP.sel.dom&&MAP.sel.dom!==l.domain?" mute":""}${MAP.sel&&MAP.sel.link===l.id?" sel":""}`;
+    const line=l.band==="weak"?`<path class="mline" d="${mapFray(cv)}"/>`:`<path class="mline" d="${cv.d}"/>`;
+    return `<g class="${cls}" data-link="${esc(l.id)}" data-dom="${esc(l.domain)}" tabindex="0" role="button" aria-label="${esc(mapLinkLabel(l))}"><path class="mhit" d="${cv.d}"/>${line}</g>`}).join("");
+  s+=M.nodes.map(x=>{const [dx,dy,an]=x.label||[0,24,"middle"],cut=x.kind==="island"&&!m.joined.has(x.id);
+    return `<g class="mnode k-${esc(x.kind)}${cut?" cut":""}${m.joined.has(x.id)?" joined":""}" aria-hidden="true">${cut?`<circle class="mcoast" cx="${x.x}" cy="${x.y}" r="15"/>`:""}<circle class="mdot" cx="${x.x}" cy="${x.y}" r="${x.kind==="clinic"?6:8.5}"/><text class="mname" font-size="14" x="${x.x+dx}" y="${x.y+dy}" text-anchor="${an}">${esc(x.name)}</text></g>`}).join("");
+  // a marker per chapter on the route, around its place
+  const at={};m.route.forEach(r=>{const p=m.N[r.node];if(!p)return;const k=at[r.node]=(at[r.node]||0)+1,a=(205+(k-1)*32)*Math.PI/180,x=p.x+Math.cos(a)*19,y=p.y+Math.sin(a)*19;
+    s+=`<path class="mmark${r.made&&r.best===r.made?" best":""}" d="M${x.toFixed(1)} ${(y-4.5).toFixed(1)}l4.5 4.5-4.5 4.5-4.5-4.5z" aria-hidden="true"/>`});
+  if(m.here){const h=m.here,busy=[];m.route.forEach(r=>{const p=m.N[r.node];if(p)busy.push(p)});
+    const near=[];for(let i=1;i<pts.length;i++){const cv=mapCurve(pts[i-1],pts[i],16);for(let t=0;t<=1;t+=0.1)near.push(cv.at(t))}
+    m.links.filter(l=>l.state!=="dark").forEach(l=>{const cv=mapCurve(l.A,l.B,l.bend);for(let t=0;t<=1;t+=0.1)near.push(cv.at(t))});
+    // node names as boxes (about 8 units a letter, 16 tall), so the label never lands on a place's name
+    const box=(x,y,w,an)=>{const x0=an==="end"?x-w:an==="middle"?x-w/2:x;return {x0,x1:x0+w,y0:y-13,y1:y+3}},hit=(a,b)=>a.x0<b.x1&&b.x0<a.x1&&a.y0<b.y1&&b.y0<a.y1;
+    const names=M.nodes.map(x=>{const [dx,dy,an]=x.label||[0,24,"middle"];return box(x.x+dx,x.y+dy,x.name.length*8,an)});
+    // four spots around the ring; score each by its clearance from the route and lit links, and drop any that sits on a name
+    const C=[[1,-1],[-1,-1],[1,1],[-1,1]].map(([sx,sy])=>{const tx=h.x+sx*18,ty=h.y+(sy<0?-18:32),an=sx>0?"start":"end",b=box(tx,ty,84,an),mx=(b.x0+b.x1)/2,my=ty-5;if(b.x0<4||b.x1>W-4||b.y0<4||b.y1>H-4)return null;
+      const d=near.length?Math.min(...near.map(p=>Math.hypot(Math.max(0,Math.abs(p.x-mx)-38),(p.y-my)*1.6))):99;return {tx,ty,an,d:d-(names.some(n=>hit(n,b))?1000:0)}}).filter(Boolean).sort((a,b)=>b.d-a.d);
+    const P=C[0]||{tx:h.x+18,ty:h.y-18,an:"start"},tx=P.tx,ty=P.ty,right=P.an==="start";
+    s+=`<g class="mhere" aria-hidden="true"><circle class="mring" cx="${h.x}" cy="${h.y}" r="14"/><text class="mhtext" font-size="13" x="${tx}" y="${ty}" text-anchor="${right?"start":"end"}">Maria · Ch ${m.hereN}</text></g>`}
+  return `<svg class="mapsvg" viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(M.title||"Network map")}. ${m.links.filter(l=>l.state==="lit").length} of ${m.links.length} links healed.">${s}</svg>`}
+function mapDomChips(m){return `<div class="mapdoms" role="group" aria-label="Exam domains">${DOMS.map(d=>{const D=m.doms[d],locked=mapLocked(m,d),b=locked?"none":mapBand(D.pct),on=!!(MAP.sel&&MAP.sel.dom===d),fd=mapFade(mapAge(m.last[d]));
+  const val=locked?`Opens in chapter ${m.first[d]}`:D.pct==null?"No answers yet":D.pct+"%"+(b==="weak"?" · frayed":"");
+  const note=locked?(D.pct!=null?`${D.pct}% so far from your calls`:""):fd&&D.pct!=null?`Fading, ${mapAge(m.last[d])} days`:"";
+  return `<button type="button" class="mapdom b-${b}${locked?" locked":""}" data-mdom="${esc(d)}" aria-pressed="${on}"><span class="mdname">${esc(d)}</span><span class="mdval">${val}</span>${note?`<span class="mdnote">${note}</span>`:""}</button>`}).join("")}</div>`}
+const mapLocked=(m,d)=>m.first[d]!=null&&m.first[d]>m.reach; // none of the domain's links reached yet: no band, no frayed
+function mapDomPanel(m,d){const D=m.doms[d],b=mapBand(D.pct),miss=mapMissed(d,m.reach),age=mapAge(m.last[d]);
+  if(mapLocked(m,d))return `<p>Its links open in chapter ${m.first[d]}.${D.pct!=null?` So far you're at ${D.pct} percent from ${D.n} answer${D.n===1?"":"s"} in your calls and quizzes. It colors the links once they open.`:""}</p>`;
+  const line=D.pct==null?"No answers in this domain yet.":`${D.pct} percent right, from ${D.n} answer${D.n===1?"":"s"} across decisions, quizzes and practice.`+(b==="weak"?" Under 60, so its links show frayed.":b==="fair"?" Close. 80 makes its links run clean.":"");
+  const fade=age==null?"":age>=7?` Last worked ${age} days ago, so its links are fading. A quiz retake or a practice set brings them back.`:` Last worked ${age===0?"today":age===1?"yesterday":age+" days ago"}.`;
+  return `<p>${line}${fade}</p>${b==="weak"&&miss.length?`<p class="mdsub">Questions you missed</p>${miss.map(g=>`<div class="mapmiss"><p class="prog">Chapter ${g.n}, ${esc(g.title)}</p><ol>${g.qs.map(([q])=>`<li>${q.q}</li>`).join("")}</ol><button type="button" class="btn small ghost" data-mquiz="${g.n}">Go to the chapter ${g.n} quiz</button></div>`).join("")}`:b==="weak"?`<p class="prog">No missed chapter quiz questions here. The misses are in decisions or practice. Practice sets on the Progress page cover them.</p>`:""}`}
+function mapDetail(m){const sel=MAP.sel;
+  if(sel&&sel.link){const l=m.links.find(x=>x.id===sel.link);if(!l)return "";
+    if(l.state==="dark")return `<h3 tabindex="-1" id="mdhead">Not reached yet</h3><p>${esc(l.A.name)} to ${esc(l.B.name)}. Opens in chapter ${l.ch}.</p>`;
+    return `<h3 tabindex="-1" id="mdhead">${esc(l.name)}</h3><p class="prog">${esc(l.A.name)} to ${esc(l.B.name)} · ${esc(l.domain)} · chapter ${l.ch}</p><p>${esc(l.note)}</p><p>${l.state==="open"?`Heals when you finish chapter ${l.ch}.`:"Healed."}</p><p class="mdsub">${esc(l.domain)}</p>${mapDomPanel(m,l.domain)}`}
+  if(sel&&sel.dom)return `<h3 tabindex="-1" id="mdhead">${esc(sel.dom)}</h3>${mapDomPanel(m,sel.dom)}<p class="prog">Its links: ${m.links.filter(l=>l.domain===sel.dom).map(l=>l.state==="dark"?`one opens in chapter ${l.ch}`:esc(l.name)+(l.state==="lit"?", healed":", not healed yet")).join("; ")}.</p>`;
+  const lit=m.links.filter(l=>l.state==="lit").length;
+  return `<h3 tabindex="-1" id="mdhead">${m.here?`Maria is in ${esc(m.here.name)}, chapter ${m.hereN}`:"The network"}</h3><p>${lit} of ${m.links.length} links healed. Finish a chapter to heal its link. Its color is how you're doing in that exam domain. Tap a link or a domain for more.</p>`}
+function mapList(m){return `<h2>The map in words</h2><ul class="maplist">${m.links.map(l=>`<li class="ms-${l.state}${l.band?" b-"+l.band:""}"><button type="button" class="linkbtn" data-mlink="${esc(l.id)}">${l.state==="dark"?`${esc(l.A.name)} to ${esc(l.B.name)}`:esc(l.name)}</button> <span class="prog">${l.state==="dark"?`Opens in chapter ${l.ch}`:`${esc(l.A.name)} to ${esc(l.B.name)}, ${esc(l.domain)}. `+(l.state==="open"?`Heals when you finish chapter ${l.ch}`:`Healed, ${l.pct==null?"no answers yet":l.pct+"%"}${l.band==="weak"?", frayed":""}${l.fade?`, fading (${l.age} days)`:""}`)}</span></li>`).join("")}</ul>
+  ${m.route.length?`<h2>Your route</h2><ol class="maproute">${m.route.map(r=>{const c=TRACKS.full.list().find(x=>x.num===r.n),N=m.N[r.node];
+    return `<li><details><summary>Chapter ${r.n}, ${esc(r.title)}, in ${esc(N?N.name:"")}: ${r.best} of ${r.made} best calls</summary><ul>${r.calls.map(x=>`<li>${esc(c&&c.scenes[x.i]?c.scenes[x.i].title:"Decision "+(x.i+1))}: <span class="pill ${x.best?"mbest":"mown"}">${x.best?"Best call":"Your call"}</span></li>`).join("")}</ul></details></li>`}).join("")}</ol>`:""}`}
+function renderMap(){setTimeout(ambSync,0);setTimeout(navSync,0);
+  TRACK="map";$("railgame").hidden=true;$("mockcard").hidden=true;
+  if(!mapData()){renderCast();return}
+  const m=mapModel();
+  $("page").innerHTML=worldHead("map")+worldPanel("map",`<div class="story"><p>Every hospital starts the book cut off. Finish a chapter and its link heals. Its color is how you're doing in that exam domain, and your calls leave a gold route.</p></div>
+    <div class="mapwrap"><div class="mapfig">${mapSVG(m)}
+      <ul class="mapkey" aria-label="Key"><li><svg class="mk" viewBox="0 0 28 12" aria-hidden="true"><path class="mk-lit" d="M2 6H26"/></svg>Healed</li><li><svg class="mk" viewBox="0 0 28 12" aria-hidden="true"><path class="mk-weak" d="M2 6L5 3L8 9L11 3L14 9L17 3L20 9L23 3L26 6"/></svg>Frayed, under 60%</li><li><svg class="mk" viewBox="0 0 28 12" aria-hidden="true"><path class="mk-dark" d="M2 6H26"/></svg>Not reached</li><li><svg class="mk" viewBox="0 0 28 12" aria-hidden="true"><path class="mk-route" d="M2 6H26"/><path class="mk-mark" d="M14 1.5l4.5 4.5-4.5 4.5-4.5-4.5z"/></svg>Your route and calls</li><li><svg class="mk" viewBox="0 0 28 12" aria-hidden="true"><circle class="mk-here" cx="14" cy="6" r="4.5"/></svg>Maria, you are here</li></ul></div>
+      <div class="mapside">${mapDomChips(m)}<section class="card mapdetail" id="mapdetail" aria-live="polite">${mapDetail(m)}</section></div></div>
+    ${mapList(m)}`);
+  worldWire();
+  const pg=$("page"),pick=(sel,focus)=>{MAP.sel=sel;renderMap();const h=$("mdhead");if(focus&&h)h.focus({preventScroll:false})};
+  pg.querySelectorAll("g.mlink").forEach(g=>{const go=()=>pick(MAP.sel&&MAP.sel.link===g.dataset.link?null:{link:g.dataset.link});g.onclick=go;
+    g.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();const id=g.dataset.link;go();const again=$("page").querySelector(`g.mlink[data-link="${id}"]`);if(again)again.focus()}}});
+  pg.querySelectorAll("[data-mdom]").forEach(b=>b.onclick=()=>{const d=b.dataset.mdom;pick(MAP.sel&&MAP.sel.dom===d?null:{dom:d});const nb=$("page").querySelector(`[data-mdom="${d}"]`);if(nb)nb.focus()});
+  pg.querySelectorAll("[data-mlink]").forEach(b=>b.onclick=()=>pick({link:b.dataset.mlink},true));
+  pg.querySelectorAll("[data-mquiz]").forEach(b=>b.onclick=()=>bmJump({tr:"full",n:+b.dataset.mquiz,p:"quiz"}));
+}
 
 /* ===== field guide (prototype 2026-10-17) =====
    Pictures of the places and machines a book keeps naming, to glance at while listening. A course's guide file sets
@@ -2365,7 +2488,7 @@ function lastPlaceLabel(){const lp=store.get("lastplace."+COURSE.id,null);if(!lp
 /* HASH_KNOWN: the address as the engine last saw it (routed or wrote). One that differs was just typed or tapped and its hashchange hasn't
    run yet: a page drawn before it doesn't write its own route over it (UX step 5, A then B then straight back to A) */
 let HASH_KNOWN=null;
-function noteRoute(){if(!COURSE||TRACK==="wait")return;if(HASH_KNOWN!==null&&location.hash!==HASH_KNOWN)return;const c=COURSE.id;const r=TRACK==="me"?"me":TRACK==="library"?"library":TRACK==="guide"?"guide":TRACK==="upcoming"?"upcoming":TRACK==="about"?c+"/about":TRACK==="book"?c+"/listen":TRACK==="notes"?c+"/notes":TRACK==="cast"?c+"/cast":TRACK==="review"?c+"/review":TRACK==="writing"?c+"/writing"+(WR_VIEW?"/"+WR_VIEW:""):TRACK==="fguide"?c+"/guide"+(FG.id?"/"+FG.id:""):(TRACK==="dash"||TRACK==="practice"||TRACK==="logprint")?c+"/progress":TRACK==="final"?c+"/final":TRACK==="cert"?c+"/certificate":TRACK==="verify"?"verify":TRACK==="mock"?c+"/mock"+(MOCK_FORM===SIT_F&&SIT()?"/sitting"+(SIT_N?SIT_N+1:""):multiForm()&&MOCK_FORM?"/"+MOCK_FORM:""):(TRACK==="full"||TRACK==="ref")&&CH?`${c}/${TRACK}/${CH.num}`:c+"/home";
+function noteRoute(){if(!COURSE||TRACK==="wait")return;if(HASH_KNOWN!==null&&location.hash!==HASH_KNOWN)return;const c=COURSE.id;const r=TRACK==="me"?"me":TRACK==="library"?"library":TRACK==="guide"?"guide":TRACK==="upcoming"?"upcoming":TRACK==="about"?c+"/about":TRACK==="book"?c+"/listen":TRACK==="notes"?c+"/notes":TRACK==="cast"?c+"/cast":TRACK==="review"?c+"/review":TRACK==="writing"?c+"/writing"+(WR_VIEW?"/"+WR_VIEW:""):TRACK==="fguide"?c+"/guide"+(FG.id?"/"+FG.id:""):TRACK==="map"?c+"/map":(TRACK==="dash"||TRACK==="practice"||TRACK==="logprint")?c+"/progress":TRACK==="final"?c+"/final":TRACK==="cert"?c+"/certificate":TRACK==="verify"?"verify":TRACK==="mock"?c+"/mock"+(MOCK_FORM===SIT_F&&SIT()?"/sitting"+(SIT_N?SIT_N+1:""):multiForm()&&MOCK_FORM?"/"+MOCK_FORM:""):(TRACK==="full"||TRACK==="ref")&&CH?`${c}/${TRACK}/${CH.num}`:c+"/home";
   store.set("route",r);if(location.hash!=="#"+r)try{history.replaceState(null,"","#"+r)}catch(e){}HASH_KNOWN=location.hash;pageview(r)}
 /* anonymous page views (Vercel Web Analytics, loaded in index.html): the route only, as a path. Never a name, email, id, or progress. */
 let LASTPV="";function pageview(r){if(TESTP||!r||r===LASTPV)return;LASTPV=r;try{if(window.va)window.va("pageview",{path:"/"+r})}catch(e){}}
@@ -2377,18 +2500,18 @@ async function routeTo(h){HASH_KNOWN=location.hash;const tok=navNext(),p=String(
   if(tok!==NAV)return true;
   if((v==="review"||v==="writing")&&!whole(c)){bookWait(c);if(!(await bookWhole(c))&&tok===NAV)return bookFail(c,()=>routeTo(h)),true;if(tok!==NAV)return true} // whether the book has one is in its later files
   if(v==="full"&&chNums(c).includes(n)||v==="ref"&&TRACKS.ref.list().find(x=>x.num===n)){await openChapter(v,n);return true}
-  if(v==="listen"){renderBook();return true}if(v==="notes"){renderNotes();return true}if(v==="about"){renderAbout();return true}if(v==="cast"||v==="world"){renderCast();return true}if(v==="guide"){renderFieldGuide(p[2]);return true}if(v==="review"&&rvData()){renderReview();return true}if(v==="writing"&&wrData()){renderWriting(p[2]);return true}if(v==="progress"){if(p[2]==="log")openLog();else renderDash();return true}if(v==="mock"){const sm=/^sitting(\d*)$/.exec(p[2]||"");openMock(sm?SIT_F:p[2]?n:undefined,sm&&sm[1]?+sm[1]-1:0);return true}if(v==="final"&&c.final){await openFinal();return true}if(v==="certificate"&&c.final){await openCert();return true}
+  if(v==="listen"){renderBook();return true}if(v==="notes"){renderNotes();return true}if(v==="about"){renderAbout();return true}if(v==="cast"||v==="world"){renderCast();return true}if(v==="map"&&c.map){await openMap(tok);return true}if(v==="guide"){renderFieldGuide(p[2]);return true}if(v==="review"&&rvData()){renderReview();return true}if(v==="writing"&&wrData()){renderWriting(p[2]);return true}if(v==="progress"){if(p[2]==="log")openLog();else renderDash();return true}if(v==="mock"){const sm=/^sitting(\d*)$/.exec(p[2]||"");openMock(sm?SIT_F:p[2]?n:undefined,sm&&sm[1]?+sm[1]-1:0);return true}if(v==="final"&&c.final){await openFinal();return true}if(v==="certificate"&&c.final){await openCert();return true}
   renderHome();renderRail();return true}
 /* a hash change is always a new address: the engine itself only ever writes the address with replaceState (noteRoute), which fires no event.
    It used to skip a hash equal to the saved route, but that route lags a page that's still loading (and the render after a quick A, B, A),
    so going back to it was dropped and the last address asked for lost (UX step 5) */
 window.addEventListener("hashchange",()=>{const r=String(location.hash).replace(/^#/,"");if(r)routeTo(location.hash)});
-function navSync(){noteRoute();setTimeout(bdgToastNext,0);try{bookBarSync()}catch(e){console.error(e)}bmRail();const map={home:"homelink",library:"liblink",upcoming:"liblink",dash:"proglink",practice:"proglink",logprint:"proglink",final:"proglink",cert:"proglink",cast:"worldlink",fguide:"worldlink",book:"listenlink",guide:"guidelink",notes:"proglink",me:"username"};["liblink","homelink","proglink","worldlink","listenlink","guidelink","username"].forEach(id=>{const b=$(id);if(b)b.classList.remove("on")});
+function navSync(){noteRoute();setTimeout(bdgToastNext,0);try{bookBarSync()}catch(e){console.error(e)}bmRail();const map={home:"homelink",library:"liblink",upcoming:"liblink",dash:"proglink",practice:"proglink",logprint:"proglink",final:"proglink",cert:"proglink",cast:"worldlink",fguide:"worldlink",map:"worldlink",book:"listenlink",guide:"guidelink",notes:"proglink",me:"username"};["liblink","homelink","proglink","worldlink","listenlink","guidelink","username"].forEach(id=>{const b=$(id);if(b)b.classList.remove("on")});
   const onId=!TRACK?"homelink":map[TRACK];if(onId&&$(onId))$(onId).classList.add("on");
   try{ctxSync()}catch(e){console.error(e)}try{if(window.frameSync)window.frameSync()}catch(e){console.error(e)} // the side panel for this page, then frame.js: dock and zones
   const cb=$("contlink");if(!cb)return;const lp=lastPlaceLabel();const inPlace=(TRACK==="full"||TRACK==="ref"||TRACK==="mock");
   if(lp&&!inPlace&&TRACK!==null){cb.hidden=false;cb.textContent="Continue: "+lp[0];cb.onclick=()=>{lp[1]();}}else cb.hidden=true;
-  if(!inPlace&&lp&&(TRACK==="cast"||TRACK==="fguide"||TRACK==="review"||TRACK==="dash"||TRACK==="practice"||TRACK==="book"||TRACK==="guide"||TRACK==="notes")){const pg=$("page");if(pg&&!pg.querySelector(".backlink")){const d=document.createElement("p");d.className="backlink";d.innerHTML=`<button class="linkbtn" type="button">← Back to ${esc(lp[0])}</button>`;d.firstChild.onclick=()=>lp[1]();pg.prepend(d)}}}
+  if(!inPlace&&lp&&(TRACK==="cast"||TRACK==="fguide"||TRACK==="map"||TRACK==="review"||TRACK==="dash"||TRACK==="practice"||TRACK==="book"||TRACK==="guide"||TRACK==="notes")){const pg=$("page");if(pg&&!pg.querySelector(".backlink")){const d=document.createElement("p");d.className="backlink";d.innerHTML=`<button class="linkbtn" type="button">← Back to ${esc(lp[0])}</button>`;d.firstChild.onclick=()=>lp[1]();pg.prepend(d)}}}
 
 
 /* ===== audiobook ===== */
@@ -2765,12 +2888,12 @@ function renderHome(){setTimeout(ambSync,0);setTimeout(navSync,0);
    ${!part&&ref.length?`<h2>Refresher <span class="prog">${ref.length} chapters · a fast review</span></h2><div class="ctiles">${ref.map(c=>tile("ref",c)).join("")}</div>`:""}
    ${!mk?homeHold():`<h2>Practice exam</h2><div class="card mockhome">${!hasMock()?`<p id="mocksoon">${MOCK_SOON}</p>`:`<p>${COURSE.mockShort||"A full practice exam."} ${last?(multiForm()?`${esc(formLabel(last.f))}. `:"")+lastLine(last):"You haven't taken one yet."}</p><button class="btn" type="button" id="mockbtn">Open the practice exam</button>`}${mk&&part&&(COURSE.id==="pmp"||COURSE.review||COURSE.writing||(COURSE.scripts||[]).some(x=>/(^|\/)(review|writing)\.js$/.test(x)))?homeHold():""}${rvData()?`<button class="btn ghost" type="button" id="rvbtn">Exam week review</button>`:""}${wrData()?`<button class="btn ghost" type="button" id="wrbtn">Argumentative Writing</button>`:""}</div>`}
    ${part?(COURSE.final?homeHold():""):finalHomeHTML()}
-   <div class="quick"><button class="card qlink" type="button" id="qprog"><b>Progress</b><span class="prog">Scores, the ${ALLT().length}-task map, practice sets</span></button><button class="card qlink" type="button" id="qcast"><b>World</b><span class="prog">The people, and the places they work</span></button></div>`;
+   <div class="quick"><button class="card qlink" type="button" id="qprog"><b>Progress</b><span class="prog">Scores, the ${ALLT().length}-task map, practice sets</span></button><button class="card qlink" type="button" id="qcast"><b>World</b><span class="prog">The people, and the places they work</span></button>${COURSE.map?`<button class="card qlink" type="button" id="qmap"><b>Network map</b><span class="prog">${esc(MAPLINE)}</span></button>`:""}</div>`;
   const pg=$("page");if(!part){wireLabWait();wireFinalHome()}if(part)bookWhole(COURSE);
   $("resume").onclick=()=>lp?lp[1]():openChapter("full",1);
   $("hfree").onclick=async()=>{const B=await bookManifest();const lpv=store.get("lastplace."+COURSE.id,null);const ed=store.get("bookEd."+COURSE.id,"story");let n=lpv&&lpv.t==="full"?lpv.n:1;const have=Object.keys(B.full).map(Number).filter(k=>B.full[k][ed]).sort((a,b)=>a-b);if(!have.length)return renderBook();if(!have.includes(n))n=have.find(k=>k>=n)||have[have.length-1];renderBook();bookPlay(ed,n)};
   pg.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{const [tr,n]=b.dataset.open.split(":");openChapter(tr,+n)});
-  $("tolib").onclick=()=>renderLibrary();$("toabout").onclick=()=>{renderAbout();top()};if($("mockbtn"))$("mockbtn").onclick=()=>openMock();if($("rvbtn"))$("rvbtn").onclick=()=>{renderReview();top()};if($("wrbtn"))$("wrbtn").onclick=()=>openWriting(null);$("qprog").onclick=()=>{renderDash();top()};$("qcast").onclick=()=>{renderCast();top()};
+  $("tolib").onclick=()=>renderLibrary();$("toabout").onclick=()=>{renderAbout();top()};if($("mockbtn"))$("mockbtn").onclick=()=>openMock();if($("rvbtn"))$("rvbtn").onclick=()=>{renderReview();top()};if($("wrbtn"))$("wrbtn").onclick=()=>openWriting(null);$("qprog").onclick=()=>{renderDash();top()};$("qcast").onclick=()=>{renderCast();top()};if($("qmap"))$("qmap").onclick=()=>openMap();
   if($("planbtn")){const a=plan[0][2];$("planbtn").onclick=()=>{if(a.bm)return bmJump(bmFind(a.bm));if(a.mock)return openMock();if(a.task)return startPractice(a.task);openChapter("full",a.open)}}if($("seeplan"))$("seeplan").onclick=()=>{renderDash();top()};
 }
 function openChapter(tr,n){const tok=navNext(),c=COURSE;
@@ -2780,7 +2903,7 @@ function openChapter(tr,n){const tok=navNext(),c=COURSE;
 function chapterOpen(tr,n){libTouch({t:tr,n});store.set("lastplace."+COURSE.id,{t:tr,n});TRACK=tr;store.set("track",tr);store.set("lastch."+COURSE.id+"."+tr,n);CH=chapters().find(c=>c.num===n);S=load(tr,n)||(tr==="ref"?freshRef():freshFull());store.set("cur",keyOf(tr,n));recapResumeMark();render();top();if(FIRST)bookWhole(COURSE)}
 function resetChapter(n){if(!confirm(`Reset chapter ${n}? Your progress in this chapter will be cleared.`))return;const st=TRACK==="ref"?freshRef():freshFull();if(n===CH.num){S=st;save();render();top()}else{persist(TRACK,n,st);renderRail()}}
 function renderRail(){if(TRACK==="wait"){$("railgame").hidden=true;$("mockcard").hidden=true;return}
-  const rg=$("railgame");if(!TRACK||["mock","dash","practice","cast","fguide","review","writing","book","library","about","guide","upcoming","logprint","notes"].includes(TRACK)){rg.hidden=true}else rg.hidden=false;
+  const rg=$("railgame");if(!TRACK||["mock","dash","practice","cast","fguide","map","review","writing","book","library","about","guide","upcoming","logprint","notes"].includes(TRACK)){rg.hidden=true}else rg.hidden=false;
   $("trackname").textContent=TRACK?TRACKS[TRACK].name:"";
   if(TRACK==="mock"){if(!hasMock()||!mockIn()){$("mockcard").hidden=true;return}$("mockcard").hidden=false;$("mockcard").innerHTML=MOCK_FORM===SIT_F&&SIT()?sitRail():MS&&!MS.submitted&&MS.order?`<h3>Practice exam</h3><p class="big" id="mocktime">${MS.mode!=="practice"?fmtTime(MOCK_LIMIT()-MS.elapsed):"Practice"}</p><p class="prog">${Object.keys(MS.ans).length} of ${MS.order.length} answered</p>`:`<h3>Practice exam</h3><p class="prog">${MOCK_FORM==null?"Pick a practice exam.":"Pick a mode to start."}</p>`;return}
   $("mockcard").hidden=true;if(!TRACK)return;
@@ -2804,7 +2927,7 @@ function renderRail(){if(TRACK==="wait"){$("railgame").hidden=true;$("mockcard")
   recapRail();
 }
 function render(){if(TRACK==="wait")return;fgClose(false);_render();try{fgLink()}catch(e){console.error(e)}castStrip();narAttach();navSync();ambSync();handoffOffer();whereSync();bdgToastNext()}
-function _render(){if(TRACK==="me")return renderMe();if(TRACK==="library")return renderLibrary();if(TRACK==="upcoming")return renderUpcoming();if(TRACK==="book")return renderBook();if(TRACK==="guide")return renderGuide();if(TRACK==="about")return renderAbout();if(TRACK==="cast")return renderCast();if(TRACK==="fguide")return renderFieldGuide(FG.id);if(TRACK==="review")return renderReview();if(TRACK==="writing")return renderWriting(WR_VIEW);if(TRACK==="dash")return renderDash();if(TRACK==="notes")return renderNotes();if(TRACK==="practice")return renderPractice();if(TRACK==="logprint")return renderLogPrint();if(TRACK==="final")return finalRender();if(TRACK==="cert")return renderCert();if(TRACK==="verify")return renderVerify();renderRail();if(!TRACK)return renderHome();if(TRACK==="mock")return mockRender();if(TRACK==="ref")return refRender();return fullRender()}
+function _render(){if(TRACK==="me")return renderMe();if(TRACK==="library")return renderLibrary();if(TRACK==="upcoming")return renderUpcoming();if(TRACK==="book")return renderBook();if(TRACK==="guide")return renderGuide();if(TRACK==="about")return renderAbout();if(TRACK==="cast")return renderCast();if(TRACK==="fguide")return renderFieldGuide(FG.id);if(TRACK==="map")return renderMap();if(TRACK==="review")return renderReview();if(TRACK==="writing")return renderWriting(WR_VIEW);if(TRACK==="dash")return renderDash();if(TRACK==="notes")return renderNotes();if(TRACK==="practice")return renderPractice();if(TRACK==="logprint")return renderLogPrint();if(TRACK==="final")return finalRender();if(TRACK==="cert")return renderCert();if(TRACK==="verify")return renderVerify();renderRail();if(!TRACK)return renderHome();if(TRACK==="mock")return mockRender();if(TRACK==="ref")return refRender();return fullRender()}
 
 /* ===== accounts ===== */
 const ONLINE=location.protocol.startsWith("http")&&location.hostname!=="localhost";

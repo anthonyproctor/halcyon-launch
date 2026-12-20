@@ -1162,3 +1162,74 @@ body.withbar:has(#chlisten:not([hidden])){padding-bottom:var(--s-8)}
 /* inline field guide words in the story: a 44px tall touch area (at least 44px wide) around the word, nothing about the text changes */
 .fglink{position:relative}
 .fglink::after{content:"";position:absolute;left:50%;top:50%;width:max(100% + 8px,var(--tap));height:var(--tap);transform:translate(-50%,-50%)}
+/* network map (World > Map, engine.js "network map"). The drawing is inline SVG in the book's own units (its text sizes are SVG attributes in those units, set in engine.js); its colors are the app's tokens,
+   so it follows light and dark. A lit link's color is its domain's band (b-good, b-fair, b-weak); dark links are dashed hairlines. */
+.mapwrap{display:grid;gap:var(--s-4);margin-top:var(--s-4)}
+@media (min-width:861px){.mapwrap{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}}
+.mapfig{min-width:0}
+.mapsvg{display:block;width:100%;height:auto;max-width:560px;margin:0 auto;background:var(--soft);border-radius:var(--r-md);font-family:var(--ui)}
+.mapsvg .mreg{letter-spacing:.14em;fill:var(--muted);font-weight:600}
+.mapsvg .mborder{stroke:var(--line);stroke-width:1.2;stroke-dasharray:5 5;fill:none}
+.mapsvg .mname{fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--soft);stroke-width:4px;stroke-linejoin:round}
+.mapsvg .mnode .mdot{fill:var(--page);stroke:var(--ink);stroke-width:1.6}
+.mapsvg .mnode.k-cascade .mdot{fill:var(--accent-soft);stroke:var(--accent)}
+.mapsvg .mnode.k-outside .mdot{fill:var(--soft);stroke:var(--muted);stroke-dasharray:2 2}
+.mapsvg .mnode.k-clinic .mdot{fill:var(--page);stroke:var(--muted)}
+.mapsvg .mnode.joined .mdot{fill:var(--accent);stroke:var(--accent)}
+.mapsvg .mnode .mcoast{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:3 3}
+.mapsvg .mnode.k-outside .mname,.mapsvg .mnode.k-clinic .mname{font-weight:500;fill:var(--muted)}
+.mapsvg .mlink{cursor:pointer;outline:none}
+.mapsvg .mhit{stroke:transparent;stroke-width:20;fill:none}
+.mapsvg .mline{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.mapsvg .mlink.s-dark .mline{stroke:var(--line);stroke-width:1.6;stroke-dasharray:2 6}
+.mapsvg .mlink.s-open .mline{stroke:var(--muted);stroke-width:2.2;stroke-dasharray:7 5}
+.mapsvg .mlink.s-lit .mline{stroke:var(--muted);stroke-width:3.4}
+.mapsvg .mlink.s-lit.b-good .mline{stroke:var(--good);stroke-width:4.2}
+.mapsvg .mlink.s-lit.b-fair .mline{stroke:var(--accent);stroke-width:3.6}
+.mapsvg .mlink.s-lit.b-weak .mline{stroke:var(--bad);stroke-width:2.4}
+.mapsvg .mlink.fade1 .mline{opacity:.6}
+.mapsvg .mlink.fade2 .mline{opacity:.35}
+.mapsvg .mlink.mute .mline{opacity:.18}
+.mapsvg .mlink:focus-visible .mhit,.mapsvg .mlink.sel .mhit{stroke:var(--accent-soft);stroke-width:14}
+.mapsvg .mlink:focus-visible .mhit{stroke:var(--accent);stroke-opacity:.35}
+.mapsvg .mroute{fill:none;stroke:var(--mid);stroke-width:2.2;stroke-dasharray:1 5;stroke-linecap:round}
+.mapsvg .mmark{fill:var(--soft);stroke:var(--mid);stroke-width:1.6}
+.mapsvg .mmark.best{fill:var(--mid)}
+.mapsvg .mhere .mring{fill:none;stroke:var(--mid);stroke-width:2.4}
+.mapsvg .mhtext{font-weight:700;fill:var(--mid-ink);paint-order:stroke;stroke:var(--soft);stroke-width:4px;stroke-linejoin:round}
+@media (prefers-reduced-motion:no-preference){.mapsvg .mlink .mline,.mapsvg .mlink .mhit{transition:opacity .25s ease,stroke .25s ease}.mapsvg .mhere .mring{animation:mappulse 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}}
+@keyframes mappulse{50%{transform:scale(1.18);opacity:.55}}
+.mapkey{list-style:none;padding:0;margin:var(--s-3) 0 0;display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-4);justify-content:center;font-size:var(--fs-meta);color:var(--muted)}
+.mapkey li{display:flex;align-items:center;gap:6px}
+.mapkey .mk{width:28px;height:12px;flex:0 0 auto;overflow:visible}
+.mapkey .mk path,.mapkey .mk circle{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.mapkey .mk-lit{stroke:var(--good);stroke-width:4}
+.mapkey .mk-weak{stroke:var(--bad);stroke-width:2}
+.mapkey .mk-dark{stroke:var(--line);stroke-width:2;stroke-dasharray:2 4}
+.mapkey .mk-route{stroke:var(--mid);stroke-width:2.2;stroke-dasharray:1 4}
+.mapkey .mk-mark{fill:var(--mid);stroke:var(--mid);stroke-width:1}
+.mapkey .mk-here{stroke:var(--mid);stroke-width:2.2}
+.mapdom.locked{border-left-style:dashed}
+.mapdoms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-2)}
+.mapdom{font:inherit;font-size:var(--fs-meta);text-align:left;color:var(--ink);background:var(--page);border:1px solid var(--line);border-left:4px solid var(--muted);border-radius:var(--r-sm);padding:var(--s-2) var(--s-3);min-height:var(--tap);cursor:pointer;display:flex;flex-direction:column;gap:2px;min-width:0}
+.mapdom .mdname{font-weight:600;overflow-wrap:anywhere}
+.mapdom .mdval,.mapdom .mdnote{color:var(--muted)}
+.mapdom.b-good{border-left-color:var(--good)}.mapdom.b-fair{border-left-color:var(--accent)}
+.mapdom.b-weak{border-left-color:var(--bad);background:var(--bad-soft)}.mapdom.b-weak .mdval{color:var(--bad)}
+.mapdom[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:1px}
+.mapdetail{margin-top:var(--s-3)}
+.mapdetail h3{margin:0 0 var(--s-2)}
+.mapdetail p{margin:0 0 var(--s-2)}
+.mapdetail .mdsub{font-weight:600;margin-top:var(--s-3)}
+.mapmiss{border-top:1px solid var(--line);padding-top:var(--s-2);margin-top:var(--s-2)}
+.mapmiss ol{margin:0 0 var(--s-2);padding-left:1.3em}
+.mapmiss li{margin-bottom:var(--s-1)}
+.maplist,.maproute{padding-left:1.2em}
+.maplist li,.maproute>li{margin-bottom:var(--s-2)}
+.maplist li.ms-dark .linkbtn{color:var(--muted)}
+.maplist li.b-weak .linkbtn{color:var(--bad)}
+.maproute summary{cursor:pointer;padding:10px 0}
+.maproute ul{padding-left:1.2em}
+.pill.mbest{background:var(--mid-soft);color:var(--mid-ink)}
+.pill.mown{background:var(--soft)}
+.maplink{margin-top:var(--s-3)}
