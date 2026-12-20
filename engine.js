@@ -2829,7 +2829,7 @@ function bookProgress(withTime){const L=TRACKS.full.list(),ed=bookEdition(),B=wi
     const A=B[c.num]&&B[c.num][ed],narr=x=>!!A&&(x.k==="open"||x.k==="scene"||x.k==="end"||(x.k==="lesson"&&ed!=="story"&&!!c.lesson));const nn=pg.filter(([x])=>narr(x)).length;
     pg.forEach(([x,p])=>{total++;if(fin||bpPageDone(c,st,x,p)){done++;return}if(withTime)mins+=narr(x)?A.min/nn:bpPageWords(c,x)/READ_WPM})});
   // the chapter named: the open one on a chapter page; elsewhere the last chapter played, or when that one's finished the next unfinished one after it
-  const lp=store.get("lastplace."+COURSE.id,null),lpn=lp&&lp.t==="full"&&L.some(c=>c.num===lp.n)?lp.n:0,here=TRACK==="full"&&CH?CH.num:lpn&&!doneCh.includes(lpn)?lpn:null;
+  const lp=store.get("lastplace."+COURSE.id,null),lpn=lp&&lp.t==="full"&&L.some(c=>c.num===lp.n)?lp.n:0,here=TRACK==="full"&&CH&&!revisiting(CH.num)?CH.num:lpn&&!doneCh.includes(lpn)?lpn:null;
   const left=L.filter(c=>!doneCh.includes(c.num)),next=((left.find(c=>c.num>lpn)||left[0])||{}).num??null;
   return {pct:total?done/total*100:0,done,total,pub:L.length,planned:Math.max(COURSE.planned||0,L.length),cur:here??next,all:L.length>0&&doneCh.length===L.length,mins:withTime?mins:null}}
 function fmtLeft(m){if(m==null)return "";if(m<0.5)return "less than a minute left";if(m<10){const r=Math.max(1,Math.round(m));return `about ${r} minute${r>1?"s":""} left`}
