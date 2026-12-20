@@ -270,7 +270,10 @@ function freshFull(){return{pos:0,max:0,picks:{},m:{trust:50,conf:50,health:50},
 function keyOf(tr,n){return COURSE.base+TRACKS[tr].key(n)}
 function load(tr,n){const st=store.get("c"+keyOf(tr,n),null);if(st&&tr==="full")relayout(n,st);return st}
 function persist(tr,n,st){store.set("c"+keyOf(tr,n),st);if(SYNC){const k=keyOf(tr,n),copy=JSON.parse(JSON.stringify(st));clearTimeout(syncTimer);syncTimer=setTimeout(()=>{delete SPEND[k];SYNC(k,copy)},400);SPEND[k]=[k,copy]}}
-function save(){if(TRACK==="mock"){persistMock();return}if(TRACK==="full"&&CH&&S)S.lx=labsOf(CH).length?1:0;persist(TRACK,CH.num,S);store.set("cur",keyOf(TRACK,CH.num));store.set("lastplace."+COURSE.id,{t:TRACK,n:CH.num});badgeSoon()}
+/* A quiz retake opened from the network map is a side visit: it keeps your Continue place where it was (2026-12-20). */
+let REVISIT=null;
+function revisiting(n){return !!REVISIT&&!REVISIT.arm&&REVISIT.co===COURSE.id&&TRACK==="full"&&n===REVISIT.n}
+function save(){if(TRACK==="mock"){persistMock();return}if(TRACK==="full"&&CH&&S)S.lx=labsOf(CH).length?1:0;persist(TRACK,CH.num,S);if(!revisiting(CH.num)){store.set("cur",keyOf(TRACK,CH.num));store.set("lastplace."+COURSE.id,{t:TRACK,n:CH.num})}badgeSoon()}
 function chapters(){return TRACKS[TRACK].list()}
 function globalFlags(){const G={};if(TRACK!=="full")return G;chNums(COURSE).forEach(n=>{if(n<CH.num){const st=load("full",n);if(st)Object.assign(G,st.flags||{})}});if(S&&S.flags)Object.assign(G,S.flags);return G}
 function allStates(){const o={};(TRACK==="full"?chNums(COURSE):chapters().map(c=>c.num)).forEach(n=>{o[n]=n===CH.num?S:load(TRACK,n)});return o} // every chapter the book has (UX step 5): a chapter page can be up before the others arrive
@@ -2248,9 +2251,9 @@ function mapSVG(m){const [W,H]=m.M.view,M=m.M;let s="";
     m.links.filter(l=>l.state!=="dark").forEach(l=>{const cv=mapCurve(l.A,l.B,l.bend);for(let t=0;t<=1;t+=0.1)near.push(cv.at(t))});
     // node names as boxes (about 8 units a letter, 16 tall), so the label never lands on a place's name
     const box=(x,y,w,an)=>{const x0=an==="end"?x-w:an==="middle"?x-w/2:x;return {x0,x1:x0+w,y0:y-13,y1:y+3}},hit=(a,b)=>a.x0<b.x1&&b.x0<a.x1&&a.y0<b.y1&&b.y0<a.y1;
-    const names=M.nodes.map(x=>{const [dx,dy,an]=x.label||[0,24,"middle"];return box(x.x+dx,x.y+dy,x.name.length*8,an)});
-    // four spots around the ring; score each by its clearance from the route and lit links, and drop any that sits on a name
-    const C=[[1,-1],[-1,-1],[1,1],[-1,1]].map(([sx,sy])=>{const tx=h.x+sx*18,ty=h.y+(sy<0?-18:32),an=sx>0?"start":"end",b=box(tx,ty,84,an),mx=(b.x0+b.x1)/2,my=ty-5;if(b.x0<4||b.x1>W-4||b.y0<4||b.y1>H-4)return null;
+    const names=M.nodes.map(x=>{const [dx,dy,an]=x.label||[0,24,"middle"];const n=box(x.x+dx,x.y+dy,x.name.length*8,an);return {x0:n.x0-6,x1:n.x1+6,y0:n.y0-12,y1:n.y1+12}}); // padded: a label that only grazes a name still reads as one two line label on a phone (2026-12-20)
+    // seven spots around the ring (four corners, straight right, and a lower pair that clears a name below the place); score each by its clearance from the route and lit links, and drop any that sits on a name
+    const C=[[1,-1],[-1,-1],[1,1],[-1,1],[1,0],[-1,2],[1,2]].map(([sx,sy])=>{const tx=h.x+sx*(sy?18:20),ty=h.y+(sy<0?-18:sy>1?48:sy>0?32:5),an=sx>0?"start":"end",b=box(tx,ty,84,an),mx=(b.x0+b.x1)/2,my=ty-5;if(b.x0<4||b.x1>W-4||b.y0<4||b.y1>H-4)return null;
       const d=near.length?Math.min(...near.map(p=>Math.hypot(Math.max(0,Math.abs(p.x-mx)-38),(p.y-my)*1.6))):99;return {tx,ty,an,d:d-(names.some(n=>hit(n,b))?1000:0)}}).filter(Boolean).sort((a,b)=>b.d-a.d);
     const P=C[0]||{tx:h.x+18,ty:h.y-18,an:"start"},tx=P.tx,ty=P.ty,right=P.an==="start";
     s+=`<g class="mhere" aria-hidden="true"><circle class="mring" cx="${h.x}" cy="${h.y}" r="14"/><text class="mhtext" font-size="13" x="${tx}" y="${ty}" text-anchor="${right?"start":"end"}">Maria · Ch ${m.hereN}</text></g>`}
@@ -2290,7 +2293,7 @@ function renderMap(){setTimeout(ambSync,0);setTimeout(navSync,0);
     g.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();const id=g.dataset.link;go();const again=$("page").querySelector(`g.mlink[data-link="${id}"]`);if(again)again.focus()}}});
   pg.querySelectorAll("[data-mdom]").forEach(b=>b.onclick=()=>{const d=b.dataset.mdom;pick(MAP.sel&&MAP.sel.dom===d?null:{dom:d});const nb=$("page").querySelector(`[data-mdom="${d}"]`);if(nb)nb.focus()});
   pg.querySelectorAll("[data-mlink]").forEach(b=>b.onclick=()=>pick({link:b.dataset.mlink},true));
-  pg.querySelectorAll("[data-mquiz]").forEach(b=>b.onclick=()=>bmJump({tr:"full",n:+b.dataset.mquiz,p:"quiz"}));
+  pg.querySelectorAll("[data-mquiz]").forEach(b=>b.onclick=()=>{const n=+b.dataset.mquiz;REVISIT={co:COURSE.id,n,arm:true};bmJump({tr:"full",n,p:"quiz"})});
 }
 
 /* ===== field guide (prototype 2026-10-17) =====
@@ -2896,11 +2899,11 @@ function renderHome(){setTimeout(ambSync,0);setTimeout(navSync,0);
   $("tolib").onclick=()=>renderLibrary();$("toabout").onclick=()=>{renderAbout();top()};if($("mockbtn"))$("mockbtn").onclick=()=>openMock();if($("rvbtn"))$("rvbtn").onclick=()=>{renderReview();top()};if($("wrbtn"))$("wrbtn").onclick=()=>openWriting(null);$("qprog").onclick=()=>{renderDash();top()};$("qcast").onclick=()=>{renderCast();top()};if($("qmap"))$("qmap").onclick=()=>openMap();
   if($("planbtn")){const a=plan[0][2];$("planbtn").onclick=()=>{if(a.bm)return bmJump(bmFind(a.bm));if(a.mock)return openMock();if(a.task)return startPractice(a.task);openChapter("full",a.open)}}if($("seeplan"))$("seeplan").onclick=()=>{renderDash();top()};
 }
-function openChapter(tr,n){const tok=navNext(),c=COURSE;
+function openChapter(tr,n){const tok=navNext(),c=COURSE;if(REVISIT){if(REVISIT.arm&&REVISIT.co===c.id&&tr==="full"&&REVISIT.n===n)REVISIT.arm=false;else REVISIT=null}
   if(tr==="full"&&(!c._core||!TRACKS.full.list().find(x=>x.num===n)||c._recaps===undefined&&bookFiles(c).recaps||!c._intros&&bookFiles(c).intros&&!(window.HALCYON_INTROS||{})[c.id])){if(!chNums(c).includes(n))return;bookWait(c,`Chapter ${n}`);
     return bookOpen(c,n).then(ok=>{if(tok!==NAV||COURSE!==c)return;if(!ok||!TRACKS.full.list().find(x=>x.num===n))return bookFail(c,()=>openChapter(tr,n));buildOrders();chapterOpen(tr,n)})}
   chapterOpen(tr,n)}
-function chapterOpen(tr,n){libTouch({t:tr,n});store.set("lastplace."+COURSE.id,{t:tr,n});TRACK=tr;store.set("track",tr);store.set("lastch."+COURSE.id+"."+tr,n);CH=chapters().find(c=>c.num===n);S=load(tr,n)||(tr==="ref"?freshRef():freshFull());store.set("cur",keyOf(tr,n));recapResumeMark();render();top();if(FIRST)bookWhole(COURSE)}
+function chapterOpen(tr,n){const side=!!REVISIT&&!REVISIT.arm&&REVISIT.co===COURSE.id&&tr==="full"&&n===REVISIT.n;if(!side)libTouch({t:tr,n});if(!side)store.set("lastplace."+COURSE.id,{t:tr,n});TRACK=tr;store.set("track",tr);if(!side)store.set("lastch."+COURSE.id+"."+tr,n);CH=chapters().find(c=>c.num===n);S=load(tr,n)||(tr==="ref"?freshRef():freshFull());if(!side)store.set("cur",keyOf(tr,n));recapResumeMark();render();top();if(FIRST)bookWhole(COURSE)}
 function resetChapter(n){if(!confirm(`Reset chapter ${n}? Your progress in this chapter will be cleared.`))return;const st=TRACK==="ref"?freshRef():freshFull();if(n===CH.num){S=st;save();render();top()}else{persist(TRACK,n,st);renderRail()}}
 function renderRail(){if(TRACK==="wait"){$("railgame").hidden=true;$("mockcard").hidden=true;return}
   const rg=$("railgame");if(!TRACK||["mock","dash","practice","cast","fguide","map","review","writing","book","library","about","guide","upcoming","logprint","notes"].includes(TRACK)){rg.hidden=true}else rg.hidden=false;

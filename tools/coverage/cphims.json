@@ -35,7 +35,7 @@
     {"ch": 12, "sec": 0, "h": "Start upstairs", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 636
+   "depth": 666
   },
   {
    "id": "CPHIMS.E2",
@@ -63,7 +63,7 @@
     {"ch": 2, "sec": 3, "h": "The rules that make data move", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 317
+   "depth": 392
   },
   {
    "id": "CPHIMS.E3",
@@ -90,7 +90,7 @@
     {"ch": 7, "sec": 2, "h": "Who sits at the table", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 184
+   "depth": 200
   },
   {
    "id": "CPHIMS.E4",
@@ -170,14 +170,10 @@
     "business intelligence"
    ],
    "refs": [
-    {"ch": 1, "sec": 3, "h": "What you actually own", "auto": true},
-    {"ch": 1, "sec": 4, "h": "Strategy comes first", "auto": true},
-    {"ch": 4, "sec": 0, "h": "The words on the order", "auto": true},
-    {"ch": 6, "sec": 3, "h": "Every road, one yardstick", "auto": true},
-    {"ch": 9, "sec": 5, "h": "What you can't trade quietly", "auto": true}
+    {"ch": 1, "sec": 3, "h": "What you actually own", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 524
+   "depth": 85
   },
   {
    "id": "CPHIMS.E7",
@@ -201,13 +197,10 @@
     "cloud hosting"
    ],
    "refs": [
-    {"ch": 3, "sec": 0, "h": "The pipes in the walls", "auto": true},
-    {"ch": 4, "sec": 3, "h": "Draw it before you fix it", "auto": true},
-    {"ch": 7, "sec": 0, "h": "Ask before you bid", "auto": true},
-    {"ch": 7, "sec": 2, "h": "Who sits at the table", "auto": true}
+    {"ch": 3, "sec": 0, "h": "The pipes in the walls", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 539
+   "depth": 367
   },
   {
    "id": "CPHIMS.C1",
@@ -231,12 +224,10 @@
     "IV push"
    ],
    "refs": [
-    {"ch": 4, "sec": 0, "h": "The words on the order", "auto": true},
-    {"ch": 7, "sec": 0, "h": "Ask before you bid", "auto": true},
-    {"ch": 7, "sec": 5, "h": "Clean hands", "auto": true}
+    {"ch": 4, "sec": 0, "h": "The words on the order", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 311
+   "depth": 229
   },
   {
    "id": "CPHIMS.C2",
@@ -260,17 +251,14 @@
     "flowsheets?"
    ],
    "refs": [
-    {"ch": 1, "sec": 2, "h": "Who does what", "auto": true},
     {"ch": 1, "sec": 3, "h": "What you actually own", "auto": true},
     {"ch": 3, "sec": 1, "h": "The messages", "auto": true},
-    {"ch": 3, "sec": 4, "h": "Watch the plumbing", "auto": true},
     {"ch": 4, "sec": 1, "h": "The loop, and where it breaks", "auto": true},
-    {"ch": 7, "sec": 0, "h": "Ask before you bid", "auto": true},
     {"ch": 8, "sec": 2, "h": "Who owns the meaning", "auto": true},
     {"ch": 9, "sec": 0, "h": "Ways to test", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 437
+   "depth": 314
   },
   {
    "id": "CPHIMS.C3",
@@ -295,15 +283,12 @@
    ],
    "refs": [
     {"ch": 1, "sec": 3, "h": "What you actually own", "auto": true},
-    {"ch": 1, "sec": 4, "h": "Strategy comes first", "auto": true},
     {"ch": 4, "sec": 1, "h": "The loop, and where it breaks", "auto": true},
     {"ch": 4, "sec": 2, "h": "Counting the floor", "auto": true},
-    {"ch": 7, "sec": 4, "h": "What the contract says", "auto": true},
-    {"ch": 8, "sec": 0, "h": "Two questions", "auto": true},
     {"ch": 11, "sec": 4, "h": "Did it work", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 580
+   "depth": 318
   },
   {
    "id": "CPHIMS.C4",
@@ -385,7 +370,7 @@
     {"ch": 5, "sec": 1, "h": "When people stop reading", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 312
+   "depth": 331
   },
   {
    "id": "CPHIMS.SA1",
@@ -411,7 +396,7 @@
     {"ch": 9, "sec": 0, "h": "Ways to test", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 217
+   "depth": 223
   },
   {
    "id": "CPHIMS.SA2",
@@ -440,7 +425,7 @@
     {"ch": 12, "sec": 0, "h": "Start upstairs", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 188
+   "depth": 215
   },
   {
    "id": "CPHIMS.SA3",
@@ -467,7 +452,7 @@
     {"ch": 6, "sec": 2, "h": "Fix it now, or fix it with the project", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 296
+   "depth": 315
   },
   {
    "id": "CPHIMS.SA4",
@@ -494,7 +479,7 @@
     {"ch": 6, "sec": 1, "h": "What they need, and what's missing", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 159
+   "depth": 298
   },
   {
    "id": "CPHIMS.SA5",
@@ -519,7 +504,7 @@
     {"ch": 5, "sec": 3, "h": "Is it working", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 89
+   "depth": 102
   },
   {
    "id": "CPHIMS.SA6",
@@ -544,7 +529,7 @@
     {"ch": 6, "sec": 3, "h": "Every road, one yardstick", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 105
+   "depth": 177
   },
   {
    "id": "CPHIMS.SA7",
@@ -568,7 +553,7 @@
     {"ch": 12, "sec": 0, "h": "Start upstairs", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 97
+   "depth": 109
   },
   {
    "id": "CPHIMS.SA8",
@@ -650,7 +635,7 @@
     {"ch": 11, "sec": 2, "h": "The command center", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 256
+   "depth": 294
   },
   {
    "id": "CPHIMS.SB1",
@@ -681,7 +666,7 @@
     {"ch": 8, "sec": 3, "h": "New things, on purpose", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 584
+   "depth": 649
   },
   {
    "id": "CPHIMS.SB2",
@@ -762,7 +747,7 @@
     {"ch": 8, "sec": 5, "h": "Irene's page", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 241
+   "depth": 344
   },
   {
    "id": "CPHIMS.SB5",
@@ -813,7 +798,7 @@
     {"ch": 10, "sec": 5, "h": "Proving it stays locked", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 111
+   "depth": 130
   },
   {
    "id": "CPHIMS.SC1",
@@ -839,7 +824,7 @@
     {"ch": 7, "sec": 3, "h": "Make them show you", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 211
+   "depth": 263
   },
   {
    "id": "CPHIMS.SC2",
@@ -862,14 +847,13 @@
     "configuration management"
    ],
    "refs": [
-    {"ch": 4, "sec": 1, "h": "The loop, and where it breaks", "auto": true},
     {"ch": 9, "sec": 3, "h": "The change board", "auto": true},
     {"ch": 9, "sec": 4, "h": "Cutover is a test too", "auto": true},
     {"ch": 10, "sec": 3, "h": "Finding the holes", "auto": true},
     {"ch": 11, "sec": 3, "h": "Keeping it running", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 278
+   "depth": 235
   },
   {
    "id": "CPHIMS.SC3",
@@ -931,7 +915,7 @@
     {"ch": 12, "sec": 5, "h": "Keep learning", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 652
+   "depth": 679
   },
   {
    "id": "CPHIMS.SC5",
@@ -958,7 +942,7 @@
     {"ch": 11, "sec": 3, "h": "Keeping it running", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 164
+   "depth": 177
   },
   {
    "id": "CPHIMS.SC6",
@@ -1017,7 +1001,7 @@
     {"ch": 9, "sec": 1, "h": "Count what you find", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 236
+   "depth": 280
   },
   {
    "id": "CPHIMS.SD2",
@@ -1130,7 +1114,7 @@
     {"ch": 10, "sec": 0, "h": "Three promises", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 331
+   "depth": 337
   },
   {
    "id": "CPHIMS.SE2",
@@ -1158,7 +1142,7 @@
     {"ch": 12, "sec": 0, "h": "Start upstairs", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 272
+   "depth": 339
   },
   {
    "id": "CPHIMS.SE3",
@@ -1238,7 +1222,7 @@
     {"ch": 12, "sec": 3, "h": "Write the jobs down", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 222
+   "depth": 244
   },
   {
    "id": "CPHIMS.SE6",
@@ -1315,7 +1299,7 @@
     {"ch": 12, "sec": 0, "h": "Start upstairs", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 123
+   "depth": 135
   },
   {
    "id": "CPHIMS.L2",
@@ -1339,7 +1323,7 @@
     {"ch": 1, "sec": 4, "h": "Strategy comes first", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 262
+   "depth": 330
   },
   {
    "id": "CPHIMS.L3",
@@ -1365,7 +1349,7 @@
     {"ch": 12, "sec": 1, "h": "More asks than hands", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 202
+   "depth": 243
   },
   {
    "id": "CPHIMS.L4",
@@ -1389,7 +1373,7 @@
     {"ch": 12, "sec": 0, "h": "Start upstairs", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 163
+   "depth": 96
   },
   {
    "id": "CPHIMS.L5",
@@ -1462,7 +1446,7 @@
     {"ch": 12, "sec": 1, "h": "More asks than hands", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 214
+   "depth": 221
   },
   {
    "id": "CPHIMS.L8",
@@ -1535,7 +1519,7 @@
     {"ch": 2, "sec": 4, "h": "Safety, rights, and the building", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 85
+   "depth": 143
   },
   {
    "id": "CPHIMS.L11",
@@ -1559,7 +1543,7 @@
     {"ch": 12, "sec": 2, "h": "Numbers with a yardstick", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 114
+   "depth": 193
   },
   {
    "id": "CPHIMS.L12",
@@ -1583,7 +1567,7 @@
     {"ch": 1, "sec": 4, "h": "Strategy comes first", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 206
+   "depth": 287
   },
   {
    "id": "CPHIMS.L13",
@@ -1632,7 +1616,7 @@
     {"ch": 11, "sec": 1, "h": "The people side", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 217
+   "depth": 224
   },
   {
    "id": "CPHIMS.L15",
@@ -1679,7 +1663,7 @@
     {"ch": 12, "sec": 5, "h": "Keep learning", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 209
+   "depth": 219
   },
   {
    "id": "CPHIMS.L17",
@@ -1705,7 +1689,7 @@
     {"ch": 10, "sec": 3, "h": "Finding the holes", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 147
+   "depth": 152
   },
   {
    "id": "CPHIMS.L18",
@@ -1728,7 +1712,7 @@
     {"ch": 7, "sec": 5, "h": "Clean hands", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 81
+   "depth": 161
   },
   {
    "id": "CPHIMS.L19",
@@ -1801,7 +1785,7 @@
     {"ch": 12, "sec": 3, "h": "Write the jobs down", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 218
+   "depth": 230
   },
   {
    "id": "CPHIMS.L22",
@@ -1827,7 +1811,7 @@
     {"ch": 12, "sec": 5, "h": "Keep learning", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 111
+   "depth": 124
   },
   {
    "id": "CPHIMS.L23",
@@ -1852,7 +1836,7 @@
     {"ch": 9, "sec": 5, "h": "What you can't trade quietly", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 141
+   "depth": 228
   },
   {
    "id": "CPHIMS.L24",
@@ -1880,7 +1864,7 @@
     {"ch": 7, "sec": 1, "h": "The paper", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 93
+   "depth": 98
   },
   {
    "id": "CPHIMS.L25",
@@ -1907,7 +1891,7 @@
     {"ch": 12, "sec": 2, "h": "Numbers with a yardstick", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 164
+   "depth": 184
   }
  ],
  "seeded": "2026-12-20"

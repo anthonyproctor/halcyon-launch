@@ -108,10 +108,15 @@ export const covPath = cid => path.join(REPO, 'tools/coverage', `${cid}.json`);
 export function loadMap(cid) {
   const p = covPath(cid); if (!fs.existsSync(p)) return null;
   const m = JSON.parse(fs.readFileSync(p, 'utf8'));
-  for (const o of m.objectives) o._re = (o.match || []).map(s => new RegExp('\\b(?:' + s + ')', 'i'));
+  for (const o of m.objectives) o._re = (o.match || []).map(matcher);
   return m;
 }
 export const hits = (o, text) => o._re.filter(r => r.test(text));
+// A match phrase is a word start and may be a stem ("interoperab" finds interoperability), matched in any case. An all-caps acronym
+// (LIS, MAR, HL7, with an optional plural s) is matched as a whole word, case and all, so LIS no longer counts "list" or "Lisa" and MAR
+// no longer counts "Marcus" or "March" (2026-12-20).
+export const ACRONYM = /^[A-Z][A-Z0-9]{1,7}s?$/;
+export function matcher(s) { return ACRONYM.test(s) ? new RegExp('\\b(?:' + s.replace(/s$/, '') + ')s?\\b') : new RegExp('\\b(?:' + s + ')', 'i') }
 export const STATUSES = ['absent', 'mentioned', 'explained', 'practiced', 'independently assessed'];
 
 // Depth thresholds. A section explains an objective when its non-story prose that matches the objective runs at least EXPLAIN_WORDS words

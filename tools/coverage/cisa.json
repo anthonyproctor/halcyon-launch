@@ -36,7 +36,7 @@
     {"ch": 12, "sec": 7, "h": "Checking the checker", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 415
+   "depth": 420
   },
   {
    "id": "CISA.1A2",
@@ -118,7 +118,7 @@
     {"ch": 12, "sec": 6, "h": "Kinds of controls", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 387
+   "depth": 394
   },
   {
    "id": "CISA.1B1",
@@ -264,7 +264,7 @@
     {"ch": 12, "sec": 4, "h": "Worse than a weakness", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 1303
+   "depth": 1333
   },
   {
    "id": "CISA.1B6",
@@ -288,7 +288,7 @@
     {"ch": 12, "sec": 7, "h": "Checking the checker", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 147
+   "depth": 137
   },
   {
    "id": "CISA.2A1",
@@ -315,7 +315,7 @@
     {"ch": 12, "sec": 5, "h": "The law", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 159
+   "depth": 149
   },
   {
    "id": "CISA.2A2",
@@ -574,7 +574,7 @@
     {"ch": 12, "sec": 7, "h": "Checking the checker", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 255
+   "depth": 242
   },
   {
    "id": "CISA.3A1",
@@ -681,7 +681,7 @@
     {"ch": 5, "sec": 3, "h": "Controls go in at the drawing board", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 23
+   "depth": 31
   },
   {
    "id": "CISA.3B1",
@@ -861,7 +861,7 @@
     {"ch": 6, "sec": 4, "h": "The work that runs at night", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 268
+   "depth": 267
   },
   {
    "id": "CISA.4A4",
@@ -884,11 +884,10 @@
     "data exchange"
    ],
    "refs": [
-    {"ch": 8, "sec": 1, "h": "Where two systems meet", "auto": true},
-    {"ch": 8, "sec": 5, "h": "The record of the night", "auto": true}
+    {"ch": 8, "sec": 1, "h": "Where two systems meet", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 449
+   "depth": 292
   },
   {
    "id": "CISA.4A5",
@@ -989,11 +988,10 @@
    ],
    "refs": [
     {"ch": 6, "sec": 0, "h": "Nothing changes by itself", "auto": true},
-    {"ch": 6, "sec": 4, "h": "The work that runs at night", "auto": true},
-    {"ch": 8, "sec": 0, "h": "What it's made of", "auto": true}
+    {"ch": 6, "sec": 4, "h": "The work that runs at night", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 434
+   "depth": 350
   },
   {
    "id": "CISA.4A9",
@@ -1018,7 +1016,7 @@
     {"ch": 8, "sec": 5, "h": "The record of the night", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 290
+   "depth": 373
   },
   {
    "id": "CISA.4A10",
@@ -1070,7 +1068,7 @@
     {"ch": 9, "sec": 5, "h": "Underneath", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 591
+   "depth": 639
   },
   {
    "id": "CISA.4B1",
@@ -1096,11 +1094,10 @@
     {"ch": 7, "sec": 0, "h": "How long can you go without it", "auto": true},
     {"ch": 7, "sec": 2, "h": "Copies", "auto": true},
     {"ch": 7, "sec": 3, "h": "The plan for the business", "auto": true},
-    {"ch": 7, "sec": 4, "h": "Getting the machines back", "auto": true},
-    {"ch": 8, "sec": 7, "h": "When the machine decides", "auto": true}
+    {"ch": 7, "sec": 4, "h": "Getting the machines back", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 714
+   "depth": 589
   },
   {
    "id": "CISA.4B2",
@@ -1206,7 +1203,7 @@
     {"ch": 7, "sec": 4, "h": "Getting the machines back", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 128
+   "depth": 145
   },
   {
    "id": "CISA.5A1",
@@ -1234,7 +1231,7 @@
     {"ch": 12, "sec": 5, "h": "The law", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 235
+   "depth": 219
   },
   {
    "id": "CISA.5A2",
@@ -1290,7 +1287,7 @@
     {"ch": 10, "sec": 3, "h": "Walls, and what's inside them", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 184
+   "depth": 190
   },
   {
    "id": "CISA.5A4",
@@ -1318,7 +1315,7 @@
     {"ch": 10, "sec": 3, "h": "Walls, and what's inside them", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 314
+   "depth": 345
   },
   {
    "id": "CISA.5A5",
@@ -1373,7 +1370,7 @@
     {"ch": 12, "sec": 8, "h": "Evidence that lasts", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 693
+   "depth": 724
   },
   {
    "id": "CISA.5A7",
@@ -1428,7 +1425,7 @@
     {"ch": 10, "sec": 6, "h": "Pockets", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 433
+   "depth": 452
   },
   {
    "id": "CISA.5A9",
@@ -1611,5 +1608,5 @@
    "depth": 83
   }
  ],
- "seeded": "2026-11-08"
+ "seeded": "2026-12-20"
 }

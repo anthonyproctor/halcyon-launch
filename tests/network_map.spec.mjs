@@ -154,3 +154,23 @@ test("fading: a lit link whose domain hasn't been worked in two weeks dims, and 
   await openMap(page);
   await expect(link(page, "transfer")).not.toHaveClass(/\bfade/);
 });
+
+test("a quiz retake from the map is a side visit: Continue stays on the chapter you were on", async ({ page }) => {
+  await progress(page, 3, { at: 4, weak: ["Environments"] });
+  await openMap(page);
+  await page.locator('#page [data-mdom="Environments"]').click();
+  await page.locator('#mapdetail [data-mquiz="2"]').click();
+  await expect(page).toHaveURL(/#cphims\/full\/2$/);
+  await expect(page.locator("#quizform")).toBeVisible();
+  const place = () => page.evaluate(() => [JSON.parse(localStorage.getItem("halcyon.lastplace.cphims")), JSON.parse(localStorage.getItem("halcyon.cur"))]);
+  expect((await place())[0]).toEqual({ t: "full", n: 4 });
+  expect((await place())[1]).not.toBe(10102);
+  await page.locator("#tomap").click();
+  await expect(page.locator("#mapdetail h3, #mdhead").first()).toContainText(/chapter 4|Environments/);
+  expect((await place())[0]).toEqual({ t: "full", n: 4 });
+  // opening chapter 2 on purpose later (as the chapter list does) is a real move
+  await page.evaluate(() => { location.hash = "#cphims/home" });
+  await page.locator('#page [data-open="full:2"]').first().click();
+  await expect(page).toHaveURL(/#cphims\/full\/2$/);
+  await expect.poll(async () => (await place())[0]).toEqual({ t: "full", n: 2 });
+});
