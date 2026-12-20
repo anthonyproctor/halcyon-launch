@@ -126,6 +126,22 @@ class Decide(unittest.TestCase):
         code, msg = B.decide(reading("spend_room.txt", "projects_funded.txt"), EST)
         self.assertEqual(code, B.OK, msg)
 
+    def test_action_needed_is_unknown_and_stops(self):  # 2026-12-19: page showed this after a credit purchase
+        r = reading("spend_room.txt", "projects_action_needed.txt")
+        self.assertIsNone(r["prepaid"])
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop("GEMINI_BUDGET_PREPAID_ASSUME", None)
+            code, msg = B.decide(r, EST)
+        self.assertEqual(code, B.UNREADABLE); self.assertIn("Action needed", msg)
+        self.assertIn("UNKNOWN", B.format_status(dict(r, time="t")))
+
+    def test_action_needed_with_receipt_amount(self):
+        r = reading("spend_room.txt", "projects_action_needed.txt")
+        with mock.patch.dict(os.environ, {"GEMINI_BUDGET_PREPAID_ASSUME": "20"}):
+            self.assertEqual(B.decide(r, EST)[0], B.OK)
+        with mock.patch.dict(os.environ, {"GEMINI_BUDGET_PREPAID_ASSUME": "1"}):
+            self.assertEqual(B.decide(r, EST)[0], B.SHORT)
+
     def test_no_credits_is_short_on_prepaid(self):
         code, msg = B.decide(reading("spend_room.txt", "projects_no_credits.txt"), EST)
         self.assertEqual(code, B.SHORT)

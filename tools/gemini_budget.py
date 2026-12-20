@@ -82,8 +82,12 @@ def parse_projects(text):
             found.append((0.0, "No credits"))
         elif m:
             found.append((_money(m.group(1)), m.group(0)))
+        elif "Action needed" in cell:  # seen 2026-12-19 after a credit purchase: no balance shown at all
+            found.append((None, "Action needed"))
     if not found:
         raise Unreadable("projects page: Prepay row found but its credits cell shows neither 'No credits' nor a $ balance")
+    if any(b is None for b, _ in found):
+        return {"prepaid": None, "credits_text": "Action needed"}
     bal, raw = min(found)
     return {"prepaid": bal, "credits_text": raw}
 
@@ -246,7 +250,8 @@ def format_status(r):
     credits = "" if r.get("credits_text", "").startswith("$") else f'   (page says "{r.get("credits_text")}")'
     return (f"Gemini budget, read live {r['time']}\n"
             f"  Monthly spend cap (gross): used ${r['cap_used']:.2f} of ${r['cap_limit']:.2f}, headroom ${r['cap_headroom']:.2f}\n"
-            f"  Prepaid credits (net):     ${r['prepaid']:.2f}{credits}")
+            + (f"  Prepaid credits (net):     ${r['prepaid']:.2f}{credits}" if r.get("prepaid") is not None else
+               f"  Prepaid credits (net):     UNKNOWN{credits}; set GEMINI_BUDGET_PREPAID_ASSUME=<dollars> from a payment receipt to proceed"))
 
 
 # ---------- cost history (usage.log) ----------
@@ -363,6 +368,14 @@ def decide(reading, est):
     """-> (exit code, message). Pure: no I/O."""
     need_net, need_gross = est["net"], est["gross"]  # margin is already in the estimate (applied once)
     short = []
+    if reading.get("prepaid") is None:
+        assumed = os.environ.get("GEMINI_BUDGET_PREPAID_ASSUME", "")
+        try:
+            reading = dict(reading, prepaid=float(assumed))
+        except ValueError:
+            return UNREADABLE, ("STOP: the projects page shows 'Action needed' where the prepaid balance should be, so the balance "
+                                "is unknown. Nothing was rendered.\n  If a payment receipt shows credits were bought, rerun with "
+                                "GEMINI_BUDGET_PREPAID_ASSUME=<dollars still unspent>.")
     if reading["prepaid"] < need_net:
         gap = _cents_up(need_net - reading["prepaid"])
         short.append(f"PREPAID BALANCE IS SHORT. It has ${reading['prepaid']:.2f}; this job needs ${need_net:.2f} net "
