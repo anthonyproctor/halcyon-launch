@@ -95,7 +95,7 @@ function audFresh(){return offNet()&&AUDIO_BASE&&Date.now()-AUD.at>60000?audWait
 function taskDomain(t){const TD=COURSE.taskDomain||{};return TD[t]||TD[t.split(".")[0]]||TD[t[0]]||DOMS[0]}
 /* ===== a book's files, first screen first (UX step 5, 2026-11-30) =====
    A book comes in three groups (bookFiles): its core (PMP: full/v2/preview.js, cast.js and labs; the others: meta.js, cast.js and labs),
-   its chapters (full/chNN.js; PMP full/v2/chNN.js), and the rest (the recaps, the practice exam bank, review, writing, PMP's guide.js).
+   its chapters (full/chNN.js; PMP full/v2/chNN.js), and the rest (the recaps, the practice exam bank, review, writing, a guide.js: PMP's, and any book whose courses.js entry has guide).
    A chapter page needs the core, its own chapter and the recaps (bookOpen). The Library needs only courses.js and PMP's preview.js.
    Everything else that reads the book (the course home, About, Progress, the Audiobook, World, the field guide, a practice exam, a
    chapter's debrief, badges, readiness, the profile) waits until the whole book is in (bookWhole), behind a short loading page (bookWait).
@@ -125,6 +125,7 @@ function bookFiles(c){if(c._files)return c._files;const core=[],ch=[],later=[],i
   if(c.id==="pmp"){const P=window.HALCYON_V2;if(!P)return {core,ch,later,recaps,intros};
     (P.files||[]).forEach(f=>{const p="full/v2/"+f;if(/^ch\d+\.js$/.test(f))ch.push(p);else if(f==="cast.js")core.push(p);else if(f==="recaps.js")recaps=p;else later.push(p)});later.push("courses/pmp/guide.js","courses/pmp/review.js")}
   else (c.scripts||[]).forEach(x=>{const p=c.root+x;if(/(^|\/)full\/ch\d+\.js$/.test(x))ch.push(p);else if(/(^|\/)(meta|cast)\.js$/.test(x))core.push(p);else later.push(p)});
+  if(c.guide&&c.id!=="pmp")later.push(c.root+c.guide); // a book's field guide or Glossary (courses.js guide: "guide.js"), with the rest of the book like PMP's
   if(c.labs)core.push(c.root+c.labs);
   ch.sort((a,b)=>chOf(a)-chOf(b));return c._files={core,ch,later,recaps,intros}}
 function chNums(c){return bookFiles(c||COURSE).ch.map(chOf)}
@@ -2142,11 +2143,11 @@ function imgTag(stem,attrs,gone){const f=imgOf(stem);if(!f)return "";return `<im
 function avatar(c,size){const ini=c.name.split(" ").map(w=>w[0]).slice(0,2).join("");let h=0;for(const ch of c.id)h=(h*31+ch.charCodeAt(0))>>>0;const hue=h%360;
   return `<span class="av" style="width:${size}px;height:${size}px;--avh:${hue}">${imgTag("cast/"+c.id,'alt="" loading="lazy"',"this.remove()")}<span>${esc(ini)}</span></span>`}
 /* World page (nav button #worldlink): the People tab is the cast page (#<course>/cast) and Places and things is the field guide
-   (#<course>/guide, #<course>/guide/<id>). The tab bar shows only when the book has a field guide (fgList()); otherwise World is just People.
+   (#<course>/guide, #<course>/guide/<id>); a guide of terms only is named Glossary (fgName). The tab bar shows only when the book has a field guide (fgList()); otherwise World is just People.
    Each tab is its own route, so chapter links, the sheet's full page button and old #<course>/cast links land on the right tab. */
 function worldHead(tab){const k=`<div class="kicker">${esc(COURSE.full_title||COURSE.title)}</div><h1>World</h1>`;if(!fgList().length)return k;
   const t=(id,label)=>`<button class="wtab" type="button" role="tab" id="wtab-${id}" data-wtab="${id}" aria-selected="${tab===id}" aria-controls="wpanel" tabindex="${tab===id?0:-1}">${label}</button>`;
-  return k+`<div class="wtabs" role="tablist" aria-label="World">${t("people","People")}${t("places","Places and things")}</div>`}
+  return k+`<div class="wtabs" role="tablist" aria-label="World">${t("people","People")}${t("places",fgName())}</div>`}
 function worldPanel(tab,html){return fgList().length?`<div id="wpanel" role="tabpanel" aria-labelledby="wtab-${tab}">${html}</div>`:html}
 function worldWire(){const tabs=[...$("page").querySelectorAll("[data-wtab]")];if(!tabs.length)return;
   const go=(id,focus)=>{if(id==="people")renderCast();else renderFieldGuide();if(focus){const b=$("wtab-"+id);if(b)b.focus()}};
@@ -2175,15 +2176,21 @@ function renderCast(id){setTimeout(ambSync,0);setTimeout(navSync,0);
    entries and #<course>/guide/<id> opens one. A level shows once the reader has reached its chapter (fgReach: the furthest Full Course
    chapter finished, started or open now, at least 1; everything with the cast page's spoilers switch on). An svg part marked data-from="N"
    is dropped until chapter N. An entry with nothing reached shows only "Unlocks in chapter N".
-   On a chapter page, fgLink links the first mention of each unlocked entry's alias to a sheet (fgSheet). The link wraps whole words of a
-   single text node (it grows to the spaces around the match), so the page's text and its word boundaries are unchanged: wrapWords and the
-   narration alignment see the same words, and the narration itself is built from the chapter files (tools/pages.mjs), never the page. */
+   On a chapter page, fgLink links the first mention of each unlocked entry's alias to a sheet (fgSheet). The link wraps whole words (it
+   grows to the spaces around the match), so the page's text and its word boundaries are unchanged: wrapWords and the
+   narration alignment see the same words, and the narration itself is built from the chapter files (tools/pages.mjs), never the page.
+   Glossary (2026-12-20): an entry {kind:"term"} with no svg, photo or scene is a term (fgTerm): a text sheet, its kicker, what, and its
+   levels under "On the exam", no picture box, no thumbnail in the list. A guide of terms only is the book's Glossary (World tab, back link).
+   Any book loads courses/<id>/guide.js once its courses.js entry has guide:"guide.js" (bookFiles, the later batch); CPHIMS does. */
 const FG={id:null,inert:null,ret:null};
 function fgList(){const G=window.HALCYON_GUIDE;return COURSE&&G&&Array.isArray(G[COURSE.id])?G[COURSE.id]:[]}
 function fgReach(){if(store.get("spoilers",false))return 99;let r=Math.max(1,storyReach());if(TRACKS.full)TRACKS.full.list().forEach(c=>{if(store.get("c"+keyOf("full",c.num),null))r=Math.max(r,c.num)});if(TRACK==="full"&&CH)r=Math.max(r,CH.num);return r}
 const fgFirst=e=>Math.min(...e.levels.map(l=>l.from));
+const fgTerm=e=>e.kind==="term"&&!e.svg&&!(e.photo&&e.photo.src)&&!(e.scene&&e.scene.src);
+const fgName=()=>{const L=fgList();return L.length&&L.every(fgTerm)?"Glossary":"Places and things"};
+const fgFig=(e,r)=>e.svg?`<figure class="fgfig">${fgSvg(e,r)}</figure>`:""; // no svg, no empty picture box
 const fgLevels=(e,r)=>e.levels.filter(l=>l.from<=r);
-function fgSvg(e,r){const d=document.createElement("div");d.innerHTML=e.svg;d.querySelectorAll("[data-from]").forEach(x=>{if(+x.dataset.from>r)x.remove()});return d.innerHTML}
+function fgSvg(e,r){if(!e.svg)return "";const d=document.createElement("div");d.innerHTML=e.svg;d.querySelectorAll("[data-from]").forEach(x=>{if(+x.dataset.from>r)x.remove()});return d.innerHTML}
 /* Field guide media (2026-10-17; sources, licenses and credits in art/guide/sources.json). An entry may carry a painted scene (e.scene,
    shown only from chapter e.scene.from, its svg labels laid over it in the picture's own viewBox) and a real world photo (e.photo,
    "In real life": caption and credit under it). Both are optional; width and height are set so nothing shifts while they load. */
@@ -2197,27 +2204,29 @@ function fgPhoto(e){const p=e.photo;if(!p||!p.src)return "";
     <figcaption>${p.caption?`<span>${esc(p.caption)}</span> `:""}${fgCredit(p,"Photo:")}</figcaption></figure>`}
 function fgPhotoThumb(e){const p=e.photo;if(!p||!p.src)return "";
   return `<figure class="fgpthumb" data-fgphoto="${esc(e.id)}"><img src="${esc(p.src)}" alt="${esc(p.alt||"")}" width="96" height="72" loading="lazy" decoding="async"><figcaption><b>In real life.</b> ${esc(p.caption||"")} ${fgCredit(p,"Photo:")}</figcaption></figure>`}
-function fgLevelsHTML(e,r){const by=new Map();fgLevels(e,r).forEach(l=>{if(!by.has(l.from))by.set(l.from,[]);by.get(l.from).push(l.text)});
+function fgLevelsHTML(e,r){if(fgTerm(e))return `<div class="story">${fgLevels(e,r).map(l=>`<p>${esc(l.text)}</p>`).join("")}</div>`;const by=new Map();fgLevels(e,r).forEach(l=>{if(!by.has(l.from))by.set(l.from,[]);by.get(l.from).push(l.text)});
   return [...by].map(([n,t])=>`<h3 class="fgch">Chapter ${n}</h3><div class="story">${t.map(x=>`<p>${esc(x)}</p>`).join("")}</div>`).join("")}
 function renderFieldGuide(id){setTimeout(ambSync,0);setTimeout(navSync,0);fgClose(false);
   TRACK="fguide";$("railgame").hidden=true;$("mockcard").hidden=true;const L=fgList(),r=fgReach(),e=id?L.find(x=>x.id===id):null;FG.id=e?e.id:null;
   if(!L.length){renderCast();return} // no field guide: World is just People
-  if(!e){const done=store.get("spoilers",false)?"everything (spoilers on)":`chapter ${r}`;
-    $("page").innerHTML=worldHead("places")+worldPanel("places",`<div class="story"><p>Pictures of the places and machines the story keeps naming, to look at while you listen. Entries fill in as you read, so nothing gets spoiled. You've reached ${done}.</p></div>
-    <div class="fggrid" id="fggrid">${L.map(x=>{const lv=fgLevels(x,r);return lv.length?`<button class="fgcard" type="button" data-fg="${esc(x.id)}"><span class="fgthumb" aria-hidden="true"${x.bg?` style="background:${esc(x.bg)}"`:""}>${fgSvg(x,r)}</span><span class="fgtext"><b>${esc(x.title)}</b><span class="prog">${esc(x.kicker||"")}</span></span></button>`
+  if(!e){const done=store.get("spoilers",false)?"everything (spoilers on)":`chapter ${r}`,gl=fgName()==="Glossary";
+    $("page").innerHTML=worldHead("places")+worldPanel("places",`<div class="story"><p>${gl?"The terms the exam uses, in plain words, and what each one means on the exam.":"Pictures of the places and machines the story keeps naming, to look at while you listen."} Entries fill in as you read, so nothing gets spoiled. You've reached ${done}.</p></div>
+    <div class="fggrid" id="fggrid">${L.map(x=>{const lv=fgLevels(x,r);return lv.length?`<button class="fgcard${fgTerm(x)?" fgterm":""}" type="button" data-fg="${esc(x.id)}">${fgTerm(x)?"":`<span class="fgthumb" aria-hidden="true"${x.bg?` style="background:${esc(x.bg)}"`:""}>${fgSvg(x,r)}</span>`}<span class="fgtext"><b>${esc(x.title)}</b><span class="prog">${esc(x.kicker||"")}</span></span></button>`
       :`<button class="fgcard fglocked" type="button" disabled data-fglocked="${esc(x.id)}"><span class="fgtext"><b>Not reached yet</b><span class="prog">Unlocks in chapter ${fgFirst(x)}</span></span></button>`}).join("")}</div>
     <label class="chk prog mt4"><input type="checkbox" id="spoil" ${store.get("spoilers",false)?"checked":""}> Show everything, including spoilers</label>`);worldWire();
     $("page").querySelectorAll("[data-fg]").forEach(b=>b.onclick=()=>{renderFieldGuide(b.dataset.fg);top()});$("spoil").onchange=ev=>{store.set("spoilers",ev.target.checked);renderFieldGuide()};return}
   const lv=fgLevels(e,r),nx=e.levels.map(l=>l.from).filter(n=>n>r).sort((a,b)=>a-b)[0];
-  $("page").innerHTML=`<div class="kicker"><button class="linkbtn" id="fgback" type="button">Places and things</button>${lv.length&&e.kicker?` · ${esc(e.kicker)}`:""}</div>`+(lv.length
-    ?`<h1>${esc(e.title)}</h1><figure class="fgfig">${fgSvg(e,r)}</figure>${fgScene(e,r)}<h2>What it is</h2><div class="story"><p>${esc(e.what)}</p></div>${fgPhoto(e)}<h2>So far in the story</h2>${fgLevelsHTML(e,r)}${nx?`<p class="prog">More unlocks in chapter ${nx}.</p>`:""}`
+  $("page").innerHTML=`<div class="kicker"><button class="linkbtn" id="fgback" type="button">${fgName()}</button>${lv.length&&e.kicker?` · ${esc(e.kicker)}`:""}</div>`+(!lv.length?"":fgTerm(e)
+    ?`<h1>${esc(e.title)}</h1><div class="story"><p>${esc(e.what)}</p></div><h2>On the exam</h2>${fgLevelsHTML(e,r)}${nx?`<p class="prog">More unlocks in chapter ${nx}.</p>`:""}`
+    :`<h1>${esc(e.title)}</h1>${fgFig(e,r)}${fgScene(e,r)}<h2>What it is</h2><div class="story"><p>${esc(e.what)}</p></div>${fgPhoto(e)}<h2>So far in the story</h2>${fgLevelsHTML(e,r)}${nx?`<p class="prog">More unlocks in chapter ${nx}.</p>`:""}`)+(lv.length?""
     :`<h1>Not reached yet</h1><p class="prog">Unlocks in chapter ${fgFirst(e)}.</p>`);
   $("fgback").onclick=()=>{renderFieldGuide();top()}}
 function fgSheet(id,from){const e=fgList().find(x=>x.id===id);if(!e)return;const r=fgReach();if(!fgLevels(e,r).length)return;fgClose(false);
   const back=document.createElement("div");back.className="wback";back.id="fgshade";back.onclick=()=>fgClose(true);
   const el=document.createElement("section");el.className="wpanel fgsheet";el.id="fgsheet";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-labelledby","fgtitle");el.tabIndex=-1;
   el.innerHTML=`<div class="whead"><h2 id="fgtitle" tabindex="-1">${esc(e.title)}</h2><button type="button" class="btn ghost small" id="fgclose">Close</button></div>
-    <figure class="fgfig">${fgSvg(e,r)}</figure><p class="fgwhat">${esc(e.what)}</p>${fgPhotoThumb(e)}<h3 class="wsub">So far in the story</h3>${fgLevelsHTML(e,r)}
+    ${fgTerm(e)?`${e.kicker?`<div class="kicker">${esc(e.kicker)}</div>`:""}<p class="fgwhat">${esc(e.what)}</p><h3 class="wsub">On the exam</h3>`
+      :`${fgFig(e,r)}<p class="fgwhat">${esc(e.what)}</p>${fgPhotoThumb(e)}<h3 class="wsub">So far in the story</h3>`}${fgLevelsHTML(e,r)}
     <div class="bar"><button type="button" class="btn small" id="fgfull">Open the full page</button></div>`;
   FG.inert=[...document.body.children].filter(x=>!x.inert&&!/^(SCRIPT|STYLE|LINK)$/.test(x.tagName));FG.inert.forEach(x=>x.inert=true);
   document.body.append(back,el);FG.ret=from||null;
@@ -2228,17 +2237,28 @@ function fgSheet(id,from){const e=fgList().find(x=>x.id===id);if(!e)return;const
   $("fgtitle").focus()}
 function fgClose(restore){const p=$("fgsheet"),b=$("fgshade");if(!p&&!b)return;if(p)p.remove();if(b)b.remove();(FG.inert||[]).forEach(x=>x.inert=false);FG.inert=null;
   const t=FG.ret;FG.ret=null;if(restore&&t&&t.isConnected)t.focus()}
-function fgLink(){const pg=$("page");if(!pg||!(TRACK==="full"||TRACK==="ref")||!CH)return;const r=fgReach(),ents=fgList().filter(e=>fgLevels(e,r).length&&(e.aliases||[]).length);if(!ents.length)return;
-  const ps=[...pg.querySelectorAll(".story p")].filter(p=>!p.closest(".prop,.choice,button,a,.recap,.rcatch,.rnote,.wpanel"));
-  const rx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
-  ents.forEach(e=>{const re=new RegExp(`(^|[^A-Za-z0-9])(${e.aliases.map(rx).join("|")})(?![A-Za-z0-9])`,"i");
-    for(const p of ps){const tw=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);let nd,hit=false;
-      while((nd=tw.nextNode())){if(nd.parentNode.closest("a,button"))continue;const v=nd.nodeValue,m=re.exec(v);if(!m)continue;
-        let s=m.index+m[1].length,t=s+m[2].length;while(s>0&&!/\s/.test(v[s-1]))s--;while(t<v.length&&!/\s/.test(v[t]))t++; // whole words only
-        const mid=nd.splitText(s);mid.splitText(t-s);const a=document.createElement("a");a.className="fglink";a.href=`#${COURSE.id}/guide/${e.id}`;a.dataset.fg=e.id;a.setAttribute("aria-haspopup","dialog");
-        mid.parentNode.replaceChild(a,mid);a.appendChild(mid);hit=true;break}
-      if(hit)break}});
+/* fgLink is run again when the whole book arrives (wholeArrived), often after the narration has wrapped the page's words in span.w: an entry
+   already linked is skipped, and a match is found in the paragraph's whole text, so a link can hold whole word spans (it never splits one,
+   so wrapIn finds the same words). A match that runs into or out of a speaker tag (span.said) or a link is left alone; one wholly inside a
+   speaker tag is linked inside it, the tag kept. */
+function fgLink(){const pg=$("page");if(!pg||!(TRACK==="full"||TRACK==="ref")||!CH)return;const r=fgReach(),on=new Set([...pg.querySelectorAll("a.fglink")].map(a=>a.dataset.fg)),
+    ents=fgList().filter(e=>!on.has(e.id)&&fgLevels(e,r).length&&(e.aliases||[]).length);
+  if(ents.length){const ps=[...pg.querySelectorAll(".story p")].filter(p=>!p.closest(".prop,.choice,button,a,.recap,.rcatch,.rnote,.wpanel"));
+    const rx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+    ents.forEach(e=>{const re=new RegExp(`(^|[^A-Za-z0-9])(${e.aliases.map(rx).join("|")})(?![A-Za-z0-9])`,"gi");for(const p of ps)if(fgLinkIn(p,e,re))break})}
   pg.querySelectorAll("a.fglink").forEach(a=>a.onclick=ev=>{ev.preventDefault();ev.stopPropagation();fgSheet(a.dataset.fg,a)})}
+function fgLinkIn(p,e,re){const tw=document.createTreeWalker(p,NodeFilter.SHOW_TEXT),seg=[];let v="",nd,m;
+  while((nd=tw.nextNode())){const no=!!nd.parentNode.closest("a,button");seg.push([nd,v.length,no]);v+=no?"\0".repeat(nd.nodeValue.length):nd.nodeValue} // a link's text can't match
+  const at=(i,end)=>seg.find(([n,o])=>end?i>o&&i<=o+n.nodeValue.length:i>=o&&i<o+n.nodeValue.length);
+  const w=(n,first)=>{const u=n.parentNode;return u.classList&&u.classList.contains("w")&&(first?u.firstChild:u.lastChild)===n};
+  re.lastIndex=0;while((m=re.exec(v))){let s=m.index+m[1].length,t=s+m[2].length;while(s>0&&!/[\s\0]/.test(v[s-1]))s--;while(t<v.length&&!/[\s\0]/.test(v[t]))t++; // whole words only
+    const A=at(s),Z=at(t,true);if(!A||!Z||A[2]||Z[2])continue;const g=document.createRange();g.setStart(A[0],s-A[1]);g.setEnd(Z[0],t-Z[1]);
+    if(s===A[1]&&w(A[0],true))g.setStartBefore(A[0].parentNode);if(t===Z[1]+Z[0].nodeValue.length&&w(Z[0],false))g.setEndAfter(Z[0].parentNode); // whole word spans
+    if(g.cloneContents().querySelector(".said,a,button"))continue; // across a speaker tag's edge (or holding one): leave it
+    const a=document.createElement("a");a.className="fglink";a.href=`#${COURSE.id}/guide/${e.id}`;a.dataset.fg=e.id;a.setAttribute("aria-haspopup","dialog");
+    try{g.surroundContents(a)}catch(x){continue}return true}
+  return false}
+window.__fg={link:()=>fgLink(),wrap:sel=>wrapWords(sel).length}; // for tests/glossary.spec.mjs
 
 
 /* #labtest: every fixture lab in tools/lab_fixture.js on one page, for checking lab kinds no course uses yet. Saved on this device only. */
