@@ -1,6 +1,6 @@
 // Cast wiki for "Exception Noted" (CISA), v2 rebuild (Nico Vaughn, bible v2 2026-12-20). Each section unlocks after the reader reaches
-// the given chapter. Chapters 1 and 2 are written: every card and section is safe at its unlock chapter and true on the best path,
-// written from courses/cisa/full/ch01.js and ch02.js. Add later sections as chapters land, and never unlock a fact before its chapter.
+// the given chapter. Chapters 1 to 3 are written: every card and section is safe at its unlock chapter and true on the best path,
+// written from courses/cisa/full/ch01.js to ch03.js. Add later sections as chapters land, and never unlock a fact before its chapter.
 // No intro lines yet: a card's intro is what its "Hear" button plays, and the new cast has no voice samples recorded (the old
 // cast's samples in cast/voice are the old story). Leonard and Nkechi keep their portraits and looks; the rest have none yet.
 (function(){
@@ -23,14 +23,16 @@ C.cast.push(
     {unlock:1, title:`Who she is`, body:[`Harper and Nico met on the ski club bus in Aspen when they were eight. She broke her nose on a race gate at fifteen and finished the run anyway. She climbs, and there's always chalk on her hands.`,`She's a federal IT examiner now, on the exam that covers Meridian, so she can't tell Nico anything she knows about it.`]},
     {unlock:1, title:`The memos`, body:[`The winter Nico studied for the CISA, Harper recorded voice memos for him on her way to work. He still has every one. They're the lessons in this book. She calls him Vaughn.`]},
     {unlock:2, title:`The plate game`, body:[`On the ski club bus when they were eight, she invented a game: call the first number on the next license plate, a dollar for a 1, five for a 9. She called 9 every time and won every winter. Plates are numbers handed out in order, so a 9 comes up as often as anything. She also made up a trail code, run names and lift numbers standing in for letters, so the coaches couldn't read their notes.`]},
-    {unlock:2, title:`Ten o'clock`, body:[`On Thursday, March 11, the FBI questioned her about the login. She told them about the bar. Her agency put her on leave.`]}],
+    {unlock:2, title:`Ten o'clock`, body:[`On Thursday, March 11, the FBI questioned her about the login. She told them about the bar. Her agency put her on leave.`]},
+    {unlock:3, title:`The west steps`, body:[`At dawn on Friday, March 12, on the Capitol's west steps, Nico cut a tracker out of her coat lining and left it on the fifteenth step. She couldn't tell him what she knew, so she gave him a riddle: check the year. Three mile high markers on those steps, from three different surveys. The mile moved twice.`,`She almost kissed him. She said, After this is over.`]}],
    quote:{unlock:1, text:`You alive?`},
    ties:[{unlock:1,id:`nico`,text:`Her best friend. He tells her he's fine. She never believes it.`},{unlock:1,id:`conrad`,text:`Her father.`}] },
 
  { id:`sienna`, name:`Sienna Brandt`, role:`Runs the night desk for Pellridge Data Services on Meridian's ninth floor, 29.`, firstChapter:1, speaker:`Sienna`,
    look:`Woman, 29, black hair knotted up with a pen through it, gray eyes, a Pellridge fleece over a silk shirt.`,
    sections:[
-    {unlock:1, title:`The night desk`, body:[`Sienna runs the night desk for Pellridge Data Services, the vendor that runs Meridian's nights. At 4:29 on March 5 she crossed the floor with a coffee for Nico, oat milk, no sugar, which he'd never told her.`,`At 4:31 she called the incident with his coffee still in her hand, and declared it inside Meridian's nine minutes with nothing to spare.`]}],
+    {unlock:1, title:`The night desk`, body:[`Sienna runs the night desk for Pellridge Data Services, the vendor that runs Meridian's nights. At 4:29 on March 5 she crossed the floor with a coffee for Nico, oat milk, no sugar, which he'd never told her.`,`At 4:31 she called the incident with his coffee still in her hand, and declared it inside Meridian's nine minutes with nothing to spare.`]},
+    {unlock:3, title:`The loft`, body:[`She lives in a loft in RiNo. She worked a restaurant line at sixteen, which is where the burn scar on her wrist came from, and where she learned to stitch a cut. On Friday night she stitched Nico's hand at her kitchen counter.`]}],
    quote:{unlock:1, text:`You run like someone's always been chasing you.`},
    ties:[{unlock:1,id:`nico`,text:`The auditor at the next desk.`},{unlock:1,id:`marisa`,text:`Meridian's CIO, and the incident owner.`}] },
 
@@ -43,7 +45,8 @@ C.cast.push(
  { id:`gretchen`, name:`Gretchen Wynn`, role:`Meridian's chief financial officer.`, firstChapter:1, speaker:`Gretchen`,
    look:`Woman, a parka over flannel pajama bottoms at five in the morning, a phone face up on the desk.`,
    sections:[
-    {unlock:1, title:`Five in the morning`, body:[`Gretchen drove in from Cherry Hills in a parka over her pajamas. She didn't ask about the man on the stairs. She asked Nico why he was there at three, and then told him not to answer.`]}],
+    {unlock:1, title:`Five in the morning`, body:[`Gretchen drove in from Cherry Hills in a parka over her pajamas. She didn't ask about the man on the stairs. She asked Nico why he was there at three, and then told him not to answer.`]},
+    {unlock:3, title:`Kinder`, body:[`Gretchen owns settlement, reconciliation, IT and internal audit at Meridian, and she signed the exceptions Nico found. On Friday afternoon she asked him to call his findings opportunities to strengthen governance.`]}],
    quote:{unlock:1, text:`Legal has your name. I'm telling you as a courtesy.`},
    ties:[{unlock:1,id:`leonard`,text:`Her director of internal audit.`},{unlock:1,id:`nico`,text:`The one auditor on the floor all night.`}] },
 
@@ -64,7 +67,8 @@ C.cast.push(
  { id:`nkechi`, name:`Nkechi Obi`, role:`FBI special agent, Denver cyber squad.`, firstChapter:1, speaker:`Nkechi`,
    look:`Black woman of Nigerian heritage, about 36, close cropped natural hair, navy parka over a plain blazer, a credential wallet held up steadily, calm and unreadable.`,
    sections:[
-    {unlock:1, title:`The garage`, body:[`Meridian called the FBI at six. Nkechi found Nico in the garage and asked for the incident record, the bridge notes and whatever was on his phone. Informally. Today.`]}],
+    {unlock:1, title:`The garage`, body:[`Meridian called the FBI at six. Nkechi found Nico in the garage and asked for the incident record, the bridge notes and whatever was on his phone. Informally. Today.`]},
+    {unlock:3, title:`One question`, body:[`At 7:31 on Friday, March 12, she called Nico with one question: had he seen Harper Delaney since the ninth? He said no. She thanked him and hung up.`]}],
    quote:{unlock:1, text:`I don't get to say that sentence much.`},
    ties:[{unlock:1,id:`nico`,text:`The auditor who chased a man down the stairs.`}] },
 
@@ -72,7 +76,8 @@ C.cast.push(
    look:`A broad man in a Pellridge fleece, seen from behind in a concrete garage beside a gray SUV.`,
    sections:[
     {unlock:1, title:`The stairs`, body:[`At 4:36 a man in a Pellridge vendor fleece stood up from the last console on Pellridge's row, still signed in, and walked out. Nico ran after him down nine flights. In the garage he spoke German into his phone, looked at Nico over the roof of a gray Tahoe, and drove at him.`,`Nico got three characters of the plate. Nobody at Meridian knows who he is.`]},
-    {unlock:2, title:`Pennsylvania Street`, body:[`On Wednesday evening the gray Tahoe drove past the window of a bar on Larimer Street. That night it sat across from Nico's building with its engine running. Somebody had left a flattened piece of nicotine gum on Nico's roof, right above his kitchen window.`]}],
+    {unlock:2, title:`Pennsylvania Street`, body:[`On Wednesday evening the gray Tahoe drove past the window of a bar on Larimer Street. That night it sat across from Nico's building with its engine running. Somebody had left a flattened piece of nicotine gum on Nico's roof, right above his kitchen window.`]},
+    {unlock:3, title:`The stairwell`, body:[`On Friday night somebody took the bulbs out of every landing in Nico's building and waited on the third floor. He smelled of nicotine gum. He put Nico's hand through the stair window and took his Meridian laptop. Two words, in English: Stay down.`]}],
    quote:{unlock:1, text:`Ja. Erledigt.`},
    ties:[{unlock:1,id:`nico`,text:`Saw his face.`}] },
 
@@ -87,6 +92,13 @@ C.cast.push(
    sections:[
     {unlock:2, title:`Two in the morning`, body:[`At 2:00 on Thursday, March 11, an unknown number called Nico. A soft, unhurried voice with an accent he couldn't place said two sentences and was gone.`]}],
    quote:{unlock:2, text:`You run stairs very well, Mr. Vaughn. Stop running.`},
-   ties:[{unlock:2,id:`nico`,text:`Knows his name, and his stairs.`}] }
+   ties:[{unlock:2,id:`nico`,text:`Knows his name, and his stairs.`}] },
+
+ { id:`kade`, name:`Simon Kade`, role:`Meridian's founder and chairman. 52.`, firstChapter:3, speaker:`Kade`,
+   look:`Man, 52, a cyclist's build, silver at the temples, an easy warm smile, a good suit.`,
+   sections:[
+    {unlock:3, title:`The chairman`, body:[`Kade founded Meridian Clearing and chairs its board. His 300 million dollar insurance claim says a sophisticated outside attack beat controls his company designed with care. On Friday, March 12, he met the people who would restart settlement on Sunday, and he held Nico's hand a second longer than anyone else's.`]}],
+   quote:{unlock:3, text:`We all want the same thing, Nico.`},
+   ties:[{unlock:3,id:`nico`,text:`The auditor who ran down nine flights.`},{unlock:3,id:`gretchen`,text:`His CFO.`}] }
 );
 })();
