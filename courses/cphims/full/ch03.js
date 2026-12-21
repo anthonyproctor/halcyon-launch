@@ -178,7 +178,7 @@
         {t:`All nine together, throttled down, with nobody waiting on anybody.`, s:0, d:{trust:0,conf:-2,health:-2},
           after:`Everything moved, and nothing got anywhere. At midnight the blood tests were still behind the gloves.`,
           why:`Treating every feed the same slows down the ones that matter. Set the order by patient risk, then throttle inside it.`},
-        {t:`Admits, transfers, discharges, then results, then rest by risk.`, s:3, best:true, d:{trust:3,conf:5,health:5},
+        {t:`Admits, transfers, discharges, then results, then the rest by risk.`, s:3, best:true, d:{trust:3,conf:5,health:5},
           after:`<span class="said" data-who="Declan">"Admissions and discharges. A lab result's no good if we don't know what bed it goes to,"</span> I said. <span class="said" data-who="Declan">"Then results. Then whatever's left, by who gets hurt waiting."</span> Kofi opened the first one, and Pueblo started to talk. Who'd come in, who'd gone up, who'd gone home. I watched the discharges go by, one line each. They all look alike. You could lose one in there.`,
           why:`Know what each feed carries. Admission, discharge and transfer messages usually go first, because orders and results need to know where the patient is. Results that somebody will act on come next, then the rest by risk to patients. Billing and supply can wait.`}
       ]},

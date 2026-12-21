@@ -30,12 +30,10 @@
    ],
    "refs": [
     {"ch": 1, "sec": 0, "h": "Know what kind of place you're standing in", "auto": true},
-    {"ch": 5, "sec": 3, "h": "Is it working", "auto": true},
-    {"ch": 6, "sec": 3, "h": "Every road, one yardstick", "auto": true},
-    {"ch": 12, "sec": 0, "h": "Start upstairs", "auto": true}
+    {"ch": 2, "sec": 4, "h": "Safety, rights, and the building", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 666
+   "depth": 447
   },
   {
    "id": "CPHIMS.E2",
@@ -59,11 +57,11 @@
    ],
    "refs": [
     {"ch": 1, "sec": 0, "h": "Know what kind of place you're standing in", "auto": true},
-    {"ch": 1, "sec": 1, "h": "Nobody is an island", "auto": true},
+    {"ch": 1, "sec": 1, "h": "Every line runs somewhere", "auto": true},
     {"ch": 2, "sec": 3, "h": "The rules that make data move", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 392
+   "depth": 400
   },
   {
    "id": "CPHIMS.E3",
@@ -87,10 +85,10 @@
    ],
    "refs": [
     {"ch": 1, "sec": 2, "h": "Who does what", "auto": true},
-    {"ch": 7, "sec": 2, "h": "Who sits at the table", "auto": true}
+    {"ch": 4, "sec": 2, "h": "Who sits at the table", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 200
+   "depth": 209
   },
   {
    "id": "CPHIMS.E4",
@@ -119,7 +117,7 @@
     {"ch": 2, "sec": 3, "h": "The rules that make data move", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 528
+   "depth": 592
   },
   {
    "id": "CPHIMS.E5",
@@ -141,12 +139,9 @@
     "RPM",
     "virtual care"
    ],
-   "refs": [
-    {"ch": 4, "sec": 4, "h": "Does it work, and do they like it", "auto": true},
-    {"ch": 8, "sec": 3, "h": "New things, on purpose", "auto": true}
-   ],
-   "status": "independently assessed",
-   "depth": 123
+   "refs": [],
+   "status": "mentioned",
+   "depth": 0
   },
   {
    "id": "CPHIMS.E6",
@@ -173,7 +168,7 @@
     {"ch": 1, "sec": 3, "h": "What you actually own", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 85
+   "depth": 157
   },
   {
    "id": "CPHIMS.E7",
@@ -200,7 +195,7 @@
     {"ch": 3, "sec": 0, "h": "The pipes in the walls", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 367
+   "depth": 385
   },
   {
    "id": "CPHIMS.C1",
@@ -223,11 +218,9 @@
     "body systems?",
     "IV push"
    ],
-   "refs": [
-    {"ch": 4, "sec": 0, "h": "The words on the order", "auto": true}
-   ],
-   "status": "independently assessed",
-   "depth": 229
+   "refs": [],
+   "status": "mentioned",
+   "depth": 0
   },
   {
    "id": "CPHIMS.C2",
@@ -252,13 +245,10 @@
    ],
    "refs": [
     {"ch": 1, "sec": 3, "h": "What you actually own", "auto": true},
-    {"ch": 3, "sec": 1, "h": "The messages", "auto": true},
-    {"ch": 4, "sec": 1, "h": "The loop, and where it breaks", "auto": true},
-    {"ch": 8, "sec": 2, "h": "Who owns the meaning", "auto": true},
-    {"ch": 9, "sec": 0, "h": "Ways to test", "auto": true}
+    {"ch": 3, "sec": 1, "h": "The messages", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 314
+   "depth": 142
   },
   {
    "id": "CPHIMS.C3",
@@ -282,13 +272,10 @@
     "adherence rates?"
    ],
    "refs": [
-    {"ch": 1, "sec": 3, "h": "What you actually own", "auto": true},
-    {"ch": 4, "sec": 1, "h": "The loop, and where it breaks", "auto": true},
-    {"ch": 4, "sec": 2, "h": "Counting the floor", "auto": true},
-    {"ch": 11, "sec": 4, "h": "Did it work", "auto": true}
+    {"ch": 1, "sec": 3, "h": "What you actually own", "auto": true}
    ],
-   "status": "independently assessed",
-   "depth": 318
+   "status": "explained",
+   "depth": 80
   },
   {
    "id": "CPHIMS.C4",
@@ -311,11 +298,10 @@
     "optimi[sz]ation"
    ],
    "refs": [
-    {"ch": 1, "sec": 3, "h": "What you actually own", "auto": true},
-    {"ch": 4, "sec": 4, "h": "Does it work, and do they like it", "auto": true}
+    {"ch": 1, "sec": 3, "h": "What you actually own", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 114
+   "depth": 34
   },
   {
    "id": "CPHIMS.C5",
@@ -337,12 +323,9 @@
     "scorecards?",
     "statistical process control"
    ],
-   "refs": [
-    {"ch": 5, "sec": 3, "h": "Is it working", "auto": true},
-    {"ch": 5, "sec": 5, "h": "Models that drift", "auto": true}
-   ],
-   "status": "independently assessed",
-   "depth": 311
+   "refs": [],
+   "status": "mentioned",
+   "depth": 0
   },
   {
    "id": "CPHIMS.C6",
@@ -365,12 +348,9 @@
     "content governance",
     "interruptive alerts?"
    ],
-   "refs": [
-    {"ch": 5, "sec": 0, "h": "What decision support is", "auto": true},
-    {"ch": 5, "sec": 1, "h": "When people stop reading", "auto": true}
-   ],
-   "status": "independently assessed",
-   "depth": 331
+   "refs": [],
+   "status": "mentioned",
+   "depth": 0
   },
   {
    "id": "CPHIMS.SA1",
@@ -391,12 +371,9 @@
     "requirements phase",
     "maintenance phase"
    ],
-   "refs": [
-    {"ch": 6, "sec": 0, "h": "Where you are in the life cycle", "auto": true},
-    {"ch": 9, "sec": 0, "h": "Ways to test", "auto": true}
-   ],
-   "status": "independently assessed",
-   "depth": 223
+   "refs": [],
+   "status": "mentioned",
+   "depth": 0
   },
   {
    "id": "CPHIMS.SA2",
@@ -418,14 +395,9 @@
     "current state",
     "future state"
    ],
-   "refs": [
-    {"ch": 4, "sec": 3, "h": "Draw it before you fix it", "auto": true},
-    {"ch": 6, "sec": 1, "h": "What they need, and what's missing", "auto": true},
-    {"ch": 11, "sec": 0, "h": "Four ways to teach", "auto": true},
-    {"ch": 12, "sec": 0, "h": "Start upstairs", "auto": true}
-   ],
-   "status": "independently assessed",
-   "depth": 215
+   "refs": [],
+   "status": "mentioned",
+   "depth": 0
   },
   {
    "id": "CPHIMS.SA3",
@@ -447,12 +419,9 @@
     "kaizen",
     "value stream"
    ],
-   "refs": [
-    {"ch": 4, "sec": 3, "h": "Draw it before you fix it", "auto": true},
-    {"ch": 6, "sec": 2, "h": "Fix it now, or fix it with the project", "auto": true}
-   ],
-   "status": "independently assessed",
-   "depth": 315
+   "refs": [],
+   "status": "mentioned",
+   "depth": 0
   },
   {
    "id": "CPHIMS.SA4",
@@ -474,12 +443,9 @@
     "fishbone",
     "Ishikawa"
    ],
-   "refs": [
-    {"ch": 4, "sec": 3, "h": "Draw it before you fix it", "auto": true},
-    {"ch": 6, "sec": 1, "h": "What they need, and what's missing", "auto": true}
-   ],
-   "status": "independently assessed",
-   "depth": 298
+   "refs": [],
+   "status": "mentioned",
+   "depth": 0
   },
   {
    "id": "CPHIMS.SA5",
@@ -500,11 +466,9 @@
     "cross.?walk",
     "data integration"
    ],
-   "refs": [
-    {"ch": 5, "sec": 3, "h": "Is it working", "auto": true}
-   ],
-   "status": "independently assessed",
-   "depth": 102
+   "refs": [],
+   "status": "mentioned",
+   "depth": 0
   },
   {
    "id": "CPHIMS.SA6",
@@ -526,10 +490,10 @@
     "solution options?"
    ],
    "refs": [
-    {"ch": 6, "sec": 3, "h": "Every road, one yardstick", "auto": true}
+    {"ch": 4, "sec": 0, "h": "Ask before you bid", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 177
+   "depth": 60
   },
   {
    "id": "CPHIMS.SA7",
@@ -549,11 +513,10 @@
     "organizational goals"
    ],
    "refs": [
-    {"ch": 1, "sec": 4, "h": "Strategy comes first", "auto": true},
-    {"ch": 12, "sec": 0, "h": "Start upstairs", "auto": true}
+    {"ch": 1, "sec": 4, "h": "Strategy comes first", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 109
+   "depth": 85
   },
   {
    "id": "CPHIMS.SA8",
@@ -576,11 +539,10 @@
     "break.even"
    ],
    "refs": [
-    {"ch": 6, "sec": 4, "h": "Glenn's arithmetic", "auto": true},
-    {"ch": 7, "sec": 4, "h": "What the contract says", "auto": true}
+    {"ch": 4, "sec": 4, "h": "What the contract says", "auto": true}
    ],
-   "status": "independently assessed",
-   "depth": 160
+   "status": "explained",
+   "depth": 51
   },
   {
    "id": "CPHIMS.SA9",
@@ -600,13 +562,9 @@
     "recommendation memo",
     "executive summary"
    ],
-   "refs": [
-    {"ch": 6, "sec": 0, "h": "Where you are in the life cycle", "auto": true},
-    {"ch": 6, "sec": 5, "h": "Baselines and owners", "auto": true},
-    {"ch": 11, "sec": 4, "h": "Did it work", "auto": true}
-   ],
-   "status": "independently assessed",
-   "depth": 240
+   "refs": [],
+   "status": "mentioned",
+   "depth": 0
   },
   {
    "id": "CPHIMS.SA10",
@@ -629,13 +587,12 @@
     "service level agreements?"
    ],
    "refs": [
-    {"ch": 7, "sec": 0, "h": "Ask before you bid", "auto": true},
-    {"ch": 7, "sec": 1, "h": "The paper", "auto": true},
-    {"ch": 7, "sec": 4, "h": "What the contract says", "auto": true},
-    {"ch": 11, "sec": 2, "h": "The command center", "auto": true}
+    {"ch": 4, "sec": 0, "h": "Ask before you bid", "auto": true},
+    {"ch": 4, "sec": 1, "h": "The paper", "auto": true},
+    {"ch": 4, "sec": 4, "h": "What the contract says", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 294
+   "depth": 226
   },
   {
    "id": "CPHIMS.SB1",
@@ -661,12 +618,10 @@
     {"ch": 3, "sec": 0, "h": "The pipes in the walls", "auto": true},
     {"ch": 3, "sec": 1, "h": "The messages", "auto": true},
     {"ch": 3, "sec": 3, "h": "Devices are on the network too", "auto": true},
-    {"ch": 3, "sec": 4, "h": "Watch the plumbing", "auto": true},
-    {"ch": 6, "sec": 3, "h": "Every road, one yardstick", "auto": true},
-    {"ch": 8, "sec": 3, "h": "New things, on purpose", "auto": true}
+    {"ch": 3, "sec": 4, "h": "Watch the plumbing", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 649
+   "depth": 548
   },
   {
    "id": "CPHIMS.SB2",
@@ -712,11 +667,9 @@
     "trend (review|monitoring)",
     "regulatory change"
    ],
-   "refs": [
-    {"ch": 8, "sec": 3, "h": "New things, on purpose", "auto": true}
-   ],
-   "status": "independently assessed",
-   "depth": 170
+   "refs": [],
+   "status": "mentioned",
+   "depth": 0
   },
   {
    "id": "CPHIMS.SB4",
@@ -741,13 +694,10 @@
    ],
    "refs": [
     {"ch": 3, "sec": 4, "h": "Watch the plumbing", "auto": true},
-    {"ch": 7, "sec": 4, "h": "What the contract says", "auto": true},
-    {"ch": 8, "sec": 0, "h": "Two questions", "auto": true},
-    {"ch": 8, "sec": 1, "h": "Hot, warm, cold", "auto": true},
-    {"ch": 8, "sec": 5, "h": "Irene's page", "auto": true}
+    {"ch": 4, "sec": 4, "h": "What the contract says", "auto": true}
    ],
-   "status": "independently assessed",
-   "depth": 344
+   "status": "explained",
+   "depth": 96
   },
   {
    "id": "CPHIMS.SB5",
@@ -767,11 +717,9 @@
     "hype cycle",
     "technology assessment"
    ],
-   "refs": [
-    {"ch": 8, "sec": 3, "h": "New things, on purpose", "auto": true}
-   ],
-   "status": "independently assessed",
-   "depth": 220
+   "refs": [],
+   "status": "mentioned",
+   "depth": 0
   },
   {
    "id": "CPHIMS.SB6",
@@ -792,13 +740,9 @@
     "master data",
     "data lineage"
    ],
-   "refs": [
-    {"ch": 5, "sec": 3, "h": "Is it working", "auto": true},
-    {"ch": 8, "sec": 2, "h": "Who owns the meaning", "auto": true},
-    {"ch": 10, "sec": 5, "h": "Proving it stays locked", "auto": true}
-   ],
-   "status": "independently assessed",
-   "depth": 130
+   "refs": [],
+   "status": "mentioned",
+   "depth": 0
   },
   {
    "id": "CPHIMS.SC1",
@@ -821,7 +765,7 @@
     "weighted scor(e|ing)"
    ],
    "refs": [
-    {"ch": 7, "sec": 3, "h": "Make them show you", "auto": true}
+    {"ch": 4, "sec": 3, "h": "Make them show you", "auto": true}
    ],
    "status": "independently assessed",
    "depth": 263
@@ -846,14 +790,9 @@
     "version control",
     "configuration management"
    ],
-   "refs": [
-    {"ch": 9, "sec": 3, "h": "The change board", "auto": true},
-    {"ch": 9, "sec": 4, "h": "Cutover is a test too", "auto": true},
-    {"ch": 10, "sec": 3, "h": "Finding the holes", "auto": true},
-    {"ch": 11, "sec": 3, "h": "Keeping it running", "auto": true}
-   ],
-   "status": "independently assessed",
-   "depth": 235
+   "refs": [],
+   "status": "mentioned",
+   "depth": 0
   },
   {
    "id": "CPHIMS.SC3",
@@ -875,12 +814,9 @@
     "e.learning",
     "command center"
    ],
-   "refs": [
-    {"ch": 11, "sec": 0, "h": "Four ways to teach", "auto": true},
-    {"ch": 11, "sec": 2, "h": "The command center", "auto": true}
-   ],
-   "status": "independently assessed",
-   "depth": 115
+   "refs": [],
+   "status": "mentioned",
+   "depth": 0
   },
   {
    "id": "CPHIMS.SC4",
@@ -903,19 +839,9 @@
     "milestones?",
     "project charter"
    ],
-   "refs": [
-    {"ch": 6, "sec": 5, "h": "Baselines and owners", "auto": true},
-    {"ch": 8, "sec": 4, "h": "What comes across", "auto": true},
-    {"ch": 8, "sec": 5, "h": "Irene's page", "auto": true},
-    {"ch": 9, "sec": 2, "h": "Who touches the build", "auto": true},
-    {"ch": 9, "sec": 4, "h": "Cutover is a test too", "auto": true},
-    {"ch": 11, "sec": 0, "h": "Four ways to teach", "auto": true},
-    {"ch": 11, "sec": 1, "h": "The people side", "auto": true},
-    {"ch": 11, "sec": 4, "h": "Did it work", "auto": true},
-    {"ch": 12, "sec": 5, "h": "Keep learning", "auto": true}
-   ],
-   "status": "independently assessed",
-   "depth": 679
+   "refs": [],
+   "status": "mentioned",
+   "depth": 0
   },
   {
    "id": "CPHIMS.SC5",
@@ -937,12 +863,10 @@
     "sustainment"
    ],
    "refs": [
-    {"ch": 2, "sec": 4, "h": "Safety, rights, and the building", "auto": true},
-    {"ch": 8, "sec": 5, "h": "Irene's page", "auto": true},
-    {"ch": 11, "sec": 3, "h": "Keeping it running", "auto": true}
+    {"ch": 2, "sec": 4, "h": "Safety, rights, and the building", "auto": true}
    ],
-   "status": "independently assessed",
-   "depth": 177
+   "status": "explained",
+   "depth": 57
   },
   {
    "id": "CPHIMS.SC6",
@@ -966,15 +890,10 @@
     "Pareto"
    ],
    "refs": [
-    {"ch": 3, "sec": 4, "h": "Watch the plumbing", "auto": true},
-    {"ch": 4, "sec": 4, "h": "Does it work, and do they like it", "auto": true},
-    {"ch": 8, "sec": 3, "h": "New things, on purpose", "auto": true},
-    {"ch": 9, "sec": 6, "h": "The tickets know first", "auto": true},
-    {"ch": 10, "sec": 5, "h": "Proving it stays locked", "auto": true},
-    {"ch": 11, "sec": 2, "h": "The command center", "auto": true}
+    {"ch": 3, "sec": 4, "h": "Watch the plumbing", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 500
+   "depth": 147
   },
   {
    "id": "CPHIMS.SD1",
@@ -996,12 +915,9 @@
     "test scripts?",
     "acceptance test(s|ing)?"
    ],
-   "refs": [
-    {"ch": 9, "sec": 0, "h": "Ways to test", "auto": true},
-    {"ch": 9, "sec": 1, "h": "Count what you find", "auto": true}
-   ],
-   "status": "independently assessed",
-   "depth": 280
+   "refs": [],
+   "status": "mentioned",
+   "depth": 0
   },
   {
    "id": "CPHIMS.SD2",
@@ -1023,12 +939,9 @@
     "security audits?",
     "change control"
    ],
-   "refs": [
-    {"ch": 9, "sec": 2, "h": "Who touches the build", "auto": true},
-    {"ch": 10, "sec": 3, "h": "Finding the holes", "auto": true}
-   ],
-   "status": "independently assessed",
-   "depth": 90
+   "refs": [],
+   "status": "mentioned",
+   "depth": 0
   },
   {
    "id": "CPHIMS.SD3",
@@ -1049,11 +962,10 @@
     "validat(e|ing|ion) against"
    ],
    "refs": [
-    {"ch": 7, "sec": 4, "h": "What the contract says", "auto": true},
-    {"ch": 9, "sec": 1, "h": "Count what you find", "auto": true}
+    {"ch": 4, "sec": 4, "h": "What the contract says", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 164
+   "depth": 85
   },
   {
    "id": "CPHIMS.SD4",
@@ -1075,16 +987,9 @@
     "key performance indicators?",
     "KPIs?"
    ],
-   "refs": [
-    {"ch": 4, "sec": 4, "h": "Does it work, and do they like it", "auto": true},
-    {"ch": 6, "sec": 4, "h": "Glenn's arithmetic", "auto": true},
-    {"ch": 6, "sec": 5, "h": "Baselines and owners", "auto": true},
-    {"ch": 11, "sec": 2, "h": "The command center", "auto": true},
-    {"ch": 11, "sec": 4, "h": "Did it work", "auto": true},
-    {"ch": 12, "sec": 2, "h": "Numbers with a yardstick", "auto": true}
-   ],
-   "status": "independently assessed",
-   "depth": 243
+   "refs": [],
+   "status": "mentioned",
+   "depth": 0
   },
   {
    "id": "CPHIMS.SE1",
@@ -1109,12 +1014,10 @@
    "refs": [
     {"ch": 1, "sec": 2, "h": "Who does what", "auto": true},
     {"ch": 2, "sec": 1, "h": "HIPAA is two rules and a bigger stick", "auto": true},
-    {"ch": 3, "sec": 0, "h": "The pipes in the walls", "auto": true},
-    {"ch": 8, "sec": 1, "h": "Hot, warm, cold", "auto": true},
-    {"ch": 10, "sec": 0, "h": "Three promises", "auto": true}
+    {"ch": 3, "sec": 0, "h": "The pipes in the walls", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 337
+   "depth": 253
   },
   {
    "id": "CPHIMS.SE2",
@@ -1136,13 +1039,9 @@
     "ransomware",
     "phishing"
    ],
-   "refs": [
-    {"ch": 10, "sec": 3, "h": "Finding the holes", "auto": true},
-    {"ch": 10, "sec": 5, "h": "Proving it stays locked", "auto": true},
-    {"ch": 12, "sec": 0, "h": "Start upstairs", "auto": true}
-   ],
-   "status": "independently assessed",
-   "depth": 339
+   "refs": [],
+   "status": "mentioned",
+   "depth": 0
   },
   {
    "id": "CPHIMS.SE3",
@@ -1164,11 +1063,9 @@
     "termination of access",
     "unique user (ID|identification)"
    ],
-   "refs": [
-    {"ch": 10, "sec": 1, "h": "Who gets in", "auto": true}
-   ],
-   "status": "independently assessed",
-   "depth": 229
+   "refs": [],
+   "status": "mentioned",
+   "depth": 0
   },
   {
    "id": "CPHIMS.SE4",
@@ -1191,11 +1088,9 @@
     "encryption",
     "audit controls?"
    ],
-   "refs": [
-    {"ch": 10, "sec": 2, "h": "Three kinds of controls", "auto": true}
-   ],
-   "status": "independently assessed",
-   "depth": 187
+   "refs": [],
+   "status": "mentioned",
+   "depth": 0
   },
   {
    "id": "CPHIMS.SE5",
@@ -1218,11 +1113,10 @@
    ],
    "refs": [
     {"ch": 1, "sec": 2, "h": "Who does what", "auto": true},
-    {"ch": 7, "sec": 2, "h": "Who sits at the table", "auto": true},
-    {"ch": 12, "sec": 3, "h": "Write the jobs down", "auto": true}
+    {"ch": 4, "sec": 2, "h": "Who sits at the table", "auto": true}
    ],
-   "status": "independently assessed",
-   "depth": 244
+   "status": "explained",
+   "depth": 157
   },
   {
    "id": "CPHIMS.SE6",
@@ -1243,12 +1137,9 @@
     "data criticality",
     "legal hold"
    ],
-   "refs": [
-    {"ch": 10, "sec": 4, "h": "Whose data, and how long", "auto": true},
-    {"ch": 10, "sec": 5, "h": "Proving it stays locked", "auto": true}
-   ],
-   "status": "independently assessed",
-   "depth": 190
+   "refs": [],
+   "status": "mentioned",
+   "depth": 0
   },
   {
    "id": "CPHIMS.SE7",
@@ -1269,12 +1160,9 @@
     "penetration test(s|ing)?",
     "control testing"
    ],
-   "refs": [
-    {"ch": 9, "sec": 2, "h": "Who touches the build", "auto": true},
-    {"ch": 10, "sec": 5, "h": "Proving it stays locked", "auto": true}
-   ],
-   "status": "independently assessed",
-   "depth": 222
+   "refs": [],
+   "status": "mentioned",
+   "depth": 0
   },
   {
    "id": "CPHIMS.L1",
@@ -1295,11 +1183,10 @@
     "strategic objectives?"
    ],
    "refs": [
-    {"ch": 1, "sec": 4, "h": "Strategy comes first", "auto": true},
-    {"ch": 12, "sec": 0, "h": "Start upstairs", "auto": true}
+    {"ch": 1, "sec": 4, "h": "Strategy comes first", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 135
+   "depth": 85
   },
   {
    "id": "CPHIMS.L2",
@@ -1323,7 +1210,7 @@
     {"ch": 1, "sec": 4, "h": "Strategy comes first", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 330
+   "depth": 337
   },
   {
    "id": "CPHIMS.L3",
@@ -1343,13 +1230,9 @@
     "future needs",
     "technology needs"
    ],
-   "refs": [
-    {"ch": 1, "sec": 3, "h": "What you actually own", "auto": true},
-    {"ch": 8, "sec": 3, "h": "New things, on purpose", "auto": true},
-    {"ch": 12, "sec": 1, "h": "More asks than hands", "auto": true}
-   ],
-   "status": "independently assessed",
-   "depth": 243
+   "refs": [],
+   "status": "mentioned",
+   "depth": 0
   },
   {
    "id": "CPHIMS.L4",
@@ -1369,11 +1252,9 @@
     "strategic alignment",
     "multi.year plan"
    ],
-   "refs": [
-    {"ch": 12, "sec": 0, "h": "Start upstairs", "auto": true}
-   ],
-   "status": "independently assessed",
-   "depth": 96
+   "refs": [],
+   "status": "mentioned",
+   "depth": 0
   },
   {
    "id": "CPHIMS.L5",
@@ -1395,11 +1276,10 @@
     "performance metrics"
    ],
    "refs": [
-    {"ch": 7, "sec": 1, "h": "The paper", "auto": true},
-    {"ch": 11, "sec": 2, "h": "The command center", "auto": true}
+    {"ch": 4, "sec": 1, "h": "The paper", "auto": true}
    ],
-   "status": "independently assessed",
-   "depth": 87
+   "status": "explained",
+   "depth": 42
   },
   {
    "id": "CPHIMS.L6",
@@ -1419,11 +1299,9 @@
     "usability surveys?",
     "customer satisfaction"
    ],
-   "refs": [
-    {"ch": 4, "sec": 4, "h": "Does it work, and do they like it", "auto": true}
-   ],
-   "status": "independently assessed",
-   "depth": 152
+   "refs": [],
+   "status": "mentioned",
+   "depth": 0
   },
   {
    "id": "CPHIMS.L7",
@@ -1442,11 +1320,9 @@
     "IT constraints",
     "managing expectations"
    ],
-   "refs": [
-    {"ch": 12, "sec": 1, "h": "More asks than hands", "auto": true}
-   ],
-   "status": "independently assessed",
-   "depth": 221
+   "refs": [],
+   "status": "mentioned",
+   "depth": 0
   },
   {
    "id": "CPHIMS.L8",
@@ -1466,11 +1342,10 @@
     "governance documents?"
    ],
    "refs": [
-    {"ch": 2, "sec": 0, "h": "Four kinds of rules", "auto": true},
-    {"ch": 12, "sec": 3, "h": "Write the jobs down", "auto": true}
+    {"ch": 2, "sec": 0, "h": "Four kinds of rules", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 187
+   "depth": 44
   },
   {
    "id": "CPHIMS.L9",
@@ -1492,11 +1367,10 @@
    ],
    "refs": [
     {"ch": 2, "sec": 1, "h": "HIPAA is two rules and a bigger stick", "auto": true},
-    {"ch": 2, "sec": 3, "h": "The rules that make data move", "auto": true},
-    {"ch": 10, "sec": 7, "h": "When it's a breach", "auto": true}
+    {"ch": 2, "sec": 3, "h": "The rules that make data move", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 221
+   "depth": 237
   },
   {
    "id": "CPHIMS.L10",
@@ -1519,7 +1393,7 @@
     {"ch": 2, "sec": 4, "h": "Safety, rights, and the building", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 143
+   "depth": 138
   },
   {
    "id": "CPHIMS.L11",
@@ -1539,11 +1413,9 @@
     "EMRAM",
     "national averages?"
    ],
-   "refs": [
-    {"ch": 12, "sec": 2, "h": "Numbers with a yardstick", "auto": true}
-   ],
-   "status": "independently assessed",
-   "depth": 193
+   "refs": [],
+   "status": "mentioned",
+   "depth": 0
   },
   {
    "id": "CPHIMS.L12",
@@ -1567,7 +1439,7 @@
     {"ch": 1, "sec": 4, "h": "Strategy comes first", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 287
+   "depth": 272
   },
   {
    "id": "CPHIMS.L13",
@@ -1587,12 +1459,9 @@
     "parking lot",
     "meeting minutes"
    ],
-   "refs": [
-    {"ch": 5, "sec": 4, "h": "Running the room", "auto": true},
-    {"ch": 12, "sec": 4, "h": "The room", "auto": true}
-   ],
-   "status": "independently assessed",
-   "depth": 407
+   "refs": [],
+   "status": "mentioned",
+   "depth": 0
   },
   {
    "id": "CPHIMS.L14",
@@ -1612,11 +1481,9 @@
     "engagement model",
     "subject matter expert"
    ],
-   "refs": [
-    {"ch": 11, "sec": 1, "h": "The people side", "auto": true}
-   ],
-   "status": "independently assessed",
-   "depth": 224
+   "refs": [],
+   "status": "mentioned",
+   "depth": 0
   },
   {
    "id": "CPHIMS.L15",
@@ -1636,11 +1503,9 @@
     "learning management system",
     "LMS"
    ],
-   "refs": [
-    {"ch": 11, "sec": 0, "h": "Four ways to teach", "auto": true}
-   ],
-   "status": "independently assessed",
-   "depth": 191
+   "refs": [],
+   "status": "mentioned",
+   "depth": 0
   },
   {
    "id": "CPHIMS.L16",
@@ -1659,11 +1524,9 @@
     "conferences?",
     "CEUs?"
    ],
-   "refs": [
-    {"ch": 12, "sec": 5, "h": "Keep learning", "auto": true}
-   ],
-   "status": "independently assessed",
-   "depth": 219
+   "refs": [],
+   "status": "mentioned",
+   "depth": 0
   },
   {
    "id": "CPHIMS.L17",
@@ -1686,10 +1549,10 @@
     "risk owners?"
    ],
    "refs": [
-    {"ch": 10, "sec": 3, "h": "Finding the holes", "auto": true}
+    {"ch": 2, "sec": 2, "h": "When the breach is the event", "auto": true}
    ],
-   "status": "independently assessed",
-   "depth": 152
+   "status": "explained",
+   "depth": 135
   },
   {
    "id": "CPHIMS.L18",
@@ -1709,7 +1572,7 @@
     "partnership"
    ],
    "refs": [
-    {"ch": 7, "sec": 5, "h": "Clean hands", "auto": true}
+    {"ch": 4, "sec": 5, "h": "Clean hands", "auto": true}
    ],
    "status": "independently assessed",
    "depth": 161
@@ -1730,12 +1593,9 @@
     "executive summary",
     "so what"
    ],
-   "refs": [
-    {"ch": 6, "sec": 5, "h": "Baselines and owners", "auto": true},
-    {"ch": 12, "sec": 4, "h": "The room", "auto": true}
-   ],
-   "status": "independently assessed",
-   "depth": 162
+   "refs": [],
+   "status": "mentioned",
+   "depth": 0
   },
   {
    "id": "CPHIMS.L20",
@@ -1756,11 +1616,9 @@
     "burning platform",
     "adoption"
    ],
-   "refs": [
-    {"ch": 11, "sec": 1, "h": "The people side", "auto": true}
-   ],
-   "status": "independently assessed",
-   "depth": 212
+   "refs": [],
+   "status": "mentioned",
+   "depth": 0
   },
   {
    "id": "CPHIMS.L21",
@@ -1781,11 +1639,10 @@
     "span of control"
    ],
    "refs": [
-    {"ch": 1, "sec": 2, "h": "Who does what", "auto": true},
-    {"ch": 12, "sec": 3, "h": "Write the jobs down", "auto": true}
+    {"ch": 1, "sec": 2, "h": "Who does what", "auto": true}
    ],
-   "status": "independently assessed",
-   "depth": 230
+   "status": "explained",
+   "depth": 68
   },
   {
    "id": "CPHIMS.L22",
@@ -1806,12 +1663,10 @@
     "competency checklist"
    ],
    "refs": [
-    {"ch": 3, "sec": 4, "h": "Watch the plumbing", "auto": true},
-    {"ch": 11, "sec": 0, "h": "Four ways to teach", "auto": true},
-    {"ch": 12, "sec": 5, "h": "Keep learning", "auto": true}
+    {"ch": 3, "sec": 4, "h": "Watch the plumbing", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 124
+   "depth": 63
   },
   {
    "id": "CPHIMS.L23",
@@ -1832,11 +1687,9 @@
     "programs? management",
     "resource contention"
    ],
-   "refs": [
-    {"ch": 9, "sec": 5, "h": "What you can't trade quietly", "auto": true}
-   ],
-   "status": "independently assessed",
-   "depth": 228
+   "refs": [],
+   "status": "mentioned",
+   "depth": 0
   },
   {
    "id": "CPHIMS.L24",
@@ -1861,10 +1714,10 @@
    ],
    "refs": [
     {"ch": 2, "sec": 1, "h": "HIPAA is two rules and a bigger stick", "auto": true},
-    {"ch": 7, "sec": 1, "h": "The paper", "auto": true}
+    {"ch": 4, "sec": 1, "h": "The paper", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 98
+   "depth": 111
   },
   {
    "id": "CPHIMS.L25",
@@ -1886,13 +1739,10 @@
     "contingency (reserve|fund)",
     "depreciation"
    ],
-   "refs": [
-    {"ch": 6, "sec": 4, "h": "Glenn's arithmetic", "auto": true},
-    {"ch": 12, "sec": 2, "h": "Numbers with a yardstick", "auto": true}
-   ],
-   "status": "independently assessed",
-   "depth": 184
+   "refs": [],
+   "status": "mentioned",
+   "depth": 0
   }
  ],
- "seeded": "2026-12-20"
+ "seeded": "2026-12-21"
 }
