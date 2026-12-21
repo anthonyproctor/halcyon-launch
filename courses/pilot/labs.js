@@ -52,9 +52,9 @@ const metarSample="METAR KAPA 061153Z 07009KT 2SM BR OVC004 09/08 A3021 RMK AO2 
 const fmtVis=c=>c.visP?"more than 6 statute miles (P6SM)":`${c.vis} statute mile${c.vis===1?"":"s"}`;
 
 LABS.pilot={
-3:[{id:"p3metar",kind:"live",title:"Decode Centennial, right now",
-  hook:[`Enough of my made up reports. This one's real. It's Centennial as of the last hour, and it doesn't care whether you've had coffee.`,`Decode the four things I'd ask you for before we walk to the airplane. Then look out a window and see if it agrees.`],
-  live:{url:"/api/metar?ids=KAPA",sample:metarSample,parse:metar,sampleNote:"Sample report from chapter 3 (the live feed didn't answer). The lab works the same way.",
+3:[{id:"p3metar",kind:"live",title:"Decode Eagle, right now",
+  hook:[`Enough of my made up reports. This one's real. It's Eagle County as of the last hour, and it doesn't care whether you've had coffee.`,`Decode the four things I'd ask you for before we walk to the airplane. Then look out a window and see if it agrees.`],
+  live:{url:"/api/metar?ids=KEGE",sample:metarSample,parse:metar,sampleNote:"Sample report from chapter 3 (the live feed didn't answer). The lab works the same way.",
     show:c=>`Everything after RMK is remarks. You can skip them for this.`,
     tests:[["METAR KAPA 111753Z 21017G22KT 10SM FEW070 SCT130 SCT200 25/04 A2987 RMK AO2 PK WND 23029/1716",c=>c.wind.dir===210&&c.wind.spd===17&&c.wind.gust===22&&c.vis===10&&c.ceil===null&&c.alt===29.87],
       ["METAR KDEN 010000Z VRB03KT P6SM BKN012 OVC030 10/05 A3001",c=>c.wind.dir==="VRB"&&c.visP&&c.vis===6&&c.ceil===1200],

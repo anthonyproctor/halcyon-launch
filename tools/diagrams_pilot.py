@@ -852,7 +852,7 @@ def c3_cloudbase():
     g += T(250, 400, ["Dewpoint", "minus 3, drops", "0.5° per 1,000"], 22, "start", TEAL, lh=26)
     s, y = rows(560, [("Spread", "12 minus (minus 3) is 15°C. The two close about 2.5°C every 1,000 feet.", INK),
                       ("Divide by 2.5, times 1,000", "15 divided by 2.5 is 6, so about 6,000 feet AGL. In °F the PHAK divides by 4.4.", TEAL),
-                      ("Make it MSL", "Add the field elevation: 6,000 plus 5,885 is about 11,900 MSL.", MAR)], 44)
+                      ("Make it MSL", "Add the field elevation at Eagle: 6,000 plus 6,547 is about 12,500 MSL.", MAR)], 44)
     g += s
     s, y = note(y, "An estimate, best for puffy cumulus built by surface heating.", 44)
     g += s
@@ -1868,33 +1868,31 @@ def front(cx, cy, bank, s=1.0, c=LINE):
 
 
 def c7_room():
-    g = title("How much room is under the shelf")
-    Y = lambda ft: round(610 - (ft - 5300) * 0.18)
-    g += f'<rect x="30" y="76" width="580" height="{Y(8000) - 76}" fill="#c7d7ee"/><path d="M30 {Y(8000)}H610" stroke="{BLUE}" stroke-width="5"/>'
-    g += T(320, Y(8000) - 14, "Class B floor 8,000 MSL", 24, "middle", BLUE)
-    cols = [("Over the field", 5885, 30, None, "5,885"), ("Over Bennett", 5506, 326, 7700, "about 5,500")]
+    g = title("How much room over the rocks")
+    Y = lambda ft: round(700 - (ft - 6000) * 0.072)
+    g += f'<rect x="30" y="76" width="580" height="{Y(13500) - 76}" fill="#e6e6e6"/>' + cloud(320, Y(13500) - 30, 260, 50)
+    g += T(320, Y(13500) + 26, "Cloud base 13,500", 22, "middle", INK2, 400)
+    g += line(30, Y(12500), 610, Y(12500), BLUE, 4) + T(320, Y(12500) - 10, "Top: 12,500 (1,000 under the clouds, and the oxygen line)", 21, "middle", BLUE)
+    cols = [("Over the field", 6547, 30, None, "6,547"), ("Practice area", 7800, 326, 10500, "about 7,800")]
     for nm, gnd, x, entry, gl in cols:
         w = 284
-        g += f'<rect x="{x}" y="{Y(8000)}" width="{w}" height="{Y(gnd) - Y(8000)}" fill="#dbe7ee"/>'
-        g += f'<rect x="{x}" y="{Y(gnd)}" width="{w}" height="{Y(5300) - Y(gnd) + 20}" fill="#c9b98f"/>'
+        g += f'<rect x="{x}" y="{Y(12500)}" width="{w}" height="{Y(gnd) - Y(12500)}" fill="#dbe7ee"/>'
+        g += f'<rect x="{x}" y="{Y(gnd)}" width="{w}" height="{Y(6000) - Y(gnd) + 20}" fill="#c9b98f"/>'
         g += T(x + w / 2, Y(gnd) + 34, [nm, f"ground {gl}"], 22, "middle", INK, lh=26)
         floor = gnd + 1500
         g += line(x, Y(floor), x + w, Y(floor), RED, 4, "10 7") + T(x + w - 8, Y(floor) + 28, f"1,500 AGL: {floor:,}", 22, "end", RED)
-        room = 8000 - floor
-        g += arrow(x + 40, Y(floor) - 4, x + 40, Y(8000) + 8, MAR, 5, 16) + arrow(x + 40, Y(8000) + 12, x + 40, Y(floor) - 8, MAR, 5, 16)
-        g += T(x + 54, (Y(floor) + Y(8000)) / 2 + 10, f"{room} feet", 24, "start", MAR)
         if entry:
-            g += line(x, Y(entry), x + w, Y(entry), INK, 3) + T(x + w - 8, Y(entry) - 8, "Enter at 7,700", 22, "end", INK)
+            g += line(x, Y(entry), x + w, Y(entry), INK, 3) + T(x + w - 8, Y(entry) - 8, "Enter at 10,500", 22, "end", INK)
             g += f'<rect x="{x}" y="{Y(gnd + 1000)}" width="{w}" height="{Y(gnd + 600) - Y(gnd + 1000)}" fill="#e3ead7" opacity=".9"/>'
             g += T(x + w / 2, Y(gnd + 800) + 8, "600 to 1,000 AGL", 22, "middle", DARKER[GRN])
-    g += line(316, Y(8000), 316, Y(5300) + 20, CRM, 8)
-    s, y = rows(Y(5300) + 50, [("Slow flight and stalls", "The ACS has you finish no lower than 1,500 feet AGL. A stall recovery is allowed to lose altitude.", RED),
-                               ("Over the field", "5,885 plus 1,500 is 7,385. Under an 8,000 floor, that's only 615 feet of room. Too tight.", MAR),
-                               ("Over Bennett", "Ground about 5,500. 1,500 AGL is 7,006: 994 feet of room. Enter at 7,700, 300 under the shelf.", TEAL),
-                               ("Ground reference", "Flown low on purpose, 600 to 1,000 AGL: about 6,100 to 6,500 over Bennett.", DARKER[GRN])], 44)
+    g += line(316, Y(12500), 316, Y(6000) + 20, CRM, 8)
+    s, y = rows(Y(6000) + 50, [("Slow flight and stalls", "The ACS has you finish no lower than 1,500 feet AGL, over the ground under you. A stall recovery is allowed to lose altitude.", RED),
+                               ("The top", "Above 10,000 MSL in Class E, stay 1,000 feet below the clouds with 5 miles. Above 12,500, the oxygen clock starts.", BLUE),
+                               ("Practice area", "Ground about 7,800. 1,500 AGL is 9,300. Enter at 10,500, with 2,000 feet of room up to 12,500.", TEAL),
+                               ("Ground reference", "Flown low on purpose, 600 to 1,000 AGL: about 8,400 to 8,800 over the practice area.", DARKER[GRN])], 44)
     g += s
     h = y + 12
-    return card(h, g, "Altitude room under the Class B"), h
+    return card(h, g, "Altitude room over mountain terrain"), h
 
 
 DIAGRAMS["c7-room"] = c7_room
@@ -2121,7 +2119,7 @@ def c8_oxygen():
         y += 90
     y += 20
     g += T(30, y, "The AIM recommends more", 24)
-    s, y = rows(y + 18, [("Above 10,000 by day", "", TEAL), ("Above 5,000 at night", "Night vision starts to go as low as 5,000. Centennial is 5,885.", TEAL)], 44)
+    s, y = rows(y + 18, [("Above 10,000 by day", "", TEAL), ("Above 5,000 at night", "Night vision starts to go as low as 5,000. Eagle is 6,547.", TEAL)], 44)
     g += s
     g += T(30, y + 24, "Time of useful consciousness, no oxygen", 24)
     y += 42
@@ -2129,7 +2127,7 @@ def c8_oxygen():
         g += f'<rect x="30" y="{y}" width="580" height="50" fill="{"#ffffff" if i % 2 == 0 else PANEL}"/>'
         g += T(50, y + 33, f"{ft} feet", 23, "start", INK) + T(590, y + 33, t, 23, "end", RED)
         y += 50
-    s, y = note(y + 20, "From half an hour to a few minutes in 5,000 feet: it falls off a cliff. Living in Denver doesn't buy you anything.", 44)
+    s, y = note(y + 20, "From half an hour to a few minutes in 5,000 feet: it falls off a cliff. Living in the mountains doesn't buy you anything.", 44)
     g += s
     h = y + 26
     return card(h, g, "Supplemental oxygen and time of useful consciousness"), h

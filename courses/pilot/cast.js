@@ -1,6 +1,6 @@
 // Cast wiki for "Payload" (Private Pilot), rebuilt 2026-12-20 (Callum Brody). Each section unlocks after the reader reaches the
-// given chapter. Chapters 1 and 2 are written: every card and section is safe for the chapter it unlocks at and true on every decision
-// path, written from courses/pilot/full/ch01.js and ch02.js. Add later sections as chapters land, and never unlock a fact before its chapter.
+// given chapter. Chapters 1 to 3 are written: every card and section is safe for the chapter it unlocks at and true on every decision
+// path, written from courses/pilot/full/ch01.js to ch03.js. Add later sections as chapters land, and never unlock a fact before its chapter.
 // No intro lines yet: a card's intro is what its "Hear" button plays, and the old samples in cast/voice are the old story
 // (Danny's Logbook), so nobody gets one until the new cast is recorded. Abby, Marisol and Biscuit keep their portraits.
 (function(){
@@ -13,7 +13,8 @@ C.cast.push(
    sections:[
     {unlock:1, title:`Who he is`, body:[`Callum skis big mountain lines for film, and his sister Jules has shot every one of them. He's read the Hourglass at Bellows for ten winters. He learned his Spanish at sixteen in restaurant kitchens in Grand Junction.`,`Last March he fell eight hundred feet in Alaska. The helicopter bill settled at a hundred and ninety six thousand dollars, fourteen thousand on the first of every month. He can recite it like a frequency.`]},
     {unlock:1, title:`Friday, December 11`, body:[`At first light his sister said go, and he walked off the slope instead. At 11:20 it slid anyway, and he dug a buried guest out at nine minutes.`,`That afternoon he finally used the discovery flight Jules gave him for his birthday. That night he slept in his truck at the Eagle airport, with BRODY LINES on both doors in letters a foot high.`]},
-    {unlock:2, title:`The hangar floor`, body:[`At 2:40 in the morning a big man knocked on his truck window and said two words. Callum packed a gunshot wound on Summit Air's hangar floor and held it for two hours.`,`In January he read a frozen reservoir for Gage Voss in the dark and told a King Air where to stop. It stopped there.`]}],
+    {unlock:2, title:`The hangar floor`, body:[`At 2:40 in the morning a big man knocked on his truck window and said two words. Callum packed a gunshot wound on Summit Air's hangar floor and held it for two hours.`,`In January he read a frozen reservoir for Gage Voss in the dark and told a King Air where to stop. It stopped there.`]},
+    {unlock:3, title:`Right seat, left seat`, body:[`In January Voss put him in the left seat of a gray 172 at night and had him land it on bare ice by the light of his own flares, five times. It was the best line he'd skied in a year.`,`The same month, with Abby, a mountain wave he couldn't see dropped Biscuit fifteen hundred feet a minute toward a ridge, and they flew it out together.`]}],
    quote:{unlock:1, text:`Not today.`},
    ties:[{unlock:1,id:`jules`,text:`His little sister. She films everything.`},{unlock:1,id:`tavo`,text:`His best friend. Had him at seven.`},{unlock:1,id:`abby`,text:`His instructor, for the first hour, anyway.`},{unlock:1,id:`biscuit`,text:`The first line in his logbook.`},{unlock:2,id:`voss`,text:`Pays him in cash.`},{unlock:2,id:`nestor`,text:`Held his leg for two hours.`}] },
 
@@ -22,7 +23,8 @@ C.cast.push(
    sections:[
     {unlock:1, title:`The far ridge`, body:[`Jules lies on her stomach on the far ridge behind a lens as long as her arm, with a radio on each shoulder. She talks in shot lists when she's nervous. Wide, then tight, then you.`,`She runs Brody Lines, the little company that holds her brother's name. She lives in Minturn, and she's the only person who calls him Cal.`]},
     {unlock:1, title:`The voucher`, body:[`She gave Callum a discovery flight for his birthday. On the back, in her handwriting: Since you were nine. Don't be weird about it.`]},
-    {unlock:2, title:`The party`, body:[`Her Christmas party in Minturn had forty people in a duplex built for twenty, and a red punch in a mop bucket. When Dex stopped breathing on her bathroom floor, she ran barefoot across the street in the snow for the red bag under her brother's truck seat.`]}],
+    {unlock:2, title:`The party`, body:[`Her Christmas party in Minturn had forty people in a duplex built for twenty, and a red punch in a mop bucket. When Dex stopped breathing on her bathroom floor, she ran barefoot across the street in the snow for the red bag under her brother's truck seat.`]},
+    {unlock:3, title:`The edit bay`, body:[`She cuts his films at one in the morning in the spare room in Minturn, under a desk lamp you turn on by screwing in the bulb. She never uses radio audio. She cuts to music.`,`She sold her B camera in September. She misses it. She'd sell it again.`]}],
    quote:{unlock:1, text:`Cal. It's gold. I will kill you and edit it to look like an accident.`},
    ties:[{unlock:1,id:`callum`,text:`Her big brother.`},{unlock:1,id:`dex`,text:`Her camera assistant. Carries the tripods.`}] },
 
@@ -31,7 +33,8 @@ C.cast.push(
    sections:[
     {unlock:1, title:`Who she is`, body:[`Abby teaches mountain flying for the Eagle Valley Flying Club. She starts at the airlines on May 2, and the club knows it. She hands you the club checklist and follows you around the airplane while you do it.`,`On a discovery flight she lets you do the walkaround and keeps her mouth shut. Mostly.`]},
     {unlock:1, title:`The first line`, body:[`After the flight she wrote it up in Callum's new logbook. Discovery flight, Cessna 172, N4791E, KEGE local. 0.8 dual. Her signature, small and square.`]},
-    {unlock:2, title:`The three o'clock`, body:[`Callum paid for one lesson himself. Abby taught it below ten thousand feet, with Biscuit's ADS-B box placarded, and laughed at him over Gypsum when the carb iced.`,`She notices who pays for whose lessons.`]}],
+    {unlock:2, title:`The three o'clock`, body:[`Callum paid for one lesson himself. Abby taught it below ten thousand feet, with Biscuit's ADS-B box placarded, and laughed at him over Gypsum when the carb iced.`,`She notices who pays for whose lessons.`]},
+    {unlock:3, title:`The wave`, body:[`When a wave nobody could see pushed Biscuit down toward a ridge, Abby put her hand over Callum's on the yoke and turned them toward the open valley, and laughed into the intercom on the way up.`,`She doesn't tell students her start date. Callum already knew it.`]}],
    quote:{unlock:1, text:`Why do you want this?`},
    ties:[{unlock:1,id:`callum`,text:`Her discovery flight.`},{unlock:1,id:`marisol`,text:`The club's mechanic.`},{unlock:1,id:`biscuit`,text:`The club airplane she teaches in.`}] },
 
@@ -39,15 +42,17 @@ C.cast.push(
    look:`Man, 27, short and strong, a beard he's proud of, a red patrol jacket, frost in the beard.`,
    sections:[
     {unlock:1, title:`Patrol`, body:[`Tavo is a ski patroller at Bellows, Callum's best friend, and the worst singer in Eagle County, and he's proud of all three. He dug Callum out of a slide in 2025 at seven minutes.`,`When the Hourglass slid, he was second on the debris.`]},
-    {unlock:2, title:`Kenzie`, body:[`Tavo has a key to Callum's condo and no sense of boundaries. He named Callum's smoke detector after Callum's tenth grade girlfriend, because it screams every time he cooks eggs.`,`He went back to the airport lot at three in the morning to make sure his friend hadn't died in an idling truck. The truck was running. Callum wasn't in it.`]}],
+    {unlock:2, title:`Kenzie`, body:[`Tavo has a key to Callum's condo and no sense of boundaries. He named Callum's smoke detector after Callum's tenth grade girlfriend, because it screams every time he cooks eggs.`,`He went back to the airport lot at three in the morning to make sure his friend hadn't died in an idling truck. The truck was running. Callum wasn't in it.`]},
+    {unlock:3, title:`June nineteenth`, body:[`Tavo is marrying Luz in Leadville on Saturday, June 19. Before Callum could drink the beer he'd just bought him, Tavo asked him to fly the two of them out of Leadville after the wedding, once he has his certificate. First passengers. Then he told the whole bar.`]}],
    quote:{unlock:1, text:`Show off. I had you at seven.`},
-   ties:[{unlock:1,id:`callum`,text:`His best friend.`}] },
+   ties:[{unlock:1,id:`callum`,text:`His best friend.`},{unlock:3,id:`callum`,text:`His ride out of Leadville.`}] },
 
  { id:`dex`, name:`Dex Mahler`, role:`Jules's camera assistant, 24.`, firstChapter:1, speaker:`Dex`,
    look:`Man, 24, lanky, a bleached mullet sticking out of a beanie, two tripods and a thermos.`,
    sections:[
     {unlock:1, title:`Behind the lens`, body:[`Dex carries Jules's tripods and her thermos, and his bleached mullet sticks out of his beanie like a warning sign. He asks the question everybody else is thinking.`]},
-    {unlock:2, title:`Christmas`, body:[`At Jules's party Dex stopped breathing on the bathroom floor. Callum breathed for him and gave him two doses of naloxone, and he came back swearing.`,`His first question was whether Callum had put his mouth on him. His second was to please not tell anybody.`]}],
+    {unlock:2, title:`Christmas`, body:[`At Jules's party Dex stopped breathing on the bathroom floor. Callum breathed for him and gave him two doses of naloxone, and he came back swearing.`,`His first question was whether Callum had put his mouth on him. His second was to please not tell anybody.`]},
+    {unlock:3, title:`Counting`, body:[`Since Christmas he's been sleeping on Jules's couch. She took his car keys. He counts his days out loud at breakfast, and she says it's very annoying, and she loves it.`]}],
    quote:{unlock:1, text:`Is he allowed to do that?`},
    ties:[{unlock:1,id:`jules`,text:`His boss, and his friend.`},{unlock:2,id:`callum`,text:`Breathed for him. Twice.`}] },
 
@@ -63,14 +68,16 @@ C.cast.push(
    look:`Man, 34, lean, tanned in December, quiet expensive clothes with no logos, reading glasses pushed up in his hair.`,
    sections:[
     {unlock:1, title:`Summit Air`, body:[`Voss owns Summit Air, the big hangar on the ramp at Eagle, and he gives the flying club money. He's soft spoken, and he remembers everything.`,`He knew Callum on sight. He liked the Haines segment. Shame about the knee.`]},
-    {unlock:2, title:`The office`, body:[`His office sits up a flight of stairs at the back of Summit's hangar, with a framed glacier on the wall and a window over the King Air. His Spanish is better than Callum's.`,`He pays in cash, and he already knew Callum wanted to fly.`]}],
+    {unlock:2, title:`The office`, body:[`His office sits up a flight of stairs at the back of Summit's hangar, with a framed glacier on the wall and a window over the King Air. His Spanish is better than Callum's.`,`He pays in cash, and he already knew Callum wanted to fly.`]},
+    {unlock:3, title:`Tucson`, body:[`He flew King Airs at night along the border once, chasing airplanes. He says the people he chased paid better than the people he worked for, and that it isn't an interesting story.`,`He tells Callum he isn't being paid to fly. He's being paid to know.`]}],
    quote:{unlock:1, text:`Marisol. Tell the board the check cleared.`},
    ties:[{unlock:1,id:`abby`,text:`Asked if she's still leaving.`},{unlock:1,id:`marisol`,text:`The club's mechanic.`},{unlock:2,id:`callum`,text:`Thanked him by name.`},{unlock:2,id:`rourke`,text:`Works for him.`}] },
 
  { id:`rourke`, name:`Rourke`, role:`Works for Gage Voss at Summit Air.`, firstChapter:2, speaker:`Rourke`,
    look:`Man, 33, big, pale eyes, chapped lips, a dark softshell like a patroller's, hands in his pockets.`,
    sections:[
-    {unlock:2, title:`Two words`, body:[`Rourke works for Voss at Summit Air. He's big, he's quiet, and he spends words like they cost him money. He drives, he loads, he carries, and he holds your phone.`]}],
+    {unlock:2, title:`Two words`, body:[`Rourke works for Voss at Summit Air. He's big, he's quiet, and he spends words like they cost him money. He drives, he loads, he carries, and he holds your phone.`]},
+    {unlock:3, title:`Across the street`, body:[`After a night flight, Rourke's white pickup sat across the street from Callum's building in Vail with its engine running until morning. He never got out.`]}],
    quote:{unlock:2, text:`Medic. Now.`},
    ties:[{unlock:2,id:`voss`,text:`His boss.`},{unlock:2,id:`callum`,text:`Knocked on his window.`}] },
 

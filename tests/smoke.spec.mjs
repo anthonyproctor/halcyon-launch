@@ -81,15 +81,17 @@ for (const c of COURSES) {
       const all = (window.HALCYON_LABS || {})[id] || {};
       const chs = Object.keys(all).map(Number).filter(n => n > 0 && (!pubCh || pubCh.includes(n))).sort((a, b) => a - b);
       if (!chs.length) return null;
+      let offline = 0; // published labs that don't need a live feed
       for (const n of chs) {
         for (const lab of all[n]) {
           if (lab.kind === "live") continue; // live labs fetch a real feed; skip them here
+          offline++;
           for (const q of lab.questions || []) {
             if (!q.check && typeof q.a !== "function" && ["choice", "number", "text"].includes(q.type)) return { n, lab: lab.id, q: q.id, type: q.type, a: q.a };
           }
         }
       }
-      return Object.keys(all).length ? { none: true } : null;
+      return Object.keys(all).length && offline ? { none: true } : null; // only live labs published so far (pilot ch3, 2026-12-21): nothing to check offline
     }, [c.id, pubCh]);
     if (found) {
       expect(found.none, `a lab question in ${c.id} that can be checked offline`).toBeUndefined();
