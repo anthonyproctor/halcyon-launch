@@ -1318,7 +1318,7 @@ def c5_pa():
     g = title("Pressure altitude from the altimeter setting")
     s, y = note(76, ["Field elevation + (29.92 minus setting) × 1,000"], 50, 24)
     g += s
-    steps = [("29.92 minus 30.06", "minus 0.14"), ("Times 1,000", "minus 140 feet"), ("5,885 minus 140", "5,745 feet")]
+    steps = [("29.92 minus 30.12", "minus 0.20"), ("Times 1,000", "minus 200 feet"), ("Eagle: 6,547 minus 200", "6,347 feet")]
     y += 20
     for a, b in steps:
         g += T(60, y + 30, a, 25) + T(580, y + 30, b, 25, "end", MAR)
@@ -1348,22 +1348,22 @@ DIAGRAMS["c5-pa"] = c5_pa
 
 
 def c5_da():
-    g = title("Density altitude, an August afternoon")
+    g = title("Density altitude, a July afternoon at Eagle")
     Y = lambda ft: round(560 - (ft - 5000) * 0.09)
     g += f'<path d="M110 {Y(5000)}V{Y(10200)}" stroke="{INK}" stroke-width="3"/>'
     for ft in range(5000, 10001, 1000):
         g += line(102, Y(ft), 110, Y(ft), INK, 3) + T(96, Y(ft) + 8, f"{ft:,}", 22, "end", INK2, 400)
-    g += f'<rect x="120" y="{Y(5885)}" width="480" height="{Y(5000)-Y(5885)}" fill="#c9b98f"/>' + T(590, Y(5885) + 30, "Centennial, 5,885", 22, "end", INK)
-    g += line(120, Y(5900), 600, Y(5900), INK, 3, "10 7") + T(140, Y(5900) - 12, "Pressure altitude, about 5,900", 22, "start", INK)
-    g += line(120, Y(9600), 600, Y(9600), RED, 4) + T(140, Y(9600) - 12, "Density altitude, about 9,600", 24, "start", RED)
-    g += bis(320, Y(9600) + 34, 0.5)
-    g += arrow(500, Y(5900) - 4, 500, Y(9600) + 8, RED, 6, 22) + T(512, Y(7750), ["+3,700", "feet"], 24, "start", RED, lh=28)
-    s, y = rows(600, [("1  Standard temperature at the pressure altitude", "15 minus 2 per 1,000 feet: at about 6,000, that's about 3°C. Not 15.", INK),
-                      ("2  How much hotter it is", "Forecast high 34°C. 34 minus 3 is 31 degrees above standard.", AMB),
-                      ("3  Times 120", "31 × 120 is about 3,700 feet. Add it: Biscuit performs as if she were at about 9,600.", RED),
+    g += f'<rect x="120" y="{Y(6547)}" width="480" height="{Y(5000)-Y(6547)}" fill="#c9b98f"/>' + T(590, Y(6547) + 30, "Eagle, 6,547", 22, "end", INK)
+    g += line(120, Y(6550), 600, Y(6550), INK, 3, "10 7") + T(140, Y(6550) - 12, "Pressure altitude, about 6,550", 22, "start", INK)
+    g += line(120, Y(9900), 600, Y(9900), RED, 4) + T(140, Y(9900) - 12, "Density altitude, about 9,900", 24, "start", RED)
+    g += bis(320, Y(9900) + 34, 0.5)
+    g += arrow(500, Y(6550) - 4, 500, Y(9900) + 8, RED, 6, 22) + T(512, Y(8225), ["+3,400", "feet"], 24, "start", RED, lh=28)
+    s, y = rows(600, [("1  Standard temperature at the pressure altitude", "15 minus 2 per 1,000 feet: at about 6,500, that's about 2°C. Not 15.", INK),
+                      ("2  How much hotter it is", "Afternoon high 30°C. 30 minus 2 is 28 degrees above standard.", AMB),
+                      ("3  Times 120", "28 × 120 is about 3,400 feet. Add it: Biscuit performs as if she were at about 9,900.", RED),
                       ("Raises density altitude", "High elevation, low pressure, high temperature, high humidity.", MAR)], 44)
     g += s
-    s, y = note(y, "Using 15°C as standard up here would make it look about 1,400 feet better than it is.", 44)
+    s, y = note(y, "Using 15°C as standard up here would make it look about 1,600 feet better than it is.", 44)
     g += s
     h = y + 26
     return card(h, g, "Density altitude"), h

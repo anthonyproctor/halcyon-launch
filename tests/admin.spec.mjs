@@ -97,7 +97,8 @@ test("a row expands and collapses from the keyboard and shows every chapter by t
   await expect(det).toContainText("Private Pilot: Payload"); // the pilot book's title since the 2026-12-20 rebuild
   await expect(det).toContainText("Control Route"); // chapter 1's title, read from courses/pilot/full/ch01.js (Payload; was Discovery Flight)
   await expect(det).toContainText("Done, quiz 8/10");
-  await expect(det).toContainText("3 decisions made"); // ch2 isn't published since the 2026-12-20 rebuild, so admin.html can't count its scenes
+  await expect(det).toContainText("Pressure"); // chapter 2's title, read from courses/pilot/full/ch02.js (Payload, published 2026-12-21)
+  await expect(det).toContainText("3 of 12 decisions"); // ch2 is published again, so admin.html counts its scenes
   await expect(det).toContainText("INCOSE ASEP: Hearth");
   await expect(det).toContainText("PMP: The Halcyon Launch");
   await expect(det).toContainText("Full Course, first edition (retired)");
