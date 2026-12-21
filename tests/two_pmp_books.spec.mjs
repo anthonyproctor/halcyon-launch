@@ -78,3 +78,64 @@ test("badges and readiness belong to the book that earned them", async ({ page }
   const k = await keys(page);
   expect(JSON.parse(k["80908"] || '{"got":{}}').got).toEqual({});
 });
+
+// the new book's own practice exams and final (scratch ship.py exams puts them in): same exam, its own questions and its own scores
+test.describe("practice exams and final", () => {
+  test.skip(!sal.mockForms, "No Cure, No Pay's practice exams aren't in yet");
+  const bankIds = p => p.evaluate(() => window.HALCYON_DATA.salvage.mock.filter(x => x.form === 1).flatMap(x => x.questions.map((q, i) => [x.part.slice(0, 3) + i, q.blanks ? q.blanks.map(b => b.a) : q.a])));
+
+  test("the exam loads its own bank, and a pass gives this book's results and badge only", async ({ page }) => {
+    const e = errors(page);
+    await page.goto("/#salvage/home");
+    await expect(page.locator("#mockbtn")).toBeVisible(); await expect(page.locator("#mocksoon")).toHaveCount(0);
+    await page.goto("/#salvage/mock");
+    await expect(page.locator("#page [data-formcard]")).toHaveCount(2);
+    expect(await page.evaluate(() => window.HALCYON_MOCK)).toBeUndefined(); // the first book's bank stays out of it
+    await page.locator('#page [data-form="1"]').click();
+    await expect(page.locator("#page .story")).toContainText("180 questions. Weighted like the July 2026 exam");
+    await expect(page.locator("#examhome")).toHaveCount(1); // test center types, so the online box is offered
+    await page.locator("#exam").click();
+    await expect(page.locator("#page fieldset.qitem")).toBeVisible();
+    // every answer right, saved the way the page saves it, then submitted on the page
+    const ids = await bankIds(page);
+    await page.goto("/robots.txt");
+    await page.evaluate(ids => { const s = JSON.parse(localStorage.getItem("halcyon.c80900")); s.ans = Object.fromEntries(ids); localStorage.setItem("halcyon.c80900", JSON.stringify(s)) }, ids);
+    page.on("dialog", d => d.accept());
+    await page.goto("/#salvage/mock/1");
+    await page.locator("#submitnow").click();
+    await expect(page.locator("#page h1")).toHaveText("180 of 180 (100 percent)");
+    await expect(page.locator("#page")).toContainText("PMI doesn't publish a passing score");
+    await expect(page.locator("#page")).not.toContainText(/undefined|NaN/);
+    await page.goto("/#salvage/progress");
+    await expect(page.locator("#page")).toContainText("Trial Lift");
+    await expect.poll(async () => Object.keys(JSON.parse((await keys(page))["80908"] || '{"got":{}}').got)).toContain("salvage-practice-pass");
+    const k = await keys(page); expect(k["900"]).toBeUndefined(); expect(k["901"]).toBeUndefined();
+    expect(e).toEqual([]);
+  });
+
+  test("a bank file that doesn't come says so, and a retry works", async ({ page }) => {
+    const f = "**/" + sal.root + sal.mockFiles[1];
+    await page.route(f, r => r.abort());
+    await page.goto("/#salvage/mock/1");
+    await expect(page.locator("#page")).toContainText("The practice exam didn't load");
+    await page.unroute(f); await page.locator("#mockretry").click();
+    await expect(page.locator("#page .story")).toContainText("180 questions.");
+    expect(await page.evaluate(() => window.HALCYON_DATA.salvage.mock.map(p => p.part))).toHaveLength(6);
+  });
+
+  test("each book's final asks its own questions, one after the other in the same visit", async ({ page }) => {
+    const e = errors(page);
+    for (const [id, n] of [["salvage", sal.planned], ["pmp", pmp.planned], ["salvage", sal.planned]]) {
+      await page.goto(`/#${id}/final`);
+      await expect(page.locator("#page .kicker")).toContainText(id === "pmp" ? "The Halcyon Launch" : "No Cure, No Pay");
+      await expect(page.locator("#page .finallock")).toContainText(`finished all ${n} chapters`);
+      await page.locator("#fpreview").click();
+      const qid = await page.locator("#page fieldset.qitem").getAttribute("data-qid");
+      const text = await page.evaluate(([id, qid]) => { const B = id === "pmp" ? window.HALCYON_FINAL : window.HALCYON_DATA.salvage.final; return B.find(p => p.part.startsWith(qid.slice(0, 3))).questions[+qid.slice(3)].q }, [id, qid]);
+      await expect(page.locator("#page legend")).toContainText(text.replace(/<[^>]+>/g, "").slice(0, 60));
+      await page.locator("#fquit").click();
+      await page.evaluate(k => localStorage.removeItem(k), `halcyon.c${id === "pmp" ? 906 : 80906}`);
+    }
+    expect(e).toEqual([]);
+  });
+});
