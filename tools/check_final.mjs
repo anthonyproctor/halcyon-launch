@@ -5,7 +5,7 @@
 import fs from "fs";
 globalThis.window = {};
 const load = f => new Function("window", fs.readFileSync(f, "utf8"))(globalThis.window);
-load("final/pmp.js");
+load("final/pmp.js"); load("qtypes.js"); const QT = window.HalcyonQ; // question types beyond single answer: QT.check holds their rules
 ["mock/people.js", "mock/process.js", "mock/business.js", "mock/form2_people.js", "mock/form2_process.js", "mock/form2_business.js"].forEach(load);
 const w = {}; new Function("window", fs.readFileSync("full/v2/preview.js", "utf8"))(w);
 (w.HALCYON_V2.files || []).filter(f => /^ch\d+\.js$/.test(f)).forEach(f => load("full/v2/" + f));
@@ -20,15 +20,16 @@ if (Q.length !== 100) err(`want 100 questions, have ${Q.length}`);
 
 const byDom = {}, byTask = {}, byAp = {}, pos = [0, 0, 0, 0]; let longest = 0, shortest = 0;
 Q.forEach(x => {
-  if (!Array.isArray(x.opts) || x.opts.length !== 4 || !(x.a >= 0 && x.a <= 3)) err(`${x.id} needs 4 options and a in 0..3`);
+  const qt = QT.kind(x); QT.check(x).forEach(e => err(`${x.id}: ${e}`));
+  if (!qt && (!Array.isArray(x.opts) || x.opts.length !== 4 || !(x.a >= 0 && x.a <= 3))) err(`${x.id} needs 4 options and a in 0..3`);
   if (!TASKS.includes(x.task)) err(`${x.id} bad task ${x.task}`); else if (DOM[x.task[0]] !== x.domain) err(`${x.id} domain ${x.domain} doesn't match ${x.task}`);
   if (!["agile", "hybrid", "predictive"].includes(x.approach)) err(`${x.id} approach`);
   if (!x.why || x.why.length < 80) err(`${x.id} explanation too short`);
-  byDom[x.domain] = (byDom[x.domain] || 0) + 1; byTask[x.task] = (byTask[x.task] || 0) + 1; byAp[x.approach] = (byAp[x.approach] || 0) + 1; pos[x.a]++;
-  const L = x.opts.map(o => o.length), right = L[x.a], others = L.filter((_, k) => k !== x.a);
+  byDom[x.domain] = (byDom[x.domain] || 0) + 1; byTask[x.task] = (byTask[x.task] || 0) + 1; byAp[x.approach] = (byAp[x.approach] || 0) + 1;
+  if (!qt) { pos[x.a]++; const L = x.opts.map(o => o.length), right = L[x.a], others = L.filter((_, k) => k !== x.a);
   if (right > 1.12 * Math.max(...others)) err(`${x.id} right answer much longer (${L.join("/")})`);
-  if (right > Math.max(...others)) longest++; if (right < Math.min(...others)) shortest++;
-  const text = [x.q, ...x.opts, x.why].join(" ");
+  if (right > Math.max(...others)) longest++; if (right < Math.min(...others)) shortest++ }
+  const text = QT.texts(x).join(" ");
   if (/[\u2013\u2014]/.test(text)) err(`${x.id} em or en dash`);
   if (/\s-\s/.test(text)) err(`${x.id} spaced hyphen`);
 });

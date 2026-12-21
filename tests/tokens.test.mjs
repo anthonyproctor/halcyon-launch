@@ -6,7 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const ROOT = path.join(path.dirname(new URL(import.meta.url).pathname), "..");
-const FILES = ["index.html", "css/components.css", "engine.js", "lab.js", "qa.js", "profile.js", "figs.js", "badges.js", "assets.js", "courses.js", "upcoming.js", "order.js", "config.js"];
+const FILES = ["index.html", "css/components.css", "engine.js", "lab.js", "qa.js", "profile.js", "figs.js", "qtypes.js", "badges.js", "assets.js", "courses.js", "upcoming.js", "order.js", "config.js"];
 const HEX = /#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})\b/g;
 // file -> the hex values allowed there, and why
 const ALLOW = {

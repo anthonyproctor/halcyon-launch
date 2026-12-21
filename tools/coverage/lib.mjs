@@ -18,6 +18,7 @@ export function reader(ref) {
   return p => ref ? execFileSync('git', ['show', `${ref}:${p}`], {cwd: REPO, encoding: 'utf8', maxBuffer: 64 << 20}) : fs.readFileSync(path.join(REPO, p), 'utf8');
 }
 const run = (src, win) => new Function('window', 'document', src)(win, undefined);
+const QW = {}; run(fs.readFileSync(path.join(REPO, 'qtypes.js'), 'utf8'), QW); const QT = QW.HalcyonQ; // the right answer in words for every question type
 
 export function courseEntries() {
   const w = {};
@@ -88,18 +89,18 @@ export function items(course) {
   for (const c of course.chapters) {
     (c.scenes || []).forEach((sc, i) => { const b = (sc.opts || []).find(o => o.best) || {};
       out.push({kind: 'decision', ch: c.num, id: `ch${c.num} decision ${i + 1}${sc.id ? ' (' + sc.id + ')' : ''}`, task: sc.task, stem: sceneText(sc) + ' ' + strip(sc.q), key: strip(b.t), why: strip(b.why)}) });
-    (c.quiz || []).forEach((q, i) => out.push({kind: 'quiz', ch: c.num, id: `ch${c.num} quiz ${i + 1}`, task: q.task, stem: strip(q.q), key: strip(q.opts?.[q.a]), why: strip(q.why)}));
+    (c.quiz || []).forEach((q, i) => out.push({kind: 'quiz', ch: c.num, id: `ch${c.num} quiz ${i + 1}`, task: q.task, stem: strip(q.q), key: strip(QT.keyText(q)), why: strip(q.why)}));
     const exs = Array.isArray(c.exercise) ? c.exercise : c.exercise ? [c.exercise] : [];
     exs.forEach((ex, k) => (ex.items || []).forEach((it, i) => out.push({kind: 'exercise', ch: c.num, id: `ch${c.num} exercise${exs.length > 1 ? k + 1 : ''} item ${i + 1}`, task: it.task || afterTask(c, ex.after),
       stem: strip(ex.intro) + ' ' + strip(it.prompt), key: strip(it.choices?.[it.answer]), why: strip(it.why)})));
     (c.drills || []).forEach((d, i) => out.push({kind: 'drill', ch: c.num, id: `ch${c.num} drill ${i + 1} (${strip(d.title)})`, task: d.task || afterTask(c, d.after),
       stem: (d.setup || []).map(strip).join(' '), key: (d.fields || []).map(f => strip(f.label)).join(' '), why: [].concat(d.solution || []).map(strip).join(' ')}));
     (c.cases || []).forEach((cs, k) => (cs.questions || cs.items || []).forEach((q, i) => out.push({kind: 'case', ch: c.num, id: `ch${c.num} case ${k + 1} q${i + 1}`, task: q.task,
-      stem: [].concat(cs.setup || cs.text || []).map(strip).join(' ') + ' ' + strip(q.q), key: strip(q.opts?.[q.a]), why: strip(q.why)})));
+      stem: [].concat(cs.setup || cs.text || []).map(strip).join(' ') + ' ' + strip(q.q), key: strip(QT.keyText(q)), why: strip(q.why)})));
   }
   course.mocks.forEach(p => (p.questions || []).forEach((q, i) => out.push({kind: 'mock', ch: Infinity, id: `mock ${p.formName ? p.formName + ' ' : ''}${p.part} q${i + 1}`, task: q.task,
-    stem: strip(q.case || '') + ' ' + strip(q.q), key: strip(q.opts?.[q.a]), why: strip(q.why)})));
-  (course.finals || []).forEach(p => (p.questions || [p]).forEach((q, i) => out.push({kind: 'final', ch: Infinity, id: `final ${p.part || ''} q${i + 1}`, task: q.task, stem: strip(q.q), key: strip(q.opts?.[q.a]), why: strip(q.why)})));
+    stem: strip(q.case || '') + ' ' + strip(q.q), key: strip(QT.keyText(q)), why: strip(q.why)})));
+  (course.finals || []).forEach(p => (p.questions || [p]).forEach((q, i) => out.push({kind: 'final', ch: Infinity, id: `final ${p.part || ''} q${i + 1}`, task: q.task, stem: strip(q.q), key: strip(QT.keyText(q)), why: strip(q.why)})));
   return out;
 }
 

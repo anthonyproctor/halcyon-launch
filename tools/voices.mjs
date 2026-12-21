@@ -4,7 +4,7 @@
 import {readFileSync} from 'fs';
 // picture figures (figs.js, AFOQT 2026-11-07: dials, plane, blocks, xytable) speak their readings, the same words as the svg's aria-label, never the markup.
 // figs.js loads only when such a figure shows up, so other books read exactly as before
-let FIGS=null;const figSay=a=>{if(!/^(dials|plane|blocks|xytable)$/.test(a.kind||''))return null;if(!FIGS){const w={};new Function('window',readFileSync(new URL('../figs.js',import.meta.url),'utf8'))(w);FIGS=w.HalcyonFigs}return FIGS.say(a)};
+let FIGS=null;const figSay=a=>{if(!/^(dials|plane|blocks|xytable|grid|heat|burndown|burnup|tree|fishbone)$/.test(a.kind||''))return null;if(!FIGS){const w={};new Function('window',readFileSync(new URL('../figs.js',import.meta.url),'utf8'))(w);FIGS=w.HalcyonFigs}return FIGS.say(a)};
 const MON={JAN:'January',FEB:'February',MAR:'March',APR:'April',MAY:'May',JUN:'June',JUL:'July',AUG:'August',SEP:'September',SEPT:'September',OCT:'October',NOV:'November',DEC:'December'};
 const KEEP=new Set(['FD','AR','ARA','LOS','UNR','VLV','PM','PMI','PMO','ECO','EVM','CPI','SPI','TCPI','EAC','ETC','AI','CEO','ISS','NASA','SOW','WBS','RACI']); // acronyms Kokoro should spell
 const tc=x=>String(x||'').toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());

@@ -280,10 +280,23 @@ function allStates(){const o={};(TRACK==="full"?chNums(COURSE):chapters().map(c=
 
 /* ===== shared render helpers ===== */
 function order(id,n){return window.HalcyonOrder.get(id,n)}
-function buildOrders(){const groups=[];
+/* question types beyond single answer (qtypes.js, 2026-12-21). Every place that shows, scores or counts an item goes through these; for an item
+   with no kind they are the old comparisons. MS.part and FS.part hold a pick that isn't finished (one of two chosen), and in practice mode one
+   that isn't checked yet, so ans only ever holds whole answers and every count of answered questions stays true. */
+const QT=window.HalcyonQ,qDone=QT.done,qOk=QT.right;
+const qLegend=q=>q.q+QT.askHTML(q),qBody=(q,name,key,val,show)=>QT.html(q,{name,key,val,show,draw:propHTML0});
+const qPart=(H,id)=>(H.part||{})[id],qVal=(H,id)=>H.ans[id]!==undefined?H.ans[id]:qPart(H,id);
+function qPut(H,q,v,hold){const P=H.part||{};delete P[q.id];if(qDone(q,v)&&!hold)H.ans[q.id]=v;else{delete H.ans[q.id];if(v!==-1)P[q.id]=v}if(Object.keys(P).length)H.part=P;else delete H.part}
+function qPrune(H,byId){H.ans=QT.prune(H.ans,byId);if(H.part){H.part=QT.prune(H.part,byId);if(!Object.keys(H.part).length)delete H.part}return H}
+const qBoxDone=it=>{const k=it.querySelector("[data-qk]");return k?k.dataset.done==="1":!!it.querySelector("input:checked")}; // an item on the page: is it answered
+// a review's answer lines: yours, then the right one when yours wasn't
+function qReview(q,H,key){const v=H.ans[q.id],ok=qOk(q,v);if(!QT.kind(q))return `<p class="${ok?"qright":"qwrong"}">Your answer: ${v!==undefined?optHTML(q.opts[v]):"none"}</p>${ok?"":`<p class="qright">Correct: ${optHTML(q.opts[q.a])}</p>`}`;
+  const part=qPart(H,q.id);return `<p class="${ok?"qright":"qwrong"}">Your answer: ${v!==undefined?(ok?"right":"not right"):part!==undefined?"not finished":"none"}</p>${qBody(q,"rv"+q.id,key,qVal(H,q.id),true)}`}
+function buildOrders(){const groups=[],one=q=>!QT.kind(q); // the other kinds seed their own order (qtypes.js)
+
   (DATA().ref||[]).forEach(c=>groups.push({key:"ref"+c.num+"dec",items:c.scenes.map(sc=>({id:sc.id,n:sc.opts.length,correct:sc.opts.findIndex(o=>o.best)}))}));
-  (DATA().full||[]).forEach(c=>{groups.push({key:"full"+c.num+"dec",items:c.scenes.map(sc=>({id:sc.id,n:sc.opts.length,correct:sc.opts.findIndex(o=>o.best)}))});groups.push({key:"full"+c.num+"quiz",items:c.quiz.map((q,qi)=>({id:"q"+c.num+"_"+qi,n:q.opts.length,correct:q.a}))})});
-  const mq=[];(DATA().mock||[]).forEach(p=>p.questions.forEach((q,i)=>mq.push({id:"mq"+p.part.slice(0,3)+i,n:q.opts.length,correct:q.a})));groups.push({key:"mockbank",items:mq});
+  (DATA().full||[]).forEach(c=>{groups.push({key:"full"+c.num+"dec",items:c.scenes.map(sc=>({id:sc.id,n:sc.opts.length,correct:sc.opts.findIndex(o=>o.best)}))});groups.push({key:"full"+c.num+"quiz",items:c.quiz.map((q,qi)=>one(q)&&{id:"q"+c.num+"_"+qi,n:q.opts.length,correct:q.a}).filter(Boolean)})});
+  const mq=[];(DATA().mock||[]).forEach(p=>p.questions.forEach((q,i)=>one(q)&&mq.push({id:"mq"+p.part.slice(0,3)+i,n:q.opts.length,correct:q.a})));groups.push({key:"mockbank",items:mq});
   window.HalcyonOrder.build(groups)}
 buildOrders();
 /* The header the narration speaks before a prop's body, built exactly as tools/voices.mjs propSpeech builds it ("A text from Maisie.", "An email from X. Subject: Y.", a doc's title).
@@ -335,7 +348,7 @@ function propHTML0(p){const m=p.match(/^<prop\s+((?:[^>"]|"[^"]*")*)>([\s\S]*)<\
    its values the band widths, stacked bottom up in the order written (done, testing, doing, backlog), so the top line is the total.
    kind="control": values plotted in order against mean, ucl and lcl lines. kind="network": nodes="A:3,B:5" (activity:duration) in columns
    by dependency depth, edges="A>B" as arrows. Every value is in the svg's aria-label for a screen reader. Returns null for other kinds. */
-function figChart(a,num){const hf=window.HalcyonFigs&&HalcyonFigs.draw(a);if(hf)return {svg:hf.svg,legend:""}; // dials, plane, blocks, xytable (figs.js, AFOQT 2026-11-07)
+function figChart(a,num){const hf=window.HalcyonFigs&&HalcyonFigs.draw(a);if(hf)return {svg:hf.svg,legend:hf.legend||""}; // dials, plane, blocks, xytable (figs.js, AFOQT 2026-11-07)
   const tx=(x,y,s,o="")=>`<text x="${x}" y="${y}"${o?" "+o:""}>${esc(String(s))}</text>`,mid='text-anchor="middle"';
   const svg=(w,h,say,inner)=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(say)}" class="fchart">${inner}</svg>`;
   if(a.kind==="cfd"){const L=(a.labels||"").split(","),skip=new Set(["type","kind","title","labels","say"]),S=Object.keys(a).filter(k=>!skip.has(k)).map(k=>({name:k[0].toUpperCase()+k.slice(1),v:num(a[k])}));
@@ -489,10 +502,10 @@ function secListHTML(){return `<ol class="secs">${steps(CH).map((x,p)=>{const op
 /* quiz Check with blanks: name them, mark each one, and take the reader to the first. "Check anyway" still scores it as is. */
 function quizBlank(f,blank,anyway){const items=[...f.querySelectorAll("fieldset.qitem")];
   items.forEach(x=>{x.classList.remove("qblank");const n=x.querySelector(".qblanknote");if(n)n.remove()});
-  blank.forEach(qi=>{const it=items[qi];if(!it)return;it.classList.add("qblank");const n=document.createElement("p");n.className="qblanknote";n.textContent=`Question ${qi+1} isn't answered yet.`;it.querySelector("legend").after(n)});
+  blank.forEach(qi=>{const it=items[qi];if(!it)return;it.classList.add("qblank");const n=document.createElement("p");n.className="qblanknote";n.textContent=`Question ${qi+1} isn't ${it.querySelector("[data-qk]")?"finished":"answered"} yet.`;it.querySelector("legend").after(n)});
   const N=blank.map(i=>i+1),msg=N.length===1?`Question ${N[0]} isn't answered.`:N.length<=4?`Questions ${N.slice(0,-1).join(", ")} and ${N[N.length-1]} aren't answered.`:`${N.length} questions aren't answered, starting with question ${N[0]}.`;
   $("qerr").innerHTML=`<div class="qerrmsg" role="alert">${msg}<button type="button" class="linkbtn" id="qanyway">Check anyway</button></div>`;$("qanyway").onclick=anyway;
-  const first=items[blank[0]];if(!first)return;scrMine(700);first.scrollIntoView({block:"center",behavior:"smooth"});const r=first.querySelector("input");if(r)r.focus({preventScroll:true})}
+  const first=items[blank[0]];if(!first)return;scrMine(700);first.scrollIntoView({block:"center",behavior:"smooth"});const r=first.querySelector("input,select");if(r)r.focus({preventScroll:true})}
 /* after a Check the score sits under all the answers: go to it, not to the top */
 function quizScoreShow(){const c=$("qscore");if(!c)return top();scrMine(150);c.scrollIntoView({block:"center"});c.focus({preventScroll:true})}
 function fullRender(){PART_PAGE=false;
@@ -518,7 +531,7 @@ function fullRender(){PART_PAGE=false;
     h+=`<div class="kicker">Chapter ${CH.num} · Labs · optional</div><h1>Hands-on labs</h1><p class="labsintro">Practice with real tools and real data. It's optional: nothing here locks the story or counts toward your score. Get it right, or miss three times, and you'll see the worked answer.</p>${labsOf(CH).map(l=>`<section class="lab" id="lab-${esc(l.id)}"></section>`).join("")}<div class="bar"><button class="btn" id="fnext" type="button">Continue</button></div>`;
   }else if(cur.k==="quiz"){
     const q=CH.quiz,ans=S.quiz,cseen=new Set();
-    h+=`<div class="kicker">Chapter ${CH.num} · Exam-style quiz</div><h2>${q.length} questions</h2><p class="prog">Answer them all, then check. Written like the real exam.</p><form id="quizform" novalidate>${q.map((x,qi)=>{const ord=order("q"+CH.num+"_"+qi,x.opts.length);return `${passageBefore(CH.passages,x,q[qi-1])}${caseBefore(CH.cases,x,cseen)}${figHTML(x.fig)}<fieldset class="qitem"><legend><span class="qn">${qi+1}.</span> ${x.q}</legend>${ord.map((oi,pos)=>{const chosen=ans&&ans.v[qi]===oi;const right=ans&&oi===x.a;return `<label class="qopt ${ans?(right?"qright":chosen?"qwrong":""):""}"><input type="radio" name="q${qi}" value="${oi}" ${ans?"disabled":""} ${chosen?"checked":""}><span class="k">${"ABCDE"[pos]}</span> ${optHTML(x.opts[oi])}</label>`}).join("")}${ans?`<p class="qwhy"><b>${ans.v[qi]===x.a?"Correct.":"Not quite."}</b> ${x.why} <span class="tag">${x.task} ${TASKNAMES[x.task]||""}</span></p>`:""}</fieldset>`}).join("")}${ans?"":`<div class="qbar" id="qbar"><span class="qbcount" id="qbcount"></span><button type="button" class="btn small" id="qbgo"></button></div><div id="qerr"></div><button class="btn" type="submit">Check my answers</button>`}</form>${ans?`<div class="callout" id="qscore" tabindex="-1"><b>Quiz score: ${ans.right} of ${q.length}</b> (${Math.round(ans.right/q.length*100)} percent).</div><div class="bar"><button class="btn" id="fnext" type="button">Finish the chapter</button><button class="btn ghost" id="qretry" type="button">Retake the quiz</button></div>${mapLinkHTML()}`:""}`;
+    h+=`<div class="kicker">Chapter ${CH.num} · Exam-style quiz</div><h2>${q.length} questions</h2><p class="prog">Answer them all, then check. Written like the real exam.</p><form id="quizform" novalidate>${q.map((x,qi)=>{const qk="q"+CH.num+"_"+qi,ord=QT.kind(x)?[]:order(qk,x.opts.length);return `${passageBefore(CH.passages,x,q[qi-1])}${caseBefore(CH.cases,x,cseen)}${figHTML(x.fig)}<fieldset class="qitem"><legend><span class="qn">${qi+1}.</span> ${qLegend(x)}</legend>${QT.kind(x)?qBody(x,"q"+qi,qk,ans?ans.v[qi]:-1,!!ans):ord.map((oi,pos)=>{const chosen=ans&&ans.v[qi]===oi;const right=ans&&oi===x.a;return `<label class="qopt ${ans?(right?"qright":chosen?"qwrong":""):""}"><input type="radio" name="q${qi}" value="${oi}" ${ans?"disabled":""} ${chosen?"checked":""}><span class="k">${"ABCDE"[pos]}</span> ${optHTML(x.opts[oi])}</label>`}).join("")}${ans?`<p class="qwhy"><b>${qOk(x,ans.v[qi])?"Correct.":"Not quite."}</b> ${x.why} <span class="tag">${x.task} ${TASKNAMES[x.task]||""}</span></p>`:""}</fieldset>`}).join("")}${ans?"":`<div class="qbar" id="qbar"><span class="qbcount" id="qbcount"></span><button type="button" class="btn small" id="qbgo"></button></div><div id="qerr"></div><button class="btn" type="submit">Check my answers</button>`}</form>${ans?`<div class="callout" id="qscore" tabindex="-1"><b>Quiz score: ${ans.right} of ${q.length}</b> (${Math.round(ans.right/q.length*100)} percent).</div><div class="bar"><button class="btn" id="fnext" type="button">Finish the chapter</button><button class="btn ghost" id="qretry" type="button">Retake the quiz</button></div>${mapLinkHTML()}`:""}`;
   }else if(!whole(COURSE)){PART_PAGE=true;if(!COURSE._wholeBad)bookWhole(COURSE);
     h+=`<div class="kicker">${esc(CH.part)} · Chapter ${CH.num} · Debrief</div><h1>${CH.title}</h1><p class="mockwait" role="status" data-bookwait>${COURSE._wholeBad?"":`<span class="spin" aria-hidden="true"></span>`}${bookWaitLine()}</p>`;
   }else{
@@ -535,16 +548,17 @@ function fullRender(){PART_PAGE=false;
   const nx=$("fnext");if(nx)nx.onclick=()=>fullGo(S.pos+1);
   if(cur.k==="scene"){const i=cur.i,sc=CH.scenes[i];
     if(S.picks[i]===undefined)$("page").querySelectorAll(".choice").forEach(b=>b.onclick=()=>{applyPick(S,sc,i,+b.dataset.j);save();render();const o=document.querySelector(".outcome");if(o&&$("page").contains(o)){scrMine(700);o.scrollIntoView({behavior:"smooth",block:"start"})}});
-    else{$("next").onclick=()=>fullGo(S.pos+1);$("redo").onclick=()=>{const p={...S.picks};delete p[i];const keep={pos:S.pos,max:S.max,drills:S.drills,ex:S.ex,quiz:S.quiz,labs:S.labs,lx:S.lx,rd:(S.rd||0)+1};if(S.doneAt)keep.doneAt=S.doneAt;const st=freshFull();Object.keys(p).map(Number).sort((a,b)=>a-b).forEach(k=>applyPick(st,CH.scenes[k],k,p[k]));Object.assign(st,keep);if(st.quiz)st.quiz.v.forEach((v,qi)=>{const x=CH.quiz[qi];st.dom[x.domain][1]+=3;if(v===x.a)st.dom[x.domain][0]+=3});S=st;save();render();turnTo()}}}
+    else{$("next").onclick=()=>fullGo(S.pos+1);$("redo").onclick=()=>{const p={...S.picks};delete p[i];const keep={pos:S.pos,max:S.max,drills:S.drills,ex:S.ex,quiz:S.quiz,labs:S.labs,lx:S.lx,rd:(S.rd||0)+1};if(S.doneAt)keep.doneAt=S.doneAt;const st=freshFull();Object.keys(p).map(Number).sort((a,b)=>a-b).forEach(k=>applyPick(st,CH.scenes[k],k,p[k]));Object.assign(st,keep);if(st.quiz)st.quiz.v.forEach((v,qi)=>{const x=CH.quiz[qi];st.dom[x.domain][1]+=3;if(qOk(x,v))st.dom[x.domain][0]+=3});S=st;save();render();turnTo()}}}
   if(cur.k==="drill"){const d=CH.drills[cur.j];const f=$("drillform");if(f)f.onsubmit=e=>{e.preventDefault();const vals=d.fields.map((fl,fi)=>fl.pics?drillPick(fi):$("df"+fi).value.replace(/[$,%\s]/g,""));const ok=d.fields.map((fl,fi)=>{const v=parseFloat(vals[fi]);return !isNaN(v)&&Math.abs(v-fl.answer)<=(fl.tol??0.01)});S.drills[cur.j]={vals,ok};save();render()};const r=$("dretry");if(r)r.onclick=()=>{delete S.drills[cur.j];save();render()}}
   if(cur.k==="exercise"){const e=CH.exercise;const f=$("exform");if(f)f.onsubmit=ev=>{ev.preventDefault();const v=e.items.map((_,ii)=>{const x=$("ex"+ii).value;return x===""?-1:+x});S.ex={v,right:v.filter((x,ii)=>x===e.items[ii].answer).length};save();render()};const r=$("exretry");if(r)r.onclick=()=>{S.ex=null;save();render()}}
   if(cur.k==="quiz"){const q=CH.quiz;const f=$("quizform");
-    const check=v=>{S.quiz={v,right:v.filter((x,qi)=>x===q[qi].a).length};v.forEach((x,qi)=>{const d=q[qi].domain;S.dom[d][1]+=3;if(x===q[qi].a)S.dom[d][0]+=3});save();render();quizScoreShow()};
-    const pick=()=>q.map((_,qi)=>{const c=f.querySelector(`input[name=q${qi}]:checked`);return c?+c.value:-1});
-    if(f){f.onsubmit=ev=>{ev.preventDefault();const v=pick(),blank=v.map((x,qi)=>x<0?qi:-1).filter(x=>x>=0);if(blank.length)return quizBlank(f,blank,()=>check(pick()));check(v)};
+    const check=v=>{S.quiz={v,right:v.filter((x,qi)=>qOk(q[qi],x)).length};v.forEach((x,qi)=>{const d=q[qi].domain;S.dom[d][1]+=3;if(qOk(q[qi],x))S.dom[d][0]+=3});save();render();quizScoreShow()};
+    const pick=()=>q.map((x,qi)=>{if(QT.kind(x))return QT.read(f,x,"q"+qi);const c=f.querySelector(`input[name=q${qi}]:checked`);return c?+c.value:-1});
+    if(f){f.onsubmit=ev=>{ev.preventDefault();const v=pick(),blank=v.map((x,qi)=>qDone(q[qi],x)?-1:qi).filter(x=>x>=0);if(blank.length)return quizBlank(f,blank,()=>check(pick()));check(v)};
+      const its=f.querySelectorAll("fieldset.qitem");q.forEach((x,qi)=>{if(QT.kind(x))QT.wire(its[qi],x,"q"+qi)});
       qbarSync(f,q.length);f.addEventListener("change",()=>qbarSync(f,q.length));
-      f.addEventListener("change",e=>{const it=e.target.closest&&e.target.closest(".qitem.qblank");if(!it)return;it.classList.remove("qblank");const n=it.querySelector(".qblanknote");if(n)n.remove();if(!f.querySelector(".qitem.qblank"))$("qerr").innerHTML=""})}
-    const r=$("qretry");if(r)r.onclick=()=>{S.quiz.v.forEach((x,qi)=>{const d=q[qi].domain;S.dom[d][1]-=3;if(x===q[qi].a)S.dom[d][0]-=3});S.quiz=null;save();render();turnTo()}}
+      f.addEventListener("change",e=>{const it=e.target.closest&&e.target.closest(".qitem.qblank");if(!it||!qBoxDone(it))return;it.classList.remove("qblank");const n=it.querySelector(".qblanknote");if(n)n.remove();if(!f.querySelector(".qitem.qblank"))$("qerr").innerHTML=""})}
+    const r=$("qretry");if(r)r.onclick=()=>{S.quiz.v.forEach((x,qi)=>{const d=q[qi].domain;S.dom[d][1]-=3;if(qOk(q[qi],x))S.dom[d][0]-=3});S.quiz=null;save();render();turnTo()}}
   const nc=$("nextch");if(nc){const nxt=chapters().find(c=>c.num===CH.num+1);nc.onclick=()=>openChapter("full",nxt.num)}
   const tmap=$("tomap");if(tmap)tmap.onclick=()=>{save();openMap()};
   const tm=$("tomock");if(tm)tm.onclick=()=>openMock();const tf=$("tofinal");if(tf)tf.onclick=()=>openFinal();
@@ -553,10 +567,10 @@ function fullRender(){PART_PAGE=false;
 
 /* the phone quiz bar (UX step 4): on a phone (860px and under, CSS) a bar stuck above the dock says how many are answered and jumps to the
    first one that isn't; with all of them answered it's the Check button. Wide screens have the answered grid in the side panel (#ctx). */
-function qbarSync(f,n){const c=$("qbcount"),b=$("qbgo");if(!f||!c||!b)return;const its=[...f.querySelectorAll("fieldset.qitem")],miss=its.findIndex(it=>!it.querySelector("input:checked")),got=its.filter(it=>it.querySelector("input:checked")).length;
+function qbarSync(f,n){const c=$("qbcount"),b=$("qbgo");if(!f||!c||!b)return;const its=[...f.querySelectorAll("fieldset.qitem")],miss=its.findIndex(it=>!qBoxDone(it)),got=its.filter(qBoxDone).length;
   c.innerHTML=`<b>${got} of ${n}</b> answered`;
   if(miss<0){b.textContent="Check my answers";b.onclick=()=>f.requestSubmit();return}
-  b.textContent=`Go to question ${miss+1}`;b.onclick=()=>{const it=its[miss];scrMine(700);it.scrollIntoView({block:"center",behavior:"smooth"});const r=it.querySelector("input:not(:disabled)");if(r)r.focus({preventScroll:true})}}
+  b.textContent=`Go to question ${miss+1}`;b.onclick=()=>{const it=its[miss];scrMine(700);it.scrollIntoView({block:"center",behavior:"smooth"});const r=it.querySelector("input:not(:disabled),select");if(r)r.focus({preventScroll:true})}}
 /* ===== Story so far (approved 2026-10-12): "Previously on", "Where am I?", and orientation notes =====
    For readers who lose the thread, mostly at the start of a book or after time away. The words come from a course's recaps file
    (PMP: full/v2/recaps.js, one of the v2 files in full/v2/preview.js, which sets window.HALCYON_RECAPS; see its header for the shape).
@@ -752,8 +766,17 @@ function mockWait(then){const c=COURSE;$("mockcard").hidden=true;$("railgame").h
   setTimeout(navSync,0);mockLoad(c).then(ok=>{if(COURSE!==c||TRACK!=="mock")return;if(ok)return then();
     $("page").innerHTML=`<div class="kicker">Practice Exam</div><h1>${esc(c.mockTitle||"Practice exam")}</h1><div class="story"><p>The practice exam didn't load. Check your signal and try again.</p></div><div class="bar"><button class="btn" id="mockretry" type="button">Try again</button><button class="btn ghost" id="mockhome" type="button">Back to the course</button></div>`;
     $("mockretry").onclick=()=>mockWait(then);$("mockhome").onclick=()=>{TRACK=null;renderHome();renderRail();top()}})}
+/* a course's mockBlurb is plain text, or a function of what's in the exam (PMP): how many questions, unscored ones, each domain, agile or hybrid,
+   the size of each case, chart questions and question kinds, with home when the online box left some out */
+const NWORD=["no","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve"];
+function mockFacts(qs,home){const n=f=>qs.filter(f).length,by=f=>qs.reduce((o,q)=>{const k=f(q);if(k)o[k]=(o[k]||0)+1;return o},{}),kinds=by(q=>QT.kind(q));
+  return {n:qs.length,pre:n(q=>!scoredQ(q)),dom:by(q=>q.domain),agile:n(q=>q.approach&&q.approach!=="predictive"),cases:Object.values(by(q=>q.case)),charts:n(q=>q.fig||q.kind==="point"),kinds,single:n(q=>!QT.kind(q)),home:!!home,
+    word:x=>NWORD[x]||String(x),and:(L,last)=>L.length<2?L.join(""):L.length===2?L.join(last||" and "):L.slice(0,-1).join(", ")+", and "+L[L.length-1]}}
+const mockAbout=(qs,home)=>{const b=COURSE.mockBlurb;return typeof b==="function"?b.call(COURSE,mockFacts(qs,home)):b||""};
+function mockAboutAll(forms){const b=COURSE.mockBlurb;if(typeof b!=="function")return b||"";const L=new Set(forms.map(x=>{const all=mockQuestions(x.f),qs=homeQs(all);return mockAbout(qs,qs.length<all.length)}));return L.size===1?[...L][0]:b.call(COURSE,null)} // the picker speaks for every form at once
+const homeSecs=(qs,all)=>Math.round(MOCK_LIMIT()/60*qs.length/all.length)*60;
 const MOCK_WEAK=70; // results: an area below this percent gets a reread pointer
-function MOCK_LIMIT(){const fm=COURSE.formMinutes;return ((fm&&fm[MOCK_FORM])||COURSE.mockMinutes||240)*60} // formMinutes:{form:minutes} gives each form its own clock (AFOQT subtests run 5 to 35 minutes, 2026-11-07)
+function MOCK_LIMIT(){if(MS&&MS.home&&MS.limit)return MS.limit;const fm=COURSE.formMinutes;return ((fm&&fm[MOCK_FORM])||COURSE.mockMinutes||240)*60} // formMinutes:{form:minutes} gives each form its own clock (AFOQT subtests run 5 to 35 minutes, 2026-11-07)
 function partForm(p){if(p&&p.form!=null&&Number.isInteger(+p.form)&&+p.form>=1)return +p.form;const m=/^M(\d+):/.exec((p&&p.part)||"");return m&&+m[1]>=1?+m[1]:1}
 function mockQuestions(f){const all=[],cases=[];(DATA().mock||[]).forEach(p=>{if(!p||!p.questions)return;const pf=partForm(p);if(f!=null&&pf!==f)return;(p.cases||[]).forEach(c=>cases.push({...c,form:pf}));p.questions.forEach((q,i)=>all.push({...q,id:p.part.slice(0,3)+i,form:pf}))});all.forEach(q=>{if(q.case)q.cases=cases.filter(c=>c.form===q.form)});return all}
 function mockForms(){if(!mockIn())return (COURSE.mockForms||[]).map(([f,label])=>({f,label}));const m=new Map();(DATA().mock||[]).forEach(p=>{if(!p||!p.questions||!p.questions.length)return;const f=partForm(p);if(!m.has(f))m.set(f,{f,label:p.formName||(/^M\d+:\s*(.+)$/.exec(p.part||"")||[])[1]||`Practice exam ${f}`})});return [...m.values()].sort((a,b)=>a.f-b.f)}
@@ -769,17 +792,26 @@ const MODE_NAME={exam:"Exam mode",practice:"Practice mode",handbook:"Handbook mo
 function mockKnown(c){c=c||COURSE;return !!(c.mockFiles||whole(c))}
 function hasMock(){return !mockIn()||mockQuestions().length>0} // a course whose bank is still being written offers no mock anywhere: no card button, no chapter end button, no plan line, no readiness card
 const MOCK_SOON="Coming soon. The practice exam for this course is still being written.";
-function freshMock(mode){const qs=mockQuestions(MOCK_FORM).filter(q=>mode!=="handbook"||scoredQ(q));const seed=Date.now()%100000;
+/* test center only types (2026-12-21): a course lists the question kinds its real exam uses only at a test center (testCenterOnly in courses.js,
+   from PMI's outline of 11 August 2026: matching, point and click and pull-down are "Only available on CBT"). When a form has any, its start
+   page offers a box for people who'll take the exam online. Ticked, a new attempt leaves those items out and its clock shrinks in step, so the
+   pace per question stays the same. The attempt keeps home:true and limit; the box is remembered on this device, and a started attempt never changes. */
+const tcOnly=q=>(COURSE.testCenterOnly||[]).includes(QT.kind(q)),TC_NAMES={multi:"multiple response",match:"matching",point:"pick a spot on a chart",pull:"pull-down"};
+const homeOn=()=>!!COURSE.testCenterOnly&&store.get("examhome."+COURSE.id,false)===true;
+function homeQs(qs){const L=qs.filter(q=>!tcOnly(q));return homeOn()&&L.length?L:qs}
+function homeBox(qs){const L=qs.filter(tcOnly);if(!L.length||L.length===qs.length)return "";const N=COURSE.testCenterOnly.filter(k=>L.some(q=>QT.kind(q)===k)).map(k=>TC_NAMES[k]);
+  return `<div class="card homebox"><label class="chk"><input type="checkbox" id="examhome" ${homeOn()?"checked":""}><span>I'm taking the real exam online, not at a test center</span></label><p>${esc(COURSE.certBody||"The exam body")} uses some question types only at test centers. Tick this to leave out the ${L.length} here (${N.length>1?N.slice(0,-1).join(", ")+" and "+N[N.length-1]:N[0]}). The time drops to match.</p></div>`}
+function freshMock(mode){const all=mockQuestions(MOCK_FORM).filter(q=>mode!=="handbook"||scoredQ(q)),qs=homeQs(all),home=qs.length<all.length?{home:true,limit:homeSecs(qs,all)}:{};const seed=Date.now()%100000;
   const B=[],at={};qs.forEach(q=>{if(!q.case)return B.push([q]);if(!at[q.case])B.push(at[q.case]=[]);at[q.case].push(q)});B.forEach(b=>b.sort((x,y)=>(x.cq||0)-(y.cq||0))); // a bank with no cases: one block per item, the same order as before
-  const ord=window.HalcyonOrder.perm("mock"+seed,B.length).flatMap(i=>B[i].map(q=>q.id));return{mode,form:MOCK_FORM,order:ord,ans:{},flagged:{},cur:0,elapsed:0,breaksTaken:[],onBreak:null,submitted:false,startedAt:new Date().toISOString()}}
+  const ord=window.HalcyonOrder.perm("mock"+seed,B.length).flatMap(i=>B[i].map(q=>q.id));return{mode,form:MOCK_FORM,...home,order:ord,ans:{},flagged:{},cur:0,elapsed:0,breaksTaken:[],onBreak:null,submitted:false,startedAt:new Date().toISOString()}}
 // a saved attempt, with any question the bank no longer has dropped (an attempt with none left is no attempt)
-function loadMock(f){const st=store.get("c"+mockKey(f),null);if(!st||!Array.isArray(st.order))return null;const ids=new Set(mockQuestions(f).map(q=>q.id));const order=st.order.filter(id=>ids.has(id));if(!order.length)return null;if(order.length!==st.order.length){const keep=new Set(order),prune=o=>Object.fromEntries(Object.entries(o||{}).filter(([k])=>keep.has(k)));st.order=order;st.ans=prune(st.ans);st.flagged=prune(st.flagged);st.cur=Math.min(st.cur||0,order.length-1)}return st}
+function loadMock(f){const st=store.get("c"+mockKey(f),null);if(!st||!Array.isArray(st.order))return null;const ids=new Set(mockQuestions(f).map(q=>q.id));const order=st.order.filter(id=>ids.has(id));if(!order.length)return null;if(order.length!==st.order.length){const keep=new Set(order),prune=o=>Object.fromEntries(Object.entries(o||{}).filter(([k])=>keep.has(k)));st.order=order;st.ans=prune(st.ans);st.flagged=prune(st.flagged);st.part=prune(st.part);st.cur=Math.min(st.cur||0,order.length-1)}return qPrune(st,Object.fromEntries(mockQuestions(f).map(q=>[q.id,q])))}
 /* case studies (PMP, 2026-10-25): a mock part may carry cases:[{id,title,text[]}] for its whole form, an item points at one with case:"id",
    and cq is its place in the case. freshMock keeps a case's items together in cq order as one block wherever the shuffle puts it, the
    scenario shows above each of them (open or folded as the reader last left it), the review shows it once above the run, and a break
    that would fall inside a case waits for the case's last item. Attempts saved before cases existed load as saved. */
 let MCASE_OPEN=true;
-function mqOrd(q,byId){if(q.fixedOrder)return [...Array(q.opts.length).keys()];let o=q;if(COURSE.caseOneOrder&&q.case&&(q.cq||1)>1)o=Object.values(byId).find(x=>x.form===q.form&&x.case===q.case&&(x.cq||1)===1)||q;return order("mq"+o.id,q.opts.length)} // caseOneOrder (AFOQT Situational Judgment, 2026-11-07): a case's later items show its first item's option order, so MOST and LEAST read off one list
+function mqOrd(q,byId){if(QT.kind(q))return [];if(q.fixedOrder)return [...Array(q.opts.length).keys()];let o=q;if(COURSE.caseOneOrder&&q.case&&(q.cq||1)>1)o=Object.values(byId).find(x=>x.form===q.form&&x.case===q.case&&(x.cq||1)===1)||q;return order("mq"+o.id,q.opts.length)} // caseOneOrder (AFOQT Situational Judgment, 2026-11-07): a case's later items show its first item's option order, so MOST and LEAST read off one list
 function mockCaseOf(q){return q&&q.case?(q.cases||[]).find(c=>c.id===q.case)||null:null}
 function mockCase(q,qs){const cs=mockCaseOf(q);if(!cs)return "";const L=qs.filter(x=>x.case===q.case).sort((x,y)=>(x.cq||0)-(y.cq||0)),k=L.indexOf(q)+1;
   return `<details class="qpass qmcase"${MCASE_OPEN?" open":""}><summary><span class="kicker">${esc(cs.label||COURSE.caseLabel||"Case study")}${k&&L.length>1?`, question ${k} of ${L.length}`:""}</span> <b>${esc(cs.title||"Case")}</b></summary>${paras([].concat(cs.text||[]))}</details>`}
@@ -792,7 +824,7 @@ function fmtTime(s){s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Mat
 function mockTick(){clearInterval(mockTimer);if(!MS||MS.submitted||MS.mode==="practice")return;mockTimer=setInterval(()=>{if(document.hidden||MS.onBreak!==null)return;MS.elapsed++;const t=$("mocktime");if(t)t.textContent=fmtTime(MOCK_LIMIT()-MS.elapsed);if(MS.elapsed%15===0)persistMock();if(MS.elapsed>=MOCK_LIMIT()){mockSubmit()}},1000)}
 function lastLine(last){return last?`Last attempt: <b>${last.right} of ${last.total}</b> (${last.total?Math.round(last.right/last.total*100):0}%) on ${new Date(last.at).toLocaleDateString("en-US",{month:"short",day:"numeric"})}.`:""}
 function mockPicker(forms){
-  $("page").innerHTML=`<div class="kicker">Practice Exam</div><h1>${esc(COURSE.mockTitle||"Practice exam")}</h1><div class="story"><p>${["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve"][forms.length]||forms.length} ${esc(COURSE.mockFormsLabel||"full practice exams")}. Each one has its own questions and keeps its own history. ${esc(COURSE.mockBlurb||"")}</p></div>
+  $("page").innerHTML=`<div class="kicker">Practice Exam</div><h1>${esc(COURSE.mockTitle||"Practice exam")}</h1><div class="story"><p>${["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve"][forms.length]||forms.length} ${esc(COURSE.mockFormsLabel||"full practice exams")}. Each one has its own questions and keeps its own history. ${esc(mockAboutAll(forms))}</p></div>
    <div class="grid2">${forms.map(x=>{const st=loadMock(x.f),inprog=!!(st&&!st.submitted),last=mockHist(x.f).slice(-1)[0];
      return `<div class="card mockform" data-formcard="${x.f}"><h3>${esc(x.label)}</h3><p>${inprog?"In progress. ":""}${last?lastLine(last):"You haven't taken this one yet."}</p><button class="btn" type="button" data-form="${x.f}">${inprog?"Continue":"Open"} ${esc(x.label)}</button></div>`}).join("")}${sitCards()}${wrCardHTML()}</div>`;
   $("page").querySelectorAll("[data-form]").forEach(b=>b.onclick=()=>openMock(+b.dataset.form));$("page").querySelectorAll("[data-sit]").forEach(b=>b.onclick=()=>openMock(SIT_F,+b.dataset.sit));if($("wropen"))$("wropen").onclick=()=>openWriting(null)}
@@ -803,32 +835,38 @@ function mockRender(){if(!mockIn())return mockWait(render);
   if(!forms.some(x=>x.f===MOCK_FORM)){if(multi){MOCK_FORM=null;MS=null;return mockPicker(forms)}MOCK_FORM=forms[0].f;MS=loadMock(MOCK_FORM)}
   const qs=mockQuestions(MOCK_FORM);const byId={};qs.forEach(q=>byId[q.id]=q);
   const label=formLabel(MOCK_FORM),back=multi?`<button class="linkbtn" type="button" id="allforms">All practice exams</button> › `:"";
-  if(!MS){const sc=qs.filter(scoredQ).length,pre=qs.length-sc,mins=Math.round(MOCK_LIMIT()/60),brk=(COURSE.mockBreaks||[]).length?`, optional breaks after ${qs.some(q=>q.case)?"about ":""}questions ${COURSE.mockBreaks.join(" and ")}`:"";
-    $("page").innerHTML=`<div class="kicker">${back}Practice Exam</div><h1>${esc(multi?label:(COURSE.mockTitle||"Practice exam"))}</h1><div class="story"><p>${qs.length} questions${pre?`, ${sc} of them scored`:""}. ${esc(COURSE.mockBlurb||"")}</p></div>
-    <div class="grid2"><div class="card"><h3>Exam mode</h3><p>${mins} minutes, the timer runs${brk}, results and explanations at the end.${pre?` All ${qs.length} questions. ${pre} of them are unscored pretest items mixed in like the ones on the real exam, and the results show which.`:""}</p><button class="btn" id="exam" type="button">Start exam mode</button></div>${pre&&sc?`<div class="card"><h3>Handbook mode</h3><p>Only the ${sc} scored questions in ${mins} minutes, the timer runs. The ${pre} pretest items are left out.</p><button class="btn ghost" id="handbook" type="button">Start handbook mode</button></div>`:""}<div class="card"><h3>Practice mode</h3><p>No timer. See the answer and ${MENTOR()}'s explanation after each question.</p><button class="btn ghost" id="practice" type="button">Start practice mode</button></div></div>`;
+  if(!MS){const bank=qs;{const qs=homeQs(bank),cut=qs.length<bank.length;const sc=qs.filter(scoredQ).length,pre=qs.length-sc,minsOf=(q,a)=>Math.round((cut?homeSecs(q,a):MOCK_LIMIT())/60),mins=minsOf(qs,bank),hmins=minsOf(qs.filter(scoredQ),bank.filter(scoredQ)),brk=(COURSE.mockBreaks||[]).length?`, optional breaks after ${qs.some(q=>q.case)?"about ":""}questions ${COURSE.mockBreaks.join(" and ")}`:"";
+    $("page").innerHTML=`<div class="kicker">${back}Practice Exam</div><h1>${esc(multi?label:(COURSE.mockTitle||"Practice exam"))}</h1><div class="story"><p>${qs.length} questions${pre?`, ${sc} of them scored`:""}. ${esc(mockAbout(qs,cut))}</p></div>${homeBox(bank)}
+    <div class="grid2"><div class="card"><h3>Exam mode</h3><p>${mins} minutes, the timer runs${brk}, results and explanations at the end.${pre?` All ${qs.length} questions. ${pre} of them are unscored pretest items mixed in like the ones on the real exam, and the results show which.`:""}</p><button class="btn" id="exam" type="button">Start exam mode</button></div>${pre&&sc?`<div class="card"><h3>Handbook mode</h3><p>Only the ${sc} scored questions in ${hmins} minutes, the timer runs. The ${pre} pretest items are left out.</p><button class="btn ghost" id="handbook" type="button">Start handbook mode</button></div>`:""}<div class="card"><h3>Practice mode</h3><p>No timer. See the answer and ${MENTOR()}'s explanation after each question.</p><button class="btn ghost" id="practice" type="button">Start practice mode</button></div></div>`;
     const go=mode=>()=>{MS=freshMock(mode);persistMock();render()};
-    $("exam").onclick=go("exam");$("practice").onclick=go("practice");if($("handbook"))$("handbook").onclick=go("handbook");if($("allforms"))$("allforms").onclick=()=>openMock();return}
+    $("exam").onclick=go("exam");$("practice").onclick=go("practice");if($("handbook"))$("handbook").onclick=go("handbook");if($("allforms"))$("allforms").onclick=()=>openMock();
+    if($("examhome"))$("examhome").onchange=e=>{store.set("examhome."+COURSE.id,e.target.checked);render();$("examhome").focus()};return}}
   if(MS.submitted)return mockResults(byId);
   if(MS.onBreak!==null){$("page").innerHTML=`<h1>Break</h1><div class="story"><p>You've finished question ${MS.onBreak}. Take up to 10 minutes. The exam timer is paused. On the real exam you can't go back to earlier questions after a break.</p></div><div class="bar"><button class="btn" id="resume" type="button">Resume the exam</button></div>`;$("resume").onclick=()=>{MS.breaksTaken.push(MS.onBreak);MS.onBreak=null;persistMock();render()};return}
-  const i=Math.min(MS.cur||0,MS.order.length-1),q=byId[MS.order[i]],chosen=MS.ans[q.id],showAns=MS.mode==="practice"&&chosen!==undefined;
+  const i=Math.min(MS.cur||0,MS.order.length-1),q=byId[MS.order[i]],chosen=MS.ans[q.id],prac=MS.mode==="practice",showAns=prac&&chosen!==undefined;
   const ord=mqOrd(q,byId);
   $("page").innerHTML=`<div class="kicker">Practice exam · ${multi?esc(label)+" · ":""}${MODE_NAME[MS.mode]||"Exam mode"} · Question ${i+1} of ${MS.order.length}</div>
-   ${mockCase(q,qs)}${figHTML(q.fig)}<fieldset class="qitem" data-qid="${esc(q.id)}"><legend>${q.q}</legend>${ord.map((oi,pos)=>`<label class="qopt ${showAns?(oi===q.a?"qright":oi===chosen?"qwrong":""):""}"><input type="radio" name="mq" value="${oi}" ${chosen===oi?"checked":""} ${showAns?"disabled":""}><span class="k">${"ABCDE"[pos]}</span> ${optHTML(q.opts[oi])}</label>`).join("")}
-   ${showAns?`<p class="qwhy"><b>${chosen===q.a?"Correct.":"Not quite."}</b> ${q.why} <span class="tag">${q.task} ${TASKNAMES[q.task]||""}</span></p>`:""}</fieldset>
+   ${mockCase(q,qs)}${figHTML(q.fig)}<fieldset class="qitem" data-qid="${esc(q.id)}"><legend>${qLegend(q)}</legend>${QT.kind(q)?qBody(q,"mq","mq"+q.id,qVal(MS,q.id),showAns)+(prac&&!showAns?`<button class="btn" type="button" id="qcheck">Check my answer</button>`:""):ord.map((oi,pos)=>`<label class="qopt ${showAns?(oi===q.a?"qright":oi===chosen?"qwrong":""):""}"><input type="radio" name="mq" value="${oi}" ${chosen===oi?"checked":""} ${showAns?"disabled":""}><span class="k">${"ABCDE"[pos]}</span> ${optHTML(q.opts[oi])}</label>`).join("")}
+   ${showAns?`<p class="qwhy"${QT.kind(q)?` id="qwhy" tabindex="-1"`:""}><b>${qOk(q,chosen)?"Correct.":"Not quite."}</b> ${q.why} <span class="tag">${q.task} ${TASKNAMES[q.task]||""}</span></p>`:""}</fieldset>
    <div class="bar"><button class="btn ghost" id="prev" type="button" ${i===0?"disabled":""}>Back</button><button class="btn" id="nextq" type="button">${i+1<MS.order.length?"Next":"Review and submit"}</button><label class="chk"><input type="checkbox" id="flagq" ${MS.flagged[q.id]?"checked":""}> Flag for review</label></div>
    <details class="navgrid"><summary>All questions (${Object.keys(MS.ans).length} answered, ${Object.values(MS.flagged).filter(Boolean).length} flagged)</summary><div>${MS.order.map((id,k)=>`<button type="button" data-q="${k}" class="nq ${MS.ans[id]!==undefined?"done":""} ${MS.flagged[id]?"flag":""} ${k===i?"now":""}">${k+1}</button>`).join("")}</div></details>
    <div class="bar"><button class="btn ghost" id="submitnow" type="button">Submit exam</button></div>`;
   $("page").querySelectorAll("input[name=mq]").forEach(r=>r.onchange=()=>{MS.ans[q.id]=+r.value;persistMock();if(MS.mode==="practice")render()});
+  if(QT.kind(q)&&!showAns){QT.wire($("page"),q,"mq",v=>{qPut(MS,q,v,prac);persistMock()});
+    const ck=$("qcheck");if(ck)ck.onclick=()=>{const v=qPart(MS,q.id);if(!qDone(q,v)){$("page").querySelector(".qst").textContent=QT.need(q);return}qPut(MS,q,v);persistMock();render();const w=$("qwhy");w.scrollIntoView({block:"nearest"});w.focus({preventScroll:true})}}
   $("flagq").onchange=e=>{MS.flagged[q.id]=e.target.checked;persistMock()};const mc=$("page").querySelector(".qmcase");if(mc)mc.ontoggle=()=>{MCASE_OPEN=mc.open};
   $("prev").onclick=()=>{MS.cur=Math.max(0,i-1);persistMock();render()};
-  $("nextq").onclick=()=>{if(i+1>=MS.order.length){if(confirm(`Submit the exam? ${MS.order.length-Object.keys(MS.ans).length} unanswered.`))mockSubmit();return}MS.cur=i+1;if(MS.mode==="exam"&&mockBreaks(byId).includes(i+1)&&!MS.breaksTaken.includes(i+1))MS.onBreak=i+1;persistMock();render();top()};
+  $("nextq").onclick=()=>{if(i+1>=MS.order.length){if(confirm(`Submit the exam? ${mockBlank(byId)} unanswered.`))mockSubmit();return}MS.cur=i+1;if(MS.mode==="exam"&&mockBreaks(byId).includes(i+1)&&!MS.breaksTaken.includes(i+1))MS.onBreak=i+1;persistMock();render();top()};
   $("page").querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{MS.cur=+b.dataset.q;persistMock();render()});
-  $("submitnow").onclick=()=>{if(confirm(`Submit now? ${MS.order.length-Object.keys(MS.ans).length} unanswered.`))mockSubmit()};
+  $("submitnow").onclick=()=>{if(confirm(`Submit now? ${mockBlank(byId)} unanswered.`))mockSubmit()};
   mockTick();
 }
-function mockSubmit(){clearInterval(mockTimer);MS.submitted=true;MS.finishedAt=new Date().toISOString();persistMock();
-  const byId={};mockQuestions(MOCK_FORM).forEach(q=>byId[q.id]=q);const byTask={};let right=0,ans=0,total=0,pre=0;
-  MS.order.forEach(id=>{const q=byId[id];if(!q)return;if(!scoredQ(q)){pre++;return}total++;if(MS.ans[id]===undefined)return;ans++;byTask[q.task]=byTask[q.task]||[0,0];byTask[q.task][1]++;if(MS.ans[id]===q.a){right++;byTask[q.task][0]++}});
+// practice mode: an answer that's whole but never checked still counts at the end
+const mockHeld=byId=>Object.entries(MS.part||{}).filter(([id,v])=>byId[id]&&qDone(byId[id],v));
+function mockBlank(byId){return MS.order.length-Object.keys(MS.ans).length-mockHeld(byId).length}
+function mockSubmit(){clearInterval(mockTimer);const byId={};mockQuestions(MOCK_FORM).forEach(q=>byId[q.id]=q);mockHeld(byId).forEach(([id,v])=>qPut(MS,byId[id],v));MS.submitted=true;MS.finishedAt=new Date().toISOString();persistMock();
+  const byTask={};let right=0,ans=0,total=0,pre=0;
+  MS.order.forEach(id=>{const q=byId[id];if(!q)return;if(!scoredQ(q)){pre++;return}total++;if(MS.ans[id]===undefined)return;ans++;byTask[q.task]=byTask[q.task]||[0,0];byTask[q.task][1]++;if(qOk(q,MS.ans[id])){right++;byTask[q.task][0]++}});
   const k=mockHistKey(),H=store.get("c"+k,null)||{list:[]};if(!Array.isArray(H.list))H.list=[];H.list.push({at:MS.finishedAt,mode:MS.mode,f:MOCK_FORM||1,right,answered:ans,total,pre,byTask,secs:MS.elapsed});store.set("c"+k,H);if(SYNC)SYNC(k,H);badgeSoon();
   render();top()}
 /* subdomains and reread pointers. An item's subdomain is its sub field, or meta.SUBDOMS keyed by its task code without the trailing number
@@ -840,7 +878,7 @@ function COURSE_META(){return COURSE.id==="pmp"?PMP_META:(((window.HALCYON_DATA|
 function chaptersFor(t){const M=COURSE_META().TASK_CHAPTERS;if(M&&Array.isArray(M[t]))return M[t].slice();return taughtIn(t).map(x=>x.c.num)}
 function rereadFor(missed){const n={};missed.forEach(q=>chaptersFor(q.task).forEach(c=>n[c]=(n[c]||0)+1));return Object.entries(n).map(([c,k])=>[+c,k]).sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,3).map(([c])=>c)}
 function mockResults(byId){
-  const all=MS.order.map(id=>byId[id]).filter(Boolean),qs=all.filter(scoredQ),pre=all.length-qs.length,ok=q=>MS.ans[q.id]===q.a;const right=qs.filter(ok).length;
+  const all=MS.order.map(id=>byId[id]).filter(Boolean),qs=all.filter(scoredQ),pre=all.length-qs.length,ok=q=>qOk(q,MS.ans[q.id]);const right=qs.filter(ok).length;
   const dom={},task={},sub={};qs.forEach(q=>{const s=subOf(q),sk=q.domain+"\u0000"+s;dom[q.domain]=dom[q.domain]||[0,0];task[q.task]=task[q.task]||[0,0];dom[q.domain][1]++;task[q.task][1]++;if(s){sub[sk]=sub[sk]||[0,0];sub[sk][1]++}if(ok(q)){dom[q.domain][0]++;task[q.task][0]++;if(s)sub[sk][0]++}});
   const pct=x=>x[1]?Math.round(x[0]/x[1]*100):0;
   const weakTasks=Object.entries(task).sort((a,b)=>pct(a[1])-pct(b[1])).slice(0,5);
@@ -854,12 +892,12 @@ function mockResults(byId){
   const multi=multiForm(),label=formLabel(MOCK_FORM);
   $("page").innerHTML=`<div class="kicker">${multi?`<button class="linkbtn" type="button" id="allforms">All practice exams</button> › `:""}Practice exam · ${multi?esc(label)+" · ":""}Results</div><h1>${right} of ${qs.length} (${qs.length?Math.round(right/qs.length*100):0} percent)</h1>
    <div class="story"><p>${esc(COURSE.mockPassNote||(COURSE.id==="pmp"?"PMI doesn't publish a passing score. Many instructors treat 75 percent or better on full-length practice exams as a sign you're ready.":"Aim for a comfortable margin on full-length practice exams before you book the real one."))} ${MS.mode!=="practice"?`Time used: ${fmtTime(MS.elapsed)}.`:""}</p>
-   ${pre?`<p id="prenote">Your score and the breakdown below count the ${qs.length} scored questions. The other ${pre} were unscored pretest items, tagged in the review below.</p>`:MS.mode==="handbook"?`<p id="prenote">Handbook mode: the ${qs.length} scored questions only.</p>`:""}</div>
+   ${pre?`<p id="prenote">Your score and the breakdown below count the ${qs.length} scored questions. The other ${pre} were unscored pretest items, tagged in the review below.</p>`:MS.mode==="handbook"?`<p id="prenote">Handbook mode: the ${qs.length} scored questions only.</p>`:""}${MS.home?`<p id="homenote">This attempt left out the question types used only at test centers.</p>`:""}</div>
    <div class="end-grid">${DOMS.map(d=>`<div class="card"><h3>${d}</h3><div class="big">${dom[d]?pct(dom[d]):0}%</div><p class="prog">${dom[d]?dom[d][0]+" of "+dom[d][1]:""}</p></div>`).join("")}</div>
    ${subDoms.map(d=>`<h2>${esc(d)} by subdomain</h2><div class="end-grid subgrid">${subsOf(d).map(s=>{const x=sub[d+"\u0000"+s];return `<div class="card"><h3>${esc(s)}</h3><div class="big">${pct(x)}%</div><p class="prog">${x[0]} of ${x[1]}</p></div>`}).join("")}</div>`).join("")}
    <h2>What to reread</h2>${weak.length?`<ul class="story reread listin">${weak.map(a=>`<li><b>${esc(a.name)}</b>${a.dom?` (${esc(a.dom)})`:""}, ${pct(a.x)} percent: ${reread(a)}.</li>`).join("")}</ul>`:`<div class="story reread"><p>Every area is at ${MOCK_WEAK} percent or better. Keep taking full practice exams to hold it there.</p></div>`}
    <h2>Weakest tasks</h2><ul class="story listin">${weakTasks.map(([t,x])=>`<li>${t} ${TASKNAMES[t]||""}: ${x[0]} of ${x[1]}</li>`).join("")}</ul>
-   <h2>Review</h2><details><summary>Show every question with explanations</summary>${all.map((q,k)=>`${mockCaseOf(q)&&(k===0||all[k-1].case!==q.case)?caseHTML(mockCaseOf(q)):""}<div class="qitem${scoredQ(q)?"":" unscored"}">${figHTML(q.fig)}<p><b>${k+1}.</b> ${scoredQ(q)?"":`<span class="tag pre">Unscored pretest item</span> `}${q.q}</p><p class="${ok(q)?"qright":"qwrong"}">Your answer: ${MS.ans[q.id]!==undefined?optHTML(q.opts[MS.ans[q.id]]):"none"}</p>${ok(q)?"":`<p class="qright">Correct: ${optHTML(q.opts[q.a])}</p>`}<p class="qwhy">${q.why} <span class="tag">${q.task}</span></p></div>`).join("")}</details>
+   <h2>Review</h2><details><summary>Show every question with explanations</summary>${all.map((q,k)=>`${mockCaseOf(q)&&(k===0||all[k-1].case!==q.case)?caseHTML(mockCaseOf(q)):""}<div class="qitem${scoredQ(q)?"":" unscored"}">${figHTML(q.fig)}<p><b>${k+1}.</b> ${scoredQ(q)?"":`<span class="tag pre">Unscored pretest item</span> `}${q.q}</p>${qReview(q,MS,"mq"+q.id)}<p class="qwhy">${q.why} <span class="tag">${q.task}</span></p></div>`).join("")}</details>
    <div class="bar"><button class="btn" id="again" type="button">Take ${multi?esc(label)+" again":"a new practice exam"}</button>${multi?`<button class="btn ghost" id="allforms2" type="button">All practice exams</button>`:""}</div>`;
   const pg=$("page");
   pg.querySelectorAll("[data-lesson]").forEach(b=>b.onclick=()=>openLesson(+b.dataset.lesson));
@@ -915,7 +953,7 @@ function sitClean(st){const C=SIT();if(!C||!st||!st.sitting||!Array.isArray(st.s
   const same=st.secs.length===C.secs.length&&st.secs.every((s,k)=>s&&s.f===C.secs[k]),have=new Set(mockForms().map(x=>x.f)),legacy=!same&&C.uns.length&&!st.uns&&st.secs.every(s=>s&&have.has(s.f));
   if(!same&&!legacy)return null;
   for(let k=0;k<st.secs.length;k++){const s=st.secs[k];if(!s||!Array.isArray(s.order))return null;const ids=new Set(mockQuestions(s.f).map(q=>q.id));s.order=s.order.filter(id=>ids.has(id));if(!s.order.length)return null;s.elapsed=Math.max(0,+s.elapsed||0)}
-  st.sec=Math.min(Math.max(0,st.sec|0),st.secs.length-1);st.cur=Math.min(Math.max(0,st.cur|0),st.secs[st.sec].order.length-1);st.ans=st.ans||{};st.flagged=st.flagged||{};st.breakUsed=Math.max(0,+st.breakUsed||0);
+  st.sec=Math.min(Math.max(0,st.sec|0),st.secs.length-1);st.cur=Math.min(Math.max(0,st.cur|0),st.secs[st.sec].order.length-1);st.ans=st.ans||{};qPrune(st,Object.fromEntries(st.secs.flatMap(s=>mockQuestions(s.f)).map(q=>[q.id,q])));st.flagged=st.flagged||{};st.breakUsed=Math.max(0,+st.breakUsed||0);
   if(!st.submitted){const s=st.secs[st.sec];if(st.onBreak){if(!st.breakAt)st.breakAt=now-st.breakUsed*1000}else if(!s.t0)s.t0=now-s.elapsed*1000}
   return st}
 function loadSit(){return sitClean(store.get("c"+sitKey(),null))}
@@ -949,7 +987,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&MS&&MS.si
 function sitEndSection(){clearInterval(mockTimer);const C=SIT(),now=Date.now(),s=MS.secs[MS.sec];s.elapsed=Math.min(C.limF(MS.secs[MS.sec].f),Math.max(0,Math.floor((now-s.t0)/1000)));s.ended=true;
   if(MS.sec+1>=MS.secs.length)sitFinish();else sitAfter(now);sitPersist();render();top()}
 function sitSkipBreak(){clearInterval(mockTimer);sitBreakEnd(Date.now());sitPersist();render();top()}
-function sitScore(byId){return MS.secs.map(s=>{const byTask={};let right=0,answered=0,total=0,pre=0;s.order.forEach(id=>{const q=byId[id];if(!q)return;if(!scoredQ(q)){pre++;return}total++;byTask[q.task]=byTask[q.task]||[0,0];byTask[q.task][1]++;if(MS.ans[id]===undefined)return;answered++;if(MS.ans[id]===q.a){right++;byTask[q.task][0]++}});return{f:s.f,right,answered,total,pre,byTask,secs:s.elapsed,uns:sitUns(s.f)}})}
+function sitScore(byId){return MS.secs.map(s=>{const byTask={};let right=0,answered=0,total=0,pre=0;s.order.forEach(id=>{const q=byId[id];if(!q)return;if(!scoredQ(q)){pre++;return}total++;byTask[q.task]=byTask[q.task]||[0,0];byTask[q.task][1]++;if(MS.ans[id]===undefined)return;answered++;if(qOk(q,MS.ans[id])){right++;byTask[q.task][0]++}});return{f:s.f,right,answered,total,pre,byTask,secs:s.elapsed,uns:sitUns(s.f)}})}
 // closes the sitting and records it once (a second tab that gets here late finds it recorded and takes that copy)
 function sitFinish(){const saved=store.get("c"+sitKey(),null);if(saved&&saved.submitted&&saved.startedAt===MS.startedAt){MS=sitClean(saved);return}
   MS.submitted=true;MS.onBreak=false;MS.finishedAt=new Date().toISOString();MS.secs.forEach(s=>s.ended=true);
@@ -983,19 +1021,20 @@ function sitRender(){const C=SIT(),N=MS&&MS.secs?MS.secs.length:C.secs.length,mi
   $("page").innerHTML=`<div class="kicker">Practice exam · ${esc(C.label)} · Section ${n} of ${N} · Question ${i+1} of ${s.order.length}</div>
    <div class="sithead" id="sithead"><div><div class="kicker m0">Section ${n} of ${N}</div><b>${sitHide()?esc(sitType(s.f)):lab(s.f)}</b></div><div class="sitclock"><span class="big" id="sittime" role="timer">${fmtTime(sitLeft(Date.now()))}</span><div class="prog">left in this section</div></div></div>
    ${note?`<p class="prog" id="sitnote" role="status">${esc(note)} You're in section ${n} now.</p>`:""}
-   ${mockCase(q,qs)}${figHTML(q.fig)}<fieldset class="qitem" data-qid="${esc(q.id)}"><legend>${q.q}</legend>${ord.map((oi,pos)=>`<label class="qopt"><input type="radio" name="mq" value="${oi}" ${chosen===oi?"checked":""}><span class="k">${"ABCDE"[pos]}</span> ${optHTML(q.opts[oi])}</label>`).join("")}</fieldset>
+   ${mockCase(q,qs)}${figHTML(q.fig)}<fieldset class="qitem" data-qid="${esc(q.id)}"><legend>${qLegend(q)}</legend>${QT.kind(q)?qBody(q,"mq","mq"+q.id,qVal(MS,q.id)):ord.map((oi,pos)=>`<label class="qopt"><input type="radio" name="mq" value="${oi}" ${chosen===oi?"checked":""}><span class="k">${"ABCDE"[pos]}</span> ${optHTML(q.opts[oi])}</label>`).join("")}</fieldset>
    <div class="bar"><button class="btn ghost" id="prev" type="button" ${i===0?"disabled":""}>Back</button><button class="btn" id="nextq" type="button">${i+1<s.order.length?"Next":`Finish section ${n}`}</button><label class="chk"><input type="checkbox" id="flagq" ${MS.flagged[q.id]?"checked":""}> Flag for review</label></div>
    <details class="navgrid"><summary>Section ${n} questions (${s.order.length-un()} answered, ${s.order.filter(id=>MS.flagged[id]).length} flagged)</summary><div>${s.order.map((id,k)=>`<button type="button" data-q="${k}" class="nq ${MS.ans[id]!==undefined?"done":""} ${MS.flagged[id]?"flag":""} ${k===i?"now":""}">${k+1}</button>`).join("")}</div></details>
    <div class="bar"><button class="btn ghost" id="sitend" type="button">End section ${n} now</button></div>`;
   const pg=$("page");pg.querySelectorAll("input[name=mq]").forEach(r=>r.onchange=()=>{if(sitStale()){MS=loadSit();render();return}MS.ans[q.id]=+r.value;sitPersist();navSync()});
+  if(QT.kind(q))QT.wire(pg,q,"mq",v=>{if(sitStale()){MS=loadSit();render();return}qPut(MS,q,v);sitPersist();navSync()});
   $("flagq").onchange=e=>{if(sitStale()){MS=loadSit();render();return}MS.flagged[q.id]=e.target.checked;sitPersist()};const mc=pg.querySelector(".qmcase");if(mc)mc.ontoggle=()=>{MCASE_OPEN=mc.open};
   $("prev").onclick=()=>{MS.cur=Math.max(0,i-1);if(sitPersist())render()};
   $("nextq").onclick=()=>{if(i+1>=s.order.length)return end();MS.cur=i+1;if(sitPersist()){render();top()}};
   pg.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{MS.cur=+b.dataset.q;if(sitPersist())render()});
   $("sitend").onclick=end;sitTick()}
-function sitResults(){const byId=sitById(),all=sitScore(byId).map((r,k)=>({...r,k})),rows=all.filter(r=>!r.uns),un=all.filter(r=>r.uns),N=rows.length,R=rows.reduce((t,r)=>t+r.right,0),T=rows.reduce((t,r)=>t+r.total,0),pct=(a,b)=>b?Math.round(a/b*100):0,ok=q=>MS.ans[q.id]===q.a;
+function sitResults(){const byId=sitById(),all=sitScore(byId).map((r,k)=>({...r,k})),rows=all.filter(r=>!r.uns),un=all.filter(r=>r.uns),N=rows.length,R=rows.reduce((t,r)=>t+r.right,0),T=rows.reduce((t,r)=>t+r.total,0),pct=(a,b)=>b?Math.round(a/b*100):0,ok=q=>qOk(q,MS.ans[q.id]);
   const task={};rows.forEach(r=>Object.entries(r.byTask).forEach(([t,[g,n]])=>{task[t]=task[t]||[0,0];task[t][0]+=g;task[t][1]+=n}));const weak=Object.entries(task).sort((a,b)=>pct(...a[1])-pct(...b[1])).slice(0,5);
-  const review=(s,k)=>{const all=s.order.map(id=>byId[id]).filter(Boolean);return `<details class="sitreview${sitUns(s.f)?" situnsrev":""}"><summary>Section ${k+1}, ${esc(formLabel(s.f))}${sitUns(s.f)?" (unscored)":""}: every question with explanations</summary>${all.map((q,j)=>`${mockCaseOf(q)&&(j===0||all[j-1].case!==q.case)?caseHTML(mockCaseOf(q)):""}<div class="qitem${scoredQ(q)?"":" unscored"}">${figHTML(q.fig)}<p><b>${j+1}.</b> ${scoredQ(q)?"":`<span class="tag pre">Unscored pretest item</span> `}${q.q}</p><p class="${ok(q)?"qright":"qwrong"}">Your answer: ${MS.ans[q.id]!==undefined?optHTML(q.opts[MS.ans[q.id]]):"none"}</p>${ok(q)?"":`<p class="qright">Correct: ${optHTML(q.opts[q.a])}</p>`}<p class="qwhy">${q.why} <span class="tag">${q.task}</span></p></div>`).join("")}</details>`};
+  const review=(s,k)=>{const all=s.order.map(id=>byId[id]).filter(Boolean);return `<details class="sitreview${sitUns(s.f)?" situnsrev":""}"><summary>Section ${k+1}, ${esc(formLabel(s.f))}${sitUns(s.f)?" (unscored)":""}: every question with explanations</summary>${all.map((q,j)=>`${mockCaseOf(q)&&(j===0||all[j-1].case!==q.case)?caseHTML(mockCaseOf(q)):""}<div class="qitem${scoredQ(q)?"":" unscored"}">${figHTML(q.fig)}<p><b>${j+1}.</b> ${scoredQ(q)?"":`<span class="tag pre">Unscored pretest item</span> `}${q.q}</p>${qReview(q,MS,"mq"+q.id)}<p class="qwhy">${q.why} <span class="tag">${q.task}</span></p></div>`).join("")}</details>`};
   const secCard=r=>`<div class="card" data-sec="${r.k+1}"><h3>Section ${r.k+1}: ${esc(formLabel(r.f))}</h3><div class="big">${pct(r.right,r.total)}%</div><p class="prog">${r.right} of ${r.total}</p><p class="prog">Time used: ${fmtTime(r.secs)}</p></div>`;
   const unLine=un.length?`${un.map(r=>`Section ${r.k+1}, ${esc(formLabel(r.f))},`).join(" and ")} ${un.length>1?"were the unscored ones":"was the unscored one"}, so it isn't in this score.`:"";
   $("page").innerHTML=`<div class="kicker"><button class="linkbtn" type="button" id="allforms">All practice exams</button> › Practice exam · ${esc(SIT().label)} · Results</div><h1>${R} of ${T} (${pct(R,T)} percent)</h1>
@@ -1123,17 +1162,17 @@ function renderWriting(view){const D=wrData();if(!D){renderHome();return}setTime
 let FS=null,FINAL_SHOW=null;
 function FINAL_KEY(){return COURSE.base+906}
 function finalGet(){const F=store.get("c"+FINAL_KEY(),null);return F&&typeof F==="object"?{cur:F.cur||null,list:Array.isArray(F.list)?F.list:[],name:F.name||""}:{cur:null,list:[],name:""}}
-function finalPut(F,now){F.at=Date.now();if(F.list.length>30)F.list=F.list.slice(-30);F.list.forEach((a,i)=>{if(i<F.list.length-3){delete a.order;delete a.ans}}); // the server takes 60000 characters: only the last 3 attempts keep their answers for review
+function finalPut(F,now){F.at=Date.now();if(F.list.length>30)F.list=F.list.slice(-30);F.list.forEach((a,i)=>{if(i<F.list.length-3){delete a.order;delete a.ans;delete a.part}}); // the server takes 60000 characters: only the last 3 attempts keep their answers for review
   store.set("c"+FINAL_KEY(),F);if(SYNC){const k=FINAL_KEY(),c=JSON.parse(JSON.stringify(F));clearTimeout(finalPut.t);finalPut.t=setTimeout(()=>{delete SPEND[k];SYNC(k,c,!!now)},now?0:600);SPEND[k]=[k,c]}}
 function finalQuestions(){const all=[];(window.HALCYON_FINAL||[]).forEach(p=>p.questions.forEach((q,i)=>all.push({...q,id:p.part.slice(0,3)+i})));return all}
 function finalById(){const m={};finalQuestions().forEach(q=>m[q.id]=q);return m}
 function courseDone(){const L=TRACKS.full.list(),n=Math.max(L.length,COURSE.planned||0),done=L.filter(c=>chapterProgress("full",c)==="done").length;return {done,n,all:n>0&&done===n}}
 async function finalLoad(){if(!COURSE.final)return false;if(!window.HALCYON_FINAL)await loadScripts([R(COURSE.final)]);return !!window.HALCYON_FINAL}
-async function openFinal(){clearInterval(mockTimer);TRACK="final";store.set("track","final");await finalLoad();FS=finalGet().cur;FINAL_SHOW=null;render();top()}
+async function openFinal(){clearInterval(mockTimer);TRACK="final";store.set("track","final");await finalLoad();FS=finalGet().cur;if(FS&&FS.ans)qPrune(FS,finalById());FINAL_SHOW=null;render();top()}
 async function openCert(){clearInterval(mockTimer);TRACK="cert";await finalLoad();render();top()}
 function finalId(){return "HL-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,5).toUpperCase().padEnd(3,"0")}
 function freshFinal(preview){const qs=finalQuestions(),id=finalId(),O=window.HalcyonOrder;
-  O.build([{key:"final"+id,items:qs.map(q=>({id:"fo"+id+q.id,n:q.opts.length,correct:q.a}))}]);const opt={};qs.forEach(q=>opt[q.id]=O.get("fo"+id+q.id,q.opts.length));
+  O.build([{key:"final"+id,items:qs.filter(q=>!QT.kind(q)).map(q=>({id:"fo"+id+q.id,n:q.opts.length,correct:q.a}))}]);const opt={};qs.forEach(q=>{if(!QT.kind(q))opt[q.id]=O.get("fo"+id+q.id,q.opts.length)});
   return {id,order:O.perm("final"+id,qs.length).map(i=>qs[i].id),opt,ans:{},flagged:{},cur:0,preview:!!preview,startedAt:new Date().toISOString()}}
 function finalSaveCur(){const F=finalGet();F.cur=FS;finalPut(F)}
 /* SHA-256 (FIPS 180-4), small and synchronous so the certificate and the #verify page compute the same code anywhere */
@@ -1147,9 +1186,9 @@ function finalCode(id,date,hours){return sha256(`${String(id).trim().toUpperCase
 function logHoursNow(){const R=logRows(COURSE),secs=R.length?R[R.length-1].run:0;return {secs,hours:(Math.floor(secs/360)/10).toFixed(1),from:R.length?R[0].d:"",to:R.length?R[R.length-1].d:""}} // rounded down to a tenth of an hour
 function longDay(d){const [y,m,x]=String(d).split("-").map(Number);return new Date(y,m-1,x).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"})}
 function finalSubmit(){const byId=finalById(),F=finalGet(),pass=COURSE.finalPass||70;let right=0;const dom={},task={};
-  FS.order.forEach(id=>{const q=byId[id];if(!q)return;dom[q.domain]=dom[q.domain]||[0,0];task[q.task]=task[q.task]||[0,0];dom[q.domain][1]++;task[q.task][1]++;if(FS.ans[id]===q.a){right++;dom[q.domain][0]++;task[q.task][0]++}});
+  FS.order.forEach(id=>{const q=byId[id];if(!q)return;dom[q.domain]=dom[q.domain]||[0,0];task[q.task]=task[q.task]||[0,0];dom[q.domain][1]++;task[q.task][1]++;if(qOk(q,FS.ans[id])){right++;dom[q.domain][0]++;task[q.task][0]++}});
   const total=FS.order.length,date=dayKey(Date.now()),L=logHoursNow();
-  const a={id:FS.id,at:new Date().toISOString(),date,right,total,pass:right*100>=pass*total,preview:!!FS.preview,dom,task,secs:L.secs,hours:L.hours,logFrom:L.from,logTo:L.to,code:finalCode(FS.id,date,L.hours),order:FS.order,ans:FS.ans};
+  const a={id:FS.id,at:new Date().toISOString(),date,right,total,pass:right*100>=pass*total,preview:!!FS.preview,dom,task,secs:L.secs,hours:L.hours,logFrom:L.from,logTo:L.to,code:finalCode(FS.id,date,L.hours),order:FS.order,ans:FS.ans,...(FS.part?{part:FS.part}:{})};
   F.list.push(a);F.cur=null;finalPut(F,true);FS=null;FINAL_SHOW=a.id;badgeSoon();render();top()}
 function finalPct(x){return x&&x[1]?Math.round(x[0]/x[1]*100):0}
 /* chapters to revisit: each missed question's task, mapped to the chapters that teach it (taughtIn), most misses first */
@@ -1172,14 +1211,15 @@ function finalRender(){setTimeout(ambSync,0); // render() runs navSync; a deferr
     const pv=$("fpreview");if(pv)pv.onclick=()=>{FS=freshFinal(true);finalSaveCur();render();top()};
     const fl=$("flast");if(fl)fl.onclick=()=>{FINAL_SHOW=last.id;render();top()};const fc=$("fcert");if(fc)fc.onclick=()=>openCert();return}
   const i=Math.min(FS.cur||0,FS.order.length-1),q=byId[FS.order[i]];if(!q){FS=null;finalSaveCur();return finalRender()}
-  const chosen=FS.ans[q.id],ord=FS.opt[q.id]||[...Array(q.opts.length).keys()];
+  const chosen=FS.ans[q.id],ord=QT.kind(q)?[]:FS.opt[q.id]||[...Array(q.opts.length).keys()];
   $("page").innerHTML=`<div class="kicker">Final assessment${FS.preview?" · Preview":""} · Question ${i+1} of ${FS.order.length}</div>
-   <fieldset class="qitem" data-qid="${esc(q.id)}"><legend>${q.q}</legend>${ord.map((oi,pos)=>`<label class="qopt"><input type="radio" name="fq" value="${oi}" ${chosen===oi?"checked":""}><span class="k">${"ABCDE"[pos]}</span> ${optHTML(q.opts[oi])}</label>`).join("")}</fieldset>
+   <fieldset class="qitem" data-qid="${esc(q.id)}"><legend>${qLegend(q)}</legend>${QT.kind(q)?qBody(q,"fq","fo"+FS.id+q.id,qVal(FS,q.id)):ord.map((oi,pos)=>`<label class="qopt"><input type="radio" name="fq" value="${oi}" ${chosen===oi?"checked":""}><span class="k">${"ABCDE"[pos]}</span> ${optHTML(q.opts[oi])}</label>`).join("")}</fieldset>
    <div class="bar"><button class="btn ghost" id="fprev" type="button" ${i===0?"disabled":""}>Back</button><button class="btn" id="fnextq" type="button">${i+1<FS.order.length?"Next":"Review and submit"}</button><label class="chk"><input type="checkbox" id="fflag" ${FS.flagged[q.id]?"checked":""}> Flag for review</label></div>
    <details class="navgrid"><summary>All questions (${Object.keys(FS.ans).length} answered, ${Object.values(FS.flagged).filter(Boolean).length} flagged)</summary><div>${FS.order.map((id,k)=>`<button type="button" data-fq="${k}" class="nq ${FS.ans[id]!==undefined?"done":""} ${FS.flagged[id]?"flag":""} ${k===i?"now":""}">${k+1}</button>`).join("")}</div></details>
    <div class="bar"><button class="btn ghost" id="fsubmit" type="button">Submit the assessment</button><button class="linkbtn" id="fquit" type="button">Save and leave</button></div>`;
   const left=()=>FS.order.length-Object.keys(FS.ans).length;
   $("page").querySelectorAll("input[name=fq]").forEach(r=>r.onchange=()=>{FS.ans[q.id]=+r.value;finalSaveCur()});
+  if(QT.kind(q))QT.wire($("page"),q,"fq",v=>{qPut(FS,q,v);finalSaveCur()});
   $("fflag").onchange=e=>{FS.flagged[q.id]=e.target.checked;finalSaveCur()};
   $("fprev").onclick=()=>{FS.cur=Math.max(0,i-1);finalSaveCur();render()};
   $("fnextq").onclick=()=>{if(i+1>=FS.order.length){if(confirm(left()?`Submit now? ${left()} unanswered.`:"Submit the assessment?"))finalSubmit();return}FS.cur=i+1;finalSaveCur();render();top()};
@@ -1187,13 +1227,13 @@ function finalRender(){setTimeout(ambSync,0); // render() runs navSync; a deferr
   $("fsubmit").onclick=()=>{if(confirm(left()?`Submit now? ${left()} unanswered.`:"Submit the assessment?"))finalSubmit()};
   $("fquit").onclick=()=>{finalSaveCur();FS=null;render();top()}}
 function finalHistHTML(list){if(!list.length)return "";return `<h2>Your attempts</h2><div class="tablewrap"><table><tr><th>Date</th><th>Score</th><th>Result</th></tr>${list.slice().reverse().map(a=>`<tr><td>${esc(logDay(a.date))}</td><td class="num">${a.right}/${a.total} (${Math.round(a.right/a.total*100)}%)</td><td>${a.pass?"Passed":"Not yet"}${a.preview?" · preview":""}</td></tr>`).join("")}</table></div>`}
-function finalResults(a,byId){const pct=Math.round(a.right/a.total*100),pass=COURSE.finalPass||70,rv=finalRevisit(a),qs=(a.order||[]).map(id=>byId[id]).filter(Boolean),cert=a.pass&&!a.preview;
+function finalResults(a,byId){const pct=Math.round(a.right/a.total*100),pass=COURSE.finalPass||70,rv=finalRevisit(a),qs=(a.order||[]).map(id=>byId[id]).filter(Boolean),cert=a.pass&&!a.preview,mine=qPrune({ans:a.ans,part:a.part},byId);
   $("page").innerHTML=`<div class="kicker">Final assessment · Results${a.preview?" · Preview":""}</div><h1>${a.pass?"You passed":"Not this time"}: ${a.right} of ${a.total} (${pct} percent)</h1>
    <div class="story"><p>${a.pass?(cert?`That's at or above the ${pass} percent pass mark. Your certificate of completion is ready.`:`That's at or above the ${pass} percent pass mark. This was a preview attempt, so it doesn't earn the certificate. Finish all the chapters, then take it for real.`):`You need ${pass} percent. Reread the chapters listed below and try again. Next time the questions come in a different order, and so do the answers.`}</p></div>
    <div class="end-grid">${DOMS.map(d=>`<div class="card"><h3>${esc(d)}</h3><div class="big">${finalPct(a.dom[d])}%</div><p class="prog">${a.dom[d]?a.dom[d][0]+" of "+a.dom[d][1]:""}</p></div>`).join("")}</div>
    <h2>Chapters to revisit</h2>${rv.length?`<ul class="story finalrv">${rv.map(e=>`<li><button class="linkbtn" type="button" data-flesson="${e.c.num}">Chapter ${e.c.num}, ${esc(e.c.title)}</button>: ${e.n} missed on ${esc([...new Set(e.tasks)].map(t=>t+" "+(TASKNAMES[t]||"")).join(", "))}</li>`).join("")}</ul>`:`<div class="story"><p>You didn't miss anything. Nothing to revisit.</p></div>`}
    <div class="bar">${cert?`<button class="btn" type="button" id="fcert">See your certificate</button>`:""}<button class="btn${cert?" ghost":""}" type="button" id="fagain">Take it again</button><button class="btn ghost" type="button" id="fback">Back</button></div>
-   ${qs.length?`<h2>Review</h2><details class="finalreview"><summary>Show every question with explanations</summary>${qs.map((q,k)=>`<div class="qitem"><p><b>${k+1}.</b> ${q.q}</p><p class="${a.ans[q.id]===q.a?"qright":"qwrong"}">Your answer: ${a.ans[q.id]!==undefined?optHTML(q.opts[a.ans[q.id]]):"none"}</p>${a.ans[q.id]===q.a?"":`<p class="qright">Correct: ${optHTML(q.opts[q.a])}</p>`}<p class="qwhy">${q.why} <span class="tag">${q.task} ${esc(TASKNAMES[q.task]||"")}</span></p></div>`).join("")}</details>`:""}`;
+   ${qs.length?`<h2>Review</h2><details class="finalreview"><summary>Show every question with explanations</summary>${qs.map((q,k)=>`<div class="qitem"><p><b>${k+1}.</b> ${q.q}</p>${qReview(q,mine,"fo"+a.id+q.id)}<p class="qwhy">${q.why} <span class="tag">${q.task} ${esc(TASKNAMES[q.task]||"")}</span></p></div>`).join("")}</details>`:""}`;
   $("page").querySelectorAll("[data-flesson]").forEach(b=>b.onclick=()=>openLesson(+b.dataset.flesson));
   const fc=$("fcert");if(fc)fc.onclick=()=>openCert();
   $("fagain").onclick=()=>{FINAL_SHOW=null;FS=freshFinal(a.preview&&!courseDone().all);finalSaveCur();render();top()};
@@ -1249,7 +1289,7 @@ function mastery(){
   const add=(t,g,mx)=>{if(!m[t])return;m[t].got+=g;m[t].max+=mx;m[t].n++};
   TRACKS.full.list().forEach(c=>{const st=c.num===(CH&&TRACK==="full"?CH.num:-1)?S:load("full",c.num);if(!st)return;
     c.scenes.forEach((sc,i)=>{const p=(st.picks||{})[i];if(p!==undefined)add(sc.task,sc.opts[p].s,3)});
-    if(st.quiz)c.quiz.forEach((q,qi)=>{if(st.quiz.v[qi]>=0)add(q.task,st.quiz.v[qi]===q.a?3:0,3)})});
+    if(st.quiz)c.quiz.forEach((q,qi)=>{if(qDone(q,st.quiz.v[qi]))add(q.task,qOk(q,st.quiz.v[qi])?3:0,3)})});
   mockHistAll().filter(a=>a.pre!==undefined||!(a.total>mockQuestions(a.f).filter(scoredQ).length&&mockQuestions(a.f).some(q=>!scoredQ(q)))).forEach(a=>Object.entries(a.byTask||{}).forEach(([t,[g,n]])=>{if(m[t]){m[t].got+=g*3;m[t].max+=n*3;m[t].n+=n}}));
   const P=store.get("c"+(COURSE.base+902),null);Object.entries((P&&P.tasks)||{}).forEach(([t,[g,n]])=>{if(m[t]){m[t].got+=g*3;m[t].max+=n*3;m[t].n+=n}});
   return m;
@@ -1453,10 +1493,11 @@ function startPractice(t,tried){if(!mockIn()&&!tried){mockLoad().then(()=>startP
 function renderPractice(){setTimeout(navSync,0);
   $("railgame").hidden=true;$("mockcard").hidden=true;const {task,qs,v}=PR;
   $("page").innerHTML=`<div class="kicker">Practice set</div><h1>${task==="mixed"?"Mixed practice":`${task} ${TASKNAMES[task]}`}</h1><p class="prog">${qs.length} questions from the chapter quizzes and the practice exam bank. Results feed your progress map.</p>
-   <form id="prform" novalidate>${(()=>{const pseen=new Set();return qs.map((x,qi)=>{const ord=order(x.pid.startsWith("m")?"mq"+x.pid.slice(1):x.pid.replace(/^f(\d+)q(\d+)$/,"q$1_$2"),x.opts.length);return `${passageBefore(x.passages,x,qs[qi-1])}${caseBefore(x.cases,x,pseen,x.src)}${figHTML(x.fig)}<fieldset class="qitem"><legend><span class="qn">${qi+1}.</span> ${x.q}</legend>${ord.map((oi,pos)=>`<label class="qopt ${v?(oi===x.a?"qright":v[qi]===oi?"qwrong":""):""}"><input type="radio" name="p${qi}" value="${oi}" ${v?"disabled":""} ${v&&v[qi]===oi?"checked":""}><span class="k">${"ABCDE"[pos]}</span> ${optHTML(x.opts[oi])}</label>`).join("")}${v?`<p class="qwhy"><b>${v[qi]===x.a?"Correct.":"Not quite."}</b> ${x.why} <span class="tag">${x.task} · ${x.src}</span></p>`:""}</fieldset>`}).join("")})()}${v?"":`<button class="btn" type="submit">Check my answers</button>`}</form>
-   ${v?`<div class="callout"><b>${v.filter((x,i)=>x===qs[i].a).length} of ${qs.length} correct.</b></div><div class="bar"><button class="btn" id="again" type="button">Another set</button><button class="btn ghost" id="todash" type="button">Back to progress</button></div>`:""}`;
-  const f=$("prform");if(f)f.onsubmit=e=>{e.preventDefault();PR.v=qs.map((_,qi)=>{const c=document.querySelector(`input[name=p${qi}]:checked`);return c?+c.value:-1});
-    const P=store.get("c"+(COURSE.base+902),null)||{tasks:{}};qs.forEach((x,qi)=>{if(PR.v[qi]<0)return;P.tasks[x.task]=P.tasks[x.task]||[0,0];P.tasks[x.task][1]++;if(PR.v[qi]===x.a)P.tasks[x.task][0]++});store.set("c"+(COURSE.base+902),P);if(SYNC)SYNC(COURSE.base+902,P);badgeSoon();renderPractice();top()};
+   <form id="prform" novalidate>${(()=>{const pseen=new Set();return qs.map((x,qi)=>{const qk=x.pid.startsWith("m")?"mq"+x.pid.slice(1):x.pid.replace(/^f(\d+)q(\d+)$/,"q$1_$2"),ord=QT.kind(x)?[]:order(qk,x.opts.length);return `${passageBefore(x.passages,x,qs[qi-1])}${caseBefore(x.cases,x,pseen,x.src)}${figHTML(x.fig)}<fieldset class="qitem"><legend><span class="qn">${qi+1}.</span> ${qLegend(x)}</legend>${QT.kind(x)?qBody(x,"p"+qi,qk,v?v[qi]:-1,!!v):ord.map((oi,pos)=>`<label class="qopt ${v?(oi===x.a?"qright":v[qi]===oi?"qwrong":""):""}"><input type="radio" name="p${qi}" value="${oi}" ${v?"disabled":""} ${v&&v[qi]===oi?"checked":""}><span class="k">${"ABCDE"[pos]}</span> ${optHTML(x.opts[oi])}</label>`).join("")}${v?`<p class="qwhy"><b>${qOk(x,v[qi])?"Correct.":"Not quite."}</b> ${x.why} <span class="tag">${x.task} · ${x.src}</span></p>`:""}</fieldset>`}).join("")})()}${v?"":`<button class="btn" type="submit">Check my answers</button>`}</form>
+   ${v?`<div class="callout"><b>${v.filter((x,i)=>qOk(qs[i],x)).length} of ${qs.length} correct.</b></div><div class="bar"><button class="btn" id="again" type="button">Another set</button><button class="btn ghost" id="todash" type="button">Back to progress</button></div>`:""}`;
+  const f=$("prform");if(f){const its=f.querySelectorAll("fieldset.qitem");qs.forEach((x,qi)=>{if(QT.kind(x))QT.wire(its[qi],x,"p"+qi)})}
+  if(f)f.onsubmit=e=>{e.preventDefault();PR.v=qs.map((x,qi)=>{if(QT.kind(x))return QT.read(f,x,"p"+qi);const c=document.querySelector(`input[name=p${qi}]:checked`);return c?+c.value:-1});
+    const P=store.get("c"+(COURSE.base+902),null)||{tasks:{}};qs.forEach((x,qi)=>{if(!qDone(x,PR.v[qi]))return;P.tasks[x.task]=P.tasks[x.task]||[0,0];P.tasks[x.task][1]++;if(qOk(x,PR.v[qi]))P.tasks[x.task][0]++});store.set("c"+(COURSE.base+902),P);if(SYNC)SYNC(COURSE.base+902,P);badgeSoon();renderPractice();top()};
   const a=$("again");if(a)a.onclick=()=>startPractice(task);const d=$("todash");if(d)d.onclick=()=>renderDash();
 }
 
@@ -2239,7 +2280,7 @@ function mapDoms(F){const out={};DOMS.forEach(d=>out[d]={got:0,max:0,n:0,pct:nul
   DOMS.forEach(d=>{const o=out[d];if(o.max)o.pct=Math.round(o.got/o.max*100)});return out}
 const mapBand=p=>p==null?"none":p<60?"weak":p<80?"fair":"good";
 function mapMissed(d,reach){const out=[];TRACKS.full.list().forEach(c=>{if(c.num>reach)return;const st=mapState(c.num);if(!st||!st.quiz||!Array.isArray(st.quiz.v))return;
-  const qs=c.quiz.map((q,qi)=>[q,qi]).filter(([q,qi])=>q.domain===d&&st.quiz.v[qi]>=0&&st.quiz.v[qi]!==q.a);if(qs.length)out.push({n:c.num,title:c.title,qs})});return out}
+  const qs=c.quiz.map((q,qi)=>[q,qi]).filter(([q,qi])=>q.domain===d&&qDone(q,st.quiz.v[qi])&&!qOk(q,st.quiz.v[qi]));if(qs.length)out.push({n:c.num,title:c.title,qs})});return out}
 /* the newest study log day each domain was worked: "YYYY-MM-DD", or nothing */
 function mapLast(){const by={};TRACKS.full.list().forEach(c=>{by["q"+c.num]=[...new Set(c.quiz.map(q=>q.domain))];by["s"+c.num]=[...new Set(c.scenes.map(x=>x.domain||taskDomain(x.task)))]});by.m=DOMS.slice();
   const last={};Object.entries(logGet().days||{}).forEach(([day,D])=>((D&&D.a)||[]).forEach(code=>(by[code]||[]).forEach(d=>{if(!last[d]||day>last[d])last[d]=day})));return last}
@@ -2984,7 +3025,7 @@ const DEVICE_KEYS=["halcyon.qa","halcyon.showwho","halcyon.qa.tester","halcyon.t
    chapters, mock exams, the final, study logs, badges, bookmarks, listening and car positions, last place, readat, recap, bookdone, LSAT
    essays and the outbox, goes. The test profile's own keys ("halcyon-qa-test:") are left alone. */
 const RESET_KEY=99992;
-const RESET_KEEP=["halcyon.signedin","halcyon.signingin","halcyon.devid","halcyon.qa","halcyon.qa.ok","halcyon.qa.tester","halcyon.testprofile","halcyon.showwho","halcyon.rate","halcyon.auto2","halcyon.amb","halcyon.ambvol","halcyon.storymode","halcyon.spoilers","halcyon.pdbg","halcyon.offwant","halcyon.offreport","halcyon.me","halcyon.c99991","halcyon.c"+RESET_KEY],RESET_KEEP_PRE=["halcyon.fold.","halcyon.bookEd.","halcyon.certname."];
+const RESET_KEEP=["halcyon.signedin","halcyon.signingin","halcyon.devid","halcyon.qa","halcyon.qa.ok","halcyon.qa.tester","halcyon.testprofile","halcyon.showwho","halcyon.rate","halcyon.auto2","halcyon.amb","halcyon.ambvol","halcyon.storymode","halcyon.spoilers","halcyon.pdbg","halcyon.offwant","halcyon.offreport","halcyon.me","halcyon.c99991","halcyon.c"+RESET_KEY],RESET_KEEP_PRE=["halcyon.examhome.","halcyon.fold.","halcyon.bookEd.","halcyon.certname."];
 function resetLocal(){try{Object.keys(localStorage).filter(k=>k.startsWith("halcyon.")&&!RESET_KEEP.includes(k)&&!RESET_KEEP_PRE.some(p=>k.startsWith(p))).forEach(k=>localStorage.removeItem(k))}catch(e){}}
 /* the account was reset (on any device) after this device last synced: what it holds is from before, and must not go back up */
 function resetMark(){try{const v=JSON.parse(localStorage.getItem("halcyon.c"+RESET_KEY)||"null");return +(v&&v.reset)||0}catch(e){return 0}}
@@ -3184,11 +3225,11 @@ function ctxMove(node,slot,into){if(!node)return;const s=document.createElement(
 function ctxTermsHTML(){const T=[];((CH.lesson||{}).sections||[]).forEach(s=>(s.terms||[]).forEach(t=>T.push(t)));if(!T.length)return "";
   return `<details class="ctxterms"><summary>Terms in this chapter <span class="prog">${T.length}</span></summary><dl class="ctxdl">${T.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join("")}</dl></details>`}
 function ctxBmHTML(list,empty){return list.length?`<ul class="ctxbms">${list.slice(0,12).map(b=>`<li><button type="button" class="linkbtn" data-ctxbm="${esc(b.id)}">${esc(bmTitle(b))}</button>${bmWhere(b)?`<span class="prog">${esc(bmWhere(b))}</span>`:""}</li>`).join("")}</ul>`:`<p class="prog">${empty}</p>`}
-function ctxQuizHTML(){const q=CH.quiz,ans=S.quiz,f=$("quizform");const got=qi=>{if(ans)return ans.v[qi];const c=f&&f.querySelector(`input[name=q${qi}]:checked`);return c?+c.value:-1};
-  const n=q.filter((_,qi)=>got(qi)>=0).length;
-  return `<p class="ctxsum" id="qnavsum">${ans?`Score <b>${ans.right} of ${q.length}</b>, ${Math.round(ans.right/q.length*100)} percent`:`<b>${n} of ${q.length}</b> answered`}</p><div class="qnav" role="list">${q.map((x,qi)=>{const v=got(qi),st=ans?(v===x.a?"right":"wrong"):v>=0?"done":"";
-    return `<button type="button" role="listitem" class="qnb ${st}" data-qn="${qi}" aria-label="Question ${qi+1}, ${ans?(v===x.a?"right":"wrong"):v>=0?"answered":"not answered"}">${qi+1}</button>`}).join("")}</div>`}
-function ctxWireQuiz(cx){const go=qi=>{const it=$("page").querySelectorAll("fieldset.qitem")[qi];if(!it)return;scrMine(700);it.scrollIntoView({block:"center",behavior:"smooth"});const r=it.querySelector("input:not(:disabled)");if(r)r.focus({preventScroll:true})};
+function ctxQuizHTML(){const q=CH.quiz,ans=S.quiz,f=$("quizform");const got=qi=>{if(ans)return ans.v[qi];if(QT.kind(q[qi]))return f?QT.read(f,q[qi],"q"+qi):-1;const c=f&&f.querySelector(`input[name=q${qi}]:checked`);return c?+c.value:-1};
+  const n=q.filter((x,qi)=>qDone(x,got(qi))).length;
+  return `<p class="ctxsum" id="qnavsum">${ans?`Score <b>${ans.right} of ${q.length}</b>, ${Math.round(ans.right/q.length*100)} percent`:`<b>${n} of ${q.length}</b> answered`}</p><div class="qnav" role="list">${q.map((x,qi)=>{const v=got(qi),st=ans?(qOk(x,v)?"right":"wrong"):qDone(x,v)?"done":"";
+    return `<button type="button" role="listitem" class="qnb ${st}" data-qn="${qi}" aria-label="Question ${qi+1}, ${ans?(qOk(x,v)?"right":"wrong"):qDone(x,v)?"answered":"not answered"}">${qi+1}</button>`}).join("")}</div>`}
+function ctxWireQuiz(cx){const go=qi=>{const it=$("page").querySelectorAll("fieldset.qitem")[qi];if(!it)return;scrMine(700);it.scrollIntoView({block:"center",behavior:"smooth"});const r=it.querySelector("input:not(:disabled),select");if(r)r.focus({preventScroll:true})};
   cx.querySelectorAll("[data-qn]").forEach(b=>b.onclick=()=>go(+b.dataset.qn));
   const f=$("quizform");if(f&&!f.dataset.qnav){f.dataset.qnav="1";f.addEventListener("change",()=>{const c=$("ctx");if(c&&c.dataset.kind==="quiz"){c.querySelector(".ctxbody").innerHTML=ctxQuizHTML();ctxWireQuiz(c)}})}}
 function ctxSync(){const cx=$("ctx");if(!cx)return;ctxBack();if($("narbar")){narSlot();narTitle();const cl=$("chlisten");if(cl){cl.hidden=!!NAR.seen||$("narbar").hidden;cl.onclick=()=>$("narplay").click()}} /* a redrawn header keeps its Listen button */const b=document.body;b.dataset.track=TRACK||"home";b.classList.toggle("nopanel",!PANEL_PAGES.includes(TRACK));

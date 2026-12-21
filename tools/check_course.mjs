@@ -9,6 +9,7 @@ const course=window.HALCYON_COURSES.find(c=>c.id===id);if(!course){console.log("
 const root=course.root;
 new Function('window',fs.readFileSync(root+'meta.js','utf8'))(window);
 for(const f of (files.length?files:(fs.existsSync(root+'full')?fs.readdirSync(root+'full'):[]).filter(x=>/^ch\d+\.js$/.test(x)).map(x=>root+'full/'+x))) new Function('window',fs.readFileSync(f,'utf8'))(window);
+new Function('window',fs.readFileSync('qtypes.js','utf8'))(window);const QT=window.HalcyonQ; // question types beyond single answer: QT.check holds their rules
 const data=window.HALCYON_DATA[id];const meta=data.meta;
 const TASKS=new Set(Object.keys(meta.TASKNAMES));const DOMS=new Set(meta.DOMS);
 const TD=course.taskDomain;const domOf=t=>TD[t]||TD[t.split(".")[0]]||TD[t[0]];
@@ -49,12 +50,12 @@ for(const c of data.full){
   });
   if(lb>4)err(`best answer longest in ${lb}/${(c.scenes||[]).length}`); if(lb<1)err(`best answer never longest`); if(sb<2)err(`best answer shortest in only ${sb}/${(c.scenes||[]).length}`);if(sb>4)err(`best answer shortest in ${sb}/12 (reverse tell)`);
   const q=c.quiz||[];const NQ=q.length;if(NQ<15||NQ>20)err(`quiz=${NQ} (want 15 to 20)`);
-  const pos=new Array(NOPT).fill(0);let ql=0,qs=0;const lv={RE:0,AP:0,AN:0};const qd={};
-  q.forEach((x,i)=>{const pic=x.opts.every(o=>/^<prop\s/.test(o)); // picture options (figs.js): Instrument Comprehension has four, and lengths mean nothing
-    if((x.opts.length!==NOPT&&!(pic&&x.opts.length===4))||x.a<0||x.a>=x.opts.length)err(`quiz ${i}`);if(x.fig!==undefined)figErr(`quiz ${i} fig`,x.fig,false);if(pic)x.opts.forEach((o,k)=>figErr(`quiz ${i} option ${k}`,o,true));pos[x.a]++;if(!TASKS.has(x.task))err(`quiz ${i} task ${x.task}`);else if(domOf(x.task)!==x.domain)err(`quiz ${i} domain`);
+  const pos=new Array(NOPT).fill(0),N1=q.filter(x=>!QT.kind(x)).length;/* the answer position rules read single answer items only */let ql=0,qs=0;const lv={RE:0,AP:0,AN:0};const qd={};
+  q.forEach((x,i)=>{const qt=QT.kind(x);QT.check(x).forEach(e=>err(`quiz ${i}: ${e}`));const pic=!qt&&x.opts.every(o=>/^<prop\s/.test(o)); // picture options (figs.js): Instrument Comprehension has four, and lengths mean nothing
+    if(!qt&&((x.opts.length!==NOPT&&!(pic&&x.opts.length===4))||x.a<0||x.a>=x.opts.length))err(`quiz ${i}`);if(x.fig!==undefined)figErr(`quiz ${i} fig`,x.fig,false);if(pic)x.opts.forEach((o,k)=>figErr(`quiz ${i} option ${k}`,o,true));if(!qt)pos[x.a]++;if(!TASKS.has(x.task))err(`quiz ${i} task ${x.task}`);else if(domOf(x.task)!==x.domain)err(`quiz ${i} domain`);
     if(course.levels){if(!lv.hasOwnProperty(x.level))err(`quiz ${i} level`);else lv[x.level]++}qd[x.domain]=(qd[x.domain]||0)+1;
-    const r=pic?{}:lenCheck(`quiz ${i}`,x.opts,x.a);if(r.longest)ql++;if(r.shortest)qs++;prose.push(x.q,...x.opts,x.why)});
-  if(Math.max(...pos)>Math.ceil(NQ/NOPT)+2||Math.min(...pos)<Math.floor(NQ/NOPT)-2)err(`quiz answer positions ${pos}`); if(ql>Math.ceil(NQ/3))err(`quiz right answer longest in ${ql}/${NQ}`);if(qs>Math.floor(NQ*0.4))err(`quiz right answer shortest in ${qs}/${NQ}`);
+    const r=pic||qt?{}:lenCheck(`quiz ${i}`,x.opts,x.a);if(r.longest)ql++;if(r.shortest)qs++;prose.push(...QT.texts(x))});
+  if(Math.max(...pos)>Math.ceil(N1/NOPT)+2||Math.min(...pos)<Math.floor(N1/NOPT)-2)err(`quiz answer positions ${pos}`); if(ql>Math.ceil(N1/3))err(`quiz right answer longest in ${ql}/${N1}`);if(qs>Math.floor(N1*0.4))err(`quiz right answer shortest in ${qs}/${N1}`);
   // shared passages: every passage id a quiz item names exists, each passage's items are consecutive, and every passage is used
   {const P=c.passages||{};const runs={};let last=null;q.forEach((x,i)=>{if(x.passage!==undefined){if(!P[x.passage])err(`quiz ${i} passage ${x.passage} not defined`);
     if(runs[x.passage]&&last!==x.passage)err(`quiz ${i} passage ${x.passage} items not consecutive`);runs[x.passage]=(runs[x.passage]||0)+1}last=x.passage});
@@ -66,11 +67,17 @@ for(const c of data.full){
   const L=c.lesson||{};(L.sections||[]).forEach(s=>prose.push(...s.body,s.exam||""));
   const lw=(L.sections||[]).reduce((a,s)=>a+s.body.join(" ").replace(/<[^>]+>/g,"").split(/\s+/).length,0);if(lw<600)err(`lesson only ${lw} words`);
   try{prose.push(...c.closing(st,{},{}),...c.closing(stHi,{},G))}catch(e){err("closing threw "+e.message)}
+  window.HalcyonFigs.scan([...prose.filter(p=>!(c.quiz||[]).some(x=>x.fig===p||x.chart===p)),c.debrief]).forEach(e=>err("chart: "+e));
   const all=prose.filter(p=>!SCENE_MARK.test(String(p))).join("\n");if(dash(all))err("contains em/en dash");const tm=all.match(TELLS);if(tm)err("AI tell: "+tm[0]);
   if(WHO.size>2){const spans=all.match(/<span class="said"[^>]*>/g)||[];spans.forEach(t=>{const m=t.match(/data-who="([^"]+)"/);if(!m)err("untagged quote");else if(!WHO.has(m[1]))err("unknown speaker "+m[1])})}
   const words=all.replace(/<[^>]+>/g,"").split(/\s+/).length;
   console.log(`  scenes ${JSON.stringify(domCount)}, best longest ${lb}, shortest ${sb}, quiz pos ${pos}, quiz right longest ${ql} shortest ${qs}, levels ${JSON.stringify(lv)}, quiz domains ${JSON.stringify(qd)}, drills ${(c.drills||[]).length}, exercise ${c.exercise?c.exercise.items.length:0}, lesson ${lw}w, total ${words}w`);
   if(process.env.DUMP)fs.writeFileSync(process.env.DUMP,all.replace(/<[^>]+>/g,""));
 }
+// this course's practice exam items: every one has a sound shape and key for its type (qtypes.js)
+if(!files.length){(course.scripts||[]).filter(f=>/^mock/.test(f)&&fs.existsSync(root+f)).forEach(f=>new Function('window',fs.readFileSync(root+f,'utf8'))(window));
+  if(typeof course.mockBlurb==="string"&&/single answer/i.test(course.mockBlurb)&&(data.mock||[]).some(p=>(p.questions||[]).some(x=>QT.kind(x))))err("mockBlurb in courses.js says single answer, but the practice exam has other question types");
+  (data.mock||[]).forEach(p=>window.HalcyonFigs.scan(p.cases).forEach(e=>err(`mock ${p.part} case chart: ${e}`)));
+  (data.mock||[]).forEach(p=>(p.questions||[]).forEach((x,i)=>{QT.check(x).forEach(e=>err(`mock ${p.part} q${i}: ${e}`));if(QT.kind(x)&&dash(QT.texts(x).join(" ")))err(`mock ${p.part} q${i}: dash`)}))}
 if(course.labs){console.log(`${id} labs`);bad+=checkLabs([id])}
 process.exit(bad?1:0);

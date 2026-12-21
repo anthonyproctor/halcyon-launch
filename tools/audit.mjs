@@ -3,11 +3,12 @@
 import fs from 'fs';
 globalThis.window={};
 for(const f of [...fs.readdirSync('full/v2').filter(f=>/^ch\d+\.js$/.test(f)).map(f=>'full/v2/'+f),'mock/people.js','mock/process.js','mock/business.js'])new Function('window',fs.readFileSync(f,'utf8'))(globalThis.window);
+new Function('window',fs.readFileSync('qtypes.js','utf8'))(window);const one=q=>!window.HalcyonQ.kind(q); // the giveaway check reads single answer items
 const F=window.HALCYON_FULL.sort((a,b)=>a.num-b.num),M=window.HALCYON_MOCK.flatMap(p=>p.questions);
 const stat=(items)=>{let longest=0,shortest=0,pos=[0,0,0,0];items.forEach(([texts,right,shownPos])=>{const L=texts.map(t=>t.length),o=L.filter((_,k)=>k!==right);if(L[right]>Math.max(...o))longest++;if(L[right]<Math.min(...o))shortest++;if(shownPos!==undefined)pos[shownPos]++});return {n:items.length,longest:+(longest/items.length*100).toFixed(0),shortest:+(shortest/items.length*100).toFixed(0),pos}};
 const scenesF=F.flatMap(c=>c.scenes.map(s=>[s.opts.map(o=>o.t),s.opts.findIndex(o=>o.best)]));
-const quizF=F.flatMap(c=>c.quiz.map(q=>[q.opts,q.a]));
-const mock=M.map(q=>[q.opts,q.a]);
+const quizF=F.flatMap(c=>c.quiz.filter(one).map(q=>[q.opts,q.a]));
+const mock=M.filter(one).map(q=>[q.opts,q.a]);
 console.log("Giveaway check (percent of items where the right answer is the longest / shortest option; 25 is chance):");
 console.log(" full decisions",stat(scenesF));console.log(" full quizzes",stat(quizF));console.log(" mock exam",stat(mock));
 console.log(" quiz key positions (stored):",[0,1,2,3].map(p=>quizF.filter(x=>x[1]===p).length),"(decisions and quiz options are shuffled on screen)");

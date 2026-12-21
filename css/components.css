@@ -408,6 +408,13 @@ h2 .prog{font-family:var(--ui);font-size:var(--fs-meta);font-weight:400;margin-l
 .flim{stroke:var(--bad);stroke-width:2.5;stroke-dasharray:9 6}.fmean{stroke:var(--muted);stroke-width:2}.fline{fill:none;stroke:var(--accent);stroke-width:2;opacity:.6}.fdot{fill:var(--accent)}
 .fnode{fill:var(--soft);stroke:var(--accent);stroke-width:2.5}.farrow{stroke:currentColor;stroke-width:2.5;opacity:.75}.fhead{fill:currentColor;opacity:.75}
 /* picture figures (figs.js, AFOQT 2026-11-07): dials, aircraft, block piles, X and Y tables. --plhi/--pllo shade the aircraft, --fb1..3 the block faces */
+.pchart svg.fk-plan{max-width:540px;margin:0 auto}.qspots:has(.fk-plan){max-width:520px;margin-inline:auto}
+.fbox,.fcell{fill:none;stroke:var(--ink);stroke-width:1.5}.fmid{stroke:var(--ink);stroke-width:1.5}.fqhi{fill:var(--accent-soft)}.fchart text.fqh{font-weight:700}.fchart text.fax,.fchart text.fscore{fill:var(--muted)}
+.fcell.hz0{fill:var(--good-soft)}.fcell.hz1{fill:var(--mid-soft)}.fcell.hz2{fill:var(--bad-soft)}.fcell.hzn{fill:var(--page)}.fcell{stroke:var(--muted)}.fcell+text.fscore{fill:var(--ink)}
+.legend [class^=hz]::before{height:12px;width:12px;border:1px solid var(--muted)}.legend .hz0::before{background:var(--good-soft)}.legend .hz1::before{background:var(--mid-soft)}.legend .hz2::before{background:var(--bad-soft)}
+.lact{fill:none;stroke:var(--accent);stroke-width:3.5}.lplan{fill:none;stroke:var(--muted);stroke-width:3;stroke-dasharray:9 6}.legend .kact::before{background:var(--accent)}.legend .kplan::before{height:0;border-top:3px dashed var(--muted)}
+.fbr1{stroke:var(--muted);stroke-width:2}.fspine{stroke:var(--ink);stroke-width:3.5}
+.homebox{margin-bottom:var(--s-4)}.homebox .chk{align-items:flex-start;gap:var(--s-3);font-size:var(--fs-ui);min-height:var(--tap);padding-top:var(--s-2)}.homebox p{margin:0}
 .fpic{color:var(--ink)}.fk-dials{max-width:520px;margin:0 auto}.fk-blocks{max-width:420px;max-height:340px;margin:0 auto}.pchart svg.fk-blocks{width:100%}
 .fsky{fill:var(--accent-soft)}.fgnd{fill:var(--mid-soft)}.fhz{stroke:var(--ink);stroke-width:2.5}.fhz.fthin{stroke-width:1.5;opacity:.7}.fhzl{stroke-width:3}
 .fcase{fill:none;stroke:var(--ink);stroke-width:3}.fcard{fill:var(--page)}.fidx{fill:var(--ink)}.fptr{fill:var(--bad)}.facs{fill:none;stroke:var(--bad);stroke-width:6;stroke-linejoin:round;stroke-linecap:round}.facd{fill:var(--bad)}
@@ -1076,6 +1083,41 @@ body.withbar .toast{bottom:calc(var(--mini-h) + var(--s-4) + env(safe-area-inset
 .qitem .qopt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
 .qitem .qopt.qright{border-color:var(--good);background:var(--good-soft)}.qitem .qopt.qwrong{border-color:var(--bad);background:var(--bad-soft)}
 @media (hover:hover){.qitem .qopt:not(:has(.qpic)):hover{border-color:var(--muted);background:var(--soft)}.qitem .qopt:has(input:checked):hover{background:var(--accent-soft);border-color:var(--accent)}}
+
+/* ---- question types beyond single answer (qtypes.js, 2026-12-21). Every state also says itself in words or shape, never color alone ---- */
+.qdo{display:block;margin-top:var(--s-2);font:600 var(--fs-ui)/var(--lh-ui) var(--ui);color:var(--ink)}
+.qst{margin:var(--s-3) 0 0;font-size:var(--fs-meta);color:var(--muted)}
+.qk .k{font-family:var(--mono);font-size:var(--fs-meta);color:var(--muted)}
+.qtag{display:block;width:fit-content;margin-top:var(--s-1);font:600 var(--fs-meta)/var(--lh-snug) var(--ui)}.qtag.ok{color:var(--good)}.qtag.no{color:var(--bad)}
+.qmulti .qopt .k{display:grid;place-items:center;width:24px;height:24px;padding:0;border:1.5px solid var(--muted);border-radius:var(--r-sm)} /* a square box, so choose two doesn't look like choose one */
+.qitem .qmulti .qopt:not(:has(.qpic)){grid-template-columns:24px minmax(0,1fr)}
+.qmulti .qopt:has(input:checked) .k,.qmulti .qopt.on .k{color:var(--on-accent-fill);background:var(--accent-fill);border-color:var(--accent)}
+.qitem .shown .qopt{cursor:default}.qitem .qopt.qmissed{border:2px dashed var(--good)}.mans{color:var(--good)}
+.qitem .shown .qopt:not(:has(.qpic)):hover{background:var(--page);border-color:var(--line)}.qitem .shown .qopt.qright:not(:has(.qpic)):hover{background:var(--good-soft);border-color:var(--good)}.qitem .shown .qopt.qwrong:not(:has(.qpic)):hover{background:var(--bad-soft);border-color:var(--bad)}.qitem .shown .qopt.qmissed:not(:has(.qpic)):hover{border-color:var(--good)} /* marked options aren't buttons: a pointer resting on one changes nothing */
+.mkey{list-style:none;margin:0 0 var(--s-4);padding:var(--s-3) var(--s-4);display:grid;gap:var(--s-2);background:var(--soft);border-radius:var(--r-md);font-size:var(--fs-ui)}
+.mkey li,.mleft{display:grid;grid-template-columns:22px minmax(0,1fr);gap:var(--s-2)}.mkey .k,.mleft .k{padding-top:2px}
+.mrow{margin:0 0 var(--s-2);padding:var(--s-3) var(--s-4);background:var(--page);border:1px solid var(--line);border-radius:var(--r-md);font-size:var(--fs-ui)}
+.mrow.qright{border-color:var(--good);background:var(--good-soft)}.mrow.qwrong{border-color:var(--bad);background:var(--bad-soft)}
+.mleft{margin:0 0 var(--s-2);font-weight:600}.mlets{display:flex;flex-wrap:wrap;gap:var(--s-1)}
+.mlet{position:relative;display:grid;place-items:center;width:var(--tap);height:var(--tap);border:1px solid var(--muted);border-radius:var(--r-sm);font:600 var(--fs-ui)/1 var(--mono);cursor:pointer}
+.mlet input,.qspot input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.mlet:has(input:checked){color:var(--on-accent-fill);background:var(--accent-fill);border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.mlet:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.mgot{margin:var(--s-2) 0 0}.mgot:empty{display:none}
+.qspots{position:relative;margin:var(--s-2) 10px}.pchart .qspots svg{padding:0}
+.qspot{position:absolute;width:var(--tap);height:var(--tap);margin:calc(var(--tap)/-2) 0 0 calc(var(--tap)/-2);display:grid;place-items:center}
+.qspot>span{display:grid;place-items:center;width:28px;height:28px;border:2px solid var(--ink);border-radius:50%;background:var(--page);color:var(--ink);font:700 var(--fs-meta)/1 var(--mono);pointer-events:none}
+.qspot:has(input:checked)>span,.qspot.on>span{color:var(--on-accent-fill);background:var(--accent-fill);border-color:var(--accent);box-shadow:0 0 0 3px var(--accent)}
+.qspot:has(input:focus-visible)>span{outline:3px solid var(--ink);outline-offset:4px}
+.qspot.qright,.qspot.qwrong{background:none}.qspot.qright>span{box-shadow:0 0 0 4px var(--good)}.qspot.qwrong>span{box-shadow:0 0 0 4px var(--bad)}
+.spotlist{margin:var(--s-3) 0 0;padding:0;list-style:none;display:grid;gap:var(--s-2);font-size:var(--fs-ui)}
+.chartwords{margin-top:var(--s-2);font-size:var(--fs-ui)}.chartwords summary{min-height:var(--tap);display:flex;align-items:center;gap:var(--s-2);cursor:pointer;font-weight:600}.chartwords summary::before{content:"+" / "";font-family:var(--mono)}.chartwords[open] summary::before{content:"\2212" / ""}
+.qline{margin:0;font-family:var(--story);font-size:var(--fs-read);line-height:2.6}.qline.mans{line-height:var(--lh-read);margin-top:var(--s-3)}
+.qline select{font:600 var(--fs-ui)/1.2 var(--ui);color:var(--ink);background:var(--page);border:1px solid var(--muted);border-radius:var(--r-sm);min-height:var(--tap);max-width:100%;padding:var(--s-1) var(--s-3)}
+.qline select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.qfill{font-weight:600;padding:2px var(--s-2);border-radius:var(--r-sm)}.qfill.ok{background:var(--good-soft)}.qfill.no{background:var(--bad-soft);text-decoration:line-through}.qline .qtag{display:inline;margin:0 0 0 var(--s-1)}
+.qk+.btn{margin:var(--s-4) 0 0}
+@media (forced-colors:active){.qmulti .qopt:has(input:checked) .k,.qmulti .qopt.on .k,.mlet:has(input:checked),.qspot:has(input:checked)>span,.qspot.on>span{background:Highlight;color:HighlightText;forced-color-adjust:none}}
 
 /* ---- book home: one primary action, the current chapter marked ---- */
 .homealt{margin:calc(-1 * var(--s-2)) 0 var(--s-5);font-size:var(--fs-meta)}.homealt .linkbtn{font-weight:600}

@@ -9,7 +9,7 @@
 // intros (2026-12-03): the course's spoken chapter intros (intros.js sets window.HALCYON_INTROS[id], the Audiobook's "Before you start" and
 // "Previously" with who's who). A chapter's opening page shows them as its card when the course has no recaps (engine.js introCh).
 window.HALCYON_COURSES=[
-  {id:"pmp",badges:"badges/pmp.js",target:75,examWeights:{"People":33,"Process":41,"Business Environment":26},certBody:"PMI",marks:"PMP and PMBOK are registered marks of the Project Management Institute, Inc.",
+  {id:"pmp",testCenterOnly:["match","point","pull"],badges:"badges/pmp.js",target:75,examWeights:{"People":33,"Process":41,"Business Environment":26},certBody:"PMI",marks:"PMP and PMBOK are registered marks of the Project Management Institute, Inc.",
    // independence replaces the plain "not affiliated" line on this About page (Anthony approved 2026-10-11, from halcyon-private/PDU_CPE_findings.md).
    // "study log" links to the Progress page's log. Never "PDU approved", "pre-approved", PMI logos or the ATP seal: Halcyon isn't a PMI ATP.
    independence:"Halcyon is an independent study course. It isn't affiliated with or endorsed by Project Management Institute (PMI), and Halcyon isn't a PMI Authorized Training Partner. If you hold a PMI certification, time you spend in this course may be self-reported as Education PDUs in PMI's Online or Digital Media category, at 1 PDU per hour. PMI decides what qualifies. Keep the study log Halcyon gives you, with dates and time spent, in case you're audited.",
@@ -31,7 +31,15 @@ window.HALCYON_COURSES=[
    labs:"courses/pmp/labs.js",
    taskDomain:{P:"People",R:"Process",B:"Business Environment"}, // refArt retired with the v1 Refresher
    fullName:"Full Course",fullHours:"about 15 to 20 hours",mockTitle:"PMP practice exam",mockMinutes:240,mockBreaks:[60,120],
-   mockBlurb:"Weighted like the July 2026 exam: People 33 percent, Process 41 percent, Business Environment 26 percent, about 60 percent agile or hybrid. It has two case studies, each one scenario with five questions, and six questions built on a chart or diagram. Every question is single answer, and all 180 count toward your score. The real exam scores 170 of its 180 and mixes in 10 unscored pretest items you can't pick out. It also has multiple response, matching, and point and click items.",
+   // the practice exam's intro, written from the questions in it (engine.js mockFacts), so it stays true as question types are added and when the
+   // online box leaves some out. f is null when the exams listed don't match each other. tests/exam_intro.test.mjs holds the wording
+   mockBlurb(f){if(!f)return "Open one to see its mix of questions.";const {word,and}=f,W={"People":33,"Process":41,"Business Environment":26},D=Object.keys(W),got=d=>Math.round((f.dom[d]||0)/f.n*100),ap=Math.round(f.agile/f.n*100);
+     const mix=D.every(d=>Math.abs(got(d)-W[d])<=1)?`Weighted like the July 2026 exam: ${D.map(d=>`${d} ${W[d]} percent`).join(", ")}`:`${D.map(d=>`${d} ${got(d)} percent`).join(", ")} (the July 2026 exam is ${and(D.map(d=>W[d]))})`;
+     const lo=Math.min(...f.cases),hi=Math.max(...f.cases),k=f.cases.length,has=[k&&`${word(k)} case ${k>1?"studies, each one scenario":"study, one scenario"} with ${lo===hi?word(lo):`${word(lo)} to ${word(hi)}`} question${hi>1?"s":""}`,f.charts&&`${word(f.charts)} question${f.charts>1?"s":""} built on a chart or diagram`].filter(Boolean);
+     const T=[["multi","multiple response","multiple response"],["match","matching","matching"],["point","point and click","point and click"],["pull","pull-down","pull-down"]],here=T.filter(t=>f.kinds[t[0]]),count=f.pre?`${f.n-f.pre} of the ${f.n} count toward your score`:`all ${f.n} count toward your score`;
+     const kinds=here.length?`${f.single} question${f.single===1?" is":"s are"} single answer, ${and(here.map(t=>`${f.kinds[t[0]]} ${f.kinds[t[0]]===1?"is":"are"} ${t[1]}`))}, and ${count}.`:`Every question is single answer, and ${count}.`;
+     const miss=T.filter(t=>!f.kinds[t[0]]&&!(f.home&&t[0]!=="multi")&&(here.length||t[0]!=="pull")).map(t=>t[2]);
+     return [`${mix}, about ${Math.abs(ap-60)<=3?60:ap} percent agile or hybrid.`,has.length?`It has ${and(has,", and ")}.`:"",kinds,f.pre?"":"The real exam scores 170 of its 180 and mixes in 10 unscored pretest items you can't pick out.",miss.length?`${f.home?"The real online exam":f.pre?"The real exam":"It"} also has ${and(miss)} items.`:""].filter(Boolean).join(" ")},
    mockShort:"180 questions in 240 minutes, weighted like the real exam.",
    // the bank loads when the practice exam or a practice set opens, not with the page (UX step 4, engine.js mockLoad). mockFiles in this order:
    // the option shuffle follows it. mockForms is what the engine shows before the bank is in; tests/lazy_mock.spec.mjs checks it against the bank.

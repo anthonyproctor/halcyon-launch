@@ -9,12 +9,19 @@
    kind="blocks"  boxes="x,y,z,w,d,h;..." (corner and size per block, z up) and labels="1:0,2:5" (block number : box index): an isometric pile.
                   touches(boxes,i) lists the boxes that share part of a face with box i (corner and edge contact don't count).
    kind="xytable" seed (an integer) and n (default 10): a grid with X across from -n to n and Y down from n to -n; xyVal(seed,x,y) is a cell's value.
+   Project charts (PMP, 2026-12-21), each with a title; docs/QUESTION_TYPES.md has one example of each:
+   kind="grid"      items="Mayor:9,8;Vendor:3,2" (power, interest, 0 to 10): the power and interest grid. names="no" leaves out the four strategies
+   kind="heat"      items="R1:4,5" (probability, impact, 1 to 5), optional low and high score limits. names="no" leaves out scores and zones
+   kind="burndown"  left="40,36,30", optional days, per ("Day") and unit ("points"). kind="burnup" done="0,6,14" scope="40" or one a step
+   kind="tree"      tree="Build:-120|Strong demand,0.6,300|Weak demand,0.4,80;Wait:0", optional unit ("$") and scale ("K")
+   kind="fishbone"  effect="Late parts" causes="People:New crew,No backup;Tools:Old scanner"
+   scan(x) lists the problems in every chart prop found in any text inside x (a chapter, a case).
    draw(a) returns {svg,say} or null for other kinds; say(a) is the reading in words (the svg's aria-label, and what narration speaks);
    check(a,{option}) lists problems with a figure's attributes. */
 (function(W){
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const D=Math.PI/180,r1=x=>Math.round(x*10)/10,P=(x,y)=>r1(x)+","+r1(y),N=v=>v===undefined||String(v).trim()===""?NaN:+v,num=v=>Number.isFinite(N(v))?N(v):0;
-const KINDS=new Set(["dials","plane","blocks","xytable"]);let uid=0;
+const PLANS=["grid","heat","burndown","burnup","tree","fishbone"],KINDS=new Set(["dials","plane","blocks","xytable",...PLANS]);let uid=0;
 const PTS=["north","northeast","east","southeast","south","southwest","west","northwest"];
 const norm=h=>((Math.round(h)%360)+360)%360;
 function hdgSay(h){h=norm(h);const t=String(h).padStart(3,"0");return h%45===0?`heading ${PTS[h/45]}, ${t}`:`heading ${t}`}
@@ -114,11 +121,79 @@ function xytable(a){const n=Math.max(1,Math.min(15,Math.round(N(a.n)||10))),sd=n
   const t=`<div class="tablewrap xyt" role="region" tabindex="0" aria-label="${esc(say)}"><table><thead><tr><th scope="col" class="xyc">Y \\ X</th>${xs.map(x=>`<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${ys.map(y=>`<tr><th scope="row">${y}</th>${xs.map(x=>`<td>${xyVal(sd,x,y)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="xyhint">Swipe the grid sideways to see every column.</p>`;
   return {svg:t,say}}
 
-function draw(a){if(!a||a.type!=="chart"||!KINDS.has(a.kind))return null;return ({dials,plane,blocks,xytable})[a.kind](a)}
+/* ---- project charts (PMP, 2026-12-21): all 480 wide, so 20 px text stays readable on a phone. names="no" leaves out whatever would give a question away ---- */
+const PW=480,list=s=>String(s??"").split(";").map(t=>t.trim()).filter(Boolean),nums=s=>String(s??"").split(",").map(t=>t.trim()===""?NaN:+t),given=v=>v!==undefined&&String(v).trim()!=="";
+const T=(x,y,s,c="",an="")=>`<text x="${r1(x)}" y="${r1(y)}"${an?` text-anchor="${an}"`:""}${c?` class="${c}"`:""}>${esc(s)}</text>`,Ln=(x1,y1,x2,y2,c)=>`<line x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(x2)}" y2="${r1(y2)}" class="${c}"/>`;
+const up=(x,y,s)=>`<text transform="translate(${x},${y}) rotate(-90)" text-anchor="middle" class="fax">${esc(s)}</text>`,wide=s=>String(s).length*10; // wide: a generous guess at a label's width
+const plan=(kind,h,say,g,legend="")=>({svg:svgOf("fk-plan fk-"+kind,`0 0 ${PW} ${h}`,say,g),say,legend}),hide=a=>a.names==="no",and=L=>L.length>1?L.slice(0,-1).join(", ")+" and "+L[L.length-1]:L.join("");
+// "Name:4,9" entries, for the grid (power, interest) and the heat map (probability, impact)
+const marks=s=>list(s).map(t=>{const m=/^(.*):\s*([\d.]+)\s*,\s*([\d.]+)$/.exec(t);return m?{n:m[1].trim(),v:+m[2],h:+m[3]}:{n:t,v:NaN,h:NaN}});
+const QUADS=[["Keep satisfied",0,1],["Manage closely",1,1],["Monitor",0,0],["Keep informed",1,0]]; // name, high interest, high power
+// a label goes right of its dot, or left, above or below, wherever it's inside its own box of the grid and clear of the headings, the edges and the other labels
+function gridLay(a){const X=v=>44+v/10*424,Y=v=>388-v/10*376,M=marks(a.items).map(m=>({...m,x:X(m.h),y:Y(m.v)}));
+  const box=M.map(m=>[m.x-9,m.y-9,m.x+9,m.y+9]);if(!hide(a))QUADS.forEach(([n,h,v])=>box.push([44+h*212+8,12+(1-v)*188+6,44+h*212+8+wide(n)+6,12+(1-v)*188+30]));
+  M.forEach((m,i)=>{const w=wide(m.n),at=[[m.x+13,m.y+7,"",m.x+13],[m.x-13,m.y+7,"end",m.x-13-w],[m.x,m.y-14,"middle",m.x-w/2],[m.x,m.y+28,"middle",m.x-w/2]].map(([x,y,an,l])=>({x,y,an,b:[l,y-16,l+w,y+4]}));
+    m.at=at.find(({b})=>b[0]>=(m.h>5?258:46)&&b[2]<=(m.h>5?468:254)&&b[1]>=(m.v>5?12:202)&&b[3]<=(m.v>5?198:388)&&!box.some((c,k)=>k!==i&&b[0]<c[2]&&b[2]>c[0]&&b[1]<c[3]&&b[3]>c[1]));m.ok=!!m.at;m.at=m.at||at[0];box.push(m.at.b)});return M}
+function grid(a){const M=gridLay(a),q=(m)=>QUADS.find(([,h,v])=>h===+(m.h>5)&&v===+(m.v>5))[0];
+  const g=(hide(a)?"":`<rect x="256" y="12" width="212" height="188" class="fqhi"/>`)+`<rect x="44" y="12" width="424" height="376" class="fbox"/>`+Ln(256,12,256,388,"fmid")+Ln(44,200,468,200,"fmid")+
+    (hide(a)?"":QUADS.map(([n,h,v])=>T(44+h*212+10,12+(1-v)*188+24,n,"fqh")).join(""))+M.map(m=>`<circle cx="${r1(m.x)}" cy="${r1(m.y)}" r="7" class="fdot"/>`+T(m.at.x,m.at.y,m.n,"",m.at.an)).join("")+
+    T(44,414,"Low","fax")+T(256,414,"Interest","fax","middle")+T(468,414,"High","fax","end")+up(26,200,"Power")+up(26,366,"Low")+up(26,34,"High");
+  return plan("grid",426,`Power and interest grid. Power runs up and interest runs to the right, each from 0 to 10. ${M.length?M.map(m=>`${m.n}: power ${m.v}, interest ${m.h}${hide(a)?"":`, ${q(m).toLowerCase()}`}`).join(". ")+".":hide(a)?"Four empty boxes.":"High power, low interest: keep satisfied. High power, high interest: manage closely. Low power, low interest: monitor. Low power, high interest: keep informed."}`,g)}
+/* burndown: left, the work left at the start and after each step. burnup: done, and scope (one number, or one a step). days: the plan's length */
+function burn(a){const dn=a.kind==="burndown",v=nums(dn?a.left:a.done),end=Math.max(1,given(a.days)?num(a.days):v.length-1),per=a.per||"Day",unit=a.unit||"points";
+  const sc=nums(a.scope),s=dn?[]:v.map((_,i)=>sc.length>1?sc[i]:sc[0]),goal=dn?v[0]:s[s.length-1],P=dn?i=>r1(goal*(1-i/end)):()=>goal,mx=Math.max(1,...v,...s),p=10**Math.floor(Math.log10(Math.max(mx/4,1))),st=[1,2,5,10].map(x=>x*p).find(x=>mx/x<=5)||10*p,top=Math.ceil(mx/st)*st;
+  const X=i=>54+i/end*406,Y=n=>250-n/top*232,pts=L=>L.map((n,i)=>P2(X(i),Y(n))).join(" ");let g="";
+  for(let n=0;n<=top;n+=st)g+=Ln(54,Y(n),466,Y(n),"fgrid")+T(46,Y(n)+7,n,"","end");const k=Math.max(1,Math.ceil(end/7));for(let i=0;i<=end;i+=k)g+=T(X(i),276,i,"","middle");
+  g+=dn?Ln(X(0),Y(goal),X(end),Y(0),"lplan"):`<polyline points="${pts(s)}" class="lplan"/>`+(v.length-1<end?Ln(X(v.length-1),Y(goal),X(end),Y(goal),"lplan"):"");
+  g+=`<polyline points="${pts(v)}" class="lact"/>`+v.map((n,i)=>`<circle cx="${r1(X(i))}" cy="${r1(Y(n))}" r="5" class="fdot"/>`).join("")+T(260,304,per,"fax","middle");
+  const lo=per.toLowerCase(),U=unit[0].toUpperCase()+unit.slice(1);
+  return plan(a.kind,314,dn?`Burndown of ${unit} left by ${lo}. The plan falls in a straight line from ${goal} to 0 at ${lo} ${end}. ${v.map((n,i)=>`${per} ${i}: ${n} left, ${P(i)} planned`).join(". ")}.`
+    :`Burnup of ${unit} done by ${lo}, against the total scope, out to ${lo} ${end}. ${v.map((n,i)=>`${per} ${i}: ${n} done of ${s[i]}`).join(". ")}.`,g,`<span class="kact">${esc(U)} ${dn?"left":"done"}</span><span class="kplan">${dn?"Plan":"Total scope"}</span>`)}
+const P2=(x,y)=>r1(x)+","+r1(y);
+/* tree: "Build:-120|Strong demand,0.6,300|Weak demand,0.4,80;Wait:0": an option and its cost, then each chance with its probability and result. The expected value is left for the reader */
+const treeOf=s=>list(s).map(t=>{const [o,...C]=t.split("|"),m=/^(.*?)(?::\s*(-?[\d.]+))?$/.exec(o.trim());return {n:m[1].trim(),v:m[2]===undefined?0:+m[2],c:C.map(x=>{const q=x.split(",");return {n:(q[0]||"").trim(),p:N(q[1]),v:N(q[2])}})}});
+const cash=(a,v)=>`${v<0?"-":""}${a.unit===undefined?"$":a.unit}${Math.abs(v)}${a.scale||""}`,pct=p=>`${r1(p*100)}%`;
+function tree(a){const O=treeOf(a.tree),R=66;let y=8,g="";O.forEach(o=>{const n=Math.max(1,o.c.length);o.r=[...Array(n)].map((_,i)=>y+i*R+R/2);o.y=(o.r[0]+o.r[n-1])/2;y+=n*R+12});
+  const mid=O.length?(O[0].y+O[O.length-1].y)/2:40;O.forEach(o=>{g+=Ln(32,mid,64,o.y,"fbr1")+Ln(64,o.y,206,o.y,"fbr1")+T(68,o.y-9,o.n,"fqh")+(o.v?T(68,o.y+23,cash(a,o.v)):"");
+    if(!o.c.length)g+=`<polygon points="206,${o.y} 222,${o.y-10} 222,${o.y+10}" class="fnode"/>`;
+    o.c.forEach((c,i)=>{const Y=o.r[i];g+=Ln(218,o.y,250,Y,"fbr1")+Ln(250,Y,472,Y,"fbr1")+T(254,Y-9,c.n)+T(254,Y+23,`${pct(c.p)}, ${cash(a,c.v)}`)});if(o.c.length)g+=`<circle cx="218" cy="${o.y}" r="12" class="fnode"/>`});
+  g+=`<rect x="8" y="${mid-12}" width="24" height="24" class="fnode"/>`;const W2=v=>v<0?`a cost of ${cash(a,-v)}`:cash(a,v);
+  return plan("tree",y,`Decision tree with ${O.length} choices: ${and(O.map(o=>o.n))}. ${O.map(o=>`${o.n}${o.v?`, ${W2(o.v)} up front`:", nothing up front"}. ${o.c.length?o.c.map(c=>`${c.n}: ${r1(c.p*100)} percent, ${W2(c.v)}`).join(". ")+".":"No chance step."}`).join(" ")}`,g)}
+/* heat: five by five, a cell's score is probability times impact. low (default 5) is the top low score and high (default 15) the first high one */
+const zone=(a,s)=>s<=(given(a.low)?num(a.low):5)?0:s>=(given(a.high)?num(a.high):15)?2:1,ZN=["low","medium","high"];
+function heat(a){const M=marks(a.items),off=hide(a),lo=given(a.low)?num(a.low):5,hi=given(a.high)?num(a.high):15;let g="";
+  for(let p=5;p>=1;p--){const y=8+(5-p)*74;g+=T(46,y+44,p,"","end");for(let i=1;i<=5;i++){const x=54+(i-1)*83,s=p*i,L=M.filter(m=>m.v===p&&m.h===i).map(m=>m.n).join(", ");
+    g+=`<rect x="${x}" y="${y}" width="83" height="74" class="hz${off?"n":zone(a,s)} fcell"/>`+(off?"":T(x+7,y+21,s,"fscore"))+(L?T(x+41.5,y+(off?44:54),L,"fqh","middle"):"")}}
+  for(let i=1;i<=5;i++)g+=T(54+(i-1)*83+41.5,402,i,"","middle");g+=T(261,430,"Impact","fax","middle")+up(18,193,"Probability");
+  return plan("heat",440,`Risk heat map, five by five. Probability runs up and impact runs to the right, each from 1 to 5.${off?"":` Score is probability times impact: low to ${lo}, medium to ${hi-1}, high from ${hi}.`} ${M.map(m=>`${m.n}: probability ${m.v}, impact ${m.h}${off?"":`, score ${m.v*m.h}, ${ZN[zone(a,m.v*m.h)]}`}`).join(". ")}${M.length?".":""}`.trim(),g,
+    off?"":`<span class="hz0">Low, 1 to ${lo}</span><span class="hz1">Medium, ${lo+1} to ${hi-1}</span><span class="hz2">High, ${hi} to 25</span>`)}
+/* fishbone: effect, and causes="People:New crew,No backup;Tools:..." with two to four groups */
+const bones=s=>list(s).map(t=>{const i=t.indexOf(":");return {n:(i<0?t:t.slice(0,i)).trim(),c:i<0?[]:t.slice(i+1).split(",").map(x=>x.trim()).filter(Boolean)}});
+const wrap=(s,n)=>String(s??"").split(/\s+/).reduce((L,w)=>{const k=L.length-1;if(k>=0&&(L[k]+" "+w).length<=n)L[k]+=" "+w;else L.push(w);return L},[]);
+function fishbone(a){const B=bones(a.causes),E=wrap(a.effect,9),n=Math.max(1,...B.map(b=>b.c.length)),H=n*32+18,mid=H+34;let g=Ln(8,mid,374,mid,"fspine")+`<polygon points="376,${mid} 362,${mid-8} 362,${mid+8}" class="fhead"/>`;
+  B.forEach((b,i)=>{const col=i>>1,dn=i%2,x0=182+col*172,sg=dn?1:-1,ex=x0-22,ey=mid+sg*H,xa=y=>x0-22*Math.abs(y-mid)/H;g+=Ln(ex,ey,x0,mid,"fbr1")+T(ex+8,dn?ey+20:ey-8,b.n,"fqh","end");
+    b.c.forEach((c,k)=>{const y=dn?mid+30+k*32:mid-H+24+k*32;g+=T(xa(y)-8,y,c,"","end")+Ln(xa(y+5)-Math.min(150,wide(c)+8),y+5,xa(y+5),y+5,"fgrid")})});
+  g+=`<rect x="376" y="${mid-14-E.length*12}" width="98" height="${28+E.length*24}" rx="6" class="fnode"/>`+E.map((t,i)=>T(425,mid+7+(i-(E.length-1)/2)*24,t,"","middle")).join("");
+  return plan("fishbone",2*mid,`Fishbone diagram. The problem: ${String(a.effect||"").trim()}. Possible causes. ${B.map(b=>`${b.n}: ${b.c.join(", ")}.`).join(" ")}`,g)}
+function checkPlan(a){const e=[],k=a.kind,say=m=>e.push(`${k} ${m}`),long=(s,n,w)=>{if(!s)say(`has a ${w} with no name`);else if(s.length>n)say(`${w} "${s}" is ${s.length} characters (${n} at most)`)},all=L=>L.length>0&&L.every(Number.isFinite);
+  if(a.names!==undefined&&!(["grid","heat"].includes(k)&&["yes","no"].includes(a.names)))say('names is only for grid and heat, "yes" or "no"');
+  if(k==="grid"){marks(a.items).forEach(m=>{long(m.n,16,"label");if(![m.v,m.h].every(v=>v>=.5&&v<=9.5&&v!==5))say(`${m.n} needs power and interest from 0.5 to 9.5, and not 5, which is on the line`)});if(!e.length)gridLay(a).forEach(m=>{if(!m.ok)say(`${m.n} has no clear room for its label`)})}
+  if(k==="heat"){const lo=given(a.low)?N(a.low):5,hi=given(a.high)?N(a.high):15,at={};if(!(lo>=1&&hi>lo+1&&hi<=25))say("wants low, then at least one medium score, then high, up to 25");
+    marks(a.items).forEach(m=>{if(![m.v,m.h].every(v=>Number.isInteger(v)&&v>=1&&v<=5))say(`${m.n} needs whole numbers from 1 to 5 for probability and impact`);const c=m.v+","+m.h;at[c]=at[c]?at[c]+", "+m.n:m.n});Object.values(at).forEach(s=>long(s,7,"cell label"))}
+  if(k==="burndown"||k==="burnup"){const v=nums(k==="burndown"?a.left:a.done),w=k==="burndown"?"left":"done";if(!all(v)||v.length<2||v.some(n=>n<0))say(`needs ${w}, two or more numbers`);if(given(a.days)&&!(Number.isInteger(N(a.days))&&N(a.days)>=v.length-1&&N(a.days)<=60))say(`days needs a whole number from ${v.length-1} to 60`);
+    if(k==="burndown"&&!(v[0]>0))say("starts with no work left");if(k==="burnup"){const s=nums(a.scope);if(!all(s)||s.some(n=>n<=0)||![1,v.length].includes(s.length))say(`needs scope, one number or ${v.length}`)}}
+  if(k==="tree"){const O=treeOf(a.tree);if(O.length<2||O.length>4)say(`has ${O.length} choices (want 2 to 4)`);O.forEach(o=>{long(o.n,13,"choice");if(!Number.isFinite(o.v))say(`${o.n} has a bad cost`);if(o.c.length===1||o.c.length>3)say(`${o.n} has ${o.c.length} chances (want none, 2 or 3)`);o.c.forEach(c=>{long(c.n,21,"chance");if(!(c.p>0&&c.p<1)||!Number.isFinite(c.v))say(`${o.n}, ${c.n} needs a probability between 0 and 1 and a result`)});
+    if(o.c.length&&Math.abs(o.c.reduce((s,c)=>s+c.p,0)-1)>1e-6)say(`${o.n} probabilities don't add to 1`)})}
+  if(k==="fishbone"){const B=bones(a.causes),E=wrap(a.effect,9);if(!given(a.effect)||E.length>4||E.some(w=>w.length>9))say("effect needs one to four short lines, 9 characters each");if(B.length<2||B.length>4)say(`has ${B.length} groups (want 2 to 4)`);B.forEach(b=>{long(b.n,14,"group");if(b.c.length<1||b.c.length>3)say(`${b.n} has ${b.c.length} causes (want 1 to 3)`);b.c.forEach(c=>long(c,14,"cause"))})}
+  return e}
+const PLAN={grid,heat,burndown:burn,burnup:burn,tree,fishbone};
+
+function draw(a){if(!a||a.type!=="chart"||!KINDS.has(a.kind))return null;return ({dials,plane,blocks,xytable,...PLAN})[a.kind](a)}
 // what a listener hears for the figure (its aria-label): the readings, never the markup
 function say(a){const d=a&&a.type==="chart"&&KINDS.has(a.kind)?draw(a):null;return d?d.say:""}
 function check(a,o={}){const e=[];if(!a||!KINDS.has(a.kind))return e;const need=(k,lo,hi)=>{const v=N(a[k]);if(!Number.isFinite(v))e.push(`${a.kind} needs ${k}`);else if(v<lo||v>hi)e.push(`${a.kind} ${k} ${v} outside ${lo} to ${hi}`)};
   if(!o.option&&!a.title)e.push(`${a.kind} figure needs a title`);
+  if(PLAN[a.kind]){if(o.option)e.push(`${a.kind} is too small to read as an answer option`);e.push(...checkPlan(a))}
   if(a.kind==="dials"||a.kind==="plane"){need("bank",-90,90);need("pitch",-45,45);need("heading",0,359)}
   if(a.kind==="blocks"){const B=parseBoxes(a.boxes);if(!B.length)e.push("blocks needs boxes");B.forEach((b,i)=>{if(!b)e.push(`blocks box ${i} needs six numbers x,y,z,w,d,h`);else if(b.w<=0||b.d<=0||b.h<=0)e.push(`blocks box ${i} needs a positive size`)});
     if(B.every(Boolean)){overlapping(B).forEach(([i,j])=>e.push(`blocks boxes ${i} and ${j} overlap`));floating(B).forEach(i=>e.push(`blocks box ${i} floats (nothing under it)`));
@@ -126,5 +201,9 @@ function check(a,o={}){const e=[];if(!a||!KINDS.has(a.kind))return e;const need=
       if(new Set(L.map(l=>l.n)).size!==L.length)e.push("blocks label numbers repeat");if(L.every(l=>B[l.i]))blockLayout(a).spots.forEach(s=>{if(s.hidden)e.push(`blocks label ${s.n} has no face in view`)})}}
   if(a.kind==="xytable"){if(!Number.isInteger(N(a.seed)))e.push("xytable needs an integer seed");if(a.n!==undefined&&!(Number.isInteger(N(a.n))&&N(a.n)>=2&&N(a.n)<=15))e.push("xytable n is 2 to 15")}
   return e}
-W.HalcyonFigs={KINDS:[...KINDS],draw,say,check,xyVal,xyNear,parseBoxes,touches,floating,overlapping};
+// every chart prop in any string inside x: the attributes its kind needs, and a kind the app can draw at all
+function scan(x,o=[]){if(typeof x==="string"){for(const m of x.matchAll(/<prop\s+((?:[^>"]|"[^"]*")*)>/g)){const a={};m[1].replace(/([\w-]+)="([^"]*)"/g,(_,k,v)=>a[k]=v);if(a.type!=="chart")continue;
+    if(a.kind&&!KINDS.has(a.kind)&&!["bars","evm","cfd","control","network"].includes(a.kind))o.push(`unknown chart kind ${a.kind}`);else if(PLAN[a.kind])o.push(...check(a))}}
+  else if(x&&typeof x==="object")Object.values(x).forEach(v=>scan(v,o));return o}
+W.HalcyonFigs={KINDS:[...KINDS],PLANS,draw,say,check,scan,xyVal,xyNear,parseBoxes,touches,floating,overlapping};
 })(typeof window!=="undefined"?window:globalThis);

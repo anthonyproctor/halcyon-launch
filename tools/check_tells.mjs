@@ -2,11 +2,12 @@
 // rule = skip options that justify themselves (since / so that / because), then take the one with the most clauses.
 // usage: node tools/check_tells.mjs <chapter.js> [...]   exit 1 if a file breaks a limit (rule > 35%, best longest > 35%, clause gap > 1, best shortest or fewest clauses > 40%)
 import fs from 'fs';
+const QW={};new Function('window',fs.readFileSync(new URL('../qtypes.js',import.meta.url),'utf8'))(QW);const QT=QW.HalcyonQ;
 const J=/\b(since|so that|so the|because)\b/i, cl=t=>t.split(/,| and |:|;/).length;
 let bad=0;
 function mock(f){ // mock/*.js: {q, opts:[strings], a}
   const src=fs.readFileSync(f,'utf8'); const w={}; new Function('window',src)(w); let n=0,hit=0,lng=0,sh=0,few=0,cb=0,co=0,no=0,jb=0,jo=0;
-  const parts=[...(w.HALCYON_MOCK||[]), ...Object.values(w.HALCYON_DATA||{}).flatMap(c=>c.mock||[])]; for(const p of parts) for(const q of p.questions){ n++; const os=q.opts.map((t,k)=>({t,s:k===q.a?3:0}));
+  const parts=[...(w.HALCYON_MOCK||[]), ...Object.values(w.HALCYON_DATA||{}).flatMap(c=>c.mock||[])]; for(const p of parts) for(const q of p.questions){ if(QT.kind(q))continue; n++; /* one key among four options: single answer items only */ const os=q.opts.map((t,k)=>({t,s:k===q.a?3:0}));
     const sc=o=>(J.test(o.t)?-10:0)+cl(o.t), pk=os.reduce((a,b)=>sc(b)>sc(a)?b:a), L=os.reduce((a,b)=>b.t.length>a.t.length?b:a);
     if(pk.s===3)hit++; if(L.s===3)lng++; const S=os.reduce((a,b)=>b.t.length<a.t.length?b:a), F=os.reduce((a,b)=>cl(b.t)<cl(a.t)?b:a); if(S.s===3)sh++; if(F.s===3)few++; for(const o of os){ if(o.s===3){cb+=cl(o.t); if(J.test(o.t))jb++;} else {co+=cl(o.t); no++; if(J.test(o.t))jo++;} } }
   return {n,hit,lng,sh,few,cb,co,no,jb,jo};
