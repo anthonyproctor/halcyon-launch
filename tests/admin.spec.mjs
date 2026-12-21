@@ -4,6 +4,9 @@
 // Phase 3 of badges and profiles (2026-10-14): the overview also carries avatar, study (summed from the 905 study logs on the server) and
 // books (per course base: time, and the 908 record's got ids with at and back, and the readiness snapshot). Made-up values here.
 import { test, expect } from "@playwright/test";
+import { readFileSync } from "node:fs";
+// the pilot book publishes a chapter at a time (rebuild from 2026-12-20): count its chapters from courses.js so these checks follow each release
+const PILOT_OUT = (() => { const m = readFileSync(new URL("../courses.js", import.meta.url), "utf8").match(/"mock\/mock4\.js",([^\]]*)\]/); return m ? (m[1].match(/full\/ch\d+\.js/g) || []).length : 0; })();
 
 const ago = ms => new Date(Date.now() - ms).toISOString();
 const H = 3600e3, D = 24 * H;
@@ -69,7 +72,7 @@ test("players are one compact row each, sorted by last active, with decoded cour
   for (const h of await heights()) expect(h).toBeLessThan(80); // desktop: one line (two when courses wrap)
   const row = page.locator('#users [data-id="p1"]');
   await expect(row.locator(".chip")).toHaveCount(3); // PMP, ASEP, Private Pilot
-  await expect(row.locator(".prog")).toContainText("Private Pilot 1/3"); // pilot ch3 published 2026-12-21; since 2026-12-20 admin.html counts pilot's published chapters (1), or the furthest one with progress (this player's old ch2 save), not the 12 planned
+  await expect(row.locator(".prog")).toContainText(`Private Pilot 1/${PILOT_OUT}`); // counts published chapters; since 2026-12-20 admin.html counts pilot's published chapters (1), or the furthest one with progress (this player's old ch2 save), not the 12 planned
   await expect(row.locator(".c-la time")).toHaveText("2h ago");
   expect(await row.locator(".c-la time").getAttribute("title")).toMatch(/M[DS]T$/);
   await expect(page.locator('#users [data-id="n1"] .c-la')).toContainText("Never");
@@ -177,7 +180,7 @@ test("the details show the picture, streaks, time, and per book readiness, chapt
   await expect(det).toContainText("12.5 hours listened, 2.5 hours read");
   const pilot = det.locator("dl.bk").filter({ hasText: "Discovery Flight" });
   await expect(pilot).toContainText(/64, target 80, as of \w{3} \d+/);
-  await expect(pilot).toContainText("1 of 3"); // published chapters or the furthest saved one, as above (pilot ch3 published 2026-12-21)
+  await expect(pilot).toContainText(`1 of ${PILOT_OUT}`); // published chapters or the furthest saved one, as above
   await expect(pilot).toContainText("8.3 hours listened, 1.7 hours read");
   await expect(pilot.locator(".bdl li")).toHaveCount(3);
   await expect(pilot.locator(".bdl li").nth(0)).toContainText("pilot-gone-badge"); // oldest first; a badge the defs no longer have shows its id
