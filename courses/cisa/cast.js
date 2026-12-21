@@ -1,6 +1,6 @@
 // Cast wiki for "Exception Noted" (CISA), v2 rebuild (Nico Vaughn, bible v2 2026-12-20). Each section unlocks after the reader reaches
-// the given chapter. Only chapter 1 is written: every card and section here is chapter 1 safe and true on every decision path,
-// written from courses/cisa/full/ch01.js. Add later sections as chapters land, and never unlock a fact before its chapter.
+// the given chapter. Chapters 1 and 2 are written: every card and section is safe at its unlock chapter and true on the best path,
+// written from courses/cisa/full/ch01.js and ch02.js. Add later sections as chapters land, and never unlock a fact before its chapter.
 // No intro lines yet: a card's intro is what its "Hear" button plays, and the new cast has no voice samples recorded (the old
 // cast's samples in cast/voice are the old story). Leonard and Nkechi keep their portraits and looks; the rest have none yet.
 (function(){
@@ -12,7 +12,8 @@ C.cast.push(
    look:`Man, 28, six foot one and lean, dark hair worn a little long, a goggle tan, a crooked front tooth, an old navy ski jacket with a lift ticket wicket on the zipper.`,
    sections:[
     {unlock:1, title:`Who he is`, body:[`Nico is the IT auditor in Meridian Clearing's internal audit team, on the ninth floor of a tower on 17th Street, at a desk between Meridian's night desk and the vendor that runs Meridian's nights. He checks whether the things people say are working actually work.`,`He grew up in Aspen. His mother cleaned a house on Red Mountain for nineteen years, and he learned to run on the service road behind it. He has a savings account named HOUSE, in capitals, for the day she owns something.`]},
-    {unlock:1, title:`The January test`, body:[`In January he tested Meridian's backups and put his initials on the result, on the backup tool's word that every job passed. It bothered him for a week. At three in the morning on Friday, March 5, 2027, he came in to watch a restore with his own eyes. At 4:31 the wall of screens went red.`]}],
+    {unlock:1, title:`The January test`, body:[`In January he tested Meridian's backups and put his initials on the result, on the backup tool's word that every job passed. It bothered him for a week. At three in the morning on Friday, March 5, 2027, he came in to watch a restore with his own eyes. At 4:31 the wall of screens went red.`]},
+    {unlock:2, title:`Carried`, body:[`On Thursday morning, March 11, his phone warned him that an unknown tracker had been traveling with him since Tuesday night. Its map showed everywhere he'd been, including a bar on Larimer Street. He recorded it, sent the serial number to the Denver police, and put the tracker on a bus to Boulder.`]}],
    quote:{unlock:1, text:`Nobody buys me.`},
    ties:[{unlock:1,id:`harper`,text:`His best friend since they were eight.`},{unlock:1,id:`sienna`,text:`The desk next to his.`},{unlock:1,id:`leonard`,text:`His boss.`},{unlock:1,id:`conrad`,text:`Paid for his ski racing. Calls him son.`}] },
 
@@ -20,7 +21,9 @@ C.cast.push(
    look:`Woman, 28, tall and rangy, dark blond hair she cuts herself, freckles, a nose broken once and set slightly off, an examiner's navy blazer over a climbing hoodie, chalk on her hands.`,
    sections:[
     {unlock:1, title:`Who she is`, body:[`Harper and Nico met on the ski club bus in Aspen when they were eight. She broke her nose on a race gate at fifteen and finished the run anyway. She climbs, and there's always chalk on her hands.`,`She's a federal IT examiner now, on the exam that covers Meridian, so she can't tell Nico anything she knows about it.`]},
-    {unlock:1, title:`The memos`, body:[`The winter Nico studied for the CISA, Harper recorded voice memos for him on her way to work. He still has every one. They're the lessons in this book. She calls him Vaughn.`]}],
+    {unlock:1, title:`The memos`, body:[`The winter Nico studied for the CISA, Harper recorded voice memos for him on her way to work. He still has every one. They're the lessons in this book. She calls him Vaughn.`]},
+    {unlock:2, title:`The plate game`, body:[`On the ski club bus when they were eight, she invented a game: call the first number on the next license plate, a dollar for a 1, five for a 9. She called 9 every time and won every winter. Plates are numbers handed out in order, so a 9 comes up as often as anything. She also made up a trail code, run names and lift numbers standing in for letters, so the coaches couldn't read their notes.`]},
+    {unlock:2, title:`Ten o'clock`, body:[`On Thursday, March 11, the FBI questioned her about the login. She told them about the bar. Her agency put her on leave.`]}],
    quote:{unlock:1, text:`You alive?`},
    ties:[{unlock:1,id:`nico`,text:`Her best friend. He tells her he's fine. She never believes it.`},{unlock:1,id:`conrad`,text:`Her father.`}] },
 
@@ -68,8 +71,22 @@ C.cast.push(
  { id:`wade`, name:`Fleece`, role:`The man in the Pellridge fleece who walked away from a signed in console at 4:36. Drives a gray Tahoe.`, firstChapter:1, speaker:`Wade`,
    look:`A broad man in a Pellridge fleece, seen from behind in a concrete garage beside a gray SUV.`,
    sections:[
-    {unlock:1, title:`The stairs`, body:[`At 4:36 a man in a Pellridge vendor fleece stood up from the last console on Pellridge's row, still signed in, and walked out. Nico ran after him down nine flights. In the garage he spoke German into his phone, looked at Nico over the roof of a gray Tahoe, and drove at him.`,`Nico got three characters of the plate. Nobody at Meridian knows who he is.`]}],
+    {unlock:1, title:`The stairs`, body:[`At 4:36 a man in a Pellridge vendor fleece stood up from the last console on Pellridge's row, still signed in, and walked out. Nico ran after him down nine flights. In the garage he spoke German into his phone, looked at Nico over the roof of a gray Tahoe, and drove at him.`,`Nico got three characters of the plate. Nobody at Meridian knows who he is.`]},
+    {unlock:2, title:`Pennsylvania Street`, body:[`On Wednesday evening the gray Tahoe drove past the window of a bar on Larimer Street. That night it sat across from Nico's building with its engine running. Somebody had left a flattened piece of nicotine gum on Nico's roof, right above his kitchen window.`]}],
    quote:{unlock:1, text:`Ja. Erledigt.`},
-   ties:[{unlock:1,id:`nico`,text:`Saw his face.`}] }
+   ties:[{unlock:1,id:`nico`,text:`Saw his face.`}] },
+
+ { id:`lou`, name:`Lou Mancuso`, role:`Denver police detective.`, firstChapter:2, speaker:`Lou`,
+   look:`White American man in his late fifties, big and broad, gray hair, gray stubble, gray overcoat with the collar up, a police lanyard.`,
+   sections:[
+    {unlock:2, title:`The near miss`, body:[`Lou took Nico's report about the Tahoe in the garage and called it a near miss. He answers his phone on the fifth ring and repeats things back like weather reports.`,`When Nico found a tracker in his gym bag, Lou wanted the serial number, because that's what a judge wants.`]}],
+   quote:{unlock:2, text:`Don't break it. And don't do anything clever.`},
+   ties:[{unlock:2,id:`nico`,text:`Took his report about the garage.`}] },
+
+ { id:`varga`, name:`The voice`, role:`An unknown number at two in the morning.`, firstChapter:2, speaker:`Varga`,
+   sections:[
+    {unlock:2, title:`Two in the morning`, body:[`At 2:00 on Thursday, March 11, an unknown number called Nico. A soft, unhurried voice with an accent he couldn't place said two sentences and was gone.`]}],
+   quote:{unlock:2, text:`You run stairs very well, Mr. Vaughn. Stop running.`},
+   ties:[{unlock:2,id:`nico`,text:`Knows his name, and his stairs.`}] }
 );
 })();
