@@ -27,9 +27,11 @@
     "north star",
     "elevator pitch"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 1, "sec": 3, "h": "One line they could all act on", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 74
   },
   {
    "id": "ECO.P1.e1",
@@ -47,9 +49,11 @@
     "same page",
     "vision statement"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 1, "sec": 3, "h": "One line they could all act on", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 40
   },
   {
    "id": "ECO.P1.e2",
@@ -88,7 +92,7 @@
     "keep(s|ing)? the vision current"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -108,9 +112,11 @@
     "fishbone",
     "Ishikawa"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 1, "sec": 3, "h": "One line they could all act on", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 65
   },
   {
    "id": "ECO.P2",
@@ -130,7 +136,7 @@
     "Thomas-Kilmann"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -232,9 +238,11 @@
     "team norms",
     "social contract"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 1, "sec": 6, "h": "How people behave round here", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 24
   },
   {
    "id": "ECO.P2.e6",
@@ -273,9 +281,11 @@
     "Tuckman",
     "situational leadership"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 1, "sec": 5, "h": "Two tides at a time", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 24
   },
   {
    "id": "ECO.P3.e1",
@@ -294,7 +304,7 @@
     "team charter"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -314,9 +324,11 @@
     "autonomy",
     "delegat(e|ion)"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 1, "sec": 5, "h": "Two tides at a time", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 24
   },
   {
    "id": "ECO.P3.e3",
@@ -334,7 +346,7 @@
     "brainstorm(ing)?"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -354,7 +366,7 @@
     "protect(s|ing)? the team"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -399,7 +411,7 @@
     "coaching style"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -420,9 +432,11 @@
     "product owner",
     "scrum master"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 1, "sec": 5, "h": "Two tides at a time", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 147
   },
   {
    "id": "ECO.P4",
@@ -663,7 +677,7 @@
     "pair(ing)? (up )?with"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -852,7 +866,7 @@
     "communication channels"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -896,7 +910,7 @@
     "co-located"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -916,7 +930,7 @@
     "pulse (checks?|surveys?)"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -975,9 +989,11 @@
     "stage gates?",
     "PMO\\b"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 1, "sec": 2, "h": "Who can stop it", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 41
   },
   {
    "id": "ECO.R1",
@@ -998,7 +1014,7 @@
     "project charter"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -1041,9 +1057,12 @@
     "suitability (filter|assessment)",
     "life ?cycle selection"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 1, "sec": 4, "h": "What's locked and what's loose", "auto": true},
+    {"ch": 1, "sec": 5, "h": "Two tides at a time", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 438
   },
   {
    "id": "ECO.R1.e3",
@@ -1083,7 +1102,7 @@
     "rolling wave"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -1168,7 +1187,7 @@
     "living document"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -1212,7 +1231,7 @@
     "requirements"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -1303,7 +1322,7 @@
     "backlog prioritization"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -1323,7 +1342,7 @@
     "outcomes?"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -1370,7 +1389,7 @@
     "value flow"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -1390,7 +1409,7 @@
     "cost of delay"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -1410,9 +1429,11 @@
     "OKRs?\\b",
     "measurement system"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 1, "sec": 3, "h": "One line they could all act on", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 29
   },
   {
    "id": "ECO.R3.e6",
@@ -1520,7 +1541,7 @@
     "statement of work"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -1749,7 +1770,7 @@
     "funding limit"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -1769,7 +1790,7 @@
     "financial needs"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -1958,7 +1979,7 @@
     "scatter diagrams?"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -2064,7 +2085,7 @@
     "lean (thinking|principles|management)"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -2312,7 +2333,7 @@
     "baseline comparison"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -2333,7 +2354,7 @@
     "task board"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -2438,7 +2459,7 @@
     "progress reports?"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -2458,7 +2479,7 @@
     "artifact (review|cleanup)"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -2521,7 +2542,7 @@
     "success criteria"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -2564,7 +2585,7 @@
     "financial closure"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -2585,9 +2606,11 @@
     "success metrics",
     "phase gates?"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 1, "sec": 2, "h": "Who can stop it", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 162
   },
   {
    "id": "ECO.B1.e1",
@@ -2606,9 +2629,11 @@
     "code of ethics",
     "steering committee"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 1, "sec": 2, "h": "Who can stop it", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 37
   },
   {
    "id": "ECO.B1.e2",
@@ -2628,7 +2653,7 @@
     "project success"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -2648,9 +2673,11 @@
     "decision rights",
     "authority levels"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 1, "sec": 2, "h": "Who can stop it", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 53
   },
   {
    "id": "ECO.B2",
@@ -2751,7 +2778,7 @@
     "controls testing"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -2772,7 +2799,7 @@
     "legal exposure"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -2935,7 +2962,7 @@
     "escalat(e|ion)"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -2976,7 +3003,7 @@
     "blocked (column|items?)"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -2997,7 +3024,7 @@
     "swarm(ing)?"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -3017,7 +3044,7 @@
     "follow(ing)? up on (impediments?|blockers?)"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -3058,7 +3085,7 @@
     "issue owners?"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -3080,7 +3107,7 @@
     "risk owners?"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -3187,7 +3214,7 @@
     "cybersecurity"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -3251,9 +3278,11 @@
     "OPAs?\\b",
     "Kaizen"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 1, "sec": 2, "h": "Who can stop it", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 18
   },
   {
    "id": "ECO.B6.e1",
@@ -3271,7 +3300,7 @@
     "retrospectives?"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -3292,7 +3321,7 @@
     "retrospectives?"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -3312,9 +3341,11 @@
     "update(s|d)? (the )?OPAs?",
     "process assets"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 1, "sec": 2, "h": "Who can stop it", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 18
   },
   {
    "id": "ECO.B7",
@@ -3335,7 +3366,7 @@
     "Satir"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -3354,9 +3385,11 @@
     "EEFs?\\b",
     "cultural norms"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 1, "sec": 2, "h": "Who can stop it", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 18
   },
   {
    "id": "ECO.B7.e2",
@@ -3377,7 +3410,7 @@
     "change impact"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -3399,7 +3432,7 @@
     "emerging technolog(y|ies)"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -3420,9 +3453,11 @@
     "geopolitic(al|s)",
     "regulatory changes?"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 1, "sec": 7, "h": "What's changing outside", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 97
   },
   {
    "id": "ECO.B8.e2",
@@ -3440,9 +3475,11 @@
     "scope (change|impact)",
     "impact assessment"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 1, "sec": 7, "h": "What's changing outside", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 42
   },
   {
    "id": "ECO.B8.e3",

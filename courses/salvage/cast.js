@@ -3,4 +3,169 @@
 const D=window.HALCYON_DATA=window.HALCYON_DATA||{};
 const C=D.salvage=D.salvage||{};
 C.cast=C.cast||[];
+C.cast.push(
+ {
+   id:`tamsin`,
+   name:`Tamsin Pascoe`,
+   role:`Salvor, 30. The narrator.`,
+   firstChapter:1,
+   speaker:`Tamsin`,
+   look:`Woman, 30, tall, strong shoulders, dark hair hacked short with rope scissors, a chipped front tooth she never fixed, gray eyes, grease on her neck.`,
+   sections:[
+     {
+       unlock:1,
+       title:`Who she is`,
+       body:[
+         `She gets on ships that everybody else has got off. She's from Falmouth, she thinks about everything in weight, and she gets funnier when she's scared.`,
+         `Two years ago she lost a tug, the <i>Marigold</i>, with her dad aboard. The helicopters stopped coming after that.`
+       ]
+     },
+     {
+       unlock:1,
+       title:`Sunday, October 3`,
+       body:[
+         `She signed for the <i>Halcyon</i> on terms that pay nothing unless the ship's saved. She's got 28 days, which is fifty four tides, and only the last few are big enough. At twenty to six that evening she saw a light in a window ten feet under the water.`
+       ]
+     }
+   ],
+   quote:{unlock:1, text:`It said no cure, no pay. That's not a threat. It's just the whole contract.`},
+   ties:[{id:`jory`, unlock:1, text:`Her twin. They hadn't spoken in two years.`}]
+ },
+ {
+   id:`jory`,
+   name:`Jory Pascoe`,
+   role:`Works for the ship's insurer, 30. Tamsin's twin.`,
+   firstChapter:1,
+   speaker:`Jory`,
+   look:`Man, 30, the same gray eyes as his sister, tidy, dark hair, reading glasses pushed up on his head, a good wool coat that's getting ruined.`,
+   sections:[
+     {
+       unlock:1,
+       title:`Who he is`,
+       body:[
+         `Eleven minutes older, and he mentions it. He's mild and careful, and funny when you've stopped expecting it. He's left handed and hangs everything backward.`
+       ]
+     },
+     {
+       unlock:1,
+       title:`The watch`,
+       body:[`He wears their dad's watch. He counts the wave sets on it, nine minutes apart.`]
+     }
+   ],
+   quote:{unlock:1, text:`I'm not cross. I'm holding the rope.`},
+   ties:[{id:`tamsin`, unlock:1, text:`His twin. He had the rope when she landed.`}]
+ },
+ {
+   id:`selby`,
+   name:`Bastian Selby`,
+   role:`Owner of the Halcyon, 43.`,
+   firstChapter:1,
+   speaker:`Selby`,
+   look:`Man, 43, big and rumpled, sandy hair, one bad shoulder, kind eyes.`,
+   sections:[
+     {
+       unlock:1,
+       title:`The owner`,
+       body:[
+         `A tired, kind voice on the phone. He rang Tamsin when nobody else would, and he asked if she'd had breakfast.`
+       ]
+     }
+   ],
+   quote:{unlock:1, text:`Is it awful?`},
+   ties:[{id:`tamsin`, unlock:1, text:`He hired her.`}]
+ },
+ {
+   id:`una`,
+   name:`Una MacAulay`,
+   role:`Harbormaster on Skarra, 50.`,
+   firstChapter:1,
+   speaker:`Una`,
+   look:`Woman, 50, straight backed, a long silver plait, an old oilskin.`,
+   sections:[
+     {
+       unlock:1,
+       title:`The voice on the radio`,
+       body:[`She reads the notices for Skarra harbor: the broken pier light, the wreck, the rocket range and the lamb.`]
+     }
+   ],
+   quote:{unlock:1, text:`She'll not come out on a small one.`},
+   ties:[{id:`murdo`, unlock:2, text:`Her son.`}]
+ },
+ {
+   id:`greer`,
+   name:`Greer`,
+   role:`The government's salvage officer, 44. They/them.`,
+   firstChapter:1,
+   speaker:`Greer`,
+   look:`Person, 44, close cropped gray hair, shirtsleeves in any weather.`,
+   sections:[
+     {
+       unlock:1,
+       title:`The last word`,
+       body:[
+         `Greer can give an order about the ship on the spot, and it stands. They came down a helicopter wire in shirtsleeves and asked who was bleeding.`
+       ]
+     }
+   ],
+   quote:{unlock:1, text:`I'm the government. Who's bleeding?`},
+   ties:[{id:`tamsin`, unlock:1, text:`Can overrule her, and said so.`}]
+ },
+ {
+   id:`zadie`,
+   name:`Zadie`,
+   role:`Naval architect, 27.`,
+   firstChapter:1,
+   speaker:`Zadie`,
+   look:`Woman, 27, tall, braids in a bobble hat, a pencil behind each ear.`,
+   sections:[
+     {
+       unlock:1,
+       title:`About`,
+       body:[
+         `She knows why ships fall over. She worked out that the <i>Halcyon</i> stops fighting them at fifty two degrees. About. She hated saying about.`
+       ]
+     }
+   ],
+   quote:{unlock:1, text:`If I give you Thursday, I'm making it up.`},
+   ties:[{id:`tamsin`, unlock:1, text:`Working for her.`}]
+ },
+ {
+   id:`dov`,
+   name:`Dov`,
+   role:`Dive supervisor, 35.`,
+   firstChapter:1,
+   speaker:`Dov`,
+   look:`Man, 35, compact, shaved head, strong forearms.`,
+   sections:[
+     {
+       unlock:1,
+       title:`Once`,
+       body:[
+         `He runs three divers and says everything once. His crew stops for anybody's doubt, and nobody's allowed to laugh.`
+       ]
+     }
+   ],
+   quote:{unlock:1, text:`It's in a hurry.`},
+   ties:[{id:`tamsin`, unlock:1, text:`Working for her.`}]
+ },
+ {
+   id:`murdo`,
+   name:`Murdo MacAulay`,
+   role:`Crane operator, 23.`,
+   firstChapter:1,
+   speaker:`Murdo`,
+   look:`Man, 23, red hair, huge hands, no hood in any weather.`,
+   sections:[
+     {
+       unlock:1,
+       title:`The hook`,
+       body:[
+         `He put a loop of strap in a hanging man's hand, off the end of a crane hook, like he was passing him a cup of tea, and he didn't stop singing.`
+       ]
+     }
+   ],
+   quote:{unlock:1, text:`Is this one yours?`},
+   ties:[{id:`una`, unlock:2, text:`His mother.`}]
+ }
+);
 })();
