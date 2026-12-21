@@ -144,8 +144,8 @@ window.HALCYON_REVIEW.pilot={
       {name:"Convective SIGMET", d:"Thunderstorms. Issued hourly at 55 past, valid 2 hours, and it implies severe turbulence, severe icing and wind shear.", ch:3, sec:5},
       {name:"PIREP", d:"Location, time, altitude in MSL, aircraft type, and at least one weather element.", ch:3, sec:5},
       {name:"Prog charts", d:"Low level significant weather runs from the surface to FL240: flight categories, turbulence, freezing levels, and no icing.", ch:3, sec:4},
-      {name:"Datalink weather", where:"FIS-B on 978 MHz", d:"For strategy, not for picking a gap between cells. The radar picture can be 15 to 20 minutes older than its time stamp.", ch:9, sec:10},
-      {name:"Electronic flight bag", where:"AC 91-78A", d:"Fine in place of paper in Part 91 if it's current. Plan for it failing and carry a backup.", ch:9, sec:10}
+      {name:"Datalink weather", where:"FIS-B on 978 MHz", d:"For strategy, not for picking a gap between cells. The radar picture can be 15 to 20 minutes older than its time stamp.", ch:9, sec:4},
+      {name:"Electronic flight bag", where:"AC 91-78A", d:"Fine in place of paper in Part 91 if it's current. Plan for it failing and carry a backup.", ch:10, sec:0} // ch10 writer: teach EFB (AC 91-78A) and set the real sec
     ]},
     {group:"Hazards", items:[
       {name:"Stable and unstable air", d:"Stable: stratus, smooth air, steady rain, poor visibility. Unstable: cumulus, bumps, showers, good visibility. An inversion is stable.", ch:3, sec:0},
@@ -183,7 +183,7 @@ window.HALCYON_REVIEW.pilot={
       {name:"Time, speed, distance", f:"Time = distance / groundspeed", means:"Hours times 60 for minutes.", ex:"135 NM at 90 knots = 1.5 hours, 90 minutes.", ch:9, sec:4},
       {name:"Fuel with reserve", f:"Fuel = burn x (time + 0.5 hour by day, or 0.75 at night)", means:"91.151 reserve, to the first intended landing.", ex:"1.5 hours at 8 gph: day 8 x 2.0 = 16 gallons; night 8 x 2.25 = 18.", ch:9, sec:4},
       {name:"Compass chain", f:"TC ± WCA = TH ± variation = MH ± deviation = CH", means:"East is least, west is best. Right wind correction adds.", ex:"TC 090, 6° right = TH 096, 10° east = MH 086, deviation +2 = CH 088.", ch:9, sec:3},
-      {name:"60 to 1 rule", f:"Degrees off = miles off x 60 / miles flown", means:"About 1 mile off for each degree, every 60 miles.", ex:"4 NM off after 40 NM: 4 x 60 / 40 = 6° off course.", ch:9, sec:12},
+      {name:"60 to 1 rule", f:"Degrees off = miles off x 60 / miles flown", means:"About 1 mile off for each degree, every 60 miles.", ex:"4 NM off after 40 NM: 4 x 60 / 40 = 6° off course.", ch:8, sec:10},
       {name:"VOR time to station", f:"Minutes = seconds for the bearing change / degrees of change", means:"Put the station off your wingtip and time it.", ex:"10° in 90 seconds = 9 minutes to the station.", ch:9, sec:6},
       {name:"Glide distance", f:"About 1.5 NM per 1,000 feet AGL in the 172N, in still air", means:"Best glide, flaps up. Wind changes the answer.", ex:"6,000 AGL: about 9 NM.", ch:10, sec:7},
       {name:"Pro rata share", f:"Least the pilot pays = (fuel + oil + airport fees + rental) / everyone aboard", means:"Count the pilot. Nothing else is shareable.", ex:"$360 rental + $40 landing fee, pilot and 3 friends: 400 / 4 = $100.", ch:11, sec:3},
@@ -231,7 +231,7 @@ window.HALCYON_REVIEW.pilot={
     {r:"Engine fire: fuel off. Alternator out: shed load.", why:"Then land, at the nearest suitable airport for the alternator.", ch:10, sec:8},
     {r:"Go-around: power first.", why:"Full power, carb heat off, pitch to climb, flaps up in steps.", ch:6, sec:10},
     {r:"Flight following never replaces see and avoid.", why:"It's workload permitting, and it isn't a clearance into Class B.", ch:9, sec:8},
-    {r:"Datalink weather is a strategy tool.", why:"The picture shows where weather was. Use it to go around an area, not between two cells.", ch:9, sec:10},
+    {r:"Datalink weather is a strategy tool.", why:"The picture shows where weather was. Use it to go around an area, not between two cells.", ch:9, sec:4},
     {r:"The rule beats the recommendation.", why:"8 hours is the reg and 12 to 24 is the AIM's advice. Pick the one the question asks for.", ch:8, sec:2},
     {r:"Name the hazardous attitude, then its antidote.", why:"Anti-authority, impulsivity, invulnerability, macho, resignation. The test gives you a thought and wants the match.", ch:8, sec:10},
     {r:"External pressure feeds get-there-itis.", why:"It's the E in PAVE, and managing it is the biggest key to risk management.", ch:5, sec:5},
