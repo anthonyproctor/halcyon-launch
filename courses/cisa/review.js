@@ -64,9 +64,9 @@ window.HALCYON_REVIEW.cisa={
       {name:"Change, configuration and patching", d:"Sample from what actually changed in production and trace back to approvals. Emergency changes get approved soon after, by someone who didn't make them.", ch:6, sec:0},
       {name:"Logs", d:"Collected centrally, protected from the people they record, time synchronized, retained under policy, and reviewed.", ch:1, sec:6},
       {name:"Databases", d:"The DBA's access is individual, logged and reviewed by someone independent. Views limit what a user sees. Normalization stores each fact once.", ch:2, sec:4},
-      {name:"Business impact analysis", d:"Comes first. It sets priorities, MTD, RTO and RPO, and the business owners set the objectives.", ch:7, sec:0},
-      {name:"Resilience", d:"Redundancy removes single points of failure. Mirroring and clustering cover a part failing; a second site covers losing the site.", ch:7, sec:1},
-      {name:"Backups", d:"Frequency follows the RPO. Keep a copy offsite and out of reach of the network. A restore test is the only proof.", ch:7, sec:2},
+      {name:"Business impact analysis", d:"Comes first. It sets priorities, MTD, RTO and RPO, and the business owners set the objectives.", ch:10, sec:0},
+      {name:"Resilience", d:"Redundancy removes single points of failure. Mirroring and clustering cover a part failing; a second site covers losing the site.", ch:10, sec:1},
+      {name:"Backups", d:"Frequency follows the RPO. Keep a copy offsite and out of reach of the network. A restore test is the only proof.", ch:6, sec:5},
       {name:"Business continuity", d:"The business owns the BCP, built on the BIA. Keep it current, tested and reachable in a disaster, and fix what each test finds.", ch:10, sec:2},
       {name:"Disaster recovery", d:"IT's plan to restore within the RTO and RPO. Sites from mirrored to cold; tests from tabletop to full interruption.", ch:10, sec:3}
     ]},
@@ -76,18 +76,18 @@ window.HALCYON_REVIEW.cisa={
       {name:"Environmental controls", d:"UPS for short outages, generator for long ones, pre-action sprinklers or a clean gas agent to protect equipment, all monitored and tested.", ch:10, sec:6},
       {name:"Identity and access", d:"Unique IDs make accountability possible. Least privilege, owner approval, changes driven by HR events, periodic access reviews.", ch:3, sec:5},
       {name:"Segregation of duties", d:"Split authorizing, recording, custody and reconciling. Where you can't, an independent review compensates.", ch:10, sec:5},
-      {name:"Encryption and keys", d:"Symmetric for bulk data, asymmetric for key exchange, hashes to show change. Keys live apart from data, ideally in an HSM, under dual control.", ch:10, sec:1},
-      {name:"PKI", d:"The RA checks who you are, the CA issues and revokes. Keep the root CA offline and revocation status current.", ch:10, sec:2},
-      {name:"Network and endpoint", d:"Segment critical systems, give firewall rules owners and reviews, and cover every critical endpoint. IDS detects, IPS blocks.", ch:10, sec:3},
-      {name:"Data loss prevention", d:"Built on accurate classification. Cover the channels data really uses, tune in monitor mode, then block.", ch:10, sec:4},
-      {name:"Cloud", d:"The customer stays accountable for its data. Read the SOC report and run the controls it expects you to run.", ch:10, sec:5},
-      {name:"Mobile, wireless and IoT", d:"MDM with remote wipe, containers for BYOD, individual Wi-Fi authentication, rogue access point scans, IoT on its own segment.", ch:10, sec:6},
-      {name:"Attack methods", d:"Social engineering, phishing, ransomware, insiders, supply chain, SQL injection and cross site scripting, logic bombs, salami, DDoS.", ch:11, sec:2},
-      {name:"Awareness", d:"Everyone with access, from onboarding on, with role based content, measured by behavior like phishing report rates.", ch:11, sec:3},
-      {name:"Security testing", d:"Written authorization and rules of engagement before any test. Results speak only for the scope tested.", ch:11, sec:4},
-      {name:"Monitoring", d:"A SIEM only sees the sources fed to it. Privileged users can't run their own monitoring.", ch:11, sec:5},
-      {name:"Incident response", d:"Preparation; detection and analysis; containment, eradication and recovery; then the lessons learned review.", ch:11, sec:0},
-      {name:"Evidence and forensics", d:"Preserve before you clean up. Most volatile first, disks through a write blocker, hashes and a chain of custody, analysis on verified copies.", ch:12, sec:8}
+      {name:"Encryption and keys", d:"Symmetric for bulk data, asymmetric for key exchange, hashes to show change. Keys live apart from data, ideally in an HSM, under dual control.", ch:11, sec:1},
+      {name:"PKI", d:"The RA checks who you are, the CA issues and revokes. Keep the root CA offline and revocation status current.", ch:11, sec:2},
+      {name:"Network and endpoint", d:"Segment critical systems, give firewall rules owners and reviews, and cover every critical endpoint. IDS detects, IPS blocks.", ch:9, sec:0},
+      {name:"Data loss prevention", d:"Built on accurate classification. Cover the channels data really uses, tune in monitor mode, then block.", ch:8, sec:5},
+      {name:"Cloud", d:"The customer stays accountable for its data. Read the SOC report and run the controls it expects you to run.", ch:9, sec:1},
+      {name:"Mobile, wireless and IoT", d:"MDM with remote wipe, containers for BYOD, individual Wi-Fi authentication, rogue access point scans, IoT on its own segment.", ch:2, sec:6},
+      {name:"Attack methods", d:"Social engineering, phishing, ransomware, insiders, supply chain, SQL injection and cross site scripting, logic bombs, salami, DDoS.", ch:9, sec:2},
+      {name:"Awareness", d:"Everyone with access, from onboarding on, with role based content, measured by behavior like phishing report rates.", ch:4, sec:7},
+      {name:"Security testing", d:"Written authorization and rules of engagement before any test. Results speak only for the scope tested.", ch:9, sec:3},
+      {name:"Monitoring", d:"A SIEM only sees the sources fed to it. Privileged users can't run their own monitoring.", ch:11, sec:4},
+      {name:"Incident response", d:"Preparation; detection and analysis; containment, eradication and recovery; then the lessons learned review.", ch:11, sec:3},
+      {name:"Evidence and forensics", d:"Preserve before you clean up. Most volatile first, disks through a write blocker, hashes and a chain of custody, analysis on verified copies.", ch:7, sec:2}
     ]}
   ],
   sampling:[
@@ -107,8 +107,8 @@ window.HALCYON_REVIEW.cisa={
       {name:"A deviation is a lead", d:"A Benford's law failure or any other anomaly tells you where to look. It isn't proof of fraud.", ch:2, sec:2},
       {name:"Trace in the right direction", d:"To find what's missing, start from what exists: from production changes back to approvals, from devices back to the inventory.", ch:6, sec:0},
       {name:"Workpapers", d:"Enough that another competent auditor could follow how you got from what you did to what you found, kept safe from change.", ch:1, sec:4},
-      {name:"Chain of custody", d:"Who held the evidence, when, and what they did with it, from collection on. Talk to counsel first if it may go to court.", ch:12, sec:8},
-      {name:"Collecting digital evidence", d:"Memory and running processes first, then disks, then backups. Image through a write blocker, hash it, and work on a verified copy.", ch:11, sec:1}
+      {name:"Chain of custody", d:"Who held the evidence, when, and what they did with it, from collection on. Talk to counsel first if it may go to court.", ch:7, sec:2},
+      {name:"Collecting digital evidence", d:"Memory and running processes first, then disks, then backups. Image through a write blocker, hash it, and work on a verified copy.", ch:1, sec:7}
     ]},
     {group:"Tests that run inside the system", note:"The exam wants these by name.", items:[
       {name:"Integrated test facility", d:"A dummy entity in live production. Your test transactions run through the real programs, then get reversed out.", ch:8, sec:3},
@@ -130,7 +130,7 @@ window.HALCYON_REVIEW.cisa={
     ]},
     {group:"Governance and risk", items:[
       {t:"Risk appetite", d:"How much and what kind of risk the organization will take for its goals. Set by the board.", ch:3, sec:2},
-      {t:"Residual risk", d:"What's left after management's risk response, controls included.", ch:11, sec:6},
+      {t:"Residual risk", d:"What's left after management's risk response, controls included.", ch:9, sec:4},
       {t:"ALE", d:"Annualized loss expectancy: single loss expectancy times annual rate of occurrence.", ch:3, sec:2},
       {t:"Balanced scorecard", d:"Measures across several perspectives that tie IT performance to business goals.", ch:3, sec:3},
       {t:"Right to audit clause", d:"Lets the customer, or its auditors, examine the vendor's controls and records.", ch:4, sec:0},
@@ -150,22 +150,22 @@ window.HALCYON_REVIEW.cisa={
     {group:"Operations and recovery", items:[
       {t:"Known error", d:"A problem whose root cause is known and has a documented workaround.", ch:1, sec:5},
       {t:"Operational level agreement", d:"An internal agreement between teams that holds up the service levels promised outside.", ch:8, sec:2},
-      {t:"MTD", d:"The longest a process can be down before the harm is unacceptable. The RTO has to fit inside it.", ch:7, sec:0},
-      {t:"Acceptable interruption window", d:"ISACA's name for the longest acceptable outage.", ch:7, sec:0},
-      {t:"Maximum tolerable outage", d:"In ISACA's terms, how long the business can keep running in alternate mode.", ch:7, sec:0},
-      {t:"Service delivery objective", d:"The level of service the business has to reach in alternate mode until normal service returns.", ch:7, sec:0},
+      {t:"MTD", d:"The longest a process can be down before the harm is unacceptable. The RTO has to fit inside it.", ch:10, sec:0},
+      {t:"Acceptable interruption window", d:"ISACA's name for the longest acceptable outage.", ch:10, sec:0},
+      {t:"Maximum tolerable outage", d:"In ISACA's terms, how long the business can keep running in alternate mode.", ch:10, sec:0},
+      {t:"Service delivery objective", d:"The level of service the business has to reach in alternate mode until normal service returns.", ch:10, sec:0},
       {t:"Mirrored site", d:"A recovery site running a live copy of production. Fastest and most expensive.", ch:10, sec:3},
-      {t:"Single point of failure", d:"Any one part, person or supplier whose failure stops the whole thing.", ch:7, sec:1}
+      {t:"Single point of failure", d:"Any one part, person or supplier whose failure stops the whole thing.", ch:10, sec:1}
     ]},
     {group:"Security", items:[
-      {t:"Non-repudiation", d:"The signer can't credibly deny signing. It depends on exclusive control of the private key.", ch:10, sec:2},
-      {t:"Split knowledge and dual control", d:"No one holds a whole key, and two people have to act together.", ch:10, sec:1},
+      {t:"Non-repudiation", d:"The signer can't credibly deny signing. It depends on exclusive control of the private key.", ch:11, sec:2},
+      {t:"Split knowledge and dual control", d:"No one holds a whole key, and two people have to act together.", ch:11, sec:1},
       {t:"Crossover error rate", d:"Where a biometric's false acceptance and false rejection rates meet. Lower is better.", ch:3, sec:5},
       {t:"Mantrap", d:"Two interlocking doors that let one person through at a time.", ch:4, sec:6},
-      {t:"Zero trust", d:"Nothing is trusted for being inside the network. Every request is checked.", ch:10, sec:3},
-      {t:"Honeypot", d:"A decoy system with no real data, there to detect and study intruders.", ch:10, sec:3},
-      {t:"Complementary user entity controls", d:"Controls a provider's SOC report assumes the customer runs.", ch:10, sec:5},
-      {t:"Order of volatility", d:"Collect the most fleeting evidence first: memory, then disk, then backups.", ch:11, sec:1}
+      {t:"Zero trust", d:"Nothing is trusted for being inside the network. Every request is checked.", ch:9, sec:0},
+      {t:"Honeypot", d:"A decoy system with no real data, there to detect and study intruders.", ch:9, sec:0},
+      {t:"Complementary user entity controls", d:"Controls a provider's SOC report assumes the customer runs.", ch:9, sec:1},
+      {t:"Order of volatility", d:"Collect the most fleeting evidence first: memory, then disk, then backups.", ch:1, sec:7}
     ]}
   ],
   rules:[
@@ -180,11 +180,11 @@ window.HALCYON_REVIEW.cisa={
     {r:"Build the control into the system.", why:"A system enforced control beats a procedure people have to remember, and controls are cheapest at design.", ch:5, sec:3},
     {r:"Compensating controls must cover the same risk.", why:"And they have to be shown to work. A check after the money's gone doesn't replace one meant to stop it.", ch:12, sec:6},
     {r:"Fix the cause, not the symptom.", why:"Recurring incidents call for problem management, and a failed recovery test calls for finding out why.", ch:1, sec:5},
-    {r:"BIA first.", why:"Recovery strategy, continuity plans and backup frequency all come from the business impact analysis.", ch:7, sec:0},
-    {r:"Only a restore proves a backup.", why:"And a tabletop can't prove a recovery time. Measure tests against the objectives and fix the gaps.", ch:7, sec:2},
+    {r:"BIA first.", why:"Recovery strategy, continuity plans and backup frequency all come from the business impact analysis.", ch:10, sec:0},
+    {r:"Only a restore proves a backup.", why:"And a tabletop can't prove a recovery time. Measure tests against the objectives and fix the gaps.", ch:6, sec:5},
     {r:"Report up, and around the people involved.", why:"Significant findings go in writing to those charged with governance. Irregularities go to an appropriate party above those involved, never to the suspect.", ch:12, sec:4},
-    {r:"Preserve before you clean up.", why:"Capture evidence before eradication and recovery, and don't confront anyone or tip them off first.", ch:11, sec:1},
-    {r:"Management owns compliance and risk acceptance.", why:"The auditor finds the requirements, tests them and reports. Risk above appetite goes to senior management and the board.", ch:12, sec:5}
+    {r:"Preserve before you clean up.", why:"Capture evidence before eradication and recovery, and don't confront anyone or tip them off first.", ch:1, sec:7},
+    {r:"Management owns compliance and risk acceptance.", why:"The auditor finds the requirements, tests them and reports. Risk above appetite goes to senior management and the board.", ch:7, sec:1}
   ],
   contrasts:[
     {topic:"Compliance vs. substantive testing", l:["Compliance test","Substantive test"], a:"Did the control operate? Attribute sampling, a rate.", b:"Are the amounts right? Variable sampling, a dollar value.", ch:2, sec:1},
@@ -196,17 +196,17 @@ window.HALCYON_REVIEW.cisa={
     {topic:"QA vs. QC", l:["Quality assurance","Quality control"], a:"About the process that produces the work.", b:"About the product, checked against requirements.", ch:4, sec:4},
     {topic:"SOC Type 1 vs. Type 2", l:["Type 1","Type 2"], a:"Design of controls at a point in time.", b:"Design and operating effectiveness over a period. What you need to rely on controls all year.", ch:2, sec:0},
     {topic:"Incident vs. problem", l:["Incident","Problem"], a:"An interruption. Restore service fast.", b:"The underlying cause of one or more incidents. Find it and remove it.", ch:1, sec:5},
-    {topic:"RTO vs. RPO", l:["RTO","RPO"], a:"How fast the system has to be back.", b:"How much data, in time, you can afford to lose. It sets backup frequency.", ch:7, sec:0},
-    {topic:"Replication vs. backup", l:["Replication","Backup"], a:"Copies changes as they happen, corruption included. Keeps you up.", b:"A point in time copy kept apart. Gets you back to before the damage.", ch:7, sec:1},
-    {topic:"Incremental vs. differential restore", l:["Incremental","Differential"], a:"Last full plus every incremental since.", b:"Last full plus the latest differential.", ch:7, sec:2},
+    {topic:"RTO vs. RPO", l:["RTO","RPO"], a:"How fast the system has to be back.", b:"How much data, in time, you can afford to lose. It sets backup frequency.", ch:10, sec:0},
+    {topic:"Replication vs. backup", l:["Replication","Backup"], a:"Copies changes as they happen, corruption included. Keeps you up.", b:"A point in time copy kept apart. Gets you back to before the damage.", ch:10, sec:1},
+    {topic:"Incremental vs. differential restore", l:["Incremental","Differential"], a:"Last full plus every incremental since.", b:"Last full plus the latest differential.", ch:6, sec:5},
     {topic:"Hot site vs. cold site", l:["Hot","Cold"], a:"Equipped and ready in hours. Costs more.", b:"Space and power only. Cheapest and slowest.", ch:10, sec:3},
     {topic:"Parallel test vs. full interruption", l:["Parallel","Full interruption"], a:"Recovery systems process real work while production keeps running.", b:"Production stops and work moves to the recovery site. Most thorough, most risk.", ch:10, sec:3},
     {topic:"ITF vs. parallel simulation", l:["Integrated test facility","Parallel simulation"], a:"Your test data, their programs, in live production.", b:"Their real data, your program.", ch:8, sec:3},
     {topic:"Log retention vs. preservation", l:["Retention","Preservation"], a:"Routine keeping for a set period under policy.", b:"Keeping specific logs past routine because an incident or investigation needs them.", ch:1, sec:6},
-    {topic:"Symmetric vs. asymmetric", l:["Symmetric","Asymmetric"], a:"One shared key. Fast, for bulk data, but the key has to travel safely.", b:"A key pair. Solves key exchange and signing, slower.", ch:10, sec:0},
-    {topic:"CA vs. RA", l:["Certificate authority","Registration authority"], a:"Issues, signs and revokes certificates.", b:"Checks the applicant's identity first.", ch:10, sec:2},
-    {topic:"IDS vs. IPS", l:["IDS","IPS"], a:"Detects and alerts.", b:"Sits inline and blocks.", ch:10, sec:3},
-    {topic:"Vulnerability scan vs. penetration test", l:["Scan","Pen test"], a:"Finds and lists known weaknesses, usually automated.", b:"Tries to exploit them to show real impact, under written rules of engagement.", ch:11, sec:4},
-    {topic:"Inherent vs. residual risk", l:["Inherent","Residual"], a:"Before any response.", b:"After management's response, controls included.", ch:11, sec:6}
+    {topic:"Symmetric vs. asymmetric", l:["Symmetric","Asymmetric"], a:"One shared key. Fast, for bulk data, but the key has to travel safely.", b:"A key pair. Solves key exchange and signing, slower.", ch:11, sec:0},
+    {topic:"CA vs. RA", l:["Certificate authority","Registration authority"], a:"Issues, signs and revokes certificates.", b:"Checks the applicant's identity first.", ch:11, sec:2},
+    {topic:"IDS vs. IPS", l:["IDS","IPS"], a:"Detects and alerts.", b:"Sits inline and blocks.", ch:9, sec:0},
+    {topic:"Vulnerability scan vs. penetration test", l:["Scan","Pen test"], a:"Finds and lists known weaknesses, usually automated.", b:"Tries to exploit them to show real impact, under written rules of engagement.", ch:9, sec:3},
+    {topic:"Inherent vs. residual risk", l:["Inherent","Residual"], a:"Before any response.", b:"After management's response, controls included.", ch:9, sec:4}
   ]
 };

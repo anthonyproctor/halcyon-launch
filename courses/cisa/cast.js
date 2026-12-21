@@ -1,6 +1,6 @@
 // Cast wiki for "Exception Noted" (CISA), v2 rebuild (Nico Vaughn, bible v2 2026-12-20). Each section unlocks after the reader reaches
-// the given chapter. Chapters 1 to 10 are written: every card and section is safe at its unlock chapter and true on the best path,
-// written from courses/cisa/full/ch01.js to ch10.js. Add later sections as chapters land, and never unlock a fact before its chapter.
+// the given chapter. Chapters 1 to 11 are written: every card and section is safe at its unlock chapter and true on the best path,
+// written from courses/cisa/full/ch01.js to ch11.js. Add later sections as chapters land, and never unlock a fact before its chapter.
 // No intro lines yet: a card's intro is what its "Hear" button plays, and the new cast has no voice samples recorded (the old
 // cast's samples in cast/voice are the old story). Leonard and Nkechi keep their portraits and looks; the rest have none yet.
 (function(){
@@ -20,7 +20,8 @@ C.cast.push(
     {unlock:7, title:`Run`, body:[`On Tuesday, March 23, he woke on Sienna's couch at 6:16 to fourteen missed calls, and the hotel key was gone from his jacket. By night he was in New York on Conrad Delaney's plane, with cracked ribs and Harper's notebook sealed inside his jacket.`]},
     {unlock:8, title:`Clark Street`, body:[`On Wednesday morning, March 24, he kept Harper's meeting at Fulton Street and took one night's payment pages from a woman who works at a New York bank. Eighty feet under Brooklyn, at Clark Street station, he watched the man from his stairs shot dead a foot from him, and climbed out by the emergency stair. He still hasn't told anyone he has Harper's notebook.`]},
     {unlock:9, title:`Valletta`, body:[`He paid for Malta out of HOUSE, fourteen hundred and six dollars one way, and missed his proffer in Denver to go. On Saturday night, March 27, in a rented room above Old Bakery Street, he was offered four million dollars and the end of the case against him, for one signature as a witness. He said yes.`]},
-    {unlock:10, title:`The witness`, body:[`On Monday, March 29, at a farmhouse on Gozo, he passed Elias Varga's three tests by dark, told him what goes in the code box on the bank's witness form, and gave him a custodian's name: Marisa Torres. Varga laid a card from a private bank in Zug on his ledger. By Tuesday morning the account in Nico's name held four million dollars.`]}],
+    {unlock:10, title:`The witness`, body:[`On Monday, March 29, at a farmhouse on Gozo, he passed Elias Varga's three tests by dark, told him what goes in the code box on the bank's witness form, and gave him a custodian's name: Marisa Torres. Varga laid a card from a private bank in Zug on his ledger. By Tuesday morning the account in Nico's name held four million dollars.`]},
+    {unlock:11, title:`Eleven twenty nine`, body:[`On Wednesday, March 31, he flew to Bern on Varga's jet and asked to see the balance three times on the way to a bunker in the Bernese Oberland. At 11:27 that night, Denver time, with a gun at his ear, he typed 07 in the code box on the sponsor bank's witness form. It means exception noted, custodian under duress. At 11:29 the bank withdrew its trust in Meridian's certificate, and every one of Varga's files was refused.`,`Then a shot went through his right hand. He gave Mireille's phone, still in his left boot, to a Swiss police officer.`]}],
    quote:{unlock:1, text:`Nobody buys me.`},
    ties:[{unlock:1,id:`harper`,text:`His best friend since they were eight.`},{unlock:1,id:`sienna`,text:`The desk next to his.`},{unlock:1,id:`leonard`,text:`His boss.`},{unlock:1,id:`conrad`,text:`Paid for his ski racing. Calls him son.`}] },
 
@@ -48,7 +49,8 @@ C.cast.push(
     {unlock:5, title:`Two cameras`, body:[`Nico's badge went missing the weekend his jacket hung over her chair. On Thursday, March 18, he checked her against two garage plate cameras she doesn't run. Her car never left her building that Sunday night. When he told her, she went quiet, then laughed. Good, she said. Somebody should.`]},
     {unlock:6, title:`One night off`, body:[`She took Sunday, March 21, off, her first Sunday in a year. Nico cooked his mother's green chile in her kitchen. She said it was too much. She owns one record, her grandmother's, a woman singing in Spanish about a river.`]},
     {unlock:7, title:`Monday night`, body:[`On Monday night she knotted Nico's tie and poured him a drink. He woke on her couch at 6:16 the next morning to a note on her counter: she was covering a day shift.`]},
-    {unlock:9, title:`A cab`, body:[`On Saturday night, March 27, she knocked on Nico's door in Valletta. The night his badge opened Meridian's cage, her car stayed home for the cameras she knew he'd check, and she took a cab. She'd learned his phone's passcode by watching him type it for eleven months. Somebody paid her way out of Pueblo at nineteen, and has paid for everything since. She brought Nico an offer.`]}],
+    {unlock:9, title:`A cab`, body:[`On Saturday night, March 27, she knocked on Nico's door in Valletta. The night his badge opened Meridian's cage, her car stayed home for the cameras she knew he'd check, and she took a cab. She'd learned his phone's passcode by watching him type it for eleven months. Somebody paid her way out of Pueblo at nineteen, and has paid for everything since. She brought Nico an offer.`]},
+    {unlock:11, title:`The mantrap`, body:[`She brought Pellridge's escrow card to Varga's bunker in Switzerland and put it in the reader. In Valletta, she told Nico, she'd had her hand on Harper's notebook in his jacket and hadn't taken it, because nobody asked her to. At 11:29 Varga told Ivo to shoot her too, because she'd brought Nico. Nico dragged her into the mantrap with his good hand, and her weight on the scale locked both doors. Her last words were to him: I told him you'd take the money.`]}],
    quote:{unlock:1, text:`You run like someone's always been chasing you.`},
    ties:[{unlock:1,id:`nico`,text:`The auditor at the next desk.`},{unlock:1,id:`marisa`,text:`Meridian's CIO, and the incident owner.`}] },
 
@@ -71,7 +73,8 @@ C.cast.push(
    sections:[
     {unlock:1, title:`The bridge`, body:[`Marisa owned the incident. She ran the recovery from the bridge on March 5 with a babysitter on hold on her other line.`,`At 6:50 she took her headset off and told the whole floor nothing was coming back.`]},
     {unlock:4, title:`January`, body:[`In January she sat beside Nico at a custodian rotation in Meridian's cage at the Aurora colo and joked about the exception codes on the form nobody ever uses. She told him Simon Kade had asked for him by name.`]},
-    {unlock:10, title:`Named`, body:[`On Monday night, March 29, on Gozo, Nico gave Elias Varga her name as one of the five custodians. On Tuesday afternoon in Denver a polite man in a good coat held a car door for her children at their school gate.`]}],
+    {unlock:10, title:`Named`, body:[`On Monday night, March 29, on Gozo, Nico gave Elias Varga her name as one of the five custodians. On Tuesday afternoon in Denver a polite man in a good coat held a car door for her children at their school gate.`]},
+    {unlock:11, title:`Silent`, body:[`She was flown to Switzerland with company. She refused to put her card in until Varga told her Nico had chosen her. At 11:27 she watched Nico type 07 in the witness form's code box. She knew what it meant. She said nothing. She didn't look at him afterward.`]}],
    quote:{unlock:1, text:`Nobody gets paid today.`},
    ties:[{unlock:1,id:`sienna`,text:`Runs the night desk for Pellridge.`}] },
 
@@ -88,7 +91,8 @@ C.cast.push(
    sections:[
     {unlock:1, title:`The garage`, body:[`Meridian called the FBI at six. Nkechi found Nico in the garage and asked for the incident record, the bridge notes and whatever was on his phone. Informally. Today.`]},
     {unlock:3, title:`One question`, body:[`At 7:31 on Friday, March 12, she called Nico with one question: had he seen Harper Delaney since the ninth? He said no. She thanked him and hung up.`]},
-    {unlock:7, title:`Why a room`, body:[`On Tuesday, March 23, she bagged Nico's phone for imaging with his consent and walked him out the back of police headquarters. In her car she read him his March 12 answer from her notebook, and asked him why a room.`]}],
+    {unlock:7, title:`Why a room`, body:[`On Tuesday, March 23, she bagged Nico's phone for imaging with his consent and walked him out the back of police headquarters. In her car she read him his March 12 answer from her notebook, and asked him why a room.`]},
+    {unlock:11, title:`The twenty third`, body:[`On March 23, before Conrad's plane left Denver with Nico on it, she rang the Annex. She had Nico's yes to Varga in writing on Easter Sunday, and his text about Harper's notebook, and sent both to Clare Ashdown with nothing added.`]}],
    quote:{unlock:1, text:`I don't get to say that sentence much.`},
    ties:[{unlock:1,id:`nico`,text:`The auditor who chased a man down the stairs.`}] },
 
@@ -103,7 +107,8 @@ C.cast.push(
     {unlock:6, title:`One drive`, body:[`On Thursday night a phone rang at the colo's front desk, and he walked out of Meridian's cage with one drive from the old test server, leaving the second half out. On Saturday night a gray Tahoe waited in the colo lot with its lights off and followed Henry's car into town.`]},
     {unlock:7, title:`Locker thirteen`, body:[`At 10:56 on Tuesday, March 23, he asked the front desk of Harper's climbing gym for locker 13 and said it was his wife's. Minutes later his Tahoe caught Nico on Brighton Boulevard.`]},
     {unlock:8, title:`Clark Street`, body:[`On Wednesday, March 24, he followed a woman from a New York bank onto a downtown 2 train, then followed Nico. In the passage by the elevators at Clark Street a man stepped out of an elevator and shot him twice. His last words were to Nico. She never even liked you.`]},
-    {unlock:10, title:`Mr. Corrigan`, body:[`Elias Varga called him Mr. Corrigan, and called his death Nico's first payment. Varga said he knows which garage the Tahoe is in.`]}],
+    {unlock:10, title:`Mr. Corrigan`, body:[`Elias Varga called him Mr. Corrigan, and called his death Nico's first payment. Varga said he knows which garage the Tahoe is in.`]},
+    {unlock:11, title:`Wade Corrigan`, body:[`His name was Wade Corrigan. On the helicopter down from the bunker Nico asked Clare Ashdown for Corrigan's first name, and she told him. He still wore his ring.`]}],
    quote:{unlock:1, text:`Ja. Erledigt.`},
    ties:[{unlock:1,id:`nico`,text:`Saw his face.`}] },
 
@@ -122,7 +127,8 @@ C.cast.push(
     {unlock:2, title:`Two in the morning`, body:[`At 2:00 on Thursday, March 11, an unknown number called Nico. A soft, unhurried voice with an accent he couldn't place said two sentences and was gone.`]},
     {unlock:8, title:`A name`, body:[`A New York bank's file on Calypso Payments, a payment company in Valletta that holds an account at the bank, names its owner: Elias Varga, of Zug.`]},
     {unlock:9, title:`The offer`, body:[`Through Sienna, he offered Nico four million dollars and the end of the case against him, if Nico signs one form as the witness to Meridian's January key rotation. He had her quote the figure from Nico's savings account letter, to the dollar. On Sunday evening his car came to the Upper Barrakka gate.`]},
-    {unlock:10, title:`Xagħra`, body:[`He keeps a farmhouse outside Xagħra on Gozo, two red dogs, and a long room of dead men's account books he restores by hand with blotting sand. His father kept two sets of books for a state shoe factory in Budapest. He set Nico three tests by dark and wrote two of his answers in his own ledger.`]}],
+    {unlock:10, title:`Xagħra`, body:[`He keeps a farmhouse outside Xagħra on Gozo, two red dogs, and a long room of dead men's account books he restores by hand with blotting sand. His father kept two sets of books for a state shoe factory in Budapest. He set Nico three tests by dark and wrote two of his answers in his own ledger.`]},
+    {unlock:11, title:`The bunker`, body:[`He ran his night from a bunker in the Bernese Oberland, with Meridian's signing key restored into the spare module from Gozo and four hundred million dollars in files held until 11:27, Denver time. He checked Nico's code against his ledger and nodded. When the bank refused every file, he told Ivo to shoot Sienna too. Swiss police arrested him at the blast door.`]}],
    quote:{unlock:2, text:`You run stairs very well, Mr. Vaughn. Stop running.`},
    ties:[{unlock:2,id:`nico`,text:`Knows his name, and his stairs.`}] },
 
@@ -132,14 +138,16 @@ C.cast.push(
     {unlock:4, title:`The insurer's man`, body:[`Henry is a Londoner, once in the Intelligence Corps, and now the investigator in Denver for Vellacott, the syndicate that insures Meridian. He's checking Simon Kade's 300 million dollar claim. He still wears a tie, and he writes everything down in a small black notebook, in pencil.`,`On Tuesday, March 16, he met Nico in his car outside Meridian and told him his report goes to London on Friday, with Nico's name in it.`]},
     {unlock:5, title:`Longitude`, body:[`On Thursday, March 18, with counsel's agreement, he put Meridian's 2019 project file for Longitude, its settlement platform, to Nico as a witness: questions, not access. He drove while Nico read, signaled every turn with a gray Tahoe behind them, and closed the cut on Nico's hand from an old army first aid kit in a hospital car park.`]},
     {unlock:6, title:`The bench`, body:[`On Saturday night, March 20, he stood beside Nico in Meridian's cage at the colo while a wipe of the old test server was held two minutes before it ran. He keeps a bench in two rooms over a bike shop on Wazee Street, where he restored sixty of Meridian's backup sets under seal.`]},
-    {unlock:10, title:`A London number`, body:[`At three on Monday afternoon, March 29, Denver time, Nico called his London number from a borrowed phone and asked him to be on the sponsor bank's bridge with its key officer at 11:30 on Wednesday night. Henry asked what code. Nico said he hadn't decided.`]}],
+    {unlock:10, title:`A London number`, body:[`At three on Monday afternoon, March 29, Denver time, Nico called his London number from a borrowed phone and asked him to be on the sponsor bank's bridge with its key officer at 11:30 on Wednesday night. Henry asked what code. Nico said he hadn't decided.`]},
+    {unlock:11, title:`Code seven`, body:[`At 11:28 on Wednesday night, on the sponsor bank's bridge call, Nico heard his voice behind the bank's key officer: Code seven. Read it now.`]}],
    quote:{unlock:4, text:`Worth a try.`},
    ties:[{unlock:4,id:`nico`,text:`The auditor whose initials are on the backups.`}] },
 
  { id:`kade`, name:`Simon Kade`, role:`Meridian's founder and chairman. 52.`, firstChapter:3, speaker:`Kade`,
    look:`Man, 52, a cyclist's build, silver at the temples, an easy warm smile, a good suit.`,
    sections:[
-    {unlock:3, title:`The chairman`, body:[`Kade founded Meridian Clearing and chairs its board. His 300 million dollar insurance claim says a sophisticated outside attack beat controls his company designed with care. On Friday, March 12, he met the people who would restart settlement on Sunday, and he held Nico's hand a second longer than anyone else's.`]}],
+    {unlock:3, title:`The chairman`, body:[`Kade founded Meridian Clearing and chairs its board. His 300 million dollar insurance claim says a sophisticated outside attack beat controls his company designed with care. On Friday, March 12, he met the people who would restart settlement on Sunday, and he held Nico's hand a second longer than anyone else's.`]},
+    {unlock:11, title:`Geneva`, body:[`At nine on Wednesday night, Denver time, five in the morning in Switzerland, he put his card in the reader in Varga's bunker and left for a 7:40 flight from Geneva. Varga told him his insurer had better pay quickly, because he owed Varga the difference. He was arrested at his gate holding his boarding pass.`]}],
    quote:{unlock:3, text:`We all want the same thing, Nico.`},
    ties:[{unlock:3,id:`nico`,text:`The auditor who ran down nine flights.`},{unlock:3,id:`gretchen`,text:`His CFO.`}] },
 
@@ -149,7 +157,8 @@ C.cast.push(
     {unlock:7, title:`Teterboro`, body:[`She was waiting by the door of the private terminal at Teterboro on Tuesday night, March 23, drinking tea from a paper cup, when Nico came off Conrad Delaney's plane.`]},
     {unlock:8, title:`The Promenade`, body:[`On Wednesday morning she found Nico on a bench on the Brooklyn Heights Promenade and set a cup of tea down beside him. She'd talked to Agent Obi. She asked him whether Harper had left him anything.`]},
     {unlock:9, title:`You're done`, body:[`On Easter Sunday, March 28, on a bench by the Triton fountain outside Valletta's City Gate, Nico told her about Varga's offer and his answer. She told him he was done, and to go home.`]},
-    {unlock:10, title:`The notebook`, body:[`Before she told him he was done, Nico held out Harper's notebook, sealed in his own handwriting, and asked her to get it to Agent Obi. She took it.`]}],
+    {unlock:10, title:`The notebook`, body:[`Before she told him he was done, Nico held out Harper's notebook, sealed in his own handwriting, and asked her to get it to Agent Obi. She took it.`]},
+    {unlock:11, title:`Deniable`, body:[`She was on the police helicopter with a paper cup of tea. She told Nico he'd never been alone, he'd been deniable, and that Agent Obi had rung the Annex on March 23. Then she showed him the cover sheet of the evidence package that brought the Swiss police: a law firm on Main Street in Aspen, dated Tuesday, March 23.`]}],
    quote:{unlock:7, text:`We've known this aircraft for years.`},
    ties:[{unlock:7,id:`nico`,text:`Met him off the plane.`}] },
 
@@ -165,7 +174,8 @@ C.cast.push(
    sections:[
     {unlock:8, title:`Clark Street`, body:[`On Wednesday, March 24, at Clark Street station in Brooklyn, he stepped out of an elevator, shot the man from Nico's stairs twice, told Nico to keep running, and rode back up. Twenty minutes later he walked past Nico on the Promenade with a coffee and nodded.`]},
     {unlock:9, title:`Old Bakery Street`, body:[`On Good Friday he sat three rows behind Nico in St John's Co-Cathedral. That evening he was waiting on Nico's step on Old Bakery Street, peeling an orange. On Saturday he followed Nico and a woman down the stairs of St Ursula Street.`]},
-    {unlock:10, title:`Ivo`, body:[`His name is Ivo, and he works for Elias Varga. He took Nico's phone at Varga's gate on Gozo and patted him down to the knees. At breakfast on Tuesday, March 30, buttering his toast, he said Miss Zammit's phone had called London the night before at eleven.`]}],
+    {unlock:10, title:`Ivo`, body:[`His name is Ivo, and he works for Elias Varga. He took Nico's phone at Varga's gate on Gozo and patted him down to the knees. At breakfast on Tuesday, March 30, buttering his toast, he said Miss Zammit's phone had called London the night before at eleven.`]},
+    {unlock:11, title:`Ivo Lasch`, body:[`His name is Ivo Lasch. In the bunker he held a gun to Nico's ear while Nico typed the code. At 11:29 he shot Nico through the right hand, and then shot Sienna on Varga's word. Swiss police arrested him in the corridor. As they walked Nico past, he said one thing: The left one, Mr. Vaughn.`]}],
    quote:{unlock:8, text:`He likes you.`},
    ties:[{unlock:8,id:`nico`,text:`Let him go.`}] },
  { id:`mireille`, name:`Mireille Zammit`, role:`Compliance analyst at Calypso Payments, Valletta. 26.`, firstChapter:9, speaker:`Mireille`,
