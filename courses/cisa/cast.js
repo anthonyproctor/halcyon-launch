@@ -1,6 +1,6 @@
 // Cast wiki for "Exception Noted" (CISA), v2 rebuild (Nico Vaughn, bible v2 2026-12-20). Each section unlocks after the reader reaches
-// the given chapter. Chapters 1 to 3 are written: every card and section is safe at its unlock chapter and true on the best path,
-// written from courses/cisa/full/ch01.js to ch03.js. Add later sections as chapters land, and never unlock a fact before its chapter.
+// the given chapter. Chapters 1 to 4 are written: every card and section is safe at its unlock chapter and true on the best path,
+// written from courses/cisa/full/ch01.js to ch04.js. Add later sections as chapters land, and never unlock a fact before its chapter.
 // No intro lines yet: a card's intro is what its "Hear" button plays, and the new cast has no voice samples recorded (the old
 // cast's samples in cast/voice are the old story). Leonard and Nkechi keep their portraits and looks; the rest have none yet.
 (function(){
@@ -13,7 +13,8 @@ C.cast.push(
    sections:[
     {unlock:1, title:`Who he is`, body:[`Nico is the IT auditor in Meridian Clearing's internal audit team, on the ninth floor of a tower on 17th Street, at a desk between Meridian's night desk and the vendor that runs Meridian's nights. He checks whether the things people say are working actually work.`,`He grew up in Aspen. His mother cleaned a house on Red Mountain for nineteen years, and he learned to run on the service road behind it. He has a savings account named HOUSE, in capitals, for the day she owns something.`]},
     {unlock:1, title:`The January test`, body:[`In January he tested Meridian's backups and put his initials on the result, on the backup tool's word that every job passed. It bothered him for a week. At three in the morning on Friday, March 5, 2027, he came in to watch a restore with his own eyes. At 4:31 the wall of screens went red.`]},
-    {unlock:2, title:`Carried`, body:[`On Thursday morning, March 11, his phone warned him that an unknown tracker had been traveling with him since Tuesday night. Its map showed everywhere he'd been, including a bar on Larimer Street. He recorded it, sent the serial number to the Denver police, and put the tracker on a bus to Boulder.`]}],
+    {unlock:2, title:`Carried`, body:[`On Thursday morning, March 11, his phone warned him that an unknown tracker had been traveling with him since Tuesday night. Its map showed everywhere he'd been, including a bar on Larimer Street. He recorded it, sent the serial number to the Denver police, and put the tracker on a bus to Boulder.`]},
+    {unlock:4, title:`Suspended`, body:[`On Tuesday, March 16, Meridian put him on administrative leave and walked him out with a box. His badge wasn't in his jacket when security asked for it.`,`He has two voices. His own, and the bored rich kid drawl he learned at nine from the boys his mother cleaned up after. He uses the second one when he needs a door opened.`]}],
    quote:{unlock:1, text:`Nobody buys me.`},
    ties:[{unlock:1,id:`harper`,text:`His best friend since they were eight.`},{unlock:1,id:`sienna`,text:`The desk next to his.`},{unlock:1,id:`leonard`,text:`His boss.`},{unlock:1,id:`conrad`,text:`Paid for his ski racing. Calls him son.`}] },
 
@@ -53,7 +54,8 @@ C.cast.push(
  { id:`marisa`, name:`Marisa Torres`, role:`Meridian's chief information officer.`, firstChapter:1, speaker:`Marisa`,
    look:`Woman, 41, reading glasses pushed up into her hair, a headset on, a phone on hold in her other hand.`,
    sections:[
-    {unlock:1, title:`The bridge`, body:[`Marisa owned the incident. She ran the recovery from the bridge on March 5 with a babysitter on hold on her other line.`,`At 6:50 she took her headset off and told the whole floor nothing was coming back.`]}],
+    {unlock:1, title:`The bridge`, body:[`Marisa owned the incident. She ran the recovery from the bridge on March 5 with a babysitter on hold on her other line.`,`At 6:50 she took her headset off and told the whole floor nothing was coming back.`]},
+    {unlock:4, title:`January`, body:[`In January she sat beside Nico at a custodian rotation in Meridian's cage at the Aurora colo and joked about the exception codes on the form nobody ever uses. She told him Simon Kade had asked for him by name.`]}],
    quote:{unlock:1, text:`Nobody gets paid today.`},
    ties:[{unlock:1,id:`sienna`,text:`Runs the night desk for Pellridge.`}] },
 
@@ -77,7 +79,8 @@ C.cast.push(
    sections:[
     {unlock:1, title:`The stairs`, body:[`At 4:36 a man in a Pellridge vendor fleece stood up from the last console on Pellridge's row, still signed in, and walked out. Nico ran after him down nine flights. In the garage he spoke German into his phone, looked at Nico over the roof of a gray Tahoe, and drove at him.`,`Nico got three characters of the plate. Nobody at Meridian knows who he is.`]},
     {unlock:2, title:`Pennsylvania Street`, body:[`On Wednesday evening the gray Tahoe drove past the window of a bar on Larimer Street. That night it sat across from Nico's building with its engine running. Somebody had left a flattened piece of nicotine gum on Nico's roof, right above his kitchen window.`]},
-    {unlock:3, title:`The stairwell`, body:[`On Friday night somebody took the bulbs out of every landing in Nico's building and waited on the third floor. He smelled of nicotine gum. He put Nico's hand through the stair window and took his Meridian laptop. Two words, in English: Stay down.`]}],
+    {unlock:3, title:`The stairwell`, body:[`On Friday night somebody took the bulbs out of every landing in Nico's building and waited on the third floor. He smelled of nicotine gum. He put Nico's hand through the stair window and took his Meridian laptop. Two words, in English: Stay down.`]},
+    {unlock:4, title:`Granite`, body:[`On Wednesday night, March 17, he found Nico in a records vault in Englewood, shut him in a cage in the dark, and caught his ankle. He never said a word.`]}],
    quote:{unlock:1, text:`Ja. Erledigt.`},
    ties:[{unlock:1,id:`nico`,text:`Saw his face.`}] },
 
@@ -93,6 +96,13 @@ C.cast.push(
     {unlock:2, title:`Two in the morning`, body:[`At 2:00 on Thursday, March 11, an unknown number called Nico. A soft, unhurried voice with an accent he couldn't place said two sentences and was gone.`]}],
    quote:{unlock:2, text:`You run stairs very well, Mr. Vaughn. Stop running.`},
    ties:[{unlock:2,id:`nico`,text:`Knows his name, and his stairs.`}] },
+
+ { id:`henry`, name:`Henry Ashby`, role:`Breach claims investigator for Vellacott, a syndicate at Lloyd's, in Denver. 42.`, firstChapter:4, speaker:`Henry`,
+   look:`White British man, 42, short dark hair going gray at the temples, clean shaven, tired gray eyes, navy suit with a loosened tie, raincoat over one arm, the posture of someone who used to be in the army.`,
+   sections:[
+    {unlock:4, title:`The insurer's man`, body:[`Henry is a Londoner, once in the Intelligence Corps, and now the investigator in Denver for Vellacott, the syndicate that insures Meridian. He's checking Simon Kade's 300 million dollar claim. He still wears a tie, and he writes everything down in a small black notebook, in pencil.`,`On Tuesday, March 16, he met Nico in his car outside Meridian and told him his report goes to London on Friday, with Nico's name in it.`]}],
+   quote:{unlock:4, text:`Worth a try.`},
+   ties:[{unlock:4,id:`nico`,text:`The auditor whose initials are on the backups.`}] },
 
  { id:`kade`, name:`Simon Kade`, role:`Meridian's founder and chairman. 52.`, firstChapter:3, speaker:`Kade`,
    look:`Man, 52, a cyclist's build, silver at the temples, an easy warm smile, a good suit.`,
