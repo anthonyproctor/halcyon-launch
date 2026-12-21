@@ -25,10 +25,10 @@ window.HALCYON_REVIEW.pilot={
       {name:"Student pilot certificate", where:"Apply in IACRA", d:"At least 16 for airplanes, and able to read, speak, write and understand English. You can take lessons without it, but you can't solo.", ch:1, sec:0},
       {name:"Private pilot eligibility", where:"61.103", d:"At least 17, English, a passed knowledge test and checkride, and the 61.109 experience.", ch:1, sec:0},
       {name:"The 61.109 hours", where:"61.109(a)", d:"40 total. 20 with an instructor: 3 cross country, 3 night (one cross country over 100 NM total and 10 full stop landings), 3 on instruments, 3 of checkride prep in the 2 calendar months before. 10 solo: 5 cross country with one 150 NM trip, full stops at three points and one leg over 50 NM, plus 3 full stop landings at a towered field.", ch:1, sec:0},
-      {name:"Sitting the knowledge test", where:"61.35", d:"An instructor's endorsement and ID with a photo, signature, date of birth and residential address. Not a medical and not a solo endorsement.", ch:11, sec:1},
-      {name:"How long a pass lasts", where:"61.39", d:"24 calendar months before the month you finish the checkride. The instructor's prep endorsement has to be within 2 calendar months.", ch:11, sec:2},
-      {name:"Temporary certificate", where:"61.17", d:"Good for up to 120 days, until the permanent one arrives.", ch:12, sec:6},
-      {name:"Credit after a discontinued checkride", where:"61.43(f)", d:"Areas you passed count if you finish the rest within 60 days.", ch:12, sec:4}
+      {name:"Sitting the knowledge test", where:"61.35", d:"An instructor's endorsement and ID with a photo, signature, date of birth and residential address. Not a medical and not a solo endorsement.", ch:10, sec:9},
+      {name:"How long a pass lasts", where:"61.39", d:"24 calendar months before the month you finish the checkride. The instructor's prep endorsement has to be within 2 calendar months.", ch:11, sec:0},
+      {name:"Temporary certificate", where:"61.17", d:"Good for up to 120 days, until the permanent one arrives.", ch:11, sec:10},
+      {name:"Credit after a discontinued checkride", where:"61.43(f)", d:"Areas you passed count if you finish the rest within 60 days.", ch:11, sec:8}
     ]},
     {group:"Students and solo", items:[
       {name:"Before the first solo", where:"61.87", d:"A pre-solo knowledge test from your instructor, who reviews every wrong answer. The solo endorsement names the make and model and lasts 90 days.", ch:6, sec:9},
@@ -37,17 +37,17 @@ window.HALCYON_REVIEW.pilot={
       {name:"Solo in Class B", where:"61.95", d:"Training on that airspace, in it, and an endorsement within the last 90 days.", ch:4, sec:4}
     ]},
     {group:"Privileges and staying current", items:[
-      {name:"No flying for hire", where:"61.113(a) and (c)", d:"You may share fuel, oil, airport fees and rental, and you pay at least your pro rata share. You need your own reason to go, and you can't advertise seats.", ch:11, sec:3},
-      {name:"Flight review", where:"61.56", d:"1 hour of ground and 1 hour of flight within 24 calendar months. A checkride or a WINGS phase counts.", ch:11, sec:4},
-      {name:"Passenger currency", where:"61.57(a)", d:"3 takeoffs and 3 landings in the last 90 days, same category and class. Tailwheel landings are full stops.", ch:11, sec:4},
+      {name:"No flying for hire", where:"61.113(a) and (c)", d:"You may share fuel, oil, airport fees and rental, and you pay at least your pro rata share. You need your own reason to go, and you can't advertise seats.", ch:2, sec:8},
+      {name:"Flight review", where:"61.56", d:"1 hour of ground and 1 hour of flight within 24 calendar months. A checkride or a WINGS phase counts.", ch:11, sec:11},
+      {name:"Passenger currency", where:"61.57(a)", d:"3 takeoffs and 3 landings in the last 90 days, same category and class. Tailwheel landings are full stops.", ch:11, sec:11},
       {name:"Night passengers", where:"61.57(b)", d:"3 takeoffs and 3 full stop landings between 1 hour after sunset and 1 hour before sunrise, in the last 90 days.", ch:9, sec:0},
-      {name:"Extra endorsements", where:"61.31", d:"Complex (retractable gear, flaps, controllable prop), high performance (over 200 hp), tailwheel and high altitude. One time each, from an instructor.", ch:11, sec:6},
-      {name:"Address and DUI reports", where:"61.60 and 61.15(e)", d:"Tell the FAA of a move in writing within 30 days. Report a motor vehicle action within 60 days.", ch:11, sec:6}
+      {name:"Extra endorsements", where:"61.31", d:"Complex (retractable gear, flaps, controllable prop), high performance (over 200 hp), tailwheel and high altitude. One time each, from an instructor.", ch:11, sec:11},
+      {name:"Address and DUI reports", where:"61.60 and 61.15(e)", d:"Tell the FAA of a move in writing within 30 days. Report a motor vehicle action within 60 days.", ch:9, sec:8}
     ]},
     {group:"Medical", items:[
-      {name:"Third class medical", where:"61.23", d:"For private privileges: through the end of the 60th month after the exam month if you were under 40 at the exam, the 24th month if you were 40 or older.", ch:11, sec:5},
-      {name:"BasicMed", where:"61.23(c)(3) and 61.113(i), as amended November 2024", d:"An FAA medical held after July 14, 2006, a physician exam with the FAA checklist every 48 calendar months, and the online course every 24. No more than 6 passengers, in an aircraft for no more than 7 occupants and 12,500 lb, at or below 18,000 MSL, 250 KIAS or less, in the U.S., not for hire.", ch:11, sec:5},
-      {name:"What you carry as PIC", where:"61.3", d:"Pilot certificate, photo ID and medical. Under BasicMed a U.S. driver's license takes the medical's place.", ch:11, sec:5},
+      {name:"Third class medical", where:"61.23", d:"For private privileges: through the end of the 60th month after the exam month if you were under 40 at the exam, the 24th month if you were 40 or older.", ch:9, sec:8},
+      {name:"BasicMed", where:"61.23(c)(3) and 61.113(i), as amended November 2024", d:"An FAA medical held after July 14, 2006, a physician exam with the FAA checklist every 48 calendar months, and the online course every 24. No more than 6 passengers, in an aircraft for no more than 7 occupants and 12,500 lb, at or below 18,000 MSL, 250 KIAS or less, in the U.S., not for hire.", ch:11, sec:11},
+      {name:"What you carry as PIC", where:"61.3", d:"Pilot certificate, photo ID and medical. Under BasicMed a U.S. driver's license takes the medical's place.", ch:9, sec:8},
       {name:"Grounding yourself", where:"61.53", d:"No PIC while you know of a condition or medication that would fail your medical.", ch:5, sec:1}
     ]},
     {group:"Alcohol, oxygen and fuel", items:[
@@ -57,20 +57,20 @@ window.HALCYON_REVIEW.pilot={
       {name:"After scuba", where:"AIM", d:"12 hours without decompression stops, 24 with them, before flying up to 8,000 feet. 24 hours before going higher.", ch:8, sec:8}
     ]},
     {group:"The airplane's paperwork", items:[
-      {name:"Documents aboard", where:"AROW, 91.203", d:"Airworthiness certificate (displayed), registration, operating limitations, weight and balance. The maintenance records stay on the ground.", ch:11, sec:7},
-      {name:"Registration", where:"47.40 and 47.41", d:"Good for 7 years. It ends early on sale or destruction, or 30 days after the holder dies.", ch:11, sec:7},
+      {name:"Documents aboard", where:"AROW, 91.203", d:"Airworthiness certificate (displayed), registration, operating limitations, weight and balance. The maintenance records stay on the ground.", ch:2, sec:5},
+      {name:"Registration", where:"47.40 and 47.41", d:"Good for 7 years. It ends early on sale or destruction, or 30 days after the holder dies.", ch:11, sec:3},
       {name:"Inspections", where:"91.409, 91.207, 91.413", d:"Annual every 12 calendar months. 100 hour only when flown for hire, with 10 hours of grace to reach a shop. ELT every 12 calendar months, battery at 1 hour of use or half its life. Transponder every 24 calendar months.", ch:2, sec:5},
-      {name:"Airworthiness directives", where:"Part 39", d:"Mandatory. The owner or operator is primarily responsible, and the PIC still decides before each flight.", ch:11, sec:8},
+      {name:"Airworthiness directives", where:"Part 39", d:"Mandatory. The owner or operator is primarily responsible, and the PIC still decides before each flight.", ch:11, sec:3},
       {name:"Flying with something broken", where:"91.213(d)", d:"With no MEL: not required, removed or deactivated, placarded INOPERATIVE, and judged not a hazard.", ch:2, sec:6},
       {name:"Preventive maintenance", where:"Part 43 Appendix A, 43.3(g), 43.7(f), 43.9", d:"A certificated pilot may do the listed small jobs on an airplane they own or operate, outside Parts 121, 129 and 135, and log the work. Approving it for return to service takes at least a private certificate.", ch:10, sec:7}
     ]},
     {group:"Rules of the air", items:[
       {name:"PIC authority", where:"91.3", d:"Final authority. You may deviate to meet an emergency, and write a report if the FAA asks.", ch:1, sec:4},
       {name:"Preflight action", where:"91.103", d:"Runway lengths and takeoff and landing data for every flight. Weather, fuel, alternatives and known delays for one away from the airport.", ch:1, sec:4},
-      {name:"Minimum safe altitudes", where:"91.119", d:"Over a congested area, 1,000 feet above the highest obstacle within 2,000 feet. Elsewhere 500 feet AGL, and 500 feet from people, vessels, vehicles and structures over open water or sparse areas.", ch:11, sec:6},
+      {name:"Minimum safe altitudes", where:"91.119", d:"Over a congested area, 1,000 feet above the highest obstacle within 2,000 feet. Elsewhere 500 feet AGL, and 500 feet from people, vessels, vehicles and structures over open water or sparse areas.", ch:7, sec:2},
       {name:"Cruising altitudes", where:"91.159", d:"Only above 3,000 AGL. Magnetic course 0 to 179: odd thousands plus 500. 180 to 359: even thousands plus 500.", ch:7, sec:2},
-      {name:"Belts", where:"91.107", d:"The PIC briefs everyone and has them belted for taxi, takeoff and landing.", ch:12, sec:7},
-      {name:"Accidents and incidents", where:"49 CFR 830", d:"Notify the NTSB right away of an accident or a listed incident like an in-flight fire or a flight control failure. The written report is due within 10 days of an accident, or 7 if an overdue aircraft is still missing. After an incident, file one only if the NTSB asks.", ch:11, sec:9},
+      {name:"Belts", where:"91.107", d:"The PIC briefs everyone and has them belted for taxi, takeoff and landing.", ch:11, sec:11},
+      {name:"Accidents and incidents", where:"49 CFR 830", d:"Notify the NTSB right away of an accident or a listed incident like an in-flight fire or a flight control failure. The written report is due within 10 days of an accident, or 7 if an overdue aircraft is still missing. After an incident, file one only if the NTSB asks.", ch:9, sec:9},
       {name:"NASA report", where:"ASRS", d:"Filed within 10 days, it can waive the penalty for an honest mistake.", ch:4, sec:7}
     ]}
   ],
@@ -110,10 +110,10 @@ window.HALCYON_REVIEW.pilot={
       {name:"The pattern", d:"1,000 AGL for propeller airplanes unless published. Join at 45 degrees to midfield downwind. Left turns unless marked or assigned.", ch:6, sec:0},
       {name:"Segmented circle", d:"The wind cone's big end points into the wind. Land into it, then read the pattern indicator for that runway.", ch:6, sec:1},
       {name:"Right of way", where:"91.113", d:"Distress first. Then balloon, glider, towing or refueling, airship, everyone else. Converging: the one on the right. Head on: both turn right. Overtaking: the one being passed has the right of way, and the one passing goes right. Landing: the lower one, without cutting in.", ch:6, sec:2},
-      {name:"Wake turbulence", d:"Worst behind heavy, clean, slow airplanes, and in a light quartering tailwind. Land past their touchdown, lift off before their rotation.", mock:true}, // ch11 writer: teach it and point at the ch11 section
-      {name:"Markings and signs", d:"Hold on the solid side of the hold line. Red with white letters is mandatory. A black sign with yellow letters tells you where you are, a yellow sign with black letters tells you where to go.", mock:true}, // ch11 writer: teach it and point at the ch11 section
+      {name:"Wake turbulence", d:"Worst behind heavy, clean, slow airplanes, and in a light quartering tailwind. Land past their touchdown, lift off before their rotation.", ch:11, sec:4},
+      {name:"Markings and signs", d:"Hold on the solid side of the hold line. Red with white letters is mandatory. A black sign with yellow letters tells you where you are, a yellow sign with black letters tells you where to go.", ch:11, sec:5},
       {name:"Airport lights", d:"PAPI: two white and two red is on path. White and green beacon: civil land airport. Taxiways blue. Pilot controlled lights: 7, 5 or 3 clicks in 5 seconds, 15 minutes.", ch:9, sec:2},
-      {name:"LAHSO and red lights", d:"You can decline LAHSO, and students shouldn't take it. Red runway status lights mean stop and call ATC, even with a clearance.", ch:6, sec:10},
+      {name:"LAHSO and red lights", d:"You can decline LAHSO, and students shouldn't take it. Red runway status lights mean stop and call ATC, even with a clearance.", ch:11, sec:6},
       {name:"Taxiing in wind", d:"Quartering headwind: yoke into the wind, elevator neutral. Quartering tailwind: yoke away from the wind and held forward.", ch:5, sec:10}
     ]}
   ],
@@ -186,8 +186,8 @@ window.HALCYON_REVIEW.pilot={
       {name:"60 to 1 rule", f:"Degrees off = miles off x 60 / miles flown", means:"About 1 mile off for each degree, every 60 miles.", ex:"4 NM off after 40 NM: 4 x 60 / 40 = 6° off course.", ch:8, sec:10},
       {name:"VOR time to station", f:"Minutes = seconds for the bearing change / degrees of change", means:"Put the station off your wingtip and time it.", ex:"10° in 90 seconds = 9 minutes to the station.", ch:9, sec:5},
       {name:"Glide distance", f:"About 1.5 NM per 1,000 feet AGL in the 172N, in still air", means:"Best glide, flaps up. Wind changes the answer.", ex:"6,000 AGL: about 9 NM.", ch:7, sec:9},
-      {name:"Pro rata share", f:"Least the pilot pays = (fuel + oil + airport fees + rental) / everyone aboard", means:"Count the pilot. Nothing else is shareable.", ex:"$360 rental + $40 landing fee, pilot and 3 friends: 400 / 4 = $100.", ch:11, sec:3},
-      {name:"Calendar months", f:"Count to the last day of the month", means:"Medicals, flight reviews, annuals and the knowledge test window all run to month end.", ex:"Flight review on September 3, 2026: good through September 30, 2028.", ch:11, sec:4}
+      {name:"Pro rata share", f:"Least the pilot pays = (fuel + oil + airport fees + rental) / everyone aboard", means:"Count the pilot. Nothing else is shareable.", ex:"$360 rental + $40 landing fee, pilot and 3 friends: 400 / 4 = $100.", ch:2, sec:8},
+      {name:"Calendar months", f:"Count to the last day of the month", means:"Medicals, flight reviews, annuals and the knowledge test window all run to month end.", ex:"Flight review on September 3, 2026: good through September 30, 2028.", ch:11, sec:11}
     ]}
   ],
   aero:[
@@ -223,7 +223,7 @@ window.HALCYON_REVIEW.pilot={
     {r:"Read the figure's conditions line first.", why:"Then apply the chart's own wind and weight notes. Headwind credit is small and the tailwind penalty is big.", ch:2, sec:3},
     {r:"Convert true and magnetic before you subtract.", why:"METAR, TAF, FB winds and sectional courses are true. Runways, ATIS, tower winds and cruising altitudes go by magnetic.", ch:4, sec:1},
     {r:"Count calendar months to the end of the month.", why:"An annual done any day in August is good through August 31 the next year.", ch:2, sec:5},
-    {r:"The PIC decides.", why:"Final authority for the flight and the one who says the airplane is in condition for safe flight.", ch:11, sec:7},
+    {r:"The PIC decides.", why:"Final authority for the flight and the one who says the airplane is in condition for safe flight.", ch:1, sec:4},
     {r:"Students never carry passengers.", why:"Not by day, not at night, not if a friend asks nicely.", ch:6, sec:10},
     {r:"Stall recovery starts with angle of attack.", why:"Lower the nose first, then wings level and power.", ch:5, sec:7},
     {r:"Disoriented? Believe the instruments.", why:"Your inner ear lies in turns, accelerations and the dark.", ch:8, sec:7},
@@ -236,7 +236,7 @@ window.HALCYON_REVIEW.pilot={
     {r:"Name the hazardous attitude, then its antidote.", why:"Anti-authority, impulsivity, invulnerability, macho, resignation. The test gives you a thought and wants the match.", ch:5, sec:4},
     {r:"External pressure feeds get-there-itis.", why:"It's the E in PAVE, and managing it is the biggest key to risk management.", ch:5, sec:5},
     {r:"Personal minimums only get tighter.", why:"Set them ahead of time, and never loosen them to finish one flight.", ch:5, sec:6},
-    {r:"Mark it and move on.", why:"Two minutes a question, most need far less. A blank is wrong, so answer everything.", ch:11, sec:11}
+    {r:"Mark it and move on.", why:"Two minutes a question, most need far less. A blank is wrong, so answer everything.", ch:10, sec:11}
   ],
   contrasts:[
     {topic:"Pressure vs. density altitude", l:["Pressure altitude","Density altitude"], a:"Height above the 29.92 datum. Read it with 29.92 set.", b:"Pressure altitude corrected for temperature. What the airplane feels.", ch:2, sec:1},
@@ -247,7 +247,7 @@ window.HALCYON_REVIEW.pilot={
     {topic:"Clear vs. rime ice", l:["Clear","Rime"], a:"Glossy and heavy, from large supercooled drops. Worse.", b:"Rough and milky, from small drops.", ch:3, sec:5},
     {topic:"Annual vs. 100 hour", l:["Annual","100 hour"], a:"Every airplane, every 12 calendar months.", b:"Only when flown for hire. 10 hours of grace to reach a shop, and the overfly counts against the next one.", ch:2, sec:5},
     {topic:"Standard vs. special airworthiness certificate", l:["Standard","Special"], a:"Normal, utility, acrobatic, commuter and transport.", b:"Experimental, restricted, limited, light sport, primary, provisional and special flight permits, with limitations.", ch:2, sec:5},
-    {topic:"Flight review vs. passenger currency", l:["61.56","61.57"], a:"Can you fly as PIC at all? Every 24 calendar months.", b:"Can you carry passengers? 3 takeoffs and landings in 90 days.", ch:11, sec:4},
+    {topic:"Flight review vs. passenger currency", l:["61.56","61.57"], a:"Can you fly as PIC at all? Every 24 calendar months.", b:"Can you carry passengers? 3 takeoffs and landings in 90 days.", ch:11, sec:11},
     {topic:"Night for logging vs. night for passengers", l:["Logging night","Night passengers"], a:"End of evening civil twilight to the start of morning civil twilight.", b:"1 hour after sunset to 1 hour before sunrise. Position lights are a third clock: sunset to sunrise.", ch:9, sec:0},
     {topic:"Flashing green", l:["On the ground","In the air"], a:"Cleared to taxi.", b:"Return for landing.", ch:4, sec:10},
     {topic:"Best glide vs. minimum sink", l:["Best glide","Minimum sink"], a:"Farthest distance per foot of altitude. 65 KIAS in the 172N.", b:"Slower. Longest time aloft, less distance.", ch:7, sec:9},
@@ -255,7 +255,7 @@ window.HALCYON_REVIEW.pilot={
     {topic:"Hypemic vs. histotoxic hypoxia", l:["Hypemic","Histotoxic"], a:"Blood can't carry oxygen. Carbon monoxide.", b:"Cells can't use it. Alcohol, drugs, poisons.", ch:3, sec:1},
     {topic:"Hyperventilation vs. hypoxia", l:["Hyperventilation","Hypoxia"], a:"Too much breathing. Slow down, talk out loud.", b:"Too little oxygen. Get to oxygen or lower.", ch:5, sec:1},
     {topic:"Narrow vs. wide runway", l:["Narrower than usual","Wider than usual"], a:"Looks high, so you fly low.", b:"Looks low, so you fly high.", ch:9, sec:3},
-    {topic:"Disapproval vs. discontinuance", l:["Notice of Disapproval","Letter of Discontinuance"], a:"A task below standard. The retest needs more training and an endorsement.", b:"Stopped for weather, airworthiness, illness or safety. No new endorsement.", ch:12, sec:4},
-    {topic:"Accident vs. incident", l:["Accident","Incident"], a:"Death, serious injury or substantial damage.", b:"Something short of that which affects safety. Only the listed ones need an immediate call.", ch:11, sec:9}
+    {topic:"Disapproval vs. discontinuance", l:["Notice of Disapproval","Letter of Discontinuance"], a:"A task below standard. The retest needs more training and an endorsement.", b:"Stopped for weather, airworthiness, illness or safety. No new endorsement.", ch:11, sec:8},
+    {topic:"Accident vs. incident", l:["Accident","Incident"], a:"Death, serious injury or substantial damage.", b:"Something short of that which affects safety. Only the listed ones need an immediate call.", ch:9, sec:9}
   ]
 };

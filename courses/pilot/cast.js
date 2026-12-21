@@ -1,6 +1,6 @@
 // Cast wiki for "Payload" (Private Pilot), rebuilt 2026-12-20 (Callum Brody). Each section unlocks after the reader reaches the
-// given chapter. Chapters 1 to 10 are written: every card and section is safe for the chapter it unlocks at and true on every decision
-// path, written from courses/pilot/full/ch01.js to ch10.js. Add later sections as chapters land, and never unlock a fact before its chapter.
+// given chapter. Chapters 1 to 11 are written: every card and section is safe for the chapter it unlocks at and true on every decision
+// path, written from courses/pilot/full/ch01.js to ch11.js. Add later sections as chapters land, and never unlock a fact before its chapter.
 // No intro lines yet: a card's intro is what its "Hear" button plays, and the old samples in cast/voice are the old story
 // (Danny's Logbook), so nobody gets one until the new cast is recorded. Abby, Marisol and Biscuit keep their portraits.
 (function(){
@@ -21,7 +21,8 @@ C.cast.push(
     ,{unlock:7, title:`The Pass`, body:[`On April 9 he read a line on Abby's iPad: an email scheduled for May 1 to a federal agent, about Summit Air's lake nights. Sure it named him, he found the white turboprop's strip on the White River Plateau and talked Abby into a mountain checkout in the club's 182.`,`He wrote Leadville on the sign out, filed no flight plan, and switched the transponder to standby once Eagle's tower let them go. Over the strip, when Abby said my airplane, he didn't let go. The 182 went into a canyon below the rim.`]}
     ,{unlock:8, title:`Walkout`, body:[`The 182 came down on a snow slope in a canyon below the plateau's rim. His right knee, the Haines knee, locked bent against the panel. The ELT's antenna had torn off the tail, the search went to the Sawatch, and a storm grounded it by three.`,`Three days later a rancher feeding cattle by the South Fork of the White River watched him walk out of the trees. He couldn't feel three toes on his left foot. He was carrying Abby's iPad.`]}
     ,{unlock:9, title:`Owned`, body:[`A bone scan in Aurora drew a line across three toes on his left foot. Surgery is June 9.`,`On May 1 his best friend was shot at a trailhead above Minturn, sitting beside him on a tailgate. The fight after it cracked two of Callum's ribs. When a deputy asked if he'd seen who did it, Callum said he didn't see him.`]}
-    ,{unlock:10, title:`Ghost Route`, body:[`On May 15 he flew his long solo cross country alone in Sasha's Cessna: Green River, Price, Canyonlands, and one dirt strip in the San Rafael desert that wasn't on the plan. A dry microburst nearly put him into the rocks. At the strip a man with a rifle recognized him from his film.`,`Three days later he passed the knowledge test with a 95.`]}],
+    ,{unlock:10, title:`Ghost Route`, body:[`On May 15 he flew his long solo cross country alone in Sasha's Cessna: Green River, Price, Canyonlands, and one dirt strip in the San Rafael desert that wasn't on the plan. A dry microburst nearly put him into the rocks. At the strip a man with a rifle recognized him from his film.`,`Three days later he passed the knowledge test with a 95.`]}
+    ,{unlock:11, title:`Checkride`, body:[`On Saturday, June 5, he passed his private pilot checkride at Eagle on three black toes and two cracked ribs, with his sister filming from the roof of the FBO.`,`Before the flight he signed his application as true. It had nine night entries in it signed by Gage Voss. At noon he walked into a back room in the county building with Abby's iPad and both logbooks.`]}],
    quote:{unlock:1, text:`Not today.`},
    ties:[{unlock:1,id:`jules`,text:`His little sister. She films everything.`},{unlock:1,id:`tavo`,text:`His best friend. Had him at seven.`},{unlock:1,id:`abby`,text:`His instructor, for the first hour, anyway.`},{unlock:1,id:`biscuit`,text:`The first line in his logbook.`},{unlock:2,id:`voss`,text:`Pays him in cash.`},{unlock:2,id:`nestor`,text:`Held his leg for two hours.`}] },
 
@@ -38,7 +39,8 @@ C.cast.push(
     ,{unlock:7, title:`Renewed`, body:[`Cirque renewed on April 1. In her brother's truck in a grocery store lot in Avon, with a bag of limes at her feet, she cried for the first time he'd ever seen. April was paid. She told him they were okay.`]}
     ,{unlock:8, title:`The hallway chair`, body:[`She drove to the hospital in Meeker and fell asleep in a plastic chair outside her brother's room, in his old parka with the sleeves rolled four times, her phone still lit in her lap.`]}
     ,{unlock:9, title:`Olives`, body:[`She dressed her brother's frostbitten toes on his living room floor and told him they looked like olives somebody forgot. He started to tell her something about Haines. She started to tell him something about October. Neither of them finished.`]}
-    ,{unlock:10, title:`Some`, body:[`When her brother asked on her front step how much was left on the helicopter bill, she said some. Then she asked him to sleep on her couch, and wouldn't say why.`]}],
+    ,{unlock:10, title:`Some`, body:[`When her brother asked on her front step how much was left on the helicopter bill, she said some. Then she asked him to sleep on her couch, and wouldn't say why.`]}
+    ,{unlock:11, title:`One phone call`, body:[`When her brother said he needed a federal lawyer that day, Jules didn't ask why. She scrolled to a name she already had and made one call.`,`On the morning of his checkride she walked at his turning propeller to get the shot, and then filmed the rest from the roof.`]}],
    quote:{unlock:1, text:`Cal. It's gold. I will kill you and edit it to look like an accident.`},
    ties:[{unlock:1,id:`callum`,text:`Her big brother.`},{unlock:1,id:`dex`,text:`Her camera assistant. Carries the tripods.`}] },
 
@@ -88,7 +90,8 @@ C.cast.push(
     {unlock:1, title:`The club's mechanic`, body:[`Marisol keeps the club's airplanes flying, eats almonds out of her hand behind the counter, and knows every quirk Biscuit has. Before she let Callum near the deice fluid, she walked him to the door and showed him the latch up top.`]},
     {unlock:2, title:`The throttle plate`, body:[`While Biscuit's frost melted in the sun, Marisol taught carb ice with a brass throttle plate out of a coffee can. If an engine runs rough, she pulls the plugs, even when she already knows why.`]}
     ,{unlock:4, title:`The phone call`, body:[`When the FAA's district office called the club about an airplane with no lights, Marisol told them every club airplane was in its hangar that night. They were.`]}
-    ,{unlock:5, title:`The switch`, body:[`At the gray 172's annual she found a toggle switch under the panel that killed its lights and transponder at once. She took it out, put it in a sandwich bag, and wrote it in the logbook with her certificate number.`,`Everything she touches, she writes down.`]}],
+    ,{unlock:5, title:`The switch`, body:[`At the gray 172's annual she found a toggle switch under the panel that killed its lights and transponder at once. She took it out, put it in a sandwich bag, and wrote it in the logbook with her certificate number.`,`Everything she touches, she writes down.`]}
+    ,{unlock:11, title:`The sign out`, body:[`On the morning of Callum's checkride, with two board members looking into their coffee, she wrote his line on the sign out sheet herself and initialed it.`]}],
    quote:{unlock:1, text:`If it ever won't click into BOTH, you don't go.`},
    ties:[{unlock:1,id:`biscuit`,text:`Knows every squawk on her.`},{unlock:1,id:`abby`,text:`The club's instructor.`}] },
 
@@ -103,7 +106,8 @@ C.cast.push(
     ,{unlock:7, title:`A date`, body:[`He texted Callum a date for the next run: Saturday, May 15.`]}
     ,{unlock:8, title:`Roses`, body:[`Near midnight on April 17 he walked into the hospital in Meeker with white roses, stood over Jules asleep in her chair, and told her brother she was very loyal.`]}
     ,{unlock:9, title:`Mr. Vela`, body:[`He tested Callum on a heading with a pencil line on a sectional. Then he accepted his best friend's offer to drive, and knew the man's name before anyone said it.`]}
-    ,{unlock:10, title:`The cream one`, body:[`He texted Callum to leave from where he was, and to bring the cream one home lit. Callum had never told him where he was, or whose airplane he was flying.`]}],
+    ,{unlock:10, title:`The cream one`, body:[`He texted Callum to leave from where he was, and to bring the cream one home lit. Callum had never told him where he was, or whose airplane he was flying.`]}
+    ,{unlock:11, title:`A meeting`, body:[`He owes the man from Hermosillo for April, in person, at a ranch meadow on the north side of the plateau. Every way he could get there is watched. Callum sold him one that isn't.`]}],
    quote:{unlock:1, text:`Marisol. Tell the board the check cleared.`},
    ties:[{unlock:1,id:`abby`,text:`Asked if she's still leaving.`},{unlock:1,id:`marisol`,text:`The club's mechanic.`},{unlock:2,id:`callum`,text:`Thanked him by name.`},{unlock:2,id:`rourke`,text:`Works for him.`}] },
 
@@ -118,7 +122,8 @@ C.cast.push(
     ,{unlock:7, title:`The brush`, body:[`On the morning of April 14 he was washing the AStar in front of Summit's hangar. He stopped and watched Callum and Abby walk out to the club's 182.`]}
     ,{unlock:8, title:`The open door`, body:[`The morning after the crash, a white helicopter with a blue stripe down its tail boom came over the rim and worked the canyon slowly, back and forth. A big man sat in its open door with binoculars.`]}
     ,{unlock:9, title:`Grouse Creek`, body:[`He drove his white pickup to a trailhead above Minturn with a rifle. He said two words to Callum, and then he drove away.`]}
-    ,{unlock:10, title:`Canyonlands`, body:[`He met Callum's airplane at the tie downs in Moab, lifted a duffel out of the back seat with one hand, and left an envelope on the right seat. He didn't say anything at all.`]}],
+    ,{unlock:10, title:`Canyonlands`, body:[`He met Callum's airplane at the tie downs in Moab, lifted a duffel out of the back seat with one hand, and left an envelope on the right seat. He didn't say anything at all.`]}
+    ,{unlock:11, title:`Company`, body:[`The night before the checkride he climbed into the passenger seat of Callum's truck at the Eagle airport and slept there, with his boots on the floor mat.`]}],
    quote:{unlock:2, text:`Medic. Now.`},
    ties:[{unlock:2,id:`voss`,text:`His boss.`},{unlock:2,id:`callum`,text:`Knocked on his window.`}] },
 
@@ -136,7 +141,8 @@ C.cast.push(
     {unlock:4, title:`The photograph`, body:[`Sasha flies a Caravan at night out of Grand Junction five nights a week, and she has receivers on three ridges and a lens as long as a forearm. She put a photograph of Callum on the ice on the counter at Eagle, and then she kept it.`,`She roomed with Abby Strand when they were training to be instructors in Grand Junction.`]}
     ,{unlock:5, title:`The backup`, body:[`Abby picked her to take over Callum's training once Abby leaves for the airline. Abby asked if he'd ever met her. He said never.`]}
     ,{unlock:9, title:`The strip`, body:[`Sasha keeps a long dirt strip in the sage outside Fruita, with solar runway lights on a radio receiver, and a tired Cessna named Dolly with one cassette stuck in the deck. The day after the trailhead she drove over the mountains, took Callum home, and dressed his toes without a word about them.`,`Before anything else, she asked for his logbook, and then she asked where his night was.`]}
-    ,{unlock:10, title:`The pen`, body:[`She read his plan for the long solo cross country with one finger, found the fuel that didn't add up, and signed the endorsement anyway. Day VFR only, she wrote. Wheels down by sunset.`]}],
+    ,{unlock:10, title:`The pen`, body:[`She read his plan for the long solo cross country with one finger, found the fuel that didn't add up, and signed the endorsement anyway. Day VFR only, she wrote. Wheels down by sunset.`]}
+    ,{unlock:11, title:`What she flew`, body:[`She flew three short prep flights with Callum before his checkride and signed every one, then the endorsement for the test. She signs what she flew, she said.`]}],
    quote:{unlock:4, text:`Cops look at everybody who flies at night, and I fly at night.`},
    ties:[{unlock:4,id:`abby`,text:`Her old roommate.`},{unlock:4,id:`callum`,text:`Has his picture.`},{unlock:9,id:`callum`,text:`Dressed his toes.`}] },
 
@@ -144,7 +150,8 @@ C.cast.push(
    look:`Woman, 31, small, a runner's build, a black braid over one shoulder, a runner's jacket.`,
    sections:[
     {unlock:9, title:`Two sheets of paper`, body:[`She came to Callum's bed in Aurora with the 182's radar track and the search's flight restriction, and asked him two questions. He answered both with something true. She left her card.`,`On May 3 she drove out to a dirt strip near Fruita to tell him what Abby's email said, and what it didn't.`]}
-    ,{unlock:10, title:`The gate`, body:[`When he didn't answer her question, she told him Abby had left him out, and that she wouldn't.`]}],
+    ,{unlock:10, title:`The gate`, body:[`When he didn't answer her question, she told him Abby had left him out, and that she wouldn't.`]}
+    ,{unlock:11, title:`Noon`, body:[`At noon on June 5 she sat across a table in the county building from Callum and his lawyer and read a sticky note without touching it. She told him she couldn't promise him anything.`]}],
    quote:{unlock:9, text:`Why would she leave you out?`},
    ties:[{unlock:9,id:`abby`,text:`The name on Abby's email.`},{unlock:9,id:`callum`,text:`Very good at true.`}] },
 
@@ -163,6 +170,20 @@ C.cast.push(
    quote:{unlock:10, text:`You're the Haines guy.`},
    ties:[{unlock:10,id:`callum`,text:`A fan.`}] },
 
+ { id:`talia`, name:`Talia Haskins`, role:`Designated pilot examiner at Eagle, 31.`, firstChapter:11, speaker:`Talia`,
+   look:`Woman, 31, freckled, sunburned forearms, a fleece vest, a pilot's watch on a canvas strap.`,
+   sections:[
+    {unlock:11, title:`The examiner`, body:[`Talia flew single engine air tankers for five fire seasons before she started giving checkrides. She watches how an applicant walks to the chair.`,`She asked to see Callum's feet. She asked if Voss had given him night. At the run up she asked if he was fit to fly, and let the answer be his.`]}],
+   quote:{unlock:11, text:`He gave you night?`},
+   ties:[{unlock:11,id:`callum`,text:`Gave him his checkride.`}] },
+
+ { id:`simone`, name:`Simone Adair`, role:`A federal defense lawyer in Denver.`, firstChapter:11, speaker:`Simone`,
+   look:`Woman, late thirties, running shoes, a legal pad, black coffee.`,
+   sections:[
+    {unlock:11, title:`Once, and early`, body:[`Jules found her in one phone call on a Friday afternoon. She wants the truth from a client once, early, and she got it at Jules's kitchen table.`,`She gave a federal agent a window and nothing else: Saturday, last light, west of Eagle, details at noon.`]}],
+   quote:{unlock:11, text:`The truth. Once, and early.`},
+   ties:[{unlock:11,id:`callum`,text:`His lawyer.`},{unlock:11,id:`jules`,text:`Came from her phone.`}] },
+
  { id:`walt`, name:`Walt Herrera`, role:`Works the FBO counter at Eagle two days a week. A retired airline dispatcher, 65.`, firstChapter:6, speaker:`Walt`,
    look:`Latino man, 65, short gray hair, reading glasses hanging on a cord, a weathered face with a few lines, a tan canvas work jacket.`,
    sections:[
@@ -178,7 +199,8 @@ C.cast.push(
     {unlock:2, title:`December`, body:[`In the cold her ADS-B box faulted, and she flew placarded INOPERATIVE until the part came from Denver. The same afternoon her carburetor iced over Gypsum at twenty nine degrees.`]}
     ,{unlock:4, title:`February`, body:[`Over Bailey her alternator quit, and she flew the last half hour into Centennial on her battery. A shop there had a new one in her by noon.`]}
     ,{unlock:5, title:`March`, body:[`Freezing fog packed her fuel vent with ice and cracked the tube, and she stayed on the ground until a new one was on and signed off. At Grand Junction a rejected takeoff flat spotted her left tire down to the cord.`]}
-    ,{unlock:6, title:`Leadville`, body:[`At Leadville on Callum's third solo takeoff her right door popped open at rotation, the way Marisol said it would if nobody set the top latch. He left it alone and flew the pattern.`]}],
+    ,{unlock:6, title:`Leadville`, body:[`At Leadville on Callum's third solo takeoff her right door popped open at rotation, the way Marisol said it would if nobody set the top latch. He left it alone and flew the pattern.`]}
+    ,{unlock:11, title:`June 5`, body:[`She carried Callum through his checkride: steep turns north of Wolcott, a simulated engine failure over a hay meadow, a no flap slip and a short field go around. Her fuel selector AD had thirteen point seven hours left on it.`]}],
    ties:[{unlock:1,id:`marisol`,text:`Keeps her flying.`},{unlock:1,id:`abby`,text:`Teaches in her.`}] }
 );
 })();
