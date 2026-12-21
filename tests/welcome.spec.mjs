@@ -32,8 +32,8 @@ test("renders the headline, the six books (two with clips; The Appeal, Hearth, a
     await expect(card.locator("h3")).toHaveText(title);
     await expect(card.locator(".hero-name")).toHaveText(`You play ${hero}`);
     await expect(card.locator(".play")).toHaveCount(0);
-    await expect(card.locator(".meta")).toHaveText(`${n} of 12 chapters out`);
-    await expect(card.locator(".src")).toHaveText(`New. ${n > 1 ? `The first ${n} chapters are` : "Chapter one is"} ready to read; the audiobook comes next.`);
+    await expect(card.locator(".meta")).toHaveText(n >= 12 ? "All 12 chapters out" : `${n} of 12 chapters out`);
+    await expect(card.locator(".src")).toHaveText(`New. ${n >= 12 ? "All 12 chapters are" : n > 1 ? `The first ${n} chapters are` : "Chapter one is"} ready to read; the audiobook comes next.`);
   }
   await expect(page.locator("#book option[value=pilot]")).toHaveText("Payload (private pilot)");
   for (const id of BOOKS) {

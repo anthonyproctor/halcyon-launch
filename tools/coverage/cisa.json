@@ -33,10 +33,11 @@
     {"ch": 1, "sec": 0, "h": "First, what you've signed up for", "auto": true},
     {"ch": 1, "sec": 1, "h": "The charter is your permission slip", "auto": true},
     {"ch": 1, "sec": 2, "h": "Independence: in fact and in appearance", "auto": true},
-    {"ch": 12, "sec": 7, "h": "Checking the checker", "auto": true}
+    {"ch": 1, "sec": 3, "h": "Risk first, then the plan", "auto": true},
+    {"ch": 12, "sec": 6, "h": "Checking the checker", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 420
+   "depth": 483
   },
   {
    "id": "CISA.1A2",
@@ -89,7 +90,7 @@
     {"ch": 1, "sec": 3, "h": "Risk first, then the plan", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 248
+   "depth": 273
   },
   {
    "id": "CISA.1A4",
@@ -113,12 +114,13 @@
     "control objectives?"
    ],
    "refs": [
+    {"ch": 1, "sec": 3, "h": "Risk first, then the plan", "auto": true},
     {"ch": 5, "sec": 3, "h": "Controls go in at the drawing board", "auto": true},
-    {"ch": 12, "sec": 5, "h": "The law", "auto": true},
-    {"ch": 12, "sec": 6, "h": "Kinds of controls", "auto": true}
+    {"ch": 7, "sec": 1, "h": "The law", "auto": true},
+    {"ch": 12, "sec": 5, "h": "Kinds of controls", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 394
+   "depth": 461
   },
   {
    "id": "CISA.1B1",
@@ -143,10 +145,10 @@
    ],
    "refs": [
     {"ch": 1, "sec": 1, "h": "The charter is your permission slip", "auto": true},
-    {"ch": 2, "sec": 4, "h": "Somebody checks your work, or it isn't work", "auto": true}
+    {"ch": 2, "sec": 5, "h": "Somebody checks your work, or it isn't work", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 189
+   "depth": 164
   },
   {
    "id": "CISA.1B2",
@@ -197,8 +199,8 @@
    ],
    "refs": [
     {"ch": 1, "sec": 4, "h": "Evidence, or it didn't happen", "auto": true},
-    {"ch": 7, "sec": 4, "h": "Getting the machines back", "auto": true},
-    {"ch": 12, "sec": 8, "h": "Evidence that lasts", "auto": true}
+    {"ch": 7, "sec": 2, "h": "Evidence that lasts", "auto": true},
+    {"ch": 10, "sec": 3, "h": "Getting the machines back", "auto": true}
    ],
    "status": "independently assessed",
    "depth": 154
@@ -225,11 +227,12 @@
     "ITF"
    ],
    "refs": [
+    {"ch": 1, "sec": 4, "h": "Evidence, or it didn't happen", "auto": true},
     {"ch": 2, "sec": 2, "h": "Run the whole file, but check the file first", "auto": true},
-    {"ch": 8, "sec": 6, "h": "Tests that run inside the system", "auto": true}
+    {"ch": 8, "sec": 3, "h": "Tests that run inside the system", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 331
+   "depth": 415
   },
   {
    "id": "CISA.1B5",
@@ -253,18 +256,18 @@
    ],
    "refs": [
     {"ch": 1, "sec": 2, "h": "Independence: in fact and in appearance", "auto": true},
+    {"ch": 1, "sec": 5, "h": "When it breaks, and when it keeps breaking", "auto": true},
     {"ch": 3, "sec": 4, "h": "Writing it down for the people who need it", "auto": true},
     {"ch": 4, "sec": 5, "h": "The map and the ground", "auto": true},
-    {"ch": 8, "sec": 4, "h": "When it breaks, and when it keeps breaking", "auto": true},
-    {"ch": 8, "sec": 7, "h": "When the machine decides", "auto": true},
-    {"ch": 9, "sec": 4, "h": "Two hats", "auto": true},
+    {"ch": 8, "sec": 4, "h": "When the machine decides", "auto": true},
+    {"ch": 10, "sec": 5, "h": "Two hats", "auto": true},
     {"ch": 12, "sec": 0, "h": "Opinion", "auto": true},
     {"ch": 12, "sec": 1, "h": "Their side", "auto": true},
     {"ch": 12, "sec": 3, "h": "Afterward", "auto": true},
     {"ch": 12, "sec": 4, "h": "Worse than a weakness", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 1333
+   "depth": 1338
   },
   {
    "id": "CISA.1B6",
@@ -285,10 +288,11 @@
     "post.audit review"
    ],
    "refs": [
-    {"ch": 12, "sec": 7, "h": "Checking the checker", "auto": true}
+    {"ch": 2, "sec": 5, "h": "Somebody checks your work, or it isn't work", "auto": true},
+    {"ch": 12, "sec": 6, "h": "Checking the checker", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 137
+   "depth": 189
   },
   {
    "id": "CISA.2A1",
@@ -312,10 +316,11 @@
     "industry standards?"
    ],
    "refs": [
-    {"ch": 12, "sec": 5, "h": "The law", "auto": true}
+    {"ch": 1, "sec": 0, "h": "First, what you've signed up for", "auto": true},
+    {"ch": 7, "sec": 1, "h": "The law", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 149
+   "depth": 257
   },
   {
    "id": "CISA.2A2",
@@ -338,10 +343,11 @@
     "governance framework"
    ],
    "refs": [
+    {"ch": 2, "sec": 3, "h": "Who can change the data", "auto": true},
     {"ch": 3, "sec": 0, "h": "Who's in charge, and of what", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 185
+   "depth": 273
   },
   {
    "id": "CISA.2A3",
@@ -366,7 +372,7 @@
     {"ch": 3, "sec": 1, "h": "Paper that's supposed to be true", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 110
+   "depth": 182
   },
   {
    "id": "CISA.2A4",
@@ -390,7 +396,7 @@
     {"ch": 4, "sec": 5, "h": "The map and the ground", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 180
+   "depth": 184
   },
   {
    "id": "CISA.2A5",
@@ -414,10 +420,10 @@
    ],
    "refs": [
     {"ch": 3, "sec": 2, "h": "Risk has an owner", "auto": true},
-    {"ch": 11, "sec": 6, "h": "Somebody's risk", "auto": true}
+    {"ch": 9, "sec": 4, "h": "Somebody's risk", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 315
+   "depth": 382
   },
   {
    "id": "CISA.2A6",
@@ -443,7 +449,7 @@
     {"ch": 4, "sec": 3, "h": "Other people's names", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 137
+   "depth": 224
   },
   {
    "id": "CISA.2A7",
@@ -469,7 +475,7 @@
     {"ch": 6, "sec": 2, "h": "Moving house", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 146
+   "depth": 147
   },
   {
    "id": "CISA.2B1",
@@ -496,7 +502,7 @@
     {"ch": 4, "sec": 1, "h": "People and money are resources too", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 247
+   "depth": 248
   },
   {
    "id": "CISA.2B2",
@@ -523,7 +529,7 @@
     {"ch": 4, "sec": 0, "h": "Somebody else is doing the work", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 161
+   "depth": 167
   },
   {
    "id": "CISA.2B3",
@@ -548,7 +554,7 @@
     {"ch": 3, "sec": 3, "h": "What the board gets told", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 247
+   "depth": 288
   },
   {
    "id": "CISA.2B4",
@@ -571,7 +577,7 @@
    ],
    "refs": [
     {"ch": 4, "sec": 4, "h": "Quality isn't a plaque", "auto": true},
-    {"ch": 12, "sec": 7, "h": "Checking the checker", "auto": true}
+    {"ch": 12, "sec": 6, "h": "Checking the checker", "auto": true}
    ],
    "status": "independently assessed",
    "depth": 242
@@ -601,7 +607,7 @@
     {"ch": 5, "sec": 0, "h": "Somebody has to own it", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 293
+   "depth": 294
   },
   {
    "id": "CISA.3A2",
@@ -705,7 +711,7 @@
    ],
    "refs": [
     {"ch": 5, "sec": 4, "h": "Before it goes live", "auto": true},
-    {"ch": 7, "sec": 4, "h": "Getting the machines back", "auto": true}
+    {"ch": 10, "sec": 3, "h": "Getting the machines back", "auto": true}
    ],
    "status": "independently assessed",
    "depth": 219
@@ -757,11 +763,12 @@
     "reconciliation totals?"
    ],
    "refs": [
+    {"ch": 2, "sec": 2, "h": "Run the whole file, but check the file first", "auto": true},
     {"ch": 5, "sec": 4, "h": "Before it goes live", "auto": true},
     {"ch": 6, "sec": 2, "h": "Moving house", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 336
+   "depth": 419
   },
   {
    "id": "CISA.3B4",
@@ -781,10 +788,11 @@
     "project closure"
    ],
    "refs": [
+    {"ch": 1, "sec": 3, "h": "Risk first, then the plan", "auto": true},
     {"ch": 6, "sec": 3, "h": "Looking back", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 68
+   "depth": 93
   },
   {
    "id": "CISA.4A1",
@@ -807,10 +815,10 @@
     "IT components?"
    ],
    "refs": [
-    {"ch": 8, "sec": 0, "h": "What it's made of", "auto": true}
+    {"ch": 7, "sec": 0, "h": "What it's made of", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 22
+   "depth": 23
   },
   {
    "id": "CISA.4A2",
@@ -833,10 +841,10 @@
     "software licens(e|ing)"
    ],
    "refs": [
-    {"ch": 8, "sec": 0, "h": "What it's made of", "auto": true}
+    {"ch": 7, "sec": 0, "h": "What it's made of", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 111
+   "depth": 120
   },
   {
    "id": "CISA.4A3",
@@ -884,7 +892,7 @@
     "data exchange"
    ],
    "refs": [
-    {"ch": 8, "sec": 1, "h": "Where two systems meet", "auto": true}
+    {"ch": 8, "sec": 0, "h": "Where two systems meet", "auto": true}
    ],
    "status": "independently assessed",
    "depth": 292
@@ -909,7 +917,7 @@
     "CASB"
    ],
    "refs": [
-    {"ch": 8, "sec": 2, "h": "The spreadsheet in the drawer", "auto": true}
+    {"ch": 8, "sec": 1, "h": "The spreadsheet in the drawer", "auto": true}
    ],
    "status": "independently assessed",
    "depth": 98
@@ -934,7 +942,7 @@
     "bottlenecks?"
    ],
    "refs": [
-    {"ch": 8, "sec": 3, "h": "Enough room, and promises about it", "auto": true}
+    {"ch": 8, "sec": 2, "h": "Enough room, and promises about it", "auto": true}
    ],
    "status": "independently assessed",
    "depth": 130
@@ -960,8 +968,8 @@
     "ITIL"
    ],
    "refs": [
-    {"ch": 8, "sec": 4, "h": "When it breaks, and when it keeps breaking", "auto": true},
-    {"ch": 11, "sec": 0, "h": "Backward", "auto": true}
+    {"ch": 1, "sec": 5, "h": "When it breaks, and when it keeps breaking", "auto": true},
+    {"ch": 11, "sec": 3, "h": "Backward", "auto": true}
    ],
    "status": "independently assessed",
    "depth": 240
@@ -991,7 +999,7 @@
     {"ch": 6, "sec": 4, "h": "The work that runs at night", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 350
+   "depth": 458
   },
   {
    "id": "CISA.4A9",
@@ -1013,10 +1021,11 @@
     "log integrity"
    ],
    "refs": [
-    {"ch": 8, "sec": 5, "h": "The record of the night", "auto": true}
+    {"ch": 1, "sec": 4, "h": "Evidence, or it didn't happen", "auto": true},
+    {"ch": 1, "sec": 6, "h": "The record of the night", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 373
+   "depth": 476
   },
   {
    "id": "CISA.4A10",
@@ -1038,10 +1047,11 @@
     "underpinning contracts?"
    ],
    "refs": [
-    {"ch": 5, "sec": 0, "h": "Somebody has to own it", "auto": true}
+    {"ch": 5, "sec": 0, "h": "Somebody has to own it", "auto": true},
+    {"ch": 8, "sec": 2, "h": "Enough room, and promises about it", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 84
+   "depth": 195
   },
   {
    "id": "CISA.4A11",
@@ -1065,10 +1075,10 @@
    ],
    "refs": [
     {"ch": 2, "sec": 3, "h": "Who can change the data", "auto": true},
-    {"ch": 9, "sec": 5, "h": "Underneath", "auto": true}
+    {"ch": 2, "sec": 4, "h": "Underneath", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 639
+   "depth": 678
   },
   {
    "id": "CISA.4B1",
@@ -1091,10 +1101,10 @@
     "critical (processes|functions)"
    ],
    "refs": [
-    {"ch": 7, "sec": 0, "h": "How long can you go without it", "auto": true},
-    {"ch": 7, "sec": 2, "h": "Copies", "auto": true},
-    {"ch": 7, "sec": 3, "h": "The plan for the business", "auto": true},
-    {"ch": 7, "sec": 4, "h": "Getting the machines back", "auto": true}
+    {"ch": 6, "sec": 5, "h": "Copies", "auto": true},
+    {"ch": 10, "sec": 0, "h": "How long can you go without it", "auto": true},
+    {"ch": 10, "sec": 2, "h": "The plan for the business", "auto": true},
+    {"ch": 10, "sec": 3, "h": "Getting the machines back", "auto": true}
    ],
    "status": "independently assessed",
    "depth": 589
@@ -1119,10 +1129,10 @@
     "single points? of failure"
    ],
    "refs": [
-    {"ch": 7, "sec": 1, "h": "Built to stay up", "auto": true}
+    {"ch": 10, "sec": 1, "h": "Built to stay up", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 195
+   "depth": 199
   },
   {
    "id": "CISA.4B3",
@@ -1145,13 +1155,13 @@
     "media rotation"
    ],
    "refs": [
-    {"ch": 7, "sec": 1, "h": "Built to stay up", "auto": true},
-    {"ch": 7, "sec": 2, "h": "Copies", "auto": true},
-    {"ch": 8, "sec": 2, "h": "The spreadsheet in the drawer", "auto": true},
-    {"ch": 9, "sec": 5, "h": "Underneath", "auto": true}
+    {"ch": 2, "sec": 4, "h": "Underneath", "auto": true},
+    {"ch": 6, "sec": 5, "h": "Copies", "auto": true},
+    {"ch": 8, "sec": 1, "h": "The spreadsheet in the drawer", "auto": true},
+    {"ch": 10, "sec": 1, "h": "Built to stay up", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 619
+   "depth": 621
   },
   {
    "id": "CISA.4B4",
@@ -1173,8 +1183,8 @@
     "continuity strateg(y|ies)"
    ],
    "refs": [
-    {"ch": 7, "sec": 3, "h": "The plan for the business", "auto": true},
-    {"ch": 7, "sec": 4, "h": "Getting the machines back", "auto": true}
+    {"ch": 10, "sec": 2, "h": "The plan for the business", "auto": true},
+    {"ch": 10, "sec": 3, "h": "Getting the machines back", "auto": true}
    ],
    "status": "independently assessed",
    "depth": 134
@@ -1200,7 +1210,7 @@
     "recovery sites?"
    ],
    "refs": [
-    {"ch": 7, "sec": 4, "h": "Getting the machines back", "auto": true}
+    {"ch": 10, "sec": 3, "h": "Getting the machines back", "auto": true}
    ],
    "status": "independently assessed",
    "depth": 145
@@ -1227,8 +1237,8 @@
    ],
    "refs": [
     {"ch": 3, "sec": 1, "h": "Paper that's supposed to be true", "auto": true},
-    {"ch": 9, "sec": 0, "h": "Rules on paper", "auto": true},
-    {"ch": 12, "sec": 5, "h": "The law", "auto": true}
+    {"ch": 7, "sec": 1, "h": "The law", "auto": true},
+    {"ch": 10, "sec": 4, "h": "Rules on paper", "auto": true}
    ],
    "status": "independently assessed",
    "depth": 219
@@ -1255,11 +1265,11 @@
     "humidity"
    ],
    "refs": [
-    {"ch": 9, "sec": 1, "h": "Doors", "auto": true},
-    {"ch": 9, "sec": 2, "h": "The room's weather", "auto": true}
+    {"ch": 4, "sec": 6, "h": "Doors", "auto": true},
+    {"ch": 10, "sec": 6, "h": "The room's weather", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 360
+   "depth": 405
   },
   {
    "id": "CISA.5A3",
@@ -1283,11 +1293,12 @@
     "access reviews?"
    ],
    "refs": [
-    {"ch": 9, "sec": 3, "h": "Who you are, and what you may do", "auto": true},
-    {"ch": 10, "sec": 3, "h": "Walls, and what's inside them", "auto": true}
+    {"ch": 2, "sec": 3, "h": "Who can change the data", "auto": true},
+    {"ch": 3, "sec": 5, "h": "Who you are, and what you may do", "auto": true},
+    {"ch": 9, "sec": 0, "h": "Walls, and what's inside them", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 190
+   "depth": 279
   },
   {
    "id": "CISA.5A4",
@@ -1311,11 +1322,11 @@
     "zero trust"
    ],
    "refs": [
-    {"ch": 8, "sec": 0, "h": "What it's made of", "auto": true},
-    {"ch": 10, "sec": 3, "h": "Walls, and what's inside them", "auto": true}
+    {"ch": 7, "sec": 0, "h": "What it's made of", "auto": true},
+    {"ch": 9, "sec": 0, "h": "Walls, and what's inside them", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 345
+   "depth": 349
   },
   {
    "id": "CISA.5A5",
@@ -1336,7 +1347,7 @@
     "data in use"
    ],
    "refs": [
-    {"ch": 10, "sec": 4, "h": "Leaks", "auto": true}
+    {"ch": 8, "sec": 5, "h": "Leaks", "auto": true}
    ],
    "status": "independently assessed",
    "depth": 82
@@ -1362,15 +1373,15 @@
     "TLS"
    ],
    "refs": [
-    {"ch": 8, "sec": 0, "h": "What it's made of", "auto": true},
-    {"ch": 10, "sec": 0, "h": "Locks", "auto": true},
-    {"ch": 10, "sec": 1, "h": "Keys", "auto": true},
-    {"ch": 10, "sec": 2, "h": "Who vouches for you", "auto": true},
-    {"ch": 10, "sec": 6, "h": "Pockets", "auto": true},
-    {"ch": 12, "sec": 8, "h": "Evidence that lasts", "auto": true}
+    {"ch": 2, "sec": 6, "h": "Pockets", "auto": true},
+    {"ch": 7, "sec": 0, "h": "What it's made of", "auto": true},
+    {"ch": 7, "sec": 2, "h": "Evidence that lasts", "auto": true},
+    {"ch": 11, "sec": 0, "h": "Locks", "auto": true},
+    {"ch": 11, "sec": 1, "h": "Keys", "auto": true},
+    {"ch": 11, "sec": 2, "h": "Who vouches for you", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 724
+   "depth": 735
   },
   {
    "id": "CISA.5A7",
@@ -1393,10 +1404,10 @@
     "X\\.509"
    ],
    "refs": [
-    {"ch": 10, "sec": 2, "h": "Who vouches for you", "auto": true}
+    {"ch": 11, "sec": 2, "h": "Who vouches for you", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 109
+   "depth": 179
   },
   {
    "id": "CISA.5A8",
@@ -1420,9 +1431,9 @@
     "multi.tenan(t|cy)"
    ],
    "refs": [
-    {"ch": 8, "sec": 2, "h": "The spreadsheet in the drawer", "auto": true},
-    {"ch": 10, "sec": 5, "h": "Somebody else's computer", "auto": true},
-    {"ch": 10, "sec": 6, "h": "Pockets", "auto": true}
+    {"ch": 2, "sec": 6, "h": "Pockets", "auto": true},
+    {"ch": 8, "sec": 1, "h": "The spreadsheet in the drawer", "auto": true},
+    {"ch": 9, "sec": 1, "h": "Somebody else's computer", "auto": true}
    ],
    "status": "independently assessed",
    "depth": 452
@@ -1448,7 +1459,7 @@
     "rogue access points?"
    ],
    "refs": [
-    {"ch": 10, "sec": 6, "h": "Pockets", "auto": true}
+    {"ch": 2, "sec": 6, "h": "Pockets", "auto": true}
    ],
    "status": "independently assessed",
    "depth": 95
@@ -1471,10 +1482,10 @@
     "acceptable use"
    ],
    "refs": [
-    {"ch": 11, "sec": 3, "h": "What people do", "auto": true}
+    {"ch": 4, "sec": 7, "h": "What people do", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 100
+   "depth": 133
   },
   {
    "id": "CISA.5B2",
@@ -1498,7 +1509,7 @@
     "privilege escalation"
    ],
    "refs": [
-    {"ch": 11, "sec": 2, "h": "How they get in", "auto": true}
+    {"ch": 9, "sec": 2, "h": "How they get in", "auto": true}
    ],
    "status": "independently assessed",
    "depth": 243
@@ -1523,8 +1534,8 @@
     "war driving"
    ],
    "refs": [
-    {"ch": 11, "sec": 2, "h": "How they get in", "auto": true},
-    {"ch": 11, "sec": 4, "h": "Testing on purpose", "auto": true}
+    {"ch": 9, "sec": 2, "h": "How they get in", "auto": true},
+    {"ch": 9, "sec": 3, "h": "Testing on purpose", "auto": true}
    ],
    "status": "independently assessed",
    "depth": 318
@@ -1549,11 +1560,11 @@
     "honeypots?"
    ],
    "refs": [
-    {"ch": 10, "sec": 3, "h": "Walls, and what's inside them", "auto": true},
-    {"ch": 11, "sec": 5, "h": "Who's watching", "auto": true}
+    {"ch": 9, "sec": 0, "h": "Walls, and what's inside them", "auto": true},
+    {"ch": 11, "sec": 4, "h": "Who's watching", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 137
+   "depth": 215
   },
   {
    "id": "CISA.5B5",
@@ -1575,11 +1586,11 @@
     "incident handling"
    ],
    "refs": [
-    {"ch": 11, "sec": 0, "h": "Backward", "auto": true},
-    {"ch": 11, "sec": 1, "h": "Keep it before you clean it", "auto": true}
+    {"ch": 1, "sec": 7, "h": "Keep it before you clean it", "auto": true},
+    {"ch": 11, "sec": 3, "h": "Backward", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 147
+   "depth": 213
   },
   {
    "id": "CISA.5B6",
@@ -1601,12 +1612,13 @@
     "digital evidence"
    ],
    "refs": [
-    {"ch": 11, "sec": 1, "h": "Keep it before you clean it", "auto": true},
-    {"ch": 12, "sec": 8, "h": "Evidence that lasts", "auto": true}
+    {"ch": 1, "sec": 4, "h": "Evidence, or it didn't happen", "auto": true},
+    {"ch": 1, "sec": 7, "h": "Keep it before you clean it", "auto": true},
+    {"ch": 7, "sec": 2, "h": "Evidence that lasts", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 83
+   "depth": 173
   }
  ],
- "seeded": "2026-12-20"
+ "seeded": "2026-12-21"
 }

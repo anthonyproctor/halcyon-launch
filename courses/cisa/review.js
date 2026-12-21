@@ -29,7 +29,7 @@ window.HALCYON_REVIEW.cisa={
       {name:"Analytics and AI as audit tools", where:"Audit algorithms", d:"Validate the tool on data whose answers you know, keep its output as evidence, follow up what it flags. The auditor still owns the conclusion.", ch:8, sec:4},
       {name:"Reporting", where:"Condition, criteria, cause, effect", d:"Exit meeting to confirm facts, management's response beside each finding, findings rated by risk, limitations stated where they matter.", ch:12, sec:0},
       {name:"Follow-up", d:"Verify that management's actions were actually taken, by testing, and report status to governance.", ch:12, sec:3},
-      {name:"Quality of the audit work", d:"Qualified review before the report goes out, review notes resolved and documented, plus internal and external assessments of the function.", ch:12, sec:7}
+      {name:"Quality of the audit work", d:"Qualified review before the report goes out, review notes resolved and documented, plus internal and external assessments of the function.", ch:12, sec:6}
     ]},
     {group:"Domain 2: Governance and management of IT", note:"18 percent. Who sets direction, who carries it out, and how anyone knows it's working.", items:[
       {name:"Governance and management", d:"The board evaluates, directs and monitors, and it's ultimately accountable. Management plans, builds and runs inside that direction.", ch:3, sec:0},
@@ -76,7 +76,7 @@ window.HALCYON_REVIEW.cisa={
       {name:"Environmental controls", d:"UPS for short outages, generator for long ones, pre-action sprinklers or a clean gas agent to protect equipment, all monitored and tested.", ch:10, sec:6},
       {name:"Identity and access", d:"Unique IDs make accountability possible. Least privilege, owner approval, changes driven by HR events, periodic access reviews.", ch:3, sec:5},
       {name:"Segregation of duties", d:"Split authorizing, recording, custody and reconciling. Where you can't, an independent review compensates.", ch:10, sec:5},
-      {name:"Encryption and keys", d:"Symmetric for bulk data, asymmetric for key exchange, hashes to show change. Keys live apart from data, ideally in an HSM, under dual control.", ch:11, sec:1},
+      {name:"Encryption and keys", d:"Symmetric for bulk data, asymmetric for key exchange, hashes to show change. Keys live apart from data, ideally in an HSM, under dual control.", ch:11, sec:0},
       {name:"PKI", d:"The RA checks who you are, the CA issues and revokes. Keep the root CA offline and revocation status current.", ch:11, sec:2},
       {name:"Network and endpoint", d:"Segment critical systems, give firewall rules owners and reviews, and cover every critical endpoint. IDS detects, IPS blocks.", ch:9, sec:0},
       {name:"Data loss prevention", d:"Built on accurate classification. Cover the channels data really uses, tune in monitor mode, then block.", ch:8, sec:5},
@@ -141,7 +141,7 @@ window.HALCYON_REVIEW.cisa={
     {group:"Build and change", items:[
       {t:"Function point analysis", d:"Sizes software by what it delivers to users, whatever the language.", ch:5, sec:0},
       {t:"Requirements traceability matrix", d:"Links each requirement to its design, build and test, so you can see where one stopped.", ch:5, sec:3},
-      {t:"Compensating control", d:"Answers the same risk by another route when the intended control is missing, and has to be shown to work.", ch:12, sec:6},
+      {t:"Compensating control", d:"Answers the same risk by another route when the intended control is missing, and has to be shown to work.", ch:12, sec:5},
       {t:"Accreditation", d:"Management's formal acceptance of a system and its residual risk before production.", ch:5, sec:4},
       {t:"Source code escrow", d:"A third party holds the vendor's code and releases it if the vendor fails.", ch:5, sec:2},
       {t:"Hash total", d:"A sum of a field that means nothing as a number, like account numbers, used to show the same records came through.", ch:6, sec:2},
@@ -178,7 +178,7 @@ window.HALCYON_REVIEW.cisa={
     {r:"Evidence beats assurances.", why:"Independent, written, directly obtained evidence, and re-performance over a manager's word.", ch:1, sec:4},
     {r:"A control on paper isn't a control.", why:"A policy shows intent. Only testing shows whether it operates.", ch:10, sec:4},
     {r:"Build the control into the system.", why:"A system enforced control beats a procedure people have to remember, and controls are cheapest at design.", ch:5, sec:3},
-    {r:"Compensating controls must cover the same risk.", why:"And they have to be shown to work. A check after the money's gone doesn't replace one meant to stop it.", ch:12, sec:6},
+    {r:"Compensating controls must cover the same risk.", why:"And they have to be shown to work. A check after the money's gone doesn't replace one meant to stop it.", ch:12, sec:5},
     {r:"Fix the cause, not the symptom.", why:"Recurring incidents call for problem management, and a failed recovery test calls for finding out why.", ch:1, sec:5},
     {r:"BIA first.", why:"Recovery strategy, continuity plans and backup frequency all come from the business impact analysis.", ch:10, sec:0},
     {r:"Only a restore proves a backup.", why:"And a tabletop can't prove a recovery time. Measure tests against the objectives and fix the gaps.", ch:6, sec:5},
