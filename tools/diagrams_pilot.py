@@ -2315,8 +2315,8 @@ DIAGRAMS["c9-windtriangle"] = c9_windtriangle
 
 def c9_chain():
     g = title("From the plotter to the compass")
-    steps = [("True course", "off the plotter", "± wind correction angle"), ("True heading", "071 on Danny's leg one", "± variation: east is least, west is best"),
-             ("Magnetic heading", "071 minus 7 east = 064", "± deviation, from the card under the compass"), ("Compass heading", "what you steer", None)]
+    steps = [("True course", "off the plotter", "± wind correction angle"), ("True heading", "266 on the Green River leg", "± variation: east is least, west is best"),
+             ("Magnetic heading", "266 minus 10 east = 256", "± deviation, from the card under the compass"), ("Compass heading", "what you steer", None)]
     y = 84
     for i, (a, b, op) in enumerate(steps):
         c = [INK2, TEAL, MAR, INK][i]
