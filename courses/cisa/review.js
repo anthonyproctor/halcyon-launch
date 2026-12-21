@@ -26,7 +26,7 @@ window.HALCYON_REVIEW.cisa={
       {name:"Risk based planning", where:"Audit universe, then this year's plan", d:"Rank everything you could audit by risk and spend the hours where it's highest. A new system or channel mid year means you reassess the plan.", ch:1, sec:3},
       {name:"Kinds of engagements", d:"Integrated audit, forensic audit, SOC reports for service organizations, and control self assessment, where the business checks its own controls and audit facilitates.", ch:2, sec:0},
       {name:"The work program", d:"Sets out the steps that get the audit to its objectives, so the work is planned, assignable and reviewable.", mock:true},
-      {name:"Analytics and AI as audit tools", where:"Audit algorithms", d:"Validate the tool on data whose answers you know, keep its output as evidence, follow up what it flags. The auditor still owns the conclusion.", ch:8, sec:7},
+      {name:"Analytics and AI as audit tools", where:"Audit algorithms", d:"Validate the tool on data whose answers you know, keep its output as evidence, follow up what it flags. The auditor still owns the conclusion.", ch:8, sec:4},
       {name:"Reporting", where:"Condition, criteria, cause, effect", d:"Exit meeting to confirm facts, management's response beside each finding, findings rated by risk, limitations stated where they matter.", ch:12, sec:0},
       {name:"Follow-up", d:"Verify that management's actions were actually taken, by testing, and report status to governance.", ch:12, sec:3},
       {name:"Quality of the audit work", d:"Qualified review before the report goes out, review notes resolved and documented, plus internal and external assessments of the function.", ch:12, sec:7}
@@ -54,15 +54,15 @@ window.HALCYON_REVIEW.cisa={
       {name:"Post implementation review", d:"After things settle: did it meet its objectives and deliver its benefits, and do the controls work? Led by someone independent of the project.", ch:6, sec:3}
     ]},
     {group:"Domain 4: Operations and business resilience", note:"26 percent. Keeping systems running day to day, and getting them back.", items:[
-      {name:"Components and assets", d:"Know every layer a system sits on and keep an inventory with owners. Unsupported software can't be patched, so its risk is accepted or reduced.", ch:8, sec:0},
+      {name:"Components and assets", d:"Know every layer a system sits on and keep an inventory with owners. Unsupported software can't be patched, so its risk is accepted or reduced.", ch:7, sec:0},
       {name:"Job scheduling", d:"Schedule changes go through change management. Operator overrides are logged to a person and reviewed.", ch:6, sec:4},
-      {name:"Interfaces", d:"Record counts, control totals, error handling with resubmission, and an owner for every interface.", ch:8, sec:1},
-      {name:"Shadow IT and end user computing", d:"The risk is important data sitting outside IT's controls. The first step is a risk rated inventory.", ch:8, sec:2},
-      {name:"Capacity and service levels", d:"Forecast from usage trends and business plans. Measure service levels with data the customer can check.", ch:8, sec:3},
+      {name:"Interfaces", d:"Record counts, control totals, error handling with resubmission, and an owner for every interface.", ch:8, sec:0},
+      {name:"Shadow IT and end user computing", d:"The risk is important data sitting outside IT's controls. The first step is a risk rated inventory.", ch:8, sec:1},
+      {name:"Capacity and service levels", d:"Forecast from usage trends and business plans. Measure service levels with data the customer can check.", ch:8, sec:2},
       {name:"Availability math", where:"Service level targets", d:"A month of 30 days is 43,200 minutes. 99.9 percent available leaves about 43 minutes of downtime. Mean time to repair says how fast a failed part comes back.", mock:true},
-      {name:"Incidents and problems", d:"Incident management restores service fast. Problem management finds and removes the root cause, often found by trending incidents.", ch:8, sec:4},
+      {name:"Incidents and problems", d:"Incident management restores service fast. Problem management finds and removes the root cause, often found by trending incidents.", ch:1, sec:5},
       {name:"Change, configuration and patching", d:"Sample from what actually changed in production and trace back to approvals. Emergency changes get approved soon after, by someone who didn't make them.", ch:6, sec:0},
-      {name:"Logs", d:"Collected centrally, protected from the people they record, time synchronized, retained under policy, and reviewed.", ch:8, sec:5},
+      {name:"Logs", d:"Collected centrally, protected from the people they record, time synchronized, retained under policy, and reviewed.", ch:1, sec:6},
       {name:"Databases", d:"The DBA's access is individual, logged and reviewed by someone independent. Views limit what a user sees. Normalization stores each fact once.", ch:9, sec:5},
       {name:"Business impact analysis", d:"Comes first. It sets priorities, MTD, RTO and RPO, and the business owners set the objectives.", ch:7, sec:0},
       {name:"Resilience", d:"Redundancy removes single points of failure. Mirroring and clustering cover a part failing; a second site covers losing the site.", ch:7, sec:1},
@@ -111,10 +111,10 @@ window.HALCYON_REVIEW.cisa={
       {name:"Collecting digital evidence", d:"Memory and running processes first, then disks, then backups. Image through a write blocker, hash it, and work on a verified copy.", ch:11, sec:1}
     ]},
     {group:"Tests that run inside the system", note:"The exam wants these by name.", items:[
-      {name:"Integrated test facility", d:"A dummy entity in live production. Your test transactions run through the real programs, then get reversed out.", ch:8, sec:6},
-      {name:"Parallel simulation", d:"Real production data through your own program, compared with the system's results.", ch:8, sec:6},
-      {name:"Test data", d:"Your transactions through their program. The mirror image of parallel simulation.", ch:8, sec:6},
-      {name:"Embedded modules, snapshots and hooks", d:"Code inside the application that copies, photographs or flags chosen transactions as they pass. The backbone of continuous auditing.", ch:8, sec:6}
+      {name:"Integrated test facility", d:"A dummy entity in live production. Your test transactions run through the real programs, then get reversed out.", ch:8, sec:3},
+      {name:"Parallel simulation", d:"Real production data through your own program, compared with the system's results.", ch:8, sec:3},
+      {name:"Test data", d:"Your transactions through their program. The mirror image of parallel simulation.", ch:8, sec:3},
+      {name:"Embedded modules, snapshots and hooks", d:"Code inside the application that copies, photographs or flags chosen transactions as they pass. The backbone of continuous auditing.", ch:8, sec:3}
     ]}
   ],
   terms:[
@@ -148,8 +148,8 @@ window.HALCYON_REVIEW.cisa={
       {t:"Configuration baseline", d:"The approved setup of a system, used to spot changes that skipped change management.", ch:6, sec:0}
     ]},
     {group:"Operations and recovery", items:[
-      {t:"Known error", d:"A problem whose root cause is known and has a documented workaround.", ch:8, sec:4},
-      {t:"Operational level agreement", d:"An internal agreement between teams that holds up the service levels promised outside.", ch:8, sec:3},
+      {t:"Known error", d:"A problem whose root cause is known and has a documented workaround.", ch:1, sec:5},
+      {t:"Operational level agreement", d:"An internal agreement between teams that holds up the service levels promised outside.", ch:8, sec:2},
       {t:"MTD", d:"The longest a process can be down before the harm is unacceptable. The RTO has to fit inside it.", ch:7, sec:0},
       {t:"Acceptable interruption window", d:"ISACA's name for the longest acceptable outage.", ch:7, sec:0},
       {t:"Maximum tolerable outage", d:"In ISACA's terms, how long the business can keep running in alternate mode.", ch:7, sec:0},
@@ -179,7 +179,7 @@ window.HALCYON_REVIEW.cisa={
     {r:"A control on paper isn't a control.", why:"A policy shows intent. Only testing shows whether it operates.", ch:9, sec:0},
     {r:"Build the control into the system.", why:"A system enforced control beats a procedure people have to remember, and controls are cheapest at design.", ch:5, sec:3},
     {r:"Compensating controls must cover the same risk.", why:"And they have to be shown to work. A check after the money's gone doesn't replace one meant to stop it.", ch:12, sec:6},
-    {r:"Fix the cause, not the symptom.", why:"Recurring incidents call for problem management, and a failed recovery test calls for finding out why.", ch:8, sec:4},
+    {r:"Fix the cause, not the symptom.", why:"Recurring incidents call for problem management, and a failed recovery test calls for finding out why.", ch:1, sec:5},
     {r:"BIA first.", why:"Recovery strategy, continuity plans and backup frequency all come from the business impact analysis.", ch:7, sec:0},
     {r:"Only a restore proves a backup.", why:"And a tabletop can't prove a recovery time. Measure tests against the objectives and fix the gaps.", ch:7, sec:2},
     {r:"Report up, and around the people involved.", why:"Significant findings go in writing to those charged with governance. Irregularities go to an appropriate party above those involved, never to the suspect.", ch:12, sec:4},
@@ -195,14 +195,14 @@ window.HALCYON_REVIEW.cisa={
     {topic:"Data owner vs. custodian", l:["Owner","Custodian"], a:"The business manager. Classifies the data and approves access.", b:"Usually IT. Stores and protects it the way the owner says.", ch:4, sec:2},
     {topic:"QA vs. QC", l:["Quality assurance","Quality control"], a:"About the process that produces the work.", b:"About the product, checked against requirements.", ch:4, sec:4},
     {topic:"SOC Type 1 vs. Type 2", l:["Type 1","Type 2"], a:"Design of controls at a point in time.", b:"Design and operating effectiveness over a period. What you need to rely on controls all year.", ch:2, sec:0},
-    {topic:"Incident vs. problem", l:["Incident","Problem"], a:"An interruption. Restore service fast.", b:"The underlying cause of one or more incidents. Find it and remove it.", ch:8, sec:4},
+    {topic:"Incident vs. problem", l:["Incident","Problem"], a:"An interruption. Restore service fast.", b:"The underlying cause of one or more incidents. Find it and remove it.", ch:1, sec:5},
     {topic:"RTO vs. RPO", l:["RTO","RPO"], a:"How fast the system has to be back.", b:"How much data, in time, you can afford to lose. It sets backup frequency.", ch:7, sec:0},
     {topic:"Replication vs. backup", l:["Replication","Backup"], a:"Copies changes as they happen, corruption included. Keeps you up.", b:"A point in time copy kept apart. Gets you back to before the damage.", ch:7, sec:1},
     {topic:"Incremental vs. differential restore", l:["Incremental","Differential"], a:"Last full plus every incremental since.", b:"Last full plus the latest differential.", ch:7, sec:2},
     {topic:"Hot site vs. cold site", l:["Hot","Cold"], a:"Equipped and ready in hours. Costs more.", b:"Space and power only. Cheapest and slowest.", ch:10, sec:4}, // ch10 writer sets the real sec
     {topic:"Parallel test vs. full interruption", l:["Parallel","Full interruption"], a:"Recovery systems process real work while production keeps running.", b:"Production stops and work moves to the recovery site. Most thorough, most risk.", ch:10, sec:4}, // ch10 writer sets the real sec
-    {topic:"ITF vs. parallel simulation", l:["Integrated test facility","Parallel simulation"], a:"Your test data, their programs, in live production.", b:"Their real data, your program.", ch:8, sec:6},
-    {topic:"Log retention vs. preservation", l:["Retention","Preservation"], a:"Routine keeping for a set period under policy.", b:"Keeping specific logs past routine because an incident or investigation needs them.", ch:8, sec:5},
+    {topic:"ITF vs. parallel simulation", l:["Integrated test facility","Parallel simulation"], a:"Your test data, their programs, in live production.", b:"Their real data, your program.", ch:8, sec:3},
+    {topic:"Log retention vs. preservation", l:["Retention","Preservation"], a:"Routine keeping for a set period under policy.", b:"Keeping specific logs past routine because an incident or investigation needs them.", ch:1, sec:6},
     {topic:"Symmetric vs. asymmetric", l:["Symmetric","Asymmetric"], a:"One shared key. Fast, for bulk data, but the key has to travel safely.", b:"A key pair. Solves key exchange and signing, slower.", ch:10, sec:0},
     {topic:"CA vs. RA", l:["Certificate authority","Registration authority"], a:"Issues, signs and revokes certificates.", b:"Checks the applicant's identity first.", ch:10, sec:2},
     {topic:"IDS vs. IPS", l:["IDS","IPS"], a:"Detects and alerts.", b:"Sits inline and blocks.", ch:10, sec:3},

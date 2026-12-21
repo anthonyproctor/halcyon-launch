@@ -1,6 +1,6 @@
 // Cast wiki for "Exception Noted" (CISA), v2 rebuild (Nico Vaughn, bible v2 2026-12-20). Each section unlocks after the reader reaches
-// the given chapter. Chapters 1 to 7 are written: every card and section is safe at its unlock chapter and true on the best path,
-// written from courses/cisa/full/ch01.js to ch07.js. Add later sections as chapters land, and never unlock a fact before its chapter.
+// the given chapter. Chapters 1 to 8 are written: every card and section is safe at its unlock chapter and true on the best path,
+// written from courses/cisa/full/ch01.js to ch08.js. Add later sections as chapters land, and never unlock a fact before its chapter.
 // No intro lines yet: a card's intro is what its "Hear" button plays, and the new cast has no voice samples recorded (the old
 // cast's samples in cast/voice are the old story). Leonard and Nkechi keep their portraits and looks; the rest have none yet.
 (function(){
@@ -17,7 +17,8 @@ C.cast.push(
     {unlock:4, title:`Suspended`, body:[`On Tuesday, March 16, Meridian put him on administrative leave and walked him out with a box. His badge wasn't in his jacket when security asked for it.`,`He has two voices. His own, and the bored rich kid drawl he learned at nine from the boys his mother cleaned up after. He uses the second one when he needs a door opened.`]},
     {unlock:5, title:`The colo`, body:[`On Thursday night, March 18, he walked into the Aurora colo behind a night tech carrying two pizzas, to see the camera footage of whoever had opened Meridian's cage with his badge before it recorded over itself. He had no right to be there, and he knew it.`]},
     {unlock:6, title:`Sixty of sixty`, body:[`On Sunday morning, March 21, sixty of Meridian's backup sets were restored on Henry's bench, and none came back whole. Every restore test in the backup tool's year, his January test included, was stamped the same minute its backup finished. He wrote it down himself, in pencil: his test had relied on the tool's PASS and restored nothing.`]},
-    {unlock:7, title:`Run`, body:[`On Tuesday, March 23, he woke on Sienna's couch at 6:16 to fourteen missed calls, and the hotel key was gone from his jacket. By night he was in New York on Conrad Delaney's plane, with cracked ribs and Harper's notebook sealed inside his jacket.`]}],
+    {unlock:7, title:`Run`, body:[`On Tuesday, March 23, he woke on Sienna's couch at 6:16 to fourteen missed calls, and the hotel key was gone from his jacket. By night he was in New York on Conrad Delaney's plane, with cracked ribs and Harper's notebook sealed inside his jacket.`]},
+    {unlock:8, title:`Clark Street`, body:[`On Wednesday morning, March 24, he kept Harper's meeting at Fulton Street and took one night's payment pages from a woman who works at a New York bank. Eighty feet under Brooklyn, at Clark Street station, he watched the man from his stairs shot dead a foot from him, and climbed out by the emergency stair. He still hasn't told anyone he has Harper's notebook.`]}],
    quote:{unlock:1, text:`Nobody buys me.`},
    ties:[{unlock:1,id:`harper`,text:`His best friend since they were eight.`},{unlock:1,id:`sienna`,text:`The desk next to his.`},{unlock:1,id:`leonard`,text:`His boss.`},{unlock:1,id:`conrad`,text:`Paid for his ski racing. Calls him son.`}] },
 
@@ -31,7 +32,8 @@ C.cast.push(
     {unlock:3, title:`The west steps`, body:[`At dawn on Friday, March 12, on the Capitol's west steps, Nico cut a tracker out of her coat lining and left it on the fifteenth step. She couldn't tell him what she knew, so she gave him a riddle: check the year. Three mile high markers on those steps, from three different surveys. The mile moved twice.`,`She almost kissed him. She said, After this is over.`]},
     {unlock:5, title:`The chute`, body:[`At 10:31 on Thursday night, March 18, against her lawyer's advice, she texted Nico: Bell Cord. You and me. Ski the chute with me when this is done. It's the couloir on the Maroon Bells her father skis every spring. They'd planned it on the bus at twelve. He wrote back yes.`]},
     {unlock:6, title:`Two hours`, body:[`On Monday afternoon, March 22, she texted Nico in trail code. She needed two hours and a table, somewhere nobody knew either of them. He booked a room at the Brown Palace on his own card and left her key at the desk in an envelope marked 1A.`]},
-    {unlock:7, title:`Locker 13`, body:[`She was found at 3:40 on the morning of Tuesday, March 23, in a boiler room under the Brown Palace. At 11:48 the night before she had called Nico from a stairwell and reached his voicemail.`,`In October she'd put the spare key to her gym locker, number 13, on his ring. Inside the locker door she'd taped a note for him.`]}],
+    {unlock:7, title:`Locker 13`, body:[`She was found at 3:40 on the morning of Tuesday, March 23, in a boiler room under the Brown Palace. At 11:48 the night before she had called Nico from a stairwell and reached his voicemail.`,`In October she'd put the spare key to her gym locker, number 13, on his ring. Inside the locker door she'd taped a note for him.`]},
+    {unlock:8, title:`Thirty three`, body:[`Her notebook held a riddle in her own hand, circled twice: gold sleeps under thirty three. Nico stood outside 33 Liberty Street, the Federal Reserve, and didn't get it. He got it under the East River, from a bank's pages.`]}],
    quote:{unlock:1, text:`You alive?`},
    ties:[{unlock:1,id:`nico`,text:`Her best friend. He tells her he's fine. She never believes it.`},{unlock:1,id:`conrad`,text:`Her father.`}] },
 
@@ -94,7 +96,8 @@ C.cast.push(
     {unlock:4, title:`Granite`, body:[`On Wednesday night, March 17, he found Nico in a records vault in Englewood, shut him in a cage in the dark, and caught his ankle. He never said a word.`]},
     {unlock:5, title:`3:12`, body:[`The colo's camera has him at Meridian's cage gate at 3:12 on Monday, March 15, holding Nico's badge to the reader. On Thursday he pulled up beside Nico at a red light on Colfax with a split lip and let a strip of Nico's jacket go out his window. That night he walked into Meridian's cage at the colo on a Pellridge badge.`]},
     {unlock:6, title:`One drive`, body:[`On Thursday night a phone rang at the colo's front desk, and he walked out of Meridian's cage with one drive from the old test server, leaving the second half out. On Saturday night a gray Tahoe waited in the colo lot with its lights off and followed Henry's car into town.`]},
-    {unlock:7, title:`Locker thirteen`, body:[`At 10:56 on Tuesday, March 23, he asked the front desk of Harper's climbing gym for locker 13 and said it was his wife's. Minutes later his Tahoe caught Nico on Brighton Boulevard.`]}],
+    {unlock:7, title:`Locker thirteen`, body:[`At 10:56 on Tuesday, March 23, he asked the front desk of Harper's climbing gym for locker 13 and said it was his wife's. Minutes later his Tahoe caught Nico on Brighton Boulevard.`]},
+    {unlock:8, title:`Clark Street`, body:[`On Wednesday, March 24, he followed a woman from a New York bank onto a downtown 2 train, then followed Nico. In the passage by the elevators at Clark Street a man stepped out of an elevator and shot him twice. His last words were to Nico. She never even liked you.`]}],
    quote:{unlock:1, text:`Ja. Erledigt.`},
    ties:[{unlock:1,id:`nico`,text:`Saw his face.`}] },
 
@@ -102,13 +105,15 @@ C.cast.push(
    look:`White American man in his late fifties, big and broad, gray hair, gray stubble, gray overcoat with the collar up, a police lanyard.`,
    sections:[
     {unlock:2, title:`The near miss`, body:[`Lou took Nico's report about the Tahoe in the garage and called it a near miss. He answers his phone on the fifth ring and repeats things back like weather reports.`,`When Nico found a tracker in his gym bag, Lou wanted the serial number, because that's what a judge wants.`]},
-    {unlock:7, title:`A hand by Friday`, body:[`On Tuesday morning, March 23, he showed Nico the Brown Palace's door log: key two on Nico's booking opened the stair door at 11:44. At Nico's request he asked the hotel to keep its whole door system. His DA wants a hand by Friday.`]}],
+    {unlock:7, title:`A hand by Friday`, body:[`On Tuesday morning, March 23, he showed Nico the Brown Palace's door log: key two on Nico's booking opened the stair door at 11:44. At Nico's request he asked the hotel to keep its whole door system. His DA wants a hand by Friday.`]},
+    {unlock:8, title:`Still Friday`, body:[`At six on Wednesday morning, New York time, he texted Nico one line: No tox, no drink. Still Friday.`]}],
    quote:{unlock:2, text:`Don't break it. And don't do anything clever.`},
    ties:[{unlock:2,id:`nico`,text:`Took his report about the garage.`}] },
 
  { id:`varga`, name:`The voice`, role:`An unknown number at two in the morning.`, firstChapter:2, speaker:`Varga`,
    sections:[
-    {unlock:2, title:`Two in the morning`, body:[`At 2:00 on Thursday, March 11, an unknown number called Nico. A soft, unhurried voice with an accent he couldn't place said two sentences and was gone.`]}],
+    {unlock:2, title:`Two in the morning`, body:[`At 2:00 on Thursday, March 11, an unknown number called Nico. A soft, unhurried voice with an accent he couldn't place said two sentences and was gone.`]},
+    {unlock:8, title:`A name`, body:[`A New York bank's file on Calypso Payments, a payment company in Valletta that holds an account at the bank, names its owner: Elias Varga, of Zug.`]}],
    quote:{unlock:2, text:`You run stairs very well, Mr. Vaughn. Stop running.`},
    ties:[{unlock:2,id:`nico`,text:`Knows his name, and his stairs.`}] },
 
@@ -131,8 +136,23 @@ C.cast.push(
  { id:`clare`, name:`Clare Ashdown`, role:`The Annex.`, firstChapter:7, speaker:`Clare`,
    look:`Woman, 34, short dark hair, a navy coat, a paper cup of tea.`,
    sections:[
-    {unlock:7, title:`Teterboro`, body:[`She was waiting by the door of the private terminal at Teterboro on Tuesday night, March 23, drinking tea from a paper cup, when Nico came off Conrad Delaney's plane.`]}],
+    {unlock:7, title:`Teterboro`, body:[`She was waiting by the door of the private terminal at Teterboro on Tuesday night, March 23, drinking tea from a paper cup, when Nico came off Conrad Delaney's plane.`]},
+    {unlock:8, title:`The Promenade`, body:[`On Wednesday morning she found Nico on a bench on the Brooklyn Heights Promenade and set a cup of tea down beside him. She'd talked to Agent Obi. She asked him whether Harper had left him anything.`]}],
    quote:{unlock:7, text:`We've known this aircraft for years.`},
-   ties:[{unlock:7,id:`nico`,text:`Met him off the plane.`}] }
+   ties:[{unlock:7,id:`nico`,text:`Met him off the plane.`}] },
+
+ { id:`leah`, name:`Leah Soto`, role:`Payments operations manager at Wardell National Bank, New York. 31.`, firstChapter:8, speaker:`Leah`,
+   look:`Woman, 31, small, in a dark coat, a bank lanyard tucked out of sight, a thumbnail bitten down to nothing.`,
+   sections:[
+    {unlock:8, title:`Fulton Street`, body:[`Harper met her in February. At 8:15 on Wednesday, March 24, on the downtown platform at Fulton Street, Leah gave Nico eleven pages from a workbook she built on her own laptop: one night of her bank's payments to a customer called Calypso. Her desk had flagged that customer eleven times, and every ticket was closed as no fault found. She knows she'll lose her job for it.`]}],
+   quote:{unlock:8, text:`I return library books early.`},
+   ties:[{unlock:8,id:`harper`,text:`Kept a standing meeting with her.`},{unlock:8,id:`nico`,text:`Gave him the night of March 4.`}] },
+
+ { id:`ivo`, name:`Quarter zip`, role:`The man who stepped out of the elevator at Clark Street.`, firstChapter:8, speaker:`Ivo`,
+   look:`Man, in his forties, rimless glasses, a gray quarter zip, a face you'd forget while you were looking at it.`,
+   sections:[
+    {unlock:8, title:`Clark Street`, body:[`On Wednesday, March 24, at Clark Street station in Brooklyn, he stepped out of an elevator, shot the man from Nico's stairs twice, told Nico to keep running, and rode back up. Twenty minutes later he walked past Nico on the Promenade with a coffee and nodded.`]}],
+   quote:{unlock:8, text:`He likes you.`},
+   ties:[{unlock:8,id:`nico`,text:`Let him go.`}] }
 );
 })();
