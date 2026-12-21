@@ -234,8 +234,8 @@ window.HALCYON_REVIEW.pilot={
     {r:"Datalink weather is a strategy tool.", why:"The picture shows where weather was. Use it to go around an area, not between two cells.", ch:9, sec:10},
     {r:"The rule beats the recommendation.", why:"8 hours is the reg and 12 to 24 is the AIM's advice. Pick the one the question asks for.", ch:8, sec:2},
     {r:"Name the hazardous attitude, then its antidote.", why:"Anti-authority, impulsivity, invulnerability, macho, resignation. The test gives you a thought and wants the match.", ch:8, sec:10},
-    {r:"External pressure feeds get-there-itis.", why:"It's the E in PAVE, and managing it is the biggest key to risk management.", ch:8, sec:11},
-    {r:"Personal minimums only get tighter.", why:"Set them ahead of time, and never loosen them to finish one flight.", ch:8, sec:12},
+    {r:"External pressure feeds get-there-itis.", why:"It's the E in PAVE, and managing it is the biggest key to risk management.", ch:5, sec:5},
+    {r:"Personal minimums only get tighter.", why:"Set them ahead of time, and never loosen them to finish one flight.", ch:5, sec:6},
     {r:"Mark it and move on.", why:"Two minutes a question, most need far less. A blank is wrong, so answer everything.", ch:11, sec:11}
   ],
   contrasts:[
