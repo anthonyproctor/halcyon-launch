@@ -98,7 +98,7 @@
     {"ch": 11, "sec": 11, "h": "After: passengers, reviews, and what's next", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 254
+   "depth": 255
   },
   {
    "id": "PA.I.A.K4",
@@ -631,7 +631,7 @@
     {"ch": 3, "sec": 2, "h": "Rising air cools: lapse rates, cloud bases, and stability", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 238
+   "depth": 240
   },
   {
    "id": "PA.I.C.K3b",
@@ -682,7 +682,7 @@
     {"ch": 3, "sec": 2, "h": "Rising air cools: lapse rates, cloud bases, and stability", "auto": true}
    ],
    "status": "explained",
-   "depth": 87
+   "depth": 89
   },
   {
    "id": "PA.I.C.K3d",
@@ -761,7 +761,7 @@
     {"ch": 8, "sec": 9, "h": "An old forecast, and the sky", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 267
+   "depth": 272
   },
   {
    "id": "PA.I.C.K3g",
@@ -815,7 +815,7 @@
     {"ch": 10, "sec": 5, "h": "Storms out here", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 408
+   "depth": 411
   },
   {
    "id": "PA.I.C.K3i",
@@ -1317,7 +1317,7 @@
     {"ch": 7, "sec": 6, "h": "Balance: arms, moments, and the box you have to stay in", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 341
+   "depth": 342
   },
   {
    "id": "PA.I.F.K2a",
@@ -1467,7 +1467,7 @@
     {"ch": 7, "sec": 6, "h": "Balance: arms, moments, and the box you have to stay in", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 227
+   "depth": 230
   },
   {
    "id": "PA.I.F.K3",
@@ -1496,7 +1496,7 @@
     {"ch": 6, "sec": 7, "h": "Why she pulls left", "auto": true}
    ],
    "status": "practiced",
-   "depth": 242
+   "depth": 243
   },
   {
    "id": "PA.I.G.K1a",
@@ -1528,7 +1528,7 @@
     {"ch": 8, "sec": 7, "h": "Your inner ear lies", "auto": true}
    ],
    "status": "practiced",
-   "depth": 402
+   "depth": 405
   },
   {
    "id": "PA.I.G.K1b",
@@ -1560,7 +1560,7 @@
     {"ch": 12, "sec": 3, "h": "Soft fields, and strips that only go one way", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 416
+   "depth": 442
   },
   {
    "id": "PA.I.G.K1c",
@@ -1593,7 +1593,7 @@
     {"ch": 12, "sec": 2, "h": "The balked landing, by the book", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 615
+   "depth": 616
   },
   {
    "id": "PA.I.G.K1d",
@@ -1622,7 +1622,7 @@
     {"ch": 12, "sec": 3, "h": "Soft fields, and strips that only go one way", "auto": true}
    ],
    "status": "explained",
-   "depth": 156
+   "depth": 159
   },
   {
    "id": "PA.I.G.K1e",
@@ -1679,7 +1679,7 @@
     {"ch": 8, "sec": 1, "h": "Fire, smoke, and electricity", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 272
+   "depth": 274
   },
   {
    "id": "PA.I.G.K1g",
@@ -1939,7 +1939,7 @@
     {"ch": 8, "sec": 7, "h": "Your inner ear lies", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 151
+   "depth": 152
   },
   {
    "id": "PA.I.H.K1e",
@@ -1986,7 +1986,7 @@
     {"ch": 8, "sec": 5, "h": "Carbon monoxide", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 133
+   "depth": 128
   },
   {
    "id": "PA.I.H.K1g",
@@ -2180,7 +2180,7 @@
     {"ch": 5, "sec": 1, "h": "IMSAFE", "auto": true}
    ],
    "status": "practiced",
-   "depth": 145
+   "depth": 146
   },
   {
    "id": "PA.I.H.K4",
@@ -2431,7 +2431,7 @@
     {"ch": 12, "sec": 2, "h": "The balked landing, by the book", "auto": true}
    ],
    "status": "practiced",
-   "depth": 283
+   "depth": 285
   },
   {
    "id": "PA.II.B.K3",
@@ -2616,7 +2616,7 @@
     {"ch": 11, "sec": 6, "h": "Hold short, and red lights in the pavement", "auto": true}
    ],
    "status": "explained",
-   "depth": 127
+   "depth": 129
   },
   {
    "id": "PA.II.D.K3",
@@ -2687,7 +2687,7 @@
     {"ch": 9, "sec": 4, "h": "Flying it at night", "auto": true}
    ],
    "status": "explained",
-   "depth": 141
+   "depth": 144
   },
   {
    "id": "PA.II.D.K6a",
@@ -2710,7 +2710,7 @@
     {"ch": 11, "sec": 6, "h": "Hold short, and red lights in the pavement", "auto": true}
    ],
    "status": "explained",
-   "depth": 18
+   "depth": 19
   },
   {
    "id": "PA.II.D.K6b",
@@ -2801,7 +2801,7 @@
     {"ch": 11, "sec": 6, "h": "Hold short, and red lights in the pavement", "auto": true}
    ],
    "status": "explained",
-   "depth": 72
+   "depth": 74
   },
   {
    "id": "PA.II.F.K1a",
@@ -2848,7 +2848,7 @@
     {"ch": 5, "sec": 8, "h": "Four strokes and two magnetos", "auto": true}
    ],
    "status": "practiced",
-   "depth": 96
+   "depth": 97
   },
   {
    "id": "PA.II.F.K1c",
@@ -2874,7 +2874,7 @@
     {"ch": 7, "sec": 6, "h": "Balance: arms, moments, and the box you have to stay in", "auto": true}
    ],
    "status": "explained",
-   "depth": 222
+   "depth": 223
   },
   {
    "id": "PA.III.A.K1",
@@ -3371,7 +3371,7 @@
     {"ch": 7, "sec": 8, "h": "Ground reference: flying a shape over the ground", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 166
+   "depth": 167
   },
   {
    "id": "PA.IV.C.K1",
@@ -3473,7 +3473,7 @@
     {"ch": 12, "sec": 3, "h": "Soft fields, and strips that only go one way", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 84
+   "depth": 85
   },
   {
    "id": "PA.IV.C.K5",
@@ -3497,7 +3497,7 @@
     {"ch": 12, "sec": 3, "h": "Soft fields, and strips that only go one way", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 132
+   "depth": 133
   },
   {
    "id": "PA.IV.C.K6",
@@ -3604,7 +3604,7 @@
     {"ch": 7, "sec": 8, "h": "Ground reference: flying a shape over the ground", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 166
+   "depth": 167
   },
   {
    "id": "PA.IV.E.K1",
@@ -3765,7 +3765,7 @@
     {"ch": 7, "sec": 8, "h": "Ground reference: flying a shape over the ground", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 166
+   "depth": 167
   },
   {
    "id": "PA.IV.M.K1",
@@ -3869,7 +3869,7 @@
     {"ch": 11, "sec": 7, "h": "The flight, and the numbers", "auto": true}
    ],
    "status": "explained",
-   "depth": 31
+   "depth": 32
   },
   {
    "id": "PA.IV.N.K1",
@@ -3974,7 +3974,7 @@
     {"ch": 12, "sec": 3, "h": "Soft fields, and strips that only go one way", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 259
+   "depth": 261
   },
   {
    "id": "PA.V.A.K2a",
@@ -4242,7 +4242,7 @@
     {"ch": 10, "sec": 2, "h": "True, magnetic, compass", "auto": true}
    ],
    "status": "explained",
-   "depth": 22
+   "depth": 24
   },
   {
    "id": "PA.VI.A.K3",
@@ -4466,7 +4466,7 @@
     {"ch": 5, "sec": 8, "h": "Four strokes and two magnetos", "auto": true}
    ],
    "status": "explained",
-   "depth": 140
+   "depth": 142
   },
   {
    "id": "PA.VI.A.K7",
@@ -4724,7 +4724,7 @@
     {"ch": 11, "sec": 7, "h": "The flight, and the numbers", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 161
+   "depth": 160
   },
   {
    "id": "PA.VII.B.K1",
@@ -4785,7 +4785,7 @@
     {"ch": 6, "sec": 9, "h": "What has to be true before I get out", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 101
+   "depth": 103
   },
   {
    "id": "PA.VII.B.K3",
@@ -4835,7 +4835,7 @@
     {"ch": 12, "sec": 3, "h": "Soft fields, and strips that only go one way", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 137
+   "depth": 136
   },
   {
    "id": "PA.VII.C.K1",
@@ -4896,7 +4896,7 @@
     {"ch": 6, "sec": 9, "h": "What has to be true before I get out", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 101
+   "depth": 103
   },
   {
    "id": "PA.VII.C.K3",
@@ -4944,7 +4944,7 @@
     {"ch": 12, "sec": 3, "h": "Soft fields, and strips that only go one way", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 137
+   "depth": 136
   },
   {
    "id": "PA.VII.D.K1",
@@ -5038,7 +5038,7 @@
     {"ch": 10, "sec": 2, "h": "True, magnetic, compass", "auto": true}
    ],
    "status": "explained",
-   "depth": 22
+   "depth": 24
   },
   {
    "id": "PA.VIII.A.K1b",
@@ -5142,7 +5142,7 @@
     {"ch": 10, "sec": 2, "h": "True, magnetic, compass", "auto": true}
    ],
    "status": "explained",
-   "depth": 22
+   "depth": 24
   },
   {
    "id": "PA.VIII.B.K1b",
@@ -5246,7 +5246,7 @@
     {"ch": 10, "sec": 2, "h": "True, magnetic, compass", "auto": true}
    ],
    "status": "explained",
-   "depth": 22
+   "depth": 24
   },
   {
    "id": "PA.VIII.C.K1b",
@@ -5350,7 +5350,7 @@
     {"ch": 10, "sec": 2, "h": "True, magnetic, compass", "auto": true}
    ],
    "status": "explained",
-   "depth": 22
+   "depth": 24
   },
   {
    "id": "PA.VIII.D.K1b",
@@ -5623,7 +5623,7 @@
     {"ch": 8, "sec": 1, "h": "Fire, smoke, and electricity", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 65
+   "depth": 67
   },
   {
    "id": "PA.IX.A.K2",
@@ -6082,7 +6082,7 @@
     {"ch": 8, "sec": 1, "h": "Fire, smoke, and electricity", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 208
+   "depth": 210
   },
   {
    "id": "PA.IX.C.K4",
@@ -6360,7 +6360,7 @@
     {"ch": 9, "sec": 4, "h": "Flying it at night", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 129
+   "depth": 133
   },
   {
    "id": "PA.XI.A.K4",
@@ -6454,7 +6454,7 @@
     {"ch": 6, "sec": 2, "h": "Who gives way", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 129
+   "depth": 133
   },
   {
    "id": "PA.XI.A.K8",
