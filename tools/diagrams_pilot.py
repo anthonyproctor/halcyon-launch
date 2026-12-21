@@ -2020,7 +2020,7 @@ def c7_spin():
         y += h + 12
     s, y = rows(y + 10, [("When it stops", "Neutralize the rudder, then ease out of the dive without pulling hard enough to stall again.", INK),
                          ("Four phases", "Entry, incipient, developed, recovery.", INK2),
-                         ("Why we don't spin Biscuit", "Spins eat altitude fast. Over Bennett there isn't room above 7,006, the 1,500 AGL minimum, so the ACS asks you to know spins, not fly one.", RED)], 44)
+                         ("Why we don't spin Biscuit", "Spins eat altitude fast. North of Wolcott the first turn alone would take you from 11,500 down to the 10,500 floor, so the ACS asks you to know spins, not fly one.", RED)], 44)
     g += s
     h = y + 12
     return card(h, g, "Spin recovery"), h
