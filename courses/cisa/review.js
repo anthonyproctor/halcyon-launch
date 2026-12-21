@@ -67,8 +67,8 @@ window.HALCYON_REVIEW.cisa={
       {name:"Business impact analysis", d:"Comes first. It sets priorities, MTD, RTO and RPO, and the business owners set the objectives.", ch:7, sec:0},
       {name:"Resilience", d:"Redundancy removes single points of failure. Mirroring and clustering cover a part failing; a second site covers losing the site.", ch:7, sec:1},
       {name:"Backups", d:"Frequency follows the RPO. Keep a copy offsite and out of reach of the network. A restore test is the only proof.", ch:7, sec:2},
-      {name:"Business continuity", d:"The business owns the BCP, built on the BIA. Keep it current, tested and reachable in a disaster, and fix what each test finds.", ch:7, sec:3},
-      {name:"Disaster recovery", d:"IT's plan to restore within the RTO and RPO. Sites from mirrored to cold; tests from tabletop to full interruption.", ch:7, sec:4}
+      {name:"Business continuity", d:"The business owns the BCP, built on the BIA. Keep it current, tested and reachable in a disaster, and fix what each test finds.", ch:10, sec:3}, // BCP and DR move to ch10 in the Nico rebuild (2026-12-21); the ch10 writer sets the real sec
+      {name:"Disaster recovery", d:"IT's plan to restore within the RTO and RPO. Sites from mirrored to cold; tests from tabletop to full interruption.", ch:10, sec:4} // BCP and DR move to ch10 in the Nico rebuild (2026-12-21); the ch10 writer sets the real sec
     ]},
     {group:"Domain 5: Protection of information assets", note:"26 percent. Security, from the front door to the forensic image.", items:[
       {name:"Security policy", d:"Approved at the top and reviewed on a cycle. It's the first document you read in a security audit. Exceptions need an owner, compensating controls and an expiry.", ch:9, sec:0},
@@ -154,7 +154,7 @@ window.HALCYON_REVIEW.cisa={
       {t:"Acceptable interruption window", d:"ISACA's name for the longest acceptable outage.", ch:7, sec:0},
       {t:"Maximum tolerable outage", d:"In ISACA's terms, how long the business can keep running in alternate mode.", ch:7, sec:0},
       {t:"Service delivery objective", d:"The level of service the business has to reach in alternate mode until normal service returns.", ch:7, sec:0},
-      {t:"Mirrored site", d:"A recovery site running a live copy of production. Fastest and most expensive.", ch:7, sec:4},
+      {t:"Mirrored site", d:"A recovery site running a live copy of production. Fastest and most expensive.", ch:10, sec:4}, // ch10 writer sets the real sec
       {t:"Single point of failure", d:"Any one part, person or supplier whose failure stops the whole thing.", ch:7, sec:1}
     ]},
     {group:"Security", items:[
@@ -199,8 +199,8 @@ window.HALCYON_REVIEW.cisa={
     {topic:"RTO vs. RPO", l:["RTO","RPO"], a:"How fast the system has to be back.", b:"How much data, in time, you can afford to lose. It sets backup frequency.", ch:7, sec:0},
     {topic:"Replication vs. backup", l:["Replication","Backup"], a:"Copies changes as they happen, corruption included. Keeps you up.", b:"A point in time copy kept apart. Gets you back to before the damage.", ch:7, sec:1},
     {topic:"Incremental vs. differential restore", l:["Incremental","Differential"], a:"Last full plus every incremental since.", b:"Last full plus the latest differential.", ch:7, sec:2},
-    {topic:"Hot site vs. cold site", l:["Hot","Cold"], a:"Equipped and ready in hours. Costs more.", b:"Space and power only. Cheapest and slowest.", ch:7, sec:4},
-    {topic:"Parallel test vs. full interruption", l:["Parallel","Full interruption"], a:"Recovery systems process real work while production keeps running.", b:"Production stops and work moves to the recovery site. Most thorough, most risk.", ch:7, sec:4},
+    {topic:"Hot site vs. cold site", l:["Hot","Cold"], a:"Equipped and ready in hours. Costs more.", b:"Space and power only. Cheapest and slowest.", ch:10, sec:4}, // ch10 writer sets the real sec
+    {topic:"Parallel test vs. full interruption", l:["Parallel","Full interruption"], a:"Recovery systems process real work while production keeps running.", b:"Production stops and work moves to the recovery site. Most thorough, most risk.", ch:10, sec:4}, // ch10 writer sets the real sec
     {topic:"ITF vs. parallel simulation", l:["Integrated test facility","Parallel simulation"], a:"Your test data, their programs, in live production.", b:"Their real data, your program.", ch:8, sec:6},
     {topic:"Log retention vs. preservation", l:["Retention","Preservation"], a:"Routine keeping for a set period under policy.", b:"Keeping specific logs past routine because an incident or investigation needs them.", ch:8, sec:5},
     {topic:"Symmetric vs. asymmetric", l:["Symmetric","Asymmetric"], a:"One shared key. Fast, for bulk data, but the key has to travel safely.", b:"A key pair. Solves key exchange and signing, slower.", ch:10, sec:0},
