@@ -178,14 +178,14 @@ test("the details show the picture, streaks, time, and per book readiness, chapt
   await expect(det).toContainText("Cast portrait, Ada, PMP");
   await expect(det).toContainText("3 days now, best 7 days");
   await expect(det).toContainText("12.5 hours listened, 2.5 hours read");
-  const pilot = det.locator("dl.bk").filter({ hasText: "Discovery Flight" });
+  const pilot = det.locator("dl.bk").filter({ hasText: "Control Route" });
   await expect(pilot).toContainText(/64, target 80, as of \w{3} \d+/);
   await expect(pilot).toContainText(`1 of ${PILOT_OUT}`); // published chapters or the furthest saved one, as above
   await expect(pilot).toContainText("8.3 hours listened, 1.7 hours read");
   await expect(pilot.locator(".bdl li")).toHaveCount(3);
   await expect(pilot.locator(".bdl li").nth(0)).toContainText("pilot-gone-badge"); // oldest first; a badge the defs no longer have shows its id
   await expect(pilot.locator(".bdl li").nth(1)).toContainText("Current");
-  await expect(pilot.locator(".bdl li").nth(2)).toContainText("Discovery Flight");
+  await expect(pilot.locator(".bdl li").nth(2)).toContainText("Control Route");
   await expect(pilot.locator(".bdl li.back")).toHaveCount(0);
   const pmp = det.locator("dl.bk").filter({ hasText: "Twenty Six Months" });
   await expect(pmp).toContainText("Not enough yet, as of");
