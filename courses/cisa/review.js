@@ -63,7 +63,7 @@ window.HALCYON_REVIEW.cisa={
       {name:"Incidents and problems", d:"Incident management restores service fast. Problem management finds and removes the root cause, often found by trending incidents.", ch:1, sec:5},
       {name:"Change, configuration and patching", d:"Sample from what actually changed in production and trace back to approvals. Emergency changes get approved soon after, by someone who didn't make them.", ch:6, sec:0},
       {name:"Logs", d:"Collected centrally, protected from the people they record, time synchronized, retained under policy, and reviewed.", ch:1, sec:6},
-      {name:"Databases", d:"The DBA's access is individual, logged and reviewed by someone independent. Views limit what a user sees. Normalization stores each fact once.", ch:9, sec:5},
+      {name:"Databases", d:"The DBA's access is individual, logged and reviewed by someone independent. Views limit what a user sees. Normalization stores each fact once.", ch:2, sec:4},
       {name:"Business impact analysis", d:"Comes first. It sets priorities, MTD, RTO and RPO, and the business owners set the objectives.", ch:7, sec:0},
       {name:"Resilience", d:"Redundancy removes single points of failure. Mirroring and clustering cover a part failing; a second site covers losing the site.", ch:7, sec:1},
       {name:"Backups", d:"Frequency follows the RPO. Keep a copy offsite and out of reach of the network. A restore test is the only proof.", ch:7, sec:2},
@@ -71,11 +71,11 @@ window.HALCYON_REVIEW.cisa={
       {name:"Disaster recovery", d:"IT's plan to restore within the RTO and RPO. Sites from mirrored to cold; tests from tabletop to full interruption.", ch:10, sec:4} // BCP and DR move to ch10 in the Nico rebuild (2026-12-21); the ch10 writer sets the real sec
     ]},
     {group:"Domain 5: Protection of information assets", note:"26 percent. Security, from the front door to the forensic image.", items:[
-      {name:"Security policy", d:"Approved at the top and reviewed on a cycle. It's the first document you read in a security audit. Exceptions need an owner, compensating controls and an expiry.", ch:9, sec:0},
-      {name:"Physical access", d:"Named badges with least privilege and an expiry, mantraps against tailgating, and regular review of who holds access.", ch:9, sec:1},
-      {name:"Environmental controls", d:"UPS for short outages, generator for long ones, pre-action sprinklers or a clean gas agent to protect equipment, all monitored and tested.", ch:9, sec:2},
-      {name:"Identity and access", d:"Unique IDs make accountability possible. Least privilege, owner approval, changes driven by HR events, periodic access reviews.", ch:9, sec:3},
-      {name:"Segregation of duties", d:"Split authorizing, recording, custody and reconciling. Where you can't, an independent review compensates.", ch:9, sec:4},
+      {name:"Security policy", d:"Approved at the top and reviewed on a cycle. It's the first document you read in a security audit. Exceptions need an owner, compensating controls and an expiry.", ch:10, sec:0}, // ch10 writer sets the real sec
+      {name:"Physical access", d:"Named badges with least privilege and an expiry, mantraps against tailgating, and regular review of who holds access.", ch:4, sec:6},
+      {name:"Environmental controls", d:"UPS for short outages, generator for long ones, pre-action sprinklers or a clean gas agent to protect equipment, all monitored and tested.", ch:10, sec:2}, // ch10 writer sets the real sec
+      {name:"Identity and access", d:"Unique IDs make accountability possible. Least privilege, owner approval, changes driven by HR events, periodic access reviews.", ch:3, sec:5},
+      {name:"Segregation of duties", d:"Split authorizing, recording, custody and reconciling. Where you can't, an independent review compensates.", ch:10, sec:1}, // ch10 writer sets the real sec
       {name:"Encryption and keys", d:"Symmetric for bulk data, asymmetric for key exchange, hashes to show change. Keys live apart from data, ideally in an HSM, under dual control.", ch:10, sec:1},
       {name:"PKI", d:"The RA checks who you are, the CA issues and revokes. Keep the root CA offline and revocation status current.", ch:10, sec:2},
       {name:"Network and endpoint", d:"Segment critical systems, give firewall rules owners and reviews, and cover every critical endpoint. IDS detects, IPS blocks.", ch:10, sec:3},
@@ -160,8 +160,8 @@ window.HALCYON_REVIEW.cisa={
     {group:"Security", items:[
       {t:"Non-repudiation", d:"The signer can't credibly deny signing. It depends on exclusive control of the private key.", ch:10, sec:2},
       {t:"Split knowledge and dual control", d:"No one holds a whole key, and two people have to act together.", ch:10, sec:1},
-      {t:"Crossover error rate", d:"Where a biometric's false acceptance and false rejection rates meet. Lower is better.", ch:9, sec:3},
-      {t:"Mantrap", d:"Two interlocking doors that let one person through at a time.", ch:9, sec:1},
+      {t:"Crossover error rate", d:"Where a biometric's false acceptance and false rejection rates meet. Lower is better.", ch:3, sec:5},
+      {t:"Mantrap", d:"Two interlocking doors that let one person through at a time.", ch:4, sec:6},
       {t:"Zero trust", d:"Nothing is trusted for being inside the network. Every request is checked.", ch:10, sec:3},
       {t:"Honeypot", d:"A decoy system with no real data, there to detect and study intruders.", ch:10, sec:3},
       {t:"Complementary user entity controls", d:"Controls a provider's SOC report assumes the customer runs.", ch:10, sec:5},
@@ -176,7 +176,7 @@ window.HALCYON_REVIEW.cisa={
     {r:"Accountability can't be outsourced or insured away.", why:"A vendor can do the work and insurance can pay for a loss, but the organization and its board still own the risk.", ch:4, sec:0},
     {r:"The business owns its data, risks and recovery targets.", why:"Data owners classify and approve access. Process owners set RTO and RPO. IT carries them out.", ch:4, sec:2},
     {r:"Evidence beats assurances.", why:"Independent, written, directly obtained evidence, and re-performance over a manager's word.", ch:1, sec:4},
-    {r:"A control on paper isn't a control.", why:"A policy shows intent. Only testing shows whether it operates.", ch:9, sec:0},
+    {r:"A control on paper isn't a control.", why:"A policy shows intent. Only testing shows whether it operates.", ch:10, sec:0}, // ch10 writer sets the real sec
     {r:"Build the control into the system.", why:"A system enforced control beats a procedure people have to remember, and controls are cheapest at design.", ch:5, sec:3},
     {r:"Compensating controls must cover the same risk.", why:"And they have to be shown to work. A check after the money's gone doesn't replace one meant to stop it.", ch:12, sec:6},
     {r:"Fix the cause, not the symptom.", why:"Recurring incidents call for problem management, and a failed recovery test calls for finding out why.", ch:1, sec:5},
