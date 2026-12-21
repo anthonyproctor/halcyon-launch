@@ -123,7 +123,17 @@ test.describe("practice exams and final", () => {
     expect(await page.evaluate(() => window.HALCYON_DATA.salvage.mock.map(p => p.part))).toHaveLength(6);
   });
 
+  test("until the final is written, every page that would show it says it isn't out yet", async ({ page }) => {
+    test.skip(!!sal.final, "the final is in");
+    const e = errors(page);
+    await page.goto("/#salvage/home"); await expect(page.locator("#finalsoon")).toHaveText("The final assessment isn't out yet."); await expect(page.locator("#finalbtn")).toHaveCount(0);
+    await page.goto("/#salvage/progress"); await expect(page.locator("#page .finish")).toContainText("not out yet"); await expect(page.locator("#page")).toContainText("The final assessment isn't out yet.");
+    for (const v of ["final", "certificate"]) { await page.goto("/#salvage/" + v); await expect(page.locator("#page .story")).toHaveText("The final assessment isn't out yet.") }
+    expect(e).toEqual([]);
+  });
+
   test("each book's final asks its own questions, one after the other in the same visit", async ({ page }) => {
+    test.skip(!sal.final, "its final isn't in yet");
     const e = errors(page);
     for (const [id, n] of [["salvage", sal.planned], ["pmp", pmp.planned], ["salvage", sal.planned]]) {
       await page.goto(`/#${id}/final`);

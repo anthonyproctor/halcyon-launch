@@ -1209,7 +1209,7 @@ function openLesson(n){openChapter("full",n);const p=steps(CH).findIndex(x=>x.k=
 function finalRender(){setTimeout(ambSync,0); // render() runs navSync; a deferred one here could undo a hash change made right after a confirm dialog
   $("railgame").hidden=true;$("mockcard").hidden=true;
   const qs=finalQuestions(),byId=finalById(),F=finalGet(),cd=courseDone(),pass=COURSE.finalPass||70;
-  if(!COURSE.final||!qs.length){$("page").innerHTML=`<div class="kicker">Final assessment</div><h1>Final assessment</h1><div class="story"><p>This course doesn't have a final assessment yet.</p></div>`;return}
+  if(!COURSE.final||!qs.length){$("page").innerHTML=`<div class="kicker">Final assessment</div><h1>Final assessment</h1><div class="story"><p>${finalSoon()?FINAL_SOON:"This course doesn't have a final assessment yet."}</p></div>`;return}
   if(FINAL_SHOW){const a=F.list.find(x=>x.id===FINAL_SHOW);if(a)return finalResults(a,byId);FINAL_SHOW=null}
   if(!FS){const last=F.list[F.list.length-1],cert=certAttempt();
     $("page").innerHTML=`<div class="kicker">${esc(COURSE.full_title||COURSE.title)} · Final assessment</div><h1>Final assessment</h1>
@@ -1285,10 +1285,13 @@ function renderVerify(){setTimeout(ambSync,0);TRACK="verify";$("railgame").hidde
   $("verform").onsubmit=e=>{e.preventDefault();const id=$("v-id").value.trim(),d=$("v-date").value.trim(),h=$("v-hours").value.trim(),code=$("v-code").value.trim().toUpperCase().replace(/[^0-9A-F]/g,"");
     const ok=!!(id&&d&&h&&code)&&finalCode(id,d,(+h).toFixed(1)).replace(/-/g,"")===code;
     $("verout").innerHTML=ok?`<div class="callout verok"><b>It matches.</b> The code fits that attempt, date, and hours.</div>`:`<div class="callout verbad"><b>It doesn't match.</b> At least one of the four values isn't what was issued. Check for typos first.</div>`};navSync()}
-function finalHomeHTML(){if(!COURSE.final)return "";const cd=courseDone(),F=finalGet(),last=F.list[F.list.length-1],cert=certAttempt();
+// a book whose practice exams are out and whose final is still being written says so wherever the final would be
+function finalSoon(c){c=c||COURSE;return !c.final&&!!c.finalPass&&!!c.mockForms}
+const FINAL_SOON="The final assessment isn't out yet.";
+function finalHomeHTML(){if(finalSoon())return `<h2>Final assessment</h2><div class="card mockhome"><p id="finalsoon">${FINAL_SOON}</p></div>`;if(!COURSE.final)return "";const cd=courseDone(),F=finalGet(),last=F.list[F.list.length-1],cert=certAttempt();
   return `<h2>Final assessment</h2><div class="card mockhome"><p>100 questions, ${COURSE.finalPass||70} percent to pass. Pass it to get your certificate of completion. ${cd.all?"":`It opens when you've finished all ${cd.n} chapters (${cd.done} done).`} ${last?`Last attempt: <b>${last.right} of ${last.total}</b>, ${last.pass?"passed":"not yet"}.`:""}</p><button class="btn" type="button" id="finalbtn">Open the final assessment</button>${cert?` <button class="btn ghost" type="button" id="certbtn">Your certificate</button>`:""}</div>`}
 function wireFinalHome(){const b=$("finalbtn");if(b)b.onclick=()=>openFinal();const c=$("certbtn");if(c)c.onclick=()=>openCert()}
-function finalDashHTML(){if(!COURSE.final)return "";const F=finalGet(),cd=courseDone(),cert=certAttempt();
+function finalDashHTML(){if(finalSoon())return `<h2>Final assessment</h2><p class="prog">${FINAL_SOON}</p>`;if(!COURSE.final)return "";const F=finalGet(),cd=courseDone(),cert=certAttempt();
   const rows=F.list.slice().reverse().map(a=>`<tr><td>${esc(logDay(a.date))}</td><td class="num">${a.right}/${a.total} (${Math.round(a.right/a.total*100)}%)</td><td>${a.pass?"Passed":"Not yet"}${a.preview?" · preview":""}</td><td class="num">${esc(a.hours)}</td></tr>`).join("");
   return `<h2>Final assessment</h2><p class="prog">${cd.all?`All ${cd.n} chapters done, so it's unlocked. Pass it and you'll get the certificate of completion.`:`It opens when you've finished all ${cd.n} chapters. You've finished ${cd.done}. Pass it and you'll get the certificate of completion.`}</p>${rows?`<div class="tablewrap"><table><tr><th>Date</th><th>Score</th><th>Result</th><th>Logged hours</th></tr>${rows}</table></div>`:""}<div class="bar"><button class="btn small" type="button" id="finalbtn">Open the final assessment</button>${cert?`<button class="btn small ghost" type="button" id="certbtn">Your certificate</button>`:""}</div>`}
 
@@ -1331,6 +1334,7 @@ function finishHTML(){const P=bookProgress(false),H=mockHistAll().filter(a=>a.to
   if(hasMock()||H.length){const best=H.reduce((m,a)=>{const v=a.right/a.total*100;return !m||v>m.v?{v,a}:m},null);
     rows.push([best?"now":"todo","Practice exam",best?`best score ${Math.round(best.v)}%${best.a.mode==="practice"?" (practice mode)":""}`:"not started",""])}
   if(COURSE.final){const cd=courseDone(),cert=certAttempt();rows.push([cert?"done":cd.all?"now":"todo","Final assessment",cert?"passed":cd.all?"unlocked":"locked",""])}
+  else if(finalSoon())rows.push(["todo","Final assessment","not out yet",""]);
   return `<h2 class="finishh">Finish line</h2><ol class="finish" aria-label="Finish line">${rows.map(([st,h,v,bar])=>`<li class="${st}"><span class="ft"><span class="fh">${h}</span> <span class="fv">${esc(v)}</span></span>${bar}</li>`).join("")}</ol>`}
 function renderDash(){setTimeout(ambSync,0);setTimeout(navSync,0);
   TRACK="dash";$("railgame").hidden=true;$("mockcard").hidden=true;
@@ -2591,7 +2595,7 @@ async function routeTo(h){HASH_KNOWN=location.hash;const tok=navNext(),p=String(
   if(tok!==NAV)return true;
   if((v==="review"||v==="writing")&&!whole(c)){bookWait(c);if(!(await bookWhole(c))&&tok===NAV)return bookFail(c,()=>routeTo(h)),true;if(tok!==NAV)return true} // whether the book has one is in its later files
   if(v==="full"&&chNums(c).includes(n)||v==="ref"&&TRACKS.ref.list().find(x=>x.num===n)){await openChapter(v,n);return true}
-  if(v==="listen"){renderBook();return true}if(v==="notes"){renderNotes();return true}if(v==="about"){renderAbout();return true}if(v==="cast"||v==="world"){renderCast();return true}if(v==="map"&&c.map){await openMap(tok);return true}if(v==="guide"){renderFieldGuide(p[2]);return true}if(v==="review"&&rvData()){renderReview();return true}if(v==="writing"&&wrData()){renderWriting(p[2]);return true}if(v==="progress"){if(p[2]==="log")openLog();else renderDash();return true}if(v==="mock"){const sm=/^sitting(\d*)$/.exec(p[2]||"");openMock(sm?SIT_F:p[2]?n:undefined,sm&&sm[1]?+sm[1]-1:0);return true}if(v==="final"&&c.final){await openFinal();return true}if(v==="certificate"&&c.final){await openCert();return true}
+  if(v==="listen"){renderBook();return true}if(v==="notes"){renderNotes();return true}if(v==="about"){renderAbout();return true}if(v==="cast"||v==="world"){renderCast();return true}if(v==="map"&&c.map){await openMap(tok);return true}if(v==="guide"){renderFieldGuide(p[2]);return true}if(v==="review"&&rvData()){renderReview();return true}if(v==="writing"&&wrData()){renderWriting(p[2]);return true}if(v==="progress"){if(p[2]==="log")openLog();else renderDash();return true}if(v==="mock"){const sm=/^sitting(\d*)$/.exec(p[2]||"");openMock(sm?SIT_F:p[2]?n:undefined,sm&&sm[1]?+sm[1]-1:0);return true}if((v==="final"||v==="certificate")&&finalSoon(c)||v==="final"&&c.final){await openFinal();return true}if(v==="certificate"&&c.final){await openCert();return true}
   renderHome();renderRail();return true}
 /* a hash change is always a new address: the engine itself only ever writes the address with replaceState (noteRoute), which fires no event.
    It used to skip a hash equal to the saved route, but that route lags a page that's still loading (and the render after a quick A, B, A),
@@ -2979,7 +2983,7 @@ function renderHome(){setTimeout(ambSync,0);setTimeout(navSync,0);
    <div class="ctiles">${full.map(c=>tile("full",c)).join("")}</div>`}
    ${!part&&ref.length?`<h2>Refresher <span class="prog">${ref.length} chapters · a fast review</span></h2><div class="ctiles">${ref.map(c=>tile("ref",c)).join("")}</div>`:""}
    ${!mk?homeHold():`<h2>Practice exam</h2><div class="card mockhome">${!hasMock()?`<p id="mocksoon">${MOCK_SOON}</p>`:`<p>${COURSE.mockShort||"A full practice exam."} ${last?(multiForm()?`${esc(formLabel(last.f))}. `:"")+lastLine(last):"You haven't taken one yet."}</p><button class="btn" type="button" id="mockbtn">Open the practice exam</button>`}${mk&&part&&(COURSE.id==="pmp"||COURSE.review||COURSE.writing||(COURSE.scripts||[]).some(x=>/(^|\/)(review|writing)\.js$/.test(x)))?homeHold():""}${rvData()?`<button class="btn ghost" type="button" id="rvbtn">Exam week review</button>`:""}${wrData()?`<button class="btn ghost" type="button" id="wrbtn">Argumentative Writing</button>`:""}</div>`}
-   ${part?(COURSE.final?homeHold():""):finalHomeHTML()}
+   ${part&&!finalSoon()?(COURSE.final?homeHold():""):finalHomeHTML()}
    <div class="quick"><button class="card qlink" type="button" id="qprog"><b>Progress</b><span class="prog">Scores, the ${ALLT().length}-task map, practice sets</span></button><button class="card qlink" type="button" id="qcast"><b>World</b><span class="prog">The people, and the places they work</span></button>${COURSE.map?`<button class="card qlink" type="button" id="qmap"><b>Network map</b><span class="prog">${esc(MAPLINE)}</span></button>`:""}</div>`;
   const pg=$("page");if(!part){wireLabWait();wireFinalHome()}if(part)bookWhole(COURSE);
   $("resume").onclick=()=>lp?lp[1]():openChapter("full",1);

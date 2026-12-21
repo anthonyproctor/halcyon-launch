@@ -666,14 +666,14 @@ test("the practice exam isn't loaded at the start, and opens offline from the wo
 
 test("the second PMP book's practice exam and final open offline too", async ({ page, browserName }) => {
   await openApp(page);
-  const files = await page.evaluate(() => { const c = window.HALCYON_COURSES.find(x => x.id === "salvage"); return c.status === "live" && c.mockForms ? [...c.mockFiles, c.final].map(x => "/" + c.root + x) : [] });
+  const files = await page.evaluate(() => { const c = window.HALCYON_COURSES.find(x => x.id === "salvage"); return c.status === "live" && c.mockForms ? [...c.mockFiles, ...(c.final ? [c.final] : [])].map(x => "/" + c.root + x) : [] });
   test.skip(!files.length, "its practice exams aren't in yet");
   await expect.poll(() => page.evaluate(async L => { const k = (await caches.keys()).find(x => /^halcyon-v/.test(x)), c = await caches.open(k); return (await Promise.all(L.map(u => c.match(u)))).every(Boolean) }, files), { timeout: 30_000 }).toBe(true);
   await goOffline(page, browserName);
   await page.goto("about:blank"); await page.goto(P("#salvage/mock/2"));
   await expect(page.locator("#page h1")).toHaveText("Practice exam 2", { timeout: 20_000 });
   await page.goto(P("#salvage/final"));
-  await expect(page.locator("#fpreview")).toBeVisible({ timeout: 20_000 });
+  if (files.some(f => /final/.test(f))) await expect(page.locator("#fpreview")).toBeVisible({ timeout: 20_000 }); else await expect(page.locator("#page")).toContainText("isn't out yet");
   await goOnline(page, browserName);
 });
 
