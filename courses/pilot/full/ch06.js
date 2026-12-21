@@ -404,7 +404,7 @@
         `He wrote three endorsements in my real logbook. Cross country, airplane. Cross country, Cessna 172. And this flight, today, planning reviewed, prepared to make the flight safely under the known conditions. According to the other logbook he was the instructor who'd trained me for cross country, at night. So he could.`,
         `<span class="said" data-who="Voss">"Abby flew you to Leadville on Tuesday. She's thorough,"</span> Voss said, blotting the ink. <span class="said" data-who="Voss">"Thirty six days."</span> He didn't say until what. He didn't have to. May second was written on every calendar at Eagle.`,
         `Rourke carried a duffel out to Biscuit and buckled it into the back seat like a kid.`,
-        `Abby's solo packet was on the passenger seat of my truck, open to 61.89, where I'd left it Thursday. Haines was in there. The only town in the whole list of what a student can't do. I'd read it and hadn't said a word about it to anybody.`,
+        `Abby's solo packet was on the passenger seat of my truck, open to 61.89, where I'd left it Thursday. Haines was in there. One of three Alaska towns in the whole list of what a student can't do. I'd read it and hadn't said a word about it to anybody.`,
         `Where Voss signs, I go. That was the deal I'd asked for.`],
       opts:[
         {t:`It's fine. His endorsement covers everything on the flight he reviewed.`, s:0, d:{trust:-3,conf:-1,health:-2},

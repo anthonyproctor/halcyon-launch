@@ -24,9 +24,10 @@
 //   F  39.891N 104.718W, 5.4 NM at 331 true, on Denver International: Area A, surface to 12,000. Label 120 over SFC.
 //   Bennett and Cherry Creek Reservoir were left out on purpose: both sit on a Class D boundary line on this chart.
 //
-// Ch 5 weight and balance: Biscuit's numbers exactly as ch05.js uses them (basic empty 1,486 lb at +39.5, moment 58,697; front seats +37,
-// rear +73, baggage +95 max 120 lb, fuel +48, 40 gal usable at 6 lb/gal, max 2,300 lb; CG +35.0 to +47.3 at 1,950 lb or less, +38.5 to
-// +47.3 at 2,300 lb, straight line between, from TCDS 3A12). Russ's sheet and the weight shift are scene f5s10.
+// Ch 12 weight and balance (moved from ch5, 2026-12-22, per the Payload bible): Biscuit's numbers exactly as ch12.js uses them (May 20
+// sheet: basic empty 1,442 lb at +39.37, moment 56,772; front seats +37, rear +73, baggage +95 max 120 lb, fuel +48, 40 gal usable at
+// 6 lb/gal, max 2,300 lb; CG +35.0 to +47.3 at 1,950 lb or less, +38.5 to +47.3 at 2,300 lb, straight line between, from TCDS 3A12).
+// The meadow load and the bag in the lap are scenes f12s5 and f12s6.
 //
 // Ch 9 wind triangle: the chapter's formulas (WCA = asin(ws sin(wd minus TC) / TAS), GS = TAS cos WCA minus ws cos(wd minus TC)),
 // TAS 105, wind 320 true at 16, and the nav log legs in scene f9s6: BEND to Strasburg TC 046 (WCA -9, TH 037, GS 103) and
@@ -120,32 +121,6 @@ LABS.pilot={
     sol:[`120 over SFC: the surface area around the big airport goes from the ground to 12,000. That's the bottom tier of the upside down wedding cake.`]}
   ]}],
 
-5:[{id:"p5wb",kind:"calc",title:"Load Biscuit",
-  hook:[`Here's Biscuit's sheet as a calculator. Same empty weight, same arms, same envelope as the binder.`,`Slide people and fuel around and watch the dot. Then load Russ's softball trip and tell me what you see. Don't trust the dot more than your own arithmetic. Check one by hand.`],
-  inputs:[{id:"front",label:"Front seats",min:0,max:400,step:1,value:312,unit:"lb"},{id:"rear",label:"Rear seats",min:0,max:400,step:1,value:0,unit:"lb"},{id:"bag",label:"Baggage",min:0,max:120,step:1,value:20,unit:"lb"},{id:"fuel",label:"Fuel",min:0,max:40,step:0.5,value:40,unit:"gal"}],
-  presets:[{label:"You and Abby",v:{front:312,rear:0,bag:20,fuel:40}},{label:"Russ's sheet",v:{front:180,rear:380,bag:120,fuel:20}},{label:"Dev moves up front",v:{front:370,rear:190,bag:120,fuel:20}}],
-  compute:v=>{const it=[[1486,39.5],[v.front,37],[v.rear,73],[v.bag,95],[v.fuel*6,48]];const W=it.reduce((a,x)=>a+x[0],0);const M=58697+it.slice(1).reduce((a,x)=>a+x[0]*x[1],0);const cg=M/W;
-    const fwd=W<=1950?35:35+(W-1950)*0.01;const zW=W-v.fuel*6,zcg=(M-v.fuel*6*48)/zW;const over=W>2300,fwdOut=cg<fwd-1e-9,aftOut=cg>47.3+1e-9;
-    const ok=!over&&!fwdOut&&!aftOut;
-    const X=c=>40+(c-34)/(48.5-34)*440,Y=w=>210-(w-1400)/(2400-1400)*190;
-    const env=[[35,1400],[35,1950],[38.5,2300],[47.3,2300],[47.3,1400]].map(([c,w])=>`${X(c).toFixed(1)},${Y(w).toFixed(1)}`).join(" ");
-    const svg=`<svg viewBox="0 0 500 240" role="img" aria-label="CG envelope with the current load at ${f2(cg)} inches and ${f0(W)} pounds"><polygon points="${env}" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-width="2"/><g font-size="11" fill="currentColor" opacity=".7">${[35,38,41,44,47].map(c=>`<text x="${X(c)}" y="230" text-anchor="middle">${c}</text>`).join("")}${[1500,1800,2100,2300].map(w=>`<text x="34" y="${Y(w)+4}" text-anchor="end">${w}</text>`).join("")}<text x="260" y="15" text-anchor="middle">Weight (lb) up, CG (inches aft of datum) across</text></g><line x1="${X(zcg)}" y1="${Y(zW)}" x2="${X(cg)}" y2="${Y(W)}" stroke="currentColor" stroke-dasharray="4 4" opacity=".6"/><circle cx="${X(zcg)}" cy="${Y(zW)}" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="${X(Math.min(48.5,Math.max(34,cg)))}" cy="${Y(Math.min(2400,W))}" r="7" fill="${ok?"#2e7350":"#c0392b"}" stroke="#fff" stroke-width="2"/></svg>`;
-    return {rows:[["Total weight",f0(W)+" lb",over?"bad":""],["Total moment",f0(M)+" lb-in"],["CG",f2(cg)+" in",fwdOut||aftOut?"bad":"good"],["Forward limit here",f2(fwd)+" in"],["Aft limit","47.30 in"],["Room to max gross",f0(2300-W)+" lb",over?"bad":""]],svg,
-      note:over?`Over 2,300 lb by ${f0(W-2300)} lb. Not legal to fly.`:aftOut?`CG is aft of 47.3. Not legal, and the dangerous side to be on.`:fwdOut?`CG is forward of the limit at this weight.`:`Inside the envelope. The hollow dot is the same load with the fuel burned off.`,noteCls:ok?"good":"bad"}},
-  source:`Biscuit's numbers from chapter 5: empty weight from her current weight and balance report, arms and the CG envelope from FAA Type Certificate Data Sheet 3A12 for the 172N. Practice only. Use the airplane's own paperwork to fly.`,
-  questions:[
-   {id:"russ",type:"choice",q:`Load Russ's sheet: Russ at 180 up front, Mike and Dev at 380 in back, 120 pounds of clubs, 20 gallons. Can he go?`,
-    opts:[`Yes. It's under 2,300 and inside the envelope.`,`No. It's over 2,300 pounds.`,`No. The CG is aft of 47.3.`],a:2,
-    hints:[`Tap "Russ's sheet" and look at the total weight and the CG.`,`He's under max gross. Check the CG against the aft limit.`],
-    sol:[`2,286 pounds and 110,257 pound inches. 110,257 ÷ 2,286 = 48.23 inches. The aft limit is 47.3 at every weight, so it's almost an inch aft. Under gross means nothing if the dot's outside the box.`]},
-   {id:"shift",type:"number",q:`Move Dev up front. What's the new CG, in inches aft of the datum?`,a:45.24,tol:0.05,unit:"inches",
-    hints:[`Tap "Dev moves up front", or work the weight shift formula: CG change = weight moved × distance ÷ total weight.`,`190 pounds moving from 73 to 37 is 36 inches.`],
-    sol:[`190 × 36 = 6,840. ÷ 2,286 = 2.99 inches forward. 48.23 minus 2.99 = 45.24. Same weight, and now it's inside, with room.`]},
-   {id:"fuel",type:"number",q:`With Dev up front and the clubs still in back, what's the most fuel Russ can carry and stay at or under 2,300 pounds? Gallons.`,a:22.33,tol:0.35,unit:"gallons",
-    hints:[`Find the weight without any fuel, then see how many pounds are left under 2,300.`,`Fuel weighs 6 pounds a gallon.`],
-    sol:[`Without fuel: 1,486 + 370 + 190 + 120 = 2,166 pounds. 2,300 minus 2,166 = 134 pounds. 134 ÷ 6 = 22.3 gallons, so call it 22. At 22.3 the CG is about 45.3, still inside. He planned 20, so he's legal, with not much to spare.`]}
-  ]}],
-
 9:[{id:"p9e6b",kind:"calc",title:"The wind triangle",
   hook:[`This is the wind side of an E6B, without the little dot and the grid. Put in the course, your airspeed, and the wind, and it gives you heading and groundspeed and draws the triangle.`,`Use it to check the rest of Jordan's nav log. The drawing's just there so you can see which way you're crabbing.`],
   inputs:[{id:"tc",label:"True course",min:0,max:359,step:1,value:358,unit:"°"},{id:"tas",label:"True airspeed",min:60,max:140,step:1,value:105,unit:"kt"},{id:"wd",label:"Wind from",min:0,max:359,step:1,value:320,unit:"° true"},{id:"ws",label:"Wind speed",min:0,max:40,step:1,value:16,unit:"kt"}],
@@ -176,6 +151,32 @@ LABS.pilot={
    {id:"gs2",type:"number",q:`Groundspeed on that one?`,a:91,tol:1,unit:"knots",
     hints:[`Most of that wind is on the nose now.`],
     sol:[`105 × cos 4.4 = 104.7. 16 × cos 30 = 13.9. 104.7 minus 13.9 = 90.8, about 91 knots. Same wind, a lot more headwind. That's why the last leg home always takes longer than you think.`]}
+  ]}],
+
+12:[{id:"p5wb",kind:"calc",title:"Load Biscuit",
+  hook:[`Biscuit's May sheet as a calculator. The new empty weight, the same arms and the same envelope as Marisol's binder.`,`Slide people and fuel around and watch the dot. Load the meadow flight, then the ride I promised Tavo, then put the bag where Voss wanted it. Don't trust the dot more than your own arithmetic. I checked one by hand at the pump.`],
+  inputs:[{id:"front",label:"Front seats",min:0,max:400,step:1,value:353,unit:"lb"},{id:"rear",label:"Rear seats",min:0,max:400,step:1,value:0,unit:"lb"},{id:"bag",label:"Baggage",min:0,max:120,step:1,value:31,unit:"lb"},{id:"fuel",label:"Fuel",min:0,max:40,step:0.5,value:34,unit:"gal"}],
+  presets:[{label:"The meadow",v:{front:353,rear:0,bag:31,fuel:34}},{label:"The ride out of Leadville",v:{front:308,rear:185,bag:40,fuel:40}},{label:"The bag in his lap",v:{front:384,rear:0,bag:0,fuel:34}}],
+  compute:v=>{const it=[[1442,39.37],[v.front,37],[v.rear,73],[v.bag,95],[v.fuel*6,48]];const W=it.reduce((a,x)=>a+x[0],0);const M=56772+it.slice(1).reduce((a,x)=>a+x[0]*x[1],0);const cg=M/W;
+    const fwd=W<=1950?35:35+(W-1950)*0.01;const zW=W-v.fuel*6,zcg=(M-v.fuel*6*48)/zW;const over=W>2300,fwdOut=cg<fwd-1e-9,aftOut=cg>47.3+1e-9;
+    const ok=!over&&!fwdOut&&!aftOut;
+    const X=c=>40+(c-34)/(48.5-34)*440,Y=w=>210-(w-1400)/(2400-1400)*190;
+    const env=[[35,1400],[35,1950],[38.5,2300],[47.3,2300],[47.3,1400]].map(([c,w])=>`${X(c).toFixed(1)},${Y(w).toFixed(1)}`).join(" ");
+    const svg=`<svg viewBox="0 0 500 240" role="img" aria-label="CG envelope with the current load at ${f2(cg)} inches and ${f0(W)} pounds"><polygon points="${env}" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-width="2"/><g font-size="11" fill="currentColor" opacity=".7">${[35,38,41,44,47].map(c=>`<text x="${X(c)}" y="230" text-anchor="middle">${c}</text>`).join("")}${[1500,1800,2100,2300].map(w=>`<text x="34" y="${Y(w)+4}" text-anchor="end">${w}</text>`).join("")}<text x="260" y="15" text-anchor="middle">Weight (lb) up, CG (inches aft of datum) across</text></g><line x1="${X(zcg)}" y1="${Y(zW)}" x2="${X(cg)}" y2="${Y(W)}" stroke="currentColor" stroke-dasharray="4 4" opacity=".6"/><circle cx="${X(zcg)}" cy="${Y(zW)}" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="${X(Math.min(48.5,Math.max(34,cg)))}" cy="${Y(Math.min(2400,W))}" r="7" fill="${ok?"#2e7350":"#c0392b"}" stroke="#fff" stroke-width="2"/></svg>`;
+    return {rows:[["Total weight",f0(W)+" lb",over?"bad":""],["Total moment",f0(M)+" lb-in"],["CG",f2(cg)+" in",fwdOut||aftOut?"bad":"good"],["Forward limit here",f2(fwd)+" in"],["Aft limit","47.30 in"],["Room to max gross",f0(2300-W)+" lb",over?"bad":""]],svg,
+      note:over?`Over 2,300 lb by ${f0(W-2300)} lb. Not legal to fly.`:aftOut?`CG is aft of 47.3. Not legal, and the dangerous side to be on.`:fwdOut?`CG is forward of the limit at this weight.`:`Inside the envelope. The hollow dot is the same load with the fuel burned off.`,noteCls:ok?"good":"bad"}},
+  source:`Biscuit's numbers from chapter 12: empty weight from her May 20 weight and balance report (1,442 lb, moment 56,772), arms and the CG envelope from FAA Type Certificate Data Sheet 3A12 for the 172N. Practice only. Use the airplane's own paperwork to fly.`,
+  questions:[
+   {id:"meadow",type:"number",q:`Load the meadow flight: me 178 and Voss 175 up front, the bag 31 in the baggage area, 34 gallons usable. What's the CG, in inches aft of the datum?`,a:40.67,tol:0.05,unit:"inches",
+    hints:[`Tap "The meadow" and read the CG, then check it by hand.`,`Moments: 56,772 empty, 353 × 37, 31 × 95, 204 × 48.`],
+    sol:[`56,772 + 13,061 + 2,945 + 9,792 = 82,570 pound inches. 1,442 + 353 + 31 + 204 = 2,030 pounds. 82,570 ÷ 2,030 = 40.67 inches. The forward limit at 2,030 is 35.80 and the aft is 47.3, so it's inside, 270 pounds under gross.`]},
+   {id:"leadville",type:"choice",q:`The ride I promised Tavo: me and Luz up front at 308, Tavo in back at 185, 40 pounds of bags, full tanks. Can we go, on paper?`,
+    opts:[`No. It's over 2,300 pounds.`,`Yes. Under gross, and the CG is inside the envelope.`,`No. The CG is aft of 47.3.`],a:1,
+    hints:[`Tap "The ride out of Leadville" and look at the weight and the CG.`,`Check the weight against 2,300, then the CG against both limits at that weight.`],
+    sol:[`1,442 + 308 + 185 + 40 + 240 = 2,215 pounds. Moments: 56,772 + 11,396 + 13,505 + 3,800 + 11,520 = 96,993. 96,993 ÷ 2,215 = 43.79 inches, inside 35.0 + 2.65 = 37.65 forward and 47.3 aft. Legal on paper. Leadville in June, at 9,934 feet, is a performance question the sheet doesn't answer.`]},
+   {id:"lap",type:"number",q:`Voss wanted the bag in his lap. Move the 31 pounds from the baggage area at 95 to the front seat at 37. What's the new CG?`,a:39.79,tol:0.05,unit:"inches",
+    hints:[`Tap "The bag in his lap", or use the weight shift: CG change = weight moved × distance ÷ total weight.`,`31 pounds moving 58 inches forward.`],
+    sol:[`31 × 58 = 1,798. ÷ 2,030 = 0.886 inches forward. 40.675 minus 0.886 = 39.79, or by moments 82,570 minus 1,798 = 80,772, ÷ 2,030 = 39.79. Still inside, and still wrong: thirty one pounds loose in a lap, a foot from the yoke.`]}
   ]}]
 };
 })();
