@@ -10,16 +10,17 @@ C.cast.push(
    look:`Latina woman, 36, dark hair in a low knot, navy blazer over a plain top, a hospital badge clipped at the collar, steady eyes that have worked a lot of night shifts.`,
    sections:[
     {unlock:1, title:`Who she is`, body:[`Maria grew up in Pueblo West. At eighteen she was the night unit secretary at the Greeley ICU, and she stayed on that unit as a nurse from 2013 to 2021. Then informatics, then the Penwright launch, and at 35 a vice president's office in Fort Collins.`,`She counts things. She gives report in short sentences when she's scared. She's charming on a first night and gone before anyone wakes up.`]},
-    {unlock:1, title:`Day one`, body:[`On Saturday, September 25, a ransom note came up on every screen at a Cascade clinic in Rawlins. By 3:05 it was every MedaLink hospital in Wyoming. At 3:20 she said yes to cutting Cheyenne, Laramie and Rawlins off from everything. Forty minutes later a seventeen year old's head CT had nowhere to go.`,`At 6:02 the attacker typed her name in a chat window a foot from her hand.`]},
-    {unlock:2, title:`The rule`, body:[`On night two, in Laramie, she wrote an emergency rule for three hospitals on paper: call the receiving pharmacist when a faxed med list shows exactly twenty. At 11:20 Renee handed her page one of her own mother's list. Maria counted fourteen and said, You're fine. It said Page 1 of 2 at the bottom.`]},
+    {unlock:1, title:`Day one`, body:[`On Saturday, September 25, a ransom note came up on every screen at a Cascade clinic in Rawlins. By 3:05 it was every MedaLink hospital in Wyoming, and she knew whose tunnel it was. She'd carried the request into Ochoa's office herself in June 2025, and she didn't say so. At 3:20 she said yes to cutting Cheyenne, Laramie and Rawlins off from everything. Forty minutes later a seventeen year old's head CT had nowhere to go.`,`At 6:02 the attacker typed her name in a chat window a foot from her hand.`]},
+    {unlock:2, title:`The rule`, body:[`On night two, in Laramie, she wrote an emergency rule for three hospitals on paper: call the receiving pharmacist when a faxed med list shows exactly twenty. At 11:20 Renee handed her page one of her own mother's list. Maria counted fourteen and read Page 1 of 2 at the bottom. Page two's allergies, she told Renee. Go be with her. I'll fax it myself. Then the pharmacist called her upstairs, and page two stayed in the printer.`]},
     {unlock:3, title:`Something she doesn't talk about`, body:[`There's a night from her first year as a nurse that she keeps to herself. A transfer from a small Wyoming hospital, and a page that wasn't there.`]},
+    {unlock:5, title:`The ninth`, body:[`She wanted the ninth for Sam, and because the insurer's forensics team started reading vendor exceptions on the eleventh.`]},
     {unlock:5, title:`The glass`, body:[`She wasn't on the review and she wasn't family, so on Wednesday at 4:10 she stood in the hall on the wrong side of the glass. Renee saw her and pulled the curtain.`]},
     {unlock:6, title:`Her signature`, body:[`With Nate she took the board a plan to move out of the compromised system a week early. She signed it, including the line that cut the last practice run of the conversion.`]},
     {unlock:7, title:`The wrong call`, body:[`When the attackers named Marcus, she let Nate watch his accounts. You could've asked me, Marcus said.`]},
     {unlock:8, title:`Irene's kitchen`, body:[`In May she finally told Irene about the night from her first year. Then it's ours, Irene said.`]},
     {unlock:9, title:`Four hundred yards`, body:[`On cutover night Marcus collapsed in the Relay room. She went to the ED, then walked back to the bridge, because three hospitals were mid cutover and she was the one who'd signed. He died four hundred yards away while she was reading accession numbers.`]},
     {unlock:11, title:`The garage`, body:[`On the night of his memorial she told Sam the whole story of her first year, in his garage. In the morning she was still there for breakfast.`]},
-    {unlock:12, title:`The chair`, body:[`In March the board named her interim CIO. She still works a night in Rawlins every other week, on her own license.`]}
+    {unlock:12, title:`The chair`, body:[`Before she gave the board her plan in March, she stood up and told them herself that Ochoa signed the exception because she asked him to. They named her interim CIO. She still works a night in Rawlins every other week, on her own license.`]}
    ],
    quote:{unlock:1, text:`I'm good at third dates. There usually isn't a fourth.`},
    ties:[{id:`ochoa`, unlock:1, text:`Her boss.`},{id:`marcus`, unlock:1, text:`The man who built Relay.`},{id:`nate`, unlock:1, text:`Runs the cyber side of the incident.`},{id:`sam`, unlock:1, text:`A Greeley ICU night nurse she hasn't talked to in six years.`},{id:`irene`, unlock:2, text:`Her old night charge. She calls her on Sundays.`},{id:`renee`, unlock:3, text:`Will never forgive her.`}]},
@@ -30,13 +31,14 @@ C.cast.push(
     {unlock:1, title:`Who he is`, body:[`Sam has worked nights in the Greeley ICU since his first week as a nurse. He's blunt and he's the funniest person in the building. On day one, with the islands back on fax, he was the voice behind Bev telling Maria the old machine still prints.`]},
     {unlock:2, title:`2021`, body:[`He and Maria were partners on nights for years and together for three. In March 2021 he asked her to move into his house. The same week her informatics job came through, and she cleared her things out while he was on shift and left a note on the counter.`]},
     {unlock:3, title:`Dee's nurse`, body:[`At 2:30 on Monday morning he pushed the heparin bolus the protocol called for on a transfer from Laramie. Her faxed list had come through missing a page.`]},
+    {unlock:4, title:`Instead`, body:[`She came to tell him about page one, and kissed him instead.`]},
     {unlock:4, title:`The fax desk`, body:[`Off patient care while the review was open, he asked to work the Greeley transfer desk, counting every fax that came in from the islands.`]},
     {unlock:5, title:`The catch`, body:[`At 3:05 Thursday morning a Rawlins cover sheet said three pages and two came through. He counted, and called. Maria was on the Rawlins floor at the other end, and she found page three in the tray.`]},
     {unlock:6, title:`The fight`, body:[`She went to his charge nurse to get him off the desk. He finished counting the cover sheet in his hand before he looked at her. Six days of silence followed.`]},
     {unlock:8, title:`Go`, body:[`On the 2 AM checkpoint video he leaned into the camera. Greeley's green. And somebody owes me breakfast. On go/no-go morning he sent her one word.`]},
     {unlock:10, title:`The review`, body:[`His review closed as a system failure. He cried in the Bronco in his driveway, and she sat in the passenger seat. Then he ended things with Jen.`]},
     {unlock:11, title:`The garage`, body:[`After the memorial she told him the whole story. She went home with him and stayed for breakfast.`]},
-    {unlock:12, title:`Charge`, body:[`He got Bev's charge slot, and he hates how he got it. That's a date, he says, when she promises to stay for breakfast.`]}
+    {unlock:12, title:`Charge`, body:[`He got Bev's charge slot, and he hates how he got it.`]}
    ],
    quote:{unlock:1, text:`Tell her it still prints.`},
    ties:[{id:`maria`, unlock:2, text:`His ex. She left a note.`},{id:`bev`, unlock:1, text:`His charge nurse.`},{id:`dee`, unlock:3, text:`His patient.`},{id:`renee`, unlock:5, text:`Forgave him.`},{id:`theo`, unlock:8, text:`His friend.`}]},
@@ -46,9 +48,9 @@ C.cast.push(
    sections:[
     {unlock:1, title:`Who he is`, body:[`Ochoa runs information technology for all of Cascade. He's skeptical, fair and blunt about money, and he wants the truth early, even when it's bad. In the Full Course his lessons are on a legal pad.`]},
     {unlock:3, title:`The last few`, body:[`I've signed a lot of things in this job, he tells her. I'd like the last few to be ones I never have to explain.`]},
-    {unlock:7, title:`The exception`, body:[`In June 2025 he signed the exception that kept the MedaLink vendor's tunnel open for the Penwright launch. You protected my launch with my patients, he says. He doesn't defend it.`]},
-    {unlock:10, title:`In his words`, body:[`He wrote it to the general counsel himself and wouldn't let a word be softened. Cascade told its insurer in his words.`]},
-    {unlock:12, title:`What he hadn't said`, body:[`Ochoa had a plan of his own the whole time. It comes out in the last chapter, along with his jade plant.`]}
+    {unlock:7, title:`The exception`, body:[`In June 2025 he signed the exception that kept the MedaLink vendor's tunnel open for the Penwright launch. When Nate asked who asked for it, he said, I signed it. That's the part that matters. After Maria put it in writing herself, he said, I'd already written it with only my name on it. Now I write it again, and this time I say why I signed.`]},
+    {unlock:10, title:`In his words`, body:[`His letter to the insurer said he signed the exception at the request of the Penwright product owner, Maria, to hold a launch date, and that its one safeguard never ran. The general counsel wanted it softened. Cascade told its insurer in his words.`]},
+    {unlock:12, title:`What he hadn't said`, body:[`Ochoa had a plan of his own the whole time. It comes out in the last chapter. Before the board hears her name, he tells them what he signed. Who asked me for it is yours to tell, he tells Maria.`]}
    ],
    ties:[{id:`maria`, unlock:1, text:`He hired her.`},{id:`nate`, unlock:7, text:`Found his signature on the exception.`},{id:`glenn`, unlock:3, text:`The CFO he answers to on money.`}]},
 
@@ -58,8 +60,8 @@ C.cast.push(
     {unlock:1, title:`Who he is`, body:[`Marcus runs Relay, the interface engine, from a basement room in Fort Collins with a space heater. He plays pedal steel in a Friday bar band and has a granddaughter in Tucson who laughs at his voice. He keeps most of Relay in his head, and he won't let anyone near production.`]},
     {unlock:3, title:`Omaha`, body:[`In 2009 he was laid off in Omaha after he'd written everything down. He learned what a good binder does for the people who stay.`]},
     {unlock:6, title:`Sixty three in eight`, body:[`To go early, every feed that ever held a MedaLink login had to be rebuilt clean. That was sixty three interfaces in eight days, and only Marcus knew them all. I can do it, he said. You want a second? Clone me.`]},
-    {unlock:7, title:`Named`, body:[`The attackers posted a note thanking him for leaving the door open. He hadn't. Maria let Nate watch his accounts anyway.`]},
-    {unlock:8, title:`The binder`, body:[`Thursday night he handed her the binder. Read it, he said. Then quit asking me who my second is.`]},
+    {unlock:7, title:`Named`, body:[`The attackers posted a note thanking him for leaving the door open. He hadn't. Maria let Nate watch his accounts anyway. Then she went down and told him the tunnel was hers, and she kept the watch on. I told you I don't forget that, he said. I don't.`]},
+    {unlock:8, title:`The binder`, body:[`Thursday night she told him she'd had a door of her own and pointed the room at him. The truth you brought Monday, he said. Sorry took three more days. Then he handed her the binder. Read it, he said. Then quit asking me who my second is.`]},
     {unlock:9, title:`Cutover night`, body:[`At 3:52 the page he built went off, and nobody answered it. Yesenia found him on the Relay room floor at 4:05. He died at the Fort Collins hospital at 7:40. His binder finished the cutover.`]},
     {unlock:10, title:`The last page`, body:[`The last page of the binder cleared him.`]}
    ],
@@ -82,7 +84,7 @@ C.cast.push(
    look:`South Asian man, early thirties, short black hair, rolled shirtsleeves, a lanyard badge, two pens in his shirt pocket, eager and a little tired.`,
    sections:[
     {unlock:1, title:`Who he is`, body:[`Kiran builds order sets and medication workflows and runs clinical operations whenever Maria is on a floor. He never says no, and he never says he's drowning.`]},
-    {unlock:6, title:`The question`, body:[`After the board voted to go early, Kiran asked the room who Marcus's second was. Nobody answered.`]},
+    {unlock:6, title:`The question`, body:[`After the board voted to go early, Kiran asked the room who Marcus's second was. Nobody answered. Downstairs, on the camera, Marcus rubbed his left arm.`]},
     {unlock:9, title:`August`, body:[`In August, at 2:10 in the morning, Kiran was the one who wasn't all right, and Maria had taught him that was a compliment. You did to him what you did to me, he tells her on cutover morning. I just lived.`]},
     {unlock:12, title:`His hours`, body:[`By spring he has a job description with his hours written in.`]}
    ],
@@ -121,8 +123,8 @@ C.cast.push(
    look:`Woman in her mid forties, dark hair in a tight bun, navy scrubs, a pen behind each ear, arms crossed.`,
    sections:[
     {unlock:1, title:`Who she is`, body:[`Renee has run nights on the Laramie med surg floor for twenty years, and now she runs them on paper. She texted Maria at 6:28 on day one, and Maria called her back herself.`]},
-    {unlock:2, title:`Night two`, body:[`On night two she packed her own mother's transfer to Greeley and called report from page one.`]},
-    {unlock:3, title:`Your number`, body:[`She had twenty, Maria. Your number. You counted to fourteen.`]},
+    {unlock:2, title:`Night two`, body:[`On night two she packed her own mother's transfer to Greeley and called report from page one, and let Maria take page two.`]},
+    {unlock:3, title:`Your number`, body:[`She had twenty, Maria. Your number. You decided she had fourteen.`]},
     {unlock:5, title:`After`, body:[`She forgave Sam. You did what the paper told you. She never forgave Maria.`]}
    ],
    ties:[{id:`dee`, unlock:1, text:`Her mother.`},{id:`maria`, unlock:3, text:`Won't forgive her.`},{id:`sam`, unlock:5, text:`Forgave him.`}]},
@@ -153,15 +155,19 @@ C.cast.push(
     {unlock:1, title:`Who he is`, body:[`Curt joined the bridge by phone on day one with MedaLink's security lead and lawyer. He's quick, tired and good at his job. At 3:41 he confirmed the tunnels were down from MedaLink's side.`]},
     {unlock:2, title:`Sundays`, body:[`Three of us on the rotation, he says. My kid's in Denver. I drive down Sundays.`]},
     {unlock:10, title:`His weeks`, body:[`Marcus's last page put the sign in dates next to the on call sheet. Curt's weeks were circled. MedaLink pulled his access that Tuesday.`]},
-    {unlock:12, title:`March`, body:[`The FBI arrested him at his house in Cheyenne in March.`]}
+    {unlock:10, title:`Denver`, body:[`MedaLink's Wyoming support ended with Cascade's contract, so on October 31, after twenty two years, he was out, and his insurance with him. In his truck outside a Denver treatment center he told Maria the rest. He'd set up her tunnel himself in June 2025. When the buyers asked who'd trade, he gave them her name and told them she'd traded once for a date. He gave them Marcus because Marcus kept nine years of on call sheets and would've found his weeks in an afternoon.`,`Then he took her phone and locked all four doors. You came down here alone, he said, and nobody knows where you are. Then he let her go.`]},
+    {unlock:12, title:`March`, body:[`The FBI arrested him at his house in Cheyenne in March. He hadn't run. He'd driven to family hour every Tuesday all winter. The Broker wasn't in the complaint.`]}
    ],
    ties:[{id:`nate`, unlock:1, text:`On his bridge.`},{id:`marcus`, unlock:3, text:`His on call sheet is pinned on Marcus's wall.`}]},
 
  { id:`broker`, intro:`Hello, Maria. Twenty one days is very tight for One Chart. We can make it easier.`, name:`The Broker`, role:`A name in the corner of a chat window.`, firstChapter:1, speaker:`Broker`,
    look:`A gray chat window with a blinking cursor, and nothing else.`,
    sections:[
-    {unlock:1, title:`Who he is`, body:[`Nobody at Cascade has seen him. He's pleasant, precise and patient in a chat window the ransom note points to, and he knew Maria's name before she said a word.`]},
-    {unlock:7, title:`Thanks`, body:[`He posted the clinic's stolen file with a thank you note to Marcus.`]}
+    {unlock:1, title:`Who they are`, body:[`Nobody at Cascade has seen them. They're pleasant, precise and patient in a chat window the ransom note points to, and they knew Maria's name before she said a word.`]},
+    {unlock:7, title:`Thanks`, body:[`They posted the clinic's stolen file with a thank you note to Marcus. Then they texted Maria's own phone. Hello, Maria. We know whose launch it was. Keep looking at Marcus. We'll keep quiet. That night they wrote again. Friday, Maria. Everybody does.`]},
+    {unlock:8, title:`As promised`, body:[`At go/no-go every phone in the command center buzzed at once with the 2025 ticket. TUNNEL: ALWAYS ON. REQUESTED BY: M. SANTOS. Under it, two words. As promised.`]},
+    {unlock:11, title:`The loading door`, body:[`On go-live night a man in a cabinet company jacket came in a pharmacy loading door to fix a certificate nobody had called about. His badge had the right logo and somebody else's face. He ran, and left his laptop bag on the steps.`]},
+    {unlock:12, title:`Congratulations`, body:[`At 11:58 one night that spring, a note came to the CIO inbox from an address that was nobody's. Hello, Maria. Congratulations on the chair.`,`The man from the loading door was never named. Laramie police had his prints off the laptop bag and no name to put with them, and he wasn't in Curt's complaint either.`]}
    ],
    ties:[{id:`maria`, unlock:1, text:`Writes to her by name.`}]},
 
@@ -186,7 +192,7 @@ C.cast.push(
    look:`White man in his late fifties, neat gray hair, wire glasses, a dark suit and a plain tie, a calculator and a sharpened pencil on the table.`,
    sections:[
     {unlock:3, title:`Who he is`, body:[`Glenn prices everything, and says so. His first job was the cost report for a twenty bed hospital in western Nebraska.`]},
-    {unlock:6, title:`The vote`, body:[`My first hospital lost its ER, he told the board, and voted to go early. Don't make it a habit, he told Maria.`]}
+    {unlock:6, title:`The vote`, body:[`My first hospital lost its ER, he said before the board met, and he recommended going early. Don't make it a habit, he told Maria.`]}
    ],
    ties:[{id:`ochoa`, unlock:3, text:`The CIO answers to him on money.`},{id:`aisha`, unlock:6, text:`They don't count benefits the same way.`}]},
 
@@ -210,7 +216,7 @@ C.cast.push(
    look:`South Asian woman, early forties, dark hair pinned up, small gold earrings, white coat over a gray blouse, a tablet in hand.`,
    sections:[
     {unlock:5, title:`Who she is`, body:[`Aisha speaks for the physicians in every system decision. She's data driven and an ally, and sometimes a rival for the same budget. Island transfers reach Greeley without labs, and her alert can't see them.`]},
-    {unlock:6, title:`Against`, body:[`She voted against going early, because the Wyoming sepsis content was never tested.`]},
+    {unlock:6, title:`Against`, body:[`She argued against going early, because the Wyoming sepsis content was never tested.`]},
     {unlock:11, title:`Right`, body:[`She was right.`]}
    ],
    ties:[{id:`maria`, unlock:5, text:`Her peer and her ally.`},{id:`brooke`, unlock:5, text:`A nurse who trusts her own eyes over the alert.`}]},
@@ -222,7 +228,7 @@ C.cast.push(
     {unlock:6, title:`Five ten`, body:[`At 5:10 one morning she had the D50 in her hand before Maria finished reading the number, and Maria held the patient's wrist while she pushed it.`]},
     {unlock:8, title:`The vial`, body:[`She stopped Maria's hand at a dispensing cabinet.`]},
     {unlock:9, title:`Twenty`, body:[`On cutover morning she found a converted home med list that stopped at twenty.`]},
-    {unlock:12, title:`The letter`, body:[`In spring she wrote Maria a letter.`]}
+    {unlock:12, title:`First`, body:[`One February night in Rawlins, Bev called from Greeley before the alarm did. Nobody's ever called me first, Connie said, and went for the lactate tubes.`]}
    ],
    ties:[{id:`gail`, unlock:5, text:`Her CNO.`},{id:`maria`, unlock:5, text:`Works at her elbow on nights.`}]},
 
@@ -253,7 +259,7 @@ C.cast.push(
  { id:`theo`, intro:`Theo Reyes, Penwright. I worked nights with Maria in the Greeley ICU for seven years, and I told her she'd be good at informatics.`, name:`Theo Reyes`, role:`Director of clinical delivery at Penwright. Maria's old night partner.`, firstChapter:8, speaker:`Theo`,
    look:`White man in his mid forties, sandy hair going gray, a quarter zip with a small logo, an easy smile, a coffee in hand.`,
    sections:[
-    {unlock:8, title:`Who he is`, body:[`Theo got Maria through her first year and left the bedside in 2020. Now he's on the vendor side of Penwright. He's Sam's friend too. At the Greeley diner he told her, before she asked, that it was his team who asked for the vendor tunnel to stay open.`]}
+    {unlock:8, title:`Who he is`, body:[`Theo got Maria through her first year and left the bedside in 2020. Now he's on the vendor side of Penwright. He's Sam's friend too. At the Greeley diner he told her, before she asked. MedaLink wanted the tunnel open full time, his team wrote the request, and Maria carried it upstairs. I'd have let it be mine, he said. You knew that.`]}
    ],
    ties:[{id:`maria`, unlock:8, text:`Her old night partner.`},{id:`sam`, unlock:8, text:`His friend.`},{id:`irene`, unlock:8, text:`They both came up under her.`}]},
 
