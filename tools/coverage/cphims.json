@@ -139,9 +139,11 @@
     "RPM",
     "virtual care"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 5, "sec": 4, "h": "Does it work, and do they like it", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 45
   },
   {
    "id": "CPHIMS.E6",
@@ -218,9 +220,11 @@
     "body systems?",
     "IV push"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 5, "sec": 0, "h": "The words on the order", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 238
   },
   {
    "id": "CPHIMS.C2",
@@ -245,10 +249,11 @@
    ],
    "refs": [
     {"ch": 1, "sec": 3, "h": "What you actually own", "auto": true},
-    {"ch": 3, "sec": 1, "h": "The messages", "auto": true}
+    {"ch": 3, "sec": 1, "h": "The messages", "auto": true},
+    {"ch": 5, "sec": 1, "h": "The loop, and where it breaks", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 142
+   "depth": 244
   },
   {
    "id": "CPHIMS.C3",
@@ -272,10 +277,12 @@
     "adherence rates?"
    ],
    "refs": [
-    {"ch": 1, "sec": 3, "h": "What you actually own", "auto": true}
+    {"ch": 1, "sec": 3, "h": "What you actually own", "auto": true},
+    {"ch": 5, "sec": 1, "h": "The loop, and where it breaks", "auto": true},
+    {"ch": 5, "sec": 2, "h": "Counting the floor", "auto": true}
    ],
-   "status": "explained",
-   "depth": 80
+   "status": "independently assessed",
+   "depth": 265
   },
   {
    "id": "CPHIMS.C4",
@@ -298,10 +305,11 @@
     "optimi[sz]ation"
    ],
    "refs": [
-    {"ch": 1, "sec": 3, "h": "What you actually own", "auto": true}
+    {"ch": 1, "sec": 3, "h": "What you actually own", "auto": true},
+    {"ch": 5, "sec": 4, "h": "Does it work, and do they like it", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 34
+   "depth": 125
   },
   {
    "id": "CPHIMS.C5",
@@ -395,9 +403,11 @@
     "current state",
     "future state"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 5, "sec": 3, "h": "Draw it before you fix it", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 32
   },
   {
    "id": "CPHIMS.SA3",
@@ -419,9 +429,11 @@
     "kaizen",
     "value stream"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 5, "sec": 3, "h": "Draw it before you fix it", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 66
   },
   {
    "id": "CPHIMS.SA4",
@@ -443,9 +455,11 @@
     "fishbone",
     "Ishikawa"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 5, "sec": 3, "h": "Draw it before you fix it", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 254
   },
   {
    "id": "CPHIMS.SA5",
@@ -890,10 +904,11 @@
     "Pareto"
    ],
    "refs": [
-    {"ch": 3, "sec": 4, "h": "Watch the plumbing", "auto": true}
+    {"ch": 3, "sec": 4, "h": "Watch the plumbing", "auto": true},
+    {"ch": 5, "sec": 4, "h": "Does it work, and do they like it", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 147
+   "depth": 213
   },
   {
    "id": "CPHIMS.SD1",
@@ -987,9 +1002,11 @@
     "key performance indicators?",
     "KPIs?"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 5, "sec": 4, "h": "Does it work, and do they like it", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 42
   },
   {
    "id": "CPHIMS.SE1",
@@ -1299,9 +1316,11 @@
     "usability surveys?",
     "customer satisfaction"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 5, "sec": 4, "h": "Does it work, and do they like it", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 152
   },
   {
    "id": "CPHIMS.L7",
