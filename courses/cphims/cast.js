@@ -1,6 +1,6 @@
 // Cast wiki for "No Match" (CPHIMS), bible draft v1 (2026-12-21). Replaces the Islands cast. Each section unlocks after the reader reaches the given chapter.
 // Spoiler rule: a section unlocks only at the chapter where the reader learns it. Unlock 1 sections and every locked section title show from the start, so titles stay plain.
-// Chapter 1 to 5 entries written 2026-12-21; later chapters add people and sections as they're written.
+// Chapter 1 to 6 entries written 2026-12-21; later chapters add people and sections as they're written.
 // No intro lines yet: a card's intro is what its "Hear" button plays, and the new cast has no voice samples recorded (the Islands
 // samples in cast/voice are the old story). The intros live on the nomatch-draft branch for when the samples are made.
 // Portraits: courses/cphims/cast/<id>.svg (tools/cast_avatars_cphims.py); a card without one shows initials. The Islands portraits retire with the story.
@@ -19,7 +19,8 @@ C.cast.push(
     {unlock:2, title:`2007`, body:[`His mother kept the books at a Commerce City body shop and agreed to testify. One line on an ER form gave away the motel where she'd hidden her boys, and two nights later a man burned their car in the lot. He was eleven. He slept in a crawlspace on top of her case file so nobody could get it. He told Odessa Vance, and he'd never told anybody before.`]},
     {unlock:3, title:`Tuesday, September 21`, body:[`On Tuesday, September 21, he copied a real discharge message in Highline's queue and put Josie's old name on it, so the Yard would send somebody to a pharmacy in Pueblo. He also built a watch on the Yard's laptop and told no one. The next night the watch opened a stranger's chart, and he kept reading after he had his answer.`]},
     {unlock:4, title:`The switch`, body:[`He could have beaten Keelson by changing one number on a whiteboard, and he gave the marker back. He lost seven to two, and Iris put him in charge of the switch.`,`The next morning Delia asked him to stay for breakfast. He told her a server was on fire. That night, to win an argument about a test plan, he signed in to the new console on Vera Kessling's work laptop.`]},
-    {unlock:5, title:`A second tab`, body:[`He held a bag of saline at a fire and photographed the Yard's laptop without touching it. The pictures blinded Prairie Gate in five days. He had them for six before he saw the other clinic's name, and by then he'd parked his car in front of a motel in Craig.`]}
+    {unlock:5, title:`A second tab`, body:[`He held a bag of saline at a fire and photographed the Yard's laptop without touching it. The pictures blinded Prairie Gate in five days. He had them for six before he saw the other clinic's name, and by then he'd parked his car in front of a motel in Craig.`]},
+    {unlock:6, title:`12:38`, body:[`He put a line back in a report that he could've let a lawyer cross out. It said he'd hidden one person by hand. It was the honest thing to do, and twenty people got a copy.`]}
    ],
    quote:{unlock:1, text:`I'd said it in a lot of doorways. I'd never had to remember which ones.`},
    ties:[{id:`grady`, unlock:1, text:`His brother. He raised him.`},{id:`josie`, unlock:1, text:`One of the twenty one.`},{id:`paige`, unlock:1, text:`Three weeks in 2025. Then he stopped answering.`},{id:`kofi`, unlock:1, text:`His deputy.`},{id:`iris`, unlock:1, text:`His boss. She hired him at twenty three.`}]},
@@ -49,7 +50,9 @@ C.cast.push(
    look:`Woman, 30, small and strong, curly hair tied up, navy scrubs with a cartoon cat on the pocket, tired sharp eyes.`,
    sections:[
     {unlock:1, title:`Who she is`, body:[`Dry, precise and hard to impress. Three weeks with Declan in August 2025, and then he stopped answering. She never got a reason.`]},
-    {unlock:1, title:`The fingerstick`, body:[`Josie's outside records showed a stranger's warfarin, and the doctor ordered an INR and a CT for a bleed and wrote for a night in observation. Paige ran a fingerstick INR before anybody gave anything. One point oh. She got Josie out the door instead.`]}
+    {unlock:1, title:`The fingerstick`, body:[`Josie's outside records showed a stranger's warfarin, and the doctor ordered an INR and a CT for a bleed and wrote for a night in observation. Paige ran a fingerstick INR before anybody gave anything. One point oh. She got Josie out the door instead.`]},
+    {unlock:6, title:`Forty Fridays`, body:[`St. Brigid's fired her for forty charts she never opened. She had a paper calendar with cats on it, and thirty one of the forty were nights she wasn't working. On one of them she was a bridesmaid in Tulsa, in teal.`]},
+    {unlock:6, title:`The reservation`, body:[`Declan told her why he'd stopped answering. She poured out his coffee, washed the cup, and filled it again. She'd had a table for two that night and never canceled it. They called her twice.`]}
    ],
    quote:{unlock:1, text:`She's not on warfarin. Somebody else is.`},
    ties:[{id:`declan`, unlock:1, text:`He stopped answering.`},{id:`josie`, unlock:1, text:`Her patient.`}]},
@@ -61,14 +64,16 @@ C.cast.push(
     {unlock:2, title:`Emergency procedure one`, body:[`With twenty five minutes to spare he told Declan that a freeze that was only a line in a plan couldn't stop a scheduled change. By 10:56 he owned a signed one. He says he'd like it framed.`]},
     {unlock:3, title:`Pueblo's queue`, body:[`He came in at 11:19 at night in a raincoat over his pajamas to bring a dead feed back. He asked if the last message in the line was one of Pueblo's, and Declan said it was. The next day he asked to learn the restriction process, and what he'd see in there.`]},
     {unlock:4, title:`In the stairwell`, body:[`He told Declan somebody might ask how he knows where people go. He looked at the wall when he said it. That night he kept five hundred real people out of a test nobody had signed for.`]},
-    {unlock:5, title:`June was quiet`, body:[`He ran the access reviews nobody had done since June, and handed Declan a clean page for a month that wasn't. He straightened the pens while Declan read it.`]}
+    {unlock:5, title:`June was quiet`, body:[`He ran the access reviews nobody had done since June, and handed Declan a clean page for a month that wasn't. He straightened the pens while Declan read it.`]},
+    {unlock:6, title:`One change, by hand`, body:[`He found the hole that was swallowing St. Brigid's records and closed it nine minutes before midnight. The next day he sat on a bucket and read a night out loud, and when he got to 12:38 he read that too.`]}
    ],
    ties:[{id:`declan`, unlock:1, text:`His boss.`}]},
  { id:`iris`, name:`Iris Weller`, role:`Executive director, Highline Health Exchange, 49.`, firstChapter:1, speaker:`Iris`,
    look:`Woman, 49, lean runner's build, short silver streaked hair, reading glasses pushed up, a fleece over a blouse.`,
    sections:[
     {unlock:1, title:`Who she is`, body:[`Wry, tired and loyal. In February 2023 Highline's index went dark for forty one hours, and Declan rebuilt it. She hasn't forgotten.`]},
-    {unlock:4, title:`It's yours`, body:[`She gave the switch to the one person who'd argued against it. She said nobody would watch it harder.`]}
+    {unlock:4, title:`It's yours`, body:[`She gave the switch to the one person who'd argued against it. She said nobody would watch it harder.`]},
+    {unlock:6, title:`She didn't ask`, body:[`She read the line about 12:38 twice. Then she looked at Declan for a while, and told him to send it.`]}
    ],
    quote:{unlock:1, text:`Not forty things. Five, with names.`},
    ties:[{id:`declan`, unlock:1, text:`Hired him at twenty three.`},{id:`kofi`, unlock:1, text:`Works for her director of identity.`}]},
@@ -78,7 +83,8 @@ C.cast.push(
     {unlock:1, title:`12:52 AM`, body:[`A name on a records request in Highline's legal queue. All records, all members, for Josefina Ruelas, filed fourteen minutes after Declan made her stop existing.`]},
     {unlock:2, title:`At the tape`, body:[`Big, funny and good with names. He brought the patrol cops coffee the night Luca died, and called Highline's on call from forty feet away without knowing it. He asked for two weeks of silence on the case, and then for a list of everybody whose records are locked.`]},
     {unlock:3, title:`A photograph`, body:[`He's in the photo with his arm around Amos Burke's neck, laughing. The card under the frame says partner.`]},
-    {unlock:4, title:`Is that a burrito?`, body:[`He brought Delia coffee, called Amos Burke the best partner he ever had and asked about a truck with a bread sign on it. He got close enough to a wanted phone to hear the foil crinkle.`]}
+    {unlock:4, title:`Is that a burrito?`, body:[`He brought Delia coffee, called Amos Burke the best partner he ever had and asked about a truck with a bread sign on it. He got close enough to a wanted phone to hear the foil crinkle.`]},
+    {unlock:6, title:`A nice picture`, body:[`He sat in a chair by the ER desk every Friday for three years. When Paige lost her badge, he got down on the floor to help her look for it.`,`He came to Declan's door with a photo of a black 911 in Craig, admired the record player, and left his card in the pocket of Delia's jacket.`]}
    ],
    ties:[{id:`josie`, unlock:1, text:`Asked for her records by her old name.`},{id:`declan`, unlock:2, text:`Saw his keynote in Keystone.`}]},
  { id:`luca`, name:`Luca Novak`, role:`Line cook, Aurora, 24. Papers say Luke Hadley.`, firstChapter:2, speaker:`Luca`,
@@ -96,7 +102,8 @@ C.cast.push(
     {unlock:2, title:`At the tape`, body:[`She called Declan to come stand with her outside Luca's building. When he told her he was the one who'd said which door, she didn't tell him it wasn't his fault. She did step in front of him when the sergeant started looking at faces.`]},
     {unlock:3, title:`Pueblo`, body:[`She photographed two of the Yard's men from the back of a bread truck, with the clocks set right. Then she stayed about an inch from Declan's mouth most of the way to Monument. In the morning she found one of the two men on the wall of her own break room.`]},
     {unlock:4, title:`Breakfast`, body:[`She told Shane Callahan a phone was a burrito. A week later she parked a county car across a motel driveway to stop the Yard, and locked it. At six the next morning she asked Declan to stay for breakfast. She only asked once.`]},
-    {unlock:5, title:`Two buses`, body:[`She took two buses to get her car back. Then she drew the Yard's whole hunt on Declan's wall in one night and had it in front of the state by nine. She's still mad, and she said so for the record.`]}
+    {unlock:5, title:`Two buses`, body:[`She took two buses to get her car back. Then she drew the Yard's whole hunt on Declan's wall in one night and had it in front of the state by nine. She's still mad, and she said so for the record.`]},
+    {unlock:6, title:`A cardboard box`, body:[`She sat on a fire escape in her socks while Shane Callahan looked at her jacket. The next morning they suspended her over a county car. She had a stapler, a plant, and a file nobody could take from her.`]}
    ],
    quote:{unlock:2, text:`Don't be nice to me. I'll hit you.`},
    ties:[{id:`declan`, unlock:2, text:`Brings him the names. He's careful around her.`},{id:`luca`, unlock:2, text:`Her witness.`}]},
@@ -156,7 +163,8 @@ C.cast.push(
    sections:[
     {unlock:4, title:`Who he is`, body:[`Loud, sweet and never without a speaker. He testified on Monday, September 27, and two nights later the Yard was driving past his motel window every nine minutes.`]},
     {unlock:4, title:`The letter`, body:[`He was born with his heart's plumbing switched, and it was fixed when he was six days old. The heart clinic asked where he was staying, so he told them. He'd asked for his records to be locked, and he had a letter from Highline that promised somebody checked who opened them. Nobody had since June.`]},
-    {unlock:5, title:`One fifty seven`, body:[`He got a room over a feed store in Craig, two blocks from a wrestling club that was short a man at his weight. He was on the mat in ten minutes.`]}
+    {unlock:5, title:`One fifty seven`, body:[`He got a room over a feed store in Craig, two blocks from a wrestling club that was short a man at his weight. He was on the mat in ten minutes.`]},
+    {unlock:6, title:`This guy`, body:[`They offered him Durango. He'd made a friend named Moose, who's little. He said he liked the person he was in Craig and asked if he could keep him.`]}
    ],
    quote:{unlock:4, text:`Is this witness protection? It looks like a bread truck.`},
    ties:[{id:`grady`, unlock:4, text:`Got him out of the parking lot.`},{id:`delia`, unlock:4, text:`Her witness.`}]},

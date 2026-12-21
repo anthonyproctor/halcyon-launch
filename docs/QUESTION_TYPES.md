@@ -51,6 +51,8 @@ PMI's outline (revised 11 August 2026, pages 17 to 19) marks matching, enhanced 
 
 **The exam's intro.** PMP's `mockBlurb` in `courses.js` is written from the questions in the exam, so its counts, weights and question types follow the bank and the online box. If the weights drift, it gives the real ones. A course whose `mockBlurb` is plain text that says "single answer" fails `check_course` once its exam has another type.
 
+**Changing a live item's kind.** Give the item a new id in an exam or the final, so a saved answer to the old question is never read as an answer to the new one.
+
 **Saved answers.** Multi is a sorted array, match and pull are arrays with -1 for a gap, point is a number. In a quiz, -1 alone is untouched. In an exam or the final, an unfinished pick sits in `part`, never in `ans`, so counts of answered questions stay true. In practice mode the pick stays in `part` until Check my answer. A saved answer that doesn't fit its item any more counts as blank.
 
 **Checkers.** `check_full`, `check_course` (quizzes and the practice exam files) and `check_final` run `HalcyonQ.check` on every item. The answer position and length checks read single answer items only.

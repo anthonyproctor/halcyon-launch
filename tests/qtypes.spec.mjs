@@ -161,3 +161,22 @@ for (const [size, vp] of [["390", { width: 390, height: 844 }], ["1280", { width
   await page.locator('#quizform > button[type="submit"]').click(); await expect(page.locator("#qscore")).toContainText("1 of 5"); expect(await audit()).toEqual([]); await shot("checked");
   if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `page_checked_${size}_${scheme}.png`), fullPage: true });
 });
+
+test("an older page without the qtypes.js tag still opens, and so does one that can't fetch it", async ({ page }) => {
+  const errs = []; page.on("pageerror", e => errs.push(e.message));
+  await page.route(u => u.pathname === "/", async r => { const a = await r.fetch(), b = await a.text(), c = b.replace(/<script src="qtypes\.js"><\/script>/, ""); expect(c).not.toBe(b); await r.fulfill({ response: a, body: c }) });
+  await page.goto("/#pmp/full/1"); await page.reload(); await expect(page.locator("#page h1, #page h2").first()).toBeVisible();
+  expect(await page.evaluate(() => typeof HalcyonQ.wire)).toBe("function");
+  await page.route("**/qtypes.js*", r => r.abort()); await page.reload(); await expect(page.locator("#page h1, #page h2").first()).toBeVisible();
+  expect(await page.evaluate(() => typeof HalcyonQ.wire)).toBe("undefined");
+  await goSec(page, { label: /^Quiz/ }); const n = await page.locator("#quizform fieldset.qitem").count(); expect(n).toBeGreaterThan(5);
+  for (let i = 0; i < n; i++) await page.locator("#quizform fieldset.qitem").nth(i).locator("input").first().check({ force: true });
+  await page.locator('#quizform > button[type="submit"]').click(); await expect(page.locator("#qscore")).toContainText(`of ${n}`); expect(errs).toEqual([]);
+});
+
+test("a retake after the questions changed type leaves only the decisions in the totals", async ({ page }) => {
+  await quiz(page); const st = await get(page, 201);
+  await put(page, 201, { ...st, quiz: { v: [1, 1, 1, 1, 1], right: 5 }, dom: { People: [3, 3], Process: [9, 9], "Business Environment": [3, 3] } });
+  await page.reload(); await expect(page.locator("#qscore")).toBeVisible(); await page.locator("#qretry").click();
+  expect((await get(page, 201)).dom).toEqual({ People: [0, 0], Process: [0, 0], "Business Environment": [0, 0] });
+});

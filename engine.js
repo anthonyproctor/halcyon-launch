@@ -1,5 +1,11 @@
 (function(){
 "use strict";
+/* sw.js refreshes the saved files one at a time, so on a weak signal this file can run beside an older index.html that has no tag for
+   qtypes.js. Then load it and this file again, in order, before the scripts that follow. If it can't be had, single answer questions still work. */
+if(!window.HalcyonQ){
+  if(document.readyState==="loading"&&!window.HALCYON_QT_ASKED){window.HALCYON_QT_ASKED=1;document.write('<script src="qtypes.js"><\/script><script src="engine.js"><\/script>');return}
+  window.HalcyonQ={kind:()=>"",done:(q,v)=>typeof v==="number"&&v>=0,right:(q,v)=>v===q.a,prune:a=>a||{},askHTML:()=>""};
+}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 /* PMP Full Course = The Halcyon Launch v2 (2026-10-11), read in place: chapters from full/v2/ (full/v2/preview.js lists them), art, portraits, and audio from art/v2/, cast/v2/, audio/v2/.
@@ -558,7 +564,7 @@ function fullRender(){PART_PAGE=false;
       const its=f.querySelectorAll("fieldset.qitem");q.forEach((x,qi)=>{if(QT.kind(x))QT.wire(its[qi],x,"q"+qi)});
       qbarSync(f,q.length);f.addEventListener("change",()=>qbarSync(f,q.length));
       f.addEventListener("change",e=>{const it=e.target.closest&&e.target.closest(".qitem.qblank");if(!it||!qBoxDone(it))return;it.classList.remove("qblank");const n=it.querySelector(".qblanknote");if(n)n.remove();if(!f.querySelector(".qitem.qblank"))$("qerr").innerHTML=""})}
-    const r=$("qretry");if(r)r.onclick=()=>{S.quiz.v.forEach((x,qi)=>{const d=q[qi].domain;S.dom[d][1]-=3;if(qOk(q[qi],x))S.dom[d][0]-=3});S.quiz=null;save();render();turnTo()}}
+    const r=$("qretry");if(r)r.onclick=()=>{const st=freshFull();Object.keys(S.picks).forEach(k=>applyPick(st,CH.scenes[k],k,S.picks[k]));S.dom=st.dom;S.quiz=null;save();render();turnTo()}}
   const nc=$("nextch");if(nc){const nxt=chapters().find(c=>c.num===CH.num+1);nc.onclick=()=>openChapter("full",nxt.num)}
   const tmap=$("tomap");if(tmap)tmap.onclick=()=>{save();openMap()};
   const tm=$("tomock");if(tm)tm.onclick=()=>openMock();const tf=$("tofinal");if(tf)tf.onclick=()=>openFinal();

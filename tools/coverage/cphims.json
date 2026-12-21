@@ -754,9 +754,11 @@
     "master data",
     "data lineage"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 6, "sec": 5, "h": "Proving it stays locked", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 23
   },
   {
    "id": "CPHIMS.SC1",
@@ -804,9 +806,11 @@
     "version control",
     "configuration management"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 6, "sec": 3, "h": "Finding the holes", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 38
   },
   {
    "id": "CPHIMS.SC3",
@@ -905,10 +909,11 @@
    ],
    "refs": [
     {"ch": 3, "sec": 4, "h": "Watch the plumbing", "auto": true},
-    {"ch": 5, "sec": 4, "h": "Does it work, and do they like it", "auto": true}
+    {"ch": 5, "sec": 4, "h": "Does it work, and do they like it", "auto": true},
+    {"ch": 6, "sec": 5, "h": "Proving it stays locked", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 213
+   "depth": 263
   },
   {
    "id": "CPHIMS.SD1",
@@ -954,9 +959,11 @@
     "security audits?",
     "change control"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 6, "sec": 3, "h": "Finding the holes", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 38
   },
   {
    "id": "CPHIMS.SD3",
@@ -1031,10 +1038,11 @@
    "refs": [
     {"ch": 1, "sec": 2, "h": "Who does what", "auto": true},
     {"ch": 2, "sec": 1, "h": "HIPAA is two rules and a bigger stick", "auto": true},
-    {"ch": 3, "sec": 0, "h": "The pipes in the walls", "auto": true}
+    {"ch": 3, "sec": 0, "h": "The pipes in the walls", "auto": true},
+    {"ch": 6, "sec": 0, "h": "Three promises", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 253
+   "depth": 333
   },
   {
    "id": "CPHIMS.SE2",
@@ -1056,9 +1064,12 @@
     "ransomware",
     "phishing"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 6, "sec": 3, "h": "Finding the holes", "auto": true},
+    {"ch": 6, "sec": 5, "h": "Proving it stays locked", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 298
   },
   {
    "id": "CPHIMS.SE3",
@@ -1080,9 +1091,11 @@
     "termination of access",
     "unique user (ID|identification)"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 6, "sec": 1, "h": "Who gets in", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 235
   },
   {
    "id": "CPHIMS.SE4",
@@ -1105,9 +1118,11 @@
     "encryption",
     "audit controls?"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 6, "sec": 2, "h": "Three kinds of controls", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 187
   },
   {
    "id": "CPHIMS.SE5",
@@ -1132,7 +1147,7 @@
     {"ch": 1, "sec": 2, "h": "Who does what", "auto": true},
     {"ch": 4, "sec": 2, "h": "Who sits at the table", "auto": true}
    ],
-   "status": "explained",
+   "status": "independently assessed",
    "depth": 157
   },
   {
@@ -1154,9 +1169,12 @@
     "data criticality",
     "legal hold"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 6, "sec": 4, "h": "Whose data, and how long", "auto": true},
+    {"ch": 6, "sec": 5, "h": "Proving it stays locked", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 190
   },
   {
    "id": "CPHIMS.SE7",
@@ -1177,9 +1195,11 @@
     "penetration test(s|ing)?",
     "control testing"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 6, "sec": 5, "h": "Proving it stays locked", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 174
   },
   {
    "id": "CPHIMS.L1",
@@ -1386,10 +1406,11 @@
    ],
    "refs": [
     {"ch": 2, "sec": 1, "h": "HIPAA is two rules and a bigger stick", "auto": true},
-    {"ch": 2, "sec": 3, "h": "The rules that make data move", "auto": true}
+    {"ch": 2, "sec": 3, "h": "The rules that make data move", "auto": true},
+    {"ch": 6, "sec": 7, "h": "When it's a breach", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 237
+   "depth": 287
   },
   {
    "id": "CPHIMS.L10",
@@ -1568,10 +1589,11 @@
     "risk owners?"
    ],
    "refs": [
-    {"ch": 2, "sec": 2, "h": "When the breach is the event", "auto": true}
+    {"ch": 2, "sec": 2, "h": "When the breach is the event", "auto": true},
+    {"ch": 6, "sec": 3, "h": "Finding the holes", "auto": true}
    ],
-   "status": "explained",
-   "depth": 135
+   "status": "independently assessed",
+   "depth": 290
   },
   {
    "id": "CPHIMS.L18",
