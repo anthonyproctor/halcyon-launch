@@ -1,7 +1,7 @@
 // No Cure, No Pay (PMP): tide marks. Shape and rules: badges.js header. Its own ids (salvage-), so nothing here touches the first PMP book's patches.
 // Shared chapter pattern until the book is finished: chapter marks take each published chapter's title, the rest read "Chapter N".
 // Streak marks count listening days, so they wait for the first recording: nobody can earn one from a text only book.
-// Hidden marks get wired when their scenes exist. No practice exam yet, so there's no practice exam badge: add one with mockForms.
+// Hidden marks get wired when their scenes exist. The practice exam badge comes in with the practice exams (ship.py exams).
 (window.HALCYON_BADGES=window.HALCYON_BADGES||{}).salvage={
   form:"signoff",one:"tide mark",shelf:"Tide marks",
   color:{paper:"#eef3f1",rim:"#c8713a",ink:"#1c4450"},

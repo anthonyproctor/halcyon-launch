@@ -48,7 +48,8 @@ export function loadCourse(cid, {ref} = {}) {
     const root = entry.root || `courses/${cid}/`;
     for (const s of entry.scripts || []) { if (exec(root + s) && /^full\/ch\d+\.js$/.test(s)) files[+s.match(/\d+/)[0]] = root + s }
     const D = w.HALCYON_DATA[cid];
-    chapters = D.full || []; mocks = D.mock || []; meta = D.meta || {};
+    for (const s of [...(entry.mockFiles || []), ...(entry.final ? [entry.final] : [])]) exec(root + s);
+    chapters = D.full || []; mocks = D.mock || []; finals = D.final || []; meta = D.meta || {};
   }
   chapters = [...chapters].sort((a, b) => a.num - b.num);
   return {id: cid, entry, meta, chapters, mocks, finals, files, errors, review: (w.HALCYON_REVIEW || {})[cid]};

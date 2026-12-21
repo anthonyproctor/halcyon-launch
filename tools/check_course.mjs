@@ -75,7 +75,7 @@ for(const c of data.full){
   if(process.env.DUMP)fs.writeFileSync(process.env.DUMP,all.replace(/<[^>]+>/g,""));
 }
 // this course's practice exam items: every one has a sound shape and key for its type (qtypes.js)
-if(!files.length){(course.scripts||[]).filter(f=>/^mock/.test(f)&&fs.existsSync(root+f)).forEach(f=>new Function('window',fs.readFileSync(root+f,'utf8'))(window));
+if(!files.length){[...(course.scripts||[]),...(course.mockFiles||[])].filter(f=>/^mock/.test(f)&&fs.existsSync(root+f)).forEach(f=>new Function('window',fs.readFileSync(root+f,'utf8'))(window));
   if(typeof course.mockBlurb==="string"&&/single answer/i.test(course.mockBlurb)&&(data.mock||[]).some(p=>(p.questions||[]).some(x=>QT.kind(x))))err("mockBlurb in courses.js says single answer, but the practice exam has other question types");
   (data.mock||[]).forEach(p=>window.HalcyonFigs.scan(p.cases).forEach(e=>err(`mock ${p.part} case chart: ${e}`)));
   (data.mock||[]).forEach(p=>(p.questions||[]).forEach((x,i)=>{QT.check(x).forEach(e=>err(`mock ${p.part} q${i}: ${e}`));if(QT.kind(x)&&dash(QT.texts(x).join(" ")))err(`mock ${p.part} q${i}: dash`)}))}

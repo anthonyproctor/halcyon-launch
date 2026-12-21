@@ -28,4 +28,4 @@ test("pretest items, no cases and no dashes", () => {
   const Q = form(1).map((q, i) => ({ ...q, case: undefined, scored: i % 18 !== 0 })), t = say(Q); assert.match(t, /170 of the 180 count toward your score\./); assert.doesNotMatch(t, /case stud|It has two/); assert.match(t, /The real exam also has multiple response/);
   for (const x of [t, say(mix(PLAN)), pmp.mockBlurb(null)]) assert.doesNotMatch(x, /[\u2013\u2014]|undefined|NaN|  /);
 });
-test("other courses keep plain text", () => w.HALCYON_COURSES.filter(c => c.id !== "pmp").forEach(c => assert.ok(c.mockBlurb === undefined || typeof c.mockBlurb === "string", c.id)));
+test("other courses keep plain text", () => w.HALCYON_COURSES.filter(c => !["pmp", "salvage"].includes(c.id)).forEach(c => assert.ok(c.mockBlurb === undefined || typeof c.mockBlurb === "string", c.id)));

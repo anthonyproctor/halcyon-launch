@@ -768,7 +768,7 @@ function mockIn(c){c=c||COURSE;return !(c&&c.mockFiles)||!!c._mock}
 function mockLoad(c){c=c||COURSE;if(mockIn(c))return Promise.resolve(true);
   return c._mockP||(c._mockP=loadScripts(c.mockFiles.map(x=>c.root+x)).then(r=>{c._mockP=null;if(r.every(Boolean)){c._mock=true;if(COURSE===c)buildOrders();return true}
     // a part didn't come (offline, never saved): all of it goes again next time, in file order, because the option shuffle follows the order the parts arrive
-    window.HALCYON_MOCK=undefined;c.mockFiles.forEach(x=>scriptForget(c.root+x));return false}))}
+    if(c.id==="pmp")window.HALCYON_MOCK=undefined;else ((window.HALCYON_DATA||{})[c.id]||{}).mock=[];c.mockFiles.forEach(x=>scriptForget(c.root+x));return false}))}
 function mockWait(then){const c=COURSE;$("mockcard").hidden=true;$("railgame").hidden=true;
   $("page").innerHTML=`<div class="kicker">Practice Exam</div><h1>${esc(c.mockTitle||"Practice exam")}</h1><p class="mockwait" role="status"><span class="spin" aria-hidden="true"></span>Loading the practice exam</p>`;
   setTimeout(navSync,0);mockLoad(c).then(ok=>{if(COURSE!==c||TRACK!=="mock")return;if(ok)return then();
@@ -1172,12 +1172,14 @@ function FINAL_KEY(){return COURSE.base+906}
 function finalGet(){const F=store.get("c"+FINAL_KEY(),null);return F&&typeof F==="object"?{cur:F.cur||null,list:Array.isArray(F.list)?F.list:[],name:F.name||""}:{cur:null,list:[],name:""}}
 function finalPut(F,now){F.at=Date.now();if(F.list.length>30)F.list=F.list.slice(-30);F.list.forEach((a,i)=>{if(i<F.list.length-3){delete a.order;delete a.ans;delete a.part}}); // the server takes 60000 characters: only the last 3 attempts keep their answers for review
   store.set("c"+FINAL_KEY(),F);if(SYNC){const k=FINAL_KEY(),c=JSON.parse(JSON.stringify(F));clearTimeout(finalPut.t);finalPut.t=setTimeout(()=>{delete SPEND[k];SYNC(k,c,!!now)},now?0:600);SPEND[k]=[k,c]}}
-function finalQuestions(){const all=[];(window.HALCYON_FINAL||[]).forEach(p=>p.questions.forEach((q,i)=>all.push({...q,id:p.part.slice(0,3)+i})));return all}
+// PMP's bank is window.HALCYON_FINAL; another book's is its own (HALCYON_DATA[id].final), so two books never share questions
+function finalBank(c){return (c.id==="pmp"?window.HALCYON_FINAL:((window.HALCYON_DATA||{})[c.id]||{}).final)||null}
+function finalQuestions(){const all=[];(finalBank(COURSE)||[]).forEach(p=>p.questions.forEach((q,i)=>all.push({...q,id:p.part.slice(0,3)+i})));return all}
 function finalById(){const m={};finalQuestions().forEach(q=>m[q.id]=q);return m}
 function courseDone(){const L=TRACKS.full.list(),n=Math.max(L.length,COURSE.planned||0),done=L.filter(c=>chapterProgress("full",c)==="done").length;return {done,n,all:n>0&&done===n}}
-async function finalLoad(){if(!COURSE.final)return false;if(!window.HALCYON_FINAL)await loadScripts([R(COURSE.final)]);return !!window.HALCYON_FINAL}
-async function openFinal(){clearInterval(mockTimer);TRACK="final";store.set("track","final");await finalLoad();FS=finalGet().cur;if(FS&&FS.ans)qPrune(FS,finalById());FINAL_SHOW=null;render();top()}
-async function openCert(){clearInterval(mockTimer);TRACK="cert";await finalLoad();render();top()}
+async function finalLoad(){const c=COURSE;if(!c.final)return false;if(!finalBank(c))await loadScripts([R(c.final)]);return !!finalBank(c)}
+async function openFinal(){clearInterval(mockTimer);TRACK="final";store.set("track","final");const c=COURSE;await finalLoad();if(COURSE!==c)return;FS=finalGet().cur;if(FS&&FS.ans)qPrune(FS,finalById());FINAL_SHOW=null;render();top()}
+async function openCert(){clearInterval(mockTimer);TRACK="cert";const c=COURSE;await finalLoad();if(COURSE!==c)return;render();top()}
 function finalId(){return "HL-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,5).toUpperCase().padEnd(3,"0")}
 function freshFinal(preview){const qs=finalQuestions(),id=finalId(),O=window.HalcyonOrder;
   O.build([{key:"final"+id,items:qs.filter(q=>!QT.kind(q)).map(q=>({id:"fo"+id+q.id,n:q.opts.length,correct:q.a}))}]);const opt={};qs.forEach(q=>{if(!QT.kind(q))opt[q.id]=O.get("fo"+id+q.id,q.opts.length)});
@@ -1221,7 +1223,7 @@ function finalRender(){setTimeout(ambSync,0); // render() runs navSync; a deferr
   const i=Math.min(FS.cur||0,FS.order.length-1),q=byId[FS.order[i]];if(!q){FS=null;finalSaveCur();return finalRender()}
   const chosen=FS.ans[q.id],ord=QT.kind(q)?[]:FS.opt[q.id]||[...Array(q.opts.length).keys()];
   $("page").innerHTML=`<div class="kicker">Final assessment${FS.preview?" · Preview":""} · Question ${i+1} of ${FS.order.length}</div>
-   <fieldset class="qitem" data-qid="${esc(q.id)}"><legend>${qLegend(q)}</legend>${QT.kind(q)?qBody(q,"fq","fo"+FS.id+q.id,qVal(FS,q.id)):ord.map((oi,pos)=>`<label class="qopt"><input type="radio" name="fq" value="${oi}" ${chosen===oi?"checked":""}><span class="k">${"ABCDE"[pos]}</span> ${optHTML(q.opts[oi])}</label>`).join("")}</fieldset>
+   ${figHTML(q.fig)}<fieldset class="qitem" data-qid="${esc(q.id)}"><legend>${qLegend(q)}</legend>${QT.kind(q)?qBody(q,"fq","fo"+FS.id+q.id,qVal(FS,q.id)):ord.map((oi,pos)=>`<label class="qopt"><input type="radio" name="fq" value="${oi}" ${chosen===oi?"checked":""}><span class="k">${"ABCDE"[pos]}</span> ${optHTML(q.opts[oi])}</label>`).join("")}</fieldset>
    <div class="bar"><button class="btn ghost" id="fprev" type="button" ${i===0?"disabled":""}>Back</button><button class="btn" id="fnextq" type="button">${i+1<FS.order.length?"Next":"Review and submit"}</button><label class="chk"><input type="checkbox" id="fflag" ${FS.flagged[q.id]?"checked":""}> Flag for review</label></div>
    <details class="navgrid"><summary>All questions (${Object.keys(FS.ans).length} answered, ${Object.values(FS.flagged).filter(Boolean).length} flagged)</summary><div>${FS.order.map((id,k)=>`<button type="button" data-fq="${k}" class="nq ${FS.ans[id]!==undefined?"done":""} ${FS.flagged[id]?"flag":""} ${k===i?"now":""}">${k+1}</button>`).join("")}</div></details>
    <div class="bar"><button class="btn ghost" id="fsubmit" type="button">Submit the assessment</button><button class="linkbtn" id="fquit" type="button">Save and leave</button></div>`;
@@ -1241,7 +1243,7 @@ function finalResults(a,byId){const pct=Math.round(a.right/a.total*100),pass=COU
    <div class="end-grid">${DOMS.map(d=>`<div class="card"><h3>${esc(d)}</h3><div class="big">${finalPct(a.dom[d])}%</div><p class="prog">${a.dom[d]?a.dom[d][0]+" of "+a.dom[d][1]:""}</p></div>`).join("")}</div>
    <h2>Chapters to revisit</h2>${rv.length?`<ul class="story finalrv">${rv.map(e=>`<li><button class="linkbtn" type="button" data-flesson="${e.c.num}">Chapter ${e.c.num}, ${esc(e.c.title)}</button>: ${e.n} missed on ${esc([...new Set(e.tasks)].map(t=>t+" "+(TASKNAMES[t]||"")).join(", "))}</li>`).join("")}</ul>`:`<div class="story"><p>You didn't miss anything. Nothing to revisit.</p></div>`}
    <div class="bar">${cert?`<button class="btn" type="button" id="fcert">See your certificate</button>`:""}<button class="btn${cert?" ghost":""}" type="button" id="fagain">Take it again</button><button class="btn ghost" type="button" id="fback">Back</button></div>
-   ${qs.length?`<h2>Review</h2><details class="finalreview"><summary>Show every question with explanations</summary>${qs.map((q,k)=>`<div class="qitem"><p><b>${k+1}.</b> ${q.q}</p>${qReview(q,mine,"fo"+a.id+q.id)}<p class="qwhy">${q.why} <span class="tag">${q.task} ${esc(TASKNAMES[q.task]||"")}</span></p></div>`).join("")}</details>`:""}`;
+   ${qs.length?`<h2>Review</h2><details class="finalreview"><summary>Show every question with explanations</summary>${qs.map((q,k)=>`<div class="qitem">${figHTML(q.fig)}<p><b>${k+1}.</b> ${q.q}</p>${qReview(q,mine,"fo"+a.id+q.id)}<p class="qwhy">${q.why} <span class="tag">${q.task} ${esc(TASKNAMES[q.task]||"")}</span></p></div>`).join("")}</details>`:""}`;
   $("page").querySelectorAll("[data-flesson]").forEach(b=>b.onclick=()=>openLesson(+b.dataset.flesson));
   const fc=$("fcert");if(fc)fc.onclick=()=>openCert();
   $("fagain").onclick=()=>{FINAL_SHOW=null;FS=freshFinal(a.preview&&!courseDone().all);finalSaveCur();render();top()};
@@ -2722,7 +2724,7 @@ function offWire(){if(!OFF.can)return;const ed=store.get("bookEd."+COURSE.id,"st
 /* every book's scripts, not only PMP's shell, so any book opens offline. sw.js fetches what its cache doesn't have yet. */
 if(SW_OK)navigator.serviceWorker.addEventListener("controllerchange",()=>{offWarm.done=false;offWarm();offTell()}); // a new worker took over: its cache starts with the shell only
 function offWarm(){if(!SW_OK||!offNet()||offWarm.done||(navigator.connection&&navigator.connection.saveData))return;offWarm.done=true;const urls=["qa.js","audio-manifest.json"];
-  COURSES.filter(c=>c.status==="live").forEach(c=>{(c.scripts||[]).forEach(x=>urls.push(c.root+x));if(c.id==="pmp"){const F=bookFiles(c);[...F.core,...F.ch,...F.later,...(F.recaps?[F.recaps]:[])].forEach(x=>urls.push(x))}["labs","recaps","intros"].forEach(f=>{if(c[f])urls.push(c.root+c[f])});if(c.final)urls.push(c.root+c.final);if(c.badges)urls.push(c.badges);
+  COURSES.filter(c=>c.status==="live").forEach(c=>{(c.scripts||[]).forEach(x=>urls.push(c.root+x));if(c.id==="pmp"){const F=bookFiles(c);[...F.core,...F.ch,...F.later,...(F.recaps?[F.recaps]:[])].forEach(x=>urls.push(x))}["labs","recaps","intros"].forEach(f=>{if(c[f])urls.push(c.root+c[f])});if(c.final)urls.push(c.root+c.final);(c.mockFiles||[]).forEach(x=>urls.push(c.root+x));if(c.badges)urls.push(c.badges);
     const a=c.id==="pmp"?"audio/v2/":c.root+"audio/";urls.push(a+"audiobook.json",a+"bookmarks.json");
     (window.HALCYON_FIGS||[]).forEach(f=>{if(f.startsWith(c.root+"figs/"))urls.push(f)})}); // exam figure pictures (assets.js), so a quiz or mock opens offline with them
   navigator.serviceWorker.ready.then(reg=>{if(reg.active)reg.active.postMessage({type:"warm",urls:urls.map(offAbs)})}).catch(()=>{})}
@@ -3073,7 +3075,7 @@ function settingsPull(){const S=store.get("c"+SETKEY,null);if(S&&typeof S.showwh
   try{document.dispatchEvent(new CustomEvent("halcyon-settings"))}catch(e){}}
 function libTouch(where){if(!COURSE)return;const L=libget();L.last[COURSE.id]={...where,at:Date.now()};libput(L)}
 // a course whose script is loaded and whose mock bank is empty: an old "last played: Mock exam" entry reads as the course home
-function noMockKnown(id){const d=id==="pmp"?{mock:window.HALCYON_MOCK}:(window.HALCYON_DATA||{})[id];return !!(d&&Array.isArray(d.mock)&&!d.mock.some(p=>p&&p.questions&&p.questions.length))}
+function noMockKnown(id){const c=courseById(id);if(c&&!mockIn(c))return false;const d=id==="pmp"?{mock:window.HALCYON_MOCK}:(window.HALCYON_DATA||{})[id];return !!(d&&Array.isArray(d.mock)&&!d.mock.some(p=>p&&p.questions&&p.questions.length))}
 function libWhere(w,id){return !w?"":w.t==="mock"?(id&&noMockKnown(id)?"Course home":"Practice exam"):w.t==="book"?`Audiobook, chapter ${w.n}`:`${w.t==="ref"?"Refresher":"Chapter"} ${w.n}`}
 async function libGo(id){const w=libget().last[id],t=navNext();if(!(await useCourse(id,t))){if(t===NAV&&COURSE.id!==id)bookFail(courseById(id)||COURSE,()=>libGo(id));return}if(!w){const lp=store.get("lastplace."+id,null);if(lp&&lp.t==="full"&&chNums(COURSE).includes(lp.n))return openChapter("full",lp.n);renderHome();renderRail();return}if(w.t==="mock"){if(!mockKnown()){const c=COURSE;bookWait(c);await bookWhole(c);if(t!==NAV||COURSE!==c)return}if(hasMock())return openMock(w.f,w.s);renderHome();renderRail();return}if(w.t==="book"){renderBook();return top()}
   if(w.t==="full"?chNums(COURSE).includes(w.n):TRACKS[w.t]&&TRACKS[w.t].list().find(c=>c.num===w.n)){openChapter(w.t,w.n);return top()}renderHome();renderRail()}

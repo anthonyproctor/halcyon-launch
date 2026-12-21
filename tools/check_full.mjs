@@ -6,8 +6,10 @@ globalThis.window={};
 let files=process.argv.slice(2).filter(a=>a!=="--v2");
 if(!files.length){const w={};new Function('window',fs.readFileSync('full/v2/preview.js','utf8'))(w);files=[...(w.HALCYON_V2.files||[]).filter(f=>/^ch\d+\.js$/.test(f)).map(f=>'full/v2/'+f),'mock/people.js','mock/process.js','mock/business.js',...['mock/form2_people.js','mock/form2_process.js','mock/form2_business.js'].filter(f=>fs.existsSync(f))]}
 const V2=true;
-const V2M=await import('./v2meta.mjs');
+const V2M=files.every(f=>/(^|\/)mock\//.test(f))?{V2_FLAGS:new Set(),V2_SPEAKERS:new Set(),APPROACHES:new Set(['predictive','agile','hybrid'])}:await import('./v2meta.mjs'); // exam files alone don't need the private book data
 for(const f of files) new Function('window',fs.readFileSync(f,'utf8'))(globalThis.window);
+// the second PMP book's practice exams (courses/salvage/mock/*.js) keep their own bank and follow the same rules
+if(((window.HALCYON_DATA||{}).salvage||{}).mock)window.HALCYON_MOCK=[...(window.HALCYON_MOCK||[]),...window.HALCYON_DATA.salvage.mock];
 new Function('window',fs.readFileSync('qtypes.js','utf8'))(window);new Function('window',fs.readFileSync('figs.js','utf8'))(window);const FIGS=window.HalcyonFigs,QT=window.HalcyonQ; // question types beyond single answer: QT.check holds their rules
 const TASKS=new Set(["P1","P2","P3","P4","P5","P6","P7","P8","R1","R2","R3","R4","R5","R6","R7","R8","R9","R10","B1","B2","B3","B4","B5","B6","B7","B8"]);
 const DOM={P:"People",R:"Process",B:"Business Environment"};

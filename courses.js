@@ -78,6 +78,16 @@ window.HALCYON_COURSES=[
    leads:{3:["That's it. Go on.","That'll hold.","Exactly right."],1:["Close, but not quite.","Half of it. That's the easy half.","You're in the neighborhood."],0:["That one's going to cost you.","I'd have grabbed your harness there.","Let's talk about that one."]},
    flags:[],
    speakers:[],
+   // the practice exams and the final (2026-12-21). None of this shows until the banks are in: ship.py adds mockFiles, mockForms and final then,
+   // and mockBlurb is the first book's, set at the end of this file. Questions are this book's own (HALCYON_DATA.salvage.mock and .final)
+   mockTitle:"PMP practice exam",mockMinutes:240,mockBreaks:[60,120],mockShort:"180 questions in 240 minutes, weighted like the real exam.",
+   mockPassNote:"PMI doesn't publish a passing score. Many instructors treat 75 percent or better on full-length practice exams as a sign you're ready.",
+   finalPass:70,certCourse:"No Cure, No Pay",
+   certFormat:"Self-paced online course in project management: 12 chapters of lessons, scenario decisions, drills and quizzes, and an end-of-course assessment",
+   certPrepares:"Project Management Professional (PMP)® certification exam",
+   certStatement:"This certificate documents completion of a self-paced course of project management education, with hours as recorded in the course's study log.",
+   certIndependence:"Halcyon is an independent course. It isn't affiliated with or endorsed by Project Management Institute (PMI), and it isn't a PMI Authorized Training Partner. PMI decides whether any training counts toward its requirements.",
+   certMarks:"PMI and PMP are marks of Project Management Institute, Inc.",
    fullName:"Full Course",fullHours:"about 13 to 16 hours",base:80000,root:"courses/salvage/",status:"soon"},
   {id:"cphims",intros:"intros.js",mockForms:[[1,"Practice exam 1"],[2,"Practice exam 2"]],badges:"badges/cphims.js",target:75,examWeights:{"Environments":25,"Clinical Informatics":20,"Systems Management":30,"Leadership":25},certBody:"HIMSS",marks:"CPHIMS is a registered mark of HIMSS.",about:["Declan Briggs is thirty one and runs identity at Highline Health Exchange, the network that connects hospital records across Colorado. For eight point two million people, he decides which records are the same person.", "He and his younger brother Grady, a firefighter paramedic, also do something no policy allows. They hide twenty one people who testified against a crew called the Yard, and Declan makes each old name vanish from every hospital record in the state.", "At 11:44 on a Friday night a tripwire on his phone goes off in a stranger's bed on Capitol Hill. A vendor's matching rule has stitched one witness's new name back to her old one, and Highline has just told the Yard's clinic which ER she's lying in. Declan has eleven minutes, a laptop in the back of Grady's half stripped ambulance, and a man in a Broncos cap in the waiting room."],planned:12,mentorRole:"Declan Briggs, writing to his brother",hero:"Declan",title:"CPHIMS",scripts:["meta.js","cast.js","mock/mock1.js","mock/mock2.js","full/ch01.js","full/ch02.js","full/ch03.js","full/ch04.js","full/ch05.js","full/ch06.js","review.js"],taskDomain:{E:"Environments",C:"Clinical Informatics",S:"Systems Management",L:"Leadership"},
    fullName:"Full Course",fullHours:"about 13 to 16 hours",mockTitle:"CPHIMS practice exam",mockMinutes:120,mockBreaks:[],
@@ -159,3 +169,5 @@ window.HALCYON_COURSES=[
    speakers:["Kit","Graham","Vern","Boyd","Merritt","Corbin","Fisk","Rhonda","Patrice","Administrator","Kemp"],
    status:"live"}
 ];
+// both PMP books sit the same exam, so the practice exam's intro is written once, from the questions in it
+{const by=id=>window.HALCYON_COURSES.find(c=>c.id===id);by("salvage").mockBlurb=by("pmp").mockBlurb}
