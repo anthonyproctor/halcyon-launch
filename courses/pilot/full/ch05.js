@@ -289,7 +289,7 @@
         `I'd learned my Spanish in kitchens in Grand Junction, and I understood every word, and Voss knew I did. He didn't look at me. That was how I knew he was afraid.`,
         `<!--scene-->`,
         `Thursday, March 4. 7:30 AM, the ramp at Eagle.`,
-        `Biscuit had spent the night tied down outside, and freezing fog had come up the river at dawn and left a fur of rime on everything. Marisol was watching from the hangar door with her almonds.`,
+        `Biscuit had spent the night tied down outside. Freezing fog came up the river at dawn and left a fur of rime on everything. Marisol was watching from the hangar door with her almonds.`,
         `Under the left wing, behind the strut, the fuel vent tube hangs down like a bent straw. I crouched to look up into it. It was white. Packed. A plug of rime and old ice, solid as a cork. I tapped it with a fingernail and it didn't care.`],
       opts:[
         {t:`Leave the vent alone, and count on the vented fuel caps to do the job.`, s:0, d:{trust:-1,conf:-2,health:-4},
@@ -306,7 +306,7 @@
           why:`A blocked vent means no air into the tank, which means no fuel flow, usually right when you least want it. Show the mechanic, clear it properly, and prove air moves through it. Here, looking closer found a crack.`}
       ]},
     { id:`f5s8`, storyQuiet:true, domain:`Preflight`, task:`I.B`, title:`Monday's part`, q:`The new vent tube comes Monday. What does that mean for Tuesday's trip?`,
-      text:(s,all,G)=>[`The new tube would come from Denver on Monday. Abby read the red tag and drank her coffee.`,
+      text:(s,all,G)=>[`The new tube would come from Denver on Monday. Abby read the red tag. Drank her coffee.`,
         `Tuesday was the cross country to Grand Junction, the one the logbook needed.`,
         `<span class="said" data-who="Abby">"Your trip. Your airplane. What does Monday mean for Tuesday?"</span> Abby asked.`],
       opts:[
