@@ -8,6 +8,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+// No Match ships a chapter at a time (2026-12-21): a reread pointer is a link once courses.js lists its chapter, and says "coming in" until then
+const NM_OUT = new Set([...((/\{id:"cphims"[\s\S]*?scripts:\[([^\]]*)\]/.exec(fs.readFileSync(path.join(ROOT, "courses.js"), "utf8")) || [])[1] || "").matchAll(/full\/ch(\d+)\.js/g)].map(m => +m[1]));
+const nmPointer = (item, n) => NM_OUT.has(n) ? expect(item.locator("button", { hasText: `Reread chapter ${n},` })).toBeVisible() : expect(item).toContainText(`coming in chapter ${n}`);
 const accept = page => page.on("dialog", d => d.accept());
 
 // every question of a course's mock bank, with the id the engine gives it
@@ -142,7 +145,7 @@ test("pmp: two practice exam forms, each 180 questions, no handbook mode", async
   }
 });
 
-test("CPHIMS results: Systems Management by subdomain, and reread pointers for weak areas (No Match: chapter 1 links, later chapters say coming)", async ({ page }) => {
+test("CPHIMS results: Systems Management by subdomain, and reread pointers for weak areas (No Match: a published chapter links, a later one says coming)", async ({ page }) => {
   const errs = []; page.on("pageerror", e => errs.push(e.message));
   const qs = (await bank(page, "cphims")).filter(q => q.part.startsWith("M1:"));
   // miss every Analysis (SA) item and every Environments item; the rest right
@@ -159,11 +162,12 @@ test("CPHIMS results: Systems Management by subdomain, and reread pointers for w
   await expect(items).toHaveCount(2);
   const an = items.filter({ hasText: "Analysis" });
   await expect(an).toContainText("(Systems Management), 0 percent");
-  await expect(an).toContainText("coming in chapter 10"); // No Match ch10 teaches most SA tasks (meta.js TASK_CHAPTERS, 2026-12-21); not out yet
+  await nmPointer(an, 10); // No Match ch10 teaches most SA tasks (meta.js TASK_CHAPTERS, 2026-12-21)
   const env = items.filter({ hasText: "Environments" });
   await expect(env).toContainText("0 percent");
   await expect(env.locator("button", { hasText: "Reread chapter 1," })).toBeVisible();
-  await expect(env).toContainText("coming in chapter 2"); // only chapter 1 of No Match is out (2026-12-21)
+  expect(NM_OUT.has(1)).toBe(true);
+  await nmPointer(env, 2);
   // the link opens that chapter's lesson
   await env.locator("button", { hasText: "Reread chapter 1," }).click();
   await expect(page).toHaveURL(/#cphims\/full\/1$/);

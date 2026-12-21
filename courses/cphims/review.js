@@ -62,7 +62,7 @@ window.HALCYON_REVIEW.cphims={
     {group:"E2 How organizations connect", items:[
       {t:"Health information exchange", d:"Moves clinical data between organizations that don't share a system.", ch:1, sec:1},
       {t:"Continuity of care", d:"The next caregiver knows what the last one knew. Every transfer and referral is a place it can break.", ch:1, sec:1},
-      {t:"TEFCA", d:"A national framework that links exchange networks so records can follow a patient across the country.", ch:2, sec:2},
+      {t:"TEFCA", d:"A national framework that links exchange networks so records can follow a patient across the country.", ch:2, sec:3},
       {t:"Record locator service", d:"Tells a query which organizations hold a patient's records, so the records can stay where they are.", ch:1, sec:1}
     ]},
     {group:"E3 Who does what", items:[
@@ -78,10 +78,10 @@ window.HALCYON_REVIEW.cphims={
       {t:"HIPAA Privacy Rule", d:"All PHI, in any form. Treatment, payment and operations need no authorization. Patients get rights to access, amendment (correction), an accounting of disclosures, restrictions and a notice of privacy practices.", ch:2, sec:1},
       {t:"Minimum necessary", d:"Use or share only what the job needs. It doesn't apply when one provider sends information to another for treatment.", ch:2, sec:1},
       {t:"HITECH", d:"Added breach notification, made business associates directly liable, raised penalties and paid hospitals to adopt certified EHRs.", ch:2, sec:1},
-      {t:"Information blocking", d:"Interfering with access to or exchange of electronic health information. Allowed only when law requires it or an exception like harm, privacy, security or infeasibility fits.", ch:2, sec:2},
-      {t:"42 CFR Part 2", d:"Tighter protection for substance use treatment records from federally assisted programs. One consent can now cover treatment, payment and operations. Using them against the patient in a court or agency case still takes a separate, specific consent or a court order.", ch:2, sec:2},
-      {t:"EMTALA", d:"A medical screening exam and stabilizing care, or a proper transfer, for anyone who comes to the emergency department, whatever they can pay.", ch:2, sec:3},
-      {t:"Controlled substance e-prescribing", d:"The DEA requires two factor authentication when the prescriber signs.", ch:2, sec:3},
+      {t:"Information blocking", d:"Interfering with access to or exchange of electronic health information. Allowed only when law requires it or an exception like harm, privacy, security or infeasibility fits.", ch:2, sec:3},
+      {t:"42 CFR Part 2", d:"Tighter protection for substance use treatment records from federally assisted programs. One consent can now cover treatment, payment and operations. Using them against the patient in a court or agency case still takes a separate, specific consent or a court order.", ch:2, sec:3},
+      {t:"EMTALA", d:"A medical screening exam and stabilizing care, or a proper transfer, for anyone who comes to the emergency department, whatever they can pay.", ch:2, sec:4},
+      {t:"Controlled substance e-prescribing", d:"The DEA requires two factor authentication when the prescriber signs.", ch:2, sec:4},
       {t:"Research waiver", d:"When getting each patient's authorization isn't practical, an IRB or privacy board can waive it if the study meets the criteria.", ch:2, sec:1}
     ]},
     {group:"E5 Trends", items:[
@@ -292,8 +292,8 @@ window.HALCYON_REVIEW.cphims={
   rules:[
     {r:"Match the decision to its owner.", why:"Clinical content goes to clinicians through governance, security to the CISO, privacy to the privacy officer, IT strategy to the CIO.", ch:1, sec:2},
     {r:"Look past your own walls.", why:"A system change reaches referring clinics, the HIE, payers, public health and receiving hospitals. The best answer usually names them.", ch:1, sec:1},
-    {r:"Nothing delays the screening exam.", why:"An EMTALA trap often hides in a registration or downtime workflow. Asking about insurance is fine only if it doesn't delay the screening. Calling the insurer for authorization waits until after.", ch:2, sec:3},
-    {r:"A delay in sharing records: think information blocking.", why:"Then ask whether a specific exception fits this patient. A blanket hold usually doesn't.", ch:2, sec:2},
+    {r:"Nothing delays the screening exam.", why:"An EMTALA trap often hides in a registration or downtime workflow. Asking about insurance is fine only if it doesn't delay the screening. Calling the insurer for authorization waits until after.", ch:2, sec:4},
+    {r:"A delay in sharing records: think information blocking.", why:"Then ask whether a specific exception fits this patient. A blanket hold usually doesn't.", ch:2, sec:3},
     {r:"Fix the cause of a workaround.", why:"Punishing staff or ripping out the override tends to make it worse.", ch:5, sec:1},
     {r:"Bad CDS: find the missing right first.", why:"Change who gets it, when, or in what form before you add another alert.", ch:9, sec:0},
     {r:"Three good weeks aren't a signal.", why:"Compare against a baseline over time and use run or control chart rules.", ch:9, sec:3},
