@@ -11,7 +11,7 @@ import {execFileSync} from 'child_process';
 import {fileURLToPath} from 'url';
 
 export const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-export const COURSES = ['afoqt', 'asep', 'pilot', 'pmp', 'cphims', 'gh300', 'cisa', 'lsat'];
+export const COURSES = ['afoqt', 'asep', 'pilot', 'pmp', 'salvage', 'cphims', 'gh300', 'cisa', 'lsat'];
 
 // --ref <git ref>: read course files from git instead of the working tree (to test a gate against an older text, e.g. before a fix)
 export function reader(ref) {

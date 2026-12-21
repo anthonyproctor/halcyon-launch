@@ -10,7 +10,7 @@ Three gates are built so far:
 | Taught before tested | `node tools/check_taught_before_tested.mjs <course>` | An item that tests something no earlier lesson teaches |
 | Audio parity | `node tools/check_audio_parity.mjs <course>` | Nothing yet. It only reports |
 
-Every command takes a course id (`afoqt asep pilot pmp cphims gh300 cisa lsat`) or `all`. Add `--warn` to print without failing, so a book still being written can run it.
+Every command takes a course id (`afoqt asep pilot pmp salvage cphims gh300 cisa lsat`) or `all`. Add `--warn` to print without failing, so a book still being written can run it.
 
 ## The outline maps: tools/coverage/&lt;course&gt;.json
 
@@ -22,6 +22,7 @@ Each course has one machine-readable map of its official outline.
 | asep | 25 | The INCOSE SE Handbook 5th edition learning objectives |
 | pilot | 258 | ACS 6C knowledge elements for ASEL (risk elements not yet added) |
 | pmp | 164 | The July 2026 ECO: 26 tasks and 138 enablers |
+| salvage | 164 | The same ECO map as pmp, for the second PMP book, seeded from its own lessons |
 | cphims | 71 | Candidate Handbook tasks, effective May 1, 2024 |
 | gh300 | 41 | Study guide bullets, skills as of Aug 7, 2026 |
 | cisa | 60 | Job practice subtopics, August 2024 (the 43 task statements aren't mapped yet) |

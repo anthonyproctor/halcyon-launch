@@ -350,7 +350,7 @@ test("PMP About page: PDU line with a link to the study log; other courses make 
   await page.locator("#aboutlog").click();
   await expect(page.locator("#studylog")).toBeVisible();
   await expect(page).toHaveURL(/#pmp\/progress$/); // the route settles before the next hash change
-  for (const c of COURSES.filter(x => x.id !== "pmp")) {
+  for (const c of COURSES.filter(x => x.certBody !== "PMI")) { // both PMP books carry the same PDU line
     await page.goto(`/#${c.id}/about`);
     await expect(page.locator("#page h1")).toHaveText(c.full_title || c.title);
     await expect(page.locator("#page")).not.toContainText(/\bPDUs?\b|\bCPEs?\b/);

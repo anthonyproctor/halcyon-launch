@@ -122,6 +122,7 @@ footer p{margin:0 0 8px}
         <select id="book" name="book">
           <option value="any">Any of them</option>
           <option value="pmp">The Halcyon Launch (PMP)</option>
+          <option value="salvage">No Cure, No Pay (PMP, the new one)</option>
           <option value="cphims">No Match (CPHIMS)</option>
           <option value="cisa">Exception Noted (CISA)</option>
           <option value="pilot">Payload (private pilot)</option>
@@ -150,6 +151,7 @@ footer p{margin:0 0 8px}
   // the first page of chapter one of each book, clipped at a sentence end. A book with no recorded audio yet has clip null.
   var BOOKS = [
     {id:"pmp", hero:"Sam Okafor", cert:"PMP", clip:{url:A+"audio/v2/pages/f1/open.1bc4e1f78ae1.mp3", from:0, to:42.6, src:"Chapter 1, the opening page"}},
+    {id:"salvage", hero:"Tamsin Pascoe", cert:"PMP", clip:null}, // the second PMP book: text only, on this page once its first chapter is out (courses.js status)
     {id:"cphims", hero:"Declan Briggs", cert:"CPHIMS", clip:null}, // rebuilt as No Match 2026-12-21: chapter 1 is out, and its audio isn't recorded yet
     {id:"cisa", hero:"Nico Vaughn", cert:"CISA", clip:null}, // rebuilt 2026-12-20: chapter 1 is out, and its audio isn't recorded yet
     {id:"pilot", hero:"Callum Brody", cert:"Private pilot", clip:null}, // rebuilt as Payload 2026-12-20: the same
@@ -157,6 +159,8 @@ footer p{margin:0 0 8px}
     {id:"asep", hero:"Nadia Brooks", cert:"ASEP", clip:null}
   ];
   var C = {}; (window.HALCYON_COURSES || []).forEach(function(c){ C[c.id] = c; });
+  BOOKS = BOOKS.filter(function(b){ return !C[b.id] || C[b.id].status === "live"; }); // a book whose first chapter isn't out yet stays off the page
+  if(C.salvage && C.salvage.status !== "live") document.querySelector('#book option[value="salvage"]').remove();
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(ch){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]; }); }
   function fmt(s){ s = Math.max(0, Math.round(s)); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); }
   function chapters(c){ return ((c && c.scripts) || []).filter(function(p){ return /full\/ch\d+\.js$/.test(p); }).length; }
@@ -170,6 +174,7 @@ footer p{margin:0 0 8px}
       '<h3>' + esc(c.full_title || b.id) + '</h3>' +
       '<span class="hero-name">You play ' + esc(b.hero) + '</span>' +
       '<p class="about">' + esc((c.about || [""])[0]) + '</p>' +
+      (c.shelfNote && C[c.sibling] && C[c.sibling].status === "live" ? '<p class="about">' + esc(c.shelfNote) + '</p>' : '') + // two books for one exam: which is which
       '<span class="meta">' + esc(out) + '</span>' +
       (b.clip ? '<div class="clip"><button class="play" type="button" data-i="' + i + '" aria-pressed="false"><span class="ico" aria-hidden="true">&#9654;</span><span class="lbl">Play the first page</span></button>' +
       '<span class="bar" aria-hidden="true"><i></i></span><span class="t">' + esc(len) + '</span>' +

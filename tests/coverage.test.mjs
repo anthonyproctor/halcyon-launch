@@ -2,7 +2,7 @@
 // confirmed its map and it reaches zero absent or mentioned-only objectives (docs/RELEASE_GATES.md).
 import { test } from "node:test"; import assert from "node:assert"; import { spawnSync } from "node:child_process";
 import fs from "node:fs";
-const HARD = ["cisa", "lsat", "cphims", "pmp", "gh300", "asep", "pilot"];
+const HARD = ["cisa", "lsat", "cphims", "pmp", "salvage", "gh300", "asep", "pilot"];
 // A book that ships only some of its planned chapters (2026-12-20: cisa and pilot, rebuilt, chapter 1 of 12 out) can't cover its
 // outline yet: the gate skips it, by name and count, until every planned chapter is back in its scripts list.
 const W = {}; new Function("window", fs.readFileSync(new URL("../courses.js", import.meta.url), "utf8"))(W);

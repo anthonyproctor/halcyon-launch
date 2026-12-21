@@ -9,7 +9,7 @@
 // intros (2026-12-03): the course's spoken chapter intros (intros.js sets window.HALCYON_INTROS[id], the Audiobook's "Before you start" and
 // "Previously" with who's who). A chapter's opening page shows them as its card when the course has no recaps (engine.js introCh).
 window.HALCYON_COURSES=[
-  {id:"pmp",testCenterOnly:["match","point","pull"],badges:"badges/pmp.js",target:75,examWeights:{"People":33,"Process":41,"Business Environment":26},certBody:"PMI",marks:"PMP and PMBOK are registered marks of the Project Management Institute, Inc.",
+  {id:"pmp",sibling:"salvage",testCenterOnly:["match","point","pull"],badges:"badges/pmp.js",target:75,examWeights:{"People":33,"Process":41,"Business Environment":26},certBody:"PMI",marks:"PMP and PMBOK are registered marks of the Project Management Institute, Inc.",
    // independence replaces the plain "not affiliated" line on this About page (Anthony approved 2026-10-11, from halcyon-private/PDU_CPE_findings.md).
    // "study log" links to the Progress page's log. Never "PDU approved", "pre-approved", PMI logos or the ATP seal: Halcyon isn't a PMI ATP.
    independence:"Halcyon is an independent study course. It isn't affiliated with or endorsed by Project Management Institute (PMI), and Halcyon isn't a PMI Authorized Training Partner. If you hold a PMI certification, time you spend in this course may be self-reported as Education PDUs in PMI's Online or Digital Media category, at 1 PDU per hour. PMI decides what qualifies. Keep the study log Halcyon gives you, with dates and time spent, in case you're audited.",
@@ -19,6 +19,8 @@ window.HALCYON_COURSES=[
    about:["It's 2061. Ares Station, a Mars colony of 212 people, is losing its oxygen plant. Earth's only rescue is the Halcyon, a relief ship being built on the plains east of Denver, and orbital mechanics give it one window to launch, just over two years away. Miss it and the next one comes too late.",
     "Sam Okafor ran F-16 crews in the Air Force until a jet he signed off didn't come home. He has kept a high bay running ever since and has never run a project. Then the first project manager breaks, and Sam gets the ship. His daughter Ada is a hydroponics engineer on the station. They can only trade recorded logs, ten to twenty minutes apart, and hers are honest.",
     "Ruth Calder lost a ship of her own twenty six years ago because she believed an optimistic schedule. She gives Sam her console log one page at a time."],
+   shelfNote:"This is the finished PMP book. All 15 chapters are out and recorded, with practice exams.",
+   siblingNote:"There are two PMP books here, and this is the finished one. All 15 chapters are out and recorded, with practice exams and a final assessment. The new one, No Cure, No Pay, is coming out one chapter at a time. Each book keeps its own progress, badges and scores.",
    planned:15,mentorRole:"Ruth Calder, the flight director who lost the Petrel",mentor:"Ruth",mentorFull:"Ruth Calder",hero:"Sam",title:"PMP",full_title:"The Halcyon Launch",exam:"Project Management Professional (PMI)",
    story:"Sam Okafor gets one launch window to save a Mars colony, and his daughter is on it.",base:0,root:"",status:"live",
    lessonName:"Ruth's Console Log",
@@ -56,6 +58,27 @@ window.HALCYON_COURSES=[
    certStatement:"This certificate documents completion of a self-paced course of project management education, with hours as recorded in the course's study log.",
    certIndependence:"Halcyon is an independent course. It isn't affiliated with or endorsed by Project Management Institute (PMI), and it isn't a PMI Authorized Training Partner. PMI decides whether any training counts toward its requirements.",
    certMarks:"PMI and PMP are marks of Project Management Institute, Inc."},
+  // The second PMP book (2026-12-21). It sits beside the pmp entry and shares nothing with it but the exam: its own key block, badges, cast and
+  // scores. sibling names the other PMP book; shelfNote (Library card) and siblingNote (About page) say which is which, and show only while both
+  // are live. textOnly: nothing is recorded yet, so the pages say so and don't offer audio (take it off with the first recording).
+  // status "soon" and listed:false until its first chapter ships.
+  {id:"salvage",listed:false,textOnly:true,sibling:"pmp",testCenterOnly:["match","point","pull"],intros:"intros.js",badges:"badges/salvage.js",target:75,examWeights:{"People":33,"Process":41,"Business Environment":26},certBody:"PMI",marks:"PMP and PMBOK are registered marks of the Project Management Institute, Inc.",
+   independence:"Halcyon is an independent study course. It isn't affiliated with or endorsed by Project Management Institute (PMI), and Halcyon isn't a PMI Authorized Training Partner. If you hold a PMI certification, time you spend in this course may be self-reported as Education PDUs in PMI's Online or Digital Media category, at 1 PDU per hour. PMI decides what qualifies. Keep the study log Halcyon gives you, with dates and time spent, in case you're audited.",
+   logFoot:"Self-reported study record generated by Halcyon. Halcyon is not a PMI Authorized Training Partner.",
+   about:["Tamsin Pascoe is thirty, and she used to be the one they called when a ship was dying. Then she lost a tug, with her dad aboard, and nobody called.",
+    "Now a cargo ship called the Halcyon is lying on her side on a rock off the west of Scotland. The terms are no cure, no pay. Tamsin has fifty four tides to stand her up and float her off, before a rocket range shuts the sea. If she doesn't, she gets nothing.",
+    "She lands on the hull and her twin brother's already there, holding the rope. He works for the insurer, and they haven't spoken in two years. Everybody's been told there's nobody aboard."],
+   shelfNote:"This is the new PMP book. It's coming out one chapter at a time, and it's text only for now.",
+   siblingNote:"There are two PMP books here, and this is the new one. It's coming out one chapter at a time, it's text only for now, and it doesn't have a practice exam yet. If you want a finished, recorded book today, that's The Halcyon Launch. Each book keeps its own progress, badges and scores.",
+   planned:12,mentorRole:"Tamsin Pascoe, writing in her tide book",hero:"Tamsin",title:"PMP",full_title:"No Cure, No Pay",exam:"Project Management Professional (PMI)",
+   story:"Tamsin Pascoe has fifty four tides to stand up a wrecked ship, with the twin brother she doesn't speak to holding the rope.",
+   scripts:["meta.js","cast.js"],taskDomain:{P:"People",R:"Process",B:"Business Environment"},
+   mentor:"Tamsin",mentorFull:"Tamsin Pascoe",lessonName:"Tamsin's Tide Book",lessonVoice:"Tamsin",options:4,
+   meters:[["trust","Crew trust"],["conf","Confidence ashore"],["health","Halcyon readiness"]],
+   leads:{3:["That's it. Go on.","That'll hold.","Exactly right."],1:["Close, but not quite.","Half of it. That's the easy half.","You're in the neighborhood."],0:["That one's going to cost you.","I'd have grabbed your harness there.","Let's talk about that one."]},
+   flags:[],
+   speakers:[],
+   fullName:"Full Course",fullHours:"about 13 to 16 hours",base:80000,root:"courses/salvage/",status:"soon"},
   {id:"cphims",intros:"intros.js",mockForms:[[1,"Practice exam 1"],[2,"Practice exam 2"]],badges:"badges/cphims.js",target:75,examWeights:{"Environments":25,"Clinical Informatics":20,"Systems Management":30,"Leadership":25},certBody:"HIMSS",marks:"CPHIMS is a registered mark of HIMSS.",about:["Declan Briggs is thirty one and runs identity at Highline Health Exchange, the network that connects hospital records across Colorado. For eight point two million people, he decides which records are the same person.", "He and his younger brother Grady, a firefighter paramedic, also do something no policy allows. They hide twenty one people who testified against a crew called the Yard, and Declan makes each old name vanish from every hospital record in the state.", "At 11:44 on a Friday night a tripwire on his phone goes off in a stranger's bed on Capitol Hill. A vendor's matching rule has stitched one witness's new name back to her old one, and Highline has just told the Yard's clinic which ER she's lying in. Declan has eleven minutes, a laptop in the back of Grady's half stripped ambulance, and a man in a Broncos cap in the waiting room."],planned:12,mentorRole:"Declan Briggs, writing to his brother",hero:"Declan",title:"CPHIMS",scripts:["meta.js","cast.js","mock/mock1.js","mock/mock2.js","full/ch01.js","full/ch02.js","full/ch03.js","full/ch04.js","full/ch05.js","full/ch06.js","review.js"],taskDomain:{E:"Environments",C:"Clinical Informatics",S:"Systems Management",L:"Leadership"},
    fullName:"Full Course",fullHours:"about 13 to 16 hours",mockTitle:"CPHIMS practice exam",mockMinutes:120,mockBreaks:[],
    mockBlurb:"Weighted like the HIMSS outline: Environments 25 percent, Clinical Informatics 20 percent, Systems Management 30 percent, Leadership 25 percent. Four options per question at recall, application, and analysis levels.",

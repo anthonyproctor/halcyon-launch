@@ -202,7 +202,7 @@ test("art: every form and mark draws in every state", () => {
 });
 
 test("the real definitions: counts, pending badges dropped, targets from courses.js", () => {
-  const want = { pmp: [25, 0], cisa: [22, 4], /* cisa 4 pending: the two old story picks (ch1 f1s3, ch2 f2s12) went pending with the v2 rebuild, 2026-12-20 */ pilot: [22, 4], /* pilot 4 pending: the old story picks went pending with the Payload rebuild, 2026-12-21 */ cphims: [21, 3], /* cphims 3 pending: the Islands hidden picks went pending with the No Match rebuild, 2026-12-21 */ asep: [21, 2], gh300: [15, 1], lsat: [18, 0] };
+  const want = { pmp: [25, 0], salvage: [15, 0], /* the second PMP book: no practice exam badge or listening streaks yet */ cisa: [22, 4], /* cisa 4 pending: the two old story picks (ch1 f1s3, ch2 f2s12) went pending with the v2 rebuild, 2026-12-20 */ pilot: [22, 4], /* pilot 4 pending: the old story picks went pending with the Payload rebuild, 2026-12-21 */ cphims: [21, 3], /* cphims 3 pending: the Islands hidden picks went pending with the No Match rebuild, 2026-12-21 */ asep: [21, 2], gh300: [15, 1], lsat: [18, 0] };
   for (const [id, [total, pending]] of Object.entries(want)) {
     const c = course(id), def = DEFS[id], planned = c.planned;
     const items = HB.expand(def, { planned, chapters: [] });
@@ -212,7 +212,7 @@ test("the real definitions: counts, pending badges dropped, targets from courses
     assert.equal(def.target, undefined, id);
   }
   assert.equal(course("pmp").target, 75); assert.equal(course("pilot").target, 80); assert.equal(course("gh300").target, 80);
-  for (const id of ["cisa", "cphims", "asep", "lsat"]) assert.equal(course(id).target, 75);
+  for (const id of ["cisa", "cphims", "asep", "lsat", "salvage"]) assert.equal(course(id).target, 75);
   assert.equal(DEFS.pmp.readiness.name, "Launch poll");
   assert.ok(DEFS.pmp.items.some(x => x.id === "pmp-doc" && x.hidden && !x.pending));
   assert.match(DEFS.cisa.idCard.note, /Henry's business card/);

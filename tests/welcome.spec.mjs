@@ -3,6 +3,7 @@
 // the audio host and the endpoint are stubbed.
 import { test, expect } from "@playwright/test";
 
+const W = {}; new Function("window", (await import("node:fs")).readFileSync(new URL("../courses.js", import.meta.url), "utf8"))(W); const COURSES = W.HALCYON_COURSES;
 const BOOKS = ["pmp"]; // the books with a clip. CISA and pilot (2026-12-20) and CPHIMS as No Match (2026-12-21) were rebuilt: text first, no audio yet (checked below)
 
 async function stubAudio(page) {
@@ -14,7 +15,9 @@ test("renders the headline, the six books (one with a clip; The Appeal, Hearth, 
   await stubAudio(page);
   await page.goto("/welcome");
   await expect(page.locator("h1")).toContainText("listening to a story");
-  await expect(page.locator(".book")).toHaveCount(6);
+  const salvage = COURSES.find(c => c.id === "salvage").status === "live"; // the second PMP book joins the page with its first chapter
+  await expect(page.locator(".book")).toHaveCount(salvage ? 7 : 6);
+  await expect(page.locator('#book option[value="salvage"]')).toHaveCount(salvage ? 1 : 0);
   await expect(page.locator(".book[data-book=lsat] .play")).toHaveCount(0); // new book: text first, audiobook next
   await expect(page.locator(".book[data-book=lsat] .meta")).toContainText("All 12 chapters out");
   await expect(page.locator(".book[data-book=asep] h3")).toHaveText("Hearth");
