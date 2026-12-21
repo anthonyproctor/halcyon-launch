@@ -113,6 +113,27 @@ test.describe("practice exams and final", () => {
     expect(e).toEqual([]);
   });
 
+  test("an attempt on an exam that was rewritten closes, says why, and never answers a new question; the score stays", async ({ page }) => {
+    const e = errors(page), dom = { P1: [1, 2] };
+    const old = submitted => ({ mode: "exam", form: 2, order: Array.from({ length: 59 }, (_, i) => "Pe2" + i).concat(["Pr20", "Bu20"]), ans: { Pe20: 1, Pe21: 2 }, part: { Pe22: [1] }, flagged: { Pe21: true }, cur: 1, elapsed: 90, breaksTaken: [], onBreak: null, submitted });
+    for (const submitted of [false, true]) {
+      await page.goto("/robots.txt");
+      await page.evaluate(([st, dom]) => { localStorage.setItem("halcyon.c80910", JSON.stringify(st)); localStorage.setItem("halcyon.c80911", JSON.stringify({ list: [{ at: "2026-12-21T20:00:00.000Z", mode: "exam", f: 2, right: 111, answered: 180, total: 180, pre: 0, byTask: dom, secs: 9000 }] })) }, [old(submitted), dom]);
+      await page.goto("/#salvage/mock");
+      const ids = await page.evaluate(() => new Promise(ok => { const t = setInterval(() => { const m = window.HALCYON_DATA?.salvage?.mock; if (m && m.length === 6) { clearInterval(t); ok(m.filter(p => p.form === 2).flatMap(p => p.questions.map((q, i) => p.part.slice(0, 3) + i))) } }, 50) }));
+      test.skip(ids.includes("Pe20"), "exam 2 still has its first questions");
+      await expect(page.locator('[data-formcard="2"]')).not.toContainText("In progress"); await expect(page.locator('[data-formcard="2"]')).toContainText("111 of 180");
+      await page.locator('#page [data-form="2"]').click();
+      await expect(page.locator("#mockgone")).toContainText(submitted ? "Your score is still on your Progress page" : "the attempt you'd started is closed");
+      await page.locator("#exam").click();
+      await expect(page.locator("#page .navgrid summary")).toContainText("0 answered, 0 flagged");
+      const st = JSON.parse((await keys(page))["80910"]); expect(st.order).toHaveLength(180); expect(st.order.every(id => ids.includes(id))).toBe(true); expect(st.ans).toEqual({});
+      expect(JSON.parse((await keys(page))["80911"]).list[0].right).toBe(111);
+      await page.goto("about:blank");
+    }
+    expect(e).toEqual([]);
+  });
+
   test("a bank file that doesn't come says so, and a retry works", async ({ page }) => {
     const f = "**/" + sal.root + sal.mockFiles[1];
     await page.route(f, r => r.abort());
