@@ -824,7 +824,7 @@
         `A developer swapping tasks with another developer`
       ],
       a:[1,3],
-      why:`One breaks the date limit and the other breaks the money limit. The small tool is inside the project manager's authority, the backlog order belongs to the product owner, and the team decides who does what.`,
+      why:`Moving the launch breaks the date limit, and $35,000 breaks the money limit. The small tool is inside the project manager's authority, the backlog order belongs to the product owner, and the team decides who does what.`,
       task:`B1`,
       domain:`Business Environment`,
       approach:`hybrid`

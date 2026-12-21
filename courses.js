@@ -69,7 +69,7 @@ window.HALCYON_COURSES=[
     "Now a cargo ship called the Halcyon is lying on her side on a rock off the west of Scotland. The terms are no cure, no pay. Tamsin has fifty four tides to stand her up and float her off, before a rocket range shuts the sea. If she doesn't, she gets nothing.",
     "She lands on the hull and her twin brother's already there, holding the rope. He works for the insurer, and they haven't spoken in two years. Everybody's been told there's nobody aboard."],
    shelfNote:"This is the new PMP book. It's coming out one chapter at a time, and it's text only for now.",
-   siblingNote:"There are two PMP books here, and this is the new one. It's coming out one chapter at a time, it's text only for now, and it doesn't have a practice exam yet. If you want a finished, recorded book today, that's The Halcyon Launch. Each book keeps its own progress, badges and scores.",
+   siblingNote:"There are two PMP books here, and this is the new one. It's coming out one chapter at a time, and it's text only for now. The practice exams are ready. About two in three of their questions also appear in The Halcyon Launch's exams, so a score counts most on questions you haven't seen. The final assessment isn't out yet. If you want a finished, recorded book today, that's The Halcyon Launch. Each book keeps its own progress, badges and scores.",
    planned:12,mentorRole:"Tamsin Pascoe, writing in her tide book",hero:"Tamsin",title:"PMP",full_title:"No Cure, No Pay",exam:"Project Management Professional (PMI)",
    story:"Tamsin Pascoe has fifty four tides to stand up a wrecked ship, with the twin brother she doesn't speak to holding the rope.",
    scripts:["meta.js","cast.js","full/ch01.js"],taskDomain:{P:"People",R:"Process",B:"Business Environment"},
@@ -78,8 +78,9 @@ window.HALCYON_COURSES=[
    leads:{3:["That's it. Go on.","That'll hold.","Exactly right."],1:["Close, but not quite.","Half of it. That's the easy half.","You're in the neighborhood."],0:["That one's going to cost you.","I'd have grabbed your harness there.","Let's talk about that one."]},
    flags:["keptcash","waitedonowner"],
    speakers:["Jory","Tamsin","Selby's man","Selby","Una","Greer","Zadie","Dov","Lad","Rigger","Murdo","Fitter","Coastguard"],
-   // the practice exams and the final (2026-12-21). None of this shows until the banks are in: ship.py adds mockFiles, mockForms and final then,
-   // and mockBlurb is the first book's, set at the end of this file. Questions are this book's own (HALCYON_DATA.salvage.mock and .final)
+   // the practice exams and the final (2026-12-21). mockBlurb is the first book's, set at the end of this file. Questions are this book's own (HALCYON_DATA.salvage.mock and .final)
+   mockFiles:["mock/exam1_people.js","mock/exam1_process.js","mock/exam1_business.js","mock/exam2_people.js","mock/exam2_process.js","mock/exam2_business.js"],
+   mockForms:[[1,"Practice exam 1"],[2,"Practice exam 2"]],
    mockTitle:"PMP practice exam",mockMinutes:240,mockBreaks:[60,120],mockShort:"180 questions in 240 minutes, weighted like the real exam.",
    mockPassNote:"PMI doesn't publish a passing score. Many instructors treat 75 percent or better on full-length practice exams as a sign you're ready.",
    finalPass:70,certCourse:"No Cure, No Pay",
