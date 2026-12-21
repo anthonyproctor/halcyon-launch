@@ -67,15 +67,15 @@ window.HALCYON_REVIEW.cisa={
       {name:"Business impact analysis", d:"Comes first. It sets priorities, MTD, RTO and RPO, and the business owners set the objectives.", ch:7, sec:0},
       {name:"Resilience", d:"Redundancy removes single points of failure. Mirroring and clustering cover a part failing; a second site covers losing the site.", ch:7, sec:1},
       {name:"Backups", d:"Frequency follows the RPO. Keep a copy offsite and out of reach of the network. A restore test is the only proof.", ch:7, sec:2},
-      {name:"Business continuity", d:"The business owns the BCP, built on the BIA. Keep it current, tested and reachable in a disaster, and fix what each test finds.", ch:10, sec:3}, // BCP and DR move to ch10 in the Nico rebuild (2026-12-21); the ch10 writer sets the real sec
-      {name:"Disaster recovery", d:"IT's plan to restore within the RTO and RPO. Sites from mirrored to cold; tests from tabletop to full interruption.", ch:10, sec:4} // BCP and DR move to ch10 in the Nico rebuild (2026-12-21); the ch10 writer sets the real sec
+      {name:"Business continuity", d:"The business owns the BCP, built on the BIA. Keep it current, tested and reachable in a disaster, and fix what each test finds.", ch:10, sec:2},
+      {name:"Disaster recovery", d:"IT's plan to restore within the RTO and RPO. Sites from mirrored to cold; tests from tabletop to full interruption.", ch:10, sec:3}
     ]},
     {group:"Domain 5: Protection of information assets", note:"26 percent. Security, from the front door to the forensic image.", items:[
-      {name:"Security policy", d:"Approved at the top and reviewed on a cycle. It's the first document you read in a security audit. Exceptions need an owner, compensating controls and an expiry.", ch:10, sec:0}, // ch10 writer sets the real sec
+      {name:"Security policy", d:"Approved at the top and reviewed on a cycle. It's the first document you read in a security audit. Exceptions need an owner, compensating controls and an expiry.", ch:10, sec:4},
       {name:"Physical access", d:"Named badges with least privilege and an expiry, mantraps against tailgating, and regular review of who holds access.", ch:4, sec:6},
-      {name:"Environmental controls", d:"UPS for short outages, generator for long ones, pre-action sprinklers or a clean gas agent to protect equipment, all monitored and tested.", ch:10, sec:2}, // ch10 writer sets the real sec
+      {name:"Environmental controls", d:"UPS for short outages, generator for long ones, pre-action sprinklers or a clean gas agent to protect equipment, all monitored and tested.", ch:10, sec:6},
       {name:"Identity and access", d:"Unique IDs make accountability possible. Least privilege, owner approval, changes driven by HR events, periodic access reviews.", ch:3, sec:5},
-      {name:"Segregation of duties", d:"Split authorizing, recording, custody and reconciling. Where you can't, an independent review compensates.", ch:10, sec:1}, // ch10 writer sets the real sec
+      {name:"Segregation of duties", d:"Split authorizing, recording, custody and reconciling. Where you can't, an independent review compensates.", ch:10, sec:5},
       {name:"Encryption and keys", d:"Symmetric for bulk data, asymmetric for key exchange, hashes to show change. Keys live apart from data, ideally in an HSM, under dual control.", ch:10, sec:1},
       {name:"PKI", d:"The RA checks who you are, the CA issues and revokes. Keep the root CA offline and revocation status current.", ch:10, sec:2},
       {name:"Network and endpoint", d:"Segment critical systems, give firewall rules owners and reviews, and cover every critical endpoint. IDS detects, IPS blocks.", ch:10, sec:3},
@@ -154,7 +154,7 @@ window.HALCYON_REVIEW.cisa={
       {t:"Acceptable interruption window", d:"ISACA's name for the longest acceptable outage.", ch:7, sec:0},
       {t:"Maximum tolerable outage", d:"In ISACA's terms, how long the business can keep running in alternate mode.", ch:7, sec:0},
       {t:"Service delivery objective", d:"The level of service the business has to reach in alternate mode until normal service returns.", ch:7, sec:0},
-      {t:"Mirrored site", d:"A recovery site running a live copy of production. Fastest and most expensive.", ch:10, sec:4}, // ch10 writer sets the real sec
+      {t:"Mirrored site", d:"A recovery site running a live copy of production. Fastest and most expensive.", ch:10, sec:3},
       {t:"Single point of failure", d:"Any one part, person or supplier whose failure stops the whole thing.", ch:7, sec:1}
     ]},
     {group:"Security", items:[
@@ -176,7 +176,7 @@ window.HALCYON_REVIEW.cisa={
     {r:"Accountability can't be outsourced or insured away.", why:"A vendor can do the work and insurance can pay for a loss, but the organization and its board still own the risk.", ch:4, sec:0},
     {r:"The business owns its data, risks and recovery targets.", why:"Data owners classify and approve access. Process owners set RTO and RPO. IT carries them out.", ch:4, sec:2},
     {r:"Evidence beats assurances.", why:"Independent, written, directly obtained evidence, and re-performance over a manager's word.", ch:1, sec:4},
-    {r:"A control on paper isn't a control.", why:"A policy shows intent. Only testing shows whether it operates.", ch:10, sec:0}, // ch10 writer sets the real sec
+    {r:"A control on paper isn't a control.", why:"A policy shows intent. Only testing shows whether it operates.", ch:10, sec:4},
     {r:"Build the control into the system.", why:"A system enforced control beats a procedure people have to remember, and controls are cheapest at design.", ch:5, sec:3},
     {r:"Compensating controls must cover the same risk.", why:"And they have to be shown to work. A check after the money's gone doesn't replace one meant to stop it.", ch:12, sec:6},
     {r:"Fix the cause, not the symptom.", why:"Recurring incidents call for problem management, and a failed recovery test calls for finding out why.", ch:1, sec:5},
@@ -199,8 +199,8 @@ window.HALCYON_REVIEW.cisa={
     {topic:"RTO vs. RPO", l:["RTO","RPO"], a:"How fast the system has to be back.", b:"How much data, in time, you can afford to lose. It sets backup frequency.", ch:7, sec:0},
     {topic:"Replication vs. backup", l:["Replication","Backup"], a:"Copies changes as they happen, corruption included. Keeps you up.", b:"A point in time copy kept apart. Gets you back to before the damage.", ch:7, sec:1},
     {topic:"Incremental vs. differential restore", l:["Incremental","Differential"], a:"Last full plus every incremental since.", b:"Last full plus the latest differential.", ch:7, sec:2},
-    {topic:"Hot site vs. cold site", l:["Hot","Cold"], a:"Equipped and ready in hours. Costs more.", b:"Space and power only. Cheapest and slowest.", ch:10, sec:4}, // ch10 writer sets the real sec
-    {topic:"Parallel test vs. full interruption", l:["Parallel","Full interruption"], a:"Recovery systems process real work while production keeps running.", b:"Production stops and work moves to the recovery site. Most thorough, most risk.", ch:10, sec:4}, // ch10 writer sets the real sec
+    {topic:"Hot site vs. cold site", l:["Hot","Cold"], a:"Equipped and ready in hours. Costs more.", b:"Space and power only. Cheapest and slowest.", ch:10, sec:3},
+    {topic:"Parallel test vs. full interruption", l:["Parallel","Full interruption"], a:"Recovery systems process real work while production keeps running.", b:"Production stops and work moves to the recovery site. Most thorough, most risk.", ch:10, sec:3},
     {topic:"ITF vs. parallel simulation", l:["Integrated test facility","Parallel simulation"], a:"Your test data, their programs, in live production.", b:"Their real data, your program.", ch:8, sec:3},
     {topic:"Log retention vs. preservation", l:["Retention","Preservation"], a:"Routine keeping for a set period under policy.", b:"Keeping specific logs past routine because an incident or investigation needs them.", ch:1, sec:6},
     {topic:"Symmetric vs. asymmetric", l:["Symmetric","Asymmetric"], a:"One shared key. Fast, for bulk data, but the key has to travel safely.", b:"A key pair. Solves key exchange and signing, slower.", ch:10, sec:0},
