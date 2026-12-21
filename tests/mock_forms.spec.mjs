@@ -196,8 +196,9 @@ test("PMP and CISA results also point to chapters: PMP from its chapters' task t
   const c = page.locator("#page ul.reread li");
   await expect(c).toHaveCount(1);
   await expect(c).toContainText("Acquisition and Implementation, 0 percent");
-  await expect(c).toContainText("Reread chapter 5, The Build");
-  await expect(c).toContainText("Reread chapter 6, Change Window");
+  // since the v2 rebuild (2026-12-20) only CISA ch1 is out: meta.js TASK_CHAPTERS still names the chapters, as not out yet
+  await expect(c).toContainText("coming in chapter 5");
+  await expect(c).toContainText("coming in chapter 6");
 });
 
 test("cisa: two practice exam forms, each 150 questions", async ({ page }) => {

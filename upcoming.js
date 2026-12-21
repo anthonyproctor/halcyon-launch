@@ -9,31 +9,24 @@ window.HALCYON_UPCOMING={
     course:"cisa", title:"Exception Noted", kicker:"Book one of a new cyber thriller series", status:"In production",
     soon:"Chapter 1 coming", cover:{line:"Book one", place:"Denver", exam:"CISA"},
     paras:[
-      "Henry Ashby is 42 and from London, and he still wears a tie in a city of fleece. His job is breach claims for a Lloyd's syndicate: a company gets hacked, wants its money, and he works out whether they get it.",
-      "He took the Denver posting to be near his daughter, Maisie. She's fourteen, she lives in Boulder with her mother, and she barely speaks to him.",
-      "The one person in town who's glad to see him is Dot Kessler, a retired federal IT examiner who teaches him American audit practice over Saturday breakfast on Colfax. Then Dot is found dead at the Brown Palace, holding his business card and her workpapers. Every finding in them is a clue.",
-      "Meanwhile his father, Arthur, is in a care home in north London. Each week he remembers a little less."
+      "Nico Vaughn is 28, a housekeeper's son from Aspen, and the IT auditor at Meridian Clearing, a Denver company that pays forty eight thousand merchants every night.",
+      "At 4:31 on a Friday morning in March he's the only auditor on the floor when the wall of screens goes red, one tile at a time. A man in a vendor fleece walks away from a console that's still signed in, and Nico chases him down nine flights of stairs.",
+      "By Tuesday the chairman's 300 million dollar insurance claim leans on backups Nico signed off in January. And one page of it shows his best friend's examiner login, signed in at 3:12 that morning, from his own floor."
     ],
     facts:[
-      ["Where","Denver, and the real places in it: DIA, the State Capitol's mile high steps, the Mint, the Brown Palace."],
-      ["You play","Henry Ashby, 42, breach claims investigator."],
-      ["Your teacher","Dot Kessler, through the workpapers she left him."],
-      ["Around him","Maisie, his daughter. A Denver detective who doesn't like him. An FBI agent who might. His boss in London, who wants an answer by Friday. His father, Arthur."],
+      ["Where","Denver and Aspen, and the real places in them."],
+      ["You play","Nico Vaughn, 28, IT auditor."],
+      ["Your teacher","Harper Delaney, a federal IT examiner and his best friend, through the voice memos she recorded for him."],
+      ["Around him","Sienna, who runs the vendor's night desk. His boss, Leonard. Meridian's CFO and CIO. Harper's father, Conrad, in Aspen. An FBI agent on the cyber squad."],
       ["What you'll learn","The CISA exam from ISACA. How IT audits work, start to finish, plus IT governance, building and changing systems, keeping them running, and protecting information."]
     ]
   },
 
   series:{
-    title:"One hero, seven books, seven cities",
-    intro:"Each book is one certification and one city. Henry's the same man in every one, a little more changed each time.",
+    title:"A new cyber thriller series",
+    intro:"Each book is one certification. Nico Vaughn leads the series, and book one starts in Denver. The later books are being planned now.",
     books:[
-      {n:1,place:"Denver",exam:"CISA",line:"A dead woman's workpapers and a claim that doesn't add up.",status:"In production"},
-      {n:2,place:"Tallinn",exam:"Security+",line:"Estonia in winter. The whole government runs online, and somebody wants in.",status:"Planned"},
-      {n:3,place:"Singapore",exam:"CySA+",line:"A city that watches everything. His job is to notice what it missed.",status:"Planned"},
-      {n:4,place:"Monaco",exam:"PenTest+",line:"A tiny country with a lot of money, and this time Henry's paid to break in.",status:"Planned"},
-      {n:5,place:"Iceland and Svalbard",exam:"CCSP",line:"Server halls on lava fields, and a vault in the Arctic. Your data has to sleep somewhere.",status:"Planned"},
-      {n:6,place:"London",exam:"CISM",line:"Home at last. Now he runs the room instead of reading it.",status:"Planned"},
-      {n:7,place:"Washington",exam:"CISSP",line:"The last book and the biggest exam, in the city that writes the rules.",status:"Planned"}
+      {n:1,place:"Denver",exam:"CISA",line:"A payments company goes dark, and the auditor on the floor finds his own initials in the claim.",status:"In production"}
     ]
   },
 
@@ -60,10 +53,10 @@ window.HALCYON_UPCOMING={
   },
 
   finale:{
-    course:"pilot", title:"Danny's Logbook", status:"All 12 chapters out", art:"/courses/pilot/art/full-ch01.svg",
+    course:"pilot", title:"Payload", status:"In production", art:"/courses/pilot/art/full-ch01.svg",
     paras:[
-      "Jordan Reyes inherited her late brother's share of a 1978 Cessna, his logbook, and one year to learn to fly it or sell it.",
-      "All twelve chapters are out. The audiobook for the last six is being recorded now, so if you listen in the car, it won't be long."
+      "Callum Brody is a big mountain skier still paying for the fall in Alaska that nearly ended his career. He takes his first flying lesson at Eagle, and that night, asleep in his truck by the airport fence, he watches a stranger read his name off the door.",
+      "Chapter 1 is out to read now. The audiobook and the rest of the book are on the way."
     ]
   }
 };

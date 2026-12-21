@@ -5,13 +5,16 @@
 import { test, expect } from "@playwright/test";
 import fs from "fs";
 
-const T = JSON.parse(fs.readFileSync(new URL("../courses/pilot/audio/pages/f1/timings.json", import.meta.url), "utf8"));
+// 2026-12-20: on Hearth (asep) ch1, not pilot. Pilot ch1 is the new Payload chapter with no audio yet (its old timings are gone);
+// Hearth ch1's opening has rendered effects.
+const CID = "asep";
+const T = JSON.parse(fs.readFileSync(new URL(`../courses/${CID}/audio/pages/f1/timings.json`, import.meta.url), "utf8"));
 const FX = (T.open && T.open.fx) || [];
 
-test("Danny's Logbook ch1 opening: the phone buzz plays once as the narration reaches it", async ({ page }) => {
-  test.skip(!FX.length, "pilot ch1 opening has no effect in its timings (not rendered with effects)");
+test("Hearth ch1 opening: the first effect plays once as the narration reaches it", async ({ page }) => {
+  test.skip(!FX.length, `${CID} ch1 opening has no effect in its timings (not rendered with effects)`);
   const [name, at] = FX[0];
-  await page.goto("/#pilot/full/1");
+  await page.goto(`/#${CID}/full/1`);
   await expect(page.locator("#fnext")).toBeVisible({ timeout: 15_000 });
   await expect.poll(() => page.evaluate(() => !!(window.__nar.timings[window.__nar.key] && window.__nar.timings[window.__nar.key].open)), { timeout: 15_000 }).toBe(true);
   // the chapter's spoken intro card plays first; this is about the opening page's narration

@@ -1,4 +1,5 @@
-// Danny's Logbook (Private Pilot): logbook endorsements. Copy from halcyon-writer's badges proposal (2026-10-13), approved by Anthony
+// Payload (Private Pilot; was Danny's Logbook until the 2026-12-20 rebuild): logbook endorsements. Chapter 2 to 12 lines and the
+// hidden picks are still the old story's; none of those chapters is published, so none can be earned or shown yet. Copy from halcyon-writer's badges proposal (2026-10-13), approved by Anthony
 // 2026-10-13 (Signed Off for the Written OK as written). In world and decorative: never laid out like a real FAA endorsement, no
 // regulation numbers. Shape and rules: badges.js header. The readiness target is courses.js target (80), never set here.
 (window.HALCYON_BADGES=window.HALCYON_BADGES||{}).pilot={
@@ -25,7 +26,7 @@
     {id:"pilot-practice-pass",name:"Practice Written",line:"A full practice test at 70 or better. Put the codes you missed on a card.",mark:"clipboard",rule:{type:"exam",min:70}},
     {id:"pilot-ready",name:"Signed Off for the Written",line:"Written ready reads 80 or better. Abby says go take it. The real endorsement still comes from your instructor.",mark:"logline",rule:{type:"readiness"}},
     {id:"pilot-streak-3",name:"Current",line:"Three days in a row. Pilots call that staying current.",mark:"runways",rule:{type:"streak",days:3}},
-    {id:"pilot-streak-7",name:"Didn't Let It Sit",line:"A full week. Danny's note asked for one thing, and you're doing it.",mark:"tag",rule:{type:"streak",days:7}},
+    {id:"pilot-streak-7",name:"Didn't Let It Sit",line:"A full week.",mark:"tag",rule:{type:"streak",days:7}},
     {id:"pilot-went-around",hidden:true,name:"Went Around",line:"First solo, high on final, and you went around. Nobody had to tell you.",mark:"headset",rule:{type:"pick",ch:7,scene:"f7s12",opt:0}},
     {id:"pilot-the-card",hidden:true,name:"The Card",line:"Ellie wanted nine. Your card said 7:30, and you went with the card.",mark:"stamp",rule:{type:"pick",ch:8,scene:"f8s12",opt:0}},
     {id:"pilot-drove",hidden:true,name:"Drove",line:"You drove to Pueblo. Danny's logbook says he got lucky. Yours doesn't have to.",mark:"keys",rule:{type:"pick",ch:10,scene:"f10s12",opt:3}},

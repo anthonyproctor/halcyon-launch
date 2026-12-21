@@ -3,13 +3,13 @@
 // the audio host and the endpoint are stubbed.
 import { test, expect } from "@playwright/test";
 
-const BOOKS = ["pmp", "cphims", "cisa", "pilot"];
+const BOOKS = ["pmp", "cphims"]; // the books with a clip. CISA and pilot were rebuilt 2026-12-20: chapter 1 out, no audio yet (checked below)
 
 async function stubAudio(page) {
   await page.route("https://audio.strakesystems.com/**", r => r.fulfill({ status: 204, body: "" }));
 }
 
-test("renders the headline, the six books (four with clips, The Appeal and Hearth text first), the not affiliated line, and no endorsement words", async ({ page }) => {
+test("renders the headline, the six books (two with clips; The Appeal, Hearth, and the rebuilt CISA and pilot books text first), the not affiliated line, and no endorsement words", async ({ page }) => {
   const errs = []; page.on("pageerror", e => errs.push(String(e)));
   await stubAudio(page);
   await page.goto("/welcome");
@@ -23,6 +23,15 @@ test("renders the headline, the six books (four with clips, The Appeal and Heart
   await expect(page.locator(".book[data-book=asep] .meta")).toHaveText("All 12 chapters out");
   await expect(page.locator(".book[data-book=asep] .src")).toHaveText("New. All 12 chapters are ready to read; the audiobook comes next.");
   await expect(page.locator("#book option[value=asep]")).toHaveText("Hearth (ASEP)");
+  for (const [id, title, hero] of [["cisa", "Exception Noted", "Nico Vaughn"], ["pilot", "Payload", "Callum Brody"]]) {
+    const card = page.locator(`.book[data-book=${id}]`);
+    await expect(card.locator("h3")).toHaveText(title);
+    await expect(card.locator(".hero-name")).toHaveText(`You play ${hero}`);
+    await expect(card.locator(".play")).toHaveCount(0);
+    await expect(card.locator(".meta")).toHaveText("1 of 12 chapters out");
+    await expect(card.locator(".src")).toHaveText("New. Chapter one is ready to read; the audiobook comes next.");
+  }
+  await expect(page.locator("#book option[value=pilot]")).toHaveText("Payload (private pilot)");
   for (const id of BOOKS) {
     const card = page.locator(`.book[data-book="${id}"]`);
     await expect(card.locator("h3")).not.toHaveText("");
@@ -43,14 +52,15 @@ test("a clip plays from the book's first page and only one plays at a time", asy
   await stubAudio(page);
   await page.goto("/welcome");
   await page.evaluate(() => { HTMLMediaElement.prototype.play = function () { this.dispatchEvent(new Event("play")); return Promise.resolve(); }; });
-  await page.locator(".book[data-book=cisa] .play").click();
+  // on PMP and CPHIMS, the two books with clips (CISA and pilot have none since their 2026-12-20 rebuilds)
+  await page.locator(".book[data-book=pmp] .play").click();
   const src = await page.locator("#clipaudio").getAttribute("src");
-  expect(src).toContain("courses/cisa/audio/pages/f1/open.");
-  await expect(page.locator(".book[data-book=cisa] .play")).toHaveAttribute("aria-pressed", "true");
-  await page.locator(".book[data-book=pilot] .play").click();
-  await expect(page.locator(".book[data-book=cisa] .play")).toHaveAttribute("aria-pressed", "false");
-  await expect(page.locator(".book[data-book=pilot] .play")).toHaveAttribute("aria-pressed", "true");
-  expect(await page.locator("#clipaudio").getAttribute("src")).toContain("courses/pilot/audio/pages/f1/open.");
+  expect(src).toContain("audio/v2/pages/f1/open.");
+  await expect(page.locator(".book[data-book=pmp] .play")).toHaveAttribute("aria-pressed", "true");
+  await page.locator(".book[data-book=cphims] .play").click();
+  await expect(page.locator(".book[data-book=pmp] .play")).toHaveAttribute("aria-pressed", "false");
+  await expect(page.locator(".book[data-book=cphims] .play")).toHaveAttribute("aria-pressed", "true");
+  expect(await page.locator("#clipaudio").getAttribute("src")).toContain("courses/cphims/cast/voice/maria.");
 });
 
 test("the invite form checks the email, posts welcome:<book> to /api/subscribe, and confirms", async ({ page }) => {

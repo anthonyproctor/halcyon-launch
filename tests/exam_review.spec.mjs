@@ -98,18 +98,21 @@ for (const scheme of ["light", "dark"]) {
 
 // (2026-11-07) every book now has a review page, so the "other books show no review button" test was retired.
 
-// ---- Hearth (asep), The Copilot Rollout (gh300), Exception Noted (cisa), Danny's Logbook (pilot) and The Appeal (lsat): sections come
+// ---- Hearth (asep), The Copilot Rollout (gh300), Exception Noted (cisa), Payload (pilot) and The Appeal (lsat): sections come
 // from D.sections, so the expected layout is read from the data ----
 const KIND_ITEM = { list: "list", formulas: "formula", terms: "term", rules: "rule", contrasts: "contrast" };
-const bookReview = (page, id) => page.evaluate(id => {
-  const D = window.HALCYON_REVIEW[id];
+// pub: the chapters out (courses.js scripts). A partial book (cisa and pilot since 2026-12-20) links only items in a chapter that's out;
+// the rest still show, with no link (engine.js rvLink), until their chapter is back.
+const pubOf = id => { const c = (window.HALCYON_COURSES || []).find(x => x.id === id), L = c && c.scripts ? c.scripts.map(f => (/^full\/ch(\d+)\.js$/.exec(f) || [])[1]).filter(Boolean).map(Number) : []; return L.length && L.length < (c.planned || 0) ? L : null };
+const bookReview = (page, id) => page.evaluate(([id, pubSrc]) => {
+  const D = window.HALCYON_REVIEW[id], pub = new Function(`return ${pubSrc}`)()(id);
   const grouped = k => k === "list" || k === "terms" || k === "formulas";
   const sections = D.sections.map(([sid, title, kind]) => {
     const L = D[sid], items = grouped(kind) ? L.flatMap(g => g.items) : L;
-    return { sid, title, kind, n: items.length, groups: grouped(kind) ? L.length : 0, items };
+    return { sid, title, kind, n: items.length, linked: items.filter(it => it.mock || !pub || pub.includes(it.ch)).length, groups: grouped(kind) ? L.length : 0, items };
   });
   return { intro: D.intro, sections };
-}, id);
+}, [id, pubOf.toString()]);
 const BOOKS = [
   { id: "asep", body: "INCOSE" },
   { id: "gh300", body: "GitHub or Microsoft" },
@@ -133,12 +136,12 @@ for (const { id, body } of BOOKS) {
     for (const p of D.intro) await expect(page.locator("#page .story")).toContainText(p);
     await expect(page.locator("#page .story")).toContainText(`affiliated with or endorsed by ${body}`);
     await expect(page.locator("#page .rvjump [data-rvjump]")).toHaveCount(D.sections.length);
-    let total = 0;
+    let total = 0; // items with a link
     for (const s of D.sections) {
       await expect(page.locator(`#rv-${s.sid} h2`)).toHaveText(s.title);
       await expect(page.locator(`#rv-${s.sid} [data-rvitem="${KIND_ITEM[s.kind]}"]`)).toHaveCount(s.n);
       if (s.groups) await expect(page.locator(`#rv-${s.sid} .rvgroup`)).toHaveCount(s.groups);
-      total += s.n;
+      total += s.linked;
     }
     // every item links back to the book: a lesson section, or the practice exam for the few taught only there
     await expect(page.locator("#page .rvgo")).toHaveCount(total);
@@ -151,18 +154,18 @@ for (const { id, body } of BOOKS) {
     test.setTimeout(240_000); // the walk below opens every distinct lesson section the page links to, over a hundred for the pilot book
     await page.goto(`/#${id}/review`);
     await expect(page.locator("#page h1")).toHaveText("Exam week review");
-    const bad = await page.evaluate(id => {
-      const D = window.HALCYON_REVIEW[id], F = window.HALCYON_DATA[id].full, out = [];
+    const bad = await page.evaluate(([id, pubSrc]) => {
+      const D = window.HALCYON_REVIEW[id], F = window.HALCYON_DATA[id].full, out = [], pub = new Function(`return ${pubSrc}`)()(id);
       for (const [sid, , kind] of D.sections) {
         const L = D[sid], items = (kind === "list" || kind === "terms" || kind === "formulas") ? L.flatMap(g => g.items) : L;
         for (const it of items) {
-          if (it.mock) continue;
+          if (it.mock || (pub && !pub.includes(it.ch))) continue; // the practice exam, or a chapter not out yet
           const c = F.find(x => x.num === it.ch), s = c && c.lesson && c.lesson.sections[it.sec];
           if (!s) out.push(`${sid}: ${it.name || it.t || it.r || it.topic}: ch ${it.ch} sec ${it.sec}`);
         }
       }
       return out;
-    }, id);
+    }, [id, pubOf.toString()]);
     expect(bad).toEqual([]);
     // each chapter link's label is that lesson section's own heading
     const labels = await page.evaluate(id => [...document.querySelectorAll("#page .rvgo[data-rvch]")].map(b => {

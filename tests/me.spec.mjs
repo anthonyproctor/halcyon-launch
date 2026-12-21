@@ -111,17 +111,17 @@ test("localhost: the name form edits inline and updates the nav; the picture pic
   await expect(pick.locator('[data-av="auto"]')).toHaveAttribute("aria-pressed", "true");
   await expect(pick.locator('[data-av^="card:"]')).toHaveCount(2);
   await expect(pick.locator('[data-av="card:asep"]')).toHaveCount(0);
-  await expect(pick.locator('[data-av="cast:cisa:henry"]')).toHaveCount(1);
+  await expect(pick.locator('[data-av="cast:cisa:nkechi"]')).toHaveCount(1); // Nkechi, not Henry: the CISA v2 cast (2026-12-20); she has a portrait
   await expect(pick.locator('[data-av="cast:cisa:laura"]')).toHaveCount(0); // she isn't met in chapter 1
   await noSideScroll(page, "the picker at 390");
   await pick.locator('[data-av="card:pmp"]').click();
   await expect(page.locator("#mepage .mecard .idcard")).toHaveClass(/id-pmp/);
   await expect(pick.locator('[data-av="card:pmp"]')).toHaveAttribute("aria-pressed", "true");
   expect((await ls(page, "halcyon.me")).avatar).toEqual({ kind: "card", course: "pmp" });
-  await pick.locator('[data-av="cast:cisa:henry"]').click();
+  await pick.locator('[data-av="cast:cisa:nkechi"]').click();
   await expect(page.locator("#mepage .mecard .idcard")).toHaveClass(/id-cisa/); // a portrait goes on the furthest book's card
-  await expect(page.locator(".mecard .idphoto img")).toHaveAttribute("src", /courses\/cisa\/cast\/henry\.(jpg|svg)$/);
-  expect((await ls(page, "halcyon.me")).avatar).toEqual({ kind: "cast", course: "cisa", id: "henry" });
+  await expect(page.locator(".mecard .idphoto img")).toHaveAttribute("src", /courses\/cisa\/cast\/nkechi\.(jpg|svg)$/);
+  expect((await ls(page, "halcyon.me")).avatar).toEqual({ kind: "cast", course: "cisa", id: "nkechi" });
   await pick.locator('[data-av="auto"]').click();
   expect((await ls(page, "halcyon.me")).avatar).toBeUndefined();
   await page.locator("#mepickdone").click();

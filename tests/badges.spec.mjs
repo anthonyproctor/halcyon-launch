@@ -78,13 +78,14 @@ test("Progress page: the readiness card and its footnote, the shelf with earned,
   await noSideScroll(page, "Progress at 390px");
   for (const sel of ["#readycard", "#shelf"]) { const bb = await page.locator(sel).boundingBox(); expect(bb.width, sel).toBeLessThanOrEqual(390) }
 
-  // a book with pending hidden badges never shows them: CISA's two written hidden stamps show as blanks, the two pending ones don't exist
+  // a book with pending hidden badges never shows them: CISA's hidden stamps are all pending since the v2 rebuild (2026-12-20: the two
+  // old story picks joined the two never written), so none shows, not even as a blank
   await page.goto("/#cisa/progress");
   await expect(page.locator("#shelf h2")).toContainText("Case file stamps");
-  await expect(page.locator("#shelf h2")).toContainText("of 20");
-  await expect(page.locator("#shelf .bdg.hidden")).toHaveCount(2);
-  await expect(page.locator('[data-badge="cisa-on-her-knee"], [data-badge="cisa-passed"]')).toHaveCount(0);
-  await expect(page.locator("#shelf")).not.toContainText(/On Her Knee|Passed/);
+  await expect(page.locator("#shelf h2")).toContainText("of 18");
+  await expect(page.locator("#shelf .bdg.hidden")).toHaveCount(0);
+  await expect(page.locator('[data-badge="cisa-on-her-knee"], [data-badge="cisa-passed"], [data-badge="cisa-rang-her"], [data-badge="cisa-six-oclock"]')).toHaveCount(0);
+  await expect(page.locator("#shelf")).not.toContainText(/On Her Knee|Passed|Rang Her|Six O'Clock/);
   await expect(page.locator("#readycard h2")).toHaveText("Ready to sign");
   await noSideScroll(page, "CISA Progress at 390px");
 });

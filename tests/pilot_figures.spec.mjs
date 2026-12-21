@@ -1,7 +1,7 @@
 // Image figures (engine.js type="img", 2026-11-07): Danny's Logbook items can carry a real FAA-CT-8080-2H picture, fig:"<prop type="img" ...>".
 // Checked here in a chapter quiz and in a practice test item: the picture loads in a themed frame with its alt text for a screen reader, a tap
 // opens it full size with Zoom in and Close, Escape hands focus back, nothing scrolls sideways at 390 px, light or dark, and the narration (engine
-// propSay and tools/voices.mjs) says the alt text, never the markup. The figures are injected into the real ch4 and mock files on the way in.
+// propSay and tools/voices.mjs) says the alt text, never the markup. The figures are injected into the real ch1 (ch4 until 2026-12-20) and mock files on the way in.
 // FIG_SHOTS=<dir> also saves screenshots at 390 px, light and dark.
 import { test, expect } from "@playwright/test";
 import { goSec } from "./fixtures/frame.mjs";
@@ -19,14 +19,16 @@ const inject = (file, code) => async page => page.route(`**/${file}*`, async r =
   const body = fs.readFileSync(path.join(ROOT, file), "utf8") + "\n;" + code;
   await r.fulfill({ status: 200, contentType: "application/javascript", body });
 });
-const quizFigs = inject("courses/pilot/full/ch04.js", `(()=>{const F=window.HALCYON_DATA.pilot.full,c=F[F.length-1];c.quiz[0].fig=${JSON.stringify(DA.prop)};c.quiz[1].fig=${JSON.stringify(SEC.prop)}})();`);
+// 2026-12-20: injected into ch1, not ch4. Payload is the only pilot chapter published (ch1), so ch4 no longer loads; ch1's quiz has no
+// figures of its own, so the quiz shows just the 2 injected here.
+const quizFigs = inject("courses/pilot/full/ch01.js", `(()=>{const F=window.HALCYON_DATA.pilot.full,c=F[F.length-1];c.quiz[0].fig=${JSON.stringify(DA.prop)};c.quiz[1].fig=${JSON.stringify(SEC.prop)}})();`);
 const mockFig = inject("courses/pilot/mock.js", `window.HALCYON_DATA.pilot.mock[0].questions[0].fig=${JSON.stringify(WC.prop)};`);
 const noSideScroll = async page => expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
 const loaded = loc => loc.evaluate(async img => { if (!img.complete) await new Promise(ok => { img.onload = img.onerror = ok }); return img.naturalWidth });
 
 async function toQuiz(page) {
   await quizFigs(page);
-  await page.goto("/#pilot/full/4"); await page.reload();
+  await page.goto("/#pilot/full/1"); await page.reload();
   await goSec(page, { label: /^Quiz/ });
   await expect(page.locator("#quizform")).toBeVisible();
 }
@@ -44,7 +46,7 @@ async function toMock(page) {
 test("a quiz item shows its FAA figure as a picture, with the alt text for a screen reader", async ({ page }) => {
   await toQuiz(page);
   const f = page.locator("#quizform .qfig figure.pimg");
-  await expect(f).toHaveCount(4); // the 2 injected plus the 2 real FAA figure items ch4's quiz has had since 2026-11-07
+  await expect(f).toHaveCount(2); // the 2 injected (ch4's 2 real FAA figure items came with it when it went unpublished, 2026-12-20)
   const img = f.first().locator("img");
   await expect(img).toHaveAttribute("src", DA.file);
   await expect(img).toHaveAttribute("alt", DA.alt);
@@ -149,8 +151,8 @@ test("narration says the alt text or the title, never markup", async ({ page }) 
   expect(said).not.toMatch(/<|>|webp|src=|prop/);
   expect(segments(`<prop type="img" src="courses/pilot/figs/fig-vasi.webp" title="Figure 47. VASI Illustrations"></prop>`, "narrator")[0].t).toBe("Figure 47. VASI Illustrations.");
   // in a story page (paras, propHTML) the picture carries the same words as data-say, the way every prop marks what the narration says for it
-  await inject("courses/pilot/full/ch04.js", `(()=>{const F=window.HALCYON_DATA.pilot.full,c=F[F.length-1];c.opening.splice(1,0,${JSON.stringify(DA.prop)})})();`)(page);
-  await page.goto("/#pilot/full/4"); await page.reload();
+  await inject("courses/pilot/full/ch01.js", `(()=>{const F=window.HALCYON_DATA.pilot.full,c=F[F.length-1];c.opening.splice(1,0,${JSON.stringify(DA.prop)})})();`)(page);
+  await page.goto("/#pilot/full/1"); await page.reload();
   const st = page.locator("#page figure.pimg[data-say]");
   await expect(st).toHaveCount(1);
   await expect(st).toHaveAttribute("data-say", DA.alt + ".");

@@ -1,4 +1,4 @@
-// Private Pilot course: "Danny's Logbook". Domains, ACS task codes (FAA-S-ACS-6C), and base cast.
+// Private Pilot course: "Payload" (rebuilt 2026-12-20, Callum Brody). Domains, ACS task codes (FAA-S-ACS-6C), and base cast.
 (function(){
 const D=window.HALCYON_DATA=window.HALCYON_DATA||{};
 const C=D.pilot=D.pilot||{};
@@ -13,16 +13,14 @@ C.meta={
     "VII":"Slow flight and stalls","VIII":"Basic instrument maneuvers","IX":"Emergency operations","XI":"Night operations","XII":"Postflight procedures"
   },
   BASE_CAST:[
-    ["Jordan Reyes","You. 35, a paramedic in Aurora. Has never flown. Inherited a quarter of an airplane."],
-    ["Danny Reyes","Jordan's older brother. Private pilot for eleven years. Died in March at 41. Left the logbook."],
-    ["Abby Strand","Flight instructor at the club, 28. Counting hours toward an airline job. Doesn't do pep talks."],
-    ["Walt Herrera","Partner and club safety officer. Retired airline dispatcher. Wants the share sold back."],
-    ["Marisol Tran","Partner and A&P mechanic. Danny's closest friend at the airport."]
+    ["Callum Brody","You. 29, a big mountain skier, nine months after the fall in Alaska that shattered his knee. Has never flown."],
+    ["Jules Brody","Callum's sister, 26. Films everything he skis and runs the company with his name on it."],
+    ["Abby Strand","The flying club's mountain instructor at Eagle, 28. Leaving for the airlines in May."],
+    ["Tavo Vela","Bellows ski patroller and Callum's best friend, 27."],
+    ["Marisol Tran","The flying club's mechanic."]
   ],
   FULL_CAST_EXTRA:[
-    ["Lourdes Reyes","Jordan and Danny's mother. Hates the airplane."],
-    ["Claire Reyes","Danny's widow. ER nurse in Denver. Practical, tired, honest."],
-    ["Ellie Reyes","Danny's daughter, 9. Asks the best questions in the course."]
+    ["Dex Mahler","Jules's camera assistant. Carries the tripods."]
   ]
 };
 })();

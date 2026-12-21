@@ -52,8 +52,11 @@ test('voices.mjs: doc, chat and email headers and cues; data-tone wins; say with
 
 // pilot ch1 with every prop's data-who taken off, then edit() applied, run through pages.mjs in a symlinked copy of the repo
 // (read from the working file, not git: the test runs in an export with no .git, and HEAD's ch1 now carries data-who itself)
+// 2026-12-20: pilot ch1 is now the Payload chapter, which has no Walt text or Russ chat, so the test puts those two props at the
+// top of its opening itself (Walt and Russ still have voices in tools/gemini_voices.json; the Payload cast doesn't yet).
+const FIX = '`<prop type="text" from="Walt Herrera" time="4:41 PM">Jordan, this is Walt Herrera. Call me when you\'re ready.</prop>`, `<prop type="chat" from="Russ Kim" time="8:14 PM">welcome jordan</prop>`, ';
 function pilotCopy(edit) {
-  const d = tmp(), src = fs.readFileSync(path.join(ROOT, 'courses/pilot/full/ch01.js'), 'utf8').replace(/(<prop\b[^>]*?) data-who="[^"]*"/g, '$1');
+  const d = tmp(), src = fs.readFileSync(path.join(ROOT, 'courses/pilot/full/ch01.js'), 'utf8').replace(/(<prop\b[^>]*?) data-who="[^"]*"/g, '$1').replace(/opening: \[\s*/, m => m + FIX);
   const link = (from, to, keep) => { for (const f of fs.readdirSync(from)) if (f !== keep && !fs.existsSync(path.join(to, f))) fs.symlinkSync(path.join(from, f), path.join(to, f)); };
   fs.mkdirSync(path.join(d, 'courses/pilot/full'), {recursive: true});
   fs.writeFileSync(path.join(d, 'courses/pilot/full/ch01.js'), edit(src));

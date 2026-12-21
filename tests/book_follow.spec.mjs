@@ -244,8 +244,9 @@ test("test profile: the follow-along works and nothing lands in the real progres
 
 test("a chapter with no index shows a short note (404), a failed load (offline) says so, and the audio still plays", async ({ page }) => {
   let mode = "404";
-  await page.route("**/courses/pilot/audio/episodes/ch01-story.json", r => mode === "404" ? r.fulfill({ status: 404, body: "" }) : mode === "fail" ? r.abort() : r.fallback());
-  await page.goto("/#pilot/listen");
+  // Hearth (asep) since 2026-12-20: pilot's audiobook is off until Payload is recorded
+  await page.route("**/courses/asep/audio/episodes/ch01-story.json", r => mode === "404" ? r.fulfill({ status: 404, body: "" }) : mode === "fail" ? r.abort() : r.fallback());
+  await page.goto("/#asep/listen");
   await expect(page.locator(".brow").first()).toBeVisible();
   await page.locator('.brow[data-b="1"]').click();
   await expect(page.locator("#bfollow .bfnote")).toContainText("isn't ready yet");
@@ -253,7 +254,7 @@ test("a chapter with no index shows a short note (404), a failed load (offline) 
   await page.evaluate(() => window.__nar.audio.pause());
   // a failed request (offline) isn't remembered as "no text": the note says it couldn't load
   await page.goto("about:blank"); mode = "fail";
-  await page.goto("/#pilot/listen");
+  await page.goto("/#asep/listen");
   await page.locator('.brow[data-b="1"]').click();
   await expect(page.locator("#bfollow .bfnote")).toContainText("couldn't load");
   await page.evaluate(() => window.__nar.audio.pause());

@@ -75,9 +75,13 @@ for (const c of COURSES) {
     await page.keyboard.press("Escape");
 
     // Labs: the first chapter with a lab question that can be checked offline, answered right
-    const found = await page.evaluate(id => {
+    // only labs in published chapters: a partial book (cisa and pilot since 2026-12-20) keeps labs registered for chapters not out yet
+    const pubCh = c.scripts ? c.scripts.map(f => (/^full\/ch(\d+)\.js$/.exec(f) || [])[1]).filter(Boolean).map(Number) : null; // PMP lists none: all out
+    const found = await page.evaluate(([id, pubCh]) => {
       const all = (window.HALCYON_LABS || {})[id] || {};
-      for (const n of Object.keys(all).map(Number).filter(n => n > 0).sort((a, b) => a - b)) {
+      const chs = Object.keys(all).map(Number).filter(n => n > 0 && (!pubCh || pubCh.includes(n))).sort((a, b) => a - b);
+      if (!chs.length) return null;
+      for (const n of chs) {
         for (const lab of all[n]) {
           if (lab.kind === "live") continue; // live labs fetch a real feed; skip them here
           for (const q of lab.questions || []) {
@@ -86,7 +90,7 @@ for (const c of COURSES) {
         }
       }
       return Object.keys(all).length ? { none: true } : null;
-    }, c.id);
+    }, [c.id, pubCh]);
     if (found) {
       expect(found.none, `a lab question in ${c.id} that can be checked offline`).toBeUndefined();
       const labCh = found.n, pick = found;

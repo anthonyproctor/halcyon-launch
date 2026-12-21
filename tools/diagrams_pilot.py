@@ -1173,7 +1173,7 @@ DIAGRAMS["c4-centennial"] = c4_centennial
 def c4_established():
     g = title("Is communication established?")
     cases = [("Cessna Four Seven Niner One Echo, standby.", "Established: go in", DARKER[GRN], "It used your call sign."),
-             ("Aircraft calling Centennial Tower, standby.", "Not established: stay out", RED, "No call sign."),
+             ("Aircraft calling Eagle Tower, standby.", "Not established: stay out", RED, "No call sign."),
              ("Cessna Niner One Echo, remain outside the Class Delta.", "Established: stay out", RED, "Told to remain outside.")]
     y = 84
     for said, verdict, c, why in cases:

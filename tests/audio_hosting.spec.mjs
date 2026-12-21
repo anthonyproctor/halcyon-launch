@@ -194,10 +194,11 @@ test("no manifest: everything plays from the site", async ({ page }) => {
   expect(S.hits).toEqual([]);
 });
 
-test("other courses: Danny's Logbook narration resolves under courses/pilot/ on the audio host", async ({ page }) => {
+// on Hearth (asep) since 2026-12-20: pilot ch1 is the new Payload chapter, not recorded yet
+test("other courses: Hearth narration resolves under courses/asep/ on the audio host", async ({ page }) => {
   await setup(page);
-  await page.goto("/#pilot/full/1");
+  await page.goto("/#asep/full/1");
   await page.locator("#chlisten, #narplay").filter({ visible: true }).first().click();
   await playing(page);
-  expect(await page.evaluate(() => window.__nar.audio.src)).toMatch(new RegExp(`^${BASE.replace(/[.]/g, "\\.")}/courses/pilot/audio/pages/f1/[\\w-]+\\.${H}\\.mp3$`));
+  expect(await page.evaluate(() => window.__nar.audio.src)).toMatch(new RegExp(`^${BASE.replace(/[.]/g, "\\.")}/courses/asep/audio/pages/f1/[\\w-]+\\.${H}\\.mp3$`));
 });

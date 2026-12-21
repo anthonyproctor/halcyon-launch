@@ -76,8 +76,12 @@ test.describe("a course with no mock question bank (CISA)", () => {
 test.describe("page narration picks the full clip", () => {
   // CISA ch1: the full "end" and "s11" clips speak prop headers ("A text from Maisie") that the page shows only in part;
   // before the fix the picker counted those as another reader's words and played end_fixed / s11_fixed.
+  // 2026-12-20: CISA ch1 is the v2 rebuild (Nico Vaughn) and isn't recorded yet, so its old clips and timings are gone. Skipped until
+  // ch1 has timings again; re-point it then at a page whose full clip says prop headers the page shows only in part.
+  const CISA_F1 = fs.existsSync(path.join(ROOT, "courses/cisa/audio/pages/f1/timings.json"));
   for (const [label, pid, upTo] of [["Chapter ending", "end", null], ["Decision 12", "s11", 11]]) {
     test(`CISA ch1 ${pid}`, async ({ page }) => {
+      test.skip(!CISA_F1, "CISA ch1 isn't recorded since the v2 rebuild (no courses/cisa/audio/pages/f1/timings.json)");
       await seedBest(page, "cisa", 1, 50100, upTo);
       await open(page, "#cisa/full/1");
       await page.waitForSelector("#page .chhead");

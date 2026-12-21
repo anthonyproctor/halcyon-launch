@@ -111,7 +111,7 @@ test("library cards show a thin bar with the percent; an unfinished book says it
   await expect(pmp).toContainText(`${floorPct(P[1], T)}% complete`);
   const w = await pmp.locator(".bpbar > span").evaluate(e => parseFloat(e.style.width));
   expect(w).toBeCloseTo(P[1] / T * 100, 1);
-  await expect(page.locator(".libcard[data-course=pilot] .libbp")).toContainText("0% complete");
+  await expect(page.locator(".libcard[data-course=cphims] .libbp")).toContainText("0% complete"); // cphims, not pilot: pilot is partial (1 of 12) since 2026-12-20
   await expect(page.locator(".libcard[data-course=lsat] .libbp")).toContainText(/\d+% of what's written/);
   await expect(page.locator(".libcard[data-course=lsat] .libbp")).not.toContainText("0% of");
   const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

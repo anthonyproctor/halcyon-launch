@@ -256,7 +256,7 @@ const meMark=()=>{try{return JSON.parse(localStorage.getItem("halcyon.signedin")
 function meMarkSet(u){if(SIGNING_OUT)return;try{localStorage.setItem("halcyon.signedin",JSON.stringify({email:u.email,acct:u.acct||undefined,name:u.name,admin:!!u.admin,tester:!!u.tester,cur:u.cur||0}))}catch(e){}}
 /* back in touch: read the server first, join what's waiting, send what's newer. A first read after an offline open also takes what other devices wrote. */
 async function netBack(){if(SIGNING_OUT||!ONLINE||TESTP||!SYNC||!offNet()||OB.busy)return;const q0=obGet();if(!OFFMODE&&!Object.keys(q0).length)return listenPull();OB.busy=true;let told=false;
-  try{const me=await api("/api/auth?action=me");if(me.user===null||me.status===401){offSay("Your session ran out. Sign in again and we'll send up what's waiting.");told=true;return}if(!me.user)return;if(TAB_USER!==null&&String(me.user.email)!==TAB_USER){acctLeave();return}if(TAB_ACCT===null&&me.user.acct)TAB_ACCT=String(me.user.acct);meMarkSet(me.user); // another account signed in elsewhere: boot sorts it out, nothing of this one goes to that one
+  try{const me=await api("/api/auth?action=me");if(me.user===null||me.status===401){offSay("Your session ran out. Sign in again and we'll send up what's waiting.");told=true;return}if(!me.user)return;if(TAB_USER!==null&&String(me.user.email)!==TAB_USER){acctLeave();return}if(TAB_ACCT===null&&me.user.acct)TAB_ACCT=String(me.user.acct);meMarkSet(me.user);if(resetNewer(me.progress)){resetElsewhere();return} // another account signed in elsewhere: boot sorts it out, nothing of this one goes to that one
     const P=me.progress||{},open=(TRACK==="full"||TRACK==="ref")&&CH&&S?String(keyOf(TRACK,CH.num)):null,q=obGet();
     if(OFFMODE){OFFMODE=false;USERNAME=me.user.name||USERNAME;Object.entries(P).forEach(([n,st])=>{if(q[n]||n===open)return;const loc=store.get("c"+n,null);const M=loc?obMerge(n,loc,st):st;if(!recSame(M,loc)){store.set("c"+n,recEmpty(M)?null:M);obAdopt(n,M||{})}});try{applyPrefs(lget().prefs);settingsPull()}catch(e){}}
     for(const n of Object.keys(q)){const e=q[n];if(e.a&&e.a!==TAB_ACCT)continue;const srv=P[n],M=obMerge(n,e.st,srv,e.base);if(obGet()[n]&&obGet()[n].h!==e.h)continue;
@@ -1645,7 +1645,7 @@ function bdgDashLater(){if(bdgDefs())return;const c=COURSE;bdgLoad(c).then(d=>{i
      keeps apart; api() refuses any write to /api/me from the test profile.
    - Stats come from every book's study log (905: hours read and listened, the listening streak, a day counts at 10 minutes of audio across
      books) and badges record (908). Readiness is live for the open book and the record's snapshot ("as of" its date) for the others. */
-const ME={srv:null,asked:false,pick:false,edit:false,err:"",busy:false};
+const ME={srv:null,asked:false,pick:false,edit:false,err:"",busy:false,reset:false};
 const ME_SERVER=()=>ONLINE&&!TESTP;
 function meLocal(){const m=store.get("me",null);return m&&typeof m==="object"?m:{}}
 function meName(){return (ME_SERVER()?(ME.srv&&ME.srv.name):meLocal().name)||USERNAME||""}
@@ -1763,7 +1763,8 @@ async function renderMe(){setTimeout(ambSync,0);TRACK="me";CH=null;$("railgame")
     <p class="mepriv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>Only you and the site admin can see this page.</p></div></div>
    ${ME.pick?mePickHTML(books,name,av):""}
    ${meStatsHTML(books)}
-   <section class="mebooks" aria-labelledby="mebooksh"><h2 id="mebooksh">Your books</h2>${books.length?`<div class="mbgrid">${books.map(meBookHTML).join("")}</div>`:`<p class="medim">You haven't started a book yet. <button class="linkbtn" type="button" id="melib">Open the Library</button></p>`}</section></div>`;
+   <section class="mebooks" aria-labelledby="mebooksh"><h2 id="mebooksh">Your books</h2>${books.length?`<div class="mbgrid">${books.map(meBookHTML).join("")}</div>`:`<p class="medim">You haven't started a book yet. <button class="linkbtn" type="button" id="melib">Open the Library</button></p>`}</section>
+   ${TESTP?"":meResetHTML()}</div>`;
   const P=$("page"),again=()=>renderMe();
   if($("meedit"))$("meedit").onclick=()=>{ME.edit=true;ME.pick=false;ME.err="";again().then(()=>{const i=$("mename");if(i){i.focus();i.select()}})};
   if($("mepickbtn"))$("mepickbtn").onclick=()=>{ME.pick=!ME.pick;ME.err="";again().then(()=>{const s=$("mepick");if(s)s.scrollIntoView({block:"nearest"})})};
@@ -1775,7 +1776,39 @@ async function renderMe(){setTimeout(ambSync,0);TRACK="me";CH=null;$("railgame")
     const ok=await meSave({avatar:a});await again();if(!ok){const e=$("mepickerr");if(e)e.textContent=ME.err}const n=document.querySelector(`#mepick [data-av="${CSS.escape(b.dataset.av)}"]`);if(n)n.focus()});
   if($("mepickdone"))$("mepickdone").onclick=()=>{ME.pick=false;ME.err="";again().then(()=>{const b=$("mepickbtn");if(b)b.focus()})};
   P.querySelectorAll("[data-seeall]").forEach(b=>b.onclick=async()=>{if(!(await useCourse(b.dataset.seeall)))return;renderDash();setTimeout(()=>{const e=$("shelf");if(e)e.scrollIntoView({block:"start"})},40)});
-  if($("melib"))$("melib").onclick=()=>{renderLibrary();top()}}
+  if($("melib"))$("melib").onclick=()=>{renderLibrary();top()};
+  meResetWire()}
+/* ===== Start over (2026-12-20): erase all of this player's progress in every book =====
+   A two step control at the foot of #me: the button opens an in page form, and only typing START there erases anything (no browser
+   dialogs). Online it asks the server first (DELETE /api/progress?confirm=start-over, lib/progress.js), which clears this account's rows
+   and leaves a reset mark at 99992; only once that says ok does this device clear its own progress keys and its outbox, so nothing old goes
+   back up. Then the page reloads to the Library and says so. Other devices see the newer mark at their next sign in check or sync and drop
+   what they held (resetNewer). On localhost (no account) it clears this device only. Hidden in the test profile, which has its own reset. */
+function meResetHTML(){return `<section class="mereset" id="mereset" aria-labelledby="meresetH"><h2 id="meresetH">Start over</h2>
+   <p class="medim">This erases your chapters, quiz and exam scores, badges, bookmarks, listening spots and study time in every book${ME_SERVER()?", on this device and on your account":" on this device"}. Your name, picture and settings stay. You can't undo it.</p>
+   ${ME.reset?`<form class="meform meresetform" id="meresetform" novalidate><label for="meresetword">Type START to erase all your progress</label><div class="merow"><input id="meresetword" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="meseterr"><button class="btn small danger" type="submit" id="meresetgo">Erase everything</button><button class="btn small ghost" type="button" id="meresetno">Cancel</button></div><p class="meerr" id="meseterr" role="alert"></p></form>`
+    :`<button class="btn small ghost danger" type="button" id="meresetbtn">Start over: erase all my progress in every book</button>`}</section>`}
+function meResetWire(){const b=$("meresetbtn"),f=$("meresetform"),again=focus=>renderMe().then(()=>{const e=$(focus);if(e)e.focus()});
+  if(b)b.onclick=()=>{ME.reset=true;ME.edit=false;ME.pick=false;again("meresetword")};
+  if(f){const no=()=>{ME.reset=false;again("meresetbtn")};$("meresetno").onclick=no;f.onkeydown=e=>{if(e.key==="Escape"){e.preventDefault();no()}};
+    f.onsubmit=e=>{e.preventDefault();if($("meresetword").value.trim()!=="START"){$("meseterr").textContent="Type START in capitals to erase everything, or Cancel to keep it.";$("meresetword").focus();return}meReset()}}}
+async function meReset(){if(ME.busy||SIGNING_OUT)return;const go=$("meresetgo"),fail=m=>{ME.busy=false;if(go)go.disabled=false;const e=$("meseterr");if(e)e.textContent=m};
+  if(ME_SERVER()&&(!offNet()||OFFMODE))return fail("You need a signal to start over. Try again once you're back online.");
+  ME.busy=true;if(go)go.disabled=true;
+  // nothing of the old progress may leave from here on: the player stops, timers and waiting writes are dropped, SYNC sends nothing
+  const keep=SYNC;SYNC=()=>Promise.resolve();try{NAR.listening=false;NAR.audio.pause()}catch(e){}clearTimeout(lsyncT);clearTimeout(syncTimer);clearInterval(mockTimer);Object.keys(SPEND).forEach(k=>delete SPEND[k]);
+  let mark=0;
+  if(ME_SERVER()){for(let i=0;i<25&&OB.busy;i++)await new Promise(ok=>setTimeout(ok,200));OB.busy=true; // an outbox send already under way finishes first; netBack can't start another
+    let r;try{r=await api("/api/progress?confirm=start-over",{method:"DELETE"})}catch(e){r={ok:false}}
+    if(!r.ok){OB.busy=false;SYNC=keep;return fail(r.status>=400&&r.status<500&&r.error&&r.status!==409?r.error:"That didn't go through. Nothing was erased. Try again.")}
+    mark=+r.reset||Date.now()}
+  SIGNING_OUT=true;resetLocal(); // from here no write lands on this device either (store.set, obSet), then its progress keys and outbox go
+  try{if(mark)localStorage.setItem("halcyon.c"+RESET_KEY,JSON.stringify({reset:mark}));sessionStorage.setItem("halcyon.resetdone","1")}catch(e){}
+  try{history.replaceState(null,"",location.pathname+location.search+"#library");scrollTo(0,0)}catch(e){}location.reload()} // to the top first: a reload puts the page back where it was scrolled
+/* after the reload: a short note over the Library */
+function resetSay(){const el=$("toast");if(!el)return;const d=document.createElement("div");d.className="tcard resetnote";d.innerHTML=`<span class="ttxt"><b class="tname">You're starting fresh</b><span class="tline">All your progress is erased in every book. Your settings stayed.</span></span>`;
+  el.appendChild(d);requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add("on")));setTimeout(()=>d.remove(),7000)}
+function resetSayOnce(){try{if(sessionStorage.getItem("halcyon.resetdone")){sessionStorage.removeItem("halcyon.resetdone");resetSay()}}catch(e){}}
 
 /* ===== page narration: sticky player, per-page clips, word highlight ===== */
 const NAR={seekTok:0,want:null,car:false,audio:audioGuard(new Audio()),timings:{},key:null,page:null,listening:false,auto:store.get("auto2",false),rate:store.get("rate",1),map:[],words:[],raf:0,cur:-1};
@@ -2497,7 +2530,7 @@ function noteRoute(){if(!COURSE||TRACK==="wait")return;if(HASH_KNOWN!==null&&loc
 let LASTPV="";function pageview(r){if(TESTP||!r||r===LASTPV)return;LASTPV=r;try{if(window.va)window.va("pageview",{path:"/"+r})}catch(e){}}
 async function routeTo(h){HASH_KNOWN=location.hash;const tok=navNext(),p=String(h||"").replace(/^#/,"").split("/").filter(Boolean);if(!p.length)return false;if(p[1]!=="mock")clearInterval(mockTimer); // the back button or an edited address leaves a timed mock: stop its clock
   if(p[0]==="verify"){renderVerify();return true}
-  if(p[0]==="me"){ME.edit=false;ME.pick=false;await renderMe();return true}if(p[0]==="library"){renderLibrary();return true}if(p[0]==="guide"){renderGuide();return true}if(p[0]==="upcoming"){renderUpcoming();return true}if(p[0]==="labtest"){await loadScripts(["tools/lab_fixture.js"]);renderLabTest();return true}
+  if(p[0]==="me"){ME.edit=false;ME.pick=false;ME.reset=false;await renderMe();return true}if(p[0]==="library"){renderLibrary();return true}if(p[0]==="guide"){renderGuide();return true}if(p[0]==="upcoming"){renderUpcoming();return true}if(p[0]==="labtest"){await loadScripts(["tools/lab_fixture.js"]);renderLabTest();return true}
   const c=courseById(p[0]);if(!c||c.status!=="live")return false;const v=p[1]||"home",n=+p[2];
   if(c.id!==COURSE.id){if(v==="full"&&n)bookOpen(c,n);if(!(await useCourse(c.id,tok)))return tok!==NAV} // superseded: the newer address is drawing
   if(tok!==NAV)return true;
@@ -2940,10 +2973,23 @@ async function api(path,opts={}){const acctW=/^\/api\/(progress|me)\b/.test(path
   const r=await fetch(path,{credentials:"same-origin",...opts,headers:{"Content-Type":"application/json",...(acctW&&TAB_ACCT?{"X-Halcyon-Account":TAB_ACCT}:{}),...(opts.headers||{})}});let j={};try{j=await r.json()}catch(e){}
   if(acctW&&r.status===409&&j.error==="account changed")acctLeave(); // the server says the cookie is another account's now (another tab signed in): this tab's write landed nowhere, and nothing more of it goes. Not retried: boot drops it with the rest of this account's outbox
   return {ok:r.ok,status:r.status,...j}}
-async function listenPull(){if(SIGNING_OUT||TESTP||!ONLINE||!SYNC||!COURSE||!offNet())return;try{const me=await api("/api/auth?action=me");if(me.user&&TAB_USER!==null&&String(me.user.email)!==TAB_USER){acctLeave();return}
+async function listenPull(){if(SIGNING_OUT||TESTP||!ONLINE||!SYNC||!COURSE||!offNet())return;try{const me=await api("/api/auth?action=me");if(me.user&&TAB_USER!==null&&String(me.user.email)!==TAB_USER){acctLeave();return}if(me.user&&resetNewer(me.progress)){resetElsewhere();return}
   // bookmarks: a newer record from another device replaces this one unless a write from here is still waiting (newest record wins)
   bdgPull(me.progress||{});bmCourses().forEach(c=>{const k=BMKEY(c),r=me.progress&&me.progress[k];if(r&&Array.isArray(r.list)&&(r.at||0)>(bmGet(c).at||0)&&!SPEND[k]&&!obGet()[k]){store.set("c"+k,r);bmRail();if(TRACK==="notes"&&$("bmbody")&&!$("bmbody").contains(document.activeElement)){$("bmbody").innerHTML=bmListHTML();bmNotesWire()}}});{const g=me.progress&&me.progress[ALOGKEY()];if(g&&g.days){const loc=store.get("c"+ALOGKEY(),null),M=logMerge(loc,g);if(JSON.stringify(M.days)!==JSON.stringify((loc||{}).days)){M.at=Date.now();store.set("c"+ALOGKEY(),M);if(TRACK==="dash"&&$("logbody"))$("logbody").innerHTML=logTableHTML(logRows(COURSE,LOG.range.from,LOG.range.to))}}}const r=me.progress&&me.progress[LKEY()];if(r&&(r.at||0)>(lget().at||0)&&NAR.audio.paused&&!obGet()[LKEY()]){const LM=listenMerge(lget(),r);store.set("c"+LKEY(),LM);obAdopt(LKEY(),LM);if(!recSame(LM,r))SYNC(LKEY(),LM);applyPrefs(r.prefs);if(TRACK==="book")renderBook();else handoffOffer()}else if(r&&r.prefs&&(r.prefs.at||0)>((lget().prefs||{}).at||0)){lput({prefs:r.prefs});applyPrefs(r.prefs)}}catch(e){}}
 const DEVICE_KEYS=["halcyon.qa","halcyon.showwho","halcyon.qa.tester","halcyon.testprofile","halcyon.qa.ok","halcyon.devid","halcyon.route","halcyon.rate","halcyon.auto2","halcyon.pdbg","halcyon.handoff.seen","halcyon.spoilers","halcyon.outbox","halcyon.signedin","halcyon.offwant","halcyon.signingin","halcyon.offreport"];
+/* Start over clears every "halcyon." key on this device except these: the sign in mark and the sign in in progress flag, this device's id,
+   the QA and test profile flags, display and reading preferences (profile.js SHARED: speed, auto advance, ambience and its volume, spoilers,
+   diagnostics, open rail sections, audiobook edition; plus Show who's speaking, Focus mode, the certificate name), offline download choices
+   and their report, the local profile name and picture, the account settings record (99991) and the reset mark (99992). Everything else,
+   chapters, mock exams, the final, study logs, badges, bookmarks, listening and car positions, last place, readat, recap, bookdone, LSAT
+   essays and the outbox, goes. The test profile's own keys ("halcyon-qa-test:") are left alone. */
+const RESET_KEY=99992;
+const RESET_KEEP=["halcyon.signedin","halcyon.signingin","halcyon.devid","halcyon.qa","halcyon.qa.ok","halcyon.qa.tester","halcyon.testprofile","halcyon.showwho","halcyon.rate","halcyon.auto2","halcyon.amb","halcyon.ambvol","halcyon.storymode","halcyon.spoilers","halcyon.pdbg","halcyon.offwant","halcyon.offreport","halcyon.me","halcyon.c99991","halcyon.c"+RESET_KEY],RESET_KEEP_PRE=["halcyon.fold.","halcyon.bookEd.","halcyon.certname."];
+function resetLocal(){try{Object.keys(localStorage).filter(k=>k.startsWith("halcyon.")&&!RESET_KEEP.includes(k)&&!RESET_KEEP_PRE.some(p=>k.startsWith(p))).forEach(k=>localStorage.removeItem(k))}catch(e){}}
+/* the account was reset (on any device) after this device last synced: what it holds is from before, and must not go back up */
+function resetMark(){try{const v=JSON.parse(localStorage.getItem("halcyon.c"+RESET_KEY)||"null");return +(v&&v.reset)||0}catch(e){return 0}}
+function resetNewer(P){const s=P&&P[RESET_KEY];return !!(s&&+s.reset>resetMark())}
+function resetElsewhere(){if(SIGNING_OUT)return;SIGNING_OUT=true;SYNC=()=>Promise.resolve();try{NAR.listening=false;NAR.audio.pause()}catch(e){}Object.keys(SPEND).forEach(k=>delete SPEND[k]);resetLocal();location.reload()}
 function clearLocal(keep){try{Object.keys(localStorage).filter(k=>k.startsWith("halcyon.")&&!(keep&&(DEVICE_KEYS.includes(k)||k.startsWith("halcyon.readat.")||k.startsWith("halcyon.recap")||k.startsWith("halcyon.bookEd.")||k.startsWith("halcyon.bookdone.")))).forEach(k=>localStorage.removeItem(k))}catch(e){}}
 /* index.html starts <html class="booting">, which keeps the nav, the rail and the footer out of sight until boot knows who's here:
    a signed out visitor sees only the sign in card, never the app's empty frame first (UX cleanup step 1, 2026-11-30) */
@@ -3085,9 +3131,9 @@ async function boot(){
   $("proglink").onclick=()=>{if(TRACK==="full"||TRACK==="ref")save();clearInterval(mockTimer);renderDash();top()};
   if($("liblink"))$("liblink").onclick=()=>{if(TRACK==="full"||TRACK==="ref")save();clearInterval(mockTimer);renderLibrary();top()};
   $("homelink").onclick=()=>{if(TRACK==="full"||TRACK==="ref")save();clearInterval(mockTimer);renderHome();renderRail()};
-  if($("username"))$("username").onclick=()=>{if(TRACK==="full"||TRACK==="ref")save();clearInterval(mockTimer);ME.edit=false;ME.pick=false;renderMe();top()}; // the player's own name opens their private profile (#me)
+  if($("username"))$("username").onclick=()=>{if(TRACK==="full"||TRACK==="ref")save();clearInterval(mockTimer);ME.edit=false;ME.pick=false;ME.reset=false;renderMe();top()}; // the player's own name opens their private profile (#me)
   await offInit();netWatch();
-  if(!ONLINE){$("usercard").hidden=false;$("signout").hidden=true;bootShow();meNav();recapSnap();bdgBoot();if(!(await routeTo(location.hash||store.get("route",""))))await resumeFrom(store.get("cur",0));afterFirst();return}
+  if(!ONLINE){$("usercard").hidden=false;$("signout").hidden=true;bootShow();meNav();recapSnap();bdgBoot();if(!(await routeTo(location.hash||store.get("route",""))))await resumeFrom(store.get("cur",0));afterFirst();resetSayOnce();return}
   /* signed out only when the server says so ({user:null} or a 401). No answer, a server error, or a captive portal's web page means offline: a device that has signed in before opens on what it has */
   const mark=meMark();let me,noNet=false;if(pre&&!mark)({me,noNet}=pre);else try{me=await(mark?Promise.race([authEarly||api("/api/auth?action=me"),new Promise((_,no)=>setTimeout(()=>no(new Error("slow")),authEarly?Math.max(0,4000-(Date.now()-authAt)):4000))]):api("/api/auth?action=me"))}catch(e){noNet=true;me={user:null}}
   if(!noNet&&mark&&!me.user&&me.user!==null&&me.status!==401)noNet=true;
@@ -3100,7 +3146,8 @@ async function boot(){
   /* test profile (QA): signed in so Flag still works, but the server's progress never lands in local storage and SYNC stays off, so
      nothing reaches /api/progress; the real namespace is left exactly as it was. */
   if(!TESTP&&me.offline){TAB_USER=String(mark.email);TAB_ACCT=mark.acct?String(mark.acct):null;SYNC=obSync;obSeed();applyPrefs(lget().prefs)} // offline: this device's copy stands, nothing is cleared, and writes wait in the outbox
-  else if(!TESTP){const sameUser=!!mark&&mark.email===me.user.email,keepL=sameUser?listenLocal():{},q=sameUser?Object.fromEntries(Object.entries(obGet()).filter(([,e])=>!(e&&e.a)||e.a===me.user.acct)):{},localCur=store.get("cur",0);if(!sameUser){obSet({});if(mark)try{Object.keys(localStorage).filter(k=>k.startsWith("halcyon.bookdone.")||k==="halcyon.offwant").forEach(k=>localStorage.removeItem(k))}catch(e){}}/* no mark, or another account's: nothing on this device is known to be this user's, so nothing of it is sent (a first open after the update keeps its chapter checks) */meMarkSet(me.user);TAB_USER=String(me.user.email);TAB_ACCT=me.user.acct?String(me.user.acct):null;try{localStorage.removeItem("halcyon.signingin")}catch(e){}clearLocal(true);Object.entries(me.progress||{}).forEach(([n,st])=>store.set("c"+n,recEmpty(st)?null:st));
+  else if(!TESTP){if(mark&&mark.email===me.user.email&&resetNewer(me.progress))resetLocal(); // Start over ran on another device since this one last synced: drop what this one holds (and its outbox) before any of it is sent
+    const sameUser=!!mark&&mark.email===me.user.email,keepL=sameUser?listenLocal():{},q=sameUser?Object.fromEntries(Object.entries(obGet()).filter(([,e])=>!(e&&e.a)||e.a===me.user.acct)):{},localCur=store.get("cur",0);if(!sameUser){obSet({});if(mark)try{Object.keys(localStorage).filter(k=>k.startsWith("halcyon.bookdone.")||k==="halcyon.offwant").forEach(k=>localStorage.removeItem(k))}catch(e){}}/* no mark, or another account's: nothing on this device is known to be this user's, so nothing of it is sent (a first open after the update keeps its chapter checks) */meMarkSet(me.user);TAB_USER=String(me.user.email);TAB_ACCT=me.user.acct?String(me.user.acct):null;try{localStorage.removeItem("halcyon.signingin")}catch(e){}clearLocal(true);Object.entries(me.progress||{}).forEach(([n,st])=>store.set("c"+n,recEmpty(st)?null:st));
     SYNC=obSync;obSeed();
     Object.entries(keepL).forEach(([n,L])=>{if(!q[n])q[n]={st:L}}); // the last spot this device heard counts even if the outbox never got it (an iPhone app closed mid-save)
     obSet(q);
@@ -3113,7 +3160,7 @@ async function boot(){
     if(Object.keys(obGet()).length&&!confirm("Some progress hasn't reached your account yet. Sign out anyway and lose it?"))return;
     const keepSync=SYNC;SIGNING_OUT=true;SYNC=()=>Promise.resolve();clearTimeout(lsyncT);clearTimeout(syncTimer);clearInterval(mockTimer);Object.keys(SPEND).forEach(k=>delete SPEND[k]);Object.keys(OFF.jobs).forEach(offStop);
     try{await api("/api/auth?action=logout",{method:"POST"})}catch(e){SIGNING_OUT=false;SYNC=keepSync;alert("That didn't go through. Try again once you've got a signal.");return}clearLocal();if(PROF.testKeys)PROF.testKeys().forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.href="/"}; // test profile data goes with the account that made it
-  recapSnap();bdgBoot();if(!(await routeTo(location.hash||store.get("route",""))))await resumeFrom(TESTP||me.offline?store.get("cur",me.user.cur||0):(me.user.cur||0));afterFirst();
+  recapSnap();bdgBoot();if(!(await routeTo(location.hash||store.get("route",""))))await resumeFrom(TESTP||me.offline?store.get("cur",me.user.cur||0):(me.user.cur||0));afterFirst();resetSayOnce();
   offWarm();if(!me.offline)offResume();if(OFFMODE&&offNet())setTimeout(netBack,1500);
 }
 /* ===== QA mode hook: qa.js (speaker chips, the QA bar, Flag a problem) reads where the reader and the player are. Read only. ===== */

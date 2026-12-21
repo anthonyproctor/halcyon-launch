@@ -3,17 +3,19 @@
 // Story so far and the notes stay PMP's. Listen on the opening page reads the card first (the intro clip), open or closed, then the opening, unless the reader's saved spot is past it.
 // Expected text comes from the course's intros.js itself, never from the engine's DOM.
 import { test, expect } from "@playwright/test";
+// 2026-12-20: the chapter 1 tests run on Hearth (asep), not pilot. Pilot ch1 is the new Payload chapter: its intro card has no prev
+// lines (only who's who) and it has no audio yet, so it can't show Listen reading the card.
 
 const textOf = loc => loc.evaluate(e => e.innerText.replace(/\s+/g, " ").trim());
 const norm = a => a.join(" ").replace(/\s+/g, " ").trim();
 const introOf = (page, id, n) => page.evaluate(([id, n]) => window.HALCYON_INTROS[id][n], [id, n]);
 async function open(page, route) { await page.goto("about:blank"); await page.goto(route); }
 
-test("Danny's Logbook chapter 1 opens with a Before you start card from intros.js, and no Where am I?", async ({ page }) => {
-  await page.goto("/#pilot/full/1");
+test("Hearth chapter 1 opens with a Before you start card from intros.js, and no Where am I?", async ({ page }) => {
+  await page.goto("/#asep/full/1");
   await expect(page.locator("#recapcard .rct")).toHaveText("Before you start", { timeout: 30_000 }) // first test of the file: a cold server under a parallel full run can take past 15 s;
   await expect(page.locator("#recapcard")).toHaveClass(/open/); // the first time, it opens itself
-  const I = await introOf(page, "pilot", 1);
+  const I = await introOf(page, "asep", 1);
   const body = await textOf(page.locator("#rcbody"));
   expect(body.startsWith(norm(I.prev)), "the prev lines, in order").toBe(true);
   await expect(page.locator("#rcbody .rcwhoh")).toHaveText("The people you'll hear from first");
@@ -31,7 +33,7 @@ test("Danny's Logbook chapter 1 opens with a Before you start card from intros.j
   // Hide is remembered on the next visit
   await page.locator("#rctoggle").click();
   await expect(page.locator("#rcbody")).toBeHidden();
-  await open(page, "/#pilot/full/1");
+  await open(page, "/#asep/full/1");
   await expect(page.locator("#recapcard")).not.toHaveClass(/open/);
   await expect(page.locator("#recapcard .rcpre")).toHaveText(I.prev[0]);
 });
@@ -55,8 +57,8 @@ test("PMP's card still comes from its recaps, with no who's who list", async ({ 
   await expect(page.locator("#chsheetbtn")).toHaveAttribute("aria-label", /Where am I/);
 });
 
-test("Listen on Danny's Logbook chapter 1 reads the card's intro first, then the opening", async ({ page }) => {
-  await page.goto("/#pilot/full/1");
+test("Listen on Hearth chapter 1 reads the card's intro first, then the opening", async ({ page }) => {
+  await page.goto("/#asep/full/1");
   await expect(page.locator("#recapcard")).toHaveClass(/open/);
   await page.waitForFunction(() => window.__nar && window.__nar.page === "intro", null, { timeout: 15_000 });
   expect(await page.evaluate(() => window.__nar.audio.src)).toMatch(/pages\/f1\/intro(\.[0-9a-f]+)?\.mp3/);
@@ -70,13 +72,13 @@ test("Listen on Danny's Logbook chapter 1 reads the card's intro first, then the
 // Anthony, 2026-12-08: he'd closed the card once (that's remembered) and Listen on chapter 1 skipped Before you start. The rule now: from the
 // top of the opening, nothing played yet, the intro plays first whether the card is open or closed. Closing the card doesn't skip it.
 test("with the card closed, Listen on chapter 1 still plays Before you start first", async ({ page }) => {
-  await page.goto("/#pilot/full/1");
+  await page.goto("/#asep/full/1");
   await expect(page.locator("#recapcard")).toHaveClass(/open/);
   await page.locator("#rctoggle").click(); // closed, and remembered
   await expect(page.locator("#rcbody")).toBeHidden();
   await page.waitForTimeout(300);
   expect(await page.evaluate(() => window.__nar.page), "closing the card doesn't skip the intro").toBe("intro");
-  await open(page, "/#pilot/full/1");
+  await open(page, "/#asep/full/1");
   await expect(page.locator("#recapcard")).not.toHaveClass(/open/);
   await page.waitForFunction(() => window.__nar && window.__nar.page === "intro", null, { timeout: 15_000 });
   await expect(page.locator("#narlabel")).toHaveText("Before you start");
@@ -90,7 +92,7 @@ test("with the card closed, Listen on chapter 1 still plays Before you start fir
   await expect(page.locator("#rcbody .w.hl")).toHaveCount(1, { timeout: 10_000 });
   // not remembered: the next visit it's closed again
   await page.locator("#narplay").click();
-  await open(page, "/#pilot/full/1");
+  await open(page, "/#asep/full/1");
   await expect(page.locator("#recapcard")).not.toHaveClass(/open/);
   // the same for Previously on a later chapter
   await page.goto("/#asep/full/2");
@@ -104,7 +106,7 @@ test("with the card closed, Listen on chapter 1 still plays Before you start fir
 });
 
 test("a reader with a saved spot past the intro resumes there, card or no card", async ({ page }) => {
-  await page.goto("/#pilot/full/1");
+  await page.goto("/#asep/full/1");
   await page.waitForFunction(() => window.__nar && window.__nar.page === "intro", null, { timeout: 15_000 });
   await page.locator("#chlisten, #narplay").filter({ visible: true }).first().click();
   await page.waitForFunction(() => !window.__nar.audio.paused, null, { timeout: 15_000 });
@@ -115,7 +117,7 @@ test("a reader with a saved spot past the intro resumes there, card or no card",
   await page.locator("#narplay").click();
   await page.waitForFunction(() => window.__nar.audio.paused, null, { timeout: 10_000 });
   // back later, the card open: the opening, at the saved spot (2 s before it), not the intro
-  await open(page, "/#pilot/full/1");
+  await open(page, "/#asep/full/1");
   await page.waitForFunction(() => window.__nar && window.__nar.page === "open", null, { timeout: 15_000 });
   await page.waitForTimeout(500);
   expect(await page.evaluate(() => window.__nar.page)).toBe("open");
@@ -128,13 +130,13 @@ test("a failed intros.js load leaves the chapter page working, with no card", as
   await page.route(/intros\.js/, r => r.abort());
   await page.goto("/#pilot/full/1");
   await expect(page.locator("#page h1")).toBeVisible({ timeout: 40_000 });
-  await expect(page.locator("#page")).toContainText("The lawyer read the will");
+  await expect(page.locator("#page")).toContainText("First light, on top of the Hourglass"); // Payload ch1's opening (2026-12-20)
   await expect(page.locator("#recapcard")).toHaveCount(0);
 });
 
 // 12/14: a book that loads whole first (its home page, Continue, a resume) skipped intros.js, so the card never came.
 // Open each book from its home page, never by a chapter address, and the card is there.
-for (const [id, n, title] of [["asep", 1, "Before you start"], ["pilot", 3, /^Previously on /]]) {
+for (const [id, n, title] of [["asep", 1, "Before you start"], ["lsat", 3, /^Previously on /]]) { // lsat ch3, not pilot ch3: pilot has only ch1 out since 2026-12-20
   test(`${id} chapter ${n} opened from the book's home page still shows its intro card`, async ({ page }) => {
     await page.goto(`/#${id}`);
     await page.waitForSelector("#page h1");

@@ -1,79 +1,75 @@
-// Cast wiki for "Exception Noted" (CISA). Each section unlocks after the reader reaches the given chapter. Chapters 1 and 2 are
-// written. Add later sections as chapters land, and never unlock a fact before its chapter.
+// Cast wiki for "Exception Noted" (CISA), v2 rebuild (Nico Vaughn, bible v2 2026-12-20). Each section unlocks after the reader reaches
+// the given chapter. Only chapter 1 is written: every card and section here is chapter 1 safe and true on every decision path,
+// written from courses/cisa/full/ch01.js. Add later sections as chapters land, and never unlock a fact before its chapter.
+// No intro lines yet: a card's intro is what its "Hear" button plays, and the new cast has no voice samples recorded (the old
+// cast's samples in cast/voice are the old story). Leonard and Nkechi keep their portraits and looks; the rest have none yet.
 (function(){
 const D=window.HALCYON_DATA=window.HALCYON_DATA||{};
 const C=D.cisa=D.cisa||{};
 C.cast=C.cast||[];
 C.cast.push(
- { id:`henry`, intro:`I'm Henry Ashby. I investigate breach claims for a syndicate at Lloyd's, which means when a company gets hacked and asks for its money, I'm the one who decides whether it's owed. They sent me to Denver eleven months ago. I still wear a tie. The city has opinions about that.`, name:`Henry Ashby`, role:`Breach claims investigator for a Lloyd's syndicate, 42, posted to Denver. You.`, firstChapter:1, speaker:`Henry`,
-   look:`White British man, 42, short dark hair going gray at the temples, clean shaven, tired gray eyes, navy suit with a loosened tie, raincoat over one arm, the posture of someone who used to be in the army.`,
+ { id:`nico`, name:`Nico Vaughn`, role:`IT auditor in internal audit at Meridian Clearing, 28. You.`, firstChapter:1, speaker:`Nico`,
+   look:`Man, 28, six foot one and lean, dark hair worn a little long, a goggle tan, a crooked front tooth, an old navy ski jacket with a lift ticket wicket on the zipper.`,
    sections:[
-    {unlock:1, title:`Who he is`, body:[`Henry grew up in north London, the son of a Lloyd's underwriter. He served in the Intelligence Corps before he went into insurance, and he still reads a room the way he was taught to: exits, hands, what's on the table.`,`He's the Denver investigator for the Vellacott syndicate at One Lime Street. He took the posting to be near his daughter, who lives in Boulder with her mother and doesn't much want to see him.`]},
-    {unlock:1, title:`Lime Street`, body:[`In June a woman in the next booth at a diner on Colfax told him he held his fork like it owed him money. That was Dot Kessler. For nine months of Saturdays she taught him how Americans audit things, and called him Lime Street after the address on his card.`,`On Tuesday, March 9, 2027, she was found dead at the Brown Palace holding that card. The same morning, London gave him a 300 million dollar claim with her name in it.`]}],
-   quote:{unlock:1, text:`It means she wasn't finished.`},
-   ties:[{unlock:1,id:`dot`,text:`His Saturday teacher.`},{unlock:1,id:`maisie`,text:`His daughter. Fourteen.`},{unlock:1,id:`arthur`,text:`His father, in a care home in Muswell Hill.`},{unlock:1,id:`giles`,text:`His boss in London.`}] },
+    {unlock:1, title:`Who he is`, body:[`Nico is the IT auditor in Meridian Clearing's internal audit team, on the ninth floor of a tower on 17th Street, at a desk between Meridian's night desk and the vendor that runs Meridian's nights. He checks whether the things people say are working actually work.`,`He grew up in Aspen. His mother cleaned a house on Red Mountain for nineteen years, and he learned to run on the service road behind it. He has a savings account named HOUSE, in capitals, for the day she owns something.`]},
+    {unlock:1, title:`The January test`, body:[`In January he tested Meridian's backups and put his initials on the result, on the backup tool's word that every job passed. It bothered him for a week. At three in the morning on Friday, March 5, 2027, he came in to watch a restore with his own eyes. At 4:31 the wall of screens went red.`]}],
+   quote:{unlock:1, text:`Nobody buys me.`},
+   ties:[{unlock:1,id:`harper`,text:`His best friend since they were eight.`},{unlock:1,id:`sienna`,text:`The desk next to his.`},{unlock:1,id:`leonard`,text:`His boss.`},{unlock:1,id:`conrad`,text:`Paid for his ski racing. Calls him son.`}] },
 
- { id:`dot`, intro:`Dorothy Kessler. Dot, if you're buying breakfast. I spent thirty eight years as a federal IT examiner, reading the paperwork of people who move money for a living. Most of them were honest. All of them thought they were.`, name:`Dorothy Kessler`, role:`Retired federal IT examiner, 71. Henry's teacher. Found dead at the Brown Palace.`, firstChapter:1, speaker:`Dot`,
-   look:`White American woman, 71, short silver hair, reading glasses on a beaded chain, blue cardigan, sharp amused eyes, a green ink pen in her hand.`,
+ { id:`harper`, name:`Harper Delaney`, role:`Federal IT examiner, 28. Nico's best friend since they were eight.`, firstChapter:1, speaker:`Harper`,
+   look:`Woman, 28, tall and rangy, dark blond hair she cuts herself, freckles, a nose broken once and set slightly off, an examiner's navy blazer over a climbing hoodie, chalk on her hands.`,
    sections:[
-    {unlock:1, title:`The examiner`, body:[`Dot examined the IT of banks and the companies that serve them for a federal banking regulator. Her last examinations were of Meridian Clearing, from 2018 to 2026. She retired at the end of them and lived alone off Colfax on the east side.`,`She marked her workpapers in green ink: a tick for agreed, a tick with a bar for agreed to source, a circle for exception. She tore sugar packets into strips while she listened, and she knitted her own tea cozies because hotel pots lose their heat.`]},
-    {unlock:1, title:`The last night`, body:[`On Monday night she checked into the Brown Palace for one night and paid cash. At 11:48 she left Henry a voicemail asking him to come at seven and bring a pen, because they were filing in the morning. She was found in the armchair facing the door, with two cups on the tray and one of them clean.`,`Her red folder says Finding one, the capstone, exception noted, see 1994. Her sticky note says Check the year. Don't trust the dome.`]}],
-   quote:{unlock:1, text:`A nice man telling you it's all fine is the bottom of the pile, however nice he is.`},
-   ties:[{unlock:1,id:`henry`,text:`Lime Street.`},{unlock:1,id:`arthur`,text:`He remembers an American with a red folder.`}] },
+    {unlock:1, title:`Who she is`, body:[`Harper and Nico met on the ski club bus in Aspen when they were eight. She broke her nose on a race gate at fifteen and finished the run anyway. She climbs, and there's always chalk on her hands.`,`She's a federal IT examiner now, on the exam that covers Meridian, so she can't tell Nico anything she knows about it.`]},
+    {unlock:1, title:`The memos`, body:[`The winter Nico studied for the CISA, Harper recorded voice memos for him on her way to work. He still has every one. They're the lessons in this book. She calls him Vaughn.`]}],
+   quote:{unlock:1, text:`You alive?`},
+   ties:[{unlock:1,id:`nico`,text:`Her best friend. He tells her he's fine. She never believes it.`},{unlock:1,id:`conrad`,text:`Her father.`}] },
 
- { id:`lou`, intro:`Lou Mancuso, Denver Police. I don't like it when the dead hold business cards. I like it less when the man on the card turns up in a tie.`, name:`Lou Mancuso`, role:`Denver Police detective. Brought two coffees.`, firstChapter:1, speaker:`Lou`,
-   look:`White American man in his late fifties, big and broad, gray hair, gray stubble, gray overcoat with the collar up, a police lanyard, a paper coffee cup in each hand.`,
+ { id:`sienna`, name:`Sienna Brandt`, role:`Runs the night desk for Pellridge Data Services on Meridian's ninth floor, 29.`, firstChapter:1, speaker:`Sienna`,
+   look:`Woman, 29, black hair knotted up with a pen through it, gray eyes, a Pellridge fleece over a silk shirt.`,
    sections:[
-    {unlock:1, title:`The detective`, body:[`Lou caught Dot's death at the Brown Palace. He photographs before he touches, writes down the word guess when you say it, and has no patience for weather when he asked for names. He hasn't decided about Henry yet.`]}],
-   ties:[{unlock:1,id:`henry`,text:`Hands in pockets, please.`},{unlock:1,id:`nkechi`,text:`Called the FBI about the card.`}] },
+    {unlock:1, title:`The night desk`, body:[`Sienna runs the night desk for Pellridge Data Services, the vendor that runs Meridian's nights. At 4:29 on March 5 she crossed the floor with a coffee for Nico, oat milk, no sugar, which he'd never told her.`,`At 4:31 she called the incident with his coffee still in her hand, and declared it inside Meridian's nine minutes with nothing to spare.`]}],
+   quote:{unlock:1, text:`You run like someone's always been chasing you.`},
+   ties:[{unlock:1,id:`nico`,text:`The auditor at the next desk.`},{unlock:1,id:`marisa`,text:`Meridian's CIO, and the incident owner.`}] },
 
- { id:`giles`, intro:`Giles Fenwick, claims director, Vellacott. Three hundred million, Henry. The whole limit. Friday would be lovely.`, name:`Giles Fenwick`, role:`Henry's claims director in London, at One Lime Street.`, firstChapter:1, speaker:`Giles`,
-   look:`White British man, about 60, thinning fair hair swept back, ruddy cheeks, pinstripe suit, open collar, a man who has just come in from a brisk walk.`,
-   sections:[
-    {unlock:1, title:`London`, body:[`Giles runs claims for the fictional Vellacott syndicate and talks as if he's just come in from a brisk walk. He assigned Henry the Meridian claim because Henry is the only one of them in the same time zone as the damage. He wants a view by Friday, because the board asks on Monday.`]}],
-   ties:[{unlock:1,id:`henry`,text:`His man in Denver.`}] },
-
- { id:`nkechi`, intro:`Special Agent Nkechi Obi, FBI, Denver cyber squad. I'd like your file. Informally. Today.`, name:`Nkechi Obi`, role:`FBI special agent, Denver cyber squad.`, firstChapter:1, speaker:`Nkechi`,
-   look:`Black woman of Nigerian heritage, about 40, close cropped natural hair, navy parka over a plain blazer, a credential wallet held up steadily, calm and unreadable.`,
-   sections:[
-    {unlock:1, title:`The agent`, body:[`Meridian reported its ransomware to the FBI on Friday. On Tuesday a Denver detective rang to say a retired examiner had died holding a claims investigator's card, so Agent Obi climbed the stairs above a bicycle shop on Wazee Street. She expected the answer about counsel. She found the voicemail useful.`]}],
-   ties:[{unlock:1,id:`henry`,text:`Holds evidence she wants.`},{unlock:1,id:`lou`,text:`He called her in.`}] },
-
- { id:`maisie`, intro:`I'm Maisie. I'm fourteen. My science fair project is on Benford's law, which is how you can tell when somebody made numbers up. It's not about my dad.`, name:`Maisie Ashby`, role:`Henry's daughter, 14. Lives in Boulder with her mother.`, firstChapter:1, speaker:`Maisie`,
-   look:`Girl, 14, long curly brown hair in a loose ponytail, oversized hoodie, phone in hand, guarded expression.`,
-   sections:[
-    {unlock:1, title:`Boulder`, body:[`Maisie lives in Boulder with her mother, Laura, and her stepfather. She hadn't rung her father in six weeks when she called him at 6:47 on Tuesday morning and then texted never mind.`,`Her science fair is Thursday at six. The project is Benford's law: in a lot of real numbers, the first digit is 1 about thirty percent of the time, and made up numbers come out too even.`]},
-    {unlock:2, title:`Who Made These Up?`, body:[`Her poster has three charts: every town in Colorado, which fits the law, numbers her classmates made up, which come out too flat, and her mum's electric bills, which don't fit at all. The bills don't fit because they only run from $61 to $148, and Benford needs room.`,`She found an error in her father's analysis of a 300 million dollar claim: his chart added up to 12,401.`]}],
-   ties:[{unlock:1,id:`henry`,text:`Her dad. It's complicated.`},{unlock:1,id:`laura`,text:`Her mum.`}] },
-
- { id:`arthur`, intro:`Arthur Ashby. Underwriter. I had a box in the Room for thirty years. They rang the Lutine today, you know. Good news.`, name:`Arthur Ashby`, role:`Henry's father, 79. Retired Lloyd's underwriter with dementia, in a care home in north London.`, firstChapter:1, speaker:`Arthur`,
-   look:`White British man, 79, thin white hair, large frame gone slight, cardigan over a collared shirt and tie, kind confused eyes, sitting in a care home armchair.`,
-   sections:[
-    {unlock:1, title:`Elmcroft`, body:[`Arthur wrote risks at Lloyd's for most of his working life and has lived at Elmcroft, a care home in Muswell Hill, since the autumn. He does better before the evening news. The night nurse holds the phone for him on Tuesdays.`,`On the first Tuesday of the Meridian claim he asked whether Dorothy had found Henry. The American girl, with the red folder. He said she'd come to the Room about a Denver risk in 1994, and that he'd put a line on it. His last big line.`]}],
-   ties:[{unlock:1,id:`henry`,text:`His son.`},{unlock:1,id:`precious`,text:`Holds the phone.`},{unlock:1,id:`dot`,text:`Remembers her, maybe.`}] },
-
- { id:`precious`, intro:`Precious Mensah. I'm the night nurse at Elmcroft. He's had a good day. I'll hold the phone, he keeps dropping it.`, name:`Precious Mensah`, role:`Night nurse at Elmcroft care home in Muswell Hill.`, firstChapter:1, speaker:`Precious`,
-   look:`Black British woman of Ghanaian heritage, about 45, hair wrapped neatly, navy nurse's tunic, warm and practical expression.`,
-   sections:[
-    {unlock:1, title:`Tuesdays at eight`, body:[`Precious rings Henry at eight on Tuesday evenings, London time, because Arthur does better before the news. She keeps the visitors' book and offered to check last year's for a Dorothy.`]}],
-   ties:[{unlock:1,id:`arthur`,text:`Her patient.`}] },
-
- { id:`leonard`, intro:`Leonard Pratt, director of internal audit at Meridian Clearing. Happy to walk you through our report so you don't have to reinvent the wheel.`, name:`Leonard Pratt`, role:`Director of internal audit at Meridian Clearing. Reports to the CFO.`, firstChapter:1, speaker:`Leonard`,
+ { id:`leonard`, name:`Leonard Pratt`, role:`Meridian's director of internal audit. Nico's boss.`, firstChapter:1, speaker:`Leonard`,
    look:`White American man, about 50, neat brown hair, rimless glasses, pressed blue shirt with a company lanyard, eager smile.`,
    sections:[
-    {unlock:1, title:`Internal audit`, body:[`Leonard sent Henry Meridian's 2026 IT general controls report before anyone asked for it. Controls effective, no significant findings, signed off by the CFO he reports to. His charter is signed by the CFO too, and by nobody on the board. His workpapers will take a little longer.`]}],
-   ties:[{unlock:1,id:`henry`,text:`Very helpful.`}] },
+    {unlock:1, title:`The director`, body:[`Leonard runs internal audit at Meridian. He's helpful and fast, and at five on the morning of March 5 he stood half a step behind Gretchen holding two phones.`,`On Tuesday the chairman's claim landed on his desk with a note from the audit committee chair, and he gave Nico his side table and his door.`]}],
+   ties:[{unlock:1,id:`nico`,text:`His IT auditor.`},{unlock:1,id:`gretchen`,text:`The CFO.`}] },
 
- { id:`laura`, intro:`Laura. Maisie's mother. I'd like her to have a father who picks up.`, name:`Laura`, role:`Maisie's mother and Henry's ex wife. Lives in Boulder.`, firstChapter:1, speaker:`Laura`,
-   look:`American woman, early forties, shoulder length auburn hair, fleece jacket, reading glasses pushed up on her head, patient but tired expression.`,
+ { id:`gretchen`, name:`Gretchen Wynn`, role:`Meridian's chief financial officer.`, firstChapter:1, speaker:`Gretchen`,
+   look:`Woman, a parka over flannel pajama bottoms at five in the morning, a phone face up on the desk.`,
    sections:[
-    {unlock:1, title:`Boulder`, body:[`Laura lives in Boulder with Maisie and her husband. She told Maisie to ask Henry to the science fair.`]}],
-   ties:[{unlock:1,id:`maisie`,text:`Her daughter.`},{unlock:1,id:`henry`,text:`Her ex husband.`}] },
+    {unlock:1, title:`Five in the morning`, body:[`Gretchen drove in from Cherry Hills in a parka over her pajamas. She didn't ask about the man on the stairs. She asked Nico why he was there at three, and then told him not to answer.`]}],
+   quote:{unlock:1, text:`Legal has your name. I'm telling you as a courtesy.`},
+   ties:[{unlock:1,id:`leonard`,text:`Her director of internal audit.`},{unlock:1,id:`nico`,text:`The one auditor on the floor all night.`}] },
 
- { id:`priyanka`, intro:`Priyanka, Vellacott, London. I review the large loss files before anyone outside the building sees them. If I can't re-perform it, it goes back.`, name:`Priyanka`, role:`Senior claims reviewer at Vellacott, One Lime Street.`, firstChapter:2, speaker:`Priyanka`,
-   look:`British South Asian woman, late thirties, dark hair in a low bun, rimless glasses, navy cardigan over a white shirt, a red pen behind one ear, an office window onto a gray London afternoon.`,
+ { id:`marisa`, name:`Marisa Torres`, role:`Meridian's chief information officer.`, firstChapter:1, speaker:`Marisa`,
+   look:`Woman, 41, reading glasses pushed up into her hair, a headset on, a phone on hold in her other hand.`,
    sections:[
-    {unlock:2, title:`The reviewer`, body:[`Priyanka reads other people's large loss files for the Vellacott syndicate and sends most of them back. She asks two things of every file: can I re-perform this, and does the evidence say what the words say.`]}],
-   ties:[{unlock:2,id:`henry`,text:`Reviews his work.`},{unlock:2,id:`giles`,text:`Works down the corridor from him.`}] }
+    {unlock:1, title:`The bridge`, body:[`Marisa owned the incident. She ran the recovery from the bridge on March 5 with a babysitter on hold on her other line.`,`At 6:50 she took her headset off and told the whole floor nothing was coming back.`]}],
+   quote:{unlock:1, text:`Nobody gets paid today.`},
+   ties:[{unlock:1,id:`sienna`,text:`Runs the night desk for Pellridge.`}] },
+
+ { id:`conrad`, name:`Conrad Delaney`, role:`Harper's father, in Aspen, 62. He paid for Nico's ski racing.`, firstChapter:1, speaker:`Conrad`,
+   look:`Man, 62, tall, a tan in every season, big mountain hands, climbing skins and a ski jacket on top of a mountain.`,
+   sections:[
+    {unlock:1, title:`Red Mountain`, body:[`Conrad owns the house on Red Mountain that Nico's mother cleaned for nineteen years. He paid Nico's race fees from the time he was nine, wrote the letter that got him into CU, and paid his last year there.`,`At seven on March 5 he called Nico from the top of Aspen Mountain, out of breath and happy about it.`]}],
+   quote:{unlock:1, text:`Don't let them make you the other kind.`},
+   ties:[{unlock:1,id:`harper`,text:`His daughter.`},{unlock:1,id:`nico`,text:`He calls him son.`}] },
+
+ { id:`nkechi`, name:`Nkechi Obi`, role:`FBI special agent, Denver cyber squad.`, firstChapter:1, speaker:`Nkechi`,
+   look:`Black woman of Nigerian heritage, about 36, close cropped natural hair, navy parka over a plain blazer, a credential wallet held up steadily, calm and unreadable.`,
+   sections:[
+    {unlock:1, title:`The garage`, body:[`Meridian called the FBI at six. Nkechi found Nico in the garage and asked for the incident record, the bridge notes and whatever was on his phone. Informally. Today.`]}],
+   quote:{unlock:1, text:`I don't get to say that sentence much.`},
+   ties:[{unlock:1,id:`nico`,text:`The auditor who chased a man down the stairs.`}] },
+
+ { id:`wade`, name:`Fleece`, role:`The man in the Pellridge fleece who walked away from a signed in console at 4:36. Drives a gray Tahoe.`, firstChapter:1, speaker:`Wade`,
+   look:`A broad man in a Pellridge fleece, seen from behind in a concrete garage beside a gray SUV.`,
+   sections:[
+    {unlock:1, title:`The stairs`, body:[`At 4:36 a man in a Pellridge vendor fleece stood up from the last console on Pellridge's row, still signed in, and walked out. Nico ran after him down nine flights. In the garage he spoke German into his phone, looked at Nico over the roof of a gray Tahoe, and drove at him.`,`Nico got three characters of the plate. Nobody at Meridian knows who he is.`]}],
+   quote:{unlock:1, text:`Ja. Erledigt.`},
+   ties:[{unlock:1,id:`nico`,text:`Saw his face.`}] }
 );
 })();

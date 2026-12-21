@@ -17,7 +17,7 @@ window.HALCYON_REVIEW.pilot={
   intro:[
     "One screen for the last few days. Everything here is something the book already taught you, boiled down, with a link back to the lesson that teaches it.",
     "We follow the FAA's Private Pilot Airplane ACS (FAA-S-ACS-6C), 14 CFR and the AIM. The knowledge test is 60 questions in 2.0 hours, and 70 percent passes. Figures come from the testing supplement, FAA-CT-8080-2H, or are built into the question. A book that says 2.5 hours is out of date.",
-    "This is our own summary. The FAA's current ACS, regulations and testing matrix are the official word on what's tested. Danny's Logbook isn't affiliated with or endorsed by the FAA."
+    "This is our own summary. The FAA's current ACS, regulations and testing matrix are the official word on what's tested. Payload isn't affiliated with or endorsed by the FAA."
   ],
   sections:[["numbers","Regs and numbers to know cold","list"],["airspace","Airspace and airports","list"],["codes","Weather codes","formulas"],["weather","Weather hazards and products","list"],["formulas","Performance, weight and balance, and the math","formulas"],["aero","Aerodynamics and the airplane","list"],["rules","What the test wants","rules"],["contrasts","Easy to mix up","contrasts"]],
   numbers:[
