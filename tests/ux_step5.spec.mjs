@@ -120,12 +120,12 @@ test("switching books while one is still loading lands on the last book asked fo
   await expect(page.locator("#page .mockwait")).toHaveText("Loading the book");
   await page.locator("#liblink").click();
   await page.locator('.libcard[data-course="cphims"]').click();
-  await expect(page.locator("#page h1")).toHaveText("One Chart");
+  await expect(page.locator("#page h1")).toHaveText("No Match");
   await expect(page.locator("#page .ctile").first()).toBeVisible();
   H.release();
   await expect.poll(() => loaded(page)).toBe(15);
   await page.waitForTimeout(500);
-  await expect(page.locator("#page h1")).toHaveText("One Chart");
+  await expect(page.locator("#page h1")).toHaveText("No Match");
   expect(new URL(page.url()).hash).toBe("#cphims/home");
   expect(errs).toEqual([]);
 });
@@ -161,13 +161,14 @@ test("a chapter of another book opens first, before that book's other chapters",
   const errs = noErrors(page);
   await seeded(page);
   let release; const held = new Promise(ok => release = ok);
-  await page.route(/\/courses\/cphims\/(full\/ch(?!03)\d+|mock\/mock\d|review)\.js$/, async r => { await held; try { await r.continue() } catch (e) {} });
-  await page.goto("/#cphims/full/3", DCL);
+  // Hearth (asep), a finished book (CPHIMS has one chapter out since its No Match relaunch, 2026-12-21)
+  await page.route(/\/courses\/asep\/(full\/ch(?!03)\d+|mock\/[a-z_0-9]+|review)\.js$/, async r => { await held; try { await r.continue() } catch (e) {} });
+  await page.goto("/#asep/full/3", DCL);
   await expect(page.locator("#chhead .chn")).toHaveText("Ch 3");
-  expect(await page.evaluate(() => window.HALCYON_DATA.cphims.full.length)).toBe(1);
+  expect(await page.evaluate(() => window.HALCYON_DATA.asep.full.length)).toBe(1);
   await expect(page.locator("#bookbar")).toContainText("Loading the rest of the book");
   release();
-  await expect.poll(() => page.evaluate(() => window.HALCYON_DATA.cphims.full.length)).toBe(12);
+  await expect.poll(() => page.evaluate(() => window.HALCYON_DATA.asep.full.length)).toBe(12);
   await expect(page.locator("#bookbar .bpline")).toContainText("%");
   expect(errs).toEqual([]);
 });
@@ -232,7 +233,7 @@ const homeRead = async p => {
   return { h2: (await p.locator("#page h2").allTextContents()).join("|"), tiles: (await p.locator("#page .ctile").allTextContents()).join("|"), hero: await p.locator("#resume").textContent(), next: await p.locator("#page .nextstep").allTextContents() };
 };
 
-for (const [id, title, ch1] of [["pmp", "The Halcyon Launch", "Twenty Six Months"], ["cphims", "One Chart", "Island"]]) {
+for (const [id, title, ch1] of [["pmp", "The Halcyon Launch", "Twenty Six Months"], ["cphims", "No Match", "Transfer"]]) {
   test(`a brand new reader's deep link to #${id}/home: the home draws before the book is in, and Start opens chapter 1`, async ({ page }) => {
     const errs = noErrors(page);
     const release = await holdBook(page, id, 1);

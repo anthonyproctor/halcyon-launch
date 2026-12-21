@@ -49,7 +49,7 @@ window.HALCYON_UPCOMING={
   shelf:{
     title:"More chapters on the way",
     intro:"Books you can start today. Each one shows how many chapters are out, and the rest are being written.",
-    ids:["lsat","asep","gh300"]
+    ids:["cphims","lsat","asep","gh300"] // cphims: rebuilt as No Match, 2026-12-21
   },
 
   finale:{

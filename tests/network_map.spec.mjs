@@ -3,6 +3,9 @@
 // color; a domain under 60 percent shows frayed and lists the chapter quiz questions missed in it. Nothing from a chapter not yet reached
 // shows. Made-up progress only, seeded in localStorage the way the app keeps it (base 10000: chapters at c10101 and up, study log c10905).
 import { test, expect } from "@playwright/test";
+// 2026-12-21: CPHIMS relaunched as No Match, and the Islands network map is off (courses.js has no map:"map.js" for cphims) until
+// No Match gets its own map. The engine code stays; these tests come back when a book declares a map again.
+test.skip(true, "no book declares a network map since the No Match relaunch (2026-12-21)");
 
 // chapter n of CPHIMS from its own file: decisions picked (best, or not best in the domains listed in weak), quiz answered (wrong in weak)
 async function chState(page, n, { done = true, weak = [], quiz = true } = {}) {

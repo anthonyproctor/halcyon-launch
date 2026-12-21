@@ -1,4 +1,4 @@
-// CPHIMS course "One Chart": practice exam 1 (115 items: 100 scored plus 15 unscored pretest items marked scored:false).
+// CPHIMS course "No Match": practice exam 1 (items reskinned off the Islands story names 2026-12-21) (115 items: 100 scored plus 15 unscored pretest items marked scored:false).
 // Built 2026-10-12 from courses/cphims/BIBLE.md "Mock exam plan". Scored mix: Environments 25, Clinical Informatics 20,
 // Systems Management 30 (Analysis 9, Design 6, Selection and implementation 6, Testing 4, Privacy and security 5), Leadership 25.
 // Pretest: 4, 3, 4, 4. Levels (scored): RE 20, AP 45, AN 35. All 71 outline tasks appear at least once. Environments has 29 items
@@ -171,7 +171,7 @@ C.mock.push({ part:`M1: Practice exam 1`, questions:[
   a:0, why:`The LIS manages specimens from accessioning through instrument results and technologist verification. A radiology information system does similar work for imaging orders and scheduling, but not lab specimens.`,
   task:`E6`, domain:`Environments`, level:`RE`, scored:true },
 
-{ q:`Radiologists at Cheyenne can't see prior CT images taken at an affiliated Cascade hospital. Which system must they be able to reach?`,
+{ q:`Radiologists at a regional hospital can't see prior CT images taken at an affiliated Cascade hospital. Which system must they be able to reach?`,
   opts:[`The other site's radiology information system`,
         `The other site's laboratory information system`,
         `The other site's enterprise data warehouse`,
@@ -707,7 +707,7 @@ C.mock.push({ part:`M1: Practice exam 1`, questions:[
   a:3, why:`A spending benchmark shows where Cascade stands, not whether that's good. Lower spending could be efficiency or deferred investment, so leaders pair it with outcomes like uptime, project backlog, and user satisfaction before deciding. Calling it efficiency or underinvestment reads a cause into a number that can't show one, and spending says nothing about satisfaction.`,
   task:`L11`, domain:`Leadership`, level:`AN`, scored:true },
 
-{ q:`Maria must brief the board on a cyber incident at a clinic. What should the briefing lead with?`,
+{ q:`Cascade's VP of clinical systems must brief the board on a cyber incident at a clinic. What should the briefing lead with?`,
   opts:[`A detailed timeline of the attacker's moves in the network`,
         `The malware family and how the attackers built it`,
         `The impact on patient care and operations`,
@@ -755,12 +755,12 @@ C.mock.push({ part:`M1: Practice exam 1`, questions:[
   a:3, why:`Acceptance is a documented decision to keep a risk, often because controlling it costs more than the expected loss, here $200,000 a year to prevent $20,000. Transfer would shift the impact to a third party, such as an insurer.`,
   task:`L17`, domain:`Leadership`, level:`RE`, scored:true },
 
-{ q:`While Cascade has an open RFP, a bidding vendor offers to pay Maria's travel to its user conference. What should she do?`,
+{ q:`While Cascade has an open RFP, a bidding vendor offers to pay the VP of clinical systems' travel to its user conference. What should the VP do?`,
   opts:[`Decline it under the conflict of interest policy`,
-        `Accept it and brief the team on what she learns`,
+        `Accept it and brief the team on what they learn`,
         `Accept as long as every bidder makes the same offer`,
         `Accept and repay the travel cost after the award`],
-  a:0, why:`Taking something of value from a bidder during an open selection creates at least the appearance of a conflict, so she should decline and follow policy. Offers from every bidder don't remove the conflict, they multiply it.`,
+  a:0, why:`Taking something of value from a bidder during an open selection creates at least the appearance of a conflict, so the VP should decline and follow policy. Offers from every bidder don't remove the conflict, they multiply it.`,
   task:`L18`, domain:`Leadership`, level:`AP`, scored:true },
 
 { q:`The CFO wants to see whether the claim denial rate has improved over the 18 months since a go-live. Which display fits BEST?`,
@@ -876,9 +876,9 @@ C.mock.push({ part:`M1: Practice exam 1`, questions:[
   task:`C6`, domain:`Clinical Informatics`, level:`RE`, scored:false },
 
 { q:`Cascade's strategic plan makes rural access its top priority this year. Which project should rank HIGHEST in the portfolio review?`,
-  opts:[`A new lobby kiosk at the Fort Collins office`,
+  opts:[`A new lobby kiosk at the main office`,
         `Telehealth expansion across the Wyoming clinics`,
-        `A data center hardware refresh in Greeley`,
+        `A data center hardware refresh at a regional hospital`,
         `An upgrade to the finance reporting tool`],
   a:1, why:`The telehealth expansion advances the stated top priority directly. A hardware refresh may be necessary to keep systems running, but it doesn't advance rural access.`,
   task:`SA7`, domain:`Systems Management`, level:`AP`, scored:true },

@@ -1703,9 +1703,9 @@ function meCardHTML(b,name,av,thumb){const c=b.c,id=c.id,nm=name?esc(name):`<spa
     <div class="idmain">${av&&av.kind==="cast"?ph:""}<div class="idplate"><span class="idlbl">Name</span><b class="idname">${nm}</b><span class="idrule"></span>
      <span class="idrow"><span><span class="idlbl">First entry</span> <b>N4791E</b></span><span><span class="idlbl">Total time</span> <b>${hrs(b.listen)}</b></span></span></div></div>
     <div class="idfoot"><span class="idlbl">Remarks</span><span class="idremark"></span></div>`;
-  else if(id==="cphims")inner=`<div class="idtop">${ME_LOGO.cphims}<span>Cascade Valley Health</span></div>
-    <div class="idmain">${ph}<div class="idtxt"><b class="idname">${nm}</b><span class="idrole">VP Clinical Systems, RN</span><span class="idno">ID ${String(no%900000+100000)}</span></div></div>
-    <div class="idfoot"><span class="idbuddy">RN</span><span class="idbtxt"><span>${esc((b.def&&b.def.readiness&&b.def.readiness.name)||"Survey ready")}</span><b>${b.ready==null?"Not yet":b.ready}</b></span></div>`;
+  else if(id==="cphims")inner=`<div class="idtop">${ME_LOGO.cphims}<span>Highline Health Exchange</span></div>
+    <div class="idmain">${ph}<div class="idtxt"><b class="idname">${nm}</b><span class="idrole">Identity Team</span><span class="idno">ID ${String(no%900000+100000)}</span></div></div>
+    <div class="idfoot"><span class="idbuddy">HIE</span><span class="idbtxt"><span>${esc((b.def&&b.def.readiness&&b.def.readiness.name)||"Survey ready")}</span><b>${b.ready==null?"Not yet":b.ready}</b></span></div>`;
   else if(id==="asep")inner=`<div class="idtop">${ME_LOGO.asep}<span>Front Range Orbital</span></div>
     <div class="idmain">${ph}<div class="idtxt"><b class="idname">${nm}</b><span class="idrole">Systems Engineer</span><span class="idno">Traveler stamps: ${chGot}</span></div></div>
     <div class="idfoot"><span class="idhb">High bay access</span></div><span class="idqa" aria-hidden="true"><span>QA</span><b>${String(no%900+100)}</b></span>`;

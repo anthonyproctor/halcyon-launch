@@ -1,4 +1,4 @@
-// CPHIMS course "One Chart": practice exam 2 (115 items: 100 scored plus 15 unscored pretest items marked scored:false).
+// CPHIMS course "No Match": practice exam 2 (115 items: 100 scored plus 15 unscored pretest items marked scored:false).
 // Built 2026-10-14 from courses/cphims/BIBLE.md "Mock exam plan". Scored mix: Environments 25, Clinical Informatics 20,
 // Systems Management 30 (Analysis 9, Design 6, Selection and implementation 6, Testing 4, Privacy and security 5), Leadership 25.
 // Pretest: 4, 3, 4, 4. Levels (scored): RE 20, AP 45, AN 35. All 71 outline tasks appear at least once in this form, and every

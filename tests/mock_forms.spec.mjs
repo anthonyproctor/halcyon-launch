@@ -142,7 +142,7 @@ test("pmp: two practice exam forms, each 180 questions, no handbook mode", async
   }
 });
 
-test("CPHIMS results: Systems Management by subdomain, and reread pointers for weak areas (every chapter is written, so every pointer links)", async ({ page }) => {
+test("CPHIMS results: Systems Management by subdomain, and reread pointers for weak areas (No Match: chapter 1 links, later chapters say coming)", async ({ page }) => {
   const errs = []; page.on("pageerror", e => errs.push(e.message));
   const qs = (await bank(page, "cphims")).filter(q => q.part.startsWith("M1:"));
   // miss every Analysis (SA) item and every Environments item; the rest right
@@ -159,14 +159,14 @@ test("CPHIMS results: Systems Management by subdomain, and reread pointers for w
   await expect(items).toHaveCount(2);
   const an = items.filter({ hasText: "Analysis" });
   await expect(an).toContainText("(Systems Management), 0 percent");
-  await expect(an.locator("button", { hasText: "Reread chapter 6," })).toBeVisible(); // ch6 teaches most SA tasks
+  await expect(an).toContainText("coming in chapter 10"); // No Match ch10 teaches most SA tasks (meta.js TASK_CHAPTERS, 2026-12-21); not out yet
   const env = items.filter({ hasText: "Environments" });
   await expect(env).toContainText("0 percent");
   await expect(env.locator("button", { hasText: "Reread chapter 1," })).toBeVisible();
-  await expect(env.locator("button", { hasText: "Reread chapter 2," })).toBeVisible();
+  await expect(env).toContainText("coming in chapter 2"); // only chapter 1 of No Match is out (2026-12-21)
   // the link opens that chapter's lesson
-  await env.locator("button", { hasText: "Reread chapter 2," }).click();
-  await expect(page).toHaveURL(/#cphims\/full\/2$/);
+  await env.locator("button", { hasText: "Reread chapter 1," }).click();
+  await expect(page).toHaveURL(/#cphims\/full\/1$/);
   await expect(page.locator("#page .lesson").first()).toBeVisible();
   // story mode orders a chapter's steps differently; the link still lands on the lesson, and a finished chapter stays done
   await page.evaluate(() => { localStorage.setItem("halcyon.storymode", "true");

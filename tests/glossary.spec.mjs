@@ -4,7 +4,7 @@
 import { test, expect } from "@playwright/test";
 
 const T = (id, title, aliases, from, extra) => ({ id, kind: "term", title, kicker: "Fixture term", aliases, what: `What ${title} means, fixture text.`, levels: [{ from, text: `On the exam, ${title} fixture level.` }], ...extra });
-const BASE = [T("ic", "Incident command", ["Fort Collins"], 1), T("later", "Later term", ["Wyoming"], 5)]; // aliases: words on chapter 1's first page
+const BASE = [T("ic", "Incident command", ["Capitol Hill"], 1), T("later", "Later term", ["Commerce City"], 5)]; // aliases: words on chapter 1's first page
 const body = ents => `window.HALCYON_GUIDE=window.HALCYON_GUIDE||{};window.HALCYON_GUIDE.cphims=${JSON.stringify(ents)};`;
 async function mock(page, ents) { await page.route("**/courses/cphims/guide.js", route => route.fulfill({ status: 200, contentType: "application/javascript", body: body(ents || BASE) })) }
 async function open(page, route) { await page.goto("about:blank"); await page.goto(route) }
@@ -22,7 +22,7 @@ test("a CPHIMS chapter links the first mention of an unlocked term, and its shee
   await ready(page);
   const link = page.locator('#page a.fglink[data-fg="ic"]');
   await expect(link).toHaveCount(1); // first mention only
-  await expect(link).toHaveText("Fort Collins,"); // whole words: the link grows to the spaces around the match
+  await expect(link).toHaveText("Capitol Hill"); // No Match ch1 (2026-12-21): "on Capitol Hill at 11:44" // whole words: the link grows to the spaces around the match
   await expect(page.locator('#page a.fglink[data-fg="later"]')).toHaveCount(0); // locked until chapter 5
   expect(await sameWords(page)).toBe(true);
   await link.click();
