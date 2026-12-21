@@ -1,6 +1,6 @@
 // Cast wiki for "Exception Noted" (CISA), v2 rebuild (Nico Vaughn, bible v2 2026-12-20). Each section unlocks after the reader reaches
-// the given chapter. Chapters 1 to 5 are written: every card and section is safe at its unlock chapter and true on the best path,
-// written from courses/cisa/full/ch01.js to ch05.js. Add later sections as chapters land, and never unlock a fact before its chapter.
+// the given chapter. Chapters 1 to 6 are written: every card and section is safe at its unlock chapter and true on the best path,
+// written from courses/cisa/full/ch01.js to ch06.js. Add later sections as chapters land, and never unlock a fact before its chapter.
 // No intro lines yet: a card's intro is what its "Hear" button plays, and the new cast has no voice samples recorded (the old
 // cast's samples in cast/voice are the old story). Leonard and Nkechi keep their portraits and looks; the rest have none yet.
 (function(){
@@ -15,7 +15,8 @@ C.cast.push(
     {unlock:1, title:`The January test`, body:[`In January he tested Meridian's backups and put his initials on the result, on the backup tool's word that every job passed. It bothered him for a week. At three in the morning on Friday, March 5, 2027, he came in to watch a restore with his own eyes. At 4:31 the wall of screens went red.`]},
     {unlock:2, title:`Carried`, body:[`On Thursday morning, March 11, his phone warned him that an unknown tracker had been traveling with him since Tuesday night. Its map showed everywhere he'd been, including a bar on Larimer Street. He recorded it, sent the serial number to the Denver police, and put the tracker on a bus to Boulder.`]},
     {unlock:4, title:`Suspended`, body:[`On Tuesday, March 16, Meridian put him on administrative leave and walked him out with a box. His badge wasn't in his jacket when security asked for it.`,`He has two voices. His own, and the bored rich kid drawl he learned at nine from the boys his mother cleaned up after. He uses the second one when he needs a door opened.`]},
-    {unlock:5, title:`The colo`, body:[`On Thursday night, March 18, he walked into the Aurora colo behind a night tech carrying two pizzas, to see the camera footage of whoever had opened Meridian's cage with his badge before it recorded over itself. He had no right to be there, and he knew it.`]}],
+    {unlock:5, title:`The colo`, body:[`On Thursday night, March 18, he walked into the Aurora colo behind a night tech carrying two pizzas, to see the camera footage of whoever had opened Meridian's cage with his badge before it recorded over itself. He had no right to be there, and he knew it.`]},
+    {unlock:6, title:`Sixty of sixty`, body:[`On Sunday morning, March 21, sixty of Meridian's backup sets were restored on Henry's bench, and none came back whole. Every restore test in the backup tool's year, his January test included, was stamped the same minute its backup finished. He wrote it down himself, in pencil: his test had relied on the tool's PASS and restored nothing.`]}],
    quote:{unlock:1, text:`Nobody buys me.`},
    ties:[{unlock:1,id:`harper`,text:`His best friend since they were eight.`},{unlock:1,id:`sienna`,text:`The desk next to his.`},{unlock:1,id:`leonard`,text:`His boss.`},{unlock:1,id:`conrad`,text:`Paid for his ski racing. Calls him son.`}] },
 
@@ -27,7 +28,8 @@ C.cast.push(
     {unlock:2, title:`The plate game`, body:[`On the ski club bus when they were eight, she invented a game: call the first number on the next license plate, a dollar for a 1, five for a 9. She called 9 every time and won every winter. Plates are numbers handed out in order, so a 9 comes up as often as anything. She also made up a trail code, run names and lift numbers standing in for letters, so the coaches couldn't read their notes.`]},
     {unlock:2, title:`Ten o'clock`, body:[`On Thursday, March 11, the FBI questioned her about the login. She told them about the bar. Her agency put her on leave.`]},
     {unlock:3, title:`The west steps`, body:[`At dawn on Friday, March 12, on the Capitol's west steps, Nico cut a tracker out of her coat lining and left it on the fifteenth step. She couldn't tell him what she knew, so she gave him a riddle: check the year. Three mile high markers on those steps, from three different surveys. The mile moved twice.`,`She almost kissed him. She said, After this is over.`]},
-    {unlock:5, title:`The chute`, body:[`At 10:31 on Thursday night, March 18, against her lawyer's advice, she texted Nico: Bell Cord. You and me. Ski the chute with me when this is done. It's the couloir on the Maroon Bells her father skis every spring. They'd planned it on the bus at twelve. He wrote back yes.`]}],
+    {unlock:5, title:`The chute`, body:[`At 10:31 on Thursday night, March 18, against her lawyer's advice, she texted Nico: Bell Cord. You and me. Ski the chute with me when this is done. It's the couloir on the Maroon Bells her father skis every spring. They'd planned it on the bus at twelve. He wrote back yes.`]},
+    {unlock:6, title:`Two hours`, body:[`On Monday afternoon, March 22, she texted Nico in trail code. She needed two hours and a table, somewhere nobody knew either of them. He booked a room at the Brown Palace on his own card and left her key at the desk in an envelope marked 1A.`]}],
    quote:{unlock:1, text:`You alive?`},
    ties:[{unlock:1,id:`nico`,text:`Her best friend. He tells her he's fine. She never believes it.`},{unlock:1,id:`conrad`,text:`Her father.`}] },
 
@@ -36,7 +38,8 @@ C.cast.push(
    sections:[
     {unlock:1, title:`The night desk`, body:[`Sienna runs the night desk for Pellridge Data Services, the vendor that runs Meridian's nights. At 4:29 on March 5 she crossed the floor with a coffee for Nico, oat milk, no sugar, which he'd never told her.`,`At 4:31 she called the incident with his coffee still in her hand, and declared it inside Meridian's nine minutes with nothing to spare.`]},
     {unlock:3, title:`The loft`, body:[`She lives in a loft in RiNo. She worked a restaurant line at sixteen, which is where the burn scar on her wrist came from, and where she learned to stitch a cut. On Friday night she stitched Nico's hand at her kitchen counter.`]},
-    {unlock:5, title:`Two cameras`, body:[`Nico's badge went missing the weekend his jacket hung over her chair. On Thursday, March 18, he checked her against two garage plate cameras she doesn't run. Her car never left her building that Sunday night. When he told her, she went quiet, then laughed. Good, she said. Somebody should.`]}],
+    {unlock:5, title:`Two cameras`, body:[`Nico's badge went missing the weekend his jacket hung over her chair. On Thursday, March 18, he checked her against two garage plate cameras she doesn't run. Her car never left her building that Sunday night. When he told her, she went quiet, then laughed. Good, she said. Somebody should.`]},
+    {unlock:6, title:`One night off`, body:[`She took Sunday, March 21, off, her first Sunday in a year. Nico cooked his mother's green chile in her kitchen. She said it was too much. She owns one record, her grandmother's, a woman singing in Spanish about a river.`]}],
    quote:{unlock:1, text:`You run like someone's always been chasing you.`},
    ties:[{unlock:1,id:`nico`,text:`The auditor at the next desk.`},{unlock:1,id:`marisa`,text:`Meridian's CIO, and the incident owner.`}] },
 
@@ -84,7 +87,8 @@ C.cast.push(
     {unlock:2, title:`Pennsylvania Street`, body:[`On Wednesday evening the gray Tahoe drove past the window of a bar on Larimer Street. That night it sat across from Nico's building with its engine running. Somebody had left a flattened piece of nicotine gum on Nico's roof, right above his kitchen window.`]},
     {unlock:3, title:`The stairwell`, body:[`On Friday night somebody took the bulbs out of every landing in Nico's building and waited on the third floor. He smelled of nicotine gum. He put Nico's hand through the stair window and took his Meridian laptop. Two words, in English: Stay down.`]},
     {unlock:4, title:`Granite`, body:[`On Wednesday night, March 17, he found Nico in a records vault in Englewood, shut him in a cage in the dark, and caught his ankle. He never said a word.`]},
-    {unlock:5, title:`3:12`, body:[`The colo's camera has him at Meridian's cage gate at 3:12 on Monday, March 15, holding Nico's badge to the reader. On Thursday he pulled up beside Nico at a red light on Colfax with a split lip and let a strip of Nico's jacket go out his window. That night he walked into Meridian's cage at the colo on a Pellridge badge.`]}],
+    {unlock:5, title:`3:12`, body:[`The colo's camera has him at Meridian's cage gate at 3:12 on Monday, March 15, holding Nico's badge to the reader. On Thursday he pulled up beside Nico at a red light on Colfax with a split lip and let a strip of Nico's jacket go out his window. That night he walked into Meridian's cage at the colo on a Pellridge badge.`]},
+    {unlock:6, title:`One drive`, body:[`On Thursday night a phone rang at the colo's front desk, and he walked out of Meridian's cage with one drive from the old test server, leaving the second half out. On Saturday night a gray Tahoe waited in the colo lot with its lights off and followed Henry's car into town.`]}],
    quote:{unlock:1, text:`Ja. Erledigt.`},
    ties:[{unlock:1,id:`nico`,text:`Saw his face.`}] },
 
@@ -105,7 +109,8 @@ C.cast.push(
    look:`White British man, 42, short dark hair going gray at the temples, clean shaven, tired gray eyes, navy suit with a loosened tie, raincoat over one arm, the posture of someone who used to be in the army.`,
    sections:[
     {unlock:4, title:`The insurer's man`, body:[`Henry is a Londoner, once in the Intelligence Corps, and now the investigator in Denver for Vellacott, the syndicate that insures Meridian. He's checking Simon Kade's 300 million dollar claim. He still wears a tie, and he writes everything down in a small black notebook, in pencil.`,`On Tuesday, March 16, he met Nico in his car outside Meridian and told him his report goes to London on Friday, with Nico's name in it.`]},
-    {unlock:5, title:`Longitude`, body:[`On Thursday, March 18, with counsel's agreement, he put Meridian's 2019 project file for Longitude, its settlement platform, to Nico as a witness: questions, not access. He drove while Nico read, signaled every turn with a gray Tahoe behind them, and closed the cut on Nico's hand from an old army first aid kit in a hospital car park.`]}],
+    {unlock:5, title:`Longitude`, body:[`On Thursday, March 18, with counsel's agreement, he put Meridian's 2019 project file for Longitude, its settlement platform, to Nico as a witness: questions, not access. He drove while Nico read, signaled every turn with a gray Tahoe behind them, and closed the cut on Nico's hand from an old army first aid kit in a hospital car park.`]},
+    {unlock:6, title:`The bench`, body:[`On Saturday night, March 20, he stood beside Nico in Meridian's cage at the colo while a wipe of the old test server was held two minutes before it ran. He keeps a bench in two rooms over a bike shop on Wazee Street, where he restored sixty of Meridian's backup sets under seal.`]}],
    quote:{unlock:4, text:`Worth a try.`},
    ties:[{unlock:4,id:`nico`,text:`The auditor whose initials are on the backups.`}] },
 
