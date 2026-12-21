@@ -1,6 +1,6 @@
 # Mock exam format
 
-180 single-answer multiple choice questions in three files, weighted to the July 9, 2026 outline:
+180 single answer questions in three files (No Cure, No Pay's banks in courses/salvage/ also use the kinds in docs/QUESTION_TYPES.md), weighted to the July 9, 2026 outline:
 - `mock/people.js`: 59 questions, People tasks P1 to P8
 - `mock/process.js`: 74 questions, Process tasks R1 to R10
 - `mock/business.js`: 47 questions, Business Environment tasks B1 to B8

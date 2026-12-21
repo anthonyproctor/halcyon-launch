@@ -140,7 +140,7 @@ test("pmp: two practice exam forms, each 180 questions, no handbook mode", async
     await expect(page.locator("#handbook")).toHaveCount(0); // no unscored items, no handbook mode
     await expect(page.locator("#page .story").first()).toContainText("180 questions.");
     await page.locator("#exam").click();
-    await expect(page.locator("#page .kicker")).toContainText("Exam mode · Question 1 of 180");
+    await expect(page.locator("#page .kicker").first()).toContainText("Exam mode · Question 1 of 180");
     expect(page.url()).toMatch(new RegExp(`#pmp/mock/${f}$`));
   }
 });
