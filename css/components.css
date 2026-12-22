@@ -1167,7 +1167,8 @@ body.withbar .toast{bottom:calc(var(--mini-h) + var(--s-4) + env(safe-area-inset
 .qitem:first-of-type{border-top:0}
 .qitem.qblank{background:none;box-shadow:inset 4px 0 0 var(--mid);padding-left:var(--s-4)}
 body[data-track="library"] #contlink{display:none} /* the Library has its own Continue row */
-.skip{position:fixed;left:var(--s-3);top:calc(var(--s-3) + env(safe-area-inset-top,0px));z-index:70;transform:translateY(-200%);font:inherit;font-size:var(--fs-ui);font-weight:600;color:var(--on-accent-fill);background:var(--accent-fill);border:0;border-radius:var(--r-sm);padding:var(--s-2) var(--s-4);min-height:var(--tap);cursor:pointer}
+/* hidden, it sits 12px above the screen whatever the notch adds to its top */
+.skip{position:fixed;left:var(--s-3);top:calc(var(--s-3) + env(safe-area-inset-top,0px));z-index:70;transform:translateY(calc(-100% - 2*var(--s-3) - env(safe-area-inset-top,0px)));font:inherit;font-size:var(--fs-ui);font-weight:600;color:var(--on-accent-fill);background:var(--accent-fill);border:0;border-radius:var(--r-sm);padding:var(--s-2) var(--s-4);min-height:var(--tap);cursor:pointer}
 .skip:focus{transform:none;outline:2px solid var(--accent);outline-offset:2px}
 @media print{.skip{display:none}}
 /* focus never hides under the dock or the player (WCAG 2.4.11): scrolling to a focused or linked thing keeps it clear of both */

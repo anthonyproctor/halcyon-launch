@@ -94,6 +94,7 @@ SAY_COURSE = {"pilot": {"35R": "three five right", "35L": "three five left", "17
     "I WANT TO FLY": "I want to fly"},
     # No Cure, No Pay (salvage), voice director 2026-12-21
     "salvage": {"Una": "OO-nah",
+    "Dov said": "Dohv said",  # heard as "Dad said" in ch1 (2026-12-21)
     "Skarra": "SKAH-rah",
     "MacAulay": "muh-KAW-lee",
     "Uist": "YOO-ist",
