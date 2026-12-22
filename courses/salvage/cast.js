@@ -347,6 +347,42 @@ C.cast.push(
    ],
    quote:{unlock:8, text:`I thought somebody would say.`},
    ties:[{id:`tamsin`, unlock:8, text:`Works for her.`}]
+ },
+ {
+   id:`lorne`,
+   name:`Lorne`,
+   role:`Skipper of the tug Bryony.`,
+   firstChapter:9,
+   speaker:`Lorne`,
+   look:`Man, 58, big gray beard, bad knees, a thick jumper and a carrier bag of paperbacks.`,
+   sections:[
+     {
+       unlock:9,
+       title:`A bag of love stories`,
+       body:[
+         `He knew Tamsin's dad for forty years. He sat behind her every day of the inquiry, with a book. He taught her to swear.`
+       ]
+     }
+   ],
+   quote:{unlock:9, text:`Did I ask?`},
+   ties:[{id:`tamsin`, unlock:9, text:`He's known her since she was small.`}]
+ },
+ {
+   id:`tugskipper`,
+   name:`The uncle`,
+   role:`He's got an old tug and nobody to crew it.`,
+   firstChapter:9,
+   speaker:`Tug skipper`,
+   look:`Man, about 60, thin, gray stubble, a cardigan, slippers on deck.`,
+   sections:[
+     {
+       unlock:9,
+       title:`Slippers`,
+       body:[`He's laid up off Uist with one lamp on. His nephew does the ropes for the ferry, and tells people things.`]
+     }
+   ],
+   quote:{unlock:9, text:`It does that.`},
+   ties:[{id:`tamsin`, unlock:9, text:`He's got something she needs.`}]
  }
 );
 })();

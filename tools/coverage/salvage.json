@@ -619,10 +619,11 @@
     "negotiat(e|ion|ing)"
    ],
    "refs": [
-    {"ch": 2, "sec": 8, "h": "When somebody offers to help", "auto": true}
+    {"ch": 2, "sec": 8, "h": "When somebody offers to help", "auto": true},
+    {"ch": 9, "sec": 6, "h": "The day I bought a van", "auto": true}
    ],
    "status": "practiced",
-   "depth": 119
+   "depth": 213
   },
   {
    "id": "ECO.P5",
@@ -1668,10 +1669,15 @@
     "statement of work"
    ],
    "refs": [
-    {"ch": 8, "sec": 4, "h": "What'll we do about it?", "auto": true}
+    {"ch": 8, "sec": 4, "h": "What'll we do about it?", "auto": true},
+    {"ch": 9, "sec": 0, "h": "Make it or buy it?", "auto": true},
+    {"ch": 9, "sec": 1, "h": "Say what you want", "auto": true},
+    {"ch": 9, "sec": 2, "h": "The same answer for everybody", "auto": true},
+    {"ch": 9, "sec": 3, "h": "Who pays if it goes over?", "auto": true},
+    {"ch": 9, "sec": 5, "h": "Buying it in short goes", "auto": true}
    ],
-   "status": "explained",
-   "depth": 69
+   "status": "independently assessed",
+   "depth": 681
   },
   {
    "id": "ECO.R5.e1",
@@ -1690,9 +1696,12 @@
     "procurement statement of work",
     "plan procurement"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 9, "sec": 0, "h": "Make it or buy it?", "auto": true},
+    {"ch": 9, "sec": 1, "h": "Say what you want", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 186
   },
   {
    "id": "ECO.R5.e2",
@@ -1712,9 +1721,12 @@
     "RFQ\\b",
     "proposal evaluation"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 9, "sec": 1, "h": "Say what you want", "auto": true},
+    {"ch": 9, "sec": 2, "h": "The same answer for everybody", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 209
   },
   {
    "id": "ECO.R5.e3",
@@ -1736,9 +1748,12 @@
     "T&M\\b",
     "point of total assumption"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 9, "sec": 3, "h": "Who pays if it goes over?", "auto": true},
+    {"ch": 9, "sec": 4, "h": "Sharing the pain", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 362
   },
   {
    "id": "ECO.R5.e4",
@@ -1756,9 +1771,11 @@
     "inspections? and audits?",
     "supplier scorecards?"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 9, "sec": 8, "h": "Keeping an eye on it", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 175
   },
   {
    "id": "ECO.R5.e5",
@@ -1776,9 +1793,11 @@
     "deliverables accepted",
     "agreement objectives"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 9, "sec": 9, "h": "Did we get what we bought it for?", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 106
   },
   {
    "id": "ECO.R5.e6",
@@ -1796,9 +1815,11 @@
     "agreement terms",
     "concessions?"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 9, "sec": 6, "h": "The day I bought a van", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 94
   },
   {
    "id": "ECO.R5.e7",
@@ -1816,9 +1837,11 @@
     "position(al)? bargaining",
     "interest-based"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 9, "sec": 6, "h": "The day I bought a van", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 80
   },
   {
    "id": "ECO.R5.e8",
@@ -1836,9 +1859,11 @@
     "change requests? to the contract",
     "supplier management"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 9, "sec": 8, "h": "Keeping an eye on it", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 235
   },
   {
    "id": "ECO.R5.e9",
@@ -1855,9 +1880,11 @@
     "contract payment types?",
     "procurement phases"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 9, "sec": 2, "h": "The same answer for everybody", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 95
   },
   {
    "id": "ECO.R5.e10",
@@ -1875,9 +1902,11 @@
     "agile contracts?",
     "incremental contracts?"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 9, "sec": 10, "h": "Getting it here", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 181
   },
   {
    "id": "ECO.R6",
@@ -2927,10 +2956,11 @@
     "health and safety"
    ],
    "refs": [
-    {"ch": 3, "sec": 9, "h": "What the rule covers", "auto": true}
+    {"ch": 3, "sec": 9, "h": "What the rule covers", "auto": true},
+    {"ch": 9, "sec": 7, "h": "When what turns up isn't what you ordered", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 73
+   "depth": 183
   },
   {
    "id": "ECO.B2.e1",

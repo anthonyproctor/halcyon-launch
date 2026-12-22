@@ -101,5 +101,20 @@
      [`Una`,`The harbormaster, and Murdo's mother.`]
    ],
    fresh:[]
+ },
+ 9:{
+   prev:[
+     `On Tuesday night the wire went. I'd told Murdo to hold the winch while six people got clear, and he held it. They all got out. He didn't. The Halcyon's gone back to fifty eight, there's oil in her still, and now the storm's here.`
+   ],
+   who:[
+     [`Una`,`The harbormaster, and Murdo's mother.`],
+     [`Jory`,`My twin.`],
+     [`Greer`,`The government's salvage officer.`],
+     [`Dov`,`He runs the divers.`],
+     [`Inês`,`The ship's second officer. She lives in Una's house.`],
+     [`Fraser`,`He watches the sky for a living.`],
+     [`Kester`,`The first officer. He's got a gray boat.`]
+   ],
+   fresh:[]
  }
 };})();
