@@ -228,6 +228,37 @@
    "Administrator": {"voice": "en-us-concierge-7", "style": "A woman's voice. Polite, even, procedural.", "run": true, "gender": "f"},
    "man": {"voice": "Rasalgethi", "style": "A man's voice. Natural and conversational.", "run": true, "gender": "m"},
    "woman": {"voice": "Callirrhoe", "style": "A woman's voice. Natural and conversational.", "run": true, "gender": "f"}
+  },
+  "salvage": {
+   "narrator": {"as": "Tamsin", "as_style": "A woman's voice. Light Cornish accent. Dry, warm, a little rueful, telling her own story to one listener. Unhurried audiobook pace, room between sentences.", "voice": "en-gb-tutor-19", "gender": "f", "style": "A woman's voice. Light Cornish accent. Dry, warm, a little rueful, telling her own story to one listener. Unhurried audiobook pace, room between sentences."},
+   "Tamsin": {"voice": "en-gb-tutor-19", "style": "A woman's voice. Light Cornish accent. Dry, quick, warm underneath.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88, "f0_low": 120, "f0_char_low": 135},
+   "Jory": {"voice": "en-gb-advisor-3", "style": "A man's voice. Light Cornish accent. Mild, careful, dry.", "run": true, "gender": "m", "sim_min": 0.92, "tone_sim_min": 0.88},
+   "Selby": {"voice": "Algieba", "style": "A man's voice. Light northern English accent. Warm, kind, unhurried.", "run": true, "gender": "m", "sim_min": 0.92, "tone_sim_min": 0.88},
+   "Selby's man": {"voice": "en-gb-training-1", "style": "A man's voice. Southern English accent. Smooth, brisk, polite.", "run": true, "gender": "m"},
+   "Una": {"voice": "Gacrux", "style": "A woman's voice. Light Hebridean accent. Plain, level, few words.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88, "f0_low": 105, "f0_char_low": 120},
+   "Murdo": {"voice": "Zubenelgenubi", "style": "A man's voice. Light Hebridean accent. Cheerful, quick, easy.", "run": true, "gender": "m", "sim_min": 0.92, "tone_sim_min": 0.88},
+   "Greer": {"voice": "Pulcherrima", "style": "Light English accent. A low, clear voice. Fast, fair, tired.", "run": true, "sim_min": 0.92, "tone_sim_min": 0.88},
+   "Zadie": {"voice": "Autonoe", "style": "A woman's voice. Light Yorkshire accent. Quick, bright, exact.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88},
+   "Dov": {"voice": "Charon", "style": "A man's voice. Light Israeli accent. Short, level, plain.", "run": true, "gender": "m", "sim_min": 0.92, "tone_sim_min": 0.88},
+   "Lad": {"voice": "Fenrir", "style": "A young man's voice. Light Scottish accent. Shy, quiet, quick.", "run": true, "gender": "m"},
+   "Rigger": {"voice": "Despina", "style": "A woman's voice. Light Scottish accent. Gruff, plain, dry.", "run": true, "gender": "f"},
+   "Fitter": {"voice": "Orus", "style": "A man's voice. Light Glasgow accent. Flat, puzzled, plain.", "run": true, "gender": "m"},
+   "Coastguard": {"voice": "Laomedeia", "style": "A woman's voice. Light Hebridean accent. Calm, quick, kind.", "run": true, "gender": "f"},
+   "Inês": {"voice": "Aoede", "style": "A woman's voice. Light Portuguese accent. Low, dry, exact.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88},
+   "Kester": {"voice": "Iapetus", "style": "A man's voice. Light English accent. Soft, polite, exact.", "run": true, "gender": "m", "sim_min": 0.92, "tone_sim_min": 0.88},
+   "Fraser": {"voice": "Umbriel", "style": "A man's voice. Light Scottish accent. Dry, patient, easy.", "run": true, "gender": "m", "sim_min": 0.92, "tone_sim_min": 0.88},
+   "Lorne": {"voice": "en-gb-storyteller-4", "style": "A man's voice. Light Scottish accent. Gruff, slow, kind.", "run": true, "gender": "m", "sim_min": 0.92, "tone_sim_min": 0.88},
+   "Aken": {"voice": "Alnilam", "style": "A man's voice. Light Dutch accent. Calm, level, certain.", "run": true, "gender": "m"},
+   "Denzil": {"voice": "en-gb-tutor-8", "style": "A man's voice. Light Cornish accent. Warm, easy, unhurried.", "run": true, "gender": "m"},
+   "Winchman": {"voice": "Schedar", "style": "A man's voice. Light English accent. Clipped, calm, practical.", "run": true, "gender": "m"},
+   "Constable": {"voice": "Rasalgethi", "style": "A man's voice. Light Hebridean accent. Slow, civil, careful.", "run": true, "gender": "m"},
+   "Inspector": {"voice": "Erinome", "style": "A woman's voice. Light English accent. Polite, exact, unhurried.", "run": true, "gender": "f"},
+   "Diver": {"voice": "Achernar", "style": "A woman's voice. Light Scottish accent. Plain, calm, brief.", "run": true, "gender": "f"},
+   "Kid": {"voice": "Sadaltager", "style": "A young voice. Light Scottish accent. Shy, eager, plain.", "run": true},
+   "man": {"voice": "en-gb-tutor-9", "style": "A man's voice. Light Scottish accent. Plain, natural, conversational.", "run": true, "gender": "m"},
+   "woman": {"voice": "en-gb-podcaster-10", "style": "A woman's voice. Light Scottish accent. Plain, natural, conversational.", "run": true, "gender": "f"},
+   "system": {"voice": "en-gb-csagent-14", "style": "A man's voice. Southern English accent. Crisp, even, exact.", "run": true, "gender": "m"},
+   "TamsinBook": {"voice": "en-gb-tutor-19", "style": "A woman's voice. Light Cornish accent. Dry, clear, unhurried, talking to one friend.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88, "f0_low": 120, "f0_char_low": 135}
   }
  }
 }

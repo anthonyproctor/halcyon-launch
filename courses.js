@@ -73,7 +73,7 @@ window.HALCYON_COURSES=[
    planned:12,mentorRole:"Tamsin Pascoe, writing in her tide book",hero:"Tamsin",title:"PMP",full_title:"No Cure, No Pay",exam:"Project Management Professional (PMI)",
    story:"Tamsin Pascoe has fifty four tides to stand up a wrecked ship, with the twin brother she doesn't speak to holding the rope.",
    scripts:["meta.js","cast.js","full/ch01.js","full/ch02.js"],taskDomain:{P:"People",R:"Process",B:"Business Environment"},
-   mentor:"Tamsin",mentorFull:"Tamsin Pascoe",lessonName:"Tamsin's Tide Book",lessonVoice:"Tamsin",options:4,
+   mentor:"Tamsin",mentorFull:"Tamsin Pascoe",lessonName:"Tamsin's Tide Book",lessonVoice:"TamsinBook",systemVoice:"system",options:4,
    meters:[["trust","Crew trust"],["conf","Confidence ashore"],["health","Halcyon readiness"]],
    leads:{3:["That's it. Go on.","That'll hold.","Exactly right."],1:["Close, but not quite.","Half of it. That's the easy half.","You're in the neighborhood."],0:["That one's going to cost you.","I'd have grabbed your harness there.","Let's talk about that one."]},
    flags:["keptcash","waitedonowner"],

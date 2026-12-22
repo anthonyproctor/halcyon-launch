@@ -1,0 +1,170 @@
+{
+ "course": "salvage",
+ "note": "2026-12-21, voice director. Nothing has been heard yet, so the ok forms are guesses. Run pron_check.py salvage 1 --learn once and grow them before trusting a flag.",
+ "terms": [
+  {
+   "term": "Una",
+   "ok": [
+    "una",
+    "oona",
+    "oonah",
+    "ona"
+   ],
+   "wrong": [
+    "yuna",
+    "youna"
+   ],
+   "note": "SAY OO-nah"
+  },
+  {
+   "term": "Skarra",
+   "ok": [
+    "skarra",
+    "scara",
+    "skara",
+    "scarra",
+    "skara"
+   ],
+   "wrong": [
+    "scare",
+    "scary"
+   ],
+   "note": "SAY SKAH-rah"
+  },
+  {
+   "term": "MacAulay",
+   "ok": [
+    "macaulay",
+    "mcauley",
+    "mccauley",
+    "mccawley",
+    "macauley",
+    "mccaulay"
+   ],
+   "wrong": [],
+   "note": "SAY muh-KAW-lee"
+  },
+  {
+   "term": "Uist",
+   "ok": [
+    "uist",
+    "ewist",
+    "yooist",
+    "youist"
+   ],
+   "wrong": [
+    "whist",
+    "wist"
+   ],
+   "note": "SAY YOO-ist"
+  },
+  {
+   "term": "Pascoe",
+   "ok": [
+    "pascoe",
+    "pasco",
+    "pascow"
+   ],
+   "wrong": [
+    "pesco"
+   ],
+   "note": "no respelling"
+  },
+  {
+   "term": "Stornoway",
+   "ok": [
+    "stornoway",
+    "stornaway"
+   ],
+   "wrong": [],
+   "note": "no respelling"
+  },
+  {
+   "term": "Jory",
+   "ok": [
+    "jory",
+    "jorie",
+    "jori",
+    "jorry"
+   ],
+   "wrong": [
+    "jerry",
+    "joey",
+    "george"
+   ],
+   "note": "no respelling. JOR-ee"
+  },
+  {
+   "term": "Dov",
+   "ok": [
+    "dov",
+    "dove",
+    "dohv"
+   ],
+   "wrong": [
+    "doug",
+    "dave"
+   ],
+   "note": "no respelling. Rhymes with stove"
+  },
+  {
+   "term": "Greer",
+   "ok": [
+    "greer",
+    "grier"
+   ],
+   "wrong": [
+    "greg"
+   ],
+   "note": ""
+  },
+  {
+   "term": "Zadie",
+   "ok": [
+    "zadie",
+    "sadie",
+    "zaidie",
+    "zady"
+   ],
+   "wrong": [],
+   "note": "whisper may write Sadie"
+  },
+  {
+   "term": "Selby",
+   "ok": [
+    "selby",
+    "selbie"
+   ],
+   "wrong": [
+    "shelby"
+   ],
+   "note": ""
+  },
+  {
+   "term": "Tamsin",
+   "ok": [
+    "tamsin",
+    "tamzin",
+    "tamsen"
+   ],
+   "wrong": [
+    "thompson",
+    "tamson"
+   ],
+   "note": ""
+  },
+  {
+   "term": "Inês",
+   "ok": [
+    "inesh",
+    "eenesh",
+    "ines",
+    "ineshe"
+   ],
+   "wrong": [
+    "agnes"
+   ],
+   "note": "from chapter 2"
+  }
+ ]
+}

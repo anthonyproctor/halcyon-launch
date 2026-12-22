@@ -91,7 +91,21 @@ SAY_COURSE = {"pilot": {"35R": "three five right", "35L": "three five left", "17
     "0100": "oh one hundred", "0130": "oh one thirty", "0200": "oh two hundred",
     "FRI 1500": "Friday, fifteen hundred", "5 HRS": "five hours",
     "SSGT": "staff sergeant", "MSGT": "master sergeant", "LT MERRITT": "Lieutenant Merritt",
-    "I WANT TO FLY": "I want to fly"}}
+    "I WANT TO FLY": "I want to fly"},
+    # No Cure, No Pay (salvage), voice director 2026-12-21
+    "salvage": {"Una": "OO-nah",
+    "Skarra": "SKAH-rah",
+    "MacAulay": "muh-KAW-lee",
+    "Uist": "YOO-ist",
+    "Inês": "ee-NESH",
+    "OPA": "O P A",
+    "OPAs": "O P A's",
+    "EEF": "E E F",
+    "EEFs": "E E F's",
+    "AFLOAT AND CLEAR OF THE RANGE IN 28 DAYS. THEN STORNOWAY": "Afloat and clear of the range in twenty eight days. Then Stornoway",
+    "SOMEBODY IN THERE": "Somebody in there",
+    "DON'T MOVE HER": "Don't move her",
+    "GET TO THE GLASS": "Get to the glass"}}
 if SAY_COURSE.get(course):
     SAY.update(SAY_COURSE[course])
     SAY_RE = re.compile(r"(?<![\w-])(" + "|".join(map(re.escape, sorted(SAY, key=len, reverse=True))) + r")(?![\w-])")
