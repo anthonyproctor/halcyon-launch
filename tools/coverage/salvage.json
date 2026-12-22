@@ -1181,9 +1181,11 @@
     "incremental delivery",
     "rolling wave"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 7, "sec": 8, "h": "A fixed pot and a moving list", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 57
   },
   {
    "id": "ECO.R1.e5",
@@ -1204,10 +1206,13 @@
    "refs": [
     {"ch": 3, "sec": 7, "h": "How risky is it, really?", "auto": true},
     {"ch": 4, "sec": 0, "h": "Five plans on one wall", "auto": true},
-    {"ch": 4, "sec": 6, "h": "Lock it, then ask", "auto": true}
+    {"ch": 4, "sec": 6, "h": "Lock it, then ask", "auto": true},
+    {"ch": 7, "sec": 0, "h": "What it takes to finish", "auto": true},
+    {"ch": 7, "sec": 2, "h": "Two jars", "auto": true},
+    {"ch": 7, "sec": 9, "h": "Over the line", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 204
+   "depth": 387
   },
   {
    "id": "ECO.R1.e6",
@@ -1885,9 +1890,15 @@
     "CPI\\b",
     "funding limit"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 7, "sec": 0, "h": "What it takes to finish", "auto": true},
+    {"ch": 7, "sec": 2, "h": "Two jars", "auto": true},
+    {"ch": 7, "sec": 5, "h": "Planned, earned, spent", "auto": true},
+    {"ch": 7, "sec": 6, "h": "How's it going to end?", "auto": true},
+    {"ch": 7, "sec": 8, "h": "A fixed pot and a moving list", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 229
   },
   {
    "id": "ECO.R6.e1",
@@ -1905,9 +1916,13 @@
     "cost aggregation",
     "financial needs"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 7, "sec": 0, "h": "What it takes to finish", "auto": true},
+    {"ch": 7, "sec": 6, "h": "How's it going to end?", "auto": true},
+    {"ch": 7, "sec": 8, "h": "A fixed pot and a moving list", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 117
   },
   {
    "id": "ECO.R6.e2",
@@ -1925,9 +1940,12 @@
     "Monte Carlo",
     "quantitative risk analysis"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 7, "sec": 2, "h": "Two jars", "auto": true},
+    {"ch": 7, "sec": 3, "h": "What a bad day's worth", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 98
   },
   {
    "id": "ECO.R6.e3",
@@ -1945,9 +1963,12 @@
     "burn rate",
     "cost management plan"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 7, "sec": 0, "h": "What it takes to finish", "auto": true},
+    {"ch": 7, "sec": 2, "h": "Two jars", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 55
   },
   {
    "id": "ECO.R6.e4",
@@ -1964,9 +1985,11 @@
     "earned value report(s|ing)",
     "variance reports?"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 7, "sec": 9, "h": "Over the line", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 22
   },
   {
    "id": "ECO.R6.e5",
@@ -1985,9 +2008,12 @@
     "TCPI\\b",
     "funding risk"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 7, "sec": 6, "h": "How's it going to end?", "auto": true},
+    {"ch": 7, "sec": 9, "h": "Over the line", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 233
   },
   {
    "id": "ECO.R6.e6",
@@ -2009,9 +2035,13 @@
     "PV\\b",
     "AC\\b"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 7, "sec": 5, "h": "Planned, earned, spent", "auto": true},
+    {"ch": 7, "sec": 6, "h": "How's it going to end?", "auto": true},
+    {"ch": 7, "sec": 8, "h": "A fixed pot and a moving list", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 106
   },
   {
    "id": "ECO.R6.e7",
@@ -2029,9 +2059,11 @@
     "release (the )?reserves?",
     "budget at completion"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 7, "sec": 2, "h": "Two jars", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 123
   },
   {
    "id": "ECO.R7",
@@ -2242,10 +2274,11 @@
     {"ch": 4, "sec": 3, "h": "What has to wait", "auto": true},
     {"ch": 4, "sec": 4, "h": "There's only the one crane", "auto": true},
     {"ch": 4, "sec": 9, "h": "Something in the way", "auto": true},
-    {"ch": 5, "sec": 5, "h": "Pull, don't push", "auto": true}
+    {"ch": 5, "sec": 5, "h": "Pull, don't push", "auto": true},
+    {"ch": 7, "sec": 5, "h": "Planned, earned, spent", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 288
+   "depth": 423
   },
   {
    "id": "ECO.R8.e1",
@@ -2368,10 +2401,11 @@
     {"ch": 4, "sec": 3, "h": "What has to wait", "auto": true},
     {"ch": 4, "sec": 4, "h": "There's only the one crane", "auto": true},
     {"ch": 4, "sec": 5, "h": "Getting it back sooner", "auto": true},
-    {"ch": 4, "sec": 9, "h": "Something in the way", "auto": true}
+    {"ch": 4, "sec": 9, "h": "Something in the way", "auto": true},
+    {"ch": 7, "sec": 5, "h": "Planned, earned, spent", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 438
+   "depth": 559
   },
   {
    "id": "ECO.R8.e6",
@@ -2441,10 +2475,11 @@
     "earned schedule"
    ],
    "refs": [
-    {"ch": 5, "sec": 6, "h": "Three lines worth reading", "auto": true}
+    {"ch": 5, "sec": 6, "h": "Three lines worth reading", "auto": true},
+    {"ch": 7, "sec": 5, "h": "Planned, earned, spent", "auto": true}
    ],
    "status": "explained",
-   "depth": 46
+   "depth": 77
   },
   {
    "id": "ECO.R9",
@@ -2468,10 +2503,12 @@
    "refs": [
     {"ch": 5, "sec": 4, "h": "How big is it?", "auto": true},
     {"ch": 5, "sec": 6, "h": "Three lines worth reading", "auto": true},
-    {"ch": 5, "sec": 10, "h": "What to count", "auto": true}
+    {"ch": 5, "sec": 10, "h": "What to count", "auto": true},
+    {"ch": 7, "sec": 5, "h": "Planned, earned, spent", "auto": true},
+    {"ch": 7, "sec": 8, "h": "A fixed pot and a moving list", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 126
+   "depth": 194
   },
   {
    "id": "ECO.R9.e1",
@@ -2490,9 +2527,12 @@
     "variance analysis",
     "baseline comparison"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 7, "sec": 5, "h": "Planned, earned, spent", "auto": true},
+    {"ch": 7, "sec": 8, "h": "A fixed pot and a moving list", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 44
   },
   {
    "id": "ECO.R9.e2",
@@ -2573,9 +2613,11 @@
     "project status",
     "health check"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 7, "sec": 7, "h": "Done means somebody's touched it", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 129
   },
   {
    "id": "ECO.R9.e6",
@@ -2599,10 +2641,12 @@
    ],
    "refs": [
     {"ch": 5, "sec": 4, "h": "How big is it?", "auto": true},
-    {"ch": 5, "sec": 6, "h": "Three lines worth reading", "auto": true}
+    {"ch": 5, "sec": 6, "h": "Three lines worth reading", "auto": true},
+    {"ch": 7, "sec": 5, "h": "Planned, earned, spent", "auto": true},
+    {"ch": 7, "sec": 6, "h": "How's it going to end?", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 87
+   "depth": 138
   },
   {
    "id": "ECO.R9.e7",
@@ -2847,10 +2891,11 @@
     "authority levels"
    ],
    "refs": [
-    {"ch": 1, "sec": 2, "h": "Who can stop it", "auto": true}
+    {"ch": 1, "sec": 2, "h": "Who can stop it", "auto": true},
+    {"ch": 7, "sec": 9, "h": "Over the line", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 53
+   "depth": 99
   },
   {
    "id": "ECO.B2",
@@ -3035,10 +3080,11 @@
     "impact analysis"
    ],
    "refs": [
-    {"ch": 4, "sec": 6, "h": "Lock it, then ask", "auto": true}
+    {"ch": 4, "sec": 6, "h": "Lock it, then ask", "auto": true},
+    {"ch": 7, "sec": 2, "h": "Two jars", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 48
+   "depth": 65
   },
   {
    "id": "ECO.B3.e1",
@@ -3059,10 +3105,11 @@
     "perform integrated change control"
    ],
    "refs": [
-    {"ch": 4, "sec": 6, "h": "Lock it, then ask", "auto": true}
+    {"ch": 4, "sec": 6, "h": "Lock it, then ask", "auto": true},
+    {"ch": 7, "sec": 2, "h": "Two jars", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 48
+   "depth": 65
   },
   {
    "id": "ECO.B3.e2",
@@ -3143,10 +3190,11 @@
    "refs": [
     {"ch": 4, "sec": 9, "h": "Something in the way", "auto": true},
     {"ch": 5, "sec": 5, "h": "Pull, don't push", "auto": true},
-    {"ch": 5, "sec": 6, "h": "Three lines worth reading", "auto": true}
+    {"ch": 5, "sec": 6, "h": "Three lines worth reading", "auto": true},
+    {"ch": 7, "sec": 10, "h": "Look again tomorrow", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 127
+   "depth": 210
   },
   {
    "id": "ECO.B4.e1",
@@ -3166,10 +3214,11 @@
    ],
    "refs": [
     {"ch": 4, "sec": 9, "h": "Something in the way", "auto": true},
-    {"ch": 5, "sec": 6, "h": "Three lines worth reading", "auto": true}
+    {"ch": 5, "sec": 6, "h": "Three lines worth reading", "auto": true},
+    {"ch": 7, "sec": 10, "h": "Look again tomorrow", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 70
+   "depth": 153
   },
   {
    "id": "ECO.B4.e2",
@@ -3188,9 +3237,11 @@
     "Kanban board",
     "blocked (column|items?)"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 7, "sec": 10, "h": "Look again tomorrow", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 45
   },
   {
    "id": "ECO.B4.e3",
@@ -3232,9 +3283,11 @@
     "daily scrum",
     "follow(ing)? up on (impediments?|blockers?)"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 7, "sec": 10, "h": "Look again tomorrow", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 38
   },
   {
    "id": "ECO.B4.e5",
@@ -3343,9 +3396,11 @@
     "sensitivity analysis",
     "tornado diagram"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 7, "sec": 3, "h": "What a bad day's worth", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 76
   },
   {
    "id": "ECO.B5.e3",
@@ -3449,7 +3504,7 @@
     "risk-adjusted backlog"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {

@@ -281,6 +281,36 @@ C.cast.push(
    ],
    quote:{unlock:6, text:`Is not there.`},
    ties:[{id:`dov`, unlock:6, text:`Dives for him.`}]
+ },
+ {
+   id:`maureen`,
+   name:`Maureen`,
+   role:`Wilf's widow, in Falmouth.`,
+   firstChapter:7,
+   speaker:`Maureen`,
+   look:`Woman, 60s, short gray hair, a cardigan, reading glasses on a chain.`,
+   sections:[
+     {
+       unlock:7,
+       title:`The day`,
+       body:[`She rings Tamsin once a year, and she knows whose envelopes smell of fish.`]
+     }
+   ],
+   quote:{unlock:7, text:`Yours comes on the first.`},
+   ties:[]
+ },
+ {
+   id:`norrie`,
+   name:`Norrie`,
+   role:`A salmon farmer on Skarra.`,
+   firstChapter:7,
+   speaker:`Norrie`,
+   look:`Man, about 70, white stubble, a boiler suit, slow and careful.`,
+   sections:[
+     {unlock:7, title:`The tank`, body:[`He's got a diesel tank the size of a bus, and he isn't short of a boat.`]}
+   ],
+   quote:{unlock:7, text:`What else have you got?`},
+   ties:[]
  }
 );
 })();

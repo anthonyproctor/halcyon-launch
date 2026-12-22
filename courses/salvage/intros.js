@@ -70,5 +70,22 @@
      [`Peg and Robbie`,`The two riggers.`]
    ],
    fresh:[]
+ },
+ 7:{
+   prev:[
+     `There was a fire on the wreck, and Jory and I were under it with one mask. I'd been writing my worries down for Selby, and by the next day somebody had broken every one of them. I think he hired me to lose the ship. So now my report goes to seven people at once, and he's only one of them.`
+   ],
+   who:[
+     [`Jory`,`My twin.`],
+     [`Selby`,`He owns the ship.`],
+     [`Murdo`,`He runs the crane.`],
+     [`Zadie`,`She does the sums.`],
+     [`Dov`,`He runs the divers.`],
+     [`Peg and Robbie`,`The two riggers.`],
+     [`Una`,`She runs the harbor on Skarra.`],
+     [`Fraser`,`He minds the radar.`],
+     [`Kester`,`He was first officer on the Halcyon.`]
+   ],
+   fresh:[]
  }
 };})();
