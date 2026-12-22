@@ -9,21 +9,21 @@
  },
  2:{
    prev:[
-     `Tamsin's got twenty eight days to stand up a ship that everybody was off, and last night's news said two drowned. Then she saw a light in a window under the water. She held her lamp out and it answered.`
+     `I've got twenty eight days to stand up a ship. Everybody was supposed to be off her, and last night's news said two drowned. Then I saw a light in a window, under the water. I held my lamp out and it answered.`
    ],
    who:[
-     [`Jory`,`Her twin. He's got the other end of her rope.`],
-     [`Dov`,`Her dive supervisor.`],
+     [`Jory`,`My twin. He's got the other end of my rope.`],
+     [`Dov`,`My dive supervisor.`],
      [`Una MacAulay`,`The harbormaster on Skarra. So far she's only been a voice.`]
    ],
    fresh:[]
  },
  3:{
    prev:[
-     `Inês Duarte's alive behind a wall inside the wreck. Somebody cut her air in the night. While the water came up, she wrote four words on a slate and held it over her head to keep them dry.`
+     `Inês Duarte's alive behind a wall inside the wreck. Somebody cut her air in the night. While the water came up, she wrote me four words on a slate, and she held it over her head to keep them dry.`
    ],
    who:[
-     [`Jory`,`Tamsin's twin.`],
+     [`Jory`,`My twin.`],
      [`Dov`,`He runs the divers.`],
      [`Zadie`,`She does the sums.`],
      [`Peg and Robbie`,`The two riggers.`]
@@ -32,7 +32,7 @@
  },
  4:{
    prev:[
-     `They got Inês Duarte out of the wreck. She says the captain was locked in his cabin, and she heard him knocking till about four. The constable was waiting for her on the way to the boats. That was three days ago.`
+     `We got Inês Duarte out of the wreck. She told me the captain was locked in his cabin, and she'd heard him knocking till about four. The constable was waiting for her on the way to the boats. That was three days ago.`
    ],
    who:[
      [`Murdo`,`He runs the crane.`],
@@ -45,7 +45,7 @@
  },
  5:{
    prev:[
-     `On Friday night a barge broke loose and came through the side of the wreck. Tamsin shut a steel door with Jory on the other side of it, and he got out through the roof. He'd found four bolts up there. Somebody took the ship's recorder.`
+     `On Friday night a barge broke loose and came through the side of the wreck. I shut a steel door with Jory on the other side of it, and he got out through the roof. He'd found four bolts up there. Somebody took the ship's recorder.`
    ],
    who:[
      [`Murdo`,`He runs the crane.`],
