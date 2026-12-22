@@ -264,6 +264,23 @@ C.cast.push(
    ],
    quote:{unlock:5, text:`You'll be the wreck.`},
    ties:[]
+ },
+ {
+   id:`quietdiver`,
+   name:`The quiet diver`,
+   role:`The third of Dov's three.`,
+   firstChapter:6,
+   speaker:`Quiet diver`,
+   look:`Woman, 20s, pale hair in a short plait, watchful.`,
+   sections:[
+     {
+       unlock:6,
+       title:`Forty words`,
+       body:[`She's from Gdynia, and she hasn't got much English. She's fine in the water, where nobody talks.`]
+     }
+   ],
+   quote:{unlock:6, text:`Is not there.`},
+   ties:[{id:`dov`, unlock:6, text:`Dives for him.`}]
  }
 );
 })();

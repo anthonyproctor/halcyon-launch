@@ -71,9 +71,11 @@
     "vision statement",
     "rally(ing)? the team"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 6, "sec": 8, "h": "What sort of boss?", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 113
   },
   {
    "id": "ECO.P1.e3",
@@ -91,9 +93,11 @@
     "vision drift",
     "keep(s|ing)? the vision current"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 6, "sec": 8, "h": "What sort of boss?", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 42
   },
   {
    "id": "ECO.P1.e4",
@@ -135,9 +139,12 @@
     "conflict resolution",
     "Thomas-Kilmann"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 6, "sec": 0, "h": "What are they really fighting about?", "auto": true},
+    {"ch": 6, "sec": 3, "h": "Rules before you need them", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 268
   },
   {
    "id": "ECO.P2.e1",
@@ -155,9 +162,11 @@
     "scarce resources",
     "personality clash(es)?"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 6, "sec": 0, "h": "What are they really fighting about?", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 48
   },
   {
    "id": "ECO.P2.e2",
@@ -176,9 +185,11 @@
     "Speed Leas",
     "context (of|for) the conflict"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 6, "sec": 1, "h": "How bad has it got?", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 184
   },
   {
    "id": "ECO.P2.e3",
@@ -200,10 +211,12 @@
     "problem solving"
    ],
    "refs": [
-    {"ch": 5, "sec": 3, "h": "What goes on a slate", "auto": true}
+    {"ch": 5, "sec": 3, "h": "What goes on a slate", "auto": true},
+    {"ch": 6, "sec": 2, "h": "Five ways to settle it", "auto": true},
+    {"ch": 6, "sec": 10, "h": "Enough hands", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 34
+   "depth": 442
   },
   {
    "id": "ECO.P2.e4",
@@ -220,9 +233,11 @@
     "healthy conflict",
     "constructive conflict"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 6, "sec": 3, "h": "Rules before you need them", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 107
   },
   {
    "id": "ECO.P2.e5",
@@ -241,10 +256,11 @@
     "social contract"
    ],
    "refs": [
-    {"ch": 1, "sec": 6, "h": "How people behave round here", "auto": true}
+    {"ch": 1, "sec": 6, "h": "How people behave round here", "auto": true},
+    {"ch": 6, "sec": 3, "h": "Rules before you need them", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 24
+   "depth": 59
   },
   {
    "id": "ECO.P2.e6",
@@ -261,9 +277,11 @@
     "breach(es)? of (the )?(ground rules|team charter)",
     "private conversation"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 6, "sec": 4, "h": "When somebody breaks one", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 41
   },
   {
    "id": "ECO.P3",
@@ -285,10 +303,11 @@
    ],
    "refs": [
     {"ch": 1, "sec": 5, "h": "Two tides at a time", "auto": true},
-    {"ch": 5, "sec": 9, "h": "What you're for now", "auto": true}
+    {"ch": 5, "sec": 9, "h": "What you're for now", "auto": true},
+    {"ch": 6, "sec": 8, "h": "What sort of boss?", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 80
+   "depth": 177
   },
   {
    "id": "ECO.P3.e1",
@@ -350,9 +369,11 @@
     "root cause",
     "brainstorm(ing)?"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 6, "sec": 2, "h": "Five ways to settle it", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 45
   },
   {
    "id": "ECO.P3.e4",
@@ -370,9 +391,11 @@
     "servant leader(ship)?",
     "protect(s|ing)? the team"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 6, "sec": 7, "h": "Keep the noise off them", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 65
   },
   {
    "id": "ECO.P3.e5",
@@ -392,9 +415,11 @@
     "cross-functional",
     "virtual teams?"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 6, "sec": 6, "h": "Everybody once", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 140
   },
   {
    "id": "ECO.P3.e6",
@@ -415,9 +440,11 @@
     "directive",
     "coaching style"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 6, "sec": 8, "h": "What sort of boss?", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 212
   },
   {
    "id": "ECO.P3.e7",
@@ -442,10 +469,11 @@
     {"ch": 3, "sec": 4, "h": "Thirty slates and air for six", "auto": true},
     {"ch": 4, "sec": 8, "h": "A name on every line", "auto": true},
     {"ch": 5, "sec": 1, "h": "Who does what", "auto": true},
-    {"ch": 5, "sec": 2, "h": "Once round", "auto": true}
+    {"ch": 5, "sec": 2, "h": "Once round", "auto": true},
+    {"ch": 6, "sec": 7, "h": "Keep the noise off them", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 725
+   "depth": 803
   },
   {
    "id": "ECO.P4",
@@ -699,9 +727,11 @@
     "knowledge sharing",
     "pair(ing)? (up )?with"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 6, "sec": 9, "h": "Showing somebody how", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 111
   },
   {
    "id": "ECO.P6",
@@ -1106,10 +1136,11 @@
     {"ch": 4, "sec": 6, "h": "Lock it, then ask", "auto": true},
     {"ch": 4, "sec": 7, "h": "Everybody else's boats", "auto": true},
     {"ch": 4, "sec": 8, "h": "A name on every line", "auto": true},
-    {"ch": 5, "sec": 0, "h": "Why we do it in short goes", "auto": true}
+    {"ch": 5, "sec": 0, "h": "Why we do it in short goes", "auto": true},
+    {"ch": 6, "sec": 10, "h": "Enough hands", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 1159
+   "depth": 1278
   },
   {
    "id": "ECO.R1.e3",
@@ -1553,9 +1584,11 @@
     "resource histogram",
     "team capacity"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 6, "sec": 10, "h": "Enough hands", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 87
   },
   {
    "id": "ECO.R4.e1",
@@ -1574,9 +1607,11 @@
     "staffing plan",
     "team capacity"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 6, "sec": 10, "h": "Enough hands", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 26
   },
   {
    "id": "ECO.R4.e2",
@@ -1595,9 +1630,11 @@
     "resource histogram",
     "capacity planning"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 6, "sec": 10, "h": "Enough hands", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 62
   },
   {
    "id": "ECO.R5",
@@ -1707,7 +1744,7 @@
     "supplier scorecards?"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -2836,7 +2873,7 @@
    "refs": [
     {"ch": 3, "sec": 9, "h": "What the rule covers", "auto": true}
    ],
-   "status": "explained",
+   "status": "independently assessed",
    "depth": 73
   },
   {

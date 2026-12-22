@@ -56,5 +56,19 @@
      [`Selby`,`He owns the ship.`]
    ],
    fresh:[]
+ },
+ 6:{
+   prev:[
+     `The fuel's coming out of the wreck, and the crew's running itself. I was looking for a dry shirt in Jory's bag, and I found a folder with my own name on it. It asks if I'm part of it. Then it was my turn to hold his rope.`
+   ],
+   who:[
+     [`Jory`,`My twin.`],
+     [`Selby`,`He owns the ship.`],
+     [`Murdo`,`He runs the crane.`],
+     [`Dov`,`He runs the divers.`],
+     [`Zadie`,`She does the sums.`],
+     [`Peg and Robbie`,`The two riggers.`]
+   ],
+   fresh:[]
  }
 };})();
