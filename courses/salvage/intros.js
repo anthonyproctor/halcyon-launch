@@ -87,5 +87,19 @@
      [`Kester`,`He was first officer on the Halcyon.`]
    ],
    fresh:[]
+ },
+ 8:{
+   prev:[
+     `On Sunday the Halcyon came up four degrees, with me and her owner standing on her. He'd just told me what was on page eleven. Now there's a storm coming, and four more degrees to win before it gets here.`
+   ],
+   who:[
+     [`Murdo`,`He runs the crane, and he sings.`],
+     [`Zadie`,`She does the sums.`],
+     [`Jory`,`My twin.`],
+     [`Dov`,`He runs the divers. He says things once.`],
+     [`Peg and Robbie`,`The two riggers.`],
+     [`Una`,`The harbormaster, and Murdo's mother.`]
+   ],
+   fresh:[]
  }
 };})();

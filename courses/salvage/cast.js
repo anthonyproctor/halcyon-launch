@@ -311,6 +311,42 @@ C.cast.push(
    ],
    quote:{unlock:7, text:`What else have you got?`},
    ties:[]
+ },
+ {
+   id:`surveyor`,
+   name:`The surveyor`,
+   role:`Checks wires for a living.`,
+   firstChapter:8,
+   speaker:`Surveyor`,
+   look:`Man, 60s, narrow, gray, big scarred hands, a lamp round his neck and a square of carpet under his arm.`,
+   sections:[
+     {
+       unlock:8,
+       title:`The square of carpet`,
+       body:[
+         `He's come out from Aberdeen to go over the winch wire on his knees, every foot of it, with his hands. It takes him two hours and he won't be hurried.`
+       ]
+     }
+   ],
+   quote:{unlock:8, text:`I'd say three, till I've finished.`},
+   ties:[{id:`tamsin`, unlock:8, text:`She signs under him.`}]
+ },
+ {
+   id:`pumphand`,
+   name:`The pump hand`,
+   role:`One of the eleven.`,
+   firstChapter:8,
+   speaker:`Pump hand`,
+   look:`Man, 40s, big and quiet, a dark beard, shadows under his eyes.`,
+   sections:[
+     {
+       unlock:8,
+       title:`The football`,
+       body:[`He looks after the pumps. He was only trying to find the football on his phone.`]
+     }
+   ],
+   quote:{unlock:8, text:`I thought somebody would say.`},
+   ties:[{id:`tamsin`, unlock:8, text:`Works for her.`}]
  }
 );
 })();
