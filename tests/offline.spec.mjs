@@ -356,7 +356,8 @@ test("every book's chapter page and the Library open offline, and each book fill
   const ids = await page.evaluate(() => window.HALCYON_COURSES.filter(c => c.status === "live").map(c => c.id));
   await goOffline(page, browserName);
   await page.goto("about:blank"); await page.goto(P("#library"));
-  await expect(page.locator('#page .libcard[data-course="pmp"]')).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator('#page .libcard[data-course="salvage"]')).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator('#page .libcard[data-course="pmp"]')).toHaveCount(0); // retired 2026-12-22, and its pages still open below
   for (const id of ids) {
     await page.goto("about:blank"); await page.goto(P(`#${id}/full/1`));
     await expect(page.locator("#chhead .chn"), id).toHaveText("Ch 1", { timeout: 20_000 });

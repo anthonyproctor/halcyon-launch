@@ -5,7 +5,7 @@ import { test, expect } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-
+import { relist } from "./fixtures/relist.mjs"; // the first PMP book, listed (it was retired 2026-12-22)
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const AUDIO = JSON.parse(fs.readFileSync(path.join(ROOT, "audio/v2/audiobook.json"), "utf8")).full;
 const TP = "halcyon-qa-test:";
@@ -99,8 +99,8 @@ test("time left: real narration minutes for the reader's edition, word counts wh
 });
 
 test("library cards show a thin bar with the percent; an unfinished book says it's of what's written", async ({ page }) => {
-  // every book is written now, so plan The Appeal one chapter longer to keep the unfinished view under test
-  await page.route("**/courses.js*", async r => { const res = await r.fetch(); const b = (await res.text()).replace(/(id:"lsat"[\s\S]*?planned:)12/, "$113"); await r.fulfill({ response: res, body: b }); });
+  // every book is written now, so plan The Appeal one chapter longer to keep the unfinished view under test. The first PMP book is listed here, as relist does
+  await page.route("**/courses.js*", async r => { const res = await r.fetch(); const b = (await res.text()).replace(/(id:"lsat"[\s\S]*?planned:)12/, "$113").replace('{id:"pmp",retired:true,', '{id:"pmp",'); await r.fulfill({ response: res, body: b }); });
   await page.goto("/#pmp/home");
   const P = await pageCounts(page);
   const T = Object.values(P).reduce((a, b) => a + b, 0);
@@ -149,6 +149,7 @@ test("Progress page: the finish line as steps", async ({ page }) => {
 });
 
 test("test profile shows its own progress and leaves the real bar alone", async ({ page }) => {
+  await relist(page);
   await page.goto("/#pmp/home");
   const P = await pageCounts(page);
   const T = Object.values(P).reduce((a, b) => a + b, 0);

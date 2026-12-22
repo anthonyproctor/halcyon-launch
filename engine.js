@@ -40,10 +40,23 @@ const PMP_META={DOMS,TASKNAMES,BASE_CAST,FULL_CAST_EXTRA};
 /* ===== courses ===== */
 window.HALCYON_FULL=window.HALCYON_FULL||[];
 const COURSES=window.HALCYON_COURSES||[{id:"pmp",title:"PMP",base:0,root:"",status:"live",taskDomain:{P:"People",R:"Process",B:"Business Environment"}}];
-let COURSE=COURSES[0];
+/* a retired book (courses.js retired) is off every list, but its data, its progress and a direct link to it still work. SHELF: every book a list may show */
+const SHELF=()=>COURSES.filter(c=>c.status==="live"&&!c.retired);
+const HOMEBOOK=SHELF()[0]||COURSES[0]; // the book the app stands in before the reader has opened one
+let COURSE=HOMEBOOK;
 function courseById(id){return COURSES.find(c=>c.id===id)}
+/* A saved place in a retired book opens the book that replaced it (12/22). Asked at boot only, once the account's copy is in. A place the app
+   saved itself (the stored route, the account's cur) always moves. An address (#pmp/full/3) moves only when this reader was in the book before it
+   was retired: an entry in the Library record, or this device's stored route. That's an installed app putting its last page back. With neither
+   it's a link somebody followed, and it opens. useCourse marks a retired book opened by this version (kept.<id>), and a marked book stays put.
+   A mark and not a date, because the first open after an update can still run the old engine from the service worker's copy, and that writes a fresh visit. */
+function retiredTo(c,link){if(!c||!c.retired||store.get("kept."+c.id,false))return null;
+  if(link&&!libget().last[c.id]&&String(store.get("route","")).split("/")[0]!==c.id)return null;return courseById(c.replacedBy)||HOMEBOOK}
+async function openPlace(cur){const link=location.hash,r=link||store.get("route",""),to=retiredTo(courseById(String(r).replace(/^#/,"").split("/")[0]),!!link);
+  if(to)return routeTo(to.id+"/home");if(await routeTo(r))return true;
+  const on=retiredTo(courseOfKey(cur||0),false);return on?routeTo(on.id+"/home"):resumeFrom(cur)}
 /* two books for one exam (courses.js sibling): the other one, once both are live. The Library card and the About page then say which is which */
-function siblingOf(c){const s=c&&c.sibling&&courseById(c.sibling);return s&&s.status==="live"&&c.status==="live"?s:null}
+function siblingOf(c){const s=c&&c.sibling&&courseById(c.sibling);return s&&s.status==="live"&&c.status==="live"&&!s.retired&&!c.retired?s:null}
 /* not affiliated: each course names its certifying body (certBody) and the marks it uses (marks) in courses.js */
 function bodiesOf(c){return [].concat(c.certBody||[]).filter(Boolean)}
 function orList(a){return a.length>1?a.slice(0,-1).join(", ")+(a.length>2?",":"")+" or "+a[a.length-1]:a[0]||""}
@@ -142,7 +155,7 @@ function whole(c){c=c||COURSE;return !!(c&&c._whole)}
 function bookPre(c){return c.id==="pmp"&&!window.HALCYON_V2?loadScript("full/v2/preview.js",false).then(()=>!!window.HALCYON_V2):Promise.resolve(true)} // PMP's file list
 // the core also waits for the audio manifest (AUD.ready, at most 1 s, or 10 s remote only), which any page with narration needs first
 function bookCore(c){if(c._core)return Promise.resolve(true);
-  return c._coreP||(c._coreP=(async()=>{let ok=await bookPre(c);if(ok)ok=(await Promise.all([loadScripts(bookFiles(c).core,true),AUD.ready]))[0].every(Boolean);c._coreP=null;if(ok)c._core=true;return ok})())}
+  return c._coreP||(c._coreP=(async()=>{let ok=await bookPre(c);if(ok)ok=(await Promise.all([loadScripts(bookFiles(c).core,true),AUD.ready]))[0].every(Boolean);c._coreP=null;if(ok){c._core=true;if(COURSE===c)courseMeta(c)}return ok})())} // courseMeta: the book the app starts in never goes through useCourse
 // a course's recaps set window.HALCYON_RECAPS; it's kept as that course's own (c._recaps), one book at a time, so two books never share recaps.
 // The global stays PMP's, as it always was
 let RECAPS_Q=Promise.resolve(true);
@@ -160,11 +173,12 @@ function bookWhole(c){if(c._whole)return Promise.resolve(true);
 /* the address asked for last wins: every page the reader opens takes a new number (navNext), and anything that waited for files (a book's
    core, a chapter, the whole book) draws only if no newer page was asked for meanwhile. #cphims, then #pmp/home, then #pmp/mock lands on the mock. */
 let NAV=0;const navNext=()=>{RETRY=null;return ++NAV}; // a new page ends any Try again focus hand-off (retryFocus)
+function courseMeta(c){const meta=c.id==="pmp"?PMP_META:(((window.HALCYON_DATA||{})[c.id]||{}).meta||{});
+  DOMS=meta.DOMS||PMP_META.DOMS;TASKNAMES=meta.TASKNAMES||{};BASE_CAST=meta.BASE_CAST||[];FULL_CAST_EXTRA=meta.FULL_CAST_EXTRA||[]}
 async function useCourse(id,tok){const c=courseById(id);if(!c||c.status!=="live")return false;if(!(await bookCore(c)))return false;
   if(tok!=null&&tok!==NAV)return false; // a newer address was asked for while this book's files came: that one wins
-  const changed=COURSE.id!==c.id;COURSE=c;store.set("course",id);
-  const meta=c.id==="pmp"?PMP_META:(((window.HALCYON_DATA||{})[id]||{}).meta||{});
-  DOMS=meta.DOMS||PMP_META.DOMS;TASKNAMES=meta.TASKNAMES||{};BASE_CAST=meta.BASE_CAST||[];FULL_CAST_EXTRA=meta.FULL_CAST_EXTRA||[];
+  const changed=COURSE.id!==c.id;COURSE=c;store.set("course",id);if(c.retired)store.set("kept."+id,true);
+  courseMeta(c);
   if(changed){MS=null;MOCK_FORM=1;clearInterval(mockTimer);BOOK=null;MARKS=null;BP_BOOK=null;BP_WAIT=false;NAR.timings={};try{NAR.audio.pause()}catch(e){}NAR.page=null;NAR.listening=false;buildOrders();BDG.queue=[];badgeSoon()}return true}
 /* the loading page while a book's files come, and the page when they didn't (offline and never saved) */
 const BOOK_WAIT="Loading the rest of the book";
@@ -508,6 +522,8 @@ function relayout(n,st){const c=TRACKS.full.list().find(x=>x.num===n);if(!c)retu
   const kf=x=>x?x.k+(x.i??x.j??""):"",a=steps(c,!!st.lx),b=steps(c,!!want),mp=p=>Math.max(0,b.findIndex(x=>kf(x)===kf(a[Math.min(p||0,a.length-1)])));st.pos=mp(st.pos);st.max=mp(st.max);st.lx=want}
 function prefsNow(){return {story:!!STORY(),amb:!!AMB.on,ambvol:AMB.vol,at:Date.now()}}
 function savePrefs(){lput({prefs:prefsNow()})}
+/* the account's reader settings at boot, from the book the app starts in, or the retired one it stands in for when those are newer: the settings are kept per book, and retiring one shouldn't lose them */
+function bootPrefs(){let p=lget().prefs;COURSES.filter(c=>c.retired&&c.replacedBy===COURSE.id).forEach(c=>{const q=withCourse(c,()=>lget().prefs);if(q&&(!p||(q.at||0)>(p.at||0)))p=q});return p}
 function applyPrefs(p){if(!p)return;if(p.amb!==undefined){AMB.on=!!p.amb;store.set("amb",AMB.on)}if(p.ambvol){AMB.vol=p.ambvol;store.set("ambvol",AMB.vol)}ambUI();if(p.story!==undefined&&!!p.story!==!!STORY())setStoryMode(!!p.story,true);const t=$("storytoggle");if(t)t.checked=STORY()}
 function setStoryMode(on,fromSync){const keyOf=st=>st?st.k+(st.i??st.j??""):"";let cur=null;if(TRACK==="full"&&CH&&S)cur=keyOf(steps(CH)[S.pos]);store.set("storymode",on);
   if(cur!==null){const ns=steps(CH);const idx=ns.findIndex(x=>keyOf(x)===cur);S.pos=Math.max(0,idx);S.max=Math.max(S.max||0,S.pos);save()}if(!fromSync)savePrefs();if(TRACK==="full"||TRACK==="ref")render()}
@@ -1412,7 +1428,7 @@ function bmGet(c){const B=store.get("c"+BMKEY(c),null);return B&&Array.isArray(B
 const BMT={};
 function bmPut(B,c,now){c=c||COURSE;B.v=1;B.at=Date.now();if(B.gone){const old=B.at-15552000000;Object.keys(B.gone).forEach(i=>{if(B.gone[i]<old)delete B.gone[i]})}const k=BMKEY(c);store.set("c"+k,B);
   if(SYNC){const copy=JSON.parse(JSON.stringify(B));clearTimeout(BMT[k]);BMT[k]=setTimeout(()=>{delete SPEND[k];SYNC(k,copy)},now?0:800);SPEND[k]=[k,copy]}bmRail()}
-function bmCourses(){return COURSES.filter(c=>c.status==="live")}
+function bmCourses(){return COURSES.filter(c=>c.status==="live"&&(!c.retired||c===COURSE))} // a retired book's bookmarks show only inside it
 function bmTotal(){return bmCourses().reduce((a,c)=>a+bmGet(c).list.length,0)}
 function bmCourseOf(id){return courseById(id)||COURSE}
 function bmFind(id,co){const c=bmCourseOf(co),B=bmGet(c);return B.list.find(b=>b.id===id)||null}
@@ -1724,7 +1740,7 @@ const ME={srv:null,asked:false,pick:false,edit:false,err:"",busy:false,reset:fal
 const ME_SERVER=()=>ONLINE&&!TESTP;
 function meLocal(){const m=store.get("me",null);return m&&typeof m==="object"?m:{}}
 function meName(){return (ME_SERVER()?(ME.srv&&ME.srv.name):meLocal().name)||USERNAME||""}
-function meAvatar(){const a=ME_SERVER()?(ME.srv&&ME.srv.avatar):meLocal().avatar;return a&&typeof a==="object"&&(a.kind==="card"||a.kind==="cast")&&courseById(a.course)?a:null}
+function meAvatar(){const a=ME_SERVER()?(ME.srv&&ME.srv.avatar):meLocal().avatar;return a&&typeof a==="object"&&(a.kind==="card"||a.kind==="cast")&&courseById(a.course)&&!courseById(a.course).retired?a:null} // a picture from a retired book reads as none picked; the choice stays saved
 function meNav(){const b=$("unm"),n=meName();if(b)b.textContent=n||"Profile";const u=$("username");if(u)u.toggleAttribute("data-named",!!n)} // the dock shows "Profile" under the icon; the name stays the button's text (frame.js, UX step 3)
 // the same rule as lib/me.js cleanName: control characters out, invisible format characters dropped, spaces folded, 1 to 60 characters
 function meCleanName(v){const n=String(v||"").replace(/[\p{Cc}\p{Zl}\p{Zp}]/gu," ").replace(/\p{Cf}/gu,"").replace(/\s+/g," ").trim();
@@ -1826,13 +1842,13 @@ async function meSave(patch){if(ME.busy)return false;ME.err="";
   if(!r.ok||!r.me){ME.err=r.error||"That didn't save. Give it a minute and try again.";return false}
   ME.srv=r.me;USERNAME=r.me.name||USERNAME;meNav();return true}
 async function renderMe(){setTimeout(ambSync,0);TRACK="me";CH=null;$("railgame").hidden=true;$("mockcard").hidden=true;setTimeout(navSync,0);
-  const cur=COURSE,live=COURSES.filter(c=>c.status==="live"),started=live.filter(meStarted);
+  const cur=COURSE,started=SHELF().filter(meStarted);
   if(!$("mepage"))$("page").innerHTML=`<div id="mepage"><div class="kicker">Profile</div><h1>${esc(meName()||"Your profile")}</h1><p class="medim">Loading your books.</p></div>`;
   const ask=ONLINE&&!ME.asked?(ME.asked=true,api("/api/me").then(r=>{if(r&&r.ok&&r.me)ME.srv=r.me}).catch(()=>{})):null;
-  await Promise.all([...started.map(meLoad),ask]);
+  await Promise.all([...(started.length?started.map(meLoad):[bdgLoad(HOMEBOOK).catch(()=>null)]),ask]);
   if(TRACK!=="me")return;
   const books=started.map(c=>meBook(c,cur)).sort((a,b)=>(b.pct-a.pct)||(b.earned.length-a.earned.length)||(b.last-a.last));
-  const name=meName(),av=meAvatar(),pickB=av&&av.kind==="card"&&books.find(b=>b.c.id===av.course),head=pickB||books[0]||meBook(courseById("pmp")||cur,cur);
+  const name=meName(),av=meAvatar(),pickB=av&&av.kind==="card"&&books.find(b=>b.c.id===av.course),head=pickB||books[0]||meBook(HOMEBOOK,cur);
   const t=head.c.full_title||head.c.title,card=(head.def&&head.def.idCard)||{};
   $("page").innerHTML=`<div id="mepage"><div class="mehead"><div class="mecard">${meCardHTML(head,name,av)}<p class="mecap">${esc(card.title||"ID card")}, ${esc(t)}${pickB?"":books.length>1?". The book you're furthest in.":""}</p></div>
    <div class="metxt"><div class="kicker">Profile</div>
@@ -2651,7 +2667,7 @@ async function offInit(){if(!OFF.can||offInit.done)return;offInit.done=true;try{
 async function offMetaPut(){const c=await caches.open(OFF.name);await c.put(OFF.metaUrl,new Response(JSON.stringify(OFF.meta),{headers:{"Content-Type":"application/json"}}));offTell()}
 function offWant(){if(SIGNING_OUT)return;try{const L=[...Object.values(OFF.jobs)].filter(j=>!j.cancel).map(({k,cid,ed,n,urls,alias,text,marks,src,min})=>({k,cid,ed,n,urls,alias,text,marks,src,min}));if(L.length)localStorage.setItem("halcyon.offwant",JSON.stringify(L));else localStorage.removeItem("halcyon.offwant")}catch(e){}}
 /* a chapter asked for and not finished comes back when the app does; iOS stops downloads when the app closes */
-function offResume(){if(!OFF.can||!offNet())return;let L=[];try{L=JSON.parse(localStorage.getItem("halcyon.offwant")||"[]")}catch(e){}L.forEach(j=>{if(!OFF.jobs[j.k]&&!OFF.meta.items[j.k]){OFF.jobs[j.k]={...j,state:"queued",got:0,total:0};OFF.queue.push(OFF.jobs[j.k])}});offPump();offPaint()}
+function offResume(){if(!OFF.can||!offNet())return;let L=[];try{L=JSON.parse(localStorage.getItem("halcyon.offwant")||"[]")}catch(e){}L.forEach(j=>{if((courseById(j.cid)||{}).retired)return;if(!OFF.jobs[j.k]&&!OFF.meta.items[j.k]){OFF.jobs[j.k]={...j,state:"queued",got:0,total:0};OFF.queue.push(OFF.jobs[j.k])}});offPump();offPaint()}
 function offEnqueue(ed,n,M){if(!OFF.can)return;const k=offK(COURSE.id,ed,n),old=OFF.jobs[k];if(old&&(old.state==="saving"||old.state==="queued"))return;
   const j=old||{k,cid:COURSE.id,ed,n,urls:[...new Set([audCanon(offAbs(AU(R(M.src)))),...(AUDIO_REMOTE_ONLY?[]:[offAbs(R(M.src))])])],alias:offAbs(R(M.src)),text:offAbs(btextUrl(n,ed)),marks:offAbs(R(V2("audio/bookmarks.json"))),src:M.src,min:M.min,got:0,total:0};
   j.state="queued";j.err=null;j.cancel=false;OFF.jobs[k]=j;OFF.queue.push(j);offWant();
@@ -2750,7 +2766,7 @@ function offWire(){if(!OFF.can)return;const ed=store.get("bookEd."+COURSE.id,"st
 /* every book's scripts, not only PMP's shell, so any book opens offline. sw.js fetches what its cache doesn't have yet. */
 if(SW_OK)navigator.serviceWorker.addEventListener("controllerchange",()=>{offWarm.done=false;offWarm();offTell()}); // a new worker took over: its cache starts with the shell only
 function offWarm(){if(!SW_OK||!offNet()||offWarm.done||(navigator.connection&&navigator.connection.saveData))return;offWarm.done=true;const urls=["qa.js","audio-manifest.json"];
-  COURSES.filter(c=>c.status==="live").forEach(c=>{(c.scripts||[]).forEach(x=>urls.push(c.root+x));if(c.id==="pmp"){const F=bookFiles(c);[...F.core,...F.ch,...F.later,...(F.recaps?[F.recaps]:[])].forEach(x=>urls.push(x))}["labs","recaps","intros"].forEach(f=>{if(c[f])urls.push(c.root+c[f])});if(c.final)urls.push(c.root+c.final);(c.mockFiles||[]).forEach(x=>urls.push(c.root+x));if(c.badges)urls.push(c.badges);
+  SHELF().forEach(c=>{(c.scripts||[]).forEach(x=>urls.push(c.root+x));if(c.id==="pmp"){const F=bookFiles(c);[...F.core,...F.ch,...F.later,...(F.recaps?[F.recaps]:[])].forEach(x=>urls.push(x))}["labs","recaps","intros"].forEach(f=>{if(c[f])urls.push(c.root+c[f])});if(c.final)urls.push(c.root+c.final);(c.mockFiles||[]).forEach(x=>urls.push(c.root+x));if(c.badges)urls.push(c.badges);
     const a=c.id==="pmp"?"audio/v2/":c.root+"audio/";urls.push(a+"audiobook.json",a+"bookmarks.json");
     (window.HALCYON_FIGS||[]).forEach(f=>{if(f.startsWith(c.root+"figs/"))urls.push(f)})}); // exam figure pictures (assets.js), so a quiz or mock opens offline with them
   navigator.serviceWorker.ready.then(reg=>{if(reg.active)reg.active.postMessage({type:"warm",urls:urls.map(offAbs)})}).catch(()=>{})}
@@ -3065,7 +3081,7 @@ async function api(path,opts={}){const acctW=/^\/api\/(progress|me)\b/.test(path
   return {ok:r.ok,status:r.status,...j}}
 async function listenPull(){if(SIGNING_OUT||TESTP||!ONLINE||!SYNC||!COURSE||!offNet())return;try{const me=await api("/api/auth?action=me");if(me.user&&TAB_USER!==null&&String(me.user.email)!==TAB_USER){acctLeave();return}if(me.user&&resetNewer(me.progress)){resetElsewhere();return}
   // bookmarks: a newer record from another device replaces this one unless a write from here is still waiting (newest record wins)
-  bdgPull(me.progress||{});bmCourses().forEach(c=>{const k=BMKEY(c),r=me.progress&&me.progress[k];if(r&&Array.isArray(r.list)&&(r.at||0)>(bmGet(c).at||0)&&!SPEND[k]&&!obGet()[k]){store.set("c"+k,r);bmRail();if(TRACK==="notes"&&$("bmbody")&&!$("bmbody").contains(document.activeElement)){$("bmbody").innerHTML=bmListHTML();bmNotesWire()}}});{const g=me.progress&&me.progress[ALOGKEY()];if(g&&g.days){const loc=store.get("c"+ALOGKEY(),null),M=logMerge(loc,g);if(JSON.stringify(M.days)!==JSON.stringify((loc||{}).days)){M.at=Date.now();store.set("c"+ALOGKEY(),M);if(TRACK==="dash"&&$("logbody"))$("logbody").innerHTML=logTableHTML(logRows(COURSE,LOG.range.from,LOG.range.to))}}}const r=me.progress&&me.progress[LKEY()];if(r&&(r.at||0)>(lget().at||0)&&NAR.audio.paused&&!obGet()[LKEY()]){const LM=listenMerge(lget(),r);store.set("c"+LKEY(),LM);obAdopt(LKEY(),LM);if(!recSame(LM,r))SYNC(LKEY(),LM);applyPrefs(r.prefs);if(TRACK==="book")renderBook();else handoffOffer()}else if(r&&r.prefs&&(r.prefs.at||0)>((lget().prefs||{}).at||0)){lput({prefs:r.prefs});applyPrefs(r.prefs)}}catch(e){}}
+  bdgPull(me.progress||{});COURSES.filter(c=>c.status==="live").forEach(c=>{const k=BMKEY(c),r=me.progress&&me.progress[k];if(r&&Array.isArray(r.list)&&(r.at||0)>(bmGet(c).at||0)&&!SPEND[k]&&!obGet()[k]){store.set("c"+k,r);bmRail();if(TRACK==="notes"&&$("bmbody")&&!$("bmbody").contains(document.activeElement)){$("bmbody").innerHTML=bmListHTML();bmNotesWire()}}});{const g=me.progress&&me.progress[ALOGKEY()];if(g&&g.days){const loc=store.get("c"+ALOGKEY(),null),M=logMerge(loc,g);if(JSON.stringify(M.days)!==JSON.stringify((loc||{}).days)){M.at=Date.now();store.set("c"+ALOGKEY(),M);if(TRACK==="dash"&&$("logbody"))$("logbody").innerHTML=logTableHTML(logRows(COURSE,LOG.range.from,LOG.range.to))}}}const r=me.progress&&me.progress[LKEY()];if(r&&(r.at||0)>(lget().at||0)&&NAR.audio.paused&&!obGet()[LKEY()]){const LM=listenMerge(lget(),r);store.set("c"+LKEY(),LM);obAdopt(LKEY(),LM);if(!recSame(LM,r))SYNC(LKEY(),LM);applyPrefs(r.prefs);if(TRACK==="book")renderBook();else handoffOffer()}else if(r&&r.prefs&&(r.prefs.at||0)>((lget().prefs||{}).at||0)){lput({prefs:r.prefs});applyPrefs(r.prefs)}}catch(e){}}
 const DEVICE_KEYS=["halcyon.qa","halcyon.showwho","halcyon.qa.tester","halcyon.testprofile","halcyon.qa.ok","halcyon.devid","halcyon.route","halcyon.rate","halcyon.auto2","halcyon.pdbg","halcyon.handoff.seen","halcyon.spoilers","halcyon.outbox","halcyon.signedin","halcyon.offwant","halcyon.signingin","halcyon.offreport"];
 /* Start over clears every "halcyon." key on this device except these: the sign in mark and the sign in in progress flag, this device's id,
    the QA and test profile flags, display and reading preferences (profile.js SHARED: speed, auto advance, ambience and its volume, spoilers,
@@ -3080,7 +3096,7 @@ function resetLocal(){try{Object.keys(localStorage).filter(k=>k.startsWith("halc
 function resetMark(){try{const v=JSON.parse(localStorage.getItem("halcyon.c"+RESET_KEY)||"null");return +(v&&v.reset)||0}catch(e){return 0}}
 function resetNewer(P){const s=P&&P[RESET_KEY];return !!(s&&+s.reset>resetMark())}
 function resetElsewhere(){if(SIGNING_OUT)return;SIGNING_OUT=true;SYNC=()=>Promise.resolve();try{NAR.listening=false;NAR.audio.pause()}catch(e){}Object.keys(SPEND).forEach(k=>delete SPEND[k]);resetLocal();location.reload()}
-function clearLocal(keep){try{Object.keys(localStorage).filter(k=>k.startsWith("halcyon.")&&!(keep&&(DEVICE_KEYS.includes(k)||k.startsWith("halcyon.readat.")||k.startsWith("halcyon.recap")||k.startsWith("halcyon.bookEd.")||k.startsWith("halcyon.bookdone.")))).forEach(k=>localStorage.removeItem(k))}catch(e){}}
+function clearLocal(keep){try{Object.keys(localStorage).filter(k=>k.startsWith("halcyon.")&&!(keep&&(DEVICE_KEYS.includes(k)||k.startsWith("halcyon.readat.")||k.startsWith("halcyon.kept.")||k.startsWith("halcyon.recap")||k.startsWith("halcyon.bookEd.")||k.startsWith("halcyon.bookdone.")))).forEach(k=>localStorage.removeItem(k))}catch(e){}}
 /* index.html starts <html class="booting">, which keeps the nav, the rail and the footer out of sight until boot knows who's here:
    a signed out visitor sees only the sign in card, never the app's empty frame first (UX cleanup step 1, 2026-11-30) */
 function bootShow(){document.documentElement.classList.remove("booting")}
@@ -3141,13 +3157,13 @@ function upBook(b,cls){const c=courseById(b.course),live=c&&c.status==="live",n=
    ${live&&n&&b.soon?`<div class="bar"><button class="btn" type="button" data-upabout="${c.id}">About this book</button></div>`:""}</div></article>`}
 function renderUpcoming(){setTimeout(ambSync,0);TRACK="upcoming";CH=null;$("railgame").hidden=true;$("mockcard").hidden=true;setTimeout(navSync,0);
   const U=window.HALCYON_UPCOMING;if(!U){$("page").innerHTML=`<h1>Coming next</h1><p class="prog">Nothing to show yet.</p>`;return}
-  const S2=U.series,F=U.finale,fc=courseById(F.course),fn=readyCount(fc);
-  const shelf=U.shelf.ids.map(courseById).filter(c=>c&&c.status==="live").map(c=>{const n=readyCount(c),left=Math.max(0,(c.planned||n)-n);
+  const S2=U.series,F=U.finale,redo=U.rewrite&&!(courseById(U.rewrite.course)||{}).retired?U.rewrite:null,fc=courseById(F.course),fn=readyCount(fc);
+  const shelf=U.shelf.ids.map(courseById).filter(c=>c&&c.status==="live"&&!c.retired).map(c=>{const n=readyCount(c),left=Math.max(0,(c.planned||n)-n);
     return `<div class="upshelf"><span class="prog">${esc(c.exam||"")}</span><b>${esc(c.full_title||c.title)}</b><p>${esc((c.about||[c.story||""])[0])}</p><p class="upstat"><span class="pill">In production</span><span class="prog">${n===1?"Chapter 1 is out":`${n} chapters out`}${left?`, ${left} more coming`:""}</span></p><button class="linkbtn" type="button" data-upabout="${c.id}">About this book</button></div>`}).join("");
   $("page").innerHTML=`<div class="kicker"><button class="linkbtn" type="button" id="uplib">Library</button> › Coming next</div><h1>Coming next</h1><div class="story"><p>${esc(U.intro)}</p></div>
    ${upBook(U.featured,"feat")}
    <section class="upseries"><h2>${esc(S2.title)}</h2><p class="lead">${esc(S2.intro)}</p><ol class="route">${S2.books.map(b=>`<li class="${b.n===1?"now":""}"><span class="rn">${b.n}</span><span class="rt"><span class="rk"><b>${esc(b.place)}</b><span class="tag${b.n===1?" dom":""}">${esc(b.exam)}</span><span class="prog">${esc(b.status)}</span></span><span class="rl">${esc(b.line)}</span></span></li>`).join("")}</ol></section>
-   ${upBook(U.rewrite,"redo")}
+   ${redo?upBook(redo,"redo"):""}
    ${shelf?`<section class="upsec"><h2>${esc(U.shelf.title)}</h2><p class="lead">${esc(U.shelf.intro)}</p><div class="upgrid">${shelf}</div></section>`:""}
    <section class="upsec upfinale">${F.art?`<img src="${esc(F.art)}" alt="" loading="lazy">`:""}<div class="uptxt"><div class="kicker">${esc((fc&&fc.exam)||"")}</div><h2>${esc(F.title)}</h2><p class="upstat"><span class="pill">${esc(F.status)}</span>${fc&&fc.planned?`<span class="prog">${fn} of ${fc.planned} chapters out</span>`:""}</p><div class="story">${F.paras.map(p=>`<p>${esc(p)}</p>`).join("")}</div>${fc&&fc.status==="live"?`<button class="btn ghost" type="button" data-upgo="${fc.id}">Open ${esc(F.title)}</button>`:""}</div></section>
    ${signupBox("upcoming")}`;wireSignup();
@@ -3175,8 +3191,8 @@ function renderLibrary(){setTimeout(ambSync,0);TRACK="library";CH=null;$("railga
   const card=c=>{const live=c.status==="live",w=L.last[c.id],pinned=L.pins.includes(c.id);let pr="";const lq=live?((store.get("c"+(c.base+903),null)||{}).labq||[]).length:0;const bp=live?libProgress(c):null;
     const started=!!w||!!(bp&&(bp.pct>0||bp.done>0))||live&&libStarted(c); // a book with progress but no "last played" record is started, not "Not started"
     if(live)pr=w?`${pinned?"Pinned · ":""}Last played ${day(w.at)} · ${libWhere(w,c.id)}`:started?`${pinned?"Pinned · ":""}In progress`:(pinned?"Pinned · Not started":"Not started");
-    return `<div class="libwrap">${live?`<button class="pin${pinned?" on":""}" type="button" data-pin="${c.id}" aria-pressed="${pinned}" aria-label="${pinned?"Unpin":"Pin"} ${esc(c.full_title||c.title)}" data-tip="${pinned?"Unpin":"Pin to the top of your library"}">${pinned?"★":"☆"}</button>`:""}${live?`<button class="linkbtn libabout" type="button" data-about="${c.id}">About this book</button>`:""}<button class="libcard ${live?"live":"soon"}" type="button" data-course="${c.id}" ${live?"":"disabled"}>${libCover(c)}<span class="libtxt"><span class="prog libexam">${esc(c.exam||"")}</span><b>${esc(c.full_title||c.title)}</b><span class="libstory">${esc(c.story||"")}</span>${siblingOf(c)&&c.shelfNote?`<span class="libnote">${esc(c.shelfNote)}${(n=>c.planned&&n<c.planned?` ${n} of ${c.planned} chapters ${n===1?"is":"are"} out.`:"")(readyCount(c))}</span>`:""}<span class="libstate">${live?esc(pr):"In production"}${lq?`<span class="lw"> · Labs waiting in ${lq} chapter${lq>1?"s":""}</span>`:""}</span>${bp?libBpHTML(bp,c):""}</span></button></div>`};
-  const shown=c=>c.listed!==false; // listed:false (courses.js) keeps a book off the Library; its routes and Coming next card still work
+    return `<div class="libwrap">${live?`<button class="pin${pinned?" on":""}" type="button" data-pin="${c.id}" aria-pressed="${pinned}" aria-label="${pinned?"Unpin":"Pin"} ${esc(c.full_title||c.title)}" data-tip="${pinned?"Unpin":"Pin to the top of your library"}">${pinned?"★":"☆"}</button>`:""}${live?`<button class="linkbtn libabout" type="button" data-about="${c.id}">About this book</button>`:""}<button class="libcard ${live?"live":"soon"}" type="button" data-course="${c.id}" ${live?"":"disabled"}>${libCover(c)}<span class="libtxt"><span class="prog libexam">${esc(c.exam||"")}</span><b>${esc(c.full_title||c.title)}</b><span class="libstory">${esc(c.story||"")}</span>${c.shelfNote?`<span class="libnote">${esc(c.shelfNote)}${(n=>c.planned&&n<c.planned?` ${n} of ${c.planned} chapters ${n===1?"is":"are"} out.`:"")(readyCount(c))}</span>`:""}<span class="libstate">${live?esc(pr):"In production"}${lq?`<span class="lw"> · Labs waiting in ${lq} chapter${lq>1?"s":""}</span>`:""}</span>${bp?libBpHTML(bp,c):""}</span></button></div>`};
+  const shown=c=>c.listed!==false&&!c.retired; // retired: off every list. listed:false (courses.js) keeps a book off the Library; its routes and Coming next card still work
   const order=COURSES.filter(shown).sort((a,b)=>{const pa=L.pins.indexOf(a.id),pb=L.pins.indexOf(b.id);if(pa>=0||pb>=0)return (pa<0?1e9:pa)-(pb<0?1e9:pb);return ((L.last[b.id]||{}).at||0)-((L.last[a.id]||{}).at||0)});
   const recents=Object.entries(L.last).filter(([id])=>{const c=courseById(id);return c&&c.status==="live"&&shown(c)}).sort((a,b)=>b[1].at-a[1].at),recent=recents[0];
   COURSES.filter(c=>c.status==="live"&&shown(c)&&!L.last[c.id]&&libStarted(c)).forEach(c=>{const lp=store.get("lastplace."+c.id,null);if(lp&&lp.t==="full")recents.push([c.id,{t:"full",n:lp.n,at:0}])}); // progress with no "last played" record still belongs in Continue
@@ -3206,9 +3222,9 @@ async function boot(){
   /* a device that has never signed in here (no halcyon.signedin mark) asks the server first: when it says signed out, the sign in card shows
      straight away instead of after the course scripts load. A certificate link (#verify) needs the course data, so it takes the long way. */
   let pre=null;if(ONLINE&&!meMark()&&!/^#verify\b/.test(location.hash)){let me,noNet=false;try{me=await api("/api/auth?action=me")}catch(e){noNet=true;me={user:null}}pre={me,noNet};if(!me.user&&!(noNet&&!offNet()))return signedOutView()}
-  /* PMP's cast and labs start now, beside the sign in check and the audio manifest. The manifest isn't waited for here: the Library plays
+  /* the first book's cast and labs (HOMEBOOK) start now, beside the sign in check and the audio manifest. The manifest isn't waited for here: the Library plays
      nothing, and every page that can (a chapter, the Audiobook, a book's home) opens through bookCore, which waits for it */
-  const PMPC=courseById("pmp");if(PMPC){bookCore(PMPC);await bookPre(PMPC)}
+  bookCore(HOMEBOOK);await bookPre(HOMEBOOK);
   if($("ambtoggle")){ambUI();$("ambtoggle").onchange=e=>{AMB.on=e.target.checked;store.set("amb",AMB.on);AMB.cur=null;AMB.lastSting="";ambSync();savePrefs()};$("ambvol").oninput=e=>{AMB.vol=+e.target.value;store.set("ambvol",AMB.vol);AMB.els[AMB.i].volume=AMB.vol;savePrefs()}}
   if($("storytoggle")){$("storytoggle").checked=STORY();$("storytoggle").onchange=e=>setStoryMode(e.target.checked)}
   document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-sec]");if(b&&!b.disabled&&TRACK==="full"&&CH){const p=+b.dataset.sec;if(p!==S.pos)fullGo(p)}});
@@ -3228,7 +3244,7 @@ async function boot(){
   $("homelink").onclick=()=>{if(TRACK==="full"||TRACK==="ref")save();clearInterval(mockTimer);renderHome();renderRail()};
   if($("username"))$("username").onclick=()=>{if(TRACK==="full"||TRACK==="ref")save();clearInterval(mockTimer);ME.edit=false;ME.pick=false;ME.reset=false;renderMe();top()}; // the player's own name opens their private profile (#me)
   await offInit();netWatch();
-  if(!ONLINE){$("usercard").hidden=false;$("signout").hidden=true;bootShow();meNav();recapSnap();bdgBoot();if(!(await routeTo(location.hash||store.get("route",""))))await resumeFrom(store.get("cur",0));afterFirst();resetSayOnce();return}
+  if(!ONLINE){$("usercard").hidden=false;$("signout").hidden=true;bootShow();meNav();recapSnap();bdgBoot();await openPlace(store.get("cur",0));afterFirst();resetSayOnce();return}
   /* signed out only when the server says so ({user:null} or a 401). No answer, a server error, or a captive portal's web page means offline: a device that has signed in before opens on what it has */
   const mark=meMark();let me,noNet=false;if(pre&&!mark)({me,noNet}=pre);else try{me=await(mark?Promise.race([authEarly||api("/api/auth?action=me"),new Promise((_,no)=>setTimeout(()=>no(new Error("slow")),authEarly?Math.max(0,4000-(Date.now()-authAt)):4000))]):api("/api/auth?action=me"))}catch(e){noNet=true;me={user:null}}
   if(!noNet&&mark&&!me.user&&me.user!==null&&me.status!==401)noNet=true;
@@ -3240,7 +3256,7 @@ async function boot(){
   if(PROF.authorize&&PROF.authorize(!!(me.user.admin||me.user.tester)))return;
   /* test profile (QA): signed in so Flag still works, but the server's progress never lands in local storage and SYNC stays off, so
      nothing reaches /api/progress; the real namespace is left exactly as it was. */
-  if(!TESTP&&me.offline){TAB_USER=String(mark.email);TAB_ACCT=mark.acct?String(mark.acct):null;SYNC=obSync;obSeed();applyPrefs(lget().prefs)} // offline: this device's copy stands, nothing is cleared, and writes wait in the outbox
+  if(!TESTP&&me.offline){TAB_USER=String(mark.email);TAB_ACCT=mark.acct?String(mark.acct):null;SYNC=obSync;obSeed();applyPrefs(bootPrefs())} // offline: this device's copy stands, nothing is cleared, and writes wait in the outbox
   else if(!TESTP){if(mark&&mark.email===me.user.email&&resetNewer(me.progress))resetLocal(); // Start over ran on another device since this one last synced: drop what this one holds (and its outbox) before any of it is sent
     const sameUser=!!mark&&mark.email===me.user.email,keepL=sameUser?listenLocal():{},q=sameUser?Object.fromEntries(Object.entries(obGet()).filter(([,e])=>!(e&&e.a)||e.a===me.user.acct)):{},localCur=store.get("cur",0);if(!sameUser){obSet({});if(mark)try{Object.keys(localStorage).filter(k=>k.startsWith("halcyon.bookdone.")||k==="halcyon.offwant").forEach(k=>localStorage.removeItem(k))}catch(e){}}/* no mark, or another account's: nothing on this device is known to be this user's, so nothing of it is sent (a first open after the update keeps its chapter checks) */meMarkSet(me.user);TAB_USER=String(me.user.email);TAB_ACCT=me.user.acct?String(me.user.acct):null;try{localStorage.removeItem("halcyon.signingin")}catch(e){}clearLocal(true);Object.entries(me.progress||{}).forEach(([n,st])=>store.set("c"+n,recEmpty(st)?null:st));
     SYNC=obSync;obSeed();
@@ -3248,14 +3264,14 @@ async function boot(){
     obSet(q);
     let held=false;Object.entries(q).forEach(([n,e])=>{const srv=(me.progress||{})[n],M=obMerge(n,e.st,srv,e.base);store.set("c"+n,recEmpty(M)?null:M);obAdopt(n,M);if(srv&&recSame(M,srv)){obDone(n);return}if(+n%10000<901&&M===e.st)held=true;SYNC(+n,M)}); // what this device did while out of touch goes up; an older copy doesn't
     if(held&&localCur){me.user.cur=localCur}
-    applyPrefs(lget().prefs);settingsPull()}
+    applyPrefs(bootPrefs());settingsPull()}
   USERNAME=me.user.name||"";
   document.querySelector(".rail").hidden=false;$("usercard").hidden=false;bootShow();meNav();$("adminlink").hidden=!me.user.admin;
   $("signout").onclick=async()=>{if(!offNet()||OFFMODE){alert("No signal right now. Sign out once you're back, or you could lose what's waiting to sync.");return}NAR.listening=false;softEnd("signout");NAR.audio.pause();narSavePos(true);if(TRACK==="full"||TRACK==="ref")save();syncPending();logFlush();for(let i=0;i<25&&OB.busy;i++)await new Promise(ok=>setTimeout(ok,200));await netBack();syncPending(); // the last spot and everything waiting go up while still signed in
     if(Object.keys(obGet()).length&&!confirm("Some progress hasn't reached your account yet. Sign out anyway and lose it?"))return;
     const keepSync=SYNC;SIGNING_OUT=true;SYNC=()=>Promise.resolve();clearTimeout(lsyncT);clearTimeout(syncTimer);clearInterval(mockTimer);Object.keys(SPEND).forEach(k=>delete SPEND[k]);Object.keys(OFF.jobs).forEach(offStop);
     try{await api("/api/auth?action=logout",{method:"POST"})}catch(e){SIGNING_OUT=false;SYNC=keepSync;alert("That didn't go through. Try again once you've got a signal.");return}clearLocal();if(PROF.testKeys)PROF.testKeys().forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});location.href="/"}; // test profile data goes with the account that made it
-  recapSnap();bdgBoot();if(!(await routeTo(location.hash||store.get("route",""))))await resumeFrom(TESTP||me.offline?store.get("cur",me.user.cur||0):(me.user.cur||0));afterFirst();resetSayOnce();
+  recapSnap();bdgBoot();await openPlace(TESTP||me.offline?store.get("cur",me.user.cur||0):(me.user.cur||0));afterFirst();resetSayOnce();
   offWarm();if(!me.offline)offResume();if(OFFMODE&&offNet())setTimeout(netBack,1500);
 }
 /* ===== QA mode hook: qa.js (speaker chips, the QA bar, Flag a problem) reads where the reader and the player are. Read only. ===== */
@@ -3323,6 +3339,6 @@ renderReview=gate(renderReview);renderWriting=gate(renderWriting);renderDash=gat
 renderLogPrint=gate(renderLogPrint);openMock=gate(openMock);openFinal=gate(openFinal);openCert=gate(openCert);
 renderLibrary=navOnly(renderLibrary);renderUpcoming=navOnly(renderUpcoming);renderGuide=navOnly(renderGuide);renderMe=navOnly(renderMe);renderVerify=navOnly(renderVerify);
 const bookHome=async id=>{const c=courseById(id),t=navNext();if(c&&c!==COURSE){bookWait(c);if(!(await useCourse(id,t))){if(t===NAV)bookFail(c,()=>bookHome(id));return}}if(t!==NAV)return;renderHome();renderRail();top()}; // a Library card
-if(courseById("pmp"))bookPre(courseById("pmp")); // PMP's chapter list (2 KB) comes beside the sign in check: the Library counts from it
+if(SHELF().some(c=>c.id==="pmp"))bookPre(courseById("pmp")); // PMP's chapter list (2 KB) comes beside the sign in check: the Library counts from it
 boot().finally(()=>{bootShow();if(!FIRST)swRegister();else setTimeout(swRegister,20000)}); // signed out or no signal: nothing is loading, so the worker registers now
 })();

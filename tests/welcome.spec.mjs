@@ -2,22 +2,28 @@
 // and the invite request posting to the existing /api/subscribe with source welcome:<book>. Tests never reach production:
 // the audio host and the endpoint are stubbed.
 import { test, expect } from "@playwright/test";
+import { relist } from "./fixtures/relist.mjs";
 
 const W = {}; new Function("window", (await import("node:fs")).readFileSync(new URL("../courses.js", import.meta.url), "utf8"))(W); const COURSES = W.HALCYON_COURSES;
-const BOOKS = ["pmp"]; // the books with a clip. CISA and pilot (2026-12-20) and CPHIMS as No Match (2026-12-21) were rebuilt: text first, no audio yet (checked below)
+// No book has a clip since 2026-12-22: the first PMP book, which had the only one, was retired. CISA and pilot (2026-12-20) and CPHIMS as No Match (2026-12-21) were rebuilt: text first, no audio yet (checked below)
 
 async function stubAudio(page) {
   await page.route("https://audio.strakesystems.com/**", r => r.fulfill({ status: 204, body: "" }));
 }
 
-test("renders the headline, the six books (one with a clip; The Appeal, Hearth, and the rebuilt CISA, pilot and CPHIMS books text first), the not affiliated line, and no endorsement words", async ({ page }) => {
+test("renders the headline, the six books (text first, no clips), no retired book, the not affiliated line, and no endorsement words", async ({ page }) => {
   const errs = []; page.on("pageerror", e => errs.push(String(e)));
   await stubAudio(page);
   await page.goto("/welcome");
   await expect(page.locator("h1")).toContainText("listening to a story");
-  const salvage = COURSES.find(c => c.id === "salvage").status === "live"; // the second PMP book joins the page with its first chapter
-  await expect(page.locator(".book")).toHaveCount(salvage ? 7 : 6);
-  await expect(page.locator('#book option[value="salvage"]')).toHaveCount(salvage ? 1 : 0);
+  await expect(page.locator(".book")).toHaveCount(6);
+  await expect(page.locator(".book .play")).toHaveCount(0);
+  const salvage = COURSES.find(c => c.id === "salvage");
+  await expect(page.locator(".book[data-book=salvage] h3")).toHaveText("No Cure, No Pay");
+  await expect(page.locator(".book[data-book=salvage] .meta")).toHaveText("All 12 chapters out");
+  if (salvage.shelfNote) await expect(page.locator(".book[data-book=salvage]")).toContainText(salvage.shelfNote);
+  await expect(page.locator("#book option[value=salvage]")).toHaveText("No Cure, No Pay (PMP)");
+  for (const c of COURSES.filter(c => c.retired)) await expect(page.locator(`.book[data-book=${c.id}], #book option[value=${c.id}]`)).toHaveCount(0);
   await expect(page.locator(".book[data-book=lsat] .play")).toHaveCount(0); // new book: text first, audiobook next
   await expect(page.locator(".book[data-book=lsat] .meta")).toContainText("All 12 chapters out");
   await expect(page.locator(".book[data-book=asep] h3")).toHaveText("Hearth");
@@ -40,14 +46,6 @@ test("renders the headline, the six books (one with a clip; The Appeal, Hearth, 
   }
   await expect(page.locator("#book option[value=pilot]")).toHaveText("Payload (private pilot)");
   await expect(page.locator("#book option[value=cphims]")).toHaveText("No Match (CPHIMS)");
-  for (const id of BOOKS) {
-    const card = page.locator(`.book[data-book="${id}"]`);
-    await expect(card.locator("h3")).not.toHaveText("");
-    await expect(card.locator(".play")).toBeVisible();
-    await expect(card.locator(".meta")).toContainText("chapters out");
-  }
-  await expect(page.locator(".book[data-book=pmp] h3")).toHaveText("The Halcyon Launch");
-  await expect(page.locator(".book[data-book=pmp] .meta")).toHaveText("All 15 chapters out");
   await expect(page.locator("footer")).toContainText("aren't affiliated with or endorsed by PMI, HIMSS, ISACA, INCOSE, GitHub, Microsoft, LSAC, or the FAA");
   await expect(page.locator("footer")).toContainText("ASEP is an INCOSE certification.");
   const text = await page.locator("body").innerText();
@@ -57,8 +55,8 @@ test("renders the headline, the six books (one with a clip; The Appeal, Hearth, 
 });
 
 test("a clip plays from the book's first page and only one plays at a time", async ({ page }) => {
-  await stubAudio(page);
-  // only PMP has a clip since the rebuilds, so the page is served with a test clip on the CPHIMS card to check that one stops the other
+  await stubAudio(page); await relist(page);
+  // only the first PMP book has a clip, so it's listed here (tests/fixtures/relist.mjs) and the page is served with a test clip on the CPHIMS card to check that one stops the other
   await page.route(/\/welcome(\.html)?$/, async r => { const res = await r.fetch(); const b = (await res.text()).replace('{id:"cphims", hero:"Declan Briggs", cert:"CPHIMS", clip:null}', '{id:"cphims", hero:"Declan Briggs", cert:"CPHIMS", clip:{url:A+"courses/cphims/test-clip.mp3", from:0, to:null, src:"Test clip"}}'); await r.fulfill({ response: res, body: b }); });
   await page.goto("/welcome");
   await page.evaluate(() => { HTMLMediaElement.prototype.play = function () { this.dispatchEvent(new Event("play")); return Promise.resolve(); }; });

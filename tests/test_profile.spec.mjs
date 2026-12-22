@@ -7,7 +7,7 @@ import { test, expect } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-
+import { relist } from "./fixtures/relist.mjs"; // the first PMP book, listed (it was retired 2026-12-22)
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const TP = "halcyon-qa-test:";
 // display and device preferences that both profiles share (profile.js SHARED); every other "halcyon." key is real progress
@@ -47,6 +47,7 @@ async function noSideScroll(page, where) {
 const booted = (page, on) => page.waitForFunction(t => window.HalcyonProfile && window.HalcyonProfile.test === t && location.hash.length > 1, on);
 
 test("test profile: real progress, mocks, study log, place and Continue stay untouched, and come back when it's off", async ({ page }) => {
+  await relist(page);
   noDialogs(page);
   // CPHIMS form 2 is the real courses/cphims/mock/mock2.js (2026-10-14)
   await page.clock.install({ time: new Date("2026-10-12T09:00:00") });

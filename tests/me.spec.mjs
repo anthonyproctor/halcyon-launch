@@ -5,7 +5,7 @@
 // the test profile never writes to /api/me or /api/progress; signed out, #me shows the sign in page. Made-up players only.
 import { test, expect } from "@playwright/test";
 import { seedMe } from "./fixtures/me_seed.mjs";
-
+import { relist } from "./fixtures/relist.mjs"; // the first PMP book, listed (it was retired 2026-12-22)
 const HOST = "http://halcyon.test", LOCAL = "http://localhost:4321", TP = "halcyon-qa-test:";
 const noDialogs = page => page.on("dialog", d => { throw new Error("a browser dialog opened: " + d.message()) });
 const noSideScroll = async (page, where) => expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `side scroll on ${where}`).toBeLessThanOrEqual(0);
@@ -29,6 +29,7 @@ async function online(page, user, me, progress = {}) {
 }
 
 test("localhost: #me renders the ID card, streak, hours and a card per started book from the badges records and study logs", async ({ page }) => {
+  await relist(page);
   noDialogs(page);
   await page.goto("/#guide");
   await expect(page.locator("#page h1")).toBeVisible();
@@ -77,6 +78,7 @@ test("localhost: #me renders the ID card, streak, hours and a card per started b
 });
 
 test("localhost: the name form edits inline and updates the nav; the picture picker swaps the card or the portrait; the test profile keeps its own", async ({ page }) => {
+  await relist(page);
   noDialogs(page);
   await page.goto("/#guide");
   await expect(page.locator("#page h1")).toBeVisible();
@@ -148,6 +150,7 @@ test("online: name and picture round trip through /api/me, and the nav updates",
   await page.evaluate(seedMe, { lead: "pmp" });
   const progress = await page.evaluate(() => Object.fromEntries(Object.keys(localStorage).filter(k => /^halcyon\.c\d+$/.test(k)).map(k => [k.slice(9), JSON.parse(localStorage.getItem(k))])));
   const calls = await online(page, { name: "Robin Vale", admin: false, tester: false, cur: 0 }, me, progress);
+  await relist(page);
   await page.goto(HOST + "/#me");
   await expect(page.locator("#username")).toHaveText("Robin Vale");
   await expect(page.locator("#mepage .mecard .idcard")).toHaveClass(/id-cisa/); // the server's picture: the CISA card

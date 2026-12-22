@@ -1,7 +1,7 @@
 // UX step 3 (2026-11-30): the new frame. A bottom tab dock on a phone, one chapter sheet, a mini player that waits for Listen,
 // three zones on a wide screen, and the Library as a cover grid.
 import { test, expect } from "@playwright/test";
-
+import { relist } from "./fixtures/relist.mjs"; // the first PMP book, listed (it was retired 2026-12-22)
 const fresh = extra => ({ pos: 0, max: 0, picks: {}, m: { trust: 50, conf: 50, health: 50 }, score: 0, flags: {}, dom: { "People": [0, 0], "Process": [0, 0], "Business Environment": [0, 0] }, drills: {}, ex: null, quiz: null, ...extra });
 const ch1Done = () => fresh({ pos: 99, max: 99, picks: { 0: 1, 1: 2, 2: 0, 3: 0, 4: 1, 5: 3, 6: 3, 7: 2, 8: 2, 9: 0, 10: 1, 11: 3 }, score: 24, doneAt: "2026-11-25T10:00:00.000Z" });
 async function seed(page) { await page.goto("/#library"); await page.evaluate(kv => { for (const [k, v] of Object.entries(kv)) localStorage.setItem("halcyon." + k, JSON.stringify(v)) }, { c201: ch1Done(), "lastplace.pmp": { t: "full", n: 2 }, course: "pmp" }) }
@@ -188,6 +188,7 @@ test.describe("wide screens", () => {
   });
 
   for (const [w, cols] of [[1440, 3], [1920, 4]]) test(`Library at ${w}: a Continue row, then ${cols} covers across`, async ({ page }) => {
+    await relist(page);
     await page.setViewportSize({ width: w, height: 1000 });
     await seed(page);
     await open(page, "/#library");

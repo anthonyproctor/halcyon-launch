@@ -6,10 +6,13 @@
 // domain (DOMS names) in readiness coverage and accuracy, from the exam owner's published outline; a course without them weighs domains equally.
 // mockForms (every book with a practice exam, UX step 5c 2026-12-01): its forms' numbers and names, the same as the bank says (tests/mock_forms_list.test.mjs
 // checks), so a page drawn before the bank is in (the course home's Continue) names the right one. PMP's also stands in for its bank until it loads.
+// retired:true with replacedBy:"<id>" (2026-12-22) takes a book off every list: the Library, Coming next, Profile, My notes, offline saves and the
+// welcome page. Nothing is deleted: its files, audio, saved progress and direct links stay, and study hours still count its days. A device or account
+// whose place is in it opens on the replacement's home (engine.js retiredTo). Take retired off and the book is back.
 // intros (2026-12-03): the course's spoken chapter intros (intros.js sets window.HALCYON_INTROS[id], the Audiobook's "Before you start" and
 // "Previously" with who's who). A chapter's opening page shows them as its card when the course has no recaps (engine.js introCh).
 window.HALCYON_COURSES=[
-  {id:"pmp",sibling:"salvage",testCenterOnly:["match","point","pull"],badges:"badges/pmp.js",target:75,examWeights:{"People":33,"Process":41,"Business Environment":26},certBody:"PMI",marks:"PMP and PMBOK are registered marks of the Project Management Institute, Inc.",
+  {id:"pmp",retired:true,replacedBy:"salvage",sibling:"salvage",testCenterOnly:["match","point","pull"],badges:"badges/pmp.js",target:75,examWeights:{"People":33,"Process":41,"Business Environment":26},certBody:"PMI",marks:"PMP and PMBOK are registered marks of the Project Management Institute, Inc.",
    // independence replaces the plain "not affiliated" line on this About page (Anthony approved 2026-10-11, from halcyon-private/PDU_CPE_findings.md).
    // "study log" links to the Progress page's log. Never "PDU approved", "pre-approved", PMI logos or the ATP seal: Halcyon isn't a PMI ATP.
    independence:"Halcyon is an independent study course. It isn't affiliated with or endorsed by Project Management Institute (PMI), and Halcyon isn't a PMI Authorized Training Partner. If you hold a PMI certification, time you spend in this course may be self-reported as Education PDUs in PMI's Online or Digital Media category, at 1 PDU per hour. PMI decides what qualifies. Keep the study log Halcyon gives you, with dates and time spent, in case you're audited.",
@@ -58,18 +61,18 @@ window.HALCYON_COURSES=[
    certStatement:"This certificate documents completion of a self-paced course of project management education, with hours as recorded in the course's study log.",
    certIndependence:"Halcyon is an independent course. It isn't affiliated with or endorsed by Project Management Institute (PMI), and it isn't a PMI Authorized Training Partner. PMI decides whether any training counts toward its requirements.",
    certMarks:"PMI and PMP are marks of Project Management Institute, Inc."},
-  // The second PMP book (2026-12-21). It sits beside the pmp entry and shares nothing with it but the exam: its own key block, badges, cast and
-  // scores. sibling names the other PMP book; shelfNote (Library card) and siblingNote (About page) say which is which, and show only while both
-  // are live. textOnly: nothing is recorded yet, so the pages say so and don't offer audio (take it off with the first recording).
+  // The PMP book (2026-12-21; the only one listed since 2026-12-22, when the pmp entry above was retired). It shares nothing with that one but the
+  // exam: its own key block, badges, cast and scores. shelfNote (Library card and welcome page) is worded to stay true while chapters are being
+  // recorded; take it off when the last one is. textOnly: nothing is recorded yet, so the pages say so and don't offer audio.
+  // If the first book ever comes back, sibling on both entries (each naming the other) and a siblingNote here say which is which on the About pages.
   // status "soon" and listed:false until its first chapter ships.
-  {id:"salvage",sibling:"pmp",newer:true,testCenterOnly:["match","point","pull"],intros:"intros.js",badges:"badges/salvage.js",target:75,examWeights:{"People":33,"Process":41,"Business Environment":26},certBody:"PMI",marks:"PMP and PMBOK are registered marks of the Project Management Institute, Inc.",
+  {id:"salvage",testCenterOnly:["match","point","pull"],intros:"intros.js",badges:"badges/salvage.js",target:75,examWeights:{"People":33,"Process":41,"Business Environment":26},certBody:"PMI",marks:"PMP and PMBOK are registered marks of the Project Management Institute, Inc.",
    independence:"Halcyon is an independent study course. It isn't affiliated with or endorsed by Project Management Institute (PMI), and Halcyon isn't a PMI Authorized Training Partner. If you hold a PMI certification, time you spend in this course may be self-reported as Education PDUs in PMI's Online or Digital Media category, at 1 PDU per hour. PMI decides what qualifies. Keep the study log Halcyon gives you, with dates and time spent, in case you're audited.",
    logFoot:"Self-reported study record generated by Halcyon. Halcyon is not a PMI Authorized Training Partner.",
    about:["Tamsin Pascoe is thirty, and she used to be the one they called when a ship was dying. Then she lost a tug, with her dad aboard, and nobody called.",
     "Now a cargo ship called the Halcyon is lying on her side on a rock off the west of Scotland. The terms are no cure, no pay. Tamsin has fifty four tides to stand her up and float her off, before a rocket range shuts the sea. If she doesn't, she gets nothing.",
     "She lands on the hull and her twin brother's already there, holding the rope. He works for the insurer, and they haven't spoken in two years. Everybody's been told there's nobody aboard."],
-   shelfNote:"This is the new PMP book, and all 12 chapters are out. Chapter 1 is recorded, and the rest are text for now.",
-   siblingNote:"There are two PMP books here, and this is the new one. All 12 chapters are out. Chapter 1 is recorded, and the rest are text for now. The practice exams are ready. Practice exam 1 shares about two in three questions with The Halcyon Launch's exams. Practice exam 2 is all new, so save it for when you want a true score. If you want a book that's recorded all the way through, that's The Halcyon Launch. Each book keeps its own progress, badges and scores.",
+   shelfNote:"All 12 chapters are out to read. The audio is going in a chapter at a time, so some of them are text for now.",
    planned:12,mentorRole:"Tamsin Pascoe, writing in her tide book",hero:"Tamsin",title:"PMP",full_title:"No Cure, No Pay",exam:"Project Management Professional (PMI)",
    story:"Tamsin Pascoe has fifty four tides to stand up a wrecked ship, with the twin brother she doesn't speak to holding the rope.",
    scripts:["meta.js","cast.js","full/ch01.js","full/ch02.js","full/ch03.js","full/ch04.js","full/ch05.js","full/ch06.js","full/ch07.js","full/ch08.js","full/ch09.js","full/ch10.js","full/ch11.js","full/ch12.js"],taskDomain:{P:"People",R:"Process",B:"Business Environment"},
@@ -171,5 +174,5 @@ window.HALCYON_COURSES=[
    speakers:["Kit","Graham","Vern","Boyd","Merritt","Corbin","Fisk","Rhonda","Patrice","Administrator","Kemp"],
    status:"live"}
 ];
-// both PMP books sit the same exam, so the practice exam's intro is written once, from the questions in it
+// both PMP entries sit the same exam, so the practice exam's intro is written once, from the questions in it
 {const by=id=>window.HALCYON_COURSES.find(c=>c.id===id);by("salvage").mockBlurb=by("pmp").mockBlurb}

@@ -4,7 +4,7 @@
 // next sign in check instead of sending it back up. No browser dialogs anywhere. Made-up players only.
 import { test, expect } from "@playwright/test";
 import { seedMe } from "./fixtures/me_seed.mjs";
-
+import { relist } from "./fixtures/relist.mjs"; // the first PMP book, listed (it was retired 2026-12-22)
 const HOST = "http://halcyon.test", LOCAL = "http://localhost:4321";
 const noDialogs = page => page.on("dialog", d => { throw new Error("a browser dialog opened: " + d.message()) });
 const lsAll = page => page.evaluate(() => Object.fromEntries(Object.keys(localStorage).map(k => [k, localStorage.getItem(k)])));
@@ -20,6 +20,7 @@ async function startOver(page, word = "START") {
 }
 
 test("localhost: the button needs START typed, Cancel keeps everything, and Start over clears this device's progress but keeps preferences", async ({ page }) => {
+  await relist(page);
   noDialogs(page);
   await page.goto("/#guide");
   await expect(page.locator("#page h1")).toBeVisible();
@@ -94,6 +95,7 @@ test("online: the server erases only this account's rows, this device drops its 
     if (u.pathname.startsWith("/api/") || u.pathname.startsWith("/_vercel/")) return r.fulfill({ status: 404, body: "" });
     try { await r.fulfill({ response: await r.fetch({ url: LOCAL + u.pathname + u.search }) }); } catch (e) {}
   });
+  await relist(page);
   await page.goto(HOST + "/#me");
   await expect(page.locator("#username")).toHaveText("Robin Vale");
   // this device also holds things not sent yet (an outbox entry), local only keys, and display preferences

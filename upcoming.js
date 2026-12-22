@@ -30,7 +30,7 @@ window.HALCYON_UPCOMING={
     ]
   },
 
-  rewrite:{
+  rewrite:{ // off the page while its book is retired (courses.js)
     course:"pmp", title:"The Halcyon Launch", kicker:"The new edition, from the ground up", status:"New edition live", soon:"New chapters on the way", ofPlanned:true,
     cover:{line:"2061", place:"Ares Station, Mars", exam:"PMP"},
     paras:[
@@ -56,7 +56,7 @@ window.HALCYON_UPCOMING={
     course:"pilot", title:"Payload", status:"In production", art:"/courses/pilot/art/full-ch01.svg",
     paras:[
       "Callum Brody is a big mountain skier still paying for the fall in Alaska that nearly ended his career. He takes his first flying lesson at Eagle, and that night, asleep in his truck by the airport fence, he watches a stranger read his name off the door.",
-      "Chapter 1 is out to read now. The audiobook and the rest of the book are on the way."
+      "All 12 chapters are out to read now. The audiobook is on the way."
     ]
   }
 };

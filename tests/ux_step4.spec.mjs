@@ -4,7 +4,7 @@
 import { test, expect } from "@playwright/test";
 import { openContents } from "./fixtures/frame.mjs";
 import { seedMe } from "./fixtures/me_seed.mjs";
-
+import { relist } from "./fixtures/relist.mjs"; // the first PMP book, listed (it was retired 2026-12-22)
 const SHOTS = process.env.STEP4_SHOTS || "";
 const fresh = extra => ({ pos: 0, max: 0, picks: {}, m: { trust: 50, conf: 50, health: 50 }, score: 0, flags: {}, dom: { "People": [0, 0], "Process": [0, 0], "Business Environment": [0, 0] }, drills: {}, ex: null, quiz: null, ...extra });
 const ch1Done = () => fresh({ pos: 99, max: 99, picks: { 0: 1, 1: 2, 2: 0, 3: 0, 4: 1, 5: 3, 6: 3, 7: 2, 8: 2, 9: 0, 10: 1, 11: 3 }, doneAt: "2026-11-25T10:00:00.000Z" });
@@ -78,6 +78,7 @@ test("an exam in progress reopens where it was after a reload, through the loade
 });
 
 test("badges, readiness and the Library read the same before and after the bank loads", async ({ page }) => {
+  await relist(page);
   await page.goto("/#library");
   // a finished chapter and a passing timed exam on form 2 (its history only shows if form 2 is known, which needs the bank or the list)
   await seed(page, { c201: ch1Done(), c911: { list: [{ at: "2026-11-20T10:00:00.000Z", mode: "exam", f: 2, right: 150, answered: 180, total: 180, pre: 0, byTask: { P1: [5, 6], R1: [6, 8], B1: [4, 5] }, secs: 9000 }] }, "lastplace.pmp": { t: "mock", f: 2 } });
@@ -180,6 +181,7 @@ test("wide screens keep the answered grid and show no quiz bar", async ({ page }
 });
 
 test("the profile's ID card number is the same on every load, before and after the badges record exists", async ({ page }) => {
+  await relist(page);
   await page.goto("/#guide");
   await expect(page.locator("#page h1")).toBeVisible();
   await page.evaluate(seedMe, { lead: "pmp" });

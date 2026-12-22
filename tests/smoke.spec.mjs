@@ -125,13 +125,15 @@ for (const c of COURSES) {
   });
 }
 
-test("library hides listed:false books; Coming next and direct links keep them", async ({ page }) => {
+test("library hides retired and listed:false books; Coming next and direct links keep them", async ({ page }) => {
   const errs = watchErrors(page);
   await page.goto("/#library");
   await expect(page.locator("#page h1")).toHaveText("Your courses");
   const onShelf = await page.locator("#page .libgrid [data-course]").evaluateAll(els => els.map(e => e.dataset.course));
-  const listed = COURSES.filter(c => c.listed !== false).map(c => c.id), hidden = COURSES.filter(c => c.listed === false).map(c => c.id);
+  const listed = COURSES.filter(c => c.listed !== false && !c.retired).map(c => c.id), hidden = COURSES.filter(c => c.listed === false).map(c => c.id);
   expect(hidden.sort()).toEqual([]); // gh300 listed 2026-10-23, all seven chapters live
+  expect(COURSES.filter(c => c.retired).map(c => c.id)).toEqual(["pmp"]); // the first PMP book, retired 2026-12-22: off the shelf and off Coming next, links still open it
+  expect(onShelf).not.toContain("pmp");
   expect(onShelf).toContain("gh300");
   expect(onShelf).toContain("cphims"); // listed 2026-10-14, six chapters live
   expect(onShelf.sort()).toEqual(listed.sort());

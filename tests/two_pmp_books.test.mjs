@@ -14,10 +14,12 @@ test("badge ids don't overlap", () => {
   const a = new Set(ids("pmp")); ids("salvage").forEach(x => { assert.ok(x.startsWith("salvage-"), x); assert.ok(!a.has(x), x) });
 });
 test("the independence wording is the same as the first book's", () => ["independence", "logFoot", "marks", "certBody"].forEach(k => assert.equal(sal[k], pmp[k], k)));
-test("each entry says which book it is, in plain copy", () => {
-  assert.equal(pmp.sibling, "salvage"); assert.equal(sal.sibling, "pmp");
-  assert.match(pmp.shelfNote, /finished/); assert.match(sal.shelfNote, /Chapter 1 is recorded, and the rest are text for now/);
-  for (const c of [pmp, sal]) for (const k of ["shelfNote", "siblingNote"]) assert.doesNotMatch(c[k], /[–—]|\s-\s/, k);
+test("the first book is retired and names its replacement, and the listed one reads as the only PMP book", () => {
+  assert.equal(pmp.retired, true); assert.equal(pmp.replacedBy, "salvage"); assert.equal(pmp.status, "live"); // its links and saved progress still work
+  assert.ok(!sal.retired); assert.equal(sal.sibling, undefined); assert.equal(sal.siblingNote, undefined);
+  for (const [k, v] of Object.entries(sal)) assert.doesNotMatch(JSON.stringify(v) || "", /two PMP|The Halcyon Launch|first (PMP )?book|new PMP book/i, k);
+  if (sal.shelfNote) assert.doesNotMatch(sal.shelfNote, /[–—]|\s-\s/);
+  for (const c of C.filter(c => c.retired)) assert.ok(C.some(r => r.id === c.replacedBy && r.status === "live" && !r.retired), c.id);
 });
 test("both books use the same exam tasks", () => {
   const eng = fs.readFileSync(at("engine.js"), "utf8").match(/let TASKNAMES=(\{[^;]*\});/), T = new Function("return " + eng[1])();

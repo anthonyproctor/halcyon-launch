@@ -6,7 +6,7 @@ import { goSec, secNow, openContents, openStory, openPlayer } from "./fixtures/f
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-
+import { relist } from "./fixtures/relist.mjs"; // the first PMP book, listed (it was retired 2026-12-22)
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const AUDIO = JSON.parse(fs.readFileSync(path.join(ROOT, "audio/v2/audiobook.json"), "utf8")).full;
 const TP = "halcyon-qa-test:";
@@ -254,6 +254,7 @@ test("persistence: survives a reload, syncs to /api/progress as 907, and the ser
     if (u.pathname.startsWith("/api/")) return r.fulfill({ status: 404, body: "" });
     try { const res = await r.fetch({ url: "http://localhost:4321" + u.pathname + u.search }); await r.fulfill({ response: res }) } catch (e) {}
   });
+  await relist(page);
   await page.goto("http://halcyon.test/#pmp/full/1");
   await expect(page.locator("#username")).toHaveText("Reader");
   await page.locator("#fnext").click(); await page.locator("#fnext").click();

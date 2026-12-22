@@ -4,7 +4,7 @@
 // The address asked for last always wins, however slowly the files of an earlier one come. The worker side is in offline.spec.mjs.
 import { test, expect } from "@playwright/test";
 import { seedMe } from "./fixtures/me_seed.mjs";
-
+import { relist } from "./fixtures/relist.mjs"; // the first PMP book, listed (it was retired 2026-12-22)
 const fresh = extra => ({ pos: 0, max: 0, picks: {}, m: { trust: 50, conf: 50, health: 50 }, score: 0, flags: {}, dom: { "People": [0, 0], "Process": [0, 0], "Business Environment": [0, 0] }, drills: {}, ex: null, quiz: null, ...extra });
 const noErrors = page => { const errs = []; page.on("pageerror", e => errs.push(e.message)); return errs };
 // a page on the site that runs no engine, so storage can be seeded before the app first opens
@@ -26,7 +26,7 @@ const DCL = { waitUntil: "domcontentloaded" }; // held chapter files would hold 
 const loaded = page => page.evaluate(() => (window.HALCYON_FULL || []).length);
 // what a page that had the whole book from the start shows, for the same seed
 async function control(browser, route, read) {
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }), p = await ctx.newPage();
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } }), p = await ctx.newPage(); await relist(p);
   await seeded(p); await p.goto(route); const out = await read(p); await ctx.close(); return out;
 }
 const railRead = async p => {
@@ -78,6 +78,7 @@ test("a chapter's debrief waits for the whole book, then names the next chapter"
 });
 
 test("progress and badge numbers are never made from part of a book: the Library waits, badges are checked once it's whole", async ({ page, browser }) => {
+  await relist(page);
   const errs = noErrors(page);
   await seeded(page);
   await page.evaluate(() => localStorage.removeItem("halcyon.c908")); // no badges record: the first check writes one
@@ -112,6 +113,7 @@ test("progress and badge numbers are never made from part of a book: the Library
 });
 
 test("switching books while one is still loading lands on the last book asked for", async ({ page }) => {
+  await relist(page);
   const errs = noErrors(page);
   await seeded(page);
   const H = await holdPmp(page, []);
@@ -131,6 +133,7 @@ test("switching books while one is still loading lands on the last book asked fo
 });
 
 test("the route race: #cphims, then #pmp/home, then #pmp/mock lands on the practice exam, however late CPHIMS comes", async ({ page }) => {
+  await relist(page);
   const errs = noErrors(page);
   await seeded(page);
   await page.goto("/#library", DCL);

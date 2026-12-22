@@ -3,7 +3,7 @@
 // the engine's DOM, and the spoiler checks look for later pages' recap text that must not appear.
 import { test, expect } from "@playwright/test";
 import { goSec, secNow, openContents, openStory, openPlayer } from "./fixtures/frame.mjs";
-
+import { relist } from "./fixtures/relist.mjs"; // the first PMP book, listed (it was retired 2026-12-22)
 const DAY = 864e5;
 const fresh = extra => ({ pos: 0, max: 0, picks: {}, m: { trust: 50, conf: 50, health: 50 }, score: 0, flags: {}, dom: { "People": [0, 0], "Process": [0, 0], "Business Environment": [0, 0] }, drills: {}, ex: null, quiz: null, ...extra });
 const ch1Done = flags => fresh({ pos: 99, max: 99, picks: { 0: 1, 1: 2, 2: 0, 3: 0, 4: 1, 5: 3, 6: 3, 7: 2, 8: 2, 9: 0, 10: 1, 11: 3 }, flags, doneAt: "2026-10-01T10:00:00.000Z" });
@@ -56,6 +56,7 @@ test("Previously on: chapter 2's card reflects a chapter 1 flag, and chapter 1 s
 });
 
 test("Previously on: opens itself the first time and after 4 days away, stays one line otherwise, and remembers a toggle", async ({ page }) => {
+  await relist(page);
   await page.goto("/#pmp/home");
   const now = await page.evaluate(() => Date.now());
   const away = async days => {
