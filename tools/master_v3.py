@@ -8,6 +8,7 @@ Input: the chapter the renderer just wrote. With AUDIO_V3=1 render_pages_gemini.
 Output, written over the mp3, at 44.1 kHz mono 192 kbps CBR:
   HEAD_S room tone, the open sting (at 0.7, as add_stings.sh plays it), STING_GAP_S, the chapter, the close sting (0.7), TAIL_S room tone
   room tone under all of it (pink noise, ROOM_DBFS RMS, a fixed seed), so no pause is digital zero
+  except inside a <!--hold:N--> silence (the halcyon_holds tag on the lossless copy): the room tone fades out before it and back in after
   gain to LUFS integrated, then a true peak limiter (4x oversampled) with its ceiling under TP_DBTP; the encoded mp3 is measured again
   and the pass repeats with a lower ceiling or a gain correction until it is inside TP_DBTP and within 0.3 LU of LUFS (3 tries);
   still outside after 3 tries: the mp3 is left as it was, and the exit code is 3 (narrate_*.sh then stop before syncing)
@@ -41,6 +42,16 @@ def pink(n, dbfs, seed=0):
     f = np.fft.rfftfreq(m, 1 / SR); X[1:] /= np.sqrt(f[1:] / 100.0); X[0] = 0
     x = np.fft.irfft(X, m); x /= np.sqrt(np.mean(x ** 2)) + 1e-12
     return np.resize((x * 10 ** (dbfs / 20)).astype(np.float32), n)
+
+def quiet_holds(room, holds, head):
+    """room tone with true silence for each hold ([start s, seconds] in the chapter; the chapter starts at head): gone for the whole
+    hold, faded over HOLD_FADE_S on each side. No holds: the same array, untouched"""
+    if not holds: return room
+    room = room.copy(); f = int(round(A3.HOLD_FADE_S * SR))
+    for s, d in holds:
+        a, b = int(round((head + s) * SR)), min(len(room), int(round((head + s + d) * SR))); room[a:b] = 0
+        x = max(0, a - f); room[x:a] *= np.linspace(1, 0, a - x, dtype=np.float32); y = min(len(room), b + f); room[b:y] *= np.linspace(0, 1, y - b, dtype=np.float32)
+    return room
 
 def write_f32(a, path):
     """32 bit float WAV, unclipped: the limiter must see the peaks the gain made (an int16 file squared off anything over full
@@ -76,7 +87,7 @@ def master(mp3, keep_src=False):
     tmp = tempfile.mkdtemp(prefix="master-v3-"); raw = os.path.join(tmp, "raw.wav")
     write_f32(a, raw); I0, _, _ = measure(raw)
     gain_db, ceil_db = A3.LUFS - I0, A3.TP_DBTP - 0.6
-    room = pink(len(a), A3.ROOM_DBFS)
+    room = quiet_holds(pink(len(a), A3.ROOM_DBFS), A3.holds_of(src), head)
     out = os.path.join(tmp, "out.mp3"); tag = json.dumps({"v": 3, "head": head, "tail": tail, "sr": SR}, separators=(",", ":"))
     for attempt in range(3):
         pre = os.path.join(tmp, "pre.wav"); write_f32(a * np.float32(10 ** (gain_db / 20)) + room, pre)

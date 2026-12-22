@@ -49,7 +49,15 @@ const pages={};
 // a paragraph that is exactly <!--sfx:NAME--> (2026-12-08, tools/sfx.py) says nothing either: it puts the effect audio/sfx/NAME.mp3 on the pause
 // before it ({"pause": s, "sfx": NAME}, laid long enough to hold it: tools/audio_v3.py sfx_gap) and drops the pause after it. With no pause
 // before it (the first thing on a page), it adds a zero pause to carry the effect
-const SCENE=/^\s*<!--scene-->\s*$/,SFX=/^\s*<!--sfx:([a-z0-9-]+)-->\s*$/;const mk=()=>{const segs=[];let skip=false;const say=(v,t)=>{if(SCENE.test(String(t))){const k=segs.length-1;if(k>=0&&'pause' in segs[k])segs[k]={...segs[k],scene:true};skip=true;return}
+// a paragraph that is exactly <!--hold:5.5--> (2026-12-21) says nothing: the page stops there. It replaces the pause before it with that many seconds
+// of true silence ({"pause": 5.5, "hold": true}: no gate, stretch, effect or room tone touches it) and drops the pause after it. It goes between two spoken
+// paragraphs, never beside another marker; anything else stops here, because a quiet miss would only be heard once the chapter was recorded
+const HOLD=/^\s*<!--hold:(\d+(?:\.\d+)?)-->\s*$/,holdBad=m=>{console.error(`pages.mjs: ch${n}: ${m}`);process.exit(2)};
+const SCENE=/^\s*<!--scene-->\s*$/,SFX=/^\s*<!--sfx:([a-z0-9-]+)-->\s*$/;const mk=()=>{const segs=[];let skip=false;const say=(v,t)=>{const hd=String(t).match(HOLD),kh=segs.length-1;
+  if(/^\s*<!--hold\b/.test(String(t))&&!(hd&&+hd[1]>0))holdBad(`${String(t).trim()} isn't a hold marker. Write it as <!--hold:5.5-->, the seconds in digits`);
+  if((hd||SCENE.test(String(t))||SFX.test(String(t)))&&kh>=0&&segs[kh].hold||hd&&!(kh>0&&'pause' in segs[kh]&&!segs[kh].scene&&!segs[kh].sfx))holdBad('a <!--hold--> marker goes between two spoken paragraphs, with no other marker beside it');
+  if(hd){segs[kh]={pause:+hd[1],hold:true};skip=true;return}
+  if(SCENE.test(String(t))){const k=segs.length-1;if(k>=0&&'pause' in segs[k])segs[k]={...segs[k],scene:true};skip=true;return}
   const fx=String(t).match(SFX);if(fx){const k=segs.length-1;if(k>=0&&'pause' in segs[k])segs[k]={...segs[k],sfx:fx[1]};else segs.push({pause:0,sfx:fx[1]});skip=true;return}
   segments(String(t),v).forEach(x=>segs.push(x))};const pause=s=>{if(skip){skip=false;return}segs.push({pause:s})};return {segs,say,pause}};
 // opening

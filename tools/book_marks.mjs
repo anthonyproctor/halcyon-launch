@@ -64,7 +64,7 @@ for(const f of fs.readdirSync(CDIR).filter(f=>/^ch\d+\.js$/.test(f)).sort()){
     const mp3=`${ADIR}/${ed==='story'?'story/':''}full-ch${nn}.mp3`,file=`${BM}/${id}.json`;
     if(NEED){if(fs.existsSync(mp3)&&!timed(C,ed,mp3))console.log(mp3);continue}
     let ws=timed(C,ed,mp3);const src=ws?'timings':'whisper';if(!ws){if(!fs.existsSync(file))continue;ws=words(file)}SRC[src]++;
-    const MARK=/^\s*<!--(?:scene|sfx:[a-z0-9-]+)-->\s*$/,said=a=>a.filter(p=>!MARK.test(String(p))); // scene and sound effect markers (tools/pages.mjs) are never read aloud: never an anchor
+    const MARK=/^\s*<!--(?:scene|sfx:[a-z0-9-]+|hold:[\d.]+)-->\s*$/,said=a=>a.filter(p=>!MARK.test(String(p))); // scene, sound effect and hold markers (tools/pages.mjs) are never read aloud: never an anchor
     const anchors=[['open',said(C.opening)[0]]];
     if(ed==='study'&&C.lesson)anchors.push(['lesson',CID||V2?`${C.lesson.title}.`:`Ruth's whiteboard. ${C.lesson.title}.`]);
     C.scenes.forEach((sc,i)=>{const t=said(sc.text(st,{},{}));anchors.push(['s'+i,ed==='study'?`Decision ${W[i+1]}. ${sc.title||''}. ${plain(t[0])}`:(t.find(keep)||t[0])])});

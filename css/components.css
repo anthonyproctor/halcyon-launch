@@ -1289,3 +1289,11 @@ body.withbar:has(#chlisten:not([hidden])){padding-bottom:var(--s-8)}
 .pill.mbest{background:var(--mid-soft);color:var(--mid-ink)}
 .pill.mown{background:var(--soft)}
 .maplink{margin-top:var(--s-3)}
+
+/* a page that stops (<!--hold:N-->, engine.js holdSplit): the last line, blank space, one small arrow with no words; then the rest with nothing above it */
+.holdgo{display:flex;align-items:flex-start;justify-content:center;width:100%;min-height:100vh;margin:0;padding:var(--s-14) 0 0;border:0;background:none;color:var(--muted);cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}
+.holdgo .chev{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.holdb{display:none;min-height:100vh;outline:none;padding-top:calc(var(--s-6) + env(safe-area-inset-top,0px))}/* the space for the notch is inside it, so the chapter row above is off the screen */
+.holdon>.holdb{display:block}
+.holdon>:is(.holda,.holdgo,.recap,.rback,.rnote){display:none}
+.holdgap{height:45vh}

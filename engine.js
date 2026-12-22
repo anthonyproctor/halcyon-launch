@@ -419,8 +419,23 @@ function figZoom(btn){figZoomClose();const t=btn.dataset.ztitle||"Figure",alt=bt
   $("fzclose").focus()}
 document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest(".pzoom");if(b){e.preventDefault();figZoom(b)}});
 window.addEventListener("hashchange",figZoomClose);
-const SCENE_MARK=/^\s*<!--(?:scene|sfx:[a-z0-9-]+)-->\s*$/;  // a scene break or sound effect marker (tools/pages.mjs, docs/NARRATION_GATES.md AUDIO_V3, tools/sfx.py): narration only, never a paragraph on screen
-function paras(arr){return `<div class="story">${arr.filter(p=>!SCENE_MARK.test(String(p))).map(p=>/^<prop\s/.test(p)?propHTML(p):`<p>${p}</p>`).join("")}</div>`}
+const SCENE_MARK=/^\s*<!--(?:scene|sfx:[a-z0-9-]+)-->\s*$/,HOLD_MARK=/^\s*<!--hold:[\d.]+-->\s*$/;  // a scene break or sound effect marker (tools/pages.mjs, docs/NARRATION_GATES.md AUDIO_V3, tools/sfx.py): narration only, never a paragraph on screen
+function paras(arr){return `<div class="story">${arr.filter(p=>!SCENE_MARK.test(String(p))).map(p=>/^<prop\s/.test(p)?propHTML(p):HOLD_MARK.test(p)?`<div class="holdgap" aria-hidden="true"></div>`:`<p>${p}</p>`).join("")}</div>`}
+/* a page that stops (<!--hold:5.5--> between two paragraphs of a scene's text, tools/pages.mjs, 2026-12-21): the paragraph before the marker is the
+   last thing on its page, with blank space and one small wordless arrow under it; the tap opens the rest, and nothing sits above it. Both sides are in
+   the page the whole time, one hidden, so it isn't a step (saved spots, step counts and bookmarks don't change) and the narration still maps every word.
+   A decision that's already made shows the whole text with a wide gap, and so does a marker anywhere but a scene. */
+const HOLD={k:null,ahead:false}; // k: the scene whose second side is open
+function holdK(id){return `${BID()}.${CH.num}.${id}`}
+function holdAt(text,picked){const k=TRACK==="full"&&picked===undefined?text.findIndex(p=>HOLD_MARK.test(String(p))):-1;return k>0&&k<text.length-1?k:-1}
+function holdSplit(top,text,rest,k,id){return `<div class="holda" data-hold="${esc(id)}">${top}${paras(text.slice(0,k))}</div><button type="button" class="holdgo" id="holdgo" aria-label="Continue"><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><div class="holdb" tabindex="-1">${paras(text.slice(k+1))}${rest}</div>`}
+function holdTurn(on,auto){const pg=$("page"),a=pg.querySelector(".holda"),b=pg.querySelector(".holdb");if(!a||!b||on===pg.classList.contains("holdon"))return;HOLD.k=on?holdK(a.dataset.hold):null;pg.classList.toggle("holdon",on);
+  if(!on){if(!auto)turnTo();return}
+  if(!auto){const w=NAR.lastw,ws=a.querySelectorAll(".story .w");HOLD.ahead=!NAR.audio.paused&&!!w&&a.contains(w)&&w!==ws[ws.length-1];if(HOLD.ahead)NAR.free=true;b.focus({preventScroll:true})} // read on ahead of the voice: it catches up by itself. During the silence the voice is right there
+  pageScroll(()=>{if(!b.isConnected)return;scrMine(150);window.scrollTo({top:Math.max(0,Math.round(b.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(b).scrollMarginTop)||0))),behavior:"auto"})},auto)}
+function holdWire(){const a=$("page").querySelector(".holda");$("page").classList.toggle("holdon",!!a&&HOLD.k===holdK(a.dataset.hold));const g=$("holdgo");if(g)g.onclick=()=>holdTurn(true)}
+// the voice reached a word: show the side it's on, unless the reader has gone their own way (force: they asked to follow it)
+function holdFollow(w,force){const b=w.closest(".holdb"),on=!!b;if(!b&&!w.closest(".holda"))return;if(NAR.want!=null&&!force)return;/* a seek hasn't landed yet: this word isn't where the voice is going */if(on&&HOLD.ahead){HOLD.ahead=false;NAR.free=false}if(force)HOLD.ahead=false;if(force||!NAR.free)holdTurn(on,true)}
 function videoCard(v,label){if(!v||!v[0])return "";return `<div class="video"><div class="vhead"><span class="tag dom">${label}</span><b>${esc(v[1])}</b><span class="prog">${esc(v[2])} · ${esc(v[3])}</span></div><div class="vframe"><button type="button" data-vid="${esc(v[0])}" aria-label="Play video: ${esc(v[1])}" style="background-image:url('https://i.ytimg.com/vi/${esc(v[0])}/hqdefault.jpg')"><span class="play">▶ Play here</span></button></div></div>`}
 function wireVideos(){$("page").querySelectorAll("[data-vid]").forEach(b=>b.onclick=()=>{const f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.vid+"?autoplay=1&rel=0";f.title=b.getAttribute("aria-label");f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;b.replaceWith(f)})}
 function episodeCard(c){return ""}  // whole-chapter file now lives on the Listen page as a download link (10/10)
@@ -448,9 +463,10 @@ function top(){const auto=SCR.auto;SCR.auto=false;pageScroll(()=>{const far=scro
 function turnTo(){const a=$("stepstart");if(!a)return top();const auto=SCR.auto;SCR.auto=false;pageScroll(()=>{const y=Math.max(0,Math.round(a.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(a).scrollMarginTop)||0))),far=Math.abs(scrollY-y)>innerHeight*1.5;scrMine(far?150:700);window.scrollTo({top:y,behavior:far?"auto":"smooth"})},auto)} // window.scrollTo like top(): a far turn jumps, never a long smooth scroll iOS can leave the bar behind on
 function applyPick(st,sc,i,j){const o=sc.opts[j];st.picks[i]=j;st.score+=o.s;for(const k in (o.d||{}))st.m[k]=clamp(st.m[k]+o.d[k]);st.dom[sc.domain][0]+=o.s;st.dom[sc.domain][1]+=3;if(o.flag)st.flags[o.flag]=true;if(TRACK==="ref"&&CH.num===1&&i===0&&j===1)st.flags.allhands=true}
 function sceneHTML(sc,i,n,picked,stateForText){
-  const SM=TRACK==="full"&&STORY();let h=sceneArt(sc.id)+`<div class="kicker">Chapter ${CH.num} · ${SM?"What do you do?":`Decision ${i+1} of ${n}${sc.task&&TASKNAMES[sc.task]?` · ${sc.task} ${TASKNAMES[sc.task]}`:""}`}</div><h2>${esc(sc.title||sc.task)}</h2>${paras([...sc.text(stateForText,allStates(),globalFlags()),...(sc.q?[`<b class="dq">${esc(sc.q)}</b>`]:[])])}<div class="choices" role="group" aria-label="Choices">`;
+  const SM=TRACK==="full"&&STORY();let h=sceneArt(sc.id)+`<div class="kicker">Chapter ${CH.num} · ${SM?"What do you do?":`Decision ${i+1} of ${n}${sc.task&&TASKNAMES[sc.task]?` · ${sc.task} ${TASKNAMES[sc.task]}`:""}`}</div><h2>${esc(sc.title||sc.task)}</h2>`;const text=sc.text(stateForText,allStates(),globalFlags()),q=sc.q?[`<b class="dq">${esc(sc.q)}</b>`]:[],hk=holdAt(text,picked),top=h;
+  h=(hk<0?h+paras([...text,...q]):"")+`<div class="choices" role="group" aria-label="Choices">`;
   order(sc.id,sc.opts.length).forEach((j,pos)=>{const o=sc.opts[j];const cls=picked===undefined?"":(j===picked?"picked":"")+(o.best&&picked!==undefined?" best":"");h+=`<button class="choice ${cls}" data-j="${j}" type="button"${picked!==undefined?" disabled":""}><span class="k">${"ABCDE"[pos]}</span><span>${optHTML(o.t)}</span></button>`});
-  h+=`</div>`;
+  h+=`</div>`;if(hk>=0)return holdSplit(top,[...text,...q],h,hk,sc.id);
   if(picked!==undefined){const o=sc.opts[picked],best=sc.opts.find(x=>x.best),lead=LEADS()[o.s][i%3];
     const ruth=`<div class="mentor"><div class="who">${MENTOR_FULL()}</div>${paras([lead+" "+o.why])}${o.best?"":paras(["<b>The best answer:</b> "+optHTML(best.t)+" "+best.why])}<div class="tags"><span class="tag dom">${sc.domain}</span><span class="tag">${esc(sc.task&&TASKNAMES[sc.task]?sc.task+" "+TASKNAMES[sc.task]:sc.task)}</span></div></div>`;
     h+=`<div class="outcome">${SM?"":`<span class="verdict v${o.s}">${o.s===3?"Best answer · +3":o.s===1?"Partial · +1":"Missed · +0"}</span>`}${paras([o.after])}${SM?`<details class="ruthtake"><summary>${MENTOR()}'s take</summary>${ruth}</details>`:ruth}${SM?"":videoCard((CH.videos||{})[sc.id],"Watch")}<div class="bar"><button class="btn" id="next" type="button">Next</button><button class="linkbtn redo" id="redo" type="button">Redo this decision</button></div></div>`}
@@ -495,7 +511,7 @@ function savePrefs(){lput({prefs:prefsNow()})}
 function applyPrefs(p){if(!p)return;if(p.amb!==undefined){AMB.on=!!p.amb;store.set("amb",AMB.on)}if(p.ambvol){AMB.vol=p.ambvol;store.set("ambvol",AMB.vol)}ambUI();if(p.story!==undefined&&!!p.story!==!!STORY())setStoryMode(!!p.story,true);const t=$("storytoggle");if(t)t.checked=STORY()}
 function setStoryMode(on,fromSync){const keyOf=st=>st?st.k+(st.i??st.j??""):"";let cur=null;if(TRACK==="full"&&CH&&S)cur=keyOf(steps(CH)[S.pos]);store.set("storymode",on);
   if(cur!==null){const ns=steps(CH);const idx=ns.findIndex(x=>keyOf(x)===cur);S.pos=Math.max(0,idx);S.max=Math.max(S.max||0,S.pos);save()}if(!fromSync)savePrefs();if(TRACK==="full"||TRACK==="ref")render()}
-function fullGo(p){const L=steps(CH);store.set(`readat.${BID()}.${CH.num}`,Date.now());if(p>=L.length)p=L.findIndex(x=>x.k==="end");S.pos=p;S.max=Math.max(S.max||0,p);if(p>=L.length-1&&!S.doneAt)S.doneAt=new Date().toISOString();save();render();turnTo()} // doneAt: the chapter's completion date, shown on the certificate
+function fullGo(p){const L=steps(CH);store.set(`readat.${BID()}.${CH.num}`,Date.now());if(p>=L.length)p=L.findIndex(x=>x.k==="end");S.pos=p;HOLD.k=null;S.max=Math.max(S.max||0,p);if(p>=L.length-1&&!S.doneAt)S.doneAt=new Date().toISOString();save();render();turnTo()} // doneAt: the chapter's completion date, shown on the certificate
 /* chapter sections: names, the lock rule (study items always open, story in order), and the list used by Contents, the side menu and ⏭ */
 function secName(c,pid){if(pid==="open")return "Opening";if(pid==="labs")return "Labs";if(pid==="lesson")return LESSON();if(pid==="end")return "Chapter ending";const i=+String(pid).slice(1),sc=c&&c.scenes[i];return `Decision ${i+1}${sc?": "+(sc.title||sc.task):""}`}
 function secLabel(c,x){return x.k==="scene"?secName(c,"s"+x.i):x.k==="drill"?`Drill: ${c.drills[x.j].title}`:x.k==="exercise"?`Exercise: ${c.exercise.title}`:x.k==="quiz"?"Quiz":x.k==="labs"?`Labs (${labsOf(c).length}, optional)`:secName(c,x.k)}
@@ -551,7 +567,7 @@ function fullRender(){PART_PAGE=false;
      <div class="story"><p>${weak[1]<1?`Weakest area this chapter: <b>${weak[0]}</b> at ${Math.round(weak[1]*100)} percent, counting decisions and quiz together.`:"Every area this chapter came in at 100 percent, counting decisions and quiz together."}</p></div>
      ${episodeCard(CH)}<div class="bar">${STORY()&&S.pos<steps(CH).length-1?`<button class="btn ghost" id="fnext" type="button">${MENTOR()}'s notes (optional)</button>`:""}${nxt?`<button class="btn" id="nextch" type="button">Chapter ${nxt.num}: ${nxt.title}</button>`:`${COURSE.final?`<button class="btn" id="tofinal" type="button">Take the final assessment</button>`:""}${hasMock()?`<button class="btn${COURSE.final?" ghost":""}" id="tomock" type="button">Take the practice exam</button>`:""}`}<button class="btn ghost" id="replay" type="button">Replay chapter ${CH.num}</button></div>${mapLinkHTML()}`;
   }
-  $("page").innerHTML=h;wireVideos();if(cur.k==="labs")labsMount();recapWire();bmWireChapter();
+  $("page").innerHTML=h;holdWire();wireVideos();if(cur.k==="labs")labsMount();recapWire();bmWireChapter();
   {const cb=$("chsheetbtn");if(cb)cb.onclick=()=>whereOpen(cb,recapCh()?"where":"contents")}
   const nx=$("fnext");if(nx)nx.onclick=()=>fullGo(S.pos+1);
   if(cur.k==="scene"){const i=cur.i,sc=CH.scenes[i];
@@ -1993,7 +2009,7 @@ function bookSec(){if(NAR.page!=="book"||!NAR.book)return;const pid=pidAt(NAR.bo
 ["seeked","timeupdate"].forEach(ev=>NAR.audio.addEventListener(ev,()=>{bookSec();if(NAR.audio.paused||document.hidden)bfTick()})); // the follow-along text keeps up with lock screen and car seeks too
 function narHighlight(){if(NAR.page==="book"){bookSec();bfTick();const pr=$("narprog");if(pr&&NAR.audio.duration)pr.style.width=(NAR.audio.currentTime/NAR.audio.duration*100)+"%";narTick();if(!NAR.audio.paused)NAR.raf=requestAnimationFrame(narHighlight);return}if(NAR.page==="car"){const pr=$("narprog");if(pr&&NAR.audio.duration)pr.style.width=(NAR.audio.currentTime/NAR.audio.duration*100)+"%";if(Math.round(NAR.audio.currentTime)%5===0)store.set("carpos."+NAR.key,NAR.audio.currentTime);narTick();if(!NAR.audio.paused)NAR.raf=requestAnimationFrame(narHighlight);return}const T=NAR.timings[NAR.key];const t=NAR.audio.currentTime;const W=T&&T[NAR.page]?T[NAR.page].w:[];
   let lo=0,hi=W.length-1,idx=-1;while(lo<=hi){const mid=(lo+hi)>>1;if(W[mid][1]<=t){idx=mid;lo=mid+1}else hi=mid-1}
-  const di=idx>=0?NAR.map[idx]:null;if(di!==NAR.cur){if(NAR.cur!=null&&NAR.words[NAR.cur])NAR.words[NAR.cur].classList.remove("hl");if(di!=null&&NAR.words[di]){const w=NAR.words[di];NAR.lastw=w;w.classList.add("hl");const r=w.getBoundingClientRect(),off=r.top<70||r.bottom>innerHeight-110;if(off&&!NAR.free&&!scrBusy()){scrMine(700);w.scrollIntoView({block:"center",behavior:"smooth"})}narFollowUI(off,r.top<70)}NAR.cur=di}
+  const di=idx>=0?NAR.map[idx]:null;if(di!==NAR.cur){if(NAR.cur!=null&&NAR.words[NAR.cur])NAR.words[NAR.cur].classList.remove("hl");if(di!=null&&NAR.words[di]){const w=NAR.words[di];NAR.lastw=w;w.classList.add("hl");holdFollow(w);const r=w.getBoundingClientRect(),off=r.top<70||r.bottom>innerHeight-110;if(off&&!NAR.free&&!scrBusy()){scrMine(700);w.scrollIntoView({block:"center",behavior:"smooth"})}narFollowUI(off,r.top<70)}NAR.cur=di}
   narFx();const pr=$("narprog");if(pr&&NAR.audio.duration)pr.style.width=(NAR.audio.currentTime/NAR.audio.duration*100)+"%";narTick();
   if(!NAR.audio.paused)NAR.raf=requestAnimationFrame(narHighlight)}
 // Scrolling by hand while a page reads stops the auto follow; "Follow the reading" brings it back.
@@ -2142,7 +2158,7 @@ function narInit(){
   // before, unless the reader closes it while it plays (recapCardSet stores that)
   NAR.audio.addEventListener("play",()=>{if(NAR.page==="intro"&&$("rcbody")&&$("rcbody").hidden)recapCardShow(true)});
   NAR.audio.addEventListener("timeupdate",()=>{const f=$("narlinefill"),d=NAR.audio.duration;if(f&&d)f.style.transform=`scaleX(${Math.min(1,NAR.audio.currentTime/d).toFixed(4)})`});
-  $("narfollow").onclick=()=>{NAR.free=false;$("narfollow").hidden=true;const w=NAR.lastw;if(!w||!w.isConnected)return;if(NAR.page==="book"&&BF.box&&BF.box.contains(w)){const r=BF.box.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)BF.box.scrollIntoView({block:"nearest",behavior:"smooth"});bfScrollTo(w)}else{scrMine(700);w.scrollIntoView({block:"center",behavior:"smooth"})}};
+  $("narfollow").onclick=()=>{NAR.free=false;$("narfollow").hidden=true;const w=NAR.lastw;if(!w||!w.isConnected)return;if(NAR.page==="book"&&BF.box&&BF.box.contains(w)){const r=BF.box.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)BF.box.scrollIntoView({block:"nearest",behavior:"smooth"});bfScrollTo(w)}else{holdFollow(w,true);scrMine(700);w.scrollIntoView({block:"center",behavior:"smooth"})}};
   $("narplay").onclick=()=>{plog("tap Listen");NAR.seen=true;dlog(NAR.audio.paused?"tap:play":"tap:pause");if(NAR.soft){softEnd("tap");return}if(NAR.audio.paused){NAR.listening=true;NAR.free=false;if(NAR.audio.ended)NAR.audio.currentTime=0;NAR.audio.play().then(()=>{plog("play() ok");narUI();narHighlight()}).catch(e=>{plog("play() REJECTED "+e.name+": "+e.message);dlog("play:rejected",{name:e.name,where:"bar"})})}else{NAR.listening=false;NAR.audio.pause();narUI()}};
   {const sk=$("narseek");let drag=false;
    const show=()=>{const a=NAR.audio,d=a.duration||0;$("narcur").textContent=fmtT(drag?(+sk.value/1000*d):a.currentTime);$("nardur").textContent=d?fmtT(d):"0:00";if(!drag&&d)sk.value=Math.round(a.currentTime/d*1000)};
@@ -2235,13 +2251,15 @@ function swRegister(){if(!SW_OK||swRegister.done)return;swRegister.done=true;nav
 
 /* ===== cast wiki ===== */
 function castList(){return DATA().cast||[]}
+// "The quiet diver" is somebody the story never names: the short form is "Quiet diver", never "The"
+function castShort(name){const n=name.replace(/^The /,"");return n===name?name.split(" ")[0]:n.charAt(0).toUpperCase()+n.slice(1)}
 function storyReach(){let done=0;TRACKS.full.list().forEach(c=>{const st=c.num===(TRACK==="full"&&CH?CH.num:-1)?S:load("full",c.num);if(st&&(st.pos||0)>=steps(c).length-1)done=Math.max(done,c.num)});return done}
 /* image files: assets.js (tools/asset_manifest.mjs) lists the portraits and chapter art that exist, so a page asks only for a file
    that's there, .jpg before .svg. Without the list, fall back to trying the .jpg, then the .svg. */
 const ASSETS=Array.isArray(window.HALCYON_ASSETS)?new Set(window.HALCYON_ASSETS):null;
 function imgOf(stem){const c=[".jpg",".svg"].map(x=>R(V2(stem+x)));if(!ASSETS)return {src:c[0],alt:c[1]};const p=c.find(x=>ASSETS.has(x.replace(/^\//,"")));return p?{src:p}:null}
 function imgTag(stem,attrs,gone){const f=imgOf(stem);if(!f)return "";return `<img src="${f.src}" ${attrs} onerror="${f.alt?`if(!this.dataset.f){this.dataset.f=1;this.src='${f.alt}'}else `:""}${gone}">`}
-function avatar(c,size){const ini=c.name.split(" ").map(w=>w[0]).slice(0,2).join("");let h=0;for(const ch of c.id)h=(h*31+ch.charCodeAt(0))>>>0;const hue=h%360;
+function avatar(c,size){const ini=c.name.replace(/^The /,"").split(" ").map(w=>c.name.startsWith("The ")?w[0].toUpperCase():w[0]).slice(0,2).join("");let h=0;for(const ch of c.id)h=(h*31+ch.charCodeAt(0))>>>0;const hue=h%360;
   return `<span class="av" style="width:${size}px;height:${size}px;--avh:${hue}">${imgTag("cast/"+c.id,'alt="" loading="lazy"',"this.remove()")}<span>${esc(ini)}</span></span>`}
 /* World page (nav button #worldlink): the People tab is the cast page (#<course>/cast) and Places and things is the field guide
    (#<course>/guide, #<course>/guide/<id>); a guide of terms only is named Glossary (fgName). The tab bar shows only when the book has a field guide (fgList()); otherwise World is just People.
@@ -2267,7 +2285,7 @@ function renderCast(id){setTimeout(ambSync,0);setTimeout(navSync,0);
     ${c.quote&&c.quote.unlock<=reach+1?`<blockquote class="castquote">${c.quote.text}</blockquote>`:""}
     ${c.sections.map(sec=>sec.unlock<=Math.max(1,reach)||(sec.unlock===1)?`<section class="lesson"><h2>${esc(sec.title)}</h2>${paras(sec.body)}</section>`:`<section class="locked"><h2>${esc(sec.title)}</h2><p class="prog">Unlocks after chapter ${sec.unlock}.</p></section>`).join("")}
     ${(c.ties||[]).filter(t=>t.unlock<=Math.max(1,reach)).length?`<h2>Connections</h2><ul class="ties">${c.ties.filter(t=>t.unlock<=Math.max(1,reach)).map(t=>`<li><button class="linkbtn" data-c="${t.id}" type="button">${esc((byId[t.id]||{}).name||t.id)}</button>: ${esc(t.text)}</li>`).join("")}</ul>`:""}`;
-  if(window.__castAudio)window.__castAudio.pause();const h=$("hear");if(h){const a=audioGuard(new Audio(AU(R(V2(`cast/voice/${c.id}.mp3`)))));window.__castAudio=a;a.onended=()=>h.textContent=`▶ Hear ${c.name.split(" ")[0]}`;a.onerror=()=>h.remove();h.onclick=()=>{if(a.paused){a.play().catch(()=>{});h.textContent="❚❚ Pause"}else{a.pause();h.textContent=`▶ Hear ${c.name.split(" ")[0]}`}}}
+  if(window.__castAudio)window.__castAudio.pause();const h=$("hear");if(h){const a=audioGuard(new Audio(AU(R(V2(`cast/voice/${c.id}.mp3`)))));window.__castAudio=a;a.onended=()=>h.textContent=`▶ Hear ${castShort(c.name)}`;a.onerror=()=>h.remove();h.onclick=()=>{if(a.paused){a.play().catch(()=>{});h.textContent="❚❚ Pause"}else{a.pause();h.textContent=`▶ Hear ${castShort(c.name)}`}}}
   $("castback").onclick=()=>{if(window.__castAudio)window.__castAudio.pause();renderCast();top()};$("page").querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{renderCast(b.dataset.c);top()});
 }
 
@@ -2862,11 +2880,12 @@ function castStrip(){
   const text=scope.map(e=>e.textContent).join(" ");const speakers=new Set([...pg.querySelectorAll("[data-who]")].map(e=>e.dataset.who));
   const reach=store.get("spoilers",false)?99:Math.max(storyReach(),TRACK==="full"?CH.num:0);
   const who=castList().filter(c=>{if(c.firstChapter>Math.max(1,reach))return false;const first=c.name.split(" ")[0],last=c.name.split(" ").slice(-1)[0];
+    if(first==="The")return c.speaker?speakers.has(c.speaker):new RegExp(`\\b[Tt]${c.name.slice(1)}\\b`).test(text); // no name to look for, so "the" can't count as one
     return speakers.has(c.speaker||"")||new RegExp(`\\b(${first}|${last})\\b`).test(text)});
   const tutor=pg.querySelector(".lesson")&&castList().find(c=>c.name===COURSE.mentorFull||c.name.split(" ").includes(COURSE.mentor)); // each book's lesson is taught by its mentor (Ruth, Abby, Colleen, Vern...)
   if(tutor&&!(tutor.firstChapter>Math.max(1,reach))&&!who.find(c=>c.id===tutor.id))who.unshift(tutor)
   if(!who.length)return;const el=document.createElement("div");el.className="xray";
-  el.innerHTML=`<span class="prog">In this scene</span>${who.slice(0,8).map(c=>`<button type="button" class="xp" data-x="${c.id}" title="${esc(c.name)}">${avatar(c,34)}<span>${esc(c.name.split(" ")[0])}</span></button>`).join("")}`;
+  el.innerHTML=`<span class="prog">In this scene</span>${who.slice(0,8).map(c=>`<button type="button" class="xp" data-x="${c.id}" title="${esc(c.name)}">${avatar(c,34)}<span>${esc(castShort(c.name))}</span></button>`).join("")}`;
   const h=pg.querySelector("h1,h2");if(h)h.after(el);else pg.prepend(el);
   el.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{save();renderCast(b.dataset.x);top()});
 }
@@ -2885,6 +2904,7 @@ const AMB_PILOT=[["cockpit",/\b(cruise|cruising|climb(ed|ing)?|descen(t|ding)|do
 const AMB_ASEP=[["cabin",/\b(aboard|the Keel|the house|quarter (one|two|three|four)|bunk|floated|floating|float|weightless|the lifeboat|capsule|in orbit|orbit)\b/i],["testcell",/test cell|\bchamber\b|pressure test|proof test|leak (test|check|rate)|\bpumps?\b|\bpsi\b/i],["cleanroom",/clean ?room|bunny suit|cleanroom/i],["highbay",/high bay|mockup|overhead crane|\bcrane\b|forklift|shop floor|the floor of the plant/i],...AMB_RULES.filter(([k])=>k!=="jet"&&k!=="servers"&&k!=="hospital")];
 function ambFor(text,kind){const id=COURSE&&COURSE.id,pilot=id==="pilot",asep=id==="asep";if(kind==="lesson")return PMP2()?"mission":pilot||asep?"briefing":"boardroom";for(const [k,re] of (PMP2()?AMB_PMP:pilot?AMB_PILOT:asep?AMB_ASEP:AMB_RULES))if(re.test(text))return k;return pilot?"briefing":"office"}
 window.__amb=(t,k)=>ambFor(t,k); window.__steps=c=>stepsBase(c); // for tests/scene_extras.spec.mjs
+window.__ambq=()=>({hush:!!AMB.hush,loud:AMB.els.filter(a=>!a.paused&&a.volume>0).length}); // for tests/hold.spec.mjs
 function fade(a,to,ms){const from=a.volume,t0=performance.now();const step=()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k<1)requestAnimationFrame(step);else if(to===0)a.pause()};requestAnimationFrame(step)}
 function ambSync(){
   const inChapter=(TRACK==="full"||TRACK==="ref")&&CH;if(!AMB.on||!inChapter){AMB.els.forEach(a=>fade(a,0,800));AMB.cur=null;return}
@@ -2894,6 +2914,12 @@ function ambSync(){
   const isOpen=!!pg.querySelector(".chart")&&(TRACK==="full"?S.pos===0:S.step<0);const isEnd=pg.querySelector(".end-grid");const tag=`${TRACK}${CH.num}${isOpen?"o":isEnd?"e":""}`;
   if((isOpen||isEnd)&&AMB.lastSting!==tag){AMB.lastSting=tag;AMB.sting.src=AU(isOpen?"audio/sting-open.mp3":"audio/sting-close.mp3");AMB.sting.volume=Math.min(1,AMB.vol*2.4);AMB.sting.play().catch(()=>{})}
 }
+/* a held silence on the page (timings "hold": [[start s, seconds]], tools/render_pages_gemini.py) is silent all the way: the background sound is gone
+   before it starts and comes back after it. iOS ignores volume, so there it stops at the end of the fade */
+function ambHold(){const T=NAR.timings[NAR.key],P=T&&NAR.page&&T[NAR.page],a=NAR.audio,t=a.currentTime||0,q=!!(P&&P.hold&&!a.paused&&P.hold.some(([s,d])=>t>=s-1.2&&t<s+d));
+  if(q===!!AMB.hush)return;AMB.hush=q;const el=AMB.els[AMB.i];if(!AMB.on||!AMB.cur)return;if(q){fade(el,0,600);return}
+  setTimeout(()=>{if(AMB.on&&AMB.cur&&!AMB.hush&&AMB.els[AMB.i]===el)el.play().then(()=>fade(el,AMB.vol,1500)).catch(()=>{})},a.paused?700:0)}
+["timeupdate","pause","seeked"].forEach(ev=>NAR.audio.addEventListener(ev,ambHold));
 function ambUI(){const t=$("ambtoggle");if(t)t.checked=AMB.on;const v=$("ambvol");if(v)v.value=AMB.vol}
 
 /* ===== home and rail ===== */
@@ -3023,7 +3049,7 @@ function renderRail(){if(TRACK==="wait"){$("railgame").hidden=true;$("mockcard")
   $("chapters").querySelectorAll(".chap").forEach(b=>b.onclick=()=>{save();openChapter(TRACK,+b.dataset.n)});if($("chnote"))$("chnote").textContent=`Ch ${CH.num}: ${CH.title}`;
   $("chapters").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>resetChapter(+b.dataset.r));
   const cast=[...BASE_CAST,...(TRACK==="full"?FULL_CAST_EXTRA:[])];chapters().filter(c=>c.num<=CH.num&&c.cast).forEach(c=>c.cast.forEach(x=>cast.push(x)));const seen=new Map();cast.forEach(([n,d])=>seen.set(n,d));
-  $("cast").innerHTML=[...seen].map(([n,d])=>{const w=castList().find(c=>c.name===n||c.name.split(" ")[0]===n.split(" ")[0]);return `<dt>${w?`<button class="linkbtn" data-castid="${w.id}" type="button">${n}</button>`:n}</dt><dd>${d}</dd>`}).join("");$("cast").querySelectorAll("[data-castid]").forEach(b=>b.onclick=()=>{if(TRACK==="full"||TRACK==="ref")save();renderCast(b.dataset.castid);top()});
+  $("cast").innerHTML=[...seen].map(([n,d])=>{const w=castList().find(c=>c.name===n)||castList().find(c=>castShort(c.name)===castShort(n));return `<dt>${w?`<button class="linkbtn" data-castid="${w.id}" type="button">${n}</button>`:n}</dt><dd>${d}</dd>`}).join("");$("cast").querySelectorAll("[data-castid]").forEach(b=>b.onclick=()=>{if(TRACK==="full"||TRACK==="ref")save();renderCast(b.dataset.castid);top()});
   recapRail();
 }
 function render(){if(TRACK==="wait")return;fgClose(false);_render();try{fgLink()}catch(e){console.error(e)}castStrip();narAttach();navSync();ambSync();handoffOffer();whereSync();bdgToastNext()}

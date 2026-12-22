@@ -17,7 +17,11 @@ const FLAGS=new Set(course.flags||[]);const WHO=new Set([...(course.speakers||[]
 const NOPT=course.options||4;
 let bad=0;const err=m=>{console.log("  ERROR "+m);bad++};
 const dash=t=>/[–—]/.test(t);
-const SCENE_MARK=/^\s*<!--(?:scene|sfx:[a-z0-9-]+)-->\s*$/;  // a scene break or sound effect marker paragraph (tools/pages.mjs) is not prose: engine.js does not show it, and it is left out of the prose checks
+const SCENE_MARK=/^\s*<!--(?:scene|sfx:[a-z0-9-]+|hold:\d+(?:\.\d+)?)-->\s*$/;  // a scene break or sound effect marker paragraph (tools/pages.mjs) is not prose: engine.js does not show it, and it is left out of the prose checks
+// <!--hold:5.5--> (tools/pages.mjs): written exactly, 1 to 12 seconds, between two paragraphs, no marker beside it, one to a page
+const holdErr=(label,a)=>{const H=(a||[]).map((p,k)=>/^\s*<!--\s*hold\b/.test(String(p))?k:-1).filter(k=>k>=0);if(H.length>1)err(`${label}: ${H.length} hold markers (one to a page)`);
+  H.forEach(k=>{const m=/^\s*<!--hold:(\d+(?:\.\d+)?)-->\s*$/.exec(a[k]);if(!m||+m[1]<1||+m[1]>12)err(`${label}: hold marker ${String(a[k]).trim()} (write <!--hold:5.5-->, 1 to 12 seconds)`);
+    if(!k||k===a.length-1||SCENE_MARK.test(a[k-1])||SCENE_MARK.test(a[k+1]))err(`${label}: a hold marker goes between two paragraphs, with no other marker beside it`)})};
 const TELLS=/\b(delve|tapestry|it's worth noting|in today's fast.paced)\b/i;
 // a figure or picture option (engine.js figChart, figs.js): one <prop>; the picture kinds (dials, plane, blocks, xytable) checked by figs.js
 new Function('window',fs.readFileSync('figs.js','utf8'))(window);
@@ -36,7 +40,7 @@ for(const c of data.full){
   const NSC=course.scenes||12;if((c.scenes||[]).length!==NSC)err(`scenes=${(c.scenes||[]).length} (want ${NSC})`);
   let lb=0,sb=0;const G={};FLAGS.forEach(x=>G[x]=true);
   const st={flags:{},score:20,m:{trust:50,conf:50,health:50}},stHi={flags:{},score:36,m:{trust:50,conf:50,health:50}};
-  let prose=[...c.opening];const domCount={};
+  let prose=[...c.opening];const domCount={};holdErr("opening",c.opening);
   (c.scenes||[]).forEach((sc,i)=>{
     if(sc.id!==`f${c.num}s${i+1}`)err(`scene id ${sc.id}`);
     if(!TASKS.has(sc.task))err(`${sc.id} task ${sc.task}`); else if(domOf(sc.task)!==sc.domain)err(`${sc.id} domain ${sc.domain} vs task ${sc.task}`);
@@ -46,7 +50,7 @@ for(const c of data.full){
     if(!sc.opts.some(o=>o.s===1))err(`${sc.id} needs a partial`);
     sc.opts.forEach(o=>{if(o.flag&&!FLAGS.has(o.flag))err(`${sc.id} unknown flag ${o.flag}`);if(o.flag&&o.s>1)err(`${sc.id} flag on a good option`);for(const k in o.d||{})if(Math.abs(o.d[k])>8)err(`${sc.id} delta ${k}`);prose.push(o.t,o.after,o.why)});
     const r=lenCheck(sc.id,sc.opts.map(o=>o.t),b);if(r.longest)lb++;if(r.shortest)sb++;
-    try{prose.push(...sc.text(st,{},G),...sc.text(st,{},{}))}catch(e){err(`${sc.id} text() threw ${e.message}`)}
+    try{holdErr(sc.id,sc.text(st,{},{}));prose.push(...sc.text(st,{},G),...sc.text(st,{},{}))}catch(e){err(`${sc.id} text() threw ${e.message}`)}
   });
   if(lb>4)err(`best answer longest in ${lb}/${(c.scenes||[]).length}`); if(lb<1)err(`best answer never longest`); if(sb<2)err(`best answer shortest in only ${sb}/${(c.scenes||[]).length}`);if(sb>4)err(`best answer shortest in ${sb}/12 (reverse tell)`);
   const q=c.quiz||[];const NQ=q.length;if(NQ<15||NQ>20)err(`quiz=${NQ} (want 15 to 20)`);
@@ -66,7 +70,7 @@ for(const c of data.full){
   if(c.exercise){const e=c.exercise;if(!(c.scenes||[]).some(s=>s.id===e.after))err("exercise after");e.items.forEach((it,i)=>{if(it.answer<0||it.answer>=it.choices.length)err(`exercise ${i}`);prose.push(it.prompt,it.why)})}
   const L=c.lesson||{};(L.sections||[]).forEach(s=>prose.push(...s.body,s.exam||""));
   const lw=(L.sections||[]).reduce((a,s)=>a+s.body.join(" ").replace(/<[^>]+>/g,"").split(/\s+/).length,0);if(lw<600)err(`lesson only ${lw} words`);
-  try{prose.push(...c.closing(st,{},{}),...c.closing(stHi,{},G))}catch(e){err("closing threw "+e.message)}
+  try{holdErr("closing",c.closing(st,{},{}));prose.push(...c.closing(st,{},{}),...c.closing(stHi,{},G))}catch(e){err("closing threw "+e.message)}
   window.HalcyonFigs.scan([...prose.filter(p=>!(c.quiz||[]).some(x=>x.fig===p||x.chart===p)),c.debrief]).forEach(e=>err("chart: "+e));
   const all=prose.filter(p=>!SCENE_MARK.test(String(p))).join("\n");if(dash(all))err("contains em/en dash");const tm=all.match(TELLS);if(tm)err("AI tell: "+tm[0]);
   if(WHO.size>2){const spans=all.match(/<span class="said"[^>]*>/g)||[];spans.forEach(t=>{const m=t.match(/data-who="([^"]+)"/);if(!m)err("untagged quote");else if(!WHO.has(m[1]))err("unknown speaker "+m[1])})}

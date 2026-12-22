@@ -223,6 +223,7 @@ for pid, segs in spec["pages"].items():
     for idx in by_who.values():
         chunks = [[]]
         for i in idx:
+            if chunks[-1] and any(s.get("hold") for s in segs[chunks[-1][-1] + 1:i]): chunks.append([])  # <!--hold:N-->: never one request read across it, so no word or breath is cut into the silence
             if chunks[-1] and len(" ".join(say(gem_text(segs[j])) for j in chunks[-1] + [i])) > RUN_MAX:
                 if first_of.get(i) is not None and len(chunks[-1]) > 1 and chunks[-1][-1] == first_of[i]: chunks.append([chunks[-1].pop()])
                 else: chunks.append([])
@@ -296,8 +297,8 @@ def page_fp(pid):
 def _sha(b): return hashlib.sha256(b).hexdigest()
 def emb_key(sp): return (sp["voice"], sp["style"], sp["req"], G.current_take(sp["req"], sp["voice"], sp["style"]), sp["src"], round(sp["e"] - sp["s"], 2))
 def tim_sha(entry): return _sha(json.dumps(json.loads(json.dumps(entry)), separators=(",", ":")).encode())
-def flac_write(pcm, path):
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-", "-c:a", "flac", path + ".tmp.flac"], input=pcm, check=True)
+def flac_write(pcm, path, tags=()):
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-", *(x for t in tags for x in ("-metadata", t)), "-c:a", "flac", path + ".tmp.flac"], input=pcm, check=True)
     os.replace(path + ".tmp.flac", path)
 def flac_read(path):
     return subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-f", "s16le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
@@ -456,15 +457,17 @@ def v3_shape(a, seg):
     if db is None: L = A3.speech_lufs(a, SR); db = A3.TARGET_LUFS - L if L is not None else 0.0
     return A3.edge_fade(A3.apply_gain(a, A3.clip_gain_db(a, db, seg.get("tone"), SR)), SR)
 FX = {}  # pid -> [[effect name, seconds into the page]] (tools/sfx.py): the effects assemble() laid a pause for, in page order
+HOLDS = {}  # pid -> [[seconds into the page, seconds long]]: the <!--hold:N--> silences (tools/pages.mjs), in page order
 def assemble(segs, page=None):
     parts, spans, t0, prev = [], [], 0.0, None
-    pid = PID_OF.get(id(segs)); fx = []
+    pid = PID_OF.get(id(segs)); fx = []; holds = []
     def sil(s):
         nonlocal t0; a = np.zeros(int(SR * s), np.float32); parts.append(a); t0 += len(a) / SR
     for i, seg in enumerate(segs):
         if "pause" in seg:
             g = A3.pause_s(segs, i, V3)  # A3.laid_pause under AUDIO_V3, the page pause without; a pause with an effect fits it
             if seg.get("sfx"): fx.append([seg["sfx"], round(t0 + A3.sfx_at(int(SR * g) / SR, seg["sfx"], SR), 3)])
+            if seg.get("hold"): holds.append([round(t0, 3), round(g, 3)])
             sil(g); prev = None; continue
         v, st = cast_seg(seg)
         if prev is not None and prev != v: sil(A3.turn_s(segs, i) if V3 else 0.18)  # turn_s is TURN_S unless AUDIO_V3_TURNS=context
@@ -480,12 +483,13 @@ def assemble(segs, page=None):
         if short: sil(0.08)
         prev = v
     audio = np.concatenate(parts) if parts else np.zeros(SR // 10, np.float32)
-    if pid is not None: FX[pid] = fx
+    if pid is not None: FX[pid] = fx; HOLDS[pid] = holds
     return audio, spans
 def with_fx(pid, entry):
     """a page's timings entry with its effects ("fx": [[name, start s], ...], read by engine.js and the episode join); a page with
-    none gets no key, so its entry is byte for byte what it was"""
+    none gets no key, so its entry is byte for byte what it was. The same for its held silences ("hold": [[start s, seconds], ...])"""
     if FX.get(pid): entry["fx"] = FX[pid]
+    if HOLDS.get(pid): entry["hold"] = HOLDS[pid]
     return entry
 
 # ---- whisper + alignment
@@ -980,10 +984,11 @@ json.dump({"course": course, "key": key, "model": G.MODEL, "gate": gate, "pages"
 nbad = sum(len(r["bad"]) for r in report.values())
 # whole-chapter episode: page clips in plan order; after each decision, a pause to pick. Joined as 16 bit samples (the same bytes
 # the float join gave: the conversion is per sample), so a reused page goes in exactly as it was rendered
-ep = []; fx_at = []
+ep = []; fx_at = []; hold_at = []
 for pid in spec["plan"]:
     at = sum(len(b) for b in ep) // 2
     fx_at += [(n, at + int(round(s * SR))) for n, s in timings.get(pid, {}).get("fx", [])]
+    hold_at += [[round(at / SR + s, 3), d] for s, d in timings.get(pid, {}).get("hold", [])]
     ep.append(PCM[pid]); ep.append(b"\0\0" * int(SR * (4 if (pid.startswith("s") and pid != "story") else 1.2)))
 whole = b"".join(ep)
 if fx_at:  # story sound effects (tools/sfx.py) go into the Audiobook editions here, inside the pauses laid for them; the page mp3s stay
@@ -996,7 +1001,7 @@ if fx_at:  # story sound effects (tools/sfx.py) go into the Audiobook editions h
 dest = sys.argv[2] if len(sys.argv) > 2 else None
 with ph("encode"):
     if dest: enc_pcm(whole, dest, title=f"The Halcyon Launch: {spec['title']}")
-    if dest and V3: flac_write(whole, re.sub(r"\.mp3$", "", dest) + ".v3src.flac")  # lossless source for tools/master_v3.py (add_stings.sh)
+    if dest and V3: flac_write(whole, re.sub(r"\.mp3$", "", dest) + ".v3src.flac", [f"{A3.HOLDS_TAG}={json.dumps(hold_at)}"] if hold_at else ())  # lossless source for tools/master_v3.py (add_stings.sh); a chapter with a hold carries where it is
 PHASE["total"] = time.time() - _T0
 print(G.log_usage(f"{course} {key}") + f" phase_s={json.dumps({k: round(v, 1) for k, v in PHASE.items()}, separators=(',', ':'))} flagged_segments={nbad} voice_flags={gate['voice_flags_first']}->{gate['voice_flags_final']} coverage_fail_pages={len(gate['coverage_fail_pages'])} report={rp}", file=sys.stderr)
 print("done", key, len(pids), "clips", f"({len(REUSED)} reused)" if REUSED else "", round(len(whole) / 2 / SR / 60, 1), "min")

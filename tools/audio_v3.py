@@ -91,6 +91,7 @@ def laid_pause(segs, i, context=None):
 
 def _laid_pause(segs, i, context=None):
     s = float(segs[i]["pause"])
+    if segs[i].get("hold"): return s  # <!--hold:5.5--> (tools/pages.mjs): the writer's seconds, exactly, whatever is around it
     if segs[i].get("scene"): return SCENE_S
     prev = next((segs[k] for k in range(i - 1, -1, -1) if "t" in segs[k] or "pause" in segs[k]), None)
     if prev is not None and "t" in prev and prev.get("v") == "narrator" and TITLE_RE.match(prev["t"].strip()): return TITLE_S
@@ -338,6 +339,8 @@ ROOM_DBFS = -70.0
 OUT_SR = 44100
 OUT_KBPS = 192
 LAYOUT_TAG = "halcyon_layout"
+HOLDS_TAG = "halcyon_holds"  # on the lossless chapter source only: [[start s, seconds], ...] of its <!--hold:N--> silences, for master_v3.py
+HOLD_FADE_S = 0.15   # room tone fades out over this before a hold and back in after it; inside the hold there is none
 
 def params(course=None, ch=None):
     """everything above that decides v3 audio for a book, for page fingerprints and reports"""
@@ -355,6 +358,15 @@ def layout_of(mp3):
         return json.loads(tags[LAYOUT_TAG]) if LAYOUT_TAG in tags else None
     except Exception:
         return None
+
+def holds_of(path):
+    """the halcyon_holds tag of a lossless chapter source -> [[start s, seconds], ...]; [] when it has none"""
+    try:
+        out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format_tags", "-of", "json", path], capture_output=True, text=True, check=True).stdout
+        tags = {k.lower(): v for k, v in (json.loads(out).get("format", {}).get("tags") or {}).items()}
+        return json.loads(tags[HOLDS_TAG]) if HOLDS_TAG in tags else []
+    except Exception:
+        return []
 
 # ---- which renders were v3 (for the gates, which read audio already on disk)
 def report_v3(course, key, cache=None):
