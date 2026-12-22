@@ -42,5 +42,19 @@
      [`Peg and Robbie`,`The two riggers.`]
    ],
    fresh:[]
+ },
+ 5:{
+   prev:[
+     `On Friday night a barge broke loose and came through the side of the wreck. Tamsin shut a steel door with Jory on the other side of it, and he got out through the roof. He'd found four bolts up there. Somebody took the ship's recorder.`
+   ],
+   who:[
+     [`Murdo`,`He runs the crane.`],
+     [`Zadie`,`She does the sums.`],
+     [`Dov`,`He runs the divers.`],
+     [`Peg and Robbie`,`The two riggers.`],
+     [`Kester`,`He was first officer on the Halcyon.`],
+     [`Selby`,`He owns the ship.`]
+   ],
+   fresh:[]
  }
 };})();

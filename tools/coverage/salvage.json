@@ -199,9 +199,11 @@
     "confront(ing|ation)?",
     "problem solving"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 5, "sec": 3, "h": "What goes on a slate", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 34
   },
   {
    "id": "ECO.P2.e4",
@@ -282,10 +284,11 @@
     "situational leadership"
    ],
    "refs": [
-    {"ch": 1, "sec": 5, "h": "Two tides at a time", "auto": true}
+    {"ch": 1, "sec": 5, "h": "Two tides at a time", "auto": true},
+    {"ch": 5, "sec": 9, "h": "What you're for now", "auto": true}
    ],
-   "status": "explained",
-   "depth": 24
+   "status": "independently assessed",
+   "depth": 80
   },
   {
    "id": "ECO.P3.e1",
@@ -303,9 +306,11 @@
     "definition of done",
     "team charter"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 5, "sec": 3, "h": "What goes on a slate", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 29
   },
   {
    "id": "ECO.P3.e2",
@@ -435,10 +440,12 @@
    "refs": [
     {"ch": 1, "sec": 5, "h": "Two tides at a time", "auto": true},
     {"ch": 3, "sec": 4, "h": "Thirty slates and air for six", "auto": true},
-    {"ch": 4, "sec": 8, "h": "A name on every line", "auto": true}
+    {"ch": 4, "sec": 8, "h": "A name on every line", "auto": true},
+    {"ch": 5, "sec": 1, "h": "Who does what", "auto": true},
+    {"ch": 5, "sec": 2, "h": "Once round", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 368
+   "depth": 725
   },
   {
    "id": "ECO.P4",
@@ -951,9 +958,12 @@
     "demos?\\b",
     "pulse (checks?|surveys?)"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 5, "sec": 2, "h": "Once round", "auto": true},
+    {"ch": 5, "sec": 8, "h": "One small change at a time", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 52
   },
   {
    "id": "ECO.P8.e4",
@@ -1095,10 +1105,11 @@
     {"ch": 4, "sec": 0, "h": "Five plans on one wall", "auto": true},
     {"ch": 4, "sec": 6, "h": "Lock it, then ask", "auto": true},
     {"ch": 4, "sec": 7, "h": "Everybody else's boats", "auto": true},
-    {"ch": 4, "sec": 8, "h": "A name on every line", "auto": true}
+    {"ch": 4, "sec": 8, "h": "A name on every line", "auto": true},
+    {"ch": 5, "sec": 0, "h": "Why we do it in short goes", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 993
+   "depth": 1159
   },
   {
    "id": "ECO.R1.e3",
@@ -1188,10 +1199,11 @@
     "planning poker"
    ],
    "refs": [
-    {"ch": 4, "sec": 2, "h": "How long will it take?", "auto": true}
+    {"ch": 4, "sec": 2, "h": "How long will it take?", "auto": true},
+    {"ch": 5, "sec": 4, "h": "How big is it?", "auto": true}
    ],
    "status": "explained",
-   "depth": 163
+   "depth": 255
   },
   {
    "id": "ECO.R1.e7",
@@ -1347,10 +1359,11 @@
     "backlog refinement"
    ],
    "refs": [
-    {"ch": 3, "sec": 3, "h": "Small enough to finish", "auto": true}
+    {"ch": 3, "sec": 3, "h": "Small enough to finish", "auto": true},
+    {"ch": 5, "sec": 3, "h": "What goes on a slate", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 122
+   "depth": 287
   },
   {
    "id": "ECO.R3",
@@ -1374,10 +1387,11 @@
     "backlog prioritization"
    ],
    "refs": [
-    {"ch": 3, "sec": 5, "h": "A sink and one ring", "auto": true}
+    {"ch": 3, "sec": 5, "h": "A sink and one ring", "auto": true},
+    {"ch": 5, "sec": 5, "h": "Pull, don't push", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 81
+   "depth": 124
   },
   {
    "id": "ECO.R3.e1",
@@ -1492,10 +1506,11 @@
     "measurement system"
    ],
    "refs": [
-    {"ch": 1, "sec": 3, "h": "One line they could all act on", "auto": true}
+    {"ch": 1, "sec": 3, "h": "One line they could all act on", "auto": true},
+    {"ch": 5, "sec": 10, "h": "What to count", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 29
+   "depth": 49
   },
   {
    "id": "ECO.R3.e6",
@@ -2000,10 +2015,11 @@
     "control charts?"
    ],
    "refs": [
-    {"ch": 3, "sec": 8, "h": "Who says it's finished?", "auto": true}
+    {"ch": 3, "sec": 8, "h": "Who says it's finished?", "auto": true},
+    {"ch": 5, "sec": 3, "h": "What goes on a slate", "auto": true}
    ],
-   "status": "explained",
-   "depth": 12
+   "status": "independently assessed",
+   "depth": 41
   },
   {
    "id": "ECO.R7.e1",
@@ -2022,10 +2038,11 @@
     "quality standards"
    ],
    "refs": [
-    {"ch": 3, "sec": 8, "h": "Who says it's finished?", "auto": true}
+    {"ch": 3, "sec": 8, "h": "Who says it's finished?", "auto": true},
+    {"ch": 5, "sec": 3, "h": "What goes on a slate", "auto": true}
    ],
-   "status": "explained",
-   "depth": 12
+   "status": "independently assessed",
+   "depth": 41
   },
   {
    "id": "ECO.R7.e2",
@@ -2132,9 +2149,11 @@
     "statistical sampling",
     "control limits"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 5, "sec": 7, "h": "Looking after the work itself", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 49
   },
   {
    "id": "ECO.R7.e7",
@@ -2154,9 +2173,12 @@
     "retrospectives?",
     "lean (thinking|principles|management)"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 5, "sec": 2, "h": "Once round", "auto": true},
+    {"ch": 5, "sec": 8, "h": "One small change at a time", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 52
   },
   {
    "id": "ECO.R8",
@@ -2182,10 +2204,11 @@
    "refs": [
     {"ch": 4, "sec": 3, "h": "What has to wait", "auto": true},
     {"ch": 4, "sec": 4, "h": "There's only the one crane", "auto": true},
-    {"ch": 4, "sec": 9, "h": "Something in the way", "auto": true}
+    {"ch": 4, "sec": 9, "h": "Something in the way", "auto": true},
+    {"ch": 5, "sec": 5, "h": "Pull, don't push", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 228
+   "depth": 288
   },
   {
    "id": "ECO.R8.e1",
@@ -2206,9 +2229,11 @@
     "continuous flow",
     "on-demand scheduling"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 5, "sec": 5, "h": "Pull, don't push", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 13
   },
   {
    "id": "ECO.R8.e2",
@@ -2251,9 +2276,11 @@
     "leads? and lags?",
     "velocity"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 5, "sec": 4, "h": "How big is it?", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 133
   },
   {
    "id": "ECO.R8.e4",
@@ -2273,10 +2300,11 @@
     "velocity"
    ],
    "refs": [
-    {"ch": 4, "sec": 2, "h": "How long will it take?", "auto": true}
+    {"ch": 4, "sec": 2, "h": "How long will it take?", "auto": true},
+    {"ch": 5, "sec": 4, "h": "How big is it?", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 107
+   "depth": 148
   },
   {
    "id": "ECO.R8.e5",
@@ -2350,9 +2378,11 @@
     "cycle time",
     "lead time"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 5, "sec": 5, "h": "Pull, don't push", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 47
   },
   {
    "id": "ECO.R8.e8",
@@ -2373,9 +2403,11 @@
     "cumulative flow",
     "earned schedule"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 5, "sec": 6, "h": "Three lines worth reading", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 46
   },
   {
    "id": "ECO.R9",
@@ -2396,9 +2428,13 @@
     "artifacts?",
     "status reports?"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 5, "sec": 4, "h": "How big is it?", "auto": true},
+    {"ch": 5, "sec": 6, "h": "Three lines worth reading", "auto": true},
+    {"ch": 5, "sec": 10, "h": "What to count", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 126
   },
   {
    "id": "ECO.R9.e1",
@@ -2438,9 +2474,11 @@
     "Kanban board",
     "task board"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 5, "sec": 10, "h": "What to count", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 29
   },
   {
    "id": "ECO.R9.e3",
@@ -2522,9 +2560,12 @@
     "CPI\\b",
     "SPI\\b"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 5, "sec": 4, "h": "How big is it?", "auto": true},
+    {"ch": 5, "sec": 6, "h": "Three lines worth reading", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 87
   },
   {
    "id": "ECO.R9.e7",
@@ -2563,9 +2604,12 @@
     "process audit",
     "artifact (review|cleanup)"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 5, "sec": 2, "h": "Once round", "auto": true},
+    {"ch": 5, "sec": 8, "h": "One small change at a time", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 52
   },
   {
    "id": "ECO.R10",
@@ -2626,9 +2670,11 @@
     "phase gates?",
     "success criteria"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 5, "sec": 3, "h": "What goes on a slate", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 29
   },
   {
    "id": "ECO.R10.e3",
@@ -2669,9 +2715,12 @@
     "archiv(e|ing) (project )?records",
     "financial closure"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 5, "sec": 2, "h": "Once round", "auto": true},
+    {"ch": 5, "sec": 8, "h": "One small change at a time", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 52
   },
   {
    "id": "ECO.B1",
@@ -2737,9 +2786,11 @@
     "measures of success",
     "project success"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 5, "sec": 10, "h": "What to count", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 78
   },
   {
    "id": "ECO.B1.e3",
@@ -3053,10 +3104,12 @@
     "escalat(e|ion)"
    ],
    "refs": [
-    {"ch": 4, "sec": 9, "h": "Something in the way", "auto": true}
+    {"ch": 4, "sec": 9, "h": "Something in the way", "auto": true},
+    {"ch": 5, "sec": 5, "h": "Pull, don't push", "auto": true},
+    {"ch": 5, "sec": 6, "h": "Three lines worth reading", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 12
+   "depth": 127
   },
   {
    "id": "ECO.B4.e1",
@@ -3075,10 +3128,11 @@
     "blocked (work|items?)"
    ],
    "refs": [
-    {"ch": 4, "sec": 9, "h": "Something in the way", "auto": true}
+    {"ch": 4, "sec": 9, "h": "Something in the way", "auto": true},
+    {"ch": 5, "sec": 6, "h": "Three lines worth reading", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 12
+   "depth": 70
   },
   {
    "id": "ECO.B4.e2",
@@ -3119,10 +3173,11 @@
     "swarm(ing)?"
    ],
    "refs": [
-    {"ch": 4, "sec": 9, "h": "Something in the way", "auto": true}
+    {"ch": 4, "sec": 9, "h": "Something in the way", "auto": true},
+    {"ch": 5, "sec": 5, "h": "Pull, don't push", "auto": true}
    ],
    "status": "practiced",
-   "depth": 73
+   "depth": 102
   },
   {
    "id": "ECO.B4.e4",
@@ -3164,7 +3219,7 @@
    "refs": [
     {"ch": 4, "sec": 9, "h": "Something in the way", "auto": true}
    ],
-   "status": "explained",
+   "status": "independently assessed",
    "depth": 69
   },
   {
@@ -3378,10 +3433,12 @@
     "Kaizen"
    ],
    "refs": [
-    {"ch": 1, "sec": 2, "h": "Who can stop it", "auto": true}
+    {"ch": 1, "sec": 2, "h": "Who can stop it", "auto": true},
+    {"ch": 5, "sec": 2, "h": "Once round", "auto": true},
+    {"ch": 5, "sec": 8, "h": "One small change at a time", "auto": true}
    ],
    "status": "explained",
-   "depth": 18
+   "depth": 70
   },
   {
    "id": "ECO.B6.e1",
@@ -3398,9 +3455,12 @@
     "post-mortems?",
     "retrospectives?"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 5, "sec": 2, "h": "Once round", "auto": true},
+    {"ch": 5, "sec": 8, "h": "One small change at a time", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 52
   },
   {
    "id": "ECO.B6.e2",
@@ -3419,9 +3479,12 @@
     "process improvement",
     "retrospectives?"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 5, "sec": 2, "h": "Once round", "auto": true},
+    {"ch": 5, "sec": 8, "h": "One small change at a time", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 52
   },
   {
    "id": "ECO.B6.e3",

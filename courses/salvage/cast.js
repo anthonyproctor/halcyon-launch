@@ -245,6 +245,25 @@ C.cast.push(
    ],
    quote:{unlock:3, text:`Every time I got it undone it did itself up again.`},
    ties:[{id:`dov`, unlock:2, text:`Dives for him.`}]
+ },
+ {
+   id:`fraser`,
+   name:`Fraser`,
+   role:`Minds a radar at the rocket range, 32.`,
+   firstChapter:5,
+   speaker:`Fraser`,
+   look:`Man, 32, dark hair, very dark eyes, a broken nose, a wool jumper with a hole in it.`,
+   sections:[
+     {
+       unlock:5,
+       title:`The hut`,
+       body:[
+         `He works nights on the headland at the far end of Skarra, under a radar dish, and he grew up speaking Gaelic.`
+       ]
+     }
+   ],
+   quote:{unlock:5, text:`You'll be the wreck.`},
+   ties:[]
  }
 );
 })();
