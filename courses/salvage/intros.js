@@ -17,5 +17,17 @@
      [`Una MacAulay`,`The harbormaster on Skarra. So far she's only been a voice.`]
    ],
    fresh:[]
+ },
+ 3:{
+   prev:[
+     `Inês Duarte's alive behind a wall inside the wreck. Somebody cut her air in the night. While the water came up, she wrote four words on a slate and held it over her head to keep them dry.`
+   ],
+   who:[
+     [`Jory`,`Tamsin's twin.`],
+     [`Dov`,`He runs the divers.`],
+     [`Zadie`,`She does the sums.`],
+     [`Peg and Robbie`,`The two riggers.`]
+   ],
+   fresh:[]
  }
 };})();

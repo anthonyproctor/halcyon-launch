@@ -194,6 +194,11 @@ C.cast.push(
        unlock:2,
        title:`How she plays`,
        body:[`She cheats at noughts and crosses, and she'd like a cheese sandwich. No onion.`]
+     },
+     {
+       unlock:3,
+       title:`The way she goes`,
+       body:[`She knows her way across the bridge in the dark. It's the way she goes when she's late.`]
      }
    ],
    quote:{unlock:2, text:`I KNOCK ALL DAY`},
@@ -217,6 +222,23 @@ C.cast.push(
    ],
    quote:{unlock:2, text:`She'd have been so tired.`},
    ties:[{id:`selby`, unlock:2, text:`Works for him.`}]
+ },
+ {
+   id:`diver`,
+   name:`The diver`,
+   role:`One of Dov's three.`,
+   firstChapter:2,
+   speaker:`Diver`,
+   look:`Woman, 30s, square shouldered, short wet hair, one fingernail missing.`,
+   sections:[
+     {
+       unlock:3,
+       title:`Bottom clip`,
+       body:[`She dives for Dov. She lost a fingernail to the bottom clip, and then she went back down.`]
+     }
+   ],
+   quote:{unlock:3, text:`Every time I got it undone it did itself up again.`},
+   ties:[{id:`dov`, unlock:2, text:`Dives for him.`}]
  }
 );
 })();

@@ -433,10 +433,11 @@
     "scrum master"
    ],
    "refs": [
-    {"ch": 1, "sec": 5, "h": "Two tides at a time", "auto": true}
+    {"ch": 1, "sec": 5, "h": "Two tides at a time", "auto": true},
+    {"ch": 3, "sec": 4, "h": "Thirty slates and air for six", "auto": true}
    ],
    "status": "explained",
-   "depth": 147
+   "depth": 234
   },
   {
    "id": "ECO.P4",
@@ -1035,9 +1036,11 @@
     "tailoring",
     "project charter"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 3, "sec": 7, "h": "How risky is it, really?", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 25
   },
   {
    "id": "ECO.R1.e1",
@@ -1056,9 +1059,11 @@
     "Cynefin",
     "suitability filter"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 3, "sec": 7, "h": "How risky is it, really?", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 145
   },
   {
    "id": "ECO.R1.e2",
@@ -1082,10 +1087,12 @@
    "refs": [
     {"ch": 1, "sec": 4, "h": "What's locked and what's loose", "auto": true},
     {"ch": 1, "sec": 5, "h": "Two tides at a time", "auto": true},
-    {"ch": 2, "sec": 6, "h": "Fifteen minutes, standing up", "auto": true}
+    {"ch": 2, "sec": 6, "h": "Fifteen minutes, standing up", "auto": true},
+    {"ch": 3, "sec": 3, "h": "Small enough to finish", "auto": true},
+    {"ch": 3, "sec": 7, "h": "How risky is it, really?", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 532
+   "depth": 662
   },
   {
    "id": "ECO.R1.e3",
@@ -1144,9 +1151,11 @@
     "baselines?",
     "management plans?"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 3, "sec": 7, "h": "How risky is it, really?", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 25
   },
   {
    "id": "ECO.R1.e6",
@@ -1190,7 +1199,7 @@
     "cross-team dependencies"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -1253,9 +1262,12 @@
     "scope creep",
     "requirements"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 3, "sec": 2, "h": "What's in and what's out", "auto": true},
+    {"ch": 3, "sec": 3, "h": "Small enough to finish", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 294
   },
   {
    "id": "ECO.R2.e1",
@@ -1275,9 +1287,11 @@
     "out of scope",
     "exclusions"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 3, "sec": 2, "h": "What's in and what's out", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 82
   },
   {
    "id": "ECO.R2.e2",
@@ -1319,9 +1333,11 @@
     "user stor(y|ies)",
     "backlog refinement"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 3, "sec": 3, "h": "Small enough to finish", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 122
   },
   {
    "id": "ECO.R3",
@@ -1344,9 +1360,11 @@
     "WIP limits?|limits? (on )?(WIP|work in progress)|limit WIP",
     "backlog prioritization"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 3, "sec": 5, "h": "A sink and one ring", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 81
   },
   {
    "id": "ECO.R3.e1",
@@ -1364,9 +1382,11 @@
     "benefits",
     "outcomes?"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 3, "sec": 0, "h": "Is she worth it?", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 79
   },
   {
    "id": "ECO.R3.e2",
@@ -1387,9 +1407,11 @@
     "Kanban",
     "pull system"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 3, "sec": 4, "h": "Thirty slates and air for six", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 136
   },
   {
    "id": "ECO.R3.e3",
@@ -1411,9 +1433,11 @@
     "continuous flow",
     "value flow"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 3, "sec": 5, "h": "A sink and one ring", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 81
   },
   {
    "id": "ECO.R3.e4",
@@ -1431,9 +1455,11 @@
     "value stream",
     "cost of delay"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 3, "sec": 0, "h": "Is she worth it?", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 38
   },
   {
    "id": "ECO.R3.e5",
@@ -1455,7 +1481,7 @@
    "refs": [
     {"ch": 1, "sec": 3, "h": "One line they could all act on", "auto": true}
    ],
-   "status": "explained",
+   "status": "independently assessed",
    "depth": 29
   },
   {
@@ -1476,9 +1502,11 @@
     "feature toggles?",
     "release options?"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 3, "sec": 5, "h": "A sink and one ring", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 117
   },
   {
    "id": "ECO.R4",
@@ -1958,9 +1986,11 @@
     "acceptance criteria",
     "control charts?"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 3, "sec": 8, "h": "Who says it's finished?", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 12
   },
   {
    "id": "ECO.R7.e1",
@@ -1978,9 +2008,11 @@
     "definition of done",
     "quality standards"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 3, "sec": 8, "h": "Who says it's finished?", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 12
   },
   {
    "id": "ECO.R7.e2",
@@ -2720,9 +2752,11 @@
     "HIPAA\\b",
     "health and safety"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 3, "sec": 9, "h": "What the rule covers", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 73
   },
   {
    "id": "ECO.B2.e1",
@@ -2742,7 +2776,7 @@
     "legal requirements"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -2761,7 +2795,7 @@
     "compliance classification"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
