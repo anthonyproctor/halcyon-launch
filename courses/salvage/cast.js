@@ -383,6 +383,40 @@ C.cast.push(
    ],
    quote:{unlock:9, text:`It does that.`},
    ties:[{id:`tamsin`, unlock:9, text:`He's got something she needs.`}]
+ },
+ {
+   id:`newhand`,
+   name:`The new one`,
+   role:`Nineteen, and new.`,
+   firstChapter:10,
+   speaker:`New hand`,
+   look:`Person, 19, slight, short brown hair, big ears, a thin hoodie, arms wrapped round themselves.`,
+   sections:[
+     {
+       unlock:10,
+       title:`Second day`,
+       body:[`The yard sent them over with no coat. They say what they see, and they go red when they say it.`]
+     }
+   ],
+   quote:{unlock:10, text:`Can I put one?`},
+   ties:[{id:`tamsin`, unlock:10, text:`Works for her.`}]
+ },
+ {
+   id:`hammerman`,
+   name:`The man with the hammer`,
+   role:`He's from Aberdeen, and he checks things.`,
+   firstChapter:10,
+   speaker:`Man with the hammer`,
+   look:`Man, 50s, square, bald, ear defenders round his neck, a small hammer in his hand.`,
+   sections:[
+     {
+       unlock:10,
+       title:`The hammer`,
+       body:[`He hits a thing and he listens to it. He came out behind a tug and he was sick all the way.`]
+     }
+   ],
+   quote:{unlock:10, text:`Listen.`},
+   ties:[{id:`tamsin`, unlock:10, text:`He doesn't mind if she likes him.`}]
  }
 );
 })();

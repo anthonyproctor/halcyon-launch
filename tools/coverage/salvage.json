@@ -117,10 +117,11 @@
     "Ishikawa"
    ],
    "refs": [
-    {"ch": 1, "sec": 3, "h": "One line they could all act on", "auto": true}
+    {"ch": 1, "sec": 3, "h": "One line they could all act on", "auto": true},
+    {"ch": 10, "sec": 4, "h": "Why does it keep doing that?", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 65
+   "depth": 124
   },
   {
    "id": "ECO.P2",
@@ -326,10 +327,11 @@
     "team charter"
    ],
    "refs": [
-    {"ch": 5, "sec": 3, "h": "What goes on a slate", "auto": true}
+    {"ch": 5, "sec": 3, "h": "What goes on a slate", "auto": true},
+    {"ch": 10, "sec": 5, "h": "Building it in", "auto": true}
    ],
    "status": "practiced",
-   "depth": 29
+   "depth": 53
   },
   {
    "id": "ECO.P3.e2",
@@ -1139,10 +1141,11 @@
     {"ch": 4, "sec": 8, "h": "A name on every line", "auto": true},
     {"ch": 5, "sec": 0, "h": "Why we do it in short goes", "auto": true},
     {"ch": 6, "sec": 10, "h": "Enough hands", "auto": true},
-    {"ch": 8, "sec": 8, "h": "On the same rope", "auto": true}
+    {"ch": 8, "sec": 8, "h": "On the same rope", "auto": true},
+    {"ch": 10, "sec": 5, "h": "Building it in", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 1356
+   "depth": 1421
   },
   {
    "id": "ECO.R1.e3",
@@ -1162,10 +1165,11 @@
    ],
    "refs": [
     {"ch": 4, "sec": 1, "h": "What don't we know yet?", "auto": true},
-    {"ch": 8, "sec": 7, "h": "Fuel, birds and the bill", "auto": true}
+    {"ch": 8, "sec": 7, "h": "Fuel, birds and the bill", "auto": true},
+    {"ch": 10, "sec": 8, "h": "What about after?", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 79
+   "depth": 142
   },
   {
    "id": "ECO.R1.e4",
@@ -1526,10 +1530,11 @@
     "cost of delay"
    ],
    "refs": [
-    {"ch": 3, "sec": 0, "h": "Is she worth it?", "auto": true}
+    {"ch": 3, "sec": 0, "h": "Is she worth it?", "auto": true},
+    {"ch": 10, "sec": 4, "h": "Why does it keep doing that?", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 38
+   "depth": 111
   },
   {
    "id": "ECO.R3.e5",
@@ -2123,10 +2128,12 @@
    ],
    "refs": [
     {"ch": 3, "sec": 8, "h": "Who says it's finished?", "auto": true},
-    {"ch": 5, "sec": 3, "h": "What goes on a slate", "auto": true}
+    {"ch": 5, "sec": 3, "h": "What goes on a slate", "auto": true},
+    {"ch": 10, "sec": 1, "h": "Before, during and after", "auto": true},
+    {"ch": 10, "sec": 5, "h": "Building it in", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 41
+   "depth": 102
   },
   {
    "id": "ECO.R7.e1",
@@ -2146,10 +2153,12 @@
    ],
    "refs": [
     {"ch": 3, "sec": 8, "h": "Who says it's finished?", "auto": true},
-    {"ch": 5, "sec": 3, "h": "What goes on a slate", "auto": true}
+    {"ch": 5, "sec": 3, "h": "What goes on a slate", "auto": true},
+    {"ch": 10, "sec": 0, "h": "Good enough for what?", "auto": true},
+    {"ch": 10, "sec": 5, "h": "Building it in", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 41
+   "depth": 86
   },
   {
    "id": "ECO.R7.e2",
@@ -2170,9 +2179,11 @@
     "histograms?",
     "scatter diagrams?"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 10, "sec": 4, "h": "Why does it keep doing that?", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 169
   },
   {
    "id": "ECO.R7.e3",
@@ -2190,9 +2201,11 @@
     "process analysis",
     "design for X"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 10, "sec": 1, "h": "Before, during and after", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 52
   },
   {
    "id": "ECO.R7.e4",
@@ -2209,9 +2222,11 @@
     "standards compliance",
     "compliance requirements"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 10, "sec": 0, "h": "Good enough for what?", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 66
   },
   {
    "id": "ECO.R7.e5",
@@ -2234,10 +2249,12 @@
    ],
    "refs": [
     {"ch": 4, "sec": 1, "h": "What don't we know yet?", "auto": true},
-    {"ch": 8, "sec": 7, "h": "Fuel, birds and the bill", "auto": true}
+    {"ch": 8, "sec": 7, "h": "Fuel, birds and the bill", "auto": true},
+    {"ch": 10, "sec": 2, "h": "What it costs to be wrong", "auto": true},
+    {"ch": 10, "sec": 8, "h": "What about after?", "auto": true}
    ],
-   "status": "explained",
-   "depth": 79
+   "status": "independently assessed",
+   "depth": 163
   },
   {
    "id": "ECO.R7.e6",
@@ -2258,10 +2275,13 @@
     "control limits"
    ],
    "refs": [
-    {"ch": 5, "sec": 7, "h": "Looking after the work itself", "auto": true}
+    {"ch": 5, "sec": 7, "h": "Looking after the work itself", "auto": true},
+    {"ch": 10, "sec": 1, "h": "Before, during and after", "auto": true},
+    {"ch": 10, "sec": 2, "h": "What it costs to be wrong", "auto": true},
+    {"ch": 10, "sec": 3, "h": "Is it wandering, or is it going somewhere?", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 49
+   "depth": 419
   },
   {
    "id": "ECO.R7.e7",
@@ -2283,10 +2303,11 @@
    ],
    "refs": [
     {"ch": 5, "sec": 2, "h": "Once round", "auto": true},
-    {"ch": 5, "sec": 8, "h": "One small change at a time", "auto": true}
+    {"ch": 5, "sec": 8, "h": "One small change at a time", "auto": true},
+    {"ch": 10, "sec": 9, "h": "So the next lot don't have to", "auto": true}
    ],
    "status": "practiced",
-   "depth": 52
+   "depth": 83
   },
   {
    "id": "ECO.R8",
@@ -2791,10 +2812,11 @@
     "success criteria"
    ],
    "refs": [
-    {"ch": 5, "sec": 3, "h": "What goes on a slate", "auto": true}
+    {"ch": 5, "sec": 3, "h": "What goes on a slate", "auto": true},
+    {"ch": 10, "sec": 5, "h": "Building it in", "auto": true}
    ],
    "status": "explained",
-   "depth": 29
+   "depth": 53
   },
   {
    "id": "ECO.R10.e3",
@@ -2957,10 +2979,12 @@
    ],
    "refs": [
     {"ch": 3, "sec": 9, "h": "What the rule covers", "auto": true},
-    {"ch": 9, "sec": 7, "h": "When what turns up isn't what you ordered", "auto": true}
+    {"ch": 9, "sec": 7, "h": "When what turns up isn't what you ordered", "auto": true},
+    {"ch": 10, "sec": 6, "h": "Whose rule is it?", "auto": true},
+    {"ch": 10, "sec": 7, "h": "Prove it", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 183
+   "depth": 288
   },
   {
    "id": "ECO.B2.e1",
@@ -2979,9 +3003,11 @@
     "sustainability requirements",
     "legal requirements"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 10, "sec": 6, "h": "Whose rule is it?", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 10
   },
   {
    "id": "ECO.B2.e2",
@@ -2998,9 +3024,11 @@
     "compliance (register|matrix)",
     "compliance classification"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 10, "sec": 6, "h": "Whose rule is it?", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 10
   },
   {
    "id": "ECO.B2.e3",
@@ -3018,9 +3046,11 @@
     "control (failures?|weaknesses?)",
     "regulatory exposure"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 10, "sec": 6, "h": "Whose rule is it?", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 42
   },
   {
    "id": "ECO.B2.e4",
@@ -3038,9 +3068,12 @@
     "traceability",
     "controls testing"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 10, "sec": 1, "h": "Before, during and after", "auto": true},
+    {"ch": 10, "sec": 7, "h": "Prove it", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 62
   },
   {
    "id": "ECO.B2.e5",
@@ -3059,9 +3092,11 @@
     "fines?\\b",
     "legal exposure"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 10, "sec": 7, "h": "Prove it", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 95
   },
   {
    "id": "ECO.B2.e6",
@@ -3079,9 +3114,11 @@
     "compliance owner",
     "preventive actions?"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 10, "sec": 7, "h": "Prove it", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 99
   },
   {
    "id": "ECO.B2.e7",
@@ -3098,9 +3135,11 @@
     "audit findings",
     "conformance"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 10, "sec": 7, "h": "Prove it", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 53
   },
   {
    "id": "ECO.B3",
@@ -3590,10 +3629,11 @@
    "refs": [
     {"ch": 1, "sec": 2, "h": "Who can stop it", "auto": true},
     {"ch": 5, "sec": 2, "h": "Once round", "auto": true},
-    {"ch": 5, "sec": 8, "h": "One small change at a time", "auto": true}
+    {"ch": 5, "sec": 8, "h": "One small change at a time", "auto": true},
+    {"ch": 10, "sec": 9, "h": "So the next lot don't have to", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 70
+   "depth": 131
   },
   {
    "id": "ECO.B6.e1",
@@ -3636,10 +3676,11 @@
    ],
    "refs": [
     {"ch": 5, "sec": 2, "h": "Once round", "auto": true},
-    {"ch": 5, "sec": 8, "h": "One small change at a time", "auto": true}
+    {"ch": 5, "sec": 8, "h": "One small change at a time", "auto": true},
+    {"ch": 10, "sec": 9, "h": "So the next lot don't have to", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 52
+   "depth": 83
   },
   {
    "id": "ECO.B6.e3",
@@ -3659,10 +3700,11 @@
     "process assets"
    ],
    "refs": [
-    {"ch": 1, "sec": 2, "h": "Who can stop it", "auto": true}
+    {"ch": 1, "sec": 2, "h": "Who can stop it", "auto": true},
+    {"ch": 10, "sec": 9, "h": "So the next lot don't have to", "auto": true}
    ],
-   "status": "explained",
-   "depth": 18
+   "status": "independently assessed",
+   "depth": 32
   },
   {
    "id": "ECO.B7",

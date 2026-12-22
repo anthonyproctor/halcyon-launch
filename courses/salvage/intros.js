@@ -116,5 +116,22 @@
      [`Kester`,`The first officer. He's got a gray boat.`]
    ],
    fresh:[]
+ },
+ 10:{
+   prev:[
+     `Greer's signed off a different job, with a wall, a new wire and a brake that nobody has to hold. I've told Jory the last thing I was keeping from him. And Una's put the key to the harbor down next to her son's slate.`
+   ],
+   who:[
+     [`Zadie`,`She does the sums.`],
+     [`Jory`,`My twin.`],
+     [`Dov`,`He runs the divers.`],
+     [`Greer`,`The government's salvage officer.`],
+     [`Peg and Robbie`,`The two riggers.`],
+     [`Inês`,`The ship's second officer.`],
+     [`The uncle`,`He sold me the wire.`],
+     [`The constable`,`He's after Kester.`],
+     [`The new one`,`Nineteen, and just started.`]
+   ],
+   fresh:[]
  }
 };})();
