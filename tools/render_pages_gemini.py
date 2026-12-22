@@ -65,7 +65,8 @@ SAY.update({"EXT0412": "E X T zero four one two", "WPA2": "W P A two", "WPA3": "
 SAY_RE = re.compile(r"(?<![\w-])(" + "|".join(map(re.escape, sorted(SAY, key=len, reverse=True))) + r")(?![\w-])")
 def say(t): return SAY_RE.sub(lambda m: SAY[m.group(1)], t)
 # a source word heard as one of these in its segment means a mispronunciation: the segment is re-rolled
-HEARD_WRONG = {"lupe": {"loop", "loupe"}, "teo": {"theo"}, "bea": {"bia"}, "sol": {"seoul", "soul"}, "ares": {"airy", "air", "area", "areas"}, "okafor": {"okaphor", "okafo", "okufo"}, "halcyon": {"halcion"}}
+HEARD_WRONG = {"lupe": {"loop", "loupe"}, "teo": {"theo"}, "bea": {"bia"}, "sol": {"seoul", "soul"}, "ares": {"airy", "air", "area", "areas"}, "okafor": {"okaphor", "okafo", "okufo"}, "halcyon": {"halcion"},
+    "dov": {"dad", "dub", "dubs", "doug", "duff", "doof", "dav", "dave", "doe", "darwin", "though", "theyll"}, "dovs": {"dads", "dubs", "dub", "daves", "darwin"}}
 
 spec = json.load(open(sys.argv[1]))
 RAW = {pid: json.dumps(segs, sort_keys=True, ensure_ascii=False) for pid, segs in spec["pages"].items()}  # each page as given, for its fingerprint
@@ -207,7 +208,7 @@ SAY_COURSE = {"pilot": {"35R": "three five right", "35L": "three five left", "17
     "I KNEW THERE WERE SIX. I SAID HOLD IT. I'D SAY IT AGAIN, WITH THE WALL": "I knew there were six. I said hold it. I'd say it again, with the wall",
     "I KNEW HE'D NO JACKET ON": "I knew he'd no jacket on",
     "IT WAS ON MY CHAIR. I'D GO DOWN SOONER": "It was on my chair. I'd go down sooner"}}
-if course == "salvage" and int(spec.get("num") or 1) > 1: SAY_COURSE["salvage"]["Dov"] = "Dohv"  # chapter 1 is recorded without it, and its requests must not change
+if course == "salvage" and int(spec.get("num") or 1) > 1: SAY_COURSE["salvage"].update({"Dov": "Doughv", "Dov said": "Doughv said", "DON'T KNOW. DOV'S IN": "Don't know. Doughv's in"})  # rhymes with stove: best of six spellings (2026-12-22); chapter 1 is recorded without it, and its requests must not change
 if SAY_COURSE.get(course):
     SAY.update(SAY_COURSE[course])
     SAY_RE = re.compile(r"(?<![\w-])(" + "|".join(map(re.escape, sorted(SAY, key=len, reverse=True))) + r")(?![\w-])")

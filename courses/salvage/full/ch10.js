@@ -993,7 +993,7 @@
     `He'd thought somebody was coming.`,
     `I went out on deck and I looked over the side. She'd got her face turned up. She'd been saying it for three weeks to anyone who'd listen. I nodded. She didn't cry. She shut her eyes, and she put her forehead on the ship, and she said something to it in Portuguese.`,
     `I rang Una, because I'd promised her everything. She'd had a candle lit for him since the first night. <span class="said" data-who="Una" data-tone="Quiet, level, slow.">"I'll leave it in, then,"</span> Una said.`,
-    `<span class="said" data-who="Constable" data-tone="Low, level, grim.">"On the outside,"</span> I heard the constable say, in the passage, into his radio. <span class="said" data-who="Constable">"Aye. Never mind waiting for the paint. Go and get him."</span>`,
+    `<span class="said" data-who="Constable" data-tone="Low, level, plain.">"On the outside,"</span> I heard the constable say, in the passage, into his radio. <span class="said" data-who="Constable">"Aye. Never mind waiting for the paint. Go and get him."</span>`,
     `Inês's locker was just along from there, the one with the other recorder in it. It was a tin locker, like you have at school, and it was crushed as flat as a book, and half the ship was sat on top of it.`,
     `<span class="said" data-who="Tamsin">"Can you get it out?"</span> I asked the inspector, on the deck, with everybody stood about. Not here, she said, and she'd been down on her knees with her arm in the gap up to the shoulder, so I knew it wasn't only the rules. It'd have to be cut, in a dry dock, in Stornoway. It'd have to go with her.`,
     `<span class="said" data-who="Fitter">"So will the oil,"</span> the engineer said. There were thirty tons of it left, and it had got so cold that it had gone like tar. He'd put a pump in it and gone to get the hose, and when he came back the pump was stood up by itself. He'd been right up into the bow, as well, to put his hand on the big valves down there. They were shut.`,
@@ -1009,7 +1009,7 @@
     `The constable was stood by the rail with his radio against his ear, and he wasn't saying anything.`,
     `<span class="said" data-who="Tamsin">"Have they got him?"</span> I said.`,
     `They'd gone straight round to Kester's lodgings. The bed was made, he said. It was like a hotel, there wasn't a crease in it. He'd washed up his cup. He'd paid for the room till Sunday.`,
-    `<span class="said" data-who="Constable" data-tone="Low, slow, grim.">"His boots are gone,"</span> the constable said.`
+    `<span class="said" data-who="Constable" data-tone="Low, slow, plain.">"His boots are gone,"</span> the constable said.`
   ],
   episode:{src:`audio/full-ch10.mp3`, len:`length to come`},
   next:`The Order`

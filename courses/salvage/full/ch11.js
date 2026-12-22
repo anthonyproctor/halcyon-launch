@@ -283,7 +283,7 @@
       text:(s,all,G)=>[
         `I was on a rope ladder with a boat on either side of me.`,
         `Everybody had heard. There was the inspector's boat, and there was one from the yard, and there was a man who'd hired us six pumps. They'd all come at once, and they'd all got the same bit of ladder, and there was a swell getting round the end of the island by then. The boats went out and I had a look at the water. The boats came in and I went up three rungs.`,
-        `<span class="said" data-who="Inspector">"I'd like that captain's door,"</span> the inspector called up. She had to stop for a wave. <span class="said" data-who="Inspector">"Off its hinges, please. Tonight."</span>`,
+        `<span class="said" data-who="Inspector" data-tone="Raised, level, polite.">"I'd like that captain's door,"</span> the inspector called up. She had to stop for a wave. <span class="said" data-who="Inspector">"Off its hinges, please. Tonight."</span>`,
         `The yard wanted their generator. The pump man wanted his pumps, and he'd been told noon. Which noon? He'd been told noon tomorrow, he said, at the quay in Stornoway, and he'd got them booked out on Monday.`,
         `They were both leaning over and shouting. The boats came in again. I ran out of ladder.`],
       opts:[
@@ -393,7 +393,7 @@
         `That was a proper change, so I took it to Greer, and Greer had it back to me in four minutes. Two knots, and not three. Yes. The narrow sound was a no, with nowhere in it to stop. I crossed it off the rope, and I rang Selby and told him why. Then I told the boats. They all said yes, too.`,
         `We slowed down. I was on the front of the Bryony, tying the lamp back on, and there was a noise underneath me like somebody clearing their throat.`,
         `It was an engine. I looked over. The boat on our left hadn't slowed down at all, and he'd cut in to have a look at us, and he was right in under the front, with a man in the back of it eating a sandwich. We came down. I saw the top of his hat, and I could have touched it. We went up. He looked at me with his mouth full. I pointed, and I shouted a word my dad used to say, and he put his foot down and he shot out of there like a pip.`,
-        `<span class="said" data-who="Tamsin">"You said yes!"</span> I shouted.`,
+        `<span class="said" data-who="Tamsin" data-tone="Shouted, sharp.">"You said yes!"</span> I shouted.`,
         `<span class="said" data-who="Lad">"He says he did say yes!"</span> Robbie said, on the radio. <span class="said" data-who="Lad">"He says he agrees with it!"</span>`],
       opts:[
         {t:`Ask Greer if we can go back to three, seeing as half the boats are doing that already.`, s:0, d:{trust:-2,conf:-3,health:-5},
@@ -462,7 +462,7 @@
         `It was twenty to two. I'd never heard Zadie's voice do that. <span class="said" data-who="Zadie">"There's water in the front end. Two spaces. It's not a patch, it's too fast, it's as if somebody's opened a tap."</span>`,
         `I read it off the wall. Everyone off. Starboard side. I said it on the new channel, and they said it back. It took ten minutes, and it was black, and there was sea coming right over her nose by then. The last boat was the yard's. It came in under our side with a dozen of them in it, all in orange, all with their hoods up, and wet through. One had a good coat on with the collar up. Peg had brought the tag board, under her arm. They climbed out over our rail, and some of them got straight in the other boat for Skarra, to make room, and I was counting hats.`,
         `Every tag was off. All of them, except the one that's always on.`,
-        `Greer had seen it on a screen, from Stornoway. <span class="said" data-who="Greer">"Is that everybody?"</span> Greer said. I said yes. <span class="said" data-who="Greer" data-tone="Level, low, grave.">"Then take her west. Deep water, and let her go."</span> There was a bit of a wait. <span class="said" data-who="Greer" data-tone="Low, slow, level.">"I've never given that one before."</span>`,
+        `Greer had seen it on a screen, from Stornoway. <span class="said" data-who="Greer">"Is that everybody?"</span> Greer said. I said yes. <span class="said" data-who="Greer" data-tone="Level, low, plain.">"Then take her west. Deep water, and let her go."</span> There was a bit of a wait. <span class="said" data-who="Greer" data-tone="Low, slow, level.">"I've never given that one before."</span>`,
         `<span class="said" data-who="Tamsin">"What about the beach?"</span>`,
         `<span class="said" data-who="Greer">"There's thirty tons of oil in her, and there's one road in. If she breaks on that sand it's in everything they've got. And there's nobody aboard. Is there?"</span>`,
         `It was right. I'd have said the same, and I told Greer that. Two o'clock came, and all the clocks went back, and it was one o'clock again.`,
@@ -523,9 +523,9 @@
         `<span class="said" data-who="Tamsin" data-tone="Low, tight, unsteady.">"Shut up,"</span> I said.`,
         `It was five past two when I got back in the wheelhouse. I couldn't feel my hands. They were all in there, Dov, and Zadie, and Peg, and Robbie, and the new one, with their sleeves hanging down. I told Greer all of it. The wheel, and his feet, and that he couldn't let go. It'd want divers under her, and cutting gear, and it was black dark, and she was going down by the head.`,
         `<span class="said" data-who="Greer">"How many to get him out?"</span> Greer said.`,
-        `<span class="said" data-who="Dov" data-tone="Low, level, grave.">"Eleven,"</span> Dov said. He'd worked it out coming across.`,
+        `<span class="said" data-who="Dov" data-tone="Low, level, plain.">"Eleven,"</span> Dov said. He'd worked it out coming across.`,
         `Nobody spoke.`,
-        `<span class="said" data-who="Greer" data-tone="Low, level, grave.">"I can't put eleven more under her for one,"</span> Greer said. <span class="said" data-who="Greer">"And if she goes, she'll take that tug down with her, on the wire, and everybody on it. Everyone stays off, Tamsin. Slip the tow, and stand clear. If he can hold, I'll have divers there at first light."</span> There was a long wait. <span class="said" data-who="Greer" data-tone="Low, slow, level.">"I'm sorry."</span>`,
+        `<span class="said" data-who="Greer" data-tone="Low, level, plain.">"I can't put eleven more under her for one,"</span> Greer said. <span class="said" data-who="Greer">"And if she goes, she'll take that tug down with her, on the wire, and everybody on it. Everyone stays off, Tamsin. Slip the tow, and stand clear. If he can hold, I'll have divers there at first light."</span> There was a long wait. <span class="said" data-who="Greer" data-tone="Low, slow, level.">"I'm sorry."</span>`,
         `It was the right order. It was a decent one. We could all do the sum, I'd done the same one myself, with a winch.`,
         `<span class="said" data-who="Tamsin">"If I slip the wire she'll go sideways,"</span> I said. <span class="said" data-who="Tamsin">"He's got an hour."</span>`,
         `<span class="said" data-who="Greer">"I know,"</span> Greer said.`,

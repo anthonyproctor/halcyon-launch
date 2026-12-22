@@ -337,7 +337,7 @@
       text:(s,all,G)=>[
         `I found Murdo sat in the seat of the crane with a book up his jumper.`,
         `He'd got the big pump on his hook, a ton of it, twenty feet up over the engine room hatch. It was turning round, waiting on somebody to say. I was on the end of a guide rope, well out from under it, and every time it came round it took me for a walk.`,
-        `<span class="said" data-who="Tamsin">"What's the book?"</span> I shouted.`,
+        `<span class="said" data-who="Tamsin" data-tone="Shouted, easy.">"What's the book?"</span> I shouted.`,
         `<span class="said" data-who="Murdo" data-tone="Raised, cheerful, guilty.">"It isn't one,"</span> Murdo shouted. He can't do it. He tries, and this great big grin comes up, like a dog that's eaten something.`,
         `It was for his next ticket, the one that lets you plan the heavy lifts. You sit it in Inverness. He'd told everybody. What he hadn't told them was that he'd been on page six since August.`,
         `<span class="said" data-who="Murdo" data-tone="Low, plain, unsure.">"I can lift anything,"</span> he said. He leaned right out of the cab to say it, as quietly as you can shout, with that thing going round between us. <span class="said" data-who="Murdo" data-tone="Low, plain, unsure.">"It's when they write it down. I look at it and it all goes to soup. What if I'm just a boy who's good with a crane?"</span>`,

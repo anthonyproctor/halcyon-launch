@@ -301,7 +301,7 @@
         `The first gust took the deckhouse door off, and Jory was holding the handle.`,
         `It didn't take him far. It dropped him on the hatch with the door on top of him, and he got out from underneath and had a look at his sleeve. That coat had been in the sea on Sunday. It had dried on Tuesday, as stiff as a board, and he'd still got it on.`,
         `<span class="said" data-who="Jory">"It's a good coat,"</span> Jory said.`,
-        `It was ten to six. Una came on the radio, and she didn't do the lamb. <span class="said" data-who="Una" data-tone="Level, quick, grave.">"That gale's not at midnight, Miss Pascoe,"</span> Una said. <span class="said" data-who="Una">"It's past Barra now. You'll have it by eight."</span>`,
+        `It was ten to six. Una came on the radio, and she didn't do the lamb. <span class="said" data-who="Una" data-tone="Level, quick, plain.">"That gale's not at midnight, Miss Pascoe,"</span> Una said. <span class="said" data-who="Una">"It's past Barra now. You'll have it by eight."</span>`,
         `We'd got one hour of daylight. We'd got a new plan with a one in the corner, and everything on it began with the words, at midnight.`,
         `Which way was the wind going to go? Zadie said that if it came round to the north it'd be right behind the barge. How big was the sea going to get in here? And what would the barge's lines stand? Everybody'd got an opinion. They were all shouting them, and the rope round my waist was standing straight out sideways.`],
       opts:[

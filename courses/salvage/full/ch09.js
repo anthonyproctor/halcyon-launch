@@ -434,7 +434,7 @@
     { id:`f9s7`, storyQuiet:true, domain:`Process`, task:`R5`, code:`R5.4`, title:`Three eight one nine`, q:`The certificate's one number out, and the ramp goes up in ten minutes. What do I do about this wire?`,
       text:(s,all,G)=>[
         `Inês went by me at four o'clock, in Una's launch, flat out.`,
-        `<span class="said" data-who="Tamsin">"Where are you off to?"</span> I shouted.`,
+        `<span class="said" data-who="Tamsin" data-tone="Shouted, easy.">"Where are you off to?"</span> I shouted.`,
         `<span class="said" data-who="Inês" data-tone="Raised, quick, eager.">"To fetch a man!"</span> Inês shouted. She'd got a hand up to her mouth. <span class="said" data-who="Inês" data-tone="Raised, quick, eager.">"From the lifeboat! He picked up Kester! He remembers the bag! He says it was so heavy, he said, what's in there, your mother?"</span>`,
         `He lived over on Uist, he'd only come in daylight if somebody fetched him, and the constable was going to give him his tea. She'd be back by eight. She'd asked the constable first. It's nowhere near the ship. All of that she told me at the top of her voice, from one side of the pier to the other, and there were forty people on it waiting for the ferry. There was a gray boat tied up at the steps, on the outside of the pier. Una couldn't shut him out of there, and Inês couldn't see him. I could. I didn't think about it.`,
         `The Saturday ferry's the last one till Monday. She drops her ramp on the pier and she stops for half an hour. Robbie had the shackles already. He'd hung them off the pier and broken them both, and they went where she'd said they would, on the pound. He wouldn't let anybody help.`,

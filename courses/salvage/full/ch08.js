@@ -299,7 +299,7 @@
         `There wasn't anybody on the winch. Murdo was up at the other end with a bacon roll in each hand.`,
         `<span class="said" data-who="Murdo">"That wasn't me,"</span> Murdo said.`,
         `The surveyor had both his hands tucked under his arms. He was having a look at the place where they'd been.`,
-        `It was the pump hand, up on the ridge, looking for the football. His phone had found a wireless called Puffin, and Puffin wanted a password. He'd tried puffin. <span class="said" data-who="Pump hand">"There's a picture of a winch,"</span> he called down. <span class="said" data-who="Pump hand">"It's got a button."</span>`,
+        `It was the pump hand, up on the ridge, looking for the football. His phone had found a wireless called Puffin, and Puffin wanted a password. He'd tried puffin. <span class="said" data-who="Pump hand" data-tone="Raised, slow, plain.">"There's a picture of a winch,"</span> he called down. <span class="said" data-who="Pump hand">"It's got a button."</span>`,
         `PUFFIN, it says on the side of the barge, in letters a foot high.`,
         `It'd be forty minutes to put right, the engineer said. The surveyor looked at the sky.`],
       opts:[

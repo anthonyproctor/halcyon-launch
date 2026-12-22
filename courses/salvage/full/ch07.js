@@ -281,7 +281,7 @@
         `Then all the pumps stopped.`,
         `We all looked at the sea. It had been at my knees. It came up over my belt, all in one go, like something getting on to a bed, and she groaned, and the whole of that deck went down an inch with us on it. Selby's man went up the ladder with the plastic sleeve in his teeth.`,
         `They coughed, and they caught. The engineer had his arm in the fuel tank up to the shoulder, with a stick.`,
-        `<span class="said" data-who="Fitter" data-tone="Low, level, grim.">"She sucked air,"</span> the engineer said. <span class="said" data-who="Fitter">"That's eleven hours. I've rung the depot, and they've shut the account."</span>`,
+        `<span class="said" data-who="Fitter" data-tone="Low, level, plain.">"She sucked air,"</span> the engineer said. <span class="said" data-who="Fitter">"That's eleven hours. I've rung the depot, and they've shut the account."</span>`,
         `<span class="said" data-who="Zadie">"It's eight now,"</span> Zadie said. <span class="said" data-who="Zadie">"Eleven hours is seven o'clock. We need them till the top of the tide."</span>`],
       opts:[
         {t:`Find out what gets us to eight and buy that first. Then work out what it takes to finish.`, s:3, best:true, d:{trust:4,conf:5,health:3},
@@ -342,7 +342,7 @@
       text:(s,all,G)=>[
         `You've only ever seen the one side of her. Round the back of that ridge there's a wall, and it's the bottom of the ship. You've got to stand behind her to pull. So that was where the barge was going.`,
         `So at noon I was hung down the back of her on a rope, with Zadie on the next one. There was a chalk line at the top, dead flat, and that was all we'd got to spend, three million. There were two more coming up from the bottom, and they got a new mark every two tides.`,
-        `Murdo was bringing the barge round underneath us with the workboat. <span class="said" data-who="Murdo" data-tone="Raised, cheerful.">"What about MacAulay Lifts?"</span> he shouted up. <span class="said" data-who="Lad">"It sounds like a hotel!"</span> Robbie shouted down.`,
+        `Murdo was bringing the barge round underneath us with the workboat. <span class="said" data-who="Murdo" data-tone="Raised, cheerful.">"What about MacAulay Lifts?"</span> he shouted up. <span class="said" data-who="Lad" data-tone="Raised, easy.">"It sounds like a hotel!"</span> Robbie shouted down.`,
         `Then the swell got under the barge. It came along that wall like a drawer shutting. <span class="said" data-who="Zadie">"Feet,"</span> Zadie said, and we both got our knees up under our chins, and it went by below us.`,
         `<span class="said" data-who="Zadie">"That's what we've done,"</span> Zadie said, when she could. <span class="said" data-who="Zadie">"One point two million. And that's what it cost us. One point eight."</span>`],
       opts:[
