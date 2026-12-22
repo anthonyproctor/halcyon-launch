@@ -854,9 +854,12 @@
     "explicit knowledge",
     "communities of practice"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 12, "sec": 3, "h": "What she's got in her hands", "auto": true},
+    {"ch": 12, "sec": 4, "h": "Getting people to tell you", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 105
   },
   {
    "id": "ECO.P7.e1",
@@ -874,9 +877,11 @@
     "single point of failure",
     "knowledge gaps?"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 12, "sec": 3, "h": "What she's got in her hands", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 23
   },
   {
    "id": "ECO.P7.e2",
@@ -896,9 +901,11 @@
     "explicit knowledge",
     "tacit knowledge"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 12, "sec": 3, "h": "What she's got in her hands", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 82
   },
   {
    "id": "ECO.P7.e3",
@@ -918,9 +925,11 @@
     "storytelling",
     "knowledge management"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 12, "sec": 4, "h": "Getting people to tell you", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 180
   },
   {
    "id": "ECO.P8",
@@ -1082,7 +1091,7 @@
     {"ch": 1, "sec": 2, "h": "Who can stop it", "auto": true},
     {"ch": 11, "sec": 8, "h": "Can everybody see it?", "auto": true}
    ],
-   "status": "explained",
+   "status": "practiced",
    "depth": 55
   },
   {
@@ -1165,10 +1174,11 @@
     {"ch": 5, "sec": 0, "h": "Why we do it in short goes", "auto": true},
     {"ch": 6, "sec": 10, "h": "Enough hands", "auto": true},
     {"ch": 8, "sec": 8, "h": "On the same rope", "auto": true},
-    {"ch": 10, "sec": 5, "h": "Building it in", "auto": true}
+    {"ch": 10, "sec": 5, "h": "Building it in", "auto": true},
+    {"ch": 12, "sec": 5, "h": "Which bits of paper?", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 1421
+   "depth": 1540
   },
   {
    "id": "ECO.R1.e3",
@@ -1410,9 +1420,11 @@
     "scope baseline",
     "acceptance criteria"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 12, "sec": 1, "h": "Somebody's got to say yes", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 73
   },
   {
    "id": "ECO.R2.e3",
@@ -2159,10 +2171,11 @@
     {"ch": 3, "sec": 8, "h": "Who says it's finished?", "auto": true},
     {"ch": 5, "sec": 3, "h": "What goes on a slate", "auto": true},
     {"ch": 10, "sec": 1, "h": "Before, during and after", "auto": true},
-    {"ch": 10, "sec": 5, "h": "Building it in", "auto": true}
+    {"ch": 10, "sec": 5, "h": "Building it in", "auto": true},
+    {"ch": 12, "sec": 1, "h": "Somebody's got to say yes", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 102
+   "depth": 138
   },
   {
    "id": "ECO.R7.e1",
@@ -2594,10 +2607,12 @@
     {"ch": 5, "sec": 6, "h": "Three lines worth reading", "auto": true},
     {"ch": 5, "sec": 10, "h": "What to count", "auto": true},
     {"ch": 7, "sec": 5, "h": "Planned, earned, spent", "auto": true},
-    {"ch": 7, "sec": 8, "h": "A fixed pot and a moving list", "auto": true}
+    {"ch": 7, "sec": 8, "h": "A fixed pot and a moving list", "auto": true},
+    {"ch": 12, "sec": 5, "h": "Which bits of paper?", "auto": true},
+    {"ch": 12, "sec": 6, "h": "Which one's the real one?", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 194
+   "depth": 278
   },
   {
    "id": "ECO.R9.e1",
@@ -2641,10 +2656,12 @@
     "task board"
    ],
    "refs": [
-    {"ch": 5, "sec": 10, "h": "What to count", "auto": true}
+    {"ch": 5, "sec": 10, "h": "What to count", "auto": true},
+    {"ch": 12, "sec": 5, "h": "Which bits of paper?", "auto": true},
+    {"ch": 12, "sec": 6, "h": "Which one's the real one?", "auto": true}
    ],
    "status": "practiced",
-   "depth": 29
+   "depth": 113
   },
   {
    "id": "ECO.R9.e3",
@@ -2684,9 +2701,11 @@
     "PMIS\\b",
     "single source of truth"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 12, "sec": 6, "h": "Which one's the real one?", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 30
   },
   {
    "id": "ECO.R9.e5",
@@ -2759,7 +2778,7 @@
    "refs": [
     {"ch": 11, "sec": 8, "h": "Can everybody see it?", "auto": true}
    ],
-   "status": "explained",
+   "status": "independently assessed",
    "depth": 75
   },
   {
@@ -2803,9 +2822,11 @@
     "lessons learned",
     "handover"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 12, "sec": 8, "h": "What we'd tell the next lot", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 15
   },
   {
    "id": "ECO.R10.e1",
@@ -2823,9 +2844,11 @@
     "approval of (project )?completion",
     "accepted deliverables"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 12, "sec": 1, "h": "Somebody's got to say yes", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 38
   },
   {
    "id": "ECO.R10.e2",
@@ -2846,10 +2869,11 @@
    ],
    "refs": [
     {"ch": 5, "sec": 3, "h": "What goes on a slate", "auto": true},
-    {"ch": 10, "sec": 5, "h": "Building it in", "auto": true}
+    {"ch": 10, "sec": 5, "h": "Building it in", "auto": true},
+    {"ch": 12, "sec": 0, "h": "Is that it, then?", "auto": true}
    ],
-   "status": "explained",
-   "depth": 53
+   "status": "practiced",
+   "depth": 69
   },
   {
    "id": "ECO.R10.e3",
@@ -2868,9 +2892,11 @@
     "next phase",
     "release readiness"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 12, "sec": 2, "h": "Could they run it without you?", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 94
   },
   {
    "id": "ECO.R10.e4",
@@ -2892,10 +2918,12 @@
    ],
    "refs": [
     {"ch": 5, "sec": 2, "h": "Once round", "auto": true},
-    {"ch": 5, "sec": 8, "h": "One small change at a time", "auto": true}
+    {"ch": 5, "sec": 8, "h": "One small change at a time", "auto": true},
+    {"ch": 12, "sec": 8, "h": "What we'd tell the next lot", "auto": true},
+    {"ch": 12, "sec": 9, "h": "Turning the lights off", "auto": true}
    ],
-   "status": "explained",
-   "depth": 52
+   "status": "independently assessed",
+   "depth": 213
   },
   {
    "id": "ECO.B1",
@@ -2917,10 +2945,11 @@
    ],
    "refs": [
     {"ch": 1, "sec": 2, "h": "Who can stop it", "auto": true},
-    {"ch": 11, "sec": 8, "h": "Can everybody see it?", "auto": true}
+    {"ch": 11, "sec": 8, "h": "Can everybody see it?", "auto": true},
+    {"ch": 12, "sec": 7, "h": "Telling it straight", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 210
+   "depth": 334
   },
   {
    "id": "ECO.B1.e1",
@@ -3197,10 +3226,11 @@
    "refs": [
     {"ch": 4, "sec": 6, "h": "Lock it, then ask", "auto": true},
     {"ch": 7, "sec": 2, "h": "Two jars", "auto": true},
-    {"ch": 11, "sec": 0, "h": "One way in", "auto": true}
+    {"ch": 11, "sec": 0, "h": "One way in", "auto": true},
+    {"ch": 12, "sec": 1, "h": "Somebody's got to say yes", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 121
+   "depth": 194
   },
   {
    "id": "ECO.B3.e1",
@@ -3223,10 +3253,11 @@
    "refs": [
     {"ch": 4, "sec": 6, "h": "Lock it, then ask", "auto": true},
     {"ch": 7, "sec": 2, "h": "Two jars", "auto": true},
-    {"ch": 11, "sec": 0, "h": "One way in", "auto": true}
+    {"ch": 11, "sec": 0, "h": "One way in", "auto": true},
+    {"ch": 12, "sec": 1, "h": "Somebody's got to say yes", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 121
+   "depth": 194
   },
   {
    "id": "ECO.B3.e2",
@@ -3673,10 +3704,11 @@
     {"ch": 1, "sec": 2, "h": "Who can stop it", "auto": true},
     {"ch": 5, "sec": 2, "h": "Once round", "auto": true},
     {"ch": 5, "sec": 8, "h": "One small change at a time", "auto": true},
-    {"ch": 10, "sec": 9, "h": "So the next lot don't have to", "auto": true}
+    {"ch": 10, "sec": 9, "h": "So the next lot don't have to", "auto": true},
+    {"ch": 12, "sec": 8, "h": "What we'd tell the next lot", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 131
+   "depth": 150
   },
   {
    "id": "ECO.B6.e1",
@@ -3695,10 +3727,11 @@
    ],
    "refs": [
     {"ch": 5, "sec": 2, "h": "Once round", "auto": true},
-    {"ch": 5, "sec": 8, "h": "One small change at a time", "auto": true}
+    {"ch": 5, "sec": 8, "h": "One small change at a time", "auto": true},
+    {"ch": 12, "sec": 8, "h": "What we'd tell the next lot", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 52
+   "depth": 71
   },
   {
    "id": "ECO.B6.e2",

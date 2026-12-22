@@ -151,5 +151,22 @@
      [`Selby`,`He owns the ship.`]
    ],
    fresh:[]
+ },
+ 12:{
+   prev:[
+     `Somebody opened the ship from the inside, in the dark, and left. Jory's down there, holding a valve shut with his boots. Greer's told me to slip the tow. I've kept hold of it, I've put my name to that, and I've turned for the big beach.`
+   ],
+   who:[
+     [`Jory`,`My twin.`],
+     [`Lorne`,`Skipper of the tug.`],
+     [`Inês`,`The ship's second officer.`],
+     [`Dov`,`He runs the divers.`],
+     [`Una`,`The harbormaster on Skarra. She's Murdo's mother.`],
+     [`Greer`,`The government's salvage officer.`],
+     [`Selby`,`He owns the ship.`],
+     [`Fraser`,`He minds a radar, and he speaks Gaelic.`],
+     [`Peg and Robbie`,`The two riggers.`]
+   ],
+   fresh:[]
  }
 };})();

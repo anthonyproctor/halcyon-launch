@@ -417,6 +417,32 @@ C.cast.push(
    ],
    quote:{unlock:10, text:`Listen.`},
    ties:[{id:`tamsin`, unlock:10, text:`He doesn't mind if she likes him.`}]
+ },
+ {
+   id:`cook`,
+   name:`The cook`,
+   role:`Cooks on the Bryony.`,
+   firstChapter:12,
+   speaker:`Cook`,
+   look:`Man, 40s, round, tired, a striped apron over a fleece.`,
+   sections:[{unlock:12, title:`Soup`, body:[`He's got two little girls and a very big pot.`]}],
+   quote:{unlock:12, text:`Ask me in the harbor.`},
+   ties:[{id:`lorne`, unlock:12, text:`Works on his tug.`}]
+ },
+ {
+   id:`oldman`,
+   name:`The old man`,
+   role:`Sits on the pier at Skarra.`,
+   firstChapter:4,
+   look:`Man, 84, thin, white hair, a flat hat, shorts in any weather.`,
+   sections:[
+     {
+       unlock:12,
+       title:`Eleven years`,
+       body:[`He was at sea before most of the island was born. He's got very good manners.`]
+     }
+   ],
+   ties:[{id:`tamsin`, unlock:12, text:`She says good morning to him, more or less.`}]
  }
 );
 })();
