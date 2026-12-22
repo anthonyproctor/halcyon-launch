@@ -1,7 +1,7 @@
 // Practice exam 2, People. No Cure, No Pay (PMP). Format: mock/README.md and docs/QUESTION_TYPES.md. Written by ship.py.
 (function(){const D=window.HALCYON_DATA=window.HALCYON_DATA||{},C=D.salvage=D.salvage||{};(C.mock=C.mock||[]).push(
 {
-  part:`Pe2 People`,
+  part:`S4P People`,
   form:2,
   formName:`Practice exam 2`,
   questions:[
@@ -14,82 +14,82 @@
       case:`s2c5`,
       cq:2,
       opts:[
-        `It's moving more food, and hasn't yet reached more people`,
-        `It's meeting its goal, since a lot more food is being moved`,
+        `It's meeting its goal, and moving a lot more food than before`,
+        `It's moving more food but isn't reaching more people yet`,
         `It's counting the families wrongly, since food went up so much`,
-        `It's better off without the app, since the warehouse did more`
+        `It's better off without the app, and should close it down`
+      ],
+      a:1
+    },
+    {
+      q:`A new app's vision says that it's "for everyone who travels." The agile team has begun to say yes to every idea, from hikers to airline crews. What should the project manager suggest?`,
+      why:`A vision that leaves nobody out can't help the team say no. Naming the first group gives them a reason. The backlog should show it too, but it can't settle a question that nobody has answered.`,
+      task:`P1`,
+      domain:`People`,
+      approach:`agile`,
+      opts:[
+        `Keep the vision broad, and let the backlog show who's coming first`,
+        `Turn down each idea that would take the team longer than a sprint`,
+        `Choose which travelers it's for first, and write that into the vision`,
+        `Ask all of the groups to vote on the features that matter most to them`
+      ],
+      a:2
+    },
+    {
+      q:`A new road is meant to keep trucks away from a school. To save money, the contractor has moved an entrance, and now trucks will pass the school gate. It's allowed by the drawings. What should the project manager do first?`,
+      why:`The contractor made a sensible choice with half the story. Once they know the purpose, they'll catch the next one by themselves. Ordering it back would mend this entrance, and leave them guessing about the rest.`,
+      task:`P1`,
+      domain:`People`,
+      approach:`predictive`,
+      opts:[
+        `Have the entrance moved back, and ask to be told about any future changes`,
+        `Accept the entrance, and ask how much of the saving will come back to you`,
+        `Ask the school if it could move its gate to the other side of the building`,
+        `Tell the contractor what the road is for, then go over the entrance again`
+      ],
+      a:3
+    },
+    {
+      q:`An app's vision is to help people sleep better. For six months, the agile team has reported one figure: how many people have downloaded it. What should the project manager suggest?`,
+      why:`Downloads show that people were curious. The vision is about how they sleep, so that's what needs watching, even if the first measure is only a question each morning. Stars tell you if they like it.`,
+      task:`P1`,
+      domain:`People`,
+      approach:`agile`,
+      opts:[
+        `Report a rough measure of how people sleep beside the downloads`,
+        `Raise the target for downloads each month, and report how close it came`,
+        `Ask users to give the app a star rating, and report the average each month`,
+        `Report downloads by age group, to see which people the app is appealing to`
       ],
       a:0
     },
     {
-      q:`An agile team and its product owner share a clear product vision. Three months in, the sales and support staff who talk to customers every day still describe the product as the old system with a new look. What should the project manager do?`,
-      opts:[
-        `Email the vision statement to sales and support`,
-        `Have the product owner correct each wrong description`,
-        `Walk sales and support through the vision at each release`,
-        `Leave customer messaging to the marketing team`
-      ],
-      a:2,
-      why:`Promoting a vision means carrying it beyond the team to the people who speak for the product, and repeating it as the product changes. Walking sales and support through it at each release ties the words to what customers can actually see. Emailing the statement is the near miss. It shares the right words, but a statement alone rarely changes how people talk about a product. Correcting each description one at a time never ends, and handing it to marketing leaves out the people closest to customers.`,
+      q:`A program is fitting out five offices, one after another. The first has opened with a party, and staff at the other four have started to say that the project's over. What should the project manager do?`,
+      why:`People at the next four need to see their own part in it. Talking it through brings out questions, and a note doesn't. Holding back the party would take something from the people who've earned it.`,
       task:`P1`,
       domain:`People`,
-      approach:`agile`
+      approach:`hybrid`,
+      opts:[
+        `Send all five a note to say that the program has another two years to run`,
+        `Take the other four through what's coming, and what finished means for each`,
+        `Hold the next party when all five are open, and explain why it's late`,
+        `Ask the first office to tell the others how pleased it is with the result`
+      ],
+      a:1
     },
     {
-      q:`Six months into building a new school, the sponsor retires. The new sponsor talks about success in terms of community use after hours, which the charter never mentions. What should the project manager do first?`,
-      opts:[
-        `Keep executing the approved charter as written`,
-        `Review the charter objectives with the new sponsor`,
-        `Raise a change request to add community use features`,
-        `Brief the team on the new sponsor's priorities`
-      ],
-      a:1,
-      why:`A new sponsor may see the project differently, and the objectives only work as a common vision if the sponsor shares them. The project manager walks through the charter's objectives with them, confirms or updates them, and then tells the team. The change request is the near miss. It may come later, but it's premature before anyone knows whether the sponsor wants new scope or reads the same goals another way. Carrying on ignores the gap, and briefing the team first spreads priorities nobody has agreed.`,
+      q:`The chair of a museum's board wants one sentence on the purpose of its new wing, to give to the press tomorrow morning. The goals were agreed last month. What should the project manager do?`,
+      why:`The hard part, agreeing the goals, is done. So this is a job for this evening, with one check by the person who owns the project. A week would be right if nobody had agreed anything yet.`,
       task:`P1`,
       domain:`People`,
-      approach:`predictive`
-    },
-    {
-      q:`At the kickoff of an agile project, a developer asks, "How will we know if this worked?" Stakeholders give answers ranging from "it ships" to "customers stop calling us." What should the project manager do?`,
+      approach:`predictive`,
       opts:[
-        `Use the release date as the main measure of success`,
-        `Let the product owner judge success after the first release`,
-        `Ask each stakeholder to write down a personal success measure`,
-        `Work with stakeholders to set outcomes the team can measure`
+        `Ask for another week, so that every stakeholder can help to shape it`,
+        `Send the chair the full list of goals, and let the chair choose one`,
+        `Write something that sounds good, and put it right later if need be`,
+        `Draft it from those goals and check it with the sponsor tonight`
       ],
-      a:3,
-      why:`A common vision needs one shared, measurable picture of success, built with stakeholders and kept where the team can see it, for example a target for fewer customer calls. Letting the product owner judge later is the near miss. The product owner owns the product's value, but deciding after a release leaves the team building without a target. A ship date measures output, not outcome, and separate personal measures keep the answers scattered.`,
-      task:`P1`,
-      domain:`People`,
-      approach:`agile`
-    },
-    {
-      q:`Halfway through a hybrid project, a contracted team of testers joins. They see only their ticket queue and have never heard why the system is being built. What should the project manager do?`,
-      opts:[
-        `Send them the charter and business case to read`,
-        `Have their own lead pass the project goals on to them`,
-        `Keep them focused on the ticket queue for now`,
-        `Have them hear from the system's real users`
-      ],
-      a:3,
-      why:`People share a vision when they understand the problem it solves, and hearing it from the people affected does that faster than documents. Sending the charter and business case is the near miss. The documents are right, but reading them alone rarely builds a shared picture. Passing it through their lead loses detail along the way, and keeping them on tickets treats them as outsiders to the project's purpose.`,
-      task:`P1`,
-      domain:`People`,
-      approach:`hybrid`
-    },
-    {
-      q:`A city plans to merge three library branches into one new building. In early meetings, staff picture a quiet study hall, the council pictures a community center, and the library board pictures a digital media lab. What should the project manager do before detailed planning?`,
-      opts:[
-        `Ask the architect for a building that offers all three things`,
-        `Let the library board choose the direction for everyone else`,
-        `Help them agree on one future state for the building`,
-        `Start the design with the option that has the most support`
-      ],
-      a:2,
-      why:`Before detailed planning, the project manager helps stakeholders agree on one picture of the future state and writes it down, where it can guide scope. Designing for all three is the near miss. It sounds generous, but without agreed priorities it drives up cost and pleases nobody. Letting one group decide skips the others who have to back it, and going with the most popular option is a vote, not an agreement.`,
-      task:`P1`,
-      domain:`People`,
-      approach:`predictive`
+      a:3
     },
     {
       q:`A project manager wants to know if a hybrid team really understands the project's vision. Which two would tell the most?`,
@@ -109,18 +109,18 @@
       a:[3, 4]
     },
     {
-      q:`Every sprint, a tester and a developer argue in the review over whether defects found on the last day should block the release. The argument always ends with no decision. What should the project manager do?`,
-      opts:[
-        `Let the product owner rule on each late defect as it comes up`,
-        `Ask the tester to move late defects into the next sprint`,
-        `Tell the two of them to settle it before the next review`,
-        `Help the team set a rule for late defects at the retrospective`
-      ],
-      a:3,
-      why:`The conflict repeats because the team has no shared rule. Working it out at the retrospective treats it as a team problem and produces a working agreement both people helped write. Having the product owner rule each time is the near miss. The product owner does decide what ships, but case by case rulings keep the argument alive every sprint. Pushing every late defect to the next sprint takes the developer's side, and leaving the two to settle it alone keeps the rest of the team out of a team question.`,
+      q:`Two testers disagree over whether something odd is a fault or the way it's meant to work. The product owner is back tomorrow. Nothing's held up by it. What should they do?`,
+      why:`What it's meant to do is the product owner's to say, and one day costs nothing here. The developer can tell them what was built, and that isn't always what was wanted.`,
       task:`P2`,
       domain:`People`,
-      approach:`agile`
+      approach:`agile`,
+      opts:[
+        `Write down both views with an example, and ask the product owner tomorrow`,
+        `Log it as a fault today, and ask for it to be fixed in this sprint`,
+        `Go with the tester who's been on the team longer, and move on to other work`,
+        `Ask the developer who wrote it, and go by what was meant at the time`
+      ],
+      a:0
     },
     {
       q:`Two developers on an agile team are arguing over the test lab. Finish the note about what each of them said.`,
@@ -143,84 +143,84 @@
       domain:`People`,
       approach:`predictive`,
       opts:[
-        `Have the two of them test the same sample together, step by step`,
-        `Use the average of the two results, so that neither one loses out`,
+        `Use the average of the two results, and note that both were given`,
         `Use the project engineer's results, since it's the project's risk`,
+        `Have the two of them test the same sample together, step by step`,
         `Ask each of them to write down what's wrong with the other's work`
+      ],
+      a:2
+    },
+    {
+      q:`Staff and contractors do the same job on a hybrid project. The staff have found out that the contractors are paid a lot more, and they've become cold toward them. What should the project manager do?`,
+      why:`Pay probably isn't yours to fix, and being heard still counts for a lot. A promise that you may not be able to keep would make it worse. Telling them it isn't a subject won't stop it being one.`,
+      task:`P2`,
+      domain:`People`,
+      approach:`hybrid`,
+      opts:[
+        `Promise the staff that their pay will go up before the project's over`,
+        `Tell both groups that what people are paid isn't a subject for the project`,
+        `Give the contractors the hardest jobs, and tell the staff why you have`,
+        `Hear the staff out, and be clear about what can be changed and what can't`
+      ],
+      a:3
+    },
+    {
+      q:`A senior engineer refuses to work with a certain supplier. On an old project, the supplier blamed him for a fault, and it took a year to clear his name. The supplier is needed for six months. What should the project manager do first?`,
+      why:`He's got a real reason, and there may be something that would help, such as agreeing results in writing. Keeping him away is easier. It also takes a senior engineer off the work that he's there for.`,
+      task:`P2`,
+      domain:`People`,
+      approach:`hybrid`,
+      opts:[
+        `Give him jobs that will keep him away from all of the supplier's people`,
+        `Tell him what the project needs, and that the old job was years ago`,
+        `Hear what happened, and ask what he'd need in place to work with them again`,
+        `Ask the supplier to say sorry to him before any of the work gets started`
+      ],
+      a:2
+    },
+    {
+      q:`In the cheese shop case, how should the project manager handle the strain between the two developers?`,
+      why:`The trouble is that they only ever meet through a note at the end of a tired shift. A few minutes of talking each day lets them hear each other and settle questions. Friendlier notes would help for a week, and the two still wouldn't have spoken.`,
+      task:`P2`,
+      domain:`People`,
+      approach:`agile`,
+      opts:[
+        `Ask the night developer to write notes that are a bit longer and friendlier`,
+        `Have them agree how to hand work over, starting with a short call each day`,
+        `Move both of them to the same hours until the online shop has been opened`,
+        `Tell the day developer not to read too much into a note that's been cut short`
+      ],
+      a:1,
+      case:`s2c6`,
+      cq:5
+    },
+    {
+      q:`Two leads on a hybrid project have started to copy both of their managers into every email they send each other. What should the project manager do?`,
+      why:`Each of them is gathering witnesses, so something has gone wrong between the two. Talk to them about that. A reminder to the whole team would be noticed by everybody, and the two leads would each think that it meant the other one.`,
+      task:`P2`,
+      domain:`People`,
+      approach:`hybrid`,
+      opts:[
+        `Ring each of them, and agree that they'll try each other first from now on`,
+        `Ask both of the managers not to reply to any more of the leads' emails`,
+        `Join the emails too, and step in when the tone or the facts go wrong`,
+        `Send the whole team a reminder about when managers should be copied in`
       ],
       a:0
     },
     {
-      q:`Two weeks ago, the hardware lead and the software lead on a hybrid project settled a long dispute about late interface specs by agreeing to a new handoff checklist. Neither has raised the matter since. What should the project manager do now?`,
-      opts:[
-        `Treat it as settled, since neither lead has complained`,
-        `Check with both leads whether the checklist is working`,
-        `Ask the sponsor to add the checklist to the charter`,
-        `Record the dispute in the lessons learned and close it`
-      ],
-      a:1,
-      why:`Resolving a conflict includes checking that the agreed fix holds. A quick check with both leads shows whether the checklist is being used and whether specs now arrive on time, before the old friction comes back. Recording it in the lessons learned is the near miss. Capturing what worked is useful, but closing the matter before anyone knows the fix works is premature. Silence doesn't prove the problem is gone, and putting a working checklist in the charter adds formality nobody asked for.`,
-      task:`P2`,
-      domain:`People`,
-      approach:`hybrid`
-    },
-    {
-      q:`Two engineers keep clashing over coding standards. In a private conversation, the project manager learns one of them is still upset about being passed over for the team lead role, which went to the other. What should the project manager do?`,
-      opts:[
-        `Settle the coding standards question with a team vote`,
-        `Address that engineer's disappointment about the lead role`,
-        `Assign the two engineers to separate parts of the system`,
-        `Ask the new team lead to set the coding standards alone`
-      ],
-      a:1,
-      why:`The coding standards are the surface. The source is the disappointment about the role, and the conflict won't stop until that's dealt with, for example by talking about growth paths. A team vote on standards is the near miss. It settles the visible dispute fairly, but the next topic will spark the same clash. Separating them avoids the problem, and handing the standards to the new lead deepens the resentment.`,
-      task:`P2`,
-      domain:`People`,
-      approach:`hybrid`
-    },
-    {
-      q:`In the utility app case, what should the project manager do about the two developers who've stopped reviewing each other's code?`,
-      opts:[
-        `Give each of them a different code reviewer`,
-        `Meet the two together to work out the disagreement`,
-        `Ask each company's manager to talk to its developer`,
-        `Raise the skipped reviews at the next retrospective`
-      ],
-      a:1,
-      why:`The conflict is now hurting quality, so it can't wait. Bringing the two together to understand the disagreement and agree how they'll work treats it as a shared problem, which is the collaborative approach. Raising it at the retrospective is the near miss. The team should talk about review practice, but airing a personal dispute in front of everyone before the two have talked can make it worse. Different reviewers avoid the conflict, and going to each company's manager splits it along company lines.`,
-      task:`P2`,
-      domain:`People`,
-      approach:`agile`,
-      case:`s2c1`,
-      cq:5
-    },
-    {
-      q:`Engineers from a partner company agree with plans in meetings but raise objections later by email to their own managers. The project manager suspects a cultural difference but isn't sure. What should the project manager do first?`,
-      opts:[
-        `Ask the partner's engineers to object in meetings from now on`,
-        `Send each meeting decision to their managers for sign off`,
-        `Ask the partner's lead how concerns are usually raised there`,
-        `Treat silence in meetings as agreement and move ahead`
-      ],
-      a:2,
-      why:`Before choosing a fix, the project manager needs to understand the context of the conflict. Asking the partner's lead how disagreement is normally raised in their workplace shows whether this is culture, hierarchy or something else, and points to a way of working that fits both sides. Sending decisions to their managers for sign off is the near miss. It catches objections, but it slows every decision and builds a fix on a guess. Asking them to object in meetings assumes the cause, and treating silence as agreement guarantees more surprises.`,
-      task:`P2`,
-      domain:`People`,
-      approach:`hybrid`
-    },
-    {
-      q:`On an agile team, a senior developer has started telling others which stories to take during the daily standup. Two members say privately that they feel sidelined. What should the project manager do?`,
-      opts:[
-        `Make the senior developer the team's official technical lead`,
-        `Assign the stories to members in sprint planning yourself`,
-        `Ask the two members to raise it at the next standup`,
-        `Talk with the senior developer about how work gets picked`
-      ],
-      a:3,
-      why:`Self-organizing teams choose their own work, and a strong voice can crowd that out without meaning to. A private conversation with the senior developer about their influence protects the team's way of working. Asking the two to raise it is the near miss. Open discussion is healthy, but it puts the burden on the people who already feel sidelined. An official title makes the behavior formal, and assigning stories yourself replaces one director with another.`,
+      q:`An agile team decided to take turns at running its planning sessions. The first person to try found it hard, and the session ran an hour over. What should the project manager do?`,
+      why:`People get good at this by doing it twice. If it's taken away after one bad hour, nobody else will put a hand up. A script might be useful, if she's the one who asks for it.`,
       task:`P3`,
       domain:`People`,
-      approach:`agile`
+      approach:`agile`,
+      opts:[
+        `Run the next one yourself, and have her watch how it's meant to be done`,
+        `Go back to one person running them all, since the team's time is precious`,
+        `Give her a script to follow, and ask the team to help keep her to time`,
+        `Talk through how it went with her, and let her run the next one as well`
+      ],
+      a:3
     },
     {
       q:`In the online exam system case, what's the best way to ease the load on the accessibility specialist?`,
@@ -232,39 +232,39 @@
       cq:2,
       opts:[
         `Have the two developers learn the checks by doing them with her`,
-        `Have her work through her weekends until the pile has gone down`,
+        `Have her work through her weekends until the whole pile has gone down`,
         `Have items go live now, and let her check them when she's ready`,
-        `Have her take the easy items first, so that more get through`
+        `Have her take the easy items first, and get more of them through`
       ],
       a:0
     },
     {
-      q:`A team member who uses a screen reader has gone quiet in planning sessions since the team moved to a new visual whiteboard tool. What should the project manager do?`,
-      opts:[
-        `Work with the member and team on an accessible way to plan`,
-        `Send the member a written summary after each session`,
-        `Ask the tool's vendor to improve its accessibility`,
-        `Pair the member with a colleague who can describe the board`
-      ],
-      a:0,
-      why:`Inclusion means everyone can take part in the work itself, so the project manager works with the member and the team on tools or formats that let them contribute in real time. A written summary is the near miss. It keeps them informed, but after the fact, so their ideas still don't shape the plan. Asking the vendor may help someday, not now, and a describer makes them depend on someone else.`,
+      q:`A project manager needs a lead for a group of testers. The best person for it lives eight hours ahead of the main office. What should the project manager do?`,
+      why:`Leaving somebody out for their own good is still leaving them out. She knows better than you what the hours would mean, and she may have an idea about how to manage them. Ask, and let her choose.`,
       task:`P3`,
       domain:`People`,
-      approach:`hybrid`
+      approach:`hybrid`,
+      opts:[
+        `Give it to somebody in the main office, to spare her the late calls`,
+        `Give it to her, and ask her to work the main office's hours from now on`,
+        `Ask if she'd like it, before deciding that the hours rule her out`,
+        `Split it between her and somebody in the main office, to be on the safe side`
+      ],
+      a:2
     },
     {
-      q:`An agile team wants to try mob programming on a hard integration problem. A department manager tells the project manager it looks like five people doing one person's job. What should the project manager do?`,
-      opts:[
-        `Back the trial and agree to share what it shows`,
-        `Ask the team to work alone until the manager agrees`,
-        `Limit the mob to two people to keep the cost down`,
-        `Let the manager decide whether the trial goes ahead`
-      ],
-      a:0,
-      why:`A servant leader backs the team's choice of how to work and makes the results visible, for example cycle time and defects, so the manager can judge it on evidence. Limiting it to two people is the near miss. Pairing is a reasonable compromise, but it changes the experiment the team chose before anyone has seen results. Waiting for agreement, or handing the call to the manager, takes the team's way of working out of the team's hands.`,
+      q:`An agile team takes on more than it can finish in every sprint. In private, three people have said that they knew it was too much, and nobody liked to say so. What should the project manager do?`,
+      why:`They already know the right number. What's missing is a way to say it in front of each other, and people copy what they see you do. Cutting the total yourself gives you a better plan and a team that still can't speak up.`,
       task:`P3`,
       domain:`People`,
-      approach:`agile`
+      approach:`agile`,
+      opts:[
+        `Take a fifth off whatever the team takes on, and don't make a fuss about it`,
+        `Ask what would make it easier to say no, and go first by turning something down`,
+        `Tell the team what the three have said, and ask the rest if they agree`,
+        `Ask the product owner to put less in front of the team at each planning`
+      ],
+      a:1
     },
     {
       q:`Six people share the on call nights. Over the last 30 nights, two of them have covered 9 each, and the other four have covered 3 each. The two are worn out. Finish the project manager's note.`,
@@ -288,46 +288,46 @@
       ]
     },
     {
-      q:`A respected technician with no formal title tells coworkers the project's new inspection process is pointless, and several of them stop following it. What should the project manager do?`,
-      opts:[
-        `Hear the technician's objections and ask for their help`,
-        `Report the technician to their functional manager`,
-        `Retrain the coworkers on the inspection process`,
-        `Ask the sponsor to announce that the process is mandatory`
-      ],
-      a:0,
-      why:`Informal leaders shape what a team does. Hearing the technician's objections, and inviting them to help improve or champion the process, uses that influence instead of fighting it. Retraining is the near miss. The coworkers may need it, but they stopped because of the technician, not for lack of skill. A report or a mandate may get compliance on paper while the doubt keeps spreading.`,
+      q:`One volunteer on a community garden project does most of the work, and does it well. The other nine have begun to drift away. What should the project manager do?`,
+      why:`Most people drift off when there's nothing left for them to do. Teaching gives him a part that he'll be proud of and gives them a way in. Asking him to do less might only leave you with less done.`,
       task:`P3`,
       domain:`People`,
-      approach:`hybrid`
+      approach:`hybrid`,
+      opts:[
+        `Ask him to teach two of the others something that only he does now`,
+        `Thank him in public, and ask the other nine to try to match his effort`,
+        `Ask him to do a bit less, and leave some gaps for the other nine to fill`,
+        `Leave it as it is, since the garden's looking better than it ever has`
+      ],
+      a:0
     },
     {
-      q:`After a production outage, the team's retrospective is short and quiet. The project manager later hears that people are afraid to admit mistakes. What should the project manager do?`,
-      opts:[
-        `Run a blameless review and admit a mistake of your own`,
-        `Ask the team lead to find out who caused the outage`,
-        `Collect anonymous reports about what went wrong in the outage`,
-        `Leave the topic until the team feels ready to talk`
-      ],
-      a:0,
-      why:`People admit mistakes when it's safe to. A blameless review looks at the system, not the person, and a leader who names their own mistake first shows that it's safe. Anonymous reports are the near miss. They gather facts, but they treat the fear as permanent rather than dealing with it. Hunting for who caused the outage confirms the fear, and leaving the topic means the lessons are lost.`,
+      q:`An agile team's release failed on Thursday night, and had to be taken back. On Friday, everybody's quiet, and some are blaming themselves. What should the project manager do first?`,
+      why:`People get over a failure faster when they understand it and can do something about it. Kind words and an early finish are nice, and they'll still be lying awake with the question. Looking for a name would prove that they were right to be quiet.`,
       task:`P3`,
       domain:`People`,
-      approach:`agile`
+      approach:`agile`,
+      opts:[
+        `Remind them how well the last two releases went, and send them home early`,
+        `Start on the next release straight away, so there's no time to dwell on it`,
+        `Find out who approved the release, so that the rest can stop worrying`,
+        `Get them talking about what happened, then pick something small to put right`
+      ],
+      a:3
     },
     {
-      q:`A junior employee tells the project manager that a contractor on the team dismisses their ideas in meetings and talks over them. Other team members have noticed it too. What should the project manager do?`,
-      opts:[
-        `Ask the contractor's firm to send a replacement contractor`,
-        `Speak with the contractor privately about the behavior`,
-        `Remind everyone of the meeting ground rules`,
-        `Coach the junior employee to speak more firmly`
-      ],
-      a:1,
-      why:`The project manager sets the standard of respect on the team, contractors included, and starts with a private, direct talk about the specific behavior and its effect. Reminding everyone of the ground rules is the near miss. It may help, but it avoids naming a pattern people have already seen. Asking for a replacement is premature before a direct conversation, and coaching the junior employee puts the burden on the person being talked over.`,
+      q:`An apprentice on a building site tells the project manager that he cut twelve beams too short, and that nobody else has noticed. What should the project manager do?`,
+      why:`What you do next decides if the next apprentice speaks up. Thank him, and then look into it properly, because the drawing or the tape might be part of it. Letting it go is kind, and nobody learns anything from twelve beams.`,
       task:`P3`,
       domain:`People`,
-      approach:`predictive`
+      approach:`predictive`,
+      opts:[
+        `Tell him not to worry about it, and order twelve more without a word`,
+        `Thank him for coming forward, then work out together how it happened`,
+        `Take him off cutting until he's been on the measuring course again`,
+        `Tell the crew what he did, and ask each of them to check their own work`
+      ],
+      a:1
     },
     {
       q:`Match each stakeholder to the project manager's best next step.`,
@@ -350,76 +350,76 @@
       a:[1, 2, 0]
     },
     {
-      q:`In the utility app case, what should the project manager do about the state agency's offer?`,
-      opts:[
-        `Wait until the app is finished, then send the layouts`,
-        `Decline it, since the team already knows what the rule says`,
-        `Accept it and set up layout reviews with the agency's staff`,
-        `Ask the utility's lawyers to answer on the project's behalf`
-      ],
-      a:2,
-      why:`The agency enforces the rule, so it's a high-influence stakeholder, and its offer is a chance to build trust and catch misreadings while they're cheap to fix. Accepting it and planning reviews of draft layouts engages the agency early. Sending the finished layouts is the near miss. The agency still sees them, but too late to shape the work if something's wrong. Declining wastes the chance to check the team's reading of the rule, and routing it through the lawyers turns an offer of help into a formal exchange.`,
+      q:`In the cheese shop case, what's the best way to bring the counter staff into the project?`,
+      why:`They hear from customers 40 times a day, so go to where they are. Then show them that it counted. An invitation to a meeting that they can't leave the counter for is only polite.`,
       task:`P4`,
       domain:`People`,
       approach:`agile`,
-      case:`s2c1`,
+      opts:[
+        `Email them an invitation to the next review, and see which of them turn up`,
+        `Ask the shop manager to speak for the six of them, and save them the time`,
+        `Sit in on their calls, then show them what changed because of what you heard`,
+        `Send them a copy of the backlog, and ask them to check it for mistakes`
+      ],
+      a:2,
+      case:`s2c6`,
       cq:4
     },
     {
-      q:`The engagement plan for a road project calls for monthly briefings to the city council. Even so, council members keep saying they're surprised by project decisions. What should the project manager do?`,
-      opts:[
-        `Add more detail to each of the monthly council briefings`,
-        `Move the briefings from monthly to weekly`,
-        `Ask the council members what the briefings are missing`,
-        `Send council members the full meeting minutes`
-      ],
-      a:2,
-      why:`An engagement strategy has to be checked against how stakeholders actually experience it. The surprise is a sign it isn't working, and asking the council members finds out why, perhaps the timing, the format, or who attends. Weekly briefings are the near miss. More contact might help, but changing the frequency before knowing the cause may just mean more briefings that miss. More detail and full minutes guess at the problem the same way.`,
+      q:`A water main will be replaced over eight weeks. In week 3, the street outside a small bakery will be shut. The baker hasn't said anything. What should the project manager do?`,
+      why:`One week might be a small thing to the project and a large one to a baker. Asking early leaves room for ideas, such as a side entrance or closing at night. Signs help, once you know that they're what's needed.`,
       task:`P4`,
       domain:`People`,
-      approach:`predictive`
+      approach:`predictive`,
+      opts:[
+        `Put up signs in week 3, to show which way round people should go`,
+        `Give the baker the dates now, and ask what would keep the customers coming`,
+        `Wait for the baker to raise it, and point to the notice in the paper`,
+        `Offer the baker money for the lost week, and ask for a signed receipt in return`
+      ],
+      a:1
     },
     {
-      q:`An agile team is building an internal expense tool. Its sprint reviews are attended only by department managers, and the staff who'll file expenses every week haven't seen it yet. What should the project manager do?`,
-      opts:[
-        `Have the managers demo it to their staff`,
-        `Invite some of the staff who'll use it to the reviews`,
-        `Survey the staff once the tool has been released`,
-        `Have the product owner speak for the staff`
-      ],
-      a:1,
-      why:`The people who'll use a product every day are key stakeholders, and engaging them early is how a team learns what works. Bringing some of them to reviews gives direct feedback while it can still shape the product. Having managers pass on the demo is the near miss. It reaches the staff, but the feedback comes back filtered and late. A survey after release is too late, and the product owner can't replace hearing from users directly.`,
+      q:`The company's internal auditors have turned up in month four of an agile project. They're asking for documents that the team doesn't make. What should the project manager do?`,
+      why:`An auditor wants proof, and a document is only one way to give it. The board, the tests and the reviews might cover most of it. Writing extra papers every sprint works, and it costs the team time for something that may already exist.`,
       task:`P4`,
       domain:`People`,
-      approach:`agile`
+      approach:`agile`,
+      opts:[
+        `Write whichever documents they ask for, at the end of each of the sprints`,
+        `Explain why agile teams don't write documents, and offer them a demo`,
+        `Ask what they need to be sure of, and show which records already prove it`,
+        `Ask the sponsor to have the audit moved until after the last release`
+      ],
+      a:2
     },
     {
-      q:`The company's legal counsel can delay every contract the project needs and has said in a meeting that the project is "a liability waiting to happen." What should the project manager do first?`,
-      opts:[
-        `Ask the sponsor to overrule the counsel's objections`,
-        `Meet the counsel to understand the concerns`,
-        `Route the project's contracts through a different reviewer`,
-        `Send the counsel a copy of the project's risk register`
-      ],
-      a:1,
-      why:`A high-influence stakeholder who opposes the project needs early, direct engagement. Understanding the specific concerns is the first step to addressing them, and the counsel may be pointing at real risks. Sending the risk register is the near miss. It shares useful information, but a document won't tell the project manager what worries the counsel or show that anyone listened. Overruling or routing around them makes an influential opponent stronger.`,
+      q:`A walking group and a cycling club both use a path that's being rebuilt. Each is asking for a path that the other wouldn't like, and at the last open evening they shouted at each other. What should the project manager do?`,
+      why:`There's nearly always something shared, such as good drainage and a safe crossing. It's easier to find if you've listened to each of them alone. Keeping them apart is calmer, and each will hear about the other's evening.`,
       task:`P4`,
       domain:`People`,
-      approach:`predictive`
+      approach:`predictive`,
+      opts:[
+        `Hold two separate evenings from now on, and don't bring the groups together`,
+        `Choose the design that suits the larger group, and tell the other one why`,
+        `Ask the council to decide, since the groups aren't going to agree`,
+        `Meet each group first, then bring them together over what they both want`
+      ],
+      a:3
     },
     {
-      q:`A project manager inherits a hybrid project whose stakeholder register was last updated a year ago. Since then there's been a reorganization. What should the project manager do?`,
-      opts:[
-        `Review and update the register and its analysis now`,
-        `Fix entries in the old register as problems arise`,
-        `Ask the team to note any new names they hear`,
-        `Build a fresh register at the next phase gate`
-      ],
-      a:0,
-      why:`Identifying stakeholders is ongoing work, and a reorganization changes who has power, interest and a stake. The register and its analysis need updating now, before the engagement plan works from stale names. A fresh register at the next gate is the near miss. Refreshing at a gate is good practice, but waiting means months of engaging the wrong people. Fixing entries as problems arise and collecting names informally both react instead of plan.`,
+      q:`A project's old sponsor moved to another division in March. She still rings the team with suggestions, and people act on them because they like her. What should the project manager do?`,
+      why:`She means well, and the team now has two bosses. The two of them can settle that in one conversation, and she might make a good supporter. Being polite and saying nothing means the calls go on, and so does the confusion.`,
       task:`P4`,
       domain:`People`,
-      approach:`hybrid`
+      approach:`hybrid`,
+      opts:[
+        `Tell the new sponsor, and have the two agree who speaks for the project`,
+        `Take the calls politely, and act on what the new sponsor says in the end`,
+        `Ask the team not to pick up the telephone when the old sponsor rings`,
+        `Add her suggestions to the plan, and thank her for all of the help`
+      ],
+      a:0
     },
     {
       q:`A regional manager loves a new hybrid project, and has started telling other offices about features that nobody has agreed to build. What should the project manager do?`,
@@ -428,12 +428,12 @@
       domain:`People`,
       approach:`hybrid`,
       opts:[
-        `Take the manager off the list for updates until things calm down`,
-        `Correct the manager in front of the offices that heard the claims`,
-        `Thank the manager, and agree with them on what's certain so far`,
+        `Take the manager off the list for updates, and let things calm down`,
+        `Thank the manager, and agree on the facts that are certain so far`,
+        `Tell all of the offices which of the manager's claims aren't true`,
         `Let the manager carry on, since the project needs keen supporters`
       ],
-      a:2
+      a:1
     },
     {
       q:`Match each person or group to the kind of help that fits.`,
@@ -451,60 +451,60 @@
       a:[3, 0, 1]
     },
     {
-      q:`A project manager with only predictive experience is assigned to a hybrid project. The organization has an agile community of practice with experienced coaches. What should the project manager do?`,
-      opts:[
-        `Plan the project the predictive way they know best`,
-        `Take a weekend agile course before the project starts`,
-        `Ask a coach from the community to mentor them`,
-        `Let the agile teams run their parts with no input`
-      ],
-      a:2,
-      why:`Mentoring runs in every direction, and a good project manager seeks it out. A coach who has done this work can guide real decisions as they come up. The course is the near miss. Training helps, but one weekend can't answer the specific questions that come up on the project the way an ongoing mentor can. Falling back on predictive methods, or stepping away from the agile parts, both ignore the gap.`,
+      q:`A mentor has met five times with a new project manager. They get on well, and mostly chat about the week. Neither could say what's come of it. What should the mentor do?`,
+      why:`Getting on well is a good start. A goal that she chooses gives the next five meetings a direction, and a way to tell if they worked. A list from the mentor would give them a direction too. It'd be the mentor's.`,
       task:`P5`,
       domain:`People`,
-      approach:`hybrid`
+      approach:`hybrid`,
+      opts:[
+        `Ask what she wants to be able to do by summer, and work back from it`,
+        `Go on just as they are, and see if something comes of it by itself`,
+        `Bring a list of what she ought to know, and work through it in order`,
+        `End the meetings, since she's clearly able to manage without them`
+      ],
+      a:0
     },
     {
-      q:`The customer service team expects a new self-service app to cut call volume in half. The approved business case says 15 percent. Launch is two months away. What should the project manager do?`,
-      opts:[
-        `Reconcile the two figures with the service team and sponsor`,
-        `Let the service team find the real figure in the launch results`,
-        `Send the service team a copy of the business case`,
-        `Add features that might reach a 50 percent cut`
-      ],
-      a:0,
-      why:`A gap that big will look like failure on launch day unless it's dealt with now. Bringing the service team and the sponsor together to discuss the target aligns expectations, and it may turn up a reason for the higher figure. Sending the business case is the near miss. It states the official number, but a document doesn't explain why they expect more or get them to accept less. Waiting for results guarantees disappointment, and adding features chases a number nobody approved.`,
+      q:`Warehouse staff have come to believe that a new system will end the night shift. That was never in the plan. It launches in two months. What should the project manager do?`,
+      why:`They'll be disappointed, and it'd be a lot worse on launch day. Say it yourself, so that they can ask questions, and be honest about what they will get. Passing it through the shift leaders is how the last rumor started.`,
       task:`P5`,
       domain:`People`,
-      approach:`hybrid`
+      approach:`hybrid`,
+      opts:[
+        `Ask the warehouse manager if the night shift could be ended as well`,
+        `Say nothing for now, and let them find out what happens at launch`,
+        `Tell them plainly that it won't, and what the system will do for them`,
+        `Tell the shift leaders, and let the news make its way round from them`
+      ],
+      a:2
     },
     {
-      q:`During planning interviews, the plant manager says production can't stop at all during the equipment upgrade. The draft plan includes a three-day shutdown. What should the project manager do?`,
-      opts:[
-        `Keep the shutdown in the plan and explain it later`,
-        `Drop the shutdown and find a workaround during execution`,
-        `Raise the conflict with the plant manager and sponsor now`,
-        `Record the plant manager's view in the stakeholder register`
-      ],
-      a:2,
-      why:`Conflicting expectations found during planning are cheapest to resolve now. The project manager puts the expectation and the plan side by side with the people who can decide, and they may find another option, such as a weekend window or a phased cutover. Recording the view in the register is the near miss. Documenting expectations is part of the job, but it leaves the conflict open. Explaining later surprises the plant manager, and dropping the shutdown with no plan hides a real need.`,
+      q:`A client was promised quiet meeting rooms. The specification says 45 decibels. In a meeting, the client describes rooms that are "silent." What should the project manager do?`,
+      why:`Hardly anybody knows what 45 decibels sounds like. Hearing it turns a number into something that they can say yes or no to, while the other rooms can still be changed. The line in the specification proves that you're right, and they'll still be unhappy.`,
       task:`P5`,
       domain:`People`,
-      approach:`predictive`
+      approach:`predictive`,
+      opts:[
+        `Show the client the line in the specification that gives the 45 decibels`,
+        `Add more insulation to the rooms, and hope that it comes close to silent`,
+        `Ask the client to put in writing exactly what they mean by the word silent`,
+        `Let the client hear 45 decibels in a finished room, and agree if it'll do`
+      ],
+      a:3
     },
     {
-      q:`A product serves pharmacists, delivery drivers and patients. The product owner gets so many conflicting requests from each group that stakeholders feel ignored whatever the team builds. What could the project manager suggest?`,
-      opts:[
-        `Give each group an equal share of every sprint`,
-        `Ask each group to pick one person to send requests`,
-        `Rank requests by how many people asked for them`,
-        `Build personas that group each type of user's needs`
-      ],
-      a:3,
-      why:`Personas turn many scattered requests into a few clear pictures of who the users are and what they need. They help the product owner explain choices and help stakeholders see where their needs fit. One contact per group is the near miss. It tidies the requests, but it doesn't help anyone weigh one group's needs against another's. Equal sprint shares ignore value, and counting requests rewards the loudest group.`,
+      q:`An agile team is about to give a "beta" of its app to a hospital. The hospital's staff have asked for the support telephone number and the opening hours. What should the project manager do?`,
+      why:`They're expecting a finished product with a help desk, and the team's expecting patient testers. Sort that out before anybody relies on it. Giving out the team's numbers is generous, and the hospital will use them at four in the morning.`,
       task:`P5`,
       domain:`People`,
-      approach:`agile`
+      approach:`agile`,
+      opts:[
+        `Take the word beta off it, and fix whatever they find as fast as possible`,
+        `Give them the team's own numbers, and ask them not to ring too often`,
+        `Agree with the hospital what a beta is and who'll help if it breaks`,
+        `Put off the beta, until the app is good enough not to need any support`
+      ],
+      a:2
     },
     {
       q:`A new team lead is being coached to run planning sessions. Which two signs show that the coaching is working?`,
@@ -524,60 +524,60 @@
       a:[2, 4]
     },
     {
-      q:`A senior executive asks the agile team to demo each increment to her privately before the sprint review, so she can approve what other stakeholders see. What should the project manager do?`,
-      opts:[
-        `Hold the private demos to keep the executive satisfied`,
-        `Cancel the sprint review and send her a summary`,
-        `Explain the review's purpose and invite her input there`,
-        `Ask the product owner to stop inviting other stakeholders`
-      ],
-      a:2,
-      why:`The sprint review exists so the team and its stakeholders inspect the increment together and adapt the backlog. A private approval step would filter what others see and slow feedback. Aligning the executive's expectations about how the review works, and giving her a real voice in it, meets her need for influence. Holding the private demos is the near miss. It keeps a powerful stakeholder happy, but it undermines the review for everyone else. The other two options shrink the review even further.`,
+      q:`A department head is keen to learn about agile working. He's begun to sit in on every meeting that the team has, and he asks a lot of questions in each. What should the project manager do?`,
+      why:`Working beside one person on real decisions will teach him more, and it takes the weight off everybody else. A course is a fair idea for later. He's already shown that he likes to learn by watching.`,
       task:`P5`,
       domain:`People`,
-      approach:`agile`
+      approach:`agile`,
+      opts:[
+        `Send him on a two day course first, to learn how agile teams work`,
+        `Ask him to keep his questions to himself until each meeting has finished`,
+        `Let him go on as he is, and ask the team to keep its answers short`,
+        `Ask what he wants to learn, and pair him with the product owner for a sprint`
+      ],
+      a:3
     },
     {
-      q:`Two departments will share a new case management system. Each expects the system to follow its own workflow exactly, and the workflows differ in a dozen places. What should the project manager do?`,
-      opts:[
-        `Build both workflows into the system in full`,
-        `Let the department with more users choose the workflow`,
-        `Ask the vendor which workflow its other customers use`,
-        `Run a workshop to agree on one shared workflow`
-      ],
-      a:3,
-      why:`Aligning expectations means bringing both sides together to find what they can share and where real differences need to stay. A facilitated workshop does that. Asking the vendor is the near miss. Industry practice is useful input, but it doesn't get these two departments to agree. Building both workflows doubles cost and complexity, and letting the larger group choose leaves the other one unaligned.`,
+      q:`The last project manager told two factories, separately, that each would be the first to get a new machine. There's one machine this year. What should the project manager do?`,
+      why:`They'll find out sooner or later, so let them hear it from you. Reasons that both can see, such as need or readiness, are easier to live with than who was told first. Asking in private starts a second round of separate promises.`,
       task:`P5`,
       domain:`People`,
-      approach:`hybrid`
+      approach:`hybrid`,
+      opts:[
+        `Keep the promise that was made first, and say sorry to the other factory`,
+        `Tell both about the two promises, and settle the order on agreed reasons`,
+        `Give it to the factory that would complain the loudest if it had to wait`,
+        `Ask each factory, in private, how it would feel about waiting a year`
+      ],
+      a:1
     },
     {
-      q:`The sponsor hears a rumor that a key milestone will slip and calls the project manager, upset. The project manager knew about the slip two weeks ago. What should the project manager do?`,
-      opts:[
-        `Meet the sponsor to explain the slip and the options`,
-        `Send the sponsor the updated schedule by email today`,
-        `Explain that the slip was already in the risk register`,
-        `Wait to go over it at the next steering meeting`
-      ],
-      a:0,
-      why:`The sponsor's trust depends on hearing bad news first from the project manager. The fix now is a direct conversation about what happened, the impact and the options, plus an agreement on how early warnings will reach the sponsor from now on. Sending the updated schedule is the near miss. The facts matter, but an email doesn't repair the surprise. Pointing to the risk register sounds defensive, and waiting makes it worse.`,
+      q:`After a leak on an earlier job, a client wants his own inspector to stand over every step of a plumbing contract. It would add three weeks. What should the project manager do?`,
+      why:`He's asking for an inspector, and what he wants is not to be flooded again. A pressure test that he watches might do that in an afternoon. Three weeks of standing about would cost him money and still might miss the one joint that matters.`,
       task:`P6`,
       domain:`People`,
-      approach:`predictive`
+      approach:`predictive`,
+      opts:[
+        `Ask what he'd need to see to feel sure, and plan a few checks round that`,
+        `Let him inspect each of the steps, and add three weeks to the schedule`,
+        `Show him the firm's record, and explain that the leak was somebody else's`,
+        `Turn it down, and point him to what the contract says on inspections`
+      ],
+      a:0
     },
     {
-      q:`After a sprint review where the team demoed a clickable prototype, a sales director tells customers the product will launch next month. The real product is months away. What should the project manager do?`,
-      opts:[
-        `Ask the team to speed up to meet the sales director's date`,
-        `Talk with the sales director today about the real status`,
-        `Stop showing prototypes to sales at sprint reviews`,
-        `Correct the date in the next stakeholder newsletter`
-      ],
-      a:1,
-      why:`The misunderstanding is spreading to customers, so it needs a prompt, direct conversation with the sales director to reset the expectation and agree what can be said. A correction in the newsletter is the near miss. It reaches people eventually, but too late and too indirectly to stop the promise to customers. Speeding up chases a date nobody planned, and hiding prototypes cuts off useful feedback.`,
+      q:`A customer used to send an agile team good ideas after every review. Two of them weren't used, and since then there's been nothing. What should the project manager suggest?`,
+      why:`People stop talking when it seems that nobody's listening. A straight answer shows that somebody did, even when it's a no. Building an idea to please them puts it ahead of work that's worth more to everybody else.`,
       task:`P6`,
       domain:`People`,
-      approach:`agile`
+      approach:`agile`,
+      opts:[
+        `Put one of the two ideas in the next sprint, as a way to win them back`,
+        `Send the customer a short survey, and ask what new ideas they have`,
+        `Take it that the customer's happy now, and turn to the other users`,
+        `Go back and say what became of the two ideas, and why they weren't used`
+      ],
+      a:3
     },
     {
       q:`In the online exam system case, which two steps would best answer the students' union?`,
@@ -599,32 +599,32 @@
       a:[3, 4]
     },
     {
-      q:`A regulator's inspector says they expect to witness every pressure test on a pipeline project. The plan assumed they'd witness a sample, and the test schedule is tight. What should the project manager do first?`,
-      opts:[
-        `Rework the test schedule to fit a witness at every test`,
-        `Ask the sponsor to appeal to the inspector's supervisor`,
-        `Run the tests as planned and offer the records later`,
-        `Meet the inspector to agree on the witnessing approach`
-      ],
-      a:3,
-      why:`A regulator's changed expectation needs to be understood and agreed before the plan is redone. Meeting the inspector may show what's behind the request, which tests matter most, and what's flexible. Reworking the schedule is the near miss. It may be needed, but doing it before talking may build a plan around a misunderstanding. Going over the inspector's head or ignoring the request puts the project's approval at risk.`,
+      q:`A client gives a project nine out of ten in every survey. The client's accounts office rings each week about invoices with the wrong reference on them. What should the project manager do?`,
+      why:`The survey went to one person, and somebody else has to deal with the project every week. All of it is what the client gets. Passing the calls on might mend one invoice at a time. The cause is in how they're made.`,
       task:`P6`,
       domain:`People`,
-      approach:`predictive`
+      approach:`predictive`,
+      opts:[
+        `Pass each of the calls on to your finance team, and ask for a reply`,
+        `Treat the invoices as part of the service, and fix how they're made out`,
+        `Point out to the accounts office that the client has scored it nine`,
+        `Ask the client which of the two views is the one that really counts`
+      ],
+      a:1
     },
     {
-      q:`A marketing manager sends the product owner new requests every few days and expects each one in the next sprint. Most aren't, and the manager is growing frustrated. What should the project manager do?`,
-      opts:[
-        `Ask the team to take one marketing request a sprint`,
-        `Have the manager send requests to you instead`,
-        `Tell the manager that sprint scope is fixed`,
-        `Help the product owner show how the backlog is ordered`
-      ],
-      a:3,
-      why:`The manager's frustration comes from not seeing how requests are weighed. Showing the ordered backlog and how the product owner sets priority, and inviting the manager to refinement, resets the expectation without promising scope. Saying sprint scope is fixed is the near miss. It's true for the current sprint, but it doesn't explain why requests miss the next one too. A quota per sprint bypasses value, and routing through the project manager adds a layer without solving anything.`,
+      q:`Five shops have tried a new ordering app and love it. The owner wants it in all 30 shops by next week. The team has only tested it for five. What should the project manager say?`,
+      why:`Take the good news as good news, then show the way from five to thirty. Going to thirty at once could turn a success into a bad week in every shop. A flat no throws away the best friend that the app has.`,
       task:`P6`,
       domain:`People`,
-      approach:`agile`
+      approach:`agile`,
+      opts:[
+        `That it's great news, and what has to be ready before the next few shops`,
+        `That it can be done, and that the team will catch up on testing later`,
+        `That it can't be done, since the team has only ever promised five shops`,
+        `That it's up to the team, and that they'll let the owner know what they think`
+      ],
+      a:0
     },
     {
       q:`The client's coordinator tells the project manager each week that everybody's happy. The director who pays for the project has never been in a meeting. What should the project manager do?`,
@@ -633,41 +633,41 @@
       domain:`People`,
       approach:`predictive`,
       opts:[
-        `Keep going, since the coordinator is happy with the work so far`,
-        `Ask the coordinator to confirm in writing that the director's happy`,
+        `Keep going, and thank the coordinator for passing on the good news`,
+        `Ask the coordinator to write down what the director thinks so far`,
         `Ask to meet the director, and find out what they're expecting`,
         `Put the director's name on the list for the final acceptance`
       ],
       a:2
     },
     {
-      q:`A department director has twice gone straight to the sponsor to object to project decisions, and nobody checked with the project manager beforehand. What's the project manager's best response?`,
-      opts:[
-        `Ask the sponsor to send the director back to you`,
-        `Copy the director on every decision from now on`,
-        `Report the director's behavior to their manager`,
-        `Meet the director to understand the concerns`
-      ],
-      a:3,
-      why:`The director's concerns are strong enough to escalate, which is a sign of unmet expectations. A direct meeting to hear them, and to agree how concerns can reach the project manager, deals with the cause. Asking the sponsor to redirect the director is the near miss. It may cut down the escalations, but it doesn't address what the director is worried about. Copying them on every decision floods them, and reporting them damages the relationship.`,
+      q:`A phase finished three weeks late. Almost all of it was time spent waiting for the client to approve drawings. The client has told the sponsor that the team is slow. What should the project manager do?`,
+      why:`The facts matter, because the next phase has drawings too. Put them on the table as a shared problem, and you can fix it. Taking the blame feels generous, and it guarantees another three weeks.`,
       task:`P6`,
       domain:`People`,
-      approach:`predictive`
+      approach:`predictive`,
+      opts:[
+        `Show the dates without any blame, and agree a faster way to turn drawings round`,
+        `Take the blame for it this once, and keep things friendly with the client`,
+        `Send the sponsor the emails, to prove who really caused the delay`,
+        `Add three weeks to the next phase, and don't say where they came from`
+      ],
+      a:0
     },
     {
-      q:`In the bottling line case, what should the project manager do about the senior operators who plan to retire?`,
-      opts:[
-        `Ask them to write manuals before their last day`,
-        `Pair them with newer operators before the move`,
-        `Offer them a bonus to stay on through closeout`,
-        `Hire experienced operators from another company`
-      ],
-      a:1,
-      why:`Much of what senior operators know is tacit, such as the feel of a machine that's about to jam, and it passes best by working side by side. They'll leave when the line moves, so the pairing has to happen now, on the old line. Writing manuals is the near miss. It captures explicit knowledge and is worth doing too, but on its own it misses what they know by feel. A bonus only delays the problem, and outside hires don't know these machines.`,
+      q:`In the cable car case, how can the town best make sure that its own mechanics can look after the new rope?`,
+      why:`There are months of real work still to come, and the people who know how are standing right there. Handling a rope is learned by handling it. A film's a useful reminder for somebody who's already done it.`,
       task:`P7`,
       domain:`People`,
       approach:`predictive`,
-      case:`s2c2`,
+      opts:[
+        `Move the supplier's one day course to the week after the car has opened`,
+        `Film the supplier's course, and have the mechanics watch it each year`,
+        `Ask the supplier to write a longer manual that covers the rope in detail`,
+        `Have them work on the build beside the supplier's engineers from now on`
+      ],
+      a:3,
+      case:`s2c7`,
       cq:3
     },
     {
@@ -691,18 +691,18 @@
       a:[2, 3, 1]
     },
     {
-      q:`A new engineer joins a hybrid project in its fourth month. What's the best way to help them understand the team's responsibilities and ways of working?`,
-      opts:[
-        `Send them the project plan and the team contact list`,
-        `Let them pick up the norms by watching for a few weeks`,
-        `Hold a team meeting where everyone restates their role`,
-        `Give them a buddy and go over the team agreements`
-      ],
-      a:3,
-      why:`Onboarding works when someone explains how the team actually works, and the working agreements and responsibility assignments are the record of that. A buddy answers the questions documents can't. Sending the plan is the near miss. The new engineer needs it, but on its own it leaves out the unwritten norms. Learning by watching is slow and patchy, and a full meeting for one person takes everyone's time for less effect.`,
+      q:`A new analyst joins a hybrid project in its busiest month. There are 200 pages of notes for her to read. What would help her the most in the first week?`,
+      why:`A real task shows her what she needs to know, and somebody close by fills in the rest. Cutting 200 pages to 20 is a kindness. She'll remember them better once she's got a reason to look something up.`,
       task:`P7`,
       domain:`People`,
-      approach:`hybrid`
+      approach:`hybrid`,
+      opts:[
+        `The 20 pages that matter the most, chosen by somebody on the team`,
+        `A seat at every meeting, and a page of notes on each one afterward`,
+        `One small, real task, and somebody she can ask while she's doing it`,
+        `A week to read all of the notes, before anybody gives her any work`
+      ],
+      a:2
     },
     {
       q:`A company is closing five branches, one after another. The first two had the same three delays. Which two steps would help the third go better?`,
@@ -722,97 +722,97 @@
       a:[1, 2]
     },
     {
-      q:`An agile team is starting a year of work on a product with a lot of undocumented history. The project manager wants to know where losing one person would hurt most. What should the project manager do?`,
-      opts:[
-        `Ask everyone to document all of their work in the wiki`,
-        `Map with the team which knowledge only one person holds`,
-        `Review each member's skills profile from HR records`,
-        `Wait until someone leaves, then plan the handover`
-      ],
-      a:1,
-      why:`Knowledge transfer starts with knowing which knowledge is critical and where it sits. Mapping it with the team, for example in a simple skills matrix that shows what only one person knows, tells the project manager where to pair, document or cross train first. Documenting everything is the near miss. It sounds thorough, but it spreads effort evenly instead of on the few areas that matter. HR profiles show formal skills, not project knowledge, and waiting for a departure leaves no time to act.`,
+      q:`An agile team uses an AI assistant to answer questions about its product. It's been giving confident answers from pages that are two years old. What should the team do?`,
+      why:`The assistant is only as good as what it's been given to read. Clean that up, and test it. A warning passes the job on to everybody who asks a question. Sounding sure is what it's been doing all along.`,
       task:`P7`,
       domain:`People`,
-      approach:`agile`
+      approach:`agile`,
+      opts:[
+        `Put up a warning that the answers may be wrong, and leave it running`,
+        `Fix or remove the old pages, then try it on questions with known answers`,
+        `Stop using it for good, and go back to asking each other for the answers`,
+        `Ask it to say how sure it is each time, and only trust the very surest ones`
+      ],
+      a:1
     },
     {
-      q:`On a plant upgrade, two veteran technicians give vague answers when newer staff ask how the old controls work, and they keep their notes to themselves. A supervisor hears they're worried the new system will make them expendable. What should the project manager do?`,
-      opts:[
-        `Tell them to hand over their notes by the end of the week`,
-        `Talk with them about the worry and the role they can play`,
-        `Ask HR to add knowledge sharing to their performance goals`,
-        `Have a junior engineer watch them and write down what they do`
-      ],
-      a:1,
-      why:`People share what they know when it feels safe to do so. The project manager talks with the technicians about their concern and shows how their knowledge matters, for example by asking them to lead the handover of the old controls and help shape how the new ones are run. Adding sharing to their performance goals is the near miss. It signals that sharing counts, but it doesn't touch the fear behind the silence and can make it worse. Ordering the notes handed over gets paper without the know-how, and quietly watching them confirms the fear.`,
+      q:`A foreman has kept a notebook of sketches for 20 years. It's full of ways round problems, and only he can follow it. He moves to another site next month. What should the project manager do?`,
+      why:`The sketches only mean something with him talking. Two people asking questions will find what's worth keeping, and they'll remember some of it too. Photographs keep the pages safe and leave them just as hard to read.`,
       task:`P7`,
       domain:`People`,
-      approach:`predictive`
+      approach:`predictive`,
+      opts:[
+        `Photograph every one of the pages, and store them on the shared drive`,
+        `Ask him to leave the notebook behind, and thank him with a new one`,
+        `Have him go through it with two others, and write up what they can use`,
+        `Ask him to write the whole of it out again, so that anybody can read it`
+      ],
+      a:2
     },
     {
-      q:`Two members of a hybrid team each assumed the other was recording interface decisions. Three weeks of decisions were never written down. What should the project manager do to stop it happening again?`,
-      opts:[
-        `Agree with the team who records which decisions and where`,
-        `Record every interface decision yourself from now on`,
-        `Ask the two members to rebuild the missing record from memory`,
-        `Add a decision log template to the project files`
-      ],
-      a:0,
-      why:`The gap came from unclear responsibilities, so the fix is a clear team agreement on who records which decisions and where they go. A template is the near miss. It gives the record a home, but it doesn't say who fills it in, and that's how the gap happened. Rebuilding the missing weeks is worth doing, but it catches up without preventing a repeat. Doing it yourself makes the project manager the bottleneck.`,
+      q:`Two offices have run the same kind of project. One office's lessons say to train people early. The other's say to train them late. A third project is about to start. What should its project manager do?`,
+      why:`They can both be right. One might have had staff who kept leaving, and the other a launch date that kept moving. A lesson needs the story around it before anybody else can use it.`,
       task:`P7`,
       domain:`People`,
-      approach:`hybrid`
-    },
-    {
-      q:`A project has 14 stakeholders, including the project manager. How many communication channels are there?`,
-      opts:[`182 channels`, `196 channels`, `78 channels`, `91 channels`],
-      a:3,
-      why:`Channels are n times (n minus 1), divided by 2. Here that's 14 times 13 divided by 2, or 91. 182 is the near miss. It's the same formula without dividing by 2, which counts every channel twice. 196 is 14 squared, and 78 uses 13 people, leaving out the project manager.`,
-      task:`P8`,
-      domain:`People`,
-      approach:`predictive`
-    },
-    {
-      q:`Two developers on a distributed agile team have traded 40 chat messages over two days about an interface, and they still don't agree on what it should do. What should the project manager suggest?`,
+      approach:`hybrid`,
       opts:[
-        `A written summary from each developer of their position`,
-        `A short video call between the two to talk it through`,
-        `A post in the team channel asking others to weigh in`,
-        `Waiting until the next sprint review to settle it`
+        `Follow the office that's finished more of these projects than the other`,
+        `Train people halfway through, and take the best of both of the lessons`,
+        `Leave both of the lessons out of it, since they cancel each other out`,
+        `Ask both what their projects were like, and note when each way works`
       ],
-      a:1,
-      why:`Complex, ambiguous topics need a rich, interactive channel where people can ask and answer in real time. A short call often settles in minutes what chat can't settle in days. Written summaries are the near miss. They clarify each position, but they keep the slow back and forth going. Opening it to the whole channel adds voices without adding clarity, and waiting for the review leaves the work blocked.`,
-      task:`P8`,
-      domain:`People`,
-      approach:`agile`
+      a:3
     },
     {
-      q:`A new executive joins the steering committee of a hybrid program. Their assistant says they never read written reports and prefer a five-minute phone summary each week. The communications plan gives every member a written monthly report. What should the project manager do?`,
-      opts:[
-        `Keep sending the written report the plan calls for`,
-        `Add a weekly call for this executive to the plan`,
-        `Ask the assistant to read the report to the executive`,
-        `Move every committee member to phone summaries`
-      ],
-      a:1,
-      why:`The communications plan exists to meet stakeholders' needs, and when a key stakeholder's needs differ, the plan changes to match. A short weekly call for this executive does that. Sticking with the report is the near miss. It follows the plan, but a report the executive won't read communicates nothing. Passing it through the assistant loses the conversation, and switching everyone ignores what the others prefer.`,
+      q:`Fifteen people work on a project, and everybody talks to everybody. The project manager splits them into three groups of five. People talk inside their group, and the three group leads talk to each other. How many fewer lines of communication are there?`,
+      why:`Fifteen people make 15 times 14 over 2, which is 105. Each group of five has 10, so three groups have 30, and the three leads add 3 more. That's 33 left, and 72 gone. 75 forgets that the leads talk to each other.`,
       task:`P8`,
       domain:`People`,
-      approach:`hybrid`
+      approach:`predictive`,
+      opts:[`72 fewer`, `75 fewer`, `33 fewer`, `90 fewer`],
+      a:0
     },
     {
-      q:`A section of a construction program's design standard has been found unsafe. Engineers at four sites must stop using it today. Which communication method fits best?`,
-      opts:[
-        `Pull communication through the shared standards site`,
-        `A notice in next week's program newsletter`,
-        `Push alerts to each site lead, with confirmation back`,
-        `Interactive discussion at the monthly review call`
-      ],
-      a:2,
-      why:`Urgent information that people must act on today can't wait for them to look it up. Pushing it straight to each site lead, and asking each to confirm, makes sure it arrived and was understood. Updating the shared site is the near miss. The standard should change there too, but pull communication relies on people checking, and nobody knows to check. The newsletter and the monthly call come far too late.`,
+      q:`An agile team does its daily standup by text, because of the time zones. It works well, apart from days when somebody's stuck, and then the answer can take until the next day. What should the project manager suggest?`,
+      why:`It works on most days, so mend the part that doesn't. Being stuck needs a conversation, and the rest doesn't. A daily call would put somebody up at midnight for the sake of the one day in five that needs it.`,
       task:`P8`,
       domain:`People`,
-      approach:`predictive`
+      approach:`agile`,
+      opts:[
+        `Go back to a call each day, and end the texts once people are used to it`,
+        `Keep the text, and add a ten minute call on days when somebody's stuck`,
+        `Ask everybody to write more, and to guess at the questions they'll get`,
+        `Have people post twice a day, so that an answer comes back twice as fast`
+      ],
+      a:1
+    },
+    {
+      q:`A hybrid project's dashboard has 40 measures on it. After each meeting, at least one of the directors asks the project manager how it's really going. What should the project manager do?`,
+      why:`If they have to ask, the dashboard isn't telling them. Start from their decisions and most of the 40 will fall away. A summary underneath would help a bit, but it's still 40 things to look at first.`,
+      task:`P8`,
+      domain:`People`,
+      approach:`hybrid`,
+      opts:[
+        `Put the 40 in order, and move the most important ones to the top`,
+        `Walk the directors through all 40, and explain what each one measures`,
+        `Find out what they have to decide, and show the few measures that help`,
+        `Add a written summary under the 40, and keep it to less than a page`
+      ],
+      a:2
+    },
+    {
+      q:`The change board has approved moving a wall by half a meter. On the telephone, the architect gives the project manager the final measurements. Two crews start on it at noon. What should the project manager do?`,
+      why:`A change that people build from needs a record that they've all got, and the architect should see it too, in case a number was misheard. Telling the leads in person is a good start. By Friday, there'll be three versions of what was said.`,
+      task:`P8`,
+      domain:`People`,
+      approach:`predictive`,
+      opts:[
+        `Confirm it in writing this morning, to everybody who's building from it`,
+        `Tell both of the crew leads in person, and check what they've understood`,
+        `Put it into the minutes of the site meeting that's held each Thursday`,
+        `Mark the change on the drawing in the cabin, where the crews will see it`
+      ],
+      a:0
     },
     {
       q:`In the museum move case, how should the project manager get the project's news to the night guards?`,
@@ -823,26 +823,26 @@
       case:`s2c4`,
       cq:4,
       opts:[
-        `Ask the guards what would work on a night shift, and set it up`,
         `Send the email twice a week, so there's more chance they see it`,
-        `Put more detail in the email, so that nothing gets left out of it`,
+        `Ask the guards what would work on a night shift, and set it up`,
+        `Put more detail in the email, and a line at the top for the guards`,
         `Ask their manager to remind them to read the email each week`
       ],
-      a:0
+      a:1
     },
     {
-      q:`After each sprint review, the project manager sends stakeholders notes on what was decided. Nobody replies, and two stakeholders later act as if a decision never happened. What should the project manager do?`,
-      opts:[
-        `Send the notes a second time a day later`,
-        `Make the notes longer and more detailed`,
-        `Ask the two stakeholders to read the notes more closely`,
-        `Confirm the key decisions in the room before the review ends`
-      ],
-      a:3,
-      why:`Communication isn't done until it's understood. Playing back the decisions in the room and asking people to confirm them catches misunderstandings while everyone is there. Longer notes are the near miss. More detail can help, but if people aren't reading or absorbing the notes now, more words won't fix it. Sending them twice or telling people to read closely still assumes the message landed.`,
+      q:`A stakeholder who's deaf comes to an agile team's reviews. People talk over each other, and she's told a friend that she can't follow them. What should the project manager do?`,
+      why:`She's the expert on what helps, and it might be captions, an interpreter or just one voice at a time. Notes afterward mean that she never gets to answer. Guessing, even kindly, can get it wrong in front of everybody.`,
       task:`P8`,
       domain:`People`,
-      approach:`agile`
+      approach:`agile`,
+      opts:[
+        `Send her full notes of the review, as soon as they've been typed up`,
+        `Ask the team to speak slowly, and to face her when they're talking`,
+        `Hire an interpreter for the next one, and surprise her when she comes`,
+        `Ask her what works best for her, and set it up before the next review`
+      ],
+      a:3
     },
     {
       q:`An agile team's wall board looks good, and the sponsor stops to read it every day. The team has got into the habit of leaving blocked items off it. What should the project manager suggest?`,
@@ -851,26 +851,26 @@
       domain:`People`,
       approach:`agile`,
       opts:[
-        `Put blocked items on it, marked, with who's clearing each one`,
         `Leave the board alone, and tell the sponsor about them in private`,
         `Take the board down until none of the team's work is blocked`,
+        `Put blocked items on it, marked, with who's clearing each one`,
         `Add a line to say that the board might not show everything`
       ],
-      a:0
+      a:2
     },
     {
-      q:`A stakeholder asks for daily status updates. The communications plan says weekly, and producing a full report every day would take the team hours. What should the project manager do?`,
-      opts:[
-        `Send the full report daily as the stakeholder asked`,
-        `Decline and point to the weekly reporting schedule in the plan`,
-        `Find out what the stakeholder needs and agree on a format`,
-        `Ask the sponsor whether daily reports are allowed`
-      ],
-      a:2,
-      why:`Behind a request for daily updates there's usually a specific worry, such as one milestone or one risk. Finding it lets the project manager meet the need, perhaps with a short daily note or a live dashboard, and update the plan. Declining is the near miss. The plan says weekly, but the plan serves stakeholders, not the other way round. Producing the full report daily wastes hours, and asking the sponsor skips the conversation.`,
+      q:`A supplier has heard a rumor that a project's about to be cancelled. The board has announced that it'll decide on the 9th. The supplier rings to ask if the rumor's true. What should the project manager say?`,
+      why:`Say what's known, what isn't, and when that changes. The date's public already, so there's no secret to keep. Telling them it isn't true would keep them working until the 9th, and they might never believe you again.`,
       task:`P8`,
       domain:`People`,
-      approach:`predictive`
+      approach:`predictive`,
+      opts:[
+        `That there's no truth in it, and the work should go on as before`,
+        `That there's a decision due on the 9th, and what goes on until then`,
+        `That they can't discuss it, and that the supplier should ask the board`,
+        `That it's very likely, and the supplier should start looking elsewhere`
+      ],
+      a:1
     }
   ]
 }

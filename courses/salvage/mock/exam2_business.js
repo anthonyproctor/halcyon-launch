@@ -1,37 +1,37 @@
 // Practice exam 2, Business Environment. No Cure, No Pay (PMP). Format: mock/README.md and docs/QUESTION_TYPES.md. Written by ship.py.
 (function(){const D=window.HALCYON_DATA=window.HALCYON_DATA||{},C=D.salvage=D.salvage||{};(C.mock=C.mock||[]).push(
 {
-  part:`Bu2 Business Environment`,
+  part:`S4B Business Environment`,
   form:2,
   formName:`Practice exam 2`,
   questions:[
     {
-      q:`At a phase gate, a project has met every exit criterion except one: a safety analysis that's two weeks from done. The team wants to start the next phase anyway. What should the project manager do?`,
-      opts:[
-        `Start the next phase and finish the analysis later`,
-        `Hold the project until the safety analysis is complete`,
-        `Mark the criterion as met and note the two week delay`,
-        `Present the gap to the gate reviewers for their decision`
-      ],
-      a:3,
-      why:`Gate decisions belong to the governance body that owns the gate. The project manager presents the facts, the gap, its risk and options such as a conditional pass, and the reviewers decide. Holding the project is the near miss. It's cautious, but holding is also the gate's call, and a conditional approval might be acceptable. Starting anyway bypasses governance, and marking the criterion met is false.`,
+      q:`A sponsor wants work on a warehouse to begin on Monday, and asks the project manager to order $80,000 of steel. The charter's been written. It hasn't been signed. What should the project manager do?`,
+      why:`Until it's signed, the project manager has no right to spend the company's money, and $80,000 is a lot to be wrong about. It's a five minute job for the person who's in a hurry. The rest of the plan can follow on behind it.`,
       task:`B1`,
       domain:`Business Environment`,
-      approach:`predictive`
+      approach:`predictive`,
+      opts:[
+        `Order the steel, since the sponsor's request counts as an approval`,
+        `Order half of the steel, and get the charter signed while it's coming`,
+        `Put off the start of the work until the whole plan has been approved`,
+        `Ask the sponsor to sign it now, and hold the order until that's done`
+      ],
+      a:3
     },
     {
-      q:`To save time, an agile team proposes letting an AI tool approve its own low-risk code changes with no human reviewer. The organization's policy requires a human review of every change. What should the project manager do?`,
-      opts:[
-        `Let the team try it for one sprint and see`,
-        `Keep human review and take the idea to the policy owner`,
-        `Approve the AI reviews for low-risk changes only`,
-        `Reject the idea and ask the team not to raise it again`
-      ],
-      a:1,
-      why:`Governance sets the rules, and a project can't waive a policy for itself. The project manager keeps the required human review in place and takes the proposal to whoever owns the policy, who can weigh it. Approving it for low-risk changes is the near miss. It sounds measured, but the project manager has no authority to change the policy, even in part. Trying it anyway breaks the policy, and shutting the idea down discourages improvement.`,
+      q:`A steering committee wants to look at every story in an agile team's backlog before work starts on it. The team begins about 30 stories a month. What should the project manager do?`,
+      why:`It'll have something in mind, such as cost, risk or the company's name. A few clear limits look after that, and leave the team free inside them. Weekly meetings would speed up the checking. They'd still have directors reading stories about buttons.`,
       task:`B1`,
       domain:`Business Environment`,
-      approach:`agile`
+      approach:`agile`,
+      opts:[
+        `Find out what worries the committee, and agree limits that will trigger a call`,
+        `Send the committee the 30 stories each month, and carry on in the meantime`,
+        `Tell the committee who owns the backlog, and that it isn't theirs to check`,
+        `Ask the committee to meet each week, and look at the stories in batches`
+      ],
+      a:0
     },
     {
       q:`In the food bank case, what should the project manager do about the treasurer's message to the app team?`,
@@ -42,26 +42,26 @@
       case:`s2c5`,
       cq:5,
       opts:[
-        `Stop the work, since the treasurer is the one who holds the money`,
+        `Stop the work, and wait until the treasurer says that it can go on`,
         `Carry on with the work, and leave the message out of the next report`,
-        `Take it to the chair today, since the treasurer can't stop the work alone`,
+        `Take it to the chair today, since one member can't stop the work`,
         `Move the app team to the warehouse until the treasurer is happy`
       ],
       a:2
     },
     {
-      q:`During bid evaluation, the project manager receives an anonymous email containing one bidder's confidential pricing. What should the project manager do?`,
-      opts:[
-        `Use the pricing to negotiate better terms with the others`,
-        `Share the email with the evaluation team for context`,
-        `Delete the email quietly and carry on with the evaluation`,
-        `Keep it out of the evaluation and report it as required`
-      ],
-      a:3,
-      why:`Using another bidder's confidential pricing would make the evaluation unfair and breaks the duty to protect proprietary information. The project manager keeps it out of the evaluation and reports it through the organization's procurement or ethics process so the leak can be dealt with. Deleting it quietly is the near miss. It avoids using the data, but nobody learns there was a leak, and the process may already be compromised. Using it or sharing it with evaluators taints the selection.`,
+      q:`A gate review is due on Friday. The project's on time and under budget, and the sponsor suggests skipping it to save half a day. What should the project manager do?`,
+      why:`A gate asks if the project's still worth doing, and being on time doesn't answer that. An hour may be plenty when things are going well. Joining it to the next one means that the next phase's money has gone before anybody has looked.`,
       task:`B1`,
       domain:`Business Environment`,
-      approach:`predictive`
+      approach:`predictive`,
+      opts:[
+        `Skip it, and send everybody the figures that a gate would look at`,
+        `Hold it, and keep it short, since it's also about whether to go on`,
+        `Put it together with the next one, and cover both of them in one go`,
+        `Ask the sponsor to sign the gate off alone, and tell the others by email`
+      ],
+      a:1
     },
     {
       q:`A sponsor is setting up governance for a new predictive project. Which two things should it settle?`,
@@ -81,62 +81,62 @@
       a:[1, 2]
     },
     {
-      q:`Two department heads tell an agile team's product owner that every backlog change needs their sign-off. The team now waits days for decisions. What should the project manager do?`,
-      opts:[
-        `Ask the department heads to sign off faster`,
-        `Let the team reorder the backlog by itself for now`,
-        `Clarify the product owner's authority with leadership`,
-        `Add both department heads as joint product owners`
-      ],
-      a:2,
-      why:`The product owner role works only with real authority over the backlog. Clarifying those decision rights with leadership, and where the department heads give input, fixes the governance gap. Asking for faster sign-off is the near miss. It shortens the wait, but it accepts a structure that undercuts the product owner. Letting the team reorder skips the product owner too, and joint product owners mean nobody decides.`,
+      q:`A project office scores every project by how much of its original plan it delivered. An agile team has changed its plan three times because of what users told it, and it's scored badly. What should the project manager do?`,
+      why:`The office wants to know if the money's being well spent, and that's a fair question. Its measure can't see the answer here. Work out one that can. Rewriting the plan would fix the score, and it'd make the score worth nothing.`,
       task:`B1`,
       domain:`Business Environment`,
-      approach:`agile`
+      approach:`agile`,
+      opts:[
+        `Take the results to the project office, and agree measures that suit both`,
+        `Stick to the original plan from now on, and wait for the score to improve`,
+        `Tell the team to pay no attention to the score, since the users are happy`,
+        `Rewrite the original plan after each change, and score it against that`
+      ],
+      a:0
     },
     {
-      q:`In the bottling line case, what should the project manager do first about the old site?`,
-      opts:[
-        `Find out what the lease requires and plan for it`,
-        `Scrap the treatment unit as the plan already says`,
-        `Leave the old site's condition to the facilities team`,
-        `Ask the landlord to accept the site as it is`
-      ],
-      a:0,
-      why:`A lease is a binding obligation, and it may require removal, cleanup or restoring the land, with environmental rules on top. The first step is to confirm what's required and bring those requirements into the project's scope and plan. Asking the landlord to accept the site as it is is the near miss. Negotiating may come later, but asking before anyone knows the terms is negotiating blind. Scrapping the unit per the plan may break the lease, and handing it to facilities moves an obligation outside the project's control.`,
+      q:`In the cable car case, what should the project manager do about the certificate for the cabins?`,
+      why:`The rule asks for proof on each cabin, and this one is for a cabin that's somewhere else. The same model is a good sign, and it isn't what the rule asks for. A test of your own doesn't count unless the inspector accepts who did it and how.`,
       task:`B2`,
       domain:`Business Environment`,
       approach:`predictive`,
-      case:`s2c2`,
+      opts:[
+        `Send the inspector the one that came, and explain that it's the same model`,
+        `Ask the inspector if the rule could be relaxed, as the cabins are nearly new`,
+        `Fill a cabin with sandbags, test it on site, and write up what was found`,
+        `Ask the supplier to test the cabins it sent, and keep them out of use until then`
+      ],
+      a:3,
+      case:`s2c7`,
       cq:5
     },
     {
-      q:`A hybrid project plans to use a cloud vendor whose data centers are in another country. A regulation the organization follows requires certain customer data to stay in the country. What should the project manager do first?`,
-      opts:[
-        `Confirm with compliance which data the rule covers`,
-        `Sign with the vendor and move the data later if needed`,
-        `Ask the vendor whether its customers have had problems`,
-        `Drop the cloud vendor and build on premises instead`
-      ],
-      a:0,
-      why:`Before choosing a fix, the project needs to know exactly what the regulation requires and which data it applies to. Confirming that with the compliance or legal team comes first. Dropping the vendor is the near miss. It might be the answer, but it's a costly decision made before knowing whether the rule even applies, or whether the vendor offers storage in the country. Signing first, or asking the vendor about other customers, doesn't establish what the rule requires.`,
+      q:`Customers' details have to be kept inside the country by law. A project manager learns that a vendor's backups are held in another one. What should the project manager do first?`,
+      why:`It may already be a breach, and there may be a time limit on reporting it. The person who knows the rules has to hear now. Asking the vendor to move the backups will be part of the answer. It doesn't deal with what's already happened.`,
       task:`B2`,
       domain:`Business Environment`,
-      approach:`hybrid`
+      approach:`hybrid`,
+      opts:[
+        `Ask the vendor to move the backups, and check on it in a month`,
+        `Take the facts to whoever's in charge of data protection, today`,
+        `Read the contract again, to see if it says where backups are kept`,
+        `Raise it at the next steering meeting, along with a list of options`
+      ],
+      a:1
     },
     {
-      q:`A construction project's stormwater permit expires in four months, and renewal usually takes six. Nobody has applied yet. What should the project manager do?`,
-      opts:[
-        `Apply once the current permit is close to expiring`,
-        `Keep working and apply after the permit expires`,
-        `Apply now and plan for what happens if it lapses`,
-        `Ask the regulator to extend the current permit`
-      ],
-      a:2,
-      why:`Losing a permit can mean a stop work order or fines, so the project manager starts the renewal now and plans a response in case it isn't granted in time, which means analyzing what noncompliance would cost. Asking for an extension is the near miss. It may be possible, but it's no substitute for applying, and it depends on the regulator's goodwill. Waiting until the permit is close to expiring, or working after it expires, knowingly risks noncompliance.`,
+      q:`A street permit says that trucks can't unload between 7:00 and 9:00 in the morning. Lifting a crane part off its truck takes three hours, and it can't be stopped once it's begun. The part's due at 6:00. What should the project manager do?`,
+      why:`The permit is what lets you unload there at all, so plan to fit it or ask to change it. Paying the fine treats a rule as a price. It also puts the whole permit at risk.`,
       task:`B2`,
       domain:`Business Environment`,
-      approach:`predictive`
+      approach:`predictive`,
+      opts:[
+        `Go ahead with it, and say sorry to the shops with a letter the next day`,
+        `Begin at 6:00, and have the crew work as fast as they safely can`,
+        `Have it come early enough to be done by 7:00, or get the council's consent`,
+        `Go ahead with it, and pay for any fine out of the contingency money`
+      ],
+      a:2
     },
     {
       q:`In the museum move case, which two steps should the project manager take about the missing temperature log?`,
@@ -164,7 +164,7 @@
       domain:`Business Environment`,
       approach:`agile`,
       opts:[
-        `Carry on as before, since the permission was given once already`,
+        `Carry on as before, and ask for a new permission at the next audit`,
         `Follow the rule now, report the gap, and ask again if it's needed`,
         `Ask for a new permission, dated from last month to cover the gap`,
         `Plan the fix for the next release, and mention it to nobody yet`
@@ -172,32 +172,32 @@
       a:1
     },
     {
-      q:`Shortly before release, a developer notices that a library the team used has a license requiring the company to publish its own source code if it ships. The company didn't plan to publish. What should the project manager do?`,
-      opts:[
-        `Ship as planned and deal with it if anyone notices`,
-        `Remove the license file from the library`,
-        `Ask the developer to rewrite that code quietly later`,
-        `Raise it with legal before the release goes out`
-      ],
-      a:3,
-      why:`A license is a legal obligation, and shipping in breach of it is a compliance failure. The project manager brings it to legal before release to decide the response, such as replacing the library. Rewriting it later is the near miss. Replacing the code may well be the fix, but doing it quietly after release still ships the breach. Shipping and hoping, or deleting the license file, are dishonest and don't change the obligation.`,
+      q:`The pictures in an agile team's app came from a free library. The day before the release, a developer sees that the license may not cover anything that's sold. What should the project manager do?`,
+      why:`Once it's sold, the company may already have broken the terms. Taking the pictures out keeps the date and the promise. The developer's view is a good start, but this one needs somebody who reads licenses for a living.`,
       task:`B2`,
       domain:`Business Environment`,
-      approach:`agile`
+      approach:`agile`,
+      opts:[
+        `Release it as planned, and ask the legal team about the license next week`,
+        `Ask the developer to read the license again, and go by what they think`,
+        `Release it with the company's own pictures, and have lawyers read the license`,
+        `Put a note of thanks to the artists in the app, and release it as planned`
+      ],
+      a:2
     },
     {
-      q:`A client submitted a change request three weeks ago to switch the flooring in a new office building. It's still waiting for the change control board, and the client has emailed twice asking what's happening. What should the project manager do?`,
-      opts:[
-        `Approve the change to end the client's long wait`,
-        `Wait until the board decides, then tell the client`,
-        `Tell the client where the request stands and when it's due`,
-        `Ask the flooring contractor to start on the new material`
-      ],
-      a:2,
-      why:`Communicating the status of proposed changes is part of change control. The client should hear where the request is, what's still being assessed and when the board will decide, and the change log should show the same. Waiting for the decision is the near miss. The decision does come next, but three weeks of silence costs trust, and the client may be holding other choices on it. Approving it alone skips the board, and starting work before approval is uncontrolled change.`,
+      q:`At night, a pipe burst on a building site. The foreman spent $2,000 on a different fitting to stop it, and it isn't in the approved design. What should the project manager do now?`,
+      why:`Stopping the water was right. The site is now different from its drawings, and somebody has to decide if the fitting can stay. A review afterward does that. Taking it straight out might swap a good repair for another leak.`,
       task:`B3`,
       domain:`Business Environment`,
-      approach:`predictive`
+      approach:`predictive`,
+      opts:[
+        `Leave it as it is, and ask the foreman to keep the receipt for it`,
+        `Have the fitting taken out, since it wasn't part of the design`,
+        `Tell the foreman to ring for an approval before spending any more money`,
+        `Write it up as a change, and send it to be reviewed in the usual way`
+      ],
+      a:3
     },
     {
       q:`On a hybrid project, the change board approves a change to the fixed hardware. It adds $30,000 and two weeks. The software work isn't affected. Finish the project manager's note.`,
@@ -221,46 +221,46 @@
       ]
     },
     {
-      q:`The change control board rejects a stakeholder's request for an extra report. The stakeholder then asks a developer to build it anyway, "off the books." What should the project manager do?`,
-      opts:[
-        `Let the developer build it if there's spare time`,
-        `Talk with the stakeholder about the board's decision`,
-        `Resubmit the request to the board on the stakeholder's behalf`,
-        `Report the stakeholder to the sponsor right away`
-      ],
-      a:1,
-      why:`A rejected change stays rejected unless it comes back through the process. The project manager talks with the stakeholder about the board's decision, and about bringing new information back to the board if there is any, and makes sure the developer doesn't start. Resubmitting is the near miss. That might be the right path if something has changed, but doing it for them before hearing what's new just repeats the request. Building it off the books is uncontrolled change, and going straight to the sponsor escalates a conversation that hasn't happened.`,
+      q:`A change board turned down a request for a second warehouse door. A month later it turns up as a story in the software team's backlog, called "loading improvements." What should the project manager do?`,
+      why:`A product owner decides on the software, and a door in a wall belongs to the board. Something may have changed since, or somebody may not have known. Asking finds that out. Just taking it out leaves you to wonder where it'll turn up next.`,
       task:`B3`,
       domain:`Business Environment`,
-      approach:`hybrid`
+      approach:`hybrid`,
+      opts:[
+        `Ask the product owner how it got there, and take it back to the board`,
+        `Take the story out of the backlog, and remind everybody who decides`,
+        `Let the team go ahead, and ask the product owner to tell the board`,
+        `Let the team design it, and ask the board again once there's a drawing`
+      ],
+      a:0
     },
     {
-      q:`Two versions of the same drawing are in use on site, and a crew has built to the outdated one. What process should have prevented this?`,
-      opts:[
-        `Regular quality audits of the crew's work`,
-        `Scope validation with the client`,
-        `Closer risk monitoring on the site`,
-        `Configuration management of the drawings`
-      ],
-      a:3,
-      why:`Configuration management controls versions of the project's documents and products, so everyone works from the current approved drawing and old versions are withdrawn. Quality audits are the near miss. An audit might find the problem, but only after the fact, and it doesn't control which version is issued. Scope validation is the client's acceptance of deliverables, and risk monitoring tracks risks, not document versions.`,
+      q:`Moving a drain would cost $4,000 while its trench is open, and about $30,000 later on. The trench will be filled in on Friday. The change board meets in three weeks. What should the project manager do?`,
+      why:`Most change plans have a way to decide something urgent, and this is what it's for. The board gets to choose while the choice is cheap. Moving it now would save the same money, and it takes the decision away from the people who own it.`,
       task:`B3`,
       domain:`Business Environment`,
-      approach:`predictive`
+      approach:`predictive`,
+      opts:[
+        `Have the drain moved now, and explain it when the board has its meeting`,
+        `Keep the trench open until the board meets, and let the crew work round it`,
+        `Ask the board for a quick decision, with both costs, before Friday`,
+        `Fill in the trench, and put the request to the board with the later cost`
+      ],
+      a:2
     },
     {
-      q:`A hybrid project's newly released payment system goes down on a Friday night. The fix is known and small. The change process has an emergency path that allows a fix first, with the review after. What should the project manager do?`,
-      opts:[
-        `Wait for the regular change board on Tuesday`,
-        `Apply the fix and skip the review this time`,
-        `Use the emergency path and complete the review after`,
-        `Ask the sponsor for a one-time exception to the process`
-      ],
-      a:2,
-      why:`A good change process includes an emergency path for exactly this case, so the fix goes in now and the documentation and review follow. Asking the sponsor for an exception is the near miss. It sounds careful, but the process already covers this, and an exception adds delay while payments are down. Waiting for Tuesday leaves the system down, and skipping the review loses control of the change.`,
+      q:`A software team wants to change the form of the messages it sends to a packing machine. It's a one day job for them. The machine's maker is building to the old form. What should the project manager do?`,
+      why:`The message is where the two halves meet, so neither one owns it alone. A day for one could be a month for the other. Saying no straight off might be the right end to it, but nobody has asked the maker yet.`,
       task:`B3`,
       domain:`Business Environment`,
-      approach:`hybrid`
+      approach:`hybrid`,
+      opts:[
+        `Treat it as a change to both sides, and work out its effect on the maker`,
+        `Let the team go ahead, and check that the new messages come through`,
+        `Ask the team to leave the messages alone until the machine's been built`,
+        `Have the team make the change, and send the maker the details afterward`
+      ],
+      a:0
     },
     {
       q:`A change board on a predictive project keeps sending requests back because it can't decide. Which two facts would help it the most?`,
@@ -280,46 +280,46 @@
       a:[0, 2]
     },
     {
-      q:`In the daily standup, a developer mentions a flaky test that fails about one run in ten. The team says it could fix it in an hour but assumes the project manager will handle it. What should the project manager do?`,
-      opts:[
-        `Log it and take it to the test tool's vendor`,
-        `Encourage the team to fix it, since it can`,
-        `Add it to the backlog for a later sprint`,
-        `Fix the test yourself after the standup`
-      ],
-      a:1,
-      why:`A servant leader removes the impediments the team can't, and helps the team take on the ones it can. An hour's fix the team can make itself is best done by the team now, which also builds its habit of self-management. Fixing it yourself is the near miss. It clears the blocker, but it teaches the team to hand small problems up and pulls the project manager into the work. Going to the vendor and parking it in the backlog both let a one in ten failure keep wasting time.`,
+      q:`Three agile teams keep losing time to the same slow login system. Each of them has found its own way round it. What should the project manager do?`,
+      why:`Looked at one team at a time, it's a nuisance. Added up, it might be somebody's salary, and that gets a system fixed. Sharing the best way round is a kind thing to do this week, and it helps the slow system to live on.`,
       task:`B4`,
       domain:`Business Environment`,
-      approach:`agile`
+      approach:`agile`,
+      opts:[
+        `Find out which way round it works best, and have all three teams use it`,
+        `Ask each of the teams to report it, and leave the owner to add it up`,
+        `Leave it alone, since every one of the teams has already found an answer`,
+        `Add up the cost to all three, and take it to its owner as one issue`
+      ],
+      a:3
     },
     {
-      q:`An issue needs a decision from the head of another division, whom the project manager has never met. Emails to the division head's office have gone unanswered for a week. What should the project manager do?`,
-      opts:[
-        `Keep emailing the office every day until someone replies`,
-        `Ask the sponsor to help reach the division head`,
-        `Make the decision without the division head`,
-        `Log the issue as blocked and wait for a reply`
-      ],
-      a:1,
-      why:`Removing impediments often means using the network, and the sponsor is there to help with blockers beyond the project manager's reach, for example with an introduction or a direct word. Daily emails are the near miss. Persistence has its place, but a week of silence suggests this channel isn't working. Deciding without the division head oversteps, and marking it blocked and waiting leaves the issue stuck.`,
+      q:`On a hybrid project's issue log, one line says, "The supplier might go out of business." What should the project manager do with it?`,
+      why:`It hasn't happened, so it's a risk, and what it needs is a plan and a sign to watch for. An issue is something to fix today. Keeping it on both means that two people will each think the other one has it.`,
       task:`B4`,
       domain:`Business Environment`,
-      approach:`hybrid`
+      approach:`hybrid`,
+      opts:[
+        `Leave it on the issue log, and mark it as the most urgent one of them all`,
+        `Move it to the risk register, and give it an owner and a planned response`,
+        `Take it off, and put it back on if the rumor turns out to be true`,
+        `Keep it on both of the lists, and have two people look after it`
+      ],
+      a:1
     },
     {
-      q:`A fire at a supplier's warehouse destroys parts the project needed next week. The risk register has no entry for this. What should the project manager do first?`,
-      opts:[
-        `Put a workaround in place for the missing parts`,
-        `Add the risk to the register and analyze it`,
-        `Wait for the supplier to propose a new delivery date`,
-        `Ask the team why the risk was never identified`
-      ],
-      a:0,
-      why:`The event has already happened, so it's an issue, and an unplanned issue needs a workaround now, such as another source or resequencing the work. Updating the risk register comes after. Adding it to the register is the near miss. Recording it and checking for similar risks matters, but analysis doesn't get the project its parts. Waiting on the supplier gives up control, and asking why it was missed belongs in lessons learned.`,
+      q:`An architect takes about ten days to answer each question from a building site. Six are waiting. What should the project manager do first?`,
+      why:`They won't all matter by Friday. One may be stopping a crew, and another may be about a door handle. Help the architect to start in the right place, then sort out the ten days. Sending all of them again just makes the pile taller.`,
       task:`B4`,
       domain:`Business Environment`,
-      approach:`predictive`
+      approach:`predictive`,
+      opts:[
+        `Send all six again, with a note to say that the work is being held up by them`,
+        `Let the site's own engineers answer them, and tell the architect afterward`,
+        `Ask the sponsor to find another architect, who'd have more time for the job`,
+        `Rank the six by what each one holds up, and agree dates for the urgent ones`
+      ],
+      a:3
     },
     {
       q:`In the online exam system case, what should the project manager do first about the network in the exam halls?`,
@@ -330,26 +330,26 @@
       case:`s2c3`,
       cq:4,
       opts:[
-        `Wait for next year's list, since the halls aren't the project's job`,
+        `Wait for next year's list, and ask for the halls to be at the top`,
         `Ask the lecturers to put fewer than 60 students into each hall`,
-        `Mention it in the release notes, and go ahead with the first exams`,
-        `Show the head of the network team what will fail, and on which day`
+        `Show the head of the network team what will fail, and on which day`,
+        `Mention it in the release notes, and go ahead with the first exams`
       ],
-      a:3
+      a:2
     },
     {
-      q:`An issue marked resolved three weeks ago, intermittent data loss between two systems, has come back. What should the project manager do?`,
-      opts:[
-        `Reopen it and look for the underlying cause`,
-        `Log it as a new issue with a new owner`,
-        `Apply the same fix that worked last time`,
-        `Note it in the risk register as a possible problem`
-      ],
-      a:0,
-      why:`An issue that comes back wasn't really resolved, so the project manager reopens it and looks for the root cause, not just the symptom. Applying the same fix is the near miss. It might hold for a while again, but it treats a symptom that has already returned. A new entry loses the history, and the risk register is for what might happen, not what is happening.`,
+      q:`The nurse who was testing a hospital's new system for her ward has left her job. Testing is half done, and it's due to end in two weeks. What should the project manager do?`,
+      why:`The tests need somebody who knows the work on a ward, and the ward's the place to find one. Some of them may not need that. The testers know the steps by now. What they don't know is when a step's wrong.`,
       task:`B4`,
       domain:`Business Environment`,
-      approach:`hybrid`
+      approach:`hybrid`,
+      opts:[
+        `Have the testers finish it, and use what they've picked up from the nurse`,
+        `Ask the ward for somebody new now, and see which tests can go on meanwhile`,
+        `Count the half that's been done, and finish the rest after the launch`,
+        `Move the end of testing by a month, to give the ward time to hire a new nurse`
+      ],
+      a:1
     },
     {
       q:`A design team is stuck without a $400 software license. Purchasing takes three weeks. The project manager has a company card for buys of up to $500, and the policy lets them use it for software. What should they do?`,
@@ -358,43 +358,43 @@
       domain:`Business Environment`,
       approach:`predictive`,
       opts:[
-        `Wait the three weeks, since purchasing usually buys software`,
         `Buy it on the card today, and record it the way the policy says`,
+        `Wait the three weeks, and find the team something else to do`,
         `Ask one of the developers to buy it, and to claim the money back`,
         `Have the team keep on using a free trial after its end date`
       ],
-      a:1
+      a:0
     },
     {
-      q:`In the bottling line case, based on expected monetary value, what should the project do about the crane risk?`,
-      opts:[
-        `Hold a $27,000 contingency reserve for it`,
-        `Hold a $90,000 contingency reserve for it`,
-        `Accept the risk with no reserve set aside`,
-        `Book the standby crane for $20,000`
-      ],
-      a:3,
-      why:`The risk's EMV is 30 percent of $90,000, or $27,000. Removing it for $20,000 costs less than the expected loss, so booking the standby crane saves about $7,000 in expected terms and protects the date. A $27,000 reserve is the near miss. Active acceptance with a reserve is a valid response, but here it costs more in expected terms than removing the risk, and a reserve doesn't stop the two week slip. A $90,000 reserve treats the impact as certain, and no reserve ignores a known risk.`,
+      q:`In the cable car case, how should the project manager plan for damage to the rope on its journey?`,
+      why:`Insurance passes on the cost and leaves the wait. A town that's without its cable car for five months needs something else, such as a bus or a place in the maker's line. Covering the fares is a fair idea, and people would still be walking up the hill.`,
       task:`B5`,
       domain:`Business Environment`,
       approach:`predictive`,
-      case:`s2c2`,
+      opts:[
+        `Close the risk, and rely on the insurance to pay for a new rope`,
+        `Order a spare rope now, and sell it on once the first one has been fitted`,
+        `Raise the insurance, until it would cover the fares that the town would lose`,
+        `Plan for the five months as well, since the insurance only brings back money`
+      ],
+      a:3,
+      case:`s2c7`,
       cq:4
     },
     {
-      q:`The risk management plan says any risk scoring 0.18 or more, probability times impact, needs a response plan and an owner this week. Using the excerpt, which risk qualifies?`,
-      fig:`<prop type="doc" title="Risk register excerpt (probability and impact scored 0 to 1)"><table><tr><th>Risk</th><th>Probability</th><th>Impact</th></tr><tr><td>R1 Key supplier misses its delivery date</td><td>0.3</td><td>0.4</td></tr><tr><td>R2 Test lab is double-booked</td><td>0.5</td><td>0.2</td></tr><tr><td>R3 Design flaw found in final testing</td><td>0.2</td><td>0.8</td></tr><tr><td>R4 New hires arrive late</td><td>0.4</td><td>0.5</td></tr></table></prop>`,
-      opts:[
-        `R3, a design flaw found in final testing`,
-        `R2, the test lab being double-booked`,
-        `R4, the new hires arriving late`,
-        `R1, the supplier missing its date`
-      ],
-      a:2,
-      why:`Probability times impact gives R1 0.12, R2 0.10, R3 0.16 and R4 0.20. Only R4 reaches the 0.18 threshold the plan sets. R3 is the near miss. Its impact is the highest on the list, but its low probability brings its score to 0.16, under the threshold, though it's still worth watching. R2 has the highest probability and R1 sits in the middle, but neither scores high enough.`,
+      q:`Four lines from a risk register are shown. Which one most needs work?`,
+      why:`A risk needs a person, a plan and a sign that it's time to use the plan. The paint has none of them. "Watch it" isn't a plan, and when a whole team owns something, nobody does. The other three could each be argued with, and each of them would work.`,
       task:`B5`,
       domain:`Business Environment`,
-      approach:`predictive`
+      approach:`predictive`,
+      fig:`<prop type="doc" title="Risk register, four lines"><table><tr><th>Risk</th><th>Response</th><th>Trigger</th><th>Owner</th></tr><tr><td>The crane is late</td><td>A second firm is on call</td><td>No date given by May 1</td><td>Site lead</td></tr><tr><td>Rain floods the trench</td><td>Pumps are kept on site</td><td>Heavy rain in the forecast</td><td>Foreman</td></tr><tr><td>The paint is late</td><td>Watch it</td><td>None</td><td>The team</td></tr><tr><td>The permit is refused</td><td>A second design is ready</td><td>The council's letter</td><td>Project manager</td></tr></table></prop>`,
+      opts:[
+        `The paint, since nobody owns it and nothing says when to act on it`,
+        `The permit, since there's nothing that the project can do to stop it`,
+        `The crane, and the extra that the second firm would charge for coming`,
+        `The rain, and how little the pumps can do once the trench is full`
+      ],
+      a:0
     },
     {
       q:`In the food bank case, which two steps does the risk plan call for on R1?`,
@@ -416,41 +416,46 @@
       a:[1, 4]
     },
     {
-      q:`A developer finds that an access key to the production database was committed to a public code repository two days ago. What should happen first?`,
-      opts:[
-        `Revoke the key and replace it right away`,
-        `Delete the commit from the repository history`,
-        `Add a risk about leaked keys to the register`,
-        `Check the access logs before deciding anything`
-      ],
-      a:0,
-      why:`A leaked credential is a security problem happening now. Revoking and replacing the key stops anyone from using it, and checking the logs, recording it and fixing how it leaked follow. Deleting the commit is the near miss. It's needed, but the key has been public for two days and may already be copied, so removing it from history doesn't make it safe. A register entry and a log review come after the key is dead.`,
+      q:`A payments firm offers an agile team early use of a new service. It could save the team three weeks of work. The service might change before it's finished, and the team would have to help test it. What should the project manager suggest?`,
+      why:`A good chance is a risk too, just a welcome one, and it's worth spending a little to find out. A small trial tells you if the three weeks are real. Moving everything now could win them all, and it leaves no way back if the service changes.`,
       task:`B5`,
       domain:`Business Environment`,
-      approach:`agile`
+      approach:`agile`,
+      opts:[
+        `Turn it down, and look at it again when the service has been finished`,
+        `Try it on one small part, and keep the old way ready to go back to`,
+        `Move everything over to it now, so that all three of the weeks are saved`,
+        `Ask the firm to promise that the service won't change, then move over to it`
+      ],
+      a:1
     },
     {
-      q:`A key supplier's only plant is in a region with growing water shortages, and local authorities have started limiting industrial water use in dry months. What should the project manager do?`,
-      opts:[
-        `Add it to the register and plan a response`,
-        `Wait until the authorities limit the supplier's water`,
-        `Switch to a different supplier right away`,
-        `Ask the supplier to promise there won't be delays`
-      ],
-      a:0,
-      why:`A climate-driven supply risk is a sustainability risk like any other. It goes in the register, gets analyzed, and gets a response with an owner, such as a second source or buffer stock. Switching suppliers now is the near miss. It may be one response, but doing it before analysis may cost more than the risk is worth. Waiting for limits turns a risk into an issue, and a promise doesn't change the water supply.`,
+      q:`To cover for power cuts, a project has brought in a generator. It'll need 1,000 liters of fuel to be kept beside a school. What should the project manager do?`,
+      why:`Fixing one risk has made another, so it needs an owner and a plan of its own. A smaller tank or a safer place might be enough. Sending it back may turn out to be right, once somebody has looked at both risks side by side.`,
       task:`B5`,
       domain:`Business Environment`,
-      approach:`hybrid`
+      approach:`hybrid`,
+      opts:[
+        `Close the power risk, and leave the fuel to whoever looks after the site`,
+        `Send the generator back, since the fuel is worse than a power cut`,
+        `Treat the fuel as a new risk, and plan for it before any is delivered`,
+        `Accept the fuel, and tell the school that it's part of an approved plan`
+      ],
+      a:2
     },
     {
-      q:`A new machine could let the project finish a month early, which would earn a large bonus from the client. The project manager assigns the best operators and books the machine to make the early finish certain. Which opportunity response is this?`,
-      opts:[`Enhance`, `Share`, `Exploit`, `Accept`],
-      a:2,
-      why:`Exploiting an opportunity means acting to make sure it happens, here by committing the best people and the machine. Enhance is the near miss. Enhancing raises the probability or impact of an opportunity, but it doesn't make it certain. Sharing gives part of the opportunity to a third party who can help capture it, and accepting takes it if it comes, without acting.`,
+      q:`There's a 5 percent chance of a fault that would cost a small company $200,000. It's told the project manager that a loss of more than $50,000 could close it down. Insurance against the fault costs $12,000. What's the best advice?`,
+      why:`On average the loss is $10,000, so the insurance looks like a poor deal by $2,000. The company won't see the average, though. It'd see nothing or $200,000, and it's said which of those it can't take. What an owner can bear counts as much as the sum.`,
       task:`B5`,
       domain:`Business Environment`,
-      approach:`predictive`
+      approach:`predictive`,
+      opts:[
+        `Buy the insurance, since the company couldn't live through the loss`,
+        `Accept the risk, since the expected loss is less than the insurance costs`,
+        `Accept the risk, and count on the 95 percent chance that it won't happen`,
+        `Set aside $10,000 for it, and add to that if the chance goes up`
+      ],
+      a:0
     },
     {
       q:`A late delivery has a probability of 4 and an impact of 4. The team signs up a second supplier. That cuts the probability to 2, and a late delivery would hurt just as much as before. Which mark shows the residual risk?`,
@@ -491,97 +496,97 @@
       approach:`agile`,
       opts:[
         `Stop holding retrospectives until other teams have done their part`,
-        `Have the team write out the same list, so that managers notice it`,
-        `Pick one thing the team can change, and take the rest to who can`,
+        `Have the team write out the same list, and send it higher up`,
+        `Pick one thing the team can change, and pass the rest to the right people`,
         `Put all of the ideas into the sprint, so that none of them get lost`
       ],
       a:2
     },
     {
-      q:`A project's lessons learned register is full of entries like "communication was bad" and "plan better next time." Other project managers say they can't use them. What should the project manager do?`,
-      opts:[
-        `Delete the vague entries and start over`,
-        `Rewrite each entry as what happened and what to do`,
-        `Add more entries in the same style`,
-        `Ask the PMO to summarize the register for others`
-      ],
-      a:1,
-      why:`A lesson is useful only if someone else can act on it: what happened, what it caused, and what to do differently. Rewriting the entries that way turns the register into a real organizational asset. A PMO summary is the near miss. Summaries help people find lessons, but summarizing vague entries gives a vague summary. Starting over loses what was learned, and more of the same adds noise.`,
+      q:`The first phase of a hybrid project went better than any in the company's history. The team wants to skip the review, since there's nothing to put right. What should the project manager do?`,
+      why:`It might've been skill, a new way of working or just good weather. If nobody asks, nobody can repeat it. By the end of the project, people will have forgotten the small things that made the difference.`,
       task:`B6`,
       domain:`Business Environment`,
-      approach:`hybrid`
+      approach:`hybrid`,
+      opts:[
+        `Skip it, and give the team the afternoon off as a reward for its work`,
+        `Hold it, and find out which parts of the success could be repeated`,
+        `Hold it at the end of the project, when there may be more to talk about`,
+        `Write the review alone, and ask the team what it thinks of it`
+      ],
+      a:1
     },
     {
-      q:`A team changed its inspection method, and the defect rate fell by half over two months. Using plan, do, check, act, what should happen next?`,
-      opts:[
-        `Go back to the old method to confirm the result`,
-        `Look for a new problem and start a new cycle`,
-        `Keep checking for six more months before deciding`,
-        `Make the new method the standard way of working`
-      ],
-      a:3,
-      why:`In plan, do, check, act, the act step makes a change that worked into the new standard, and then the cycle turns to the next improvement. Starting a new cycle is the near miss. That comes next, but skipping the act step leaves the gain unsecured, and teams may drift back. Going back to the old method throws away a proven gain, and six more months of checking delays the benefit.`,
+      q:`Every purchase on a building program needs five signatures, and takes 12 days. In a year, two of the five have only ever signed what the other three had agreed. What should the project manager suggest?`,
+      why:`The records say that two of them don't change anything, and a month's trial can check that safely. One signature would be the fastest of all, and it throws out the other checks along with the empty ones.`,
       task:`B6`,
       domain:`Business Environment`,
-      approach:`predictive`
+      approach:`predictive`,
+      opts:[
+        `Cut it down to one signature, and take nearly all of the 12 days away`,
+        `Ask all five to sign faster, and report on how long each of them takes`,
+        `Leave it as it is, and ask the two to look harder at what they sign`,
+        `Try three signatures for a month, and see if anything goes wrong`
+      ],
+      a:3
     },
     {
-      q:`An agile team's retrospectives use the same format every sprint. Attendance is falling, and most people say little. What should the facilitator do?`,
-      opts:[
-        `Vary the format and how the session is run`,
-        `Make the retrospectives optional for the team`,
-        `Ask the team lead to report improvement ideas`,
-        `Hold retrospectives once a quarter instead`
-      ],
-      a:0,
-      why:`Retrospectives lose energy when they become routine. Changing the format and the facilitation, and following through on the actions they produce, brings people back in. Quarterly retrospectives are the near miss. Fewer sessions might feel fresher, but improvement slows when a team reflects only four times a year. Making them optional loses voices, and a lead's report replaces the team's own reflection.`,
+      q:`After a bad sprint, an agile team changed four things at once. The next sprint was much better. Nobody can say which of the four helped, and two of them are a lot of trouble. What should the team do?`,
+      why:`Take away one thing and watch, and you'll learn what it was worth. Going back to the start would be the tidiest test, and the team would have to live through the bad sprint again. A vote only tells you what people like.`,
       task:`B6`,
       domain:`Business Environment`,
-      approach:`agile`
+      approach:`agile`,
+      opts:[
+        `Keep all of the four, since something in there is clearly working`,
+        `Go back to the old way, and then bring each of the four in again one by one`,
+        `Drop one of the two troublesome ones, and see if the good results last`,
+        `Ask everybody to vote on which one of the four they think has helped`
+      ],
+      a:2
     },
     {
-      q:`In the bottling line case, what should the project manager do about the union's question on shift patterns?`,
-      opts:[
-        `Work with HR and plant leaders on a prompt answer`,
-        `Wait to answer the union until the move date is certain`,
-        `Let the union negotiate shifts after the move`,
-        `Send staff a letter saying nothing will change`
-      ],
-      a:0,
-      why:`Changes to how people work are part of the project's impact on the organization, and unanswered questions feed resistance and rumor. The project manager works with the people who can decide, HR and plant leadership, to give the union a timely answer. Waiting for a certain date is the near miss. Some details may not be settled yet, but months of silence do more damage than a partial answer with dates. Leaving it until after the move ignores the impact, and promising no change may not be true.`,
+      q:`In the cable car case, what should come first for the four drivers?`,
+      why:`They've heard "it runs by itself," and they're asking if there's a place for them. Answer that, and give them something real to do in it. Saying that their jobs are safe is kind, and it doesn't say what the jobs are.`,
       task:`B7`,
       domain:`Business Environment`,
       approach:`predictive`,
-      case:`s2c2`,
+      opts:[
+        `Tell them that the new car's automatic, and that their jobs are quite safe`,
+        `Give them the manual for the new system, and tell them which parts to learn`,
+        `Wait until the car's running, when it'll be clearer what there is to do`,
+        `Settle what their work will be, and have them take part in the test runs`
+      ],
+      a:3,
+      case:`s2c7`,
       cq:2
     },
     {
-      q:`Sales staff will have to log every customer contact in a new CRM system. Their bonuses still reward closing deals quickly, and logging takes time. Early adoption is low. What should the project manager do?`,
-      opts:[
-        `Add more training sessions on the new CRM system`,
-        `Make the CRM fields optional to save staff time`,
-        `Work with leaders to align incentives with the process`,
-        `Report the low adoption numbers to sales managers each week`
-      ],
-      a:2,
-      why:`People follow what they're rewarded for. When incentives push against a new way of working, the project manager raises it with the leaders who own the incentives, because that's what's blocking adoption. More training is the near miss. It helps if people can't use the system, but here they can, and the reward structure is the problem. Optional fields defeat the purpose, and weekly reports add pressure without changing the cause.`,
+      q:`To help bring in a new system, each department was asked to name somebody whom staff could go to. All ten names that came back are managers. Few people have gone to them. What should the project manager do?`,
+      why:`Every office has somebody that people turn to, and it's rarely the one with the title. Those are the ones that a change spreads through. Asking managers to make time is a fair try, but few people like to look lost in front of their boss.`,
       task:`B7`,
       domain:`Business Environment`,
-      approach:`hybrid`
+      approach:`hybrid`,
+      opts:[
+        `Ask staff who they go to now when they're stuck, and invite those people`,
+        `Ask the ten managers to set aside an hour a day for questions from staff`,
+        `Remind the staff who the ten are, and put their pictures on the walls`,
+        `Set up a help desk instead, and let the ten managers go back to their work`
+      ],
+      a:0
     },
     {
-      q:`A reorganization will move an agile project's product owner to a different division in a month, and the new division head wants them full time. What should the project manager do?`,
-      opts:[
-        `Ask the product owner to keep the role part time`,
-        `Let the team share the product owner's duties`,
-        `Wait to see who the new division assigns`,
-        `Plan with the sponsor how the role continues`
-      ],
-      a:3,
-      why:`An organizational change that removes a key role affects the project directly, so the project manager evaluates the impact and works with the sponsor on continuity, such as a successor and a handover period. Asking the product owner to stay on part time is the near miss. It may be part of the handover, but it depends on a division head who wants them full time, and it doesn't solve the long term gap. Sharing the role across the team removes single ownership, and waiting wastes the month.`,
+      q:`A company has moved its people into agile teams. At the end of the year, it still gives a large bonus to the best person in each team. People have begun to keep what they know to themselves. What should the project manager do?`,
+      why:`People do what they're paid to do. If the reward pulls one way and the change pulls the other, the reward will win. A workshop says all the right things, and nobody's going to give up a bonus because of a slide.`,
       task:`B7`,
       domain:`Business Environment`,
-      approach:`agile`
+      approach:`agile`,
+      opts:[
+        `Ask the teams to share the bonus out among themselves when it's been paid`,
+        `Show the sponsor what the bonus is doing, and ask for it to be looked at`,
+        `Run a workshop for the teams, on why it helps everybody to share knowledge`,
+        `Ask each team to choose its own best person, and count the votes openly`
+      ],
+      a:1
     },
     {
       q:`A chain of shops has moved to new tills. The first month's figures are good, and the sponsor wants to send the support team home. In busy hours, some shops still call for help every day. What should the project manager recommend?`,
@@ -590,40 +595,40 @@
       domain:`Business Environment`,
       approach:`predictive`,
       opts:[
-        `Send the team home now, since the first month's figures are good`,
+        `Send the team home now, and bring it back if the figures drop`,
         `Cut the support by half in each of the shops, starting tomorrow`,
-        `Take the old tills away, so that nobody's tempted to go back`,
-        `Keep the support until the shops get through busy days without it`
+        `Keep the support until the shops get through busy days without it`,
+        `Take the old tills away, so that nobody's tempted to go back`
       ],
-      a:3
+      a:2
     },
     {
-      q:`A new process is rolling out to 15 sites. The central team can't be at every site, and staff trust their local colleagues more than headquarters. What should the project manager do?`,
-      opts:[
-        `Send a weekly email from headquarters to all staff`,
-        `Set up a network of local change champions`,
-        `Visit each site once at the start of the rollout`,
-        `Ask each site manager to enforce the new process`
-      ],
-      a:1,
-      why:`People adopt change faster when trusted local colleagues help them through it. A network of champions, prepared and supported by the central team, brings that help to every site. One visit per site is the near miss. It shows commitment, but a single visit can't support people through the weeks when adoption actually happens. Weekly emails come from the source staff trust least, and enforcement gets compliance, not commitment.`,
+      q:`In May, a bank's branches will get a new till system. Two other projects have picked May as well, for new uniforms and new opening hours. What should the project manager do?`,
+      why:`Each project sees one change, and a branch sees three in the same week. They've got to be planned as one. Moving yours out of the way might be how it ends, and nobody will know that until the three have talked.`,
       task:`B7`,
       domain:`Business Environment`,
-      approach:`hybrid`
+      approach:`hybrid`,
+      opts:[
+        `Get the three projects together, and spread out what lands on the branches`,
+        `Go ahead in May, and leave the other two projects to work round you`,
+        `Ask the branches which one of the three they'd rather have in the month`,
+        `Put it back to the fall, so that the branches only have two to deal with`
+      ],
+      a:0
     },
     {
-      q:`A project trained all users on a new system six months before go live, and the go live date has since slipped. Users say they've forgotten most of it. What should the project manager do?`,
-      opts:[
-        `Repeat the full training now`,
-        `Send users the training slides to review`,
-        `Rely on the help desk after go live`,
-        `Run short refreshers just before go live`
-      ],
-      a:3,
-      why:`Training sticks best close to when people use it. Short refreshers just before go live, with support afterward, rebuild the skills when they'll be used. Repeating the full training now is the near miss. It covers everything, but if go live slips again, people forget it again. Slides alone rarely rebuild skills, and leaning on the help desk floods it on day one.`,
+      q:`A year ago, a warehouse moved to a safer way of loading. It went well. A third of the staff have joined since then, and many of those load in the old way. What should be done?`,
+      why:`The change was taught once, and people keep arriving. If it isn't in the first week's training, it'll fade a bit more every year. Running the launch again would work until the next ten people start.`,
       task:`B7`,
       domain:`Business Environment`,
-      approach:`hybrid`
+      approach:`hybrid`,
+      opts:[
+        `Run the launch training again, for everybody who works in the warehouse`,
+        `Make it part of how new people are trained, with somebody to own that`,
+        `Put up posters by the loading doors, to remind people of the safer way`,
+        `Ask the older staff to keep an eye out, and put the new ones right`
+      ],
+      a:1
     },
     {
       q:`In the food bank case, what should the project manager do about the supermarket's announcement?`,
@@ -634,40 +639,40 @@
       case:`s2c5`,
       cq:4,
       opts:[
-        `Say no to the offer, since the plan for the warehouse is fixed`,
+        `Say no to the offer, and keep to the plan for the warehouse`,
         `Say yes to it now, and find room for the food once it arrives`,
-        `Work out what it does to space, vans and the app before March`,
-        `Wait until March, to see if the chain really does what it says`
+        `Wait until March, to see if the chain really does what it says`,
+        `Work out what it does to space, vans and the app before March`
+      ],
+      a:3
+    },
+    {
+      q:`A year ago, one in four people used an online shop on a phone. Now it's three in four. The agile team's next four months are all about the version for desktop computers. What should the project manager do?`,
+      why:`The people have moved, and the backlog hasn't. The product owner can put it in a new order, as long as they know. Asking why is worth doing too. It shouldn't hold up something that the figures already make plain.`,
+      task:`B8`,
+      domain:`Business Environment`,
+      approach:`agile`,
+      opts:[
+        `Finish the four months as they're planned, and then turn to the phones`,
+        `Split the team in two, and move both of the versions ahead at once`,
+        `Put the figures in front of the product owner now, before the next planning`,
+        `Ask the customers why they've changed, and report on it at the next review`
       ],
       a:2
     },
     {
-      q:`Usage data shows that customers of an online banking product are moving to phones much faster than expected, while the backlog is mostly desktop features. What should the project manager do?`,
-      opts:[
-        `Finish the desktop features as planned first`,
-        `Help the product owner reorder the backlog`,
-        `Start a separate mobile project next year`,
-        `Ask customers to keep using the desktop site`
-      ],
-      a:1,
-      why:`Outside changes in customer behavior should flow into backlog priorities. Helping the product owner act on the data puts the team's effort where customers are going. A separate mobile project next year is the near miss. It may be part of a long term answer, but it ignores what the team can do now. Finishing desktop features first keeps building for a shrinking audience, and asking customers to change isn't an answer.`,
+      q:`It's been announced that a company is being bought by its largest competitor. The sale will take about six months. A hybrid project there is halfway through. What should the project manager do?`,
+      why:`Nobody knows yet, and there's still a sensible way to go on. Some of the work will be worth having whoever owns the company. Carrying on as if nothing had happened could spend six months on the part that's going to be thrown away.`,
       task:`B8`,
       domain:`Business Environment`,
-      approach:`agile`
-    },
-    {
-      q:`A government announces sanctions on the country where one of the project's component suppliers is based. Payments to companies there may soon be barred. What should the project manager do first?`,
+      approach:`hybrid`,
       opts:[
-        `Assess the impact with legal and procurement`,
-        `Pay the supplier in full before the sanctions start`,
-        `Keep ordering until the supplier stops shipping`,
-        `Ask the supplier to ship through another country`
+        `Carry on as planned, and wait to hear from the new owner in six months' time`,
+        `Ask the sponsor what it may mean, then do the work that's useful anyway`,
+        `Stop the work, since the new owner's likely to have a system of its own`,
+        `Hurry to finish it all, so that it's too late for anybody to cancel it`
       ],
-      a:0,
-      why:`Geopolitical changes like sanctions can make a supplier legally unusable. The first step is to understand what the sanctions cover and how they affect the project, with legal and procurement, and then recommend options such as another source. Paying in full now is the near miss. It may look like protecting the supply, but the payment itself may be barred, or wasted if the parts can't be delivered. Carrying on ignores the risk, and routing through another country may break the law.`,
-      task:`B8`,
-      domain:`Business Environment`,
-      approach:`hybrid`
+      a:1
     },
     {
       q:`A company is one year into building a solar farm that'll take three. Which two changes outside the project should make it look at the business case again?`,
@@ -687,18 +692,18 @@
       a:[2, 3]
     },
     {
-      q:`Over the past five years, a region has seen more days of flooding each year. A two-year road project's schedule assumes the historical average of six flood days a year. What should the project manager do?`,
-      opts:[
-        `Update the schedule and risk assumptions to the trend`,
-        `Keep the historical average from the records`,
-        `Add a few days of float without telling anyone`,
-        `Plan for floods only after the first one happens`
-      ],
-      a:0,
-      why:`The external environment is changing, and the project's assumptions should reflect the recent trend, not an older average, through the risk register and the schedule. Keeping the historical average is the near miss. It's documented, but it's out of date when recent data clearly shows more flood days. Hidden float isn't transparent, and waiting for the first flood turns a risk into an issue.`,
+      q:`A new school is being built for 600 children. Its foundations start next month. The city has just cancelled most of the houses that were planned nearby, and now expects about 350 children. What should the project manager do?`,
+      why:`The reason for 600 has gone, and next month the choice gets set in concrete. It might still be right to build for later growth. That's for the sponsor to weigh. Leaving two blocks out makes the decision for them.`,
       task:`B8`,
       domain:`Business Environment`,
-      approach:`predictive`
+      approach:`predictive`,
+      opts:[
+        `Build it as it's designed, and let the spare rooms out to local clubs`,
+        `Leave two of the classroom blocks out, and offer the saving to the sponsor`,
+        `Start the foundations, and look at the size again when the walls go up`,
+        `Take it to the sponsor before the foundations, and look at the size again`
+      ],
+      a:3
     }
   ]
 }
