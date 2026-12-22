@@ -495,10 +495,11 @@
     "engagement assessment matrix"
    ],
    "refs": [
-    {"ch": 2, "sec": 2, "h": "Where they are, and where you need them", "auto": true}
+    {"ch": 2, "sec": 2, "h": "Where they are, and where you need them", "auto": true},
+    {"ch": 11, "sec": 6, "h": "What did they think they were getting?", "auto": true}
    ],
    "status": "explained",
-   "depth": 78
+   "depth": 119
   },
   {
    "id": "ECO.P4.e1",
@@ -538,9 +539,11 @@
     "stakeholder cube",
     "influence/impact"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 11, "sec": 6, "h": "What did they think they were getting?", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 41
   },
   {
    "id": "ECO.P4.e3",
@@ -558,9 +561,11 @@
     "communication requirements analysis",
     "stakeholder needs"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 11, "sec": 6, "h": "What did they think they were getting?", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 68
   },
   {
    "id": "ECO.P4.e4",
@@ -599,9 +604,11 @@
     "project objectives",
     "competing (interests|expectations)"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 11, "sec": 6, "h": "What did they think they were getting?", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 68
   },
   {
    "id": "ECO.P4.e6",
@@ -665,9 +672,11 @@
     "internal (and|or) external stakeholders",
     "power/interest grid"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 11, "sec": 6, "h": "What did they think they were getting?", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 41
   },
   {
    "id": "ECO.P5.e2",
@@ -753,9 +762,12 @@
     "NPS\\b",
     "voice of the customer"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 11, "sec": 6, "h": "What did they think they were getting?", "auto": true},
+    {"ch": 11, "sec": 7, "h": "How are we doing?", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 86
   },
   {
    "id": "ECO.P6.e1",
@@ -773,9 +785,11 @@
     "voice of the customer",
     "customer needs"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 11, "sec": 6, "h": "What did they think they were getting?", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 38
   },
   {
    "id": "ECO.P6.e2",
@@ -793,9 +807,11 @@
     "acceptance criteria",
     "fitness for use"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 11, "sec": 6, "h": "What did they think they were getting?", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 14
   },
   {
    "id": "ECO.P6.e3",
@@ -815,9 +831,11 @@
     "sprint reviews?",
     "demos?\\b"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 11, "sec": 7, "h": "How are we doing?", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 140
   },
   {
    "id": "ECO.P7",
@@ -922,10 +940,11 @@
     "communication channels"
    ],
    "refs": [
-    {"ch": 2, "sec": 5, "h": "Sending isn't telling", "auto": true}
+    {"ch": 2, "sec": 5, "h": "Sending isn't telling", "auto": true},
+    {"ch": 11, "sec": 8, "h": "Can everybody see it?", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 68
+   "depth": 135
   },
   {
    "id": "ECO.P8.e1",
@@ -970,10 +989,11 @@
     "co-located"
    ],
    "refs": [
-    {"ch": 2, "sec": 6, "h": "Fifteen minutes, standing up", "auto": true}
+    {"ch": 2, "sec": 6, "h": "Fifteen minutes, standing up", "auto": true},
+    {"ch": 11, "sec": 8, "h": "Can everybody see it?", "auto": true}
    ],
    "status": "practiced",
-   "depth": 78
+   "depth": 105
   },
   {
    "id": "ECO.P8.e3",
@@ -1036,9 +1056,11 @@
     "RAG status",
     "red,? amber,? green"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 11, "sec": 8, "h": "Can everybody see it?", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 14
   },
   {
    "id": "ECO.P8.e6",
@@ -1057,10 +1079,11 @@
     "PMO\\b"
    ],
    "refs": [
-    {"ch": 1, "sec": 2, "h": "Who can stop it", "auto": true}
+    {"ch": 1, "sec": 2, "h": "Who can stop it", "auto": true},
+    {"ch": 11, "sec": 8, "h": "Can everybody see it?", "auto": true}
    ],
    "status": "explained",
-   "depth": 41
+   "depth": 55
   },
   {
    "id": "ECO.R1",
@@ -1217,10 +1240,11 @@
     {"ch": 7, "sec": 0, "h": "What it takes to finish", "auto": true},
     {"ch": 7, "sec": 2, "h": "Two jars", "auto": true},
     {"ch": 7, "sec": 9, "h": "Over the line", "auto": true},
-    {"ch": 8, "sec": 1, "h": "How much can we stand?", "auto": true}
+    {"ch": 8, "sec": 1, "h": "How much can we stand?", "auto": true},
+    {"ch": 11, "sec": 3, "h": "The plan's only paper", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 421
+   "depth": 454
   },
   {
    "id": "ECO.R1.e6",
@@ -1266,9 +1290,11 @@
     "plan review",
     "cross-team dependencies"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 11, "sec": 3, "h": "The plan's only paper", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 30
   },
   {
    "id": "ECO.R1.e8",
@@ -1286,9 +1312,11 @@
     "rolling wave",
     "living document"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 11, "sec": 3, "h": "The plan's only paper", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 64
   },
   {
    "id": "ECO.R1.e9",
@@ -1457,10 +1485,11 @@
     "outcomes?"
    ],
    "refs": [
-    {"ch": 3, "sec": 0, "h": "Is she worth it?", "auto": true}
+    {"ch": 3, "sec": 0, "h": "Is she worth it?", "auto": true},
+    {"ch": 11, "sec": 6, "h": "What did they think they were getting?", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 79
+   "depth": 172
   },
   {
    "id": "ECO.R3.e2",
@@ -2633,9 +2662,11 @@
     "artifacts? (review|update)",
     "project records"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 11, "sec": 2, "h": "Agreed isn't done", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 44
   },
   {
    "id": "ECO.R9.e4",
@@ -2725,9 +2756,11 @@
     "information radiators?",
     "progress reports?"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 11, "sec": 8, "h": "Can everybody see it?", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 75
   },
   {
    "id": "ECO.R9.e8",
@@ -2883,10 +2916,11 @@
     "phase gates?"
    ],
    "refs": [
-    {"ch": 1, "sec": 2, "h": "Who can stop it", "auto": true}
+    {"ch": 1, "sec": 2, "h": "Who can stop it", "auto": true},
+    {"ch": 11, "sec": 8, "h": "Can everybody see it?", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 162
+   "depth": 210
   },
   {
    "id": "ECO.B1.e1",
@@ -2906,10 +2940,11 @@
     "steering committee"
    ],
    "refs": [
-    {"ch": 1, "sec": 2, "h": "Who can stop it", "auto": true}
+    {"ch": 1, "sec": 2, "h": "Who can stop it", "auto": true},
+    {"ch": 11, "sec": 8, "h": "Can everybody see it?", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 37
+   "depth": 85
   },
   {
    "id": "ECO.B1.e2",
@@ -3161,10 +3196,11 @@
    ],
    "refs": [
     {"ch": 4, "sec": 6, "h": "Lock it, then ask", "auto": true},
-    {"ch": 7, "sec": 2, "h": "Two jars", "auto": true}
+    {"ch": 7, "sec": 2, "h": "Two jars", "auto": true},
+    {"ch": 11, "sec": 0, "h": "One way in", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 65
+   "depth": 121
   },
   {
    "id": "ECO.B3.e1",
@@ -3186,10 +3222,11 @@
    ],
    "refs": [
     {"ch": 4, "sec": 6, "h": "Lock it, then ask", "auto": true},
-    {"ch": 7, "sec": 2, "h": "Two jars", "auto": true}
+    {"ch": 7, "sec": 2, "h": "Two jars", "auto": true},
+    {"ch": 11, "sec": 0, "h": "One way in", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 65
+   "depth": 121
   },
   {
    "id": "ECO.B3.e2",
@@ -3206,9 +3243,11 @@
     "status of (proposed )?changes?",
     "approved or rejected"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 11, "sec": 1, "h": "Asked for isn't agreed", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 153
   },
   {
    "id": "ECO.B3.e3",
@@ -3226,9 +3265,11 @@
     "change implementation",
     "verif(y|ied) (the )?changes?"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 11, "sec": 2, "h": "Agreed isn't done", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 75
   },
   {
    "id": "ECO.B3.e4",
@@ -3245,9 +3286,11 @@
     "version control",
     "traceability"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 11, "sec": 2, "h": "Agreed isn't done", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 56
   },
   {
    "id": "ECO.B4",
@@ -3724,9 +3767,11 @@
     "resistance to change",
     "Satir"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 11, "sec": 5, "h": "They'll have to do it differently", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 150
   },
   {
    "id": "ECO.B7.e1",
@@ -3768,9 +3813,11 @@
     "resistance to change",
     "change impact"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 11, "sec": 5, "h": "They'll have to do it differently", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 150
   },
   {
    "id": "ECO.B8",
@@ -3790,9 +3837,11 @@
     "geopolitic(al|s)",
     "emerging technolog(y|ies)"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 11, "sec": 4, "h": "Out of the window", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 92
   },
   {
    "id": "ECO.B8.e1",
@@ -3813,10 +3862,11 @@
     "regulatory changes?"
    ],
    "refs": [
-    {"ch": 1, "sec": 7, "h": "What's changing outside", "auto": true}
+    {"ch": 1, "sec": 7, "h": "What's changing outside", "auto": true},
+    {"ch": 11, "sec": 4, "h": "Out of the window", "auto": true}
    ],
-   "status": "explained",
-   "depth": 97
+   "status": "independently assessed",
+   "depth": 206
   },
   {
    "id": "ECO.B8.e2",
@@ -3856,9 +3906,11 @@
     "external (changes|factors)",
     "monitor(ing)? the (market|environment)"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 11, "sec": 4, "h": "Out of the window", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 87
   }
  ],
  "seeded": "2026-12-22"

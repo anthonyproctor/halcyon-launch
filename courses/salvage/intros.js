@@ -133,5 +133,23 @@
      [`The new one`,`Nineteen, and just started.`]
    ],
    fresh:[]
+ },
+ 11:{
+   prev:[
+     `We stood her up. The captain was in his cabin, with the bolt on the outside. The satellites were never there. The ship's recorder is still aboard, squashed flat in a locker, and Kester's gone. Now I've got to get her over the lip of that rock, on one tide, and clear of the range by noon on Sunday.`
+   ],
+   who:[
+     [`Jory`,`My twin.`],
+     [`Lorne`,`He runs the tug, and he knew our dad.`],
+     [`Zadie`,`She does the sums.`],
+     [`Dov`,`He runs the divers.`],
+     [`Peg and Robbie`,`The two riggers.`],
+     [`The new one`,`Nineteen, and new this week.`],
+     [`Greer`,`Speaks for the government.`],
+     [`Una`,`She runs the harbor on Skarra.`],
+     [`Fraser`,`He minds the radar.`],
+     [`Selby`,`He owns the ship.`]
+   ],
+   fresh:[]
  }
 };})();
