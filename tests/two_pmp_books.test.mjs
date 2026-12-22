@@ -16,7 +16,7 @@ test("badge ids don't overlap", () => {
 test("the independence wording is the same as the first book's", () => ["independence", "logFoot", "marks", "certBody"].forEach(k => assert.equal(sal[k], pmp[k], k)));
 test("each entry says which book it is, in plain copy", () => {
   assert.equal(pmp.sibling, "salvage"); assert.equal(sal.sibling, "pmp");
-  assert.match(pmp.shelfNote, /finished/); assert.match(sal.shelfNote, /text only/);
+  assert.match(pmp.shelfNote, /finished/); assert.match(sal.shelfNote, /Chapter 1 is recorded, and the rest are text for now/);
   for (const c of [pmp, sal]) for (const k of ["shelfNote", "siblingNote"]) assert.doesNotMatch(c[k], /[–—]|\s-\s/, k);
 });
 test("both books use the same exam tasks", () => {
