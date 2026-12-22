@@ -170,3 +170,21 @@ test.describe("practice exams and final", () => {
     expect(e).toEqual([]);
   });
 });
+
+test("a reader of the first PMP book is offered the new one on top, until they open it", async ({ page }) => {
+  const e = errors(page);
+  await page.goto("/#library");
+  await expect(page.locator("#libnew")).toHaveCount(0); // nobody has started anything
+  await page.goto("/#pmp/full/1"); await expect(page.locator("#page .chhead")).toBeVisible();
+  await page.goto("/#library");
+  await expect(page.locator("#libnew")).toContainText(sal.full_title);
+  await expect(page.locator("#libcont")).toContainText("The Halcyon Launch"); // their old place is still there
+  expect(await page.evaluate(() => document.querySelector("#libnew").getBoundingClientRect().top < document.querySelector("#libcont").getBoundingClientRect().top)).toBe(true);
+  await page.locator("#libnew").click();
+  await expect(page.locator("#page h1")).toHaveText(sal.full_title);
+  await page.goto("/#salvage/full/1"); await expect(page.locator("#page .chhead")).toBeVisible();
+  await page.goto("/#library");
+  await expect(page.locator("#libcont")).toContainText(sal.full_title);
+  await expect(page.locator("#libnew")).toHaveCount(0);
+  expect(e).toEqual([]);
+});
