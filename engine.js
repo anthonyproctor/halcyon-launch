@@ -3174,7 +3174,7 @@ function renderUpcoming(){setTimeout(ambSync,0);TRACK="upcoming";CH=null;$("rail
    with saved Full Course progress loads its scripts (as useCourse does, without switching to it) and the Library redraws; a book with no
    saved chapter is 0% without loading anything. COURSE is swapped only for the length of one synchronous call. */
 /* Library covers (UX step 3): the book's chapter art where it exists, otherwise a typeset cover on the book's own ground */
-const COVER_ART={pmp:n=>`art/v2/full-ch${String(n).padStart(2,"0")}.svg`,pilot:n=>`courses/pilot/art/full-ch${String(n).padStart(2,"0")}.svg`,cisa:()=>"courses/cisa/art/full-ch01.svg",asep:n=>`courses/asep/art/full-ch${String(n).padStart(2,"0")}.svg`};
+const COVER_ART={salvage:()=>"courses/salvage/art/cover.jpg",pmp:n=>`art/v2/full-ch${String(n).padStart(2,"0")}.svg`,pilot:n=>`courses/pilot/art/full-ch${String(n).padStart(2,"0")}.svg`,cisa:()=>"courses/cisa/art/full-ch01.svg",asep:n=>`courses/asep/art/full-ch${String(n).padStart(2,"0")}.svg`};
 function libCover(c,n){const art=COVER_ART[c.id],first=art&&art(1),src=art&&art(n||1);
   return `<span class="libcover cv-${esc(c.id)}" aria-hidden="true">${art?`<img src="${esc(src)}" alt="" loading="lazy" decoding="async"${src!==first?` onerror="this.onerror=null;this.src='${esc(first)}'"`:""}>`:`<span class="cvtype"><span class="cvexam">${esc(c.title||"")}</span><b>${esc(c.full_title||c.title)}</b></span>`}</span>`}
 function libBpHTML(bp,c,kind){if(bp.wait)return `<span class="libbp libwait" data-bpwait="${esc(c.id)}" data-bpkind="${kind||"card"}">${bpBarHTML({pct:0},"thin",true)}<span class="prog">Counting your progress</span></span>`;
