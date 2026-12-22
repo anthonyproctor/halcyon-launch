@@ -2,7 +2,7 @@
 // usage: node tools/pages.mjs ref|full N out.json [--story] [--course <id>] [--v2]   (no --course = the PMP course)
 // --v2: the PMP v2 draft in full/v2/chNN.js, with the v2 mentor leads from full/v2/preview.js; render_pages.py then writes audio/v2/pages/fN so v1 audio is never overwritten
 import fs from 'fs';
-import {segments} from './voices.mjs';
+import {segments,stripTags} from './voices.mjs';
 import {introSegs,courseIntroSegs} from './intro_v2.mjs';
 const A=process.argv.slice(2);const [track,nArg,outPath]=A;const n=+nArg;const STORY=A.includes('--story');const CID=A.includes('--course')?A[A.indexOf('--course')+1]:null;const V2=A.includes('--v2')&&!CID;
 globalThis.window={};
@@ -22,7 +22,7 @@ const SV=CID&&CO.systemVoice||'narrator';
 // default.woman, so stop here instead and name who needs casting. PMP's cast lives in default, so default counts for pmp only.
 const VJ=JSON.parse(fs.readFileSync(new URL('./gemini_voices.json',import.meta.url),'utf8'));
 {const ck=CID||'pmp',cast=VJ.courses[ck]||{};
- const who=[...new Set([...SRC.matchAll(/<prop\b[^>]*?\sdata-who=\\?"([^"\\]+)/g)].map(m=>m[1]))];
+ const who=[...new Set([...SRC.matchAll(/<prop\b(?:[^>"]|"[^"]*")*?\sdata-who=\\?"([^"\\]+)/g)].map(m=>m[1]))];
  const miss=who.filter(w=>!cast[w]&&!(ck==='pmp'&&VJ.default[w]));
  if(miss.length){console.error(`pages.mjs: ${ck} ch${n}: a prop is voiced by ${miss.join(', ')}, with no voice for ${miss.length>1?'them':'that name'} in tools/gemini_voices.json courses.${ck}. Cast ${miss.length>1?'them':'it'} there, or fix the data-who, before building narration. No fallback.`);process.exit(2)}}
 // must match engine.js order(): balanced placement from order.js
@@ -139,7 +139,7 @@ if(STORY){ // novel edition: story only, best path, no options, no lesson, no de
   const AT=CID&&C.lesson?(Number.isInteger(C.lesson.storyAt)?C.lesson.storyAt:0):-1;
   C.scenes.forEach((sc,i)=>{if(i===AT)mentorBeat();
     // short game prompts go; in course books a short question someone actually says (a data-who line) stays
-    let paras=sc.text(BEST[i],AB,GB).filter(p=>!(/\?\s*$/.test(p.replace(/<[^>]+>/g,'').trim())&&p.replace(/<[^>]+>/g,'').split(/\s+/).length<14&&!(CID&&/data-who=/.test(p))&&!/<prop\b/.test(p))); // a text or note that ends in a question is story, not a prompt (2026-10-22)
+    let paras=sc.text(BEST[i],AB,GB).filter(p=>!(/\?\s*$/.test(stripTags(p).trim())&&stripTags(p).split(/\s+/).length<14&&!(CID&&/data-who=/.test(p))&&!/<prop\b/.test(p))); // a text or note that ends in a question is story, not a prompt (2026-10-22)
     // course books: a short narrator question ending the scene's last paragraph ("What does Nadia do?") is the game's prompt, not the novel's (2026-10-20)
     if(CID&&paras.length){const k=paras.length-1,q=paras[k].match(/^([\s\S]*[.!"”])\s+([^.!?"“”<>]{3,80}\?)\s*$/);if(q&&q[2].split(/\s+/).length<14)paras=[...paras.slice(0,k),q[1]]}paras.forEach(p=>{say('narrator',p);pause(0.45)});pause(0.6);
     const b=sc.opts.find(o=>o.best);
@@ -154,7 +154,7 @@ if(STORY){ // novel edition: story only, best path, no options, no lesson, no de
     say('narrator',b.after);if(!sc.storyQuiet&&b.why){pause(1.0);say(MV,b.why)}pause(1.4)});
   // the novel ends on the story, not the game's ending card or readiness meter (2026-10-20)
   {let placed=false;C.closing(FINAL,AB,GB).filter(p=>!/^(<b>)?Your ending:|readiness in this chapter ended at/.test(p.trim())).forEach(p=>{
-    if(atClose&&!placed&&p.replace(/<[^>]+>/g,'').trim().startsWith(atClose)){consolePage();placed=true}say('narrator',p);pause(0.5)});
+    if(atClose&&!placed&&stripTags(p).trim().startsWith(atClose)){consolePage();placed=true}say('narrator',p);pause(0.5)});
    if(atClose&&!placed)throw new Error(`ch${n}: lesson.storyAtClosing "${atClose}" matches no closing paragraph`)}
   fs.writeFileSync(outPath,JSON.stringify({track,num:n,title:C.title,pages:{story:segs},plan:['story'],outkey:(track==='ref'?'r':'f')+n+'s',...(V2?{audio:'audio/v2'}:{}),narrator:CO&&CO.narratorVoice||undefined}));console.log('story edition');process.exit(0)}
 fs.writeFileSync(outPath,JSON.stringify({track,num:n,title:C.title,pages,plan,narrator:CO&&CO.narratorVoice||undefined,...(V2?{audio:'audio/v2'}:{})}));

@@ -16,7 +16,7 @@ const V2=process.argv.includes('--v2')&&!CID; // --v2: the PMP v2 preview (full/
 const ROOT=CID?`courses/${CID}/`:'';const BM=process.env.BM_DIR||'/tmp/claude-501/bm'+(CID?'-'+CID:'')+(V2?'-v2':'');const CDIR=ROOT+'full'+(V2?'/v2':''),ADIR=ROOT+'audio'+(V2?'/v2':''),AID='audio'+(V2?'_v2':'');
 const st={flags:{},score:24,m:{trust:60,conf:60,health:60}};
 const W=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen'];
-const plain=s=>String(s).replace(/<prop\s+[^>]*>([\s\S]*?)<\/prop>/g,'$1').replace(/<[^>]+>/g,' ');
+const plain=s=>String(s).replace(/<prop\s+(?:[^>"]|"[^"]*")*>([\s\S]*?)<\/prop>/g,'$1').replace(/<(?:[^>"]|"[^"]*")+>/g,' ');
 const NUM=new Set([...W,'twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety','hundred','thousand']);
 const norm=s=>plain(s).toLowerCase().replace(/[^a-z0-9' ]+/g,' ').replace(/'/g,'').split(/\s+/).filter(w=>w&&!/\d/.test(w)&&!NUM.has(w)); // numbers dropped: whisper writes 31 where the text says thirty-one
 const LEAD=0.2,TOL=0.35;

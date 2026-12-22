@@ -31,7 +31,9 @@ const capsSpeech=h=>{const tx=h.replace(/<[^>]+>/g,' ').replace(/&\w+;/g,' '),L=
   return h.split(/(<[^>]+>)/).map(x=>x.startsWith('<')?x:uncaps(x.replace(/\b[A-Z]+\b/g,w=>APOS[w]||w)).replace(/\bi\b/g,'I').replace(/\bI'm\b/gi,"I'm")).join('')
     .replace(/(^|[.!?]\s+|<br\s*\/?>\s*)([a-z])/g,(m,p,c)=>p+c.toUpperCase())};
 const qa=t=>!/(^|<br\s*\/?>\s*|>\s*)Q\. /.test(t)?t:t.replace(/(^|<br\s*\/?>\s*|>\s*)Q\. /g,'$1Question. ').replace(/(^|<br\s*\/?>\s*|>\s*)A\. (?=<span|[A-Z"“])/g,'$1Answer. ');
-function propSpeech(html){return qa(html).replace(/<prop\s+([^>]*)>([\s\S]*?)<\/prop>/g,(_,attrs,body)=>{const a={};attrs.replace(/([\w-]+)="([^"]*)"/g,(m,k,v)=>a[k]=v);const W=a['data-who']||a.by,WT=a['data-tone']?unent(a['data-tone']).trim():'';
+// a quoted attribute can hold a ">" (a network chart's edges="Survey>Heat,Heat>Fit"), so a tag ends at the first ">" outside quotes, as in engine.js (2026-12-22)
+export const stripTags=(s,to='')=>String(s).replace(/<(?:[^>"]|"[^"]*")+>/g,to);
+function propSpeech(html){return qa(html).replace(/<prop\s+((?:[^>"]|"[^"]*")*)>([\s\S]*?)<\/prop>/g,(_,attrs,body)=>{const a={};attrs.replace(/([\w-]+)="([^"]*)"/g,(m,k,v)=>a[k]=v);const W=a['data-who']||a.by,WT=a['data-tone']?unent(a['data-tone']).trim():'';
   // say="...": what a listener hears instead of the prop's text (a nav log, METAR, code, a table); the screen still shows the prop.
   // by="Who" voices it as that speaker. Write quotes inside it as &quot; (2026-10-22)
   // data-who (2026-12-03) is the same name as by, one mechanism (W above): on a say prop the writer voices the whole say text, which
