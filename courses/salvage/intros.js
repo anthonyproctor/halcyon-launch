@@ -29,5 +29,18 @@
      [`Peg and Robbie`,`The two riggers.`]
    ],
    fresh:[]
+ },
+ 4:{
+   prev:[
+     `They got Inês Duarte out of the wreck. She says the captain was locked in his cabin, and she heard him knocking till about four. The constable was waiting for her on the way to the boats. That was three days ago.`
+   ],
+   who:[
+     [`Murdo`,`He runs the crane.`],
+     [`Zadie`,`She does the sums.`],
+     [`Dov`,`He runs the divers.`],
+     [`Selby`,`He owns the ship.`],
+     [`Peg and Robbie`,`The two riggers.`]
+   ],
+   fresh:[]
  }
 };})();

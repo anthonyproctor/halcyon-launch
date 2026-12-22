@@ -69,6 +69,11 @@ C.cast.push(
        body:[
          `A tired, kind voice on the phone. He rang Tamsin when nobody else would, and he asked if she'd had breakfast.`
        ]
+     },
+     {
+       unlock:4,
+       title:`In person`,
+       body:[`He came out to the wreck on Friday to say thank you, in his good shoes.`]
      }
    ],
    quote:{unlock:1, text:`Is it awful?`},
@@ -169,7 +174,8 @@ C.cast.push(
        body:[
          `He put a loop of strap in a hanging man's hand, off the end of a crane hook, like he was passing him a cup of tea, and he didn't stop singing.`
        ]
-     }
+     },
+     {unlock:4, title:`Good morning`, body:[`He's teaching Tamsin to say it in Gaelic.`]}
    ],
    quote:{unlock:1, text:`Is this one yours?`},
    ties:[{id:`una`, unlock:2, text:`His mother.`}]

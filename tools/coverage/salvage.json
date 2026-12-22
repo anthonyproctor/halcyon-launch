@@ -434,10 +434,11 @@
    ],
    "refs": [
     {"ch": 1, "sec": 5, "h": "Two tides at a time", "auto": true},
-    {"ch": 3, "sec": 4, "h": "Thirty slates and air for six", "auto": true}
+    {"ch": 3, "sec": 4, "h": "Thirty slates and air for six", "auto": true},
+    {"ch": 4, "sec": 8, "h": "A name on every line", "auto": true}
    ],
-   "status": "explained",
-   "depth": 234
+   "status": "independently assessed",
+   "depth": 368
   },
   {
    "id": "ECO.P4",
@@ -908,7 +909,7 @@
    "refs": [
     {"ch": 2, "sec": 5, "h": "Sending isn't telling", "auto": true}
    ],
-   "status": "explained",
+   "status": "independently assessed",
    "depth": 51
   },
   {
@@ -1037,10 +1038,11 @@
     "project charter"
    ],
    "refs": [
-    {"ch": 3, "sec": 7, "h": "How risky is it, really?", "auto": true}
+    {"ch": 3, "sec": 7, "h": "How risky is it, really?", "auto": true},
+    {"ch": 4, "sec": 0, "h": "Five plans on one wall", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 25
+   "depth": 68
   },
   {
    "id": "ECO.R1.e1",
@@ -1089,10 +1091,14 @@
     {"ch": 1, "sec": 5, "h": "Two tides at a time", "auto": true},
     {"ch": 2, "sec": 6, "h": "Fifteen minutes, standing up", "auto": true},
     {"ch": 3, "sec": 3, "h": "Small enough to finish", "auto": true},
-    {"ch": 3, "sec": 7, "h": "How risky is it, really?", "auto": true}
+    {"ch": 3, "sec": 7, "h": "How risky is it, really?", "auto": true},
+    {"ch": 4, "sec": 0, "h": "Five plans on one wall", "auto": true},
+    {"ch": 4, "sec": 6, "h": "Lock it, then ask", "auto": true},
+    {"ch": 4, "sec": 7, "h": "Everybody else's boats", "auto": true},
+    {"ch": 4, "sec": 8, "h": "A name on every line", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 662
+   "depth": 993
   },
   {
    "id": "ECO.R1.e3",
@@ -1110,9 +1116,11 @@
     "ESG\\b",
     "carbon footprint"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 4, "sec": 1, "h": "What don't we know yet?", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 47
   },
   {
    "id": "ECO.R1.e4",
@@ -1152,10 +1160,12 @@
     "management plans?"
    ],
    "refs": [
-    {"ch": 3, "sec": 7, "h": "How risky is it, really?", "auto": true}
+    {"ch": 3, "sec": 7, "h": "How risky is it, really?", "auto": true},
+    {"ch": 4, "sec": 0, "h": "Five plans on one wall", "auto": true},
+    {"ch": 4, "sec": 6, "h": "Lock it, then ask", "auto": true}
    ],
-   "status": "explained",
-   "depth": 25
+   "status": "independently assessed",
+   "depth": 204
   },
   {
    "id": "ECO.R1.e6",
@@ -1177,9 +1187,11 @@
     "story points?",
     "planning poker"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 4, "sec": 2, "h": "How long will it take?", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 163
   },
   {
    "id": "ECO.R1.e7",
@@ -1264,10 +1276,11 @@
    ],
    "refs": [
     {"ch": 3, "sec": 2, "h": "What's in and what's out", "auto": true},
-    {"ch": 3, "sec": 3, "h": "Small enough to finish", "auto": true}
+    {"ch": 3, "sec": 3, "h": "Small enough to finish", "auto": true},
+    {"ch": 4, "sec": 1, "h": "What don't we know yet?", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 294
+   "depth": 341
   },
   {
    "id": "ECO.R2.e1",
@@ -2095,9 +2108,11 @@
     "cost of nonconformance",
     "sustainability"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 4, "sec": 1, "h": "What don't we know yet?", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 47
   },
   {
    "id": "ECO.R7.e6",
@@ -2164,9 +2179,13 @@
     "throughput",
     "WIP limits?|limits? (on )?(WIP|work in progress)|limit WIP"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 4, "sec": 3, "h": "What has to wait", "auto": true},
+    {"ch": 4, "sec": 4, "h": "There's only the one crane", "auto": true},
+    {"ch": 4, "sec": 9, "h": "Something in the way", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 228
   },
   {
    "id": "ECO.R8.e1",
@@ -2208,9 +2227,11 @@
     "scrum of scrums",
     "coordinat(e|ion) with operations"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 4, "sec": 7, "h": "Everybody else's boats", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 109
   },
   {
    "id": "ECO.R8.e3",
@@ -2251,9 +2272,11 @@
     "reference class",
     "velocity"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 4, "sec": 2, "h": "How long will it take?", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 107
   },
   {
    "id": "ECO.R8.e5",
@@ -2276,9 +2299,14 @@
     "crashing",
     "fast tracking"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 4, "sec": 3, "h": "What has to wait", "auto": true},
+    {"ch": 4, "sec": 4, "h": "There's only the one crane", "auto": true},
+    {"ch": 4, "sec": 5, "h": "Getting it back sooner", "auto": true},
+    {"ch": 4, "sec": 9, "h": "Something in the way", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 438
   },
   {
    "id": "ECO.R8.e6",
@@ -2296,9 +2324,11 @@
     "re-?baselin(e|ing)",
     "performance measurement baseline"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 4, "sec": 6, "h": "Lock it, then ask", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 12
   },
   {
    "id": "ECO.R8.e7",
@@ -2916,9 +2946,11 @@
     "change log",
     "impact analysis"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 4, "sec": 6, "h": "Lock it, then ask", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 48
   },
   {
    "id": "ECO.B3.e1",
@@ -2938,9 +2970,11 @@
     "impact analysis",
     "perform integrated change control"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 4, "sec": 6, "h": "Lock it, then ask", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 48
   },
   {
    "id": "ECO.B3.e2",
@@ -3018,9 +3052,11 @@
     "WIP limits?|limits? (on )?(WIP|work in progress)|limit WIP",
     "escalat(e|ion)"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 4, "sec": 9, "h": "Something in the way", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 12
   },
   {
    "id": "ECO.B4.e1",
@@ -3038,9 +3074,11 @@
     "bottlenecks?",
     "blocked (work|items?)"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 4, "sec": 9, "h": "Something in the way", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 12
   },
   {
    "id": "ECO.B4.e2",
@@ -3080,9 +3118,11 @@
     "WIP limits?|limits? (on )?(WIP|work in progress)|limit WIP",
     "swarm(ing)?"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 4, "sec": 9, "h": "Something in the way", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 73
   },
   {
    "id": "ECO.B4.e4",
@@ -3121,9 +3161,11 @@
     "risk triggers?",
     "workarounds?"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 4, "sec": 9, "h": "Something in the way", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 69
   },
   {
    "id": "ECO.B4.e6",
