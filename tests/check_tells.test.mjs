@@ -18,4 +18,4 @@ test("a planted tell fails a final in either shape, and a fair final passes", ()
     }
   } finally { fs.rmSync(tmp, { recursive: true, force: true }) }
 });
-test("the first PMP book's final is read, and never fails the run", () => { const r = run("final/pmp.js"); assert.equal(r.code, 0); assert.match(r.out, /^(WARN|ok) .*final\/pmp\.js: \d+ questions/m) });
+test("the first PMP book's final is read, and passes (rewritten 2026-12-22)", () => { const r = run("final/pmp.js"); assert.equal(r.code, 0); assert.match(r.out, /^ok .*final\/pmp\.js: \d+ questions/m) });
