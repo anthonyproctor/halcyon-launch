@@ -9,6 +9,16 @@
     "src": "audio/full-ch01.mp3",
     "min": 73.4
    }
+  },
+  "2": {
+   "story": {
+    "src": "audio/story/full-ch02.mp3",
+    "min": 34.8
+   },
+   "study": {
+    "src": "audio/full-ch02.mp3",
+    "min": 70.9
+   }
   }
  }
 }

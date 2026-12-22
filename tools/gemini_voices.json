@@ -242,7 +242,7 @@
    "Dov": {"voice": "Charon", "style": "A man's voice. Light Israeli accent. Short, level, plain.", "run": true, "gender": "m", "sim_min": 0.92, "tone_sim_min": 0.88},
    "Lad": {"voice": "Fenrir", "style": "A young man's voice. Light Scottish accent. Shy, quiet, quick.", "run": true, "gender": "m"},
    "Rigger": {"voice": "Despina", "style": "A woman's voice. Light Scottish accent. Gruff, plain, dry.", "run": true, "gender": "f"},
-   "Fitter": {"voice": "Orus", "style": "A man's voice. Light Glasgow accent. Flat, puzzled, plain.", "run": true, "gender": "m"},
+   "Fitter": {"voice": "Orus", "style": "A man's voice. Light Glasgow accent. Flat, dry, plain.", "run": true, "gender": "m"},
    "Coastguard": {"voice": "Laomedeia", "style": "A woman's voice. Light Hebridean accent. Calm, quick, kind.", "run": true, "gender": "f"},
    "Inês": {"voice": "Aoede", "style": "A woman's voice. Light Portuguese accent. Low, dry, exact.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88},
    "Kester": {"voice": "Iapetus", "style": "A man's voice. Light English accent. Soft, polite, exact.", "run": true, "gender": "m", "sim_min": 0.92, "tone_sim_min": 0.88},
@@ -258,7 +258,21 @@
    "man": {"voice": "en-gb-tutor-9", "style": "A man's voice. Light Scottish accent. Plain, natural, conversational.", "run": true, "gender": "m"},
    "woman": {"voice": "en-gb-podcaster-10", "style": "A woman's voice. Light Scottish accent. Plain, natural, conversational.", "run": true, "gender": "f"},
    "system": {"voice": "en-gb-csagent-14", "style": "A man's voice. Southern English accent. Crisp, even, exact.", "run": true, "gender": "m"},
-   "TamsinBook": {"voice": "en-gb-tutor-19", "style": "A woman's voice. Light Cornish accent. Dry, clear, unhurried, talking to one friend.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88, "f0_low": 120, "f0_char_low": 135}
+   "TamsinBook": {"voice": "en-gb-tutor-19", "style": "A woman's voice. Light Cornish accent. Dry, clear, unhurried, talking to one friend.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88, "f0_low": 120, "f0_char_low": 135},
+   "New hand": {"voice": "Vindemiatrix", "style": "A young voice. Light Scottish accent. Shy, plain, quick.", "run": true, "sim_min": 0.92, "tone_sim_min": 0.88},
+   "Tug skipper": {"voice": "Enceladus", "style": "A man's voice. Light Hebridean accent. Dry, slow, friendly.", "run": true, "gender": "m", "sim_min": 0.92, "tone_sim_min": 0.88},
+   "Man with the hammer": {"voice": "en-gb-tutor-8", "style": "A man's voice. Light Aberdeen accent. Dry, blunt, patient.", "run": true, "gender": "m", "sim_min": 0.92, "tone_sim_min": 0.88},
+   "Pump hand": {"voice": "en-gb-tutor-9", "style": "A man's voice. Light English accent. Slow, low, mild.", "run": true, "gender": "m"},
+   "Surveyor": {"voice": "en-gb-tutor-14", "style": "A man's voice. Light Aberdeen accent. Careful, exact, plain.", "run": true, "gender": "m"},
+   "Maureen": {"voice": "Sulafat", "style": "An older woman's voice. Light Cornish accent. Kind, plain, unhurried.", "run": true, "gender": "f"},
+   "Norrie": {"voice": "en-gb-tutor-8", "style": "An older man's voice. Light Hebridean accent. Slow, soft, courteous.", "run": true, "gender": "m"},
+   "Quiet diver": {"voice": "Zephyr", "style": "A woman's voice. Light Polish accent. Quiet, tired, certain.", "run": true, "gender": "f"},
+   "Wire seller": {"voice": "en-us-cruz", "style": "A man's voice. Light English accent. Pleasant, easy, smooth.", "run": true, "gender": "m"},
+   "Ferry lad": {"voice": "en-us-techagent-3", "style": "A young man's voice. Light Hebridean accent. Quick, plain, helpful.", "run": true, "gender": "m"},
+   "Barge man": {"voice": "en-gb-tutor-9", "style": "A man's voice. Light Hebridean accent. Low, careful, plain.", "run": true, "gender": "m"},
+   "Cook": {"voice": "en-gb-tutor-14", "style": "A man's voice. Light Cornish accent. Quiet, slow, ashamed.", "run": true, "gender": "m"},
+   "Captain Aken": {"voice": "Alnilam", "style": "A man's voice. Light Dutch accent. Quiet, level, certain.", "run": true, "gender": "m"},
+   "Orange jacket": {"voice": "Sadaltager", "style": "A young man's voice. Light English accent. Shaken, plain.", "run": true, "gender": "m"}
   }
  }
 }
