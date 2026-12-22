@@ -6,5 +6,16 @@
    ],
    who:[[`Jory Pascoe`,`My twin brother. He works for the insurer now.`],[`Bastian Selby`,`He owns the ship.`]],
    fresh:[]
+ },
+ 2:{
+   prev:[
+     `Tamsin's got twenty eight days to stand up a ship that everybody was off, and last night's news said two drowned. Then she saw a light in a window under the water. She held her lamp out and it answered.`
+   ],
+   who:[
+     [`Jory`,`Her twin. He's got the other end of her rope.`],
+     [`Dov`,`Her dive supervisor.`],
+     [`Una MacAulay`,`The harbormaster on Skarra. So far she's only been a voice.`]
+   ],
+   fresh:[]
  }
 };})();

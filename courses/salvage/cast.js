@@ -86,6 +86,13 @@ C.cast.push(
        unlock:1,
        title:`The voice on the radio`,
        body:[`She reads the notices for Skarra harbor: the broken pier light, the wreck, the rocket range and the lamb.`]
+     },
+     {
+       unlock:2,
+       title:`Two candles`,
+       body:[
+         `She'd lit one for each of the drowned, and she came out with forty boats to ask which one to blow out. She can shut the harbor. She brought thirty people, a generator and the school's slates.`
+       ]
      }
    ],
    quote:{unlock:1, text:`She'll not come out on a small one.`},
@@ -166,6 +173,50 @@ C.cast.push(
    ],
    quote:{unlock:1, text:`Is this one yours?`},
    ties:[{id:`una`, unlock:2, text:`His mother.`}]
+ },
+ {
+   id:`ines`,
+   name:`Inês Duarte`,
+   role:`Second officer of the Halcyon, 28.`,
+   firstChapter:2,
+   speaker:`Inês`,
+   look:`Woman, 28, small and strong, black curls, a burn scar on one wrist.`,
+   sections:[
+     {
+       unlock:2,
+       title:`Behind the glass`,
+       body:[
+         `She's been in the last corner of a cabin since the ship went over, on the end of the top bunk with a torch. She breathed on the window and put the hat back on her name with one finger.`,
+         `She can't hear anything through the steel. One flash is yes and two is no.`
+       ]
+     },
+     {
+       unlock:2,
+       title:`How she plays`,
+       body:[`She cheats at noughts and crosses, and she'd like a cheese sandwich. No onion.`]
+     }
+   ],
+   quote:{unlock:2, text:`I KNOCK ALL DAY`},
+   ties:[{id:`tamsin`, unlock:2, text:`On the other side of the glass.`}]
+ },
+ {
+   id:`kester`,
+   name:`Kester`,
+   role:`First officer of the Halcyon, 36.`,
+   firstChapter:2,
+   speaker:`Kester`,
+   look:`Man, 36, lean, very neat, very still.`,
+   sections:[
+     {
+       unlock:2,
+       title:`The soup`,
+       body:[
+         `He got the twelve of them off the ship. He came out to the wreck with soup and proper mugs. Whatever you say to him, you wait a second for the answer.`
+       ]
+     }
+   ],
+   quote:{unlock:2, text:`She'd have been so tired.`},
+   ties:[{id:`selby`, unlock:2, text:`Works for him.`}]
  }
 );
 })();

@@ -30,7 +30,7 @@
    "refs": [
     {"ch": 1, "sec": 3, "h": "One line they could all act on", "auto": true}
    ],
-   "status": "practiced",
+   "status": "independently assessed",
    "depth": 74
   },
   {
@@ -52,7 +52,7 @@
    "refs": [
     {"ch": 1, "sec": 3, "h": "One line they could all act on", "auto": true}
    ],
-   "status": "practiced",
+   "status": "independently assessed",
    "depth": 40
   },
   {
@@ -115,7 +115,7 @@
    "refs": [
     {"ch": 1, "sec": 3, "h": "One line they could all act on", "auto": true}
    ],
-   "status": "practiced",
+   "status": "independently assessed",
    "depth": 65
   },
   {
@@ -200,7 +200,7 @@
     "problem solving"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -241,7 +241,7 @@
    "refs": [
     {"ch": 1, "sec": 6, "h": "How people behave round here", "auto": true}
    ],
-   "status": "practiced",
+   "status": "independently assessed",
    "depth": 24
   },
   {
@@ -388,7 +388,7 @@
     "virtual teams?"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -455,9 +455,11 @@
     "salience model",
     "engagement assessment matrix"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 2, "sec": 2, "h": "Where they are, and where you need them", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 78
   },
   {
    "id": "ECO.P4.e1",
@@ -474,9 +476,11 @@
     "stakeholder register",
     "stakeholder list"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 2, "sec": 0, "h": "Who nobody thought to tell", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 128
   },
   {
    "id": "ECO.P4.e2",
@@ -496,7 +500,7 @@
     "influence/impact"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -516,7 +520,7 @@
     "stakeholder needs"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -535,9 +539,11 @@
     "current (and|vs\\.?) desired engagement",
     "unaware, resistant"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 2, "sec": 2, "h": "Where they are, and where you need them", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 78
   },
   {
    "id": "ECO.P4.e5",
@@ -555,7 +561,7 @@
     "competing (interests|expectations)"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -575,9 +581,11 @@
     "rapport",
     "negotiat(e|ion|ing)"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 2, "sec": 8, "h": "When somebody offers to help", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 119
   },
   {
    "id": "ECO.P5",
@@ -595,9 +603,11 @@
     "categoriz(e|ing) stakeholders",
     "facilitat(e|ion|ing)"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 2, "sec": 4, "h": "Get them off their answers", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 62
   },
   {
    "id": "ECO.P5.e1",
@@ -616,7 +626,7 @@
     "power/interest grid"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -635,9 +645,11 @@
     "focus groups?",
     "expectations? (gathering|elicitation)"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 2, "sec": 4, "h": "Get them off their answers", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 37
   },
   {
    "id": "ECO.P5.e3",
@@ -656,9 +668,11 @@
     "joint application (design|development)",
     "JAD\\b"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 2, "sec": 4, "h": "Get them off their answers", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 62
   },
   {
    "id": "ECO.P5.e4",
@@ -698,7 +712,7 @@
     "voice of the customer"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -738,7 +752,7 @@
     "fitness for use"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -760,7 +774,7 @@
     "demos?\\b"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -781,7 +795,7 @@
     "communities of practice"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -823,7 +837,7 @@
     "tacit knowledge"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -845,7 +859,7 @@
     "knowledge management"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -865,9 +879,11 @@
     "feedback loops?",
     "communication channels"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 2, "sec": 5, "h": "Sending isn't telling", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 68
   },
   {
    "id": "ECO.P8.e1",
@@ -888,9 +904,11 @@
     "pull communication",
     "interactive communication"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 2, "sec": 5, "h": "Sending isn't telling", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 51
   },
   {
    "id": "ECO.P8.e2",
@@ -909,9 +927,11 @@
     "osmotic communication",
     "co-located"
    ],
-   "refs": [],
-   "status": "mentioned",
-   "depth": 0
+   "refs": [
+    {"ch": 2, "sec": 6, "h": "Fifteen minutes, standing up", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 78
   },
   {
    "id": "ECO.P8.e3",
@@ -948,9 +968,11 @@
     "who needs (what|which) reports?",
     "regulatory reporting"
    ],
-   "refs": [],
-   "status": "absent",
-   "depth": 0
+   "refs": [
+    {"ch": 2, "sec": 9, "h": "Who gets told what, and in what order", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 29
   },
   {
    "id": "ECO.P8.e5",
@@ -970,7 +992,7 @@
     "red,? amber,? green"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -1059,10 +1081,11 @@
    ],
    "refs": [
     {"ch": 1, "sec": 4, "h": "What's locked and what's loose", "auto": true},
-    {"ch": 1, "sec": 5, "h": "Two tides at a time", "auto": true}
+    {"ch": 1, "sec": 5, "h": "Two tides at a time", "auto": true},
+    {"ch": 2, "sec": 6, "h": "Fifteen minutes, standing up", "auto": true}
    ],
-   "status": "practiced",
-   "depth": 438
+   "status": "independently assessed",
+   "depth": 532
   },
   {
    "id": "ECO.R1.e3",
@@ -1081,7 +1104,7 @@
     "carbon footprint"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -1122,7 +1145,7 @@
     "management plans?"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -1146,7 +1169,7 @@
     "planning poker"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -1209,7 +1232,7 @@
     "artificial intelligence"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -1253,7 +1276,7 @@
     "exclusions"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -1274,7 +1297,7 @@
     "acceptance criteria"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -1297,7 +1320,7 @@
     "backlog refinement"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -1454,7 +1477,7 @@
     "release options?"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -1475,7 +1498,7 @@
     "team capacity"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -1517,7 +1540,7 @@
     "capacity planning"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -1584,7 +1607,7 @@
     "proposal evaluation"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -1608,7 +1631,7 @@
     "point of total assumption"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -1810,7 +1833,7 @@
     "quantitative risk analysis"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -1830,7 +1853,7 @@
     "cost management plan"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -1870,7 +1893,7 @@
     "funding risk"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -1894,7 +1917,7 @@
     "AC\\b"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -1914,7 +1937,7 @@
     "budget at completion"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -1936,7 +1959,7 @@
     "control charts?"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -1956,7 +1979,7 @@
     "quality standards"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -2041,7 +2064,7 @@
     "sustainability"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -2063,7 +2086,7 @@
     "control limits"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -2110,7 +2133,7 @@
     "WIP limits?|limits? (on )?(WIP|work in progress)|limit WIP"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -2133,7 +2156,7 @@
     "on-demand scheduling"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -2176,7 +2199,7 @@
     "velocity"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -2197,7 +2220,7 @@
     "velocity"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -2222,7 +2245,7 @@
     "fast tracking"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -2266,7 +2289,7 @@
     "lead time"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -2312,7 +2335,7 @@
     "status reports?"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -2438,7 +2461,7 @@
     "SPI\\b"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -2501,7 +2524,7 @@
     "handover"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -2563,7 +2586,7 @@
     "release readiness"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -2609,7 +2632,7 @@
    "refs": [
     {"ch": 1, "sec": 2, "h": "Who can stop it", "auto": true}
    ],
-   "status": "practiced",
+   "status": "independently assessed",
    "depth": 162
   },
   {
@@ -2632,7 +2655,7 @@
    "refs": [
     {"ch": 1, "sec": 2, "h": "Who can stop it", "auto": true}
    ],
-   "status": "practiced",
+   "status": "independently assessed",
    "depth": 37
   },
   {
@@ -2676,7 +2699,7 @@
    "refs": [
     {"ch": 1, "sec": 2, "h": "Who can stop it", "auto": true}
    ],
-   "status": "practiced",
+   "status": "independently assessed",
    "depth": 53
   },
   {
@@ -2698,7 +2721,7 @@
     "health and safety"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -2860,7 +2883,7 @@
     "impact analysis"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -2882,7 +2905,7 @@
     "perform integrated change control"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -2901,7 +2924,7 @@
     "approved or rejected"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -2921,7 +2944,7 @@
     "verif(y|ied) (the )?changes?"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -2940,7 +2963,7 @@
     "traceability"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -2982,7 +3005,7 @@
     "blocked (work|items?)"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -3065,7 +3088,7 @@
     "workarounds?"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -3174,7 +3197,7 @@
     "risk burndown"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -3194,7 +3217,7 @@
     "risk tolerance"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -3239,7 +3262,7 @@
     "security risks?"
    ],
    "refs": [],
-   "status": "absent",
+   "status": "mentioned",
    "depth": 0
   },
   {
@@ -3478,7 +3501,7 @@
    "refs": [
     {"ch": 1, "sec": 7, "h": "What's changing outside", "auto": true}
    ],
-   "status": "practiced",
+   "status": "independently assessed",
    "depth": 42
   },
   {
@@ -3502,5 +3525,5 @@
    "depth": 0
   }
  ],
- "seeded": "2026-12-21"
+ "seeded": "2026-12-22"
 }
