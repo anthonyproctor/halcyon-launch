@@ -1,35 +1,41 @@
-// Payload (Private Pilot): logbook endorsements. Chapter badges renamed to the Payload chapters 2026-12-21. The four hidden pick
-// badges came from the old story and point at old scenes, so they're pending (never shown or earned) until new ones are written. Copy from halcyon-writer's badges proposal (2026-10-13), approved by Anthony
-// 2026-10-13 (Signed Off for the Written OK as written). In world and decorative: never laid out like a real FAA endorsement, no
-// regulation numbers. Shape and rules: badges.js header. The readiness target is courses.js target (80), never set here.
+// Payload (Private Pilot): logbook endorsements. Shape and rules: badges.js header. In world and decorative: never laid out like a real FAA
+// endorsement, no regulation numbers. The readiness target is courses.js target (80), never set here.
+// 2026-12-24: rewritten for the finished book. The old story's badges are gone: seven hidden ones sit on Callum's real calls now, and none are pending.
+// Chapter, milestone and streak ids haven't changed, so anything already earned stays earned.
+// Spoilers: a chapter badge shows only its number until it's earned, and its line says nothing about a later chapter. Hidden badges show nothing.
+// Milestone names show while they're still locked, so they don't name anything that happens. The instructor isn't named in them either.
+// Scene ids and options are checked by tools/check_badges.mjs, and every hidden pick is the best answer in its scene.
 (window.HALCYON_BADGES=window.HALCYON_BADGES||{}).pilot={
   form:"endorsement",one:"endorsement",shelf:"Logbook endorsements",
   color:{paper:"#f2ead6",rim:"#b9a57e",ink:"#24508f"},
-  readiness:{name:"Written ready",explain:"The real test passes at 70. Get this to {target}, and your instructor says go take it. This isn't an FAA endorsement. You still need one from an authorized instructor before you test."},
-  // Phase 2 draws this: the reader's own logbook, N4791E beside the first entry, TOTAL TIME = listening hours
+  readiness:{name:"Written ready",explain:"The real test passes at 70. Get this to {target} and you've got some room. This isn't an FAA endorsement. You still need one from an authorized instructor before you test."},
+  // the reader's own logbook, N4791E beside the first entry, TOTAL TIME = listening hours
   idCard:{title:"Your logbook",tail:"N4791E",total:"listening hours",back:"Remarks"},
   items:[
-    {id:"pilot-ch01",name:"Control Route",line:"First line in the book. Your hands on a control you hadn't earned yet.",mark:"num",rule:{type:"chapter",ch:1}},
-    {id:"pilot-ch02",name:"Pressure",line:"You packed a wound on a hangar floor and still read the card right.",mark:"num",rule:{type:"chapter",ch:2}},
-    {id:"pilot-ch03",name:"Right Seat",line:"Weather, read in Zulu. Some of it was about you.",mark:"num",rule:{type:"chapter",ch:3}},
-    {id:"pilot-ch04",name:"Bravo",line:"A light gun, a snowstorm, and a landing nobody can take from you.",mark:"num",rule:{type:"chapter",ch:4}},
-    {id:"pilot-ch05",name:"Probe",line:"You built your own minimums and taped them where you'd see them.",mark:"num",rule:{type:"chapter",ch:5}},
-    {id:"pilot-ch06",name:"First Solo",line:"First solo. The shirt tail's on the wall.",mark:"num",rule:{type:"chapter",ch:6}},
-    {id:"pilot-ch07",name:"The Pass",line:"The right seat was hers. You know that now.",mark:"num",rule:{type:"chapter",ch:7}},
-    {id:"pilot-ch08",name:"Walkout",line:"You walked out. You counted every step, and somebody else's breaths.",mark:"num",rule:{type:"chapter",ch:8}},
-    {id:"pilot-ch09",name:"Owned",line:"You fixed a line in your logbook. The other lines are still yours.",mark:"num",rule:{type:"chapter",ch:9}},
-    {id:"pilot-ch10",name:"Ghost Route",line:"You planned it, flew it, and turned away from the sky when it moved.",mark:"num",rule:{type:"chapter",ch:10}},
-    {id:"pilot-ch11",name:"Checkride",line:"You passed. The box you clicked is yours too.",mark:"num",rule:{type:"chapter",ch:11}},
-    {id:"pilot-ch12",name:"Payload",line:"The last entry. Read the whole book back.",mark:"num",rule:{type:"chapter",ch:12}},
-    {id:"pilot-book",name:"The Remarks Column",line:"Every chapter flown, all the way to Akron. The remarks column is yours now.",mark:"cert",rule:{type:"book"}},
-    {id:"pilot-clean-run",name:"No Squawks",line:"Every call in this chapter was the safe one. Biscuit's squawk sheet stays blank.",mark:"sheet",rule:{type:"clean"}},
-    {id:"pilot-practice-pass",name:"Practice Written",line:"A full practice test at 70 or better. Put the codes you missed on a card.",mark:"clipboard",rule:{type:"exam",min:70}},
-    {id:"pilot-ready",name:"Signed Off for the Written",line:"Written ready reads 80 or better. Abby says go take it. The real endorsement still comes from your instructor.",mark:"logline",rule:{type:"readiness"}},
-    {id:"pilot-streak-3",name:"Current",line:"Three days in a row. Pilots call that staying current.",mark:"runways",rule:{type:"streak",days:3}},
-    {id:"pilot-streak-7",name:"Didn't Let It Sit",line:"A full week.",mark:"tag",rule:{type:"streak",days:7}},
-    {id:"pilot-went-around",hidden:true,pending:true,name:"Went Around",line:"First solo, high on final, and you went around. Nobody had to tell you.",mark:"headset",rule:{type:"pick",ch:7,scene:"f7s12",opt:0}},
-    {id:"pilot-the-card",hidden:true,pending:true,name:"The Card",line:"Ellie wanted nine. Your card said 7:30, and you went with the card.",mark:"stamp",rule:{type:"pick",ch:8,scene:"f8s12",opt:0}},
-    {id:"pilot-drove",hidden:true,pending:true,name:"Drove",line:"You drove to Pueblo. Danny's logbook says he got lucky. Yours doesn't have to.",mark:"keys",rule:{type:"pick",ch:10,scene:"f10s12",opt:3}},
-    {id:"pilot-over-the-panel",hidden:true,pending:true,name:"Over the Panel",line:"Ellie asked, and you told her the truth. Then she could see over the panel.",mark:"cushion",rule:{type:"pick",ch:12,scene:"f12s12",opt:1}}
+    {id:"pilot-ch01",name:"Control Route",line:"First line in the book. 0.8 hours, and her signature after it, small and square.",mark:"headset",rule:{type:"chapter",ch:1}},
+    {id:"pilot-ch02",name:"Pressure",line:"You packed a wound on a hangar floor, and later on you read the ice.",mark:"gauge",rule:{type:"chapter",ch:2}},
+    {id:"pilot-ch03",name:"Right Seat",line:"Weather, read in Zulu. Somebody on a ridge was reading you.",mark:"telescope",rule:{type:"chapter",ch:3}},
+    {id:"pilot-ch04",name:"Bravo",line:"A dead radio, a snowstorm, and one steady green light.",mark:"board",rule:{type:"chapter",ch:4}},
+    {id:"pilot-ch05",name:"Probe",line:"You wrote your own limits on a card and taped it where you'd have to move it.",mark:"sheet",rule:{type:"chapter",ch:5}},
+    {id:"pilot-ch06",name:"First Solo",line:"Three laps with nobody in the other seat. The shirt tail's on the wall.",mark:"runways",rule:{type:"chapter",ch:6}},
+    {id:"pilot-ch07",name:"The Pass",line:"She said my airplane. You know what you're supposed to say back.",mark:"arc",rule:{type:"chapter",ch:7}},
+    {id:"pilot-ch08",name:"Walkout",line:"You counted her breaths, and after that you counted steps.",mark:"path",rule:{type:"chapter",ch:8}},
+    {id:"pilot-ch09",name:"Owned",line:"You fixed one line in your logbook. The other ones are still in there.",mark:"pen",rule:{type:"chapter",ch:9}},
+    {id:"pilot-ch10",name:"Ghost Route",line:"You planned it on paper, flew it lit, and there was a phone ringing in the back seat.",mark:"dial",rule:{type:"chapter",ch:10}},
+    {id:"pilot-ch11",name:"Checkride",line:"It weighed nothing, and you held it with both hands. You clicked that box too.",mark:"cert",rule:{type:"chapter",ch:11}},
+    {id:"pilot-ch12",name:"Payload",line:"You counted to nine, and you stopped. Go back and read page one again.",mark:"bag",rule:{type:"chapter",ch:12}},
+    {id:"pilot-book",name:"The Remarks Column",line:"Every chapter, first page to last. There's a wide column at the end of the line for what you want to say about it.",mark:"logline",rule:{type:"book"}},
+    {id:"pilot-clean-run",name:"No Squawks",line:"Every call in this chapter was the safe one. Nothing for Marisol to write down.",mark:"checklist",rule:{type:"clean"}},
+    {id:"pilot-practice-pass",name:"Practice Written",line:"A full practice test at 70 or better. Look up the ones you missed before you do anything else.",mark:"clipboard",rule:{type:"exam",min:70}},
+    {id:"pilot-ready",name:"Signed Off for the Written",line:"Written ready reads 80 or better. Go book it. The real endorsement still comes from your instructor.",mark:"stamp",rule:{type:"readiness"}},
+    {id:"pilot-streak-3",name:"Current",line:"Three days in a row. Pilots call that staying current.",mark:"cards",rule:{type:"streak",days:3}},
+    {id:"pilot-streak-7",name:"Seven Clicks",line:"Seven days running. That's how many it takes to turn the lights all the way up.",mark:"clock",rule:{type:"streak",days:7}},
+    {id:"pilot-anything",hidden:true,name:"I Ask Everybody",line:"She asked, and you told her about the alarm and the woman in the snow. So she kept it short.",mark:"clipboard",rule:{type:"pick",ch:1,scene:"f1s2",opt:0}},
+    {id:"pilot-goodcall",hidden:true,name:"Good Call",line:"Lesson terminated by student. She wrote it in green.",mark:"pen",rule:{type:"pick",ch:5,scene:"f5s3",opt:2}},
+    {id:"pilot-rightdoor",hidden:true,name:"The Right Door",line:"It banged the whole way around, and you left it alone and flew.",mark:"door",rule:{type:"pick",ch:6,scene:"f6s10",opt:2}},
+    {id:"pilot-readback",hidden:true,name:"Read Back",line:"You told her all of it, while she could still hear you.",mark:"headset",rule:{type:"pick",ch:8,scene:"f8s7",opt:2}},
+    {id:"pilot-tapit",hidden:true,name:"Tap It",line:"One new bulb out of the coffee can. Steady red.",mark:"keys",rule:{type:"pick",ch:9,scene:"f9s7",opt:2}},
+    {id:"pilot-awayfirst",hidden:true,name:"Away First",line:"You saw the ring and turned, and you did the arithmetic after.",mark:"orbit",rule:{type:"pick",ch:10,scene:"f10s7",opt:3}},
+    {id:"pilot-propeller",hidden:true,name:"You Had a Propeller",line:"She had the shot. You pulled the red knob anyway.",mark:"valve",rule:{type:"pick",ch:11,scene:"f11s3",opt:0}}
   ]
 };

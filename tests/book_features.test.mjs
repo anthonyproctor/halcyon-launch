@@ -24,13 +24,9 @@ import vm from "node:vm";
 
 const GAPS = {
   salvage: {
-    banners: [6, 7, 8, 9, 10, 11, 12],
-    scenes: ["f1s1", "f1s4", "f1s6", "f1s7", "f1s9", "f1s10", "f2s1", "f2s3", "f2s5", "f2s6", "f2s7", "f2s8", "f2s9", "f2s11", "f2s12", "f3s1", "f3s2", "f3s3", "f3s4", "f3s6", "f3s7", "f3s9", "f3s10", "f3s11", "f4s1", "f4s2", "f4s3", "f4s4", "f4s5", "f4s6", "f4s8", "f4s9", "f4s10", "f5s1", "f5s2", "f5s3", "f5s4", "f5s5", "f5s6", "f5s7", "f5s11", "f5s12", 6, 7, 8, 9, 10, 11, 12],
+    scenes: ["f1s1", "f1s4", "f1s6", "f1s7", "f1s9", "f1s10", "f2s1", "f2s3", "f2s5", "f2s6", "f2s7", "f2s8", "f2s9", "f2s11", "f2s12", "f3s1", "f3s2", "f3s3", "f3s4", "f3s6", "f3s7", "f3s9", "f3s10", "f3s11", "f4s1", "f4s2", "f4s3", "f4s4", "f4s5", "f4s6", "f4s8", "f4s9", "f4s10", "f5s1", "f5s2", "f5s3", "f5s4", "f5s5", "f5s6", "f5s7", "f5s11", "f5s12", "f6s1", "f6s2", "f6s3", "f6s4", "f6s5", "f6s6", "f6s7", "f6s10", "f6s11", "f7s1", "f7s2", "f7s4", "f7s5", "f7s6", "f7s7", "f7s8", "f7s10", "f7s11", "f8s1", "f8s2", "f8s3", "f8s4", "f8s5", "f8s6", "f8s9", "f8s10", "f8s12", "f9s1", "f9s5", "f9s6", "f9s7", "f9s8", "f9s9", "f9s10", "f9s11", "f9s12", "f10s1", "f10s3", "f10s5", "f10s6", "f10s7", "f10s8", "f10s9", "f10s10", "f11s1", "f11s2", "f11s3", "f11s4", "f11s5", "f11s6", "f11s7", "f11s9", "f12s1", "f12s2", "f12s3", "f12s4", "f12s6", "f12s7", "f12s8", "f12s9"],
     audio: [6, 7, 8, 9, 10, 11, 12],
-    guide: "all",
     voices: "all",
-    badges: "all",
-    welcome: "all",
   },
   cphims: {
     recaps: "all",
@@ -76,7 +72,6 @@ const GAPS = {
     banners: "all",
     scenes: "all",
     audio: "all",
-    guide: "all",
     voices: "all",
     welcome: "all",
   },

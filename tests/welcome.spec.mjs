@@ -5,19 +5,19 @@ import { test, expect } from "@playwright/test";
 import { relist } from "./fixtures/relist.mjs";
 
 const W = {}; new Function("window", (await import("node:fs")).readFileSync(new URL("../courses.js", import.meta.url), "utf8"))(W); const COURSES = W.HALCYON_COURSES;
-// No book has a clip since 2026-12-22: the first PMP book, which had the only one, was retired. CISA and pilot (2026-12-20) and CPHIMS as No Match (2026-12-21) were rebuilt: text first, no audio yet (checked below)
+// Only No Cure, No Pay has a clip (2026-12-24); the first PMP book, which had the only one before it, was retired 2026-12-22. CISA and pilot (2026-12-20) and CPHIMS as No Match (2026-12-21) were rebuilt: text first, no audio yet (checked below)
 
 async function stubAudio(page) {
   await page.route("https://audio.strakesystems.com/**", r => r.fulfill({ status: 204, body: "" }));
 }
 
-test("renders the headline, the six books (text first, no clips), no retired book, the not affiliated line, and no endorsement words", async ({ page }) => {
+test("renders the headline, the six books (one clip, the rest text first), no retired book, the not affiliated line, and no endorsement words", async ({ page }) => {
   const errs = []; page.on("pageerror", e => errs.push(String(e)));
   await stubAudio(page);
   await page.goto("/welcome");
   await expect(page.locator("h1")).toContainText("listening to a story");
   await expect(page.locator(".book")).toHaveCount(6);
-  await expect(page.locator(".book .play")).toHaveCount(0);
+  await expect(page.locator(".book .play")).toHaveCount(1); await expect(page.locator(".book[data-book=salvage] .play")).toHaveCount(1);
   const salvage = COURSES.find(c => c.id === "salvage");
   await expect(page.locator(".book[data-book=salvage] h3")).toHaveText("No Cure, No Pay");
   await expect(page.locator(".book[data-book=salvage] .meta")).toHaveText("All 12 chapters out");

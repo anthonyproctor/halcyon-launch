@@ -153,11 +153,11 @@ def judge(L, B, ser=None, narrator=False, page=None, mentor=None):
         return "HOT", f"untoned line heard as angry (p {ser['ang']:.2f}) with arousal {A:+.1f}"
     return None, None
 
-def mentor_of(course):
-    """the course's mentor (courses.js), whose cued lines aren't judged on pitch height"""
+def mentor_of(course, ch=None):
+    """who teaches that chapter (courses.js, HALCYON_MENTOR), whose cued lines aren't judged on pitch height"""
     if course in ("pmp", "pmp-v2", "v2"): return "ruth"
     js = ("global.window={};new Function('window',require('fs').readFileSync('courses.js','utf8'))(global.window);"
-          f"const c=window.HALCYON_COURSES.find(x=>x.id==={json.dumps(course)});process.stdout.write(c&&c.mentor||'')")
+          f"const c=window.HALCYON_COURSES.find(x=>x.id==={json.dumps(course)});process.stdout.write(c&&window.HALCYON_MENTOR(c,{int(ch or 1)}).mentor||'')")
     try: return subprocess.run(["node", "-e", js], cwd=N.ROOT, capture_output=True, text=True, check=True).stdout or None
     except Exception: return None
 
@@ -182,7 +182,7 @@ def main():
     eds = ["study", "story"] if a.edition == "both" else [a.edition]
     report = {"course": a.course, "chapters": chs, "book": book, "editions": eds, "ser": a.ser,
               "thresholds": {k: v for k, v in globals().items() if k.isupper() and isinstance(v, (int, float))}, "chapters_out": {}, "summary": {}}
-    tot_judged = tot_flags = 0; counts = {}; mentor = mentor_of(a.course)
+    tot_judged = tot_flags = 0; counts = {}; mentors = {ch: mentor_of(a.course, ch) for ch in chs}
     book_lines = {}  # both editions' baseline lines: a small baseline in one edition borrows the other's
     for ed in ("study", "story"):
         book_lines[ed] = [L for ch in book if (c := N.load(a.course, ch, ed == "story")) for ls in c["pages"].values() for L in ls]
@@ -202,7 +202,7 @@ def main():
                     ser = None
                     if a.ser and L["who"] != "narrator" and L["who"] in B and (L.get("n_voiced") or 0) >= MIN_VOICED and pid in c["audio"]:
                         ser = ser_cached(a.course, c["key"], pid, L, c["audio"][pid]); L["ser"] = ser
-                    flag, why = judge(L, B, ser, a.narrator, ls, mentor)
+                    flag, why = judge(L, B, ser, a.narrator, ls, mentors[ch])
                     if L.get("A") is not None: judged += 1
                     if flag:
                         counts[flag] = counts.get(flag, 0) + 1

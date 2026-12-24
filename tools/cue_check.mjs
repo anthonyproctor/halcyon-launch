@@ -38,8 +38,8 @@ const chaptersOf = c => { const d = isPmp(c) ? path.join(ROOT, 'full/v2') : path
 const parse = (arg, c) => arg === 'all' ? chaptersOf(c) : arg.includes('-') ? (([a, b]) => Array.from({length: b - a + 1}, (_, i) => a + i))(arg.split('-').map(Number)) : arg.split(',').map(Number);
 
 let MENTOR = {};
-{ const w = {}; new Function('window', fs.readFileSync(path.join(ROOT, 'courses.js'), 'utf8'))(w); for (const c of w.HALCYON_COURSES) MENTOR[c.id] = c.mentor; }
-const mentorOf = c => isPmp(c) ? 'ruth' : (MENTOR[c] || '');
+{ const w = {}; new Function('window', fs.readFileSync(path.join(ROOT, 'courses.js'), 'utf8'))(w); for (const c of w.HALCYON_COURSES) MENTOR[c.id] = n => w.HALCYON_MENTOR(c, n).mentor; }
+const mentorOf = (c, n) => isPmp(c) ? 'ruth' : (MENTOR[c] && MENTOR[c](n) || '');
 
 // ---- signals
 // tuned 2026-11-07 on asep and pilot: "yellow", "glare shield", "engine roaring", "a gust shook it", "dead air" were all false hits
@@ -68,7 +68,7 @@ function taggedOf(c, n) {
 }
 function scoreChapter(c, n) {
   const spec = specFor(c, n); if (!spec) return null;
-  const M = mentorOf(c).toLowerCase(), seen = new Set(), lines = [], TAG = taggedOf(c, n);
+  const M = mentorOf(c, n).toLowerCase(), seen = new Set(), lines = [], TAG = taggedOf(c, n);
   for (const [pid, segs] of Object.entries(spec.pages)) {
     const said = segs.map((s, i) => ({s, i})).filter(x => 't' in x.s);
     const pageLines = [];
