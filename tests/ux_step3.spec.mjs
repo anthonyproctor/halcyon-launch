@@ -77,12 +77,13 @@ test.describe("phone, 390px", () => {
     await expect(bar, "once heard, the mini player stays for the session").not.toHaveClass(/\bdormant\b/);
   });
 
-  test("one chapter sheet: Where am I, Story so far and Contents, opened from the one row header", async ({ page }) => {
+  test("one chapter sheet: Where am I, Story so far and Contents, opened from the header", async ({ page }) => {
     await seed(page);
     await open(page, "/#pmp/full/2");
     const head = page.locator("#page .chhead");
     await expect(head).toBeVisible();
-    expect((await head.boundingBox()).height, "one row").toBeLessThan(64);
+    expect((await head.boundingBox()).height, "one row, and Where am I? under it on a phone (2026-12-24)").toBeLessThan(116);
+    await expect(head.locator("#wherebtn")).toHaveText("Where am I?");
     await expect(page.locator("#page .chmap, #page .stepnav, #page details.contents")).toHaveCount(0);
     await expect(page.locator("#chsheetbtn")).toContainText(/^1 of \d+/);
     await page.locator("#chsheetbtn").click();

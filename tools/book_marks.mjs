@@ -25,10 +25,11 @@ const ONLY=process.argv.includes('--chapters')?new Set(process.argv[process.argv
 const dur=f=>{try{return +execFileSync('ffprobe',['-v','error','-show_entries','format=duration','-of','csv=p=0',f]).toString()}catch(e){return NaN}};
 const STING=[dur('audio/sting-open.mp3'),dur('audio/sting-close.mp3')]; // tools/add_stings.sh wraps every edition in these
 const layout=f=>{try{const t=(JSON.parse(execFileSync('ffprobe',['-v','error','-show_entries','format_tags','-of','json',f]).toString()).format||{}).tags||{};const k=Object.keys(t).find(x=>x.toLowerCase()==='halcyon_layout');return k?JSON.parse(t[k]):null}catch(e){return null}}; // AUDIO_V3 (tools/master_v3.py): {head, tail} seconds around the chapter's own audio; null = the sting layout above
+const lessonAfter=C=>C.lesson&&C.lesson.after&&C.scenes.some(sc=>sc.id===C.lesson.after)?C.lesson.after:null; // the lesson plays after this scene (tools/pages.mjs, engine.js); null = right after the opening
 function timed(C,ed,mp3){ // page timings -> [[word, time]] on the episode clock, or null when they don't match this mp3
   const tf=`${ADIR}/pages/f${C.num}${ed==='story'?'s':''}/timings.json`;if(!fs.existsSync(tf)||!fs.existsSync(mp3))return null;
   const T=JSON.parse(fs.readFileSync(tf,'utf8'));
-  const plan=ed==='story'?['story']:[...(T.intro?['intro']:[]),'open',...(C.lesson?['lesson']:[]),...C.scenes.flatMap((sc,i)=>['s'+i,`o${i}_${sc.opts.findIndex(o=>o.best)}`]),'end']; // = tools/pages.mjs plan
+  const LA=lessonAfter(C);const plan=ed==='story'?['story']:[...(T.intro?['intro']:[]),'open',...(C.lesson&&!LA?['lesson']:[]),...C.scenes.flatMap((sc,i)=>['s'+i,`o${i}_${sc.opts.findIndex(o=>o.best)}`,...(LA===sc.id?['lesson']:[])]),'end']; // = tools/pages.mjs plan
   if(plan.some(p=>!T[p]))return null;
   const out=[],LAY=layout(mp3);let off=LAY?LAY.head:STING[0];
   for(const p of plan){for(const [w,a] of T[p].w){const x=norm(w);if(!x.length)out.push(['#',off+a]);for(const y of x)out.push([y,off+a])}off+=T[p].d+(p.startsWith('s')&&p!=='story'?4:1.2)} // pauses = render_pages*.py episode
@@ -66,8 +67,8 @@ for(const f of fs.readdirSync(CDIR).filter(f=>/^ch\d+\.js$/.test(f)).sort()){
     let ws=timed(C,ed,mp3);const src=ws?'timings':'whisper';if(!ws){if(!fs.existsSync(file))continue;ws=words(file)}SRC[src]++;
     const MARK=/^\s*<!--(?:scene|sfx:[a-z0-9-]+|hold:[\d.]+)-->\s*$/,said=a=>a.filter(p=>!MARK.test(String(p))); // scene, sound effect and hold markers (tools/pages.mjs) are never read aloud: never an anchor
     const anchors=[['open',said(C.opening)[0]]];
-    if(ed==='study'&&C.lesson)anchors.push(['lesson',CID||V2?`${C.lesson.title}.`:`Ruth's whiteboard. ${C.lesson.title}.`]);
-    C.scenes.forEach((sc,i)=>{const t=said(sc.text(st,{},{}));anchors.push(['s'+i,ed==='study'?`Decision ${W[i+1]}. ${sc.title||''}. ${plain(t[0])}`:(t.find(keep)||t[0])])});
+    const LA=lessonAfter(C),lesson=()=>{if(ed==='study'&&C.lesson)anchors.push(['lesson',CID||V2?`${C.lesson.title}.`:`Ruth's whiteboard. ${C.lesson.title}.`])};if(!LA)lesson();
+    C.scenes.forEach((sc,i)=>{const t=said(sc.text(st,{},{}));anchors.push(['s'+i,ed==='study'?`Decision ${W[i+1]}. ${sc.title||''}. ${plain(t[0])}`:(t.find(keep)||t[0])]);if(LA===sc.id)lesson()});
     anchors.push(['end',said(C.closing(st,{},{}))[0]]);
     let cur=0;const marks=[];
     for(const [pid,a] of anchors){const k=find(ws,a,cur);if(k===null){miss++;console.log(`miss ch${C.num} ${ed} ${pid}`);continue}cur=k+1;marks.push([pid,+Math.max(0,ws[k][1]-LEAD).toFixed(1)])}

@@ -1,6 +1,6 @@
 // Intros card (2026-12-03): a course with no recaps but a spoken intros.js (courses.js intros) shows its chapter's intro as the opening
-// page card: "Before you start" on chapter 1, "Previously on <book>" after, the prev lines, then who's who. Only the card: Where am I?,
-// Story so far and the notes stay PMP's. Listen on the opening page reads the card first (the intro clip), open or closed, then the opening, unless the reader's saved spot is past it.
+// page card: "Before you start" on chapter 1, "Previously on <book>" after, the prev lines, then who's who. Where am I? falls back to
+// the same words (2026-12-24, tests/catch_up.spec.mjs); Story so far, the resume card and the notes need a recaps file. Listen on the opening page reads the card first (the intro clip), open or closed, then the opening, unless the reader's saved spot is past it.
 // Expected text comes from the course's intros.js itself, never from the engine's DOM.
 import { test, expect } from "@playwright/test";
 // 2026-12-20: the chapter 1 tests run on Hearth (asep), not pilot. Pilot ch1 is the new Payload chapter: its intro card has no prev
@@ -11,7 +11,7 @@ const norm = a => a.join(" ").replace(/\s+/g, " ").trim();
 const introOf = (page, id, n) => page.evaluate(([id, n]) => window.HALCYON_INTROS[id][n], [id, n]);
 async function open(page, route) { await page.goto("about:blank"); await page.goto(route); }
 
-test("Hearth chapter 1 opens with a Before you start card from intros.js, and no Where am I?", async ({ page }) => {
+test("Hearth chapter 1 opens with a Before you start card from intros.js, and Where am I? beside it", async ({ page }) => {
   await page.goto("/#asep/full/1");
   await expect(page.locator("#recapcard .rct")).toHaveText("Before you start", { timeout: 30_000 }) // first test of the file: a cold server under a parallel full run can take past 15 s;
   await expect(page.locator("#recapcard")).toHaveClass(/open/); // the first time, it opens itself
@@ -24,8 +24,8 @@ test("Hearth chapter 1 opens with a Before you start card from intros.js, and no
   // the card comes before the opening
   const order = await page.evaluate(() => { const c = document.getElementById("recapcard"), h = document.querySelector("#page h1"); return !!(c && h && (c.compareDocumentPosition(h) & Node.DOCUMENT_POSITION_FOLLOWING)) });
   expect(order).toBe(true);
-  // none of the recap features that need a recaps file
-  await expect(page.getByRole("button", { name: /Where am I/ })).toHaveCount(0);
+  // Where am I? is there by name; none of the features that need a recaps file
+  await expect(page.locator("#wherebtn")).toHaveText("Where am I?");
   await expect(page.getByRole("button", { name: /Story so far/ })).toHaveCount(0);
   await expect(page.locator("#wherecard")).toBeHidden();
   await expect(page.locator("#rcatch, .rnote, .rback")).toHaveCount(0);
@@ -45,7 +45,7 @@ test("Hearth chapter 2 shows Previously on Hearth with that chapter's who's who"
   expect((await textOf(page.locator("#rcbody"))).startsWith(norm(I.prev))).toBe(true);
   await expect(page.locator("#rcbody .rcwhoh")).toHaveText("Who's who in this chapter");
   await expect(page.locator("#rcbody .rcwho li")).toHaveCount(I.who.length);
-  await expect(page.getByRole("button", { name: /Where am I/ })).toHaveCount(0);
+  await expect(page.locator("#wherebtn")).toHaveText("Where am I?");
 });
 
 test("PMP's card still comes from its recaps, with no who's who list", async ({ page }) => {

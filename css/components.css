@@ -664,7 +664,7 @@ html.fzopen,html.fzopen body{overflow:hidden}
 /* Story so far (2026-10-12): the "Previously on" card, the "Where am I?" panel, and orientation notes. Text is --ink or --muted on --page
    or --soft (4.5:1 or better in both themes); no class here is one the narration highlight or the QA line count reads (.story, h1, h2 in #page) */
 .chtools{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 10px;margin:6px 0 14px}.chtools .contents{flex:1 1 220px;min-width:0;margin:0}
-.wherebtn{margin:0;min-height:32px;flex:0 0 auto}
+
 .recap{border:0;border-radius:var(--r-md);background:var(--soft);margin:0 0 16px;min-width:0}
 .rchead{display:flex;align-items:center;gap:10px;width:100%;font:inherit;text-align:left;color:var(--ink);background:none;border:0;border-radius:var(--r-md);padding:10px 14px;cursor:pointer;min-height:44px;min-width:0}
 @media (hover:hover){.rchead:hover{background:var(--line)}}.rct{font-family:var(--ui);font-size:var(--fs-meta);letter-spacing:.01em;color:var(--ink);font-weight:600;flex:0 0 auto;max-width:60%}
@@ -1297,3 +1297,18 @@ body.withbar:has(#chlisten:not([hidden])){padding-bottom:var(--s-8)}
 .holdon>.holdb{display:block}
 .holdon>:is(.holda,.holdgo,.recap,.rback,.rnote){display:none}
 .holdgap{height:45vh}
+/* a new version is ready (engine.js swuNote): above the player bar (its bottom is set from the bar), never over it; other small messages move up while it shows */
+.swnew{position:fixed;left:max(var(--s-4),var(--pg-l,0px));width:min(400px,calc(100vw - 2*var(--s-4)));bottom:calc(var(--s-4) + env(safe-area-inset-bottom,0px));z-index:19;box-sizing:border-box;display:flex;align-items:center;gap:var(--s-2);padding:var(--s-2) var(--s-2) var(--s-2) var(--s-4);background:var(--page);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow-2);font-size:var(--fs-ui);line-height:var(--lh-snug)}
+.swnew[hidden],body.kbd .swnew{display:none}
+.swnew span{flex:1 1 auto;min-width:0}.swnew .btn{flex:none;min-width:var(--tap);min-height:var(--tap);margin:0}
+@media (max-width:860px){.swnew{left:var(--s-4)}body:has(#usercard:not([hidden])) .swnew{bottom:calc(var(--dock-h) + var(--s-3) + env(safe-area-inset-bottom,0px))}}
+body:has(.swnew:not([hidden])) :is(.toast,.offmsg){translate:0 -76px}
+@media print{.swnew{display:none}}
+/* Where am I? in every chapter page's header, with its name on it (12/24): in the row on a wide screen, on its own line under it on a phone */
+.wherebtn{flex:none;display:inline-flex;align-items:center;gap:var(--s-1);min-height:var(--tap);margin:0;font:inherit;font-size:var(--fs-meta);font-weight:600;color:var(--ink);background:var(--soft);border:0;border-radius:var(--r-pill);padding:0 var(--s-4) 0 var(--s-3);cursor:pointer;white-space:nowrap}
+.wherebtn .nic{width:18px;height:18px;color:var(--accent)}
+@media (hover:hover){.wherebtn:hover{background:var(--line)}}.wherebtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (min-width:861px){.chhead .wherebtn{order:1}.chhead .chsheetbtn{order:2}.chhead .chlisten{order:3}.chhead .bmbtn{order:4}}
+@media (max-width:860px){.chhead{flex-wrap:wrap}.chhead .chtitle{flex:1 1 0}.chhead .wherebtn{order:5;margin-right:auto}}
+/* Mark as read, on the lesson page */
+.lreadw{display:inline-flex;align-items:center;gap:var(--s-2);flex-wrap:wrap}.lreadw .btn{min-height:var(--tap)}.lread{display:inline-flex;align-items:center;gap:var(--s-1);font-size:var(--fs-ui);font-weight:600;color:var(--good)}.lread .nic{width:20px;height:20px}

@@ -160,7 +160,7 @@ function bookCore(c){if(c._core)return Promise.resolve(true);
 // The global stays PMP's, as it always was
 let RECAPS_Q=Promise.resolve(true);
 function recapsLoad(c,src){return RECAPS_Q=RECAPS_Q.then(()=>{if(c._recaps!==undefined)return true;const keep=window.HALCYON_RECAPS;window.HALCYON_RECAPS=undefined;
-  return loadScript(src,false).then(ok=>{if(ok)c._recaps=window.HALCYON_RECAPS||null;window.HALCYON_RECAPS=c.id==="pmp"&&ok?c._recaps:keep;return ok})})}
+  return loadScript(src,false).then(ok=>{if(ok)c._recaps=window.HALCYON_RECAPS||null;window.HALCYON_RECAPS=c.id==="pmp"&&ok?c._recaps:keep;if(!ok&&c.id!=="pmp"){c._recaps=null;return true}return ok})})} // a course's recaps that didn't come never hold up the page: Where am I? falls back to the chapter's intro (whereData)
 function bookRecaps(c){const src=bookFiles(c).recaps;if(!src||c._recaps!==undefined)return Promise.resolve(true);return recapsLoad(c,src)}
 // a course's spoken intros (intros.js, courses.js intros) set window.HALCYON_INTROS[id], one key per course, so books never share them.
 // They're only the opening page's card (introCh), so a file that didn't come never holds up the page: the card just isn't there
@@ -527,18 +527,24 @@ function bootPrefs(){let p=lget().prefs;COURSES.filter(c=>c.retired&&c.replacedB
 function applyPrefs(p){if(!p)return;if(p.amb!==undefined){AMB.on=!!p.amb;store.set("amb",AMB.on)}if(p.ambvol){AMB.vol=p.ambvol;store.set("ambvol",AMB.vol)}ambUI();if(p.story!==undefined&&!!p.story!==!!STORY())setStoryMode(!!p.story,true);const t=$("storytoggle");if(t)t.checked=STORY()}
 function setStoryMode(on,fromSync){const keyOf=st=>st?st.k+(st.i??st.j??""):"";let cur=null;if(TRACK==="full"&&CH&&S)cur=keyOf(steps(CH)[S.pos]);store.set("storymode",on);
   if(cur!==null){const ns=steps(CH);const idx=ns.findIndex(x=>keyOf(x)===cur);S.pos=Math.max(0,idx);S.max=Math.max(S.max||0,S.pos);save()}if(!fromSync)savePrefs();if(TRACK==="full"||TRACK==="ref")render()}
-function fullGo(p){const L=steps(CH);store.set(`readat.${BID()}.${CH.num}`,Date.now());if(p>=L.length)p=L.findIndex(x=>x.k==="end");S.pos=p;HOLD.k=null;S.max=Math.max(S.max||0,p);if(p>=L.length-1&&!S.doneAt)S.doneAt=new Date().toISOString();save();render();turnTo()} // doneAt: the chapter's completion date, shown on the certificate
+function fullGo(p){const L=steps(CH);if(S.lr===false&&p>S.pos&&(L[S.pos]||{}).k==="lesson")delete S.lr;store.set(`readat.${BID()}.${CH.num}`,Date.now());if(p>=L.length)p=L.findIndex(x=>x.k==="end");S.pos=p;HOLD.k=null;S.max=Math.max(S.max||0,p);if(p>=L.length-1&&!S.doneAt)S.doneAt=new Date().toISOString();save();render();turnTo()} // doneAt: the chapter's completion date, shown on the certificate
 /* chapter sections: names, the lock rule (study items always open, story in order), and the list used by Contents, the side menu and ⏭ */
 function secName(c,pid){if(pid==="open")return "Opening";if(pid==="labs")return "Labs";if(pid==="lesson")return LESSON();if(pid==="end")return "Chapter ending";const i=+String(pid).slice(1),sc=c&&c.scenes[i];return `Decision ${i+1}${sc?": "+(sc.title||sc.task):""}`}
 function secLabel(c,x){return x.k==="scene"?secName(c,"s"+x.i):x.k==="drill"?`Drill: ${c.drills[x.j].title}`:x.k==="exercise"?`Exercise: ${c.exercise.title}`:x.k==="quiz"?"Quiz":x.k==="labs"?`Labs (${labsOf(c).length}, optional)`:secName(c,x.k)}
 function secOpen(p){const x=steps(CH)[p];if(!x)return false;if(["open","lesson","drill","exercise","quiz","labs"].includes(x.k))return true;
   let f=CH.scenes.findIndex((_,i)=>S.picks[i]===undefined);if(f<0)f=CH.scenes.length; // first decision not yet answered
   return x.k==="scene"?x.i<=f:(f>=CH.scenes.length||p===S.pos)}
-function secDone(x){return x.k==="scene"?S.picks[x.i]!==undefined:x.k==="drill"?!!(S.drills&&S.drills[x.j]):x.k==="exercise"?!!S.ex:x.k==="quiz"?!!S.quiz:x.k==="labs"?labsDone(CH,S):false}
+function secDone(x,p){return x.k==="scene"?S.picks[x.i]!==undefined:x.k==="drill"?!!(S.drills&&S.drills[x.j]):x.k==="exercise"?!!S.ex:x.k==="quiz"?!!S.quiz:x.k==="labs"?labsDone(CH,S):x.k==="end"?CH.scenes.every((_,i)=>S.picks[i]!==undefined)&&(p<(S.max||0)||!!S.doneAt&&(S.max||0)>=p):bpPageDone(CH,S,x,p)} // the opening, the lesson and the ending: once the reader has moved past them, as the book's progress counts them. The ending also needs every decision answered (until then it's locked), and where it's the last page, reaching it with the chapter finished (doneAt) counts; a replay starts it over
+/* "Mark as read" on the lesson (12/24): S.lr in the chapter's saved state, so it syncs with it and a chapter reset or replay clears it. true: read.
+   false: the reader took it back, which holds until they go on from the lesson again. Missing (every state saved before this): moved past it or not.
+   It ticks the section and counts in the book's progress and time left. It never touches the locks, the score, S.max or the study log. */
+function lessonRead(){const p=steps(CH).findIndex(x=>x.k==="lesson");return p>=0&&secDone({k:"lesson"},p)}
+function lessonReadHTML(){const on=lessonRead();return on?`<span class="lread" id="lread"><svg class="nic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Marked as read</span><button class="btn ghost" id="lreadbtn" type="button" data-on="1" aria-label="Undo, mark the lesson as not read">Undo</button>`:`<button class="btn ghost" id="lreadbtn" type="button">Mark as read</button>`}
+function lessonReadWire(){const b=$("lreadbtn");if(!b)return;b.onclick=()=>{const on=!b.dataset.on;S.lr=on;save();const w=$("lreadw");w.innerHTML=lessonReadHTML();lessonReadWire();$("lreadbtn").focus({preventScroll:true});$("lreadsay").textContent=on?"Lesson marked as read":"Lesson marked as not read";renderRail();try{bookBarSync()}catch(e){console.error(e)}}}
 /* the chapter header (UX step 3): one row in place of the phase strip, the step dots, Contents, Where am I and Story so far */
-function chHeadHTML(st){const n=Math.min(S.pos,st.length-1)+1,lab=recapCh()?"Where am I, story so far and contents":"Contents";
-  return `<div class="chhead" id="chhead"><p class="chtitle"><span class="chn">Ch ${CH.num}</span> <span class="cht">${CH.title}</span></p><button type="button" class="chsheetbtn" id="chsheetbtn" aria-haspopup="dialog" aria-label="Page ${n} of ${st.length}. ${lab}"><span class="chpos">${n} of ${st.length}</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><button type="button" class="chlisten" id="chlisten" hidden><svg class="nic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Listen</button>${bmBtnHTML("bmbtn",false,"Bookmark this page")}</div>`}
-function secListHTML(){return `<ol class="secs">${steps(CH).map((x,p)=>{const open=secOpen(p);return `<li><button type="button" class="sec${p===S.pos?" now":""}" data-sec="${p}" ${open?"":"disabled"}><span>${esc(secLabel(CH,x))}</span><span class="prog">${p===S.pos?"here":secDone(x)?"✓":open?"":`<svg class="nic lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="sr">locked</span>`}</span></button></li>`}).join("")}</ol>`}
+function chHeadHTML(st){const n=Math.min(S.pos,st.length-1)+1,lab=recapCh()?"Where am I, story so far and contents":"Contents",wh=!!whereData();
+  return `<div class="chhead" id="chhead"><p class="chtitle"><span class="chn">Ch ${CH.num}</span> <span class="cht">${CH.title}</span></p><button type="button" class="chsheetbtn" id="chsheetbtn" aria-haspopup="dialog" aria-label="Page ${n} of ${st.length}. ${lab}"><span class="chpos">${n} of ${st.length}</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><button type="button" class="chlisten" id="chlisten" hidden><svg class="nic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Listen</button>${bmBtnHTML("bmbtn",false,"Bookmark this page")}${wh?`<button type="button" class="wherebtn" id="wherebtn" aria-haspopup="dialog"><svg class="nic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Where am I?</button>`:""}</div>`}
+function secListHTML(){return `<ol class="secs">${steps(CH).map((x,p)=>{const open=secOpen(p);return `<li><button type="button" class="sec${p===S.pos?" now":""}" data-sec="${p}" ${open?"":"disabled"}><span>${esc(secLabel(CH,x))}</span><span class="prog">${p===S.pos?"here":secDone(x,p)?`<span aria-hidden="true">✓</span><span class="sr">done</span>`:open?"":`<svg class="nic lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="sr">locked</span>`}</span></button></li>`}).join("")}</ol>`}
 /* quiz Check with blanks: name them, mark each one, and take the reader to the first. "Check anyway" still scores it as is. */
 function quizBlank(f,blank,anyway){const items=[...f.querySelectorAll("fieldset.qitem")];
   items.forEach(x=>{x.classList.remove("qblank");const n=x.querySelector(".qblanknote");if(n)n.remove()});
@@ -555,7 +561,7 @@ function fullRender(){PART_PAGE=false;
   if(cur.k==="open"){
     h+=recapCardHTML()+chapterArt()+`<div class="kicker">${esc(CH.part)} · Chapter ${CH.num} · ${esc(CH.weeks)}</div><h1>${CH.title}</h1>${STORY()?"":`<div class="tags mb3">${(CH.tasks||[]).map(t=>`<span class="tag dom">${t} ${TASKNAMES[t]||""}</span>`).join("")}</div>`}${paras(CH.opening.map(p=>p))}${episodeCard(CH)}<div class="bar"><button class="btn" id="fnext" type="button">${STORY()?"Continue the story":"Next: the lesson"}</button></div>`;
   }else if(cur.k==="lesson"){
-    const L=CH.lesson;h+=sceneArt(`f${CH.num}-lesson`)+`<div class="kicker">Chapter ${CH.num} · The lesson · ${LESSON()}</div><h1>${esc(L.title)}</h1><p class="lessonintro">${COURSE.lessonIntro||`${esc(LESSON())} is the lesson: the ideas behind this chapter, before you make the decisions.`}</p>`+L.sections.map(s=>`<section class="lesson"><h2>${esc(s.h)}</h2>${paras(s.body)}${s.terms&&s.terms.length?`<dl class="terms">${s.terms.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join("")}</dl>`:""}${s.exam?`<div class="examtip"><b>How the exam asks it.</b> ${s.exam}</div>`:""}</section>`).join("")+videoCard(L.video,"Lesson video")+`<div class="bar"><button class="btn" id="fnext" type="button">Next: the decisions</button></div>`;
+    const L=CH.lesson;h+=sceneArt(`f${CH.num}-lesson`)+`<div class="kicker">Chapter ${CH.num} · The lesson · ${LESSON()}</div><h1>${esc(L.title)}</h1><p class="lessonintro">${COURSE.lessonIntro||`${esc(LESSON())} is the lesson: the ideas behind this chapter, before you make the decisions.`}</p>`+L.sections.map(s=>`<section class="lesson"><h2>${esc(s.h)}</h2>${paras(s.body)}${s.terms&&s.terms.length?`<dl class="terms">${s.terms.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join("")}</dl>`:""}${s.exam?`<div class="examtip"><b>How the exam asks it.</b> ${s.exam}</div>`:""}</section>`).join("")+videoCard(L.video,"Lesson video")+`<div class="bar"><button class="btn" id="fnext" type="button">Next: the decisions</button><span class="lreadw" id="lreadw">${lessonReadHTML()}</span><span class="sr" role="status" id="lreadsay"></span></div>`;
   }else if(cur.k==="scene"){
     const i=cur.i,sc=CH.scenes[i];h+=sceneHTML(sc,i,CH.scenes.length,S.picks[i],S);
   }else if(cur.k==="drill"){
@@ -583,12 +589,12 @@ function fullRender(){PART_PAGE=false;
      <div class="story"><p>${weak[1]<1?`Weakest area this chapter: <b>${weak[0]}</b> at ${Math.round(weak[1]*100)} percent, counting decisions and quiz together.`:"Every area this chapter came in at 100 percent, counting decisions and quiz together."}</p></div>
      ${episodeCard(CH)}<div class="bar">${STORY()&&S.pos<steps(CH).length-1?`<button class="btn ghost" id="fnext" type="button">${MENTOR()}'s notes (optional)</button>`:""}${nxt?`<button class="btn" id="nextch" type="button">Chapter ${nxt.num}: ${nxt.title}</button>`:`${COURSE.final?`<button class="btn" id="tofinal" type="button">Take the final assessment</button>`:""}${hasMock()?`<button class="btn${COURSE.final?" ghost":""}" id="tomock" type="button">Take the practice exam</button>`:""}`}<button class="btn ghost" id="replay" type="button">Replay chapter ${CH.num}</button></div>${mapLinkHTML()}`;
   }
-  $("page").innerHTML=h;holdWire();wireVideos();if(cur.k==="labs")labsMount();recapWire();bmWireChapter();
+  $("page").innerHTML=h;holdWire();wireVideos();if(cur.k==="labs")labsMount();recapWire();lessonReadWire();bmWireChapter();
   {const cb=$("chsheetbtn");if(cb)cb.onclick=()=>whereOpen(cb,recapCh()?"where":"contents")}
   const nx=$("fnext");if(nx)nx.onclick=()=>fullGo(S.pos+1);
   if(cur.k==="scene"){const i=cur.i,sc=CH.scenes[i];
     if(S.picks[i]===undefined)$("page").querySelectorAll(".choice").forEach(b=>b.onclick=()=>{applyPick(S,sc,i,+b.dataset.j);save();render();const o=document.querySelector(".outcome");if(o&&$("page").contains(o)){scrMine(700);o.scrollIntoView({behavior:"smooth",block:"start"})}});
-    else{$("next").onclick=()=>fullGo(S.pos+1);$("redo").onclick=()=>{const p={...S.picks};delete p[i];const keep={pos:S.pos,max:S.max,drills:S.drills,ex:S.ex,quiz:S.quiz,labs:S.labs,lx:S.lx,rd:(S.rd||0)+1};if(S.doneAt)keep.doneAt=S.doneAt;const st=freshFull();Object.keys(p).map(Number).sort((a,b)=>a-b).forEach(k=>applyPick(st,CH.scenes[k],k,p[k]));Object.assign(st,keep);if(st.quiz)st.quiz.v.forEach((v,qi)=>{const x=CH.quiz[qi];st.dom[x.domain][1]+=3;if(qOk(x,v))st.dom[x.domain][0]+=3});S=st;save();render();turnTo()}}}
+    else{$("next").onclick=()=>fullGo(S.pos+1);$("redo").onclick=()=>{const p={...S.picks};delete p[i];const keep={pos:S.pos,max:S.max,drills:S.drills,ex:S.ex,quiz:S.quiz,labs:S.labs,lx:S.lx,rd:(S.rd||0)+1};if(S.doneAt)keep.doneAt=S.doneAt;if(typeof S.lr==="boolean")keep.lr=S.lr;const st=freshFull();Object.keys(p).map(Number).sort((a,b)=>a-b).forEach(k=>applyPick(st,CH.scenes[k],k,p[k]));Object.assign(st,keep);if(st.quiz)st.quiz.v.forEach((v,qi)=>{const x=CH.quiz[qi];st.dom[x.domain][1]+=3;if(qOk(x,v))st.dom[x.domain][0]+=3});S=st;save();render();turnTo()}}}
   if(cur.k==="drill"){const d=CH.drills[cur.j];const f=$("drillform");if(f)f.onsubmit=e=>{e.preventDefault();const vals=d.fields.map((fl,fi)=>fl.pics?drillPick(fi):$("df"+fi).value.replace(/[$,%\s]/g,""));const ok=d.fields.map((fl,fi)=>{const v=parseFloat(vals[fi]);return !isNaN(v)&&Math.abs(v-fl.answer)<=(fl.tol??0.01)});S.drills[cur.j]={vals,ok};save();render()};const r=$("dretry");if(r)r.onclick=()=>{delete S.drills[cur.j];save();render()}}
   if(cur.k==="exercise"){const e=CH.exercise;const f=$("exform");if(f)f.onsubmit=ev=>{ev.preventDefault();const v=e.items.map((_,ii)=>{const x=$("ex"+ii).value;return x===""?-1:+x});S.ex={v,right:v.filter((x,ii)=>x===e.items[ii].answer).length};save();render()};const r=$("exretry");if(r)r.onclick=()=>{S.ex=null;save();render()}}
   if(cur.k==="quiz"){const q=CH.quiz;const f=$("quizform");
@@ -636,7 +642,8 @@ function qbarSync(f,n){const c=$("qbcount"),b=$("qbgo");if(!f||!c||!b)return;con
    Spoiler safety: every recap is keyed to a page id (PIDS) and the recaps file only uses what was seen before that page starts. The
    page used is the furthest story page (opening, lesson, decision, ending) at or before the reader's current step that the reader has
    actually read: a decision once answered (or while it's the page on screen), the ending once every decision is answered and it has been
-   opened. So a drill, the quiz or the lesson opened early from Contents never borrows a page (its here line or cast) not yet read.
+   opened. A lesson that plays after a decision (lesson.after) counts once the decisions before it are
+   answered. So a drill, the quiz or the lesson opened early from Contents never borrows a page (its here line or cast) not yet read.
    Orientation notes for a decision wait until it's answered.
    Nothing for a page the reader hasn't reached is ever put in the DOM.
    Saved state, all through store (so the test profile keeps its own, and frozen pages write nothing), local to this device and never sent
@@ -656,7 +663,7 @@ function recapSnap(){const now=Date.now();RECAP.t0=now;COURSES.forEach(c=>{let t
 function recapAwayDays(){const t=RECAP.last[COURSE.id]||0;return t?(RECAP.t0-t)/864e5:0}
 /* page ids: the furthest story page at or before the current step that the reader has reached */
 function recapPidOf(x){return x.k==="open"||x.k==="lesson"||x.k==="end"?x.k:x.k==="scene"?"s"+x.i:null}
-function recapReached(pid){if(pid==="open"||pid==="lesson")return true;const L=steps(CH),cur=recapPidOf(L[Math.min(S.pos||0,L.length-1)]||{});if(pid===cur)return true;
+function recapReached(pid){if(pid==="open")return true;if(pid==="lesson"&&CH.scenes.slice(0,lessonAfter(CH)+1).some((_,i)=>S.picks[i]===undefined))return false; /* a lesson that plays after a decision, opened early from Contents, hasn't been reached in the story */if(pid==="lesson")return true;const L=steps(CH),cur=recapPidOf(L[Math.min(S.pos||0,L.length-1)]||{});if(pid===cur)return true;
   if(pid==="end")return CH.scenes.every((_,i)=>S.picks[i]!==undefined)&&(S.max||0)>=L.findIndex(x=>x.k==="end");return S.picks[+pid.slice(1)]!==undefined}
 /* a note shows after its page is finished: a decision once answered, the ending once the reader has moved past it */
 function recapDone(pid){return pid==="open"||pid==="lesson"||pid==="end"?recapReached(pid):S.picks[+pid.slice(1)]!==undefined}
@@ -666,22 +673,23 @@ function recapArgs(){return [S,allStates(),globalFlags()]}
 const recapP=a=>a.map(t=>`<p>${esc(t)}</p>`).join("");
 function recapTitle(n){return n===1?"Before you start":`Previously on ${COURSE.full_title||COURSE.title}`}
 /* the opening page card */
-/* a course with no recaps but spoken intros (intros.js) gets the same card from them: the chapter's prev lines, then who's who, the words
-   the Audiobook's intro reads (tools/intro_v2.mjs courseIntroSegs). Only the card: Where am I?, Story so far, the resume card and the
-   orientation notes need a recaps file. A course with recaps never uses its intros here (PMP stays as it was) */
-function introCh(){if(TRACK!=="full"||!CH||!S||recapsOf())return null;const x=((window.HALCYON_INTROS||{})[COURSE.id]||{})[CH.num];if(!x)return null;
+/* a course with spoken intros (intros.js) gets the same card from them: the chapter's prev lines, then who's who, the words the Audiobook's
+   intro reads (tools/intro_v2.mjs courseIntroSegs). They win over a recaps file here, since Listen reads this card aloud and lights its words
+   (12/24). Story so far, the resume card and the orientation notes need a recaps file; Where am I? falls back to the intro (whereData).
+   The first PMP book has no intros.js, so its card still comes from its recaps */
+function introCh(){if(TRACK!=="full"||!CH||!S)return null;const x=((window.HALCYON_INTROS||{})[COURSE.id]||{})[CH.num];if(!x)return null;
   const prev=(x.prev||[]).filter(Boolean),who=(x.who||[]).filter(w=>w&&w[0]),fresh=(x.fresh||[]).filter(Boolean);return prev.length||who.length?{prev,who,fresh}:null}
 const introList=a=>a.length<2?a.join(""):`${a.slice(0,-1).join(", ")} and ${a[a.length-1]}`;
 function introWhoHTML(I,n){if(!I.who.length&&!I.fresh.length)return "";
   return `<p class="rcwhoh">${n===1?"The people you'll hear from first":"Who's who in this chapter"}</p><ul class="rcwho">${I.who.map(([nm,l])=>`<li><b>${esc(nm)}.</b> ${esc(l||"")}</li>`).join("")}</ul>${I.fresh.length&&I.fresh.length<=5?`<p class="rcnew">New in this chapter: ${esc(introList(I.fresh))}.</p>`:""}`}
-function recapCardHTML(){const RC=recapCh(),I=RC?null:introCh();if(!RC&&!I)return "";const n=CH.num,lines=RC?RC.previously(n,...recapArgs()):I.prev;
+function recapCardHTML(){const I=introCh(),RC=I?null:recapCh();if(!RC&&!I)return "";const n=CH.num,lines=RC?RC.previously(n,...recapArgs()):I.prev;
   if(RC&&(!lines||!lines.length))return "";const pre=lines.length?lines[0]:I.who.map(w=>w[0]).join(", ");
   const k=`recap.${BID()}.${n}`,rec=store.get(k,null);let open;
   if(RECAP.auto.has(n))open=true;
   else if(!rec||(recapAwayDays()>=3&&(rec.seen||0)<RECAP.t0)){open=true;RECAP.auto.add(n);store.set(k,{open:rec?rec.open:null,seen:Date.now()})}
   else open=!!rec.open;
   const V=window.HalcyonRecapVoice,voice=V&&typeof V.speak==="function"?`<button type="button" class="btn ghost small" id="rcvoice">▶ Listen</button>`:"";
-  return `<div class="recap${open?" open":""}" id="recapcard"><button type="button" class="rchead" id="rctoggle" aria-expanded="${open}" aria-controls="rcbody" aria-label="${esc(recapTitle(n))}"><span class="rct">${esc(recapTitle(n))}</span><span class="rcpre">${esc(pre)}</span><span class="rcact" aria-hidden="true">${open?"Hide":"Show"}</span></button><div class="rcbody" id="rcbody"${open?"":" hidden"}>${recapP(lines)}${I?introWhoHTML(I,n):voice}</div></div>`}
+  return `<div class="recap${open?" open":""}" id="recapcard" data-from="${I?"intro":"recaps"}"><button type="button" class="rchead" id="rctoggle" aria-expanded="${open}" aria-controls="rcbody" aria-label="${esc(recapTitle(n))}"><span class="rct">${esc(recapTitle(n))}</span><span class="rcpre">${esc(pre)}</span><span class="rcact" aria-hidden="true">${open?"Hide":"Show"}</span></button><div class="rcbody" id="rcbody"${open?"":" hidden"}>${recapP(lines)}${I?introWhoHTML(I,n):voice}</div></div>`}
 function recapCardShow(open){const c=$("recapcard"),b=$("rctoggle");if(!c||!b)return;c.classList.toggle("open",open);b.setAttribute("aria-expanded",String(open));$("rcbody").hidden=!open;b.querySelector(".rcact").textContent=open?"Hide":"Show"}
 function recapCardSet(open,focus){const c=$("recapcard");if(!c)return;const b=$("rctoggle");recapCardShow(open);
   RECAP.auto.delete(CH.num);store.set(`recap.${BID()}.${CH.num}`,{open,seen:Date.now()});
@@ -689,7 +697,7 @@ function recapCardSet(open,focus){const c=$("recapcard");if(!c)return;const b=$(
   if(focus){b.focus();scrMine(700);c.scrollIntoView({block:"start",behavior:"smooth"})}}
 /* orientation notes: shown at the top of the page after the one they name, once */
 /* back after 3 or more days and not on the opening page (where the card does this job): one line pointing at Where am I?, once per visit */
-function recapBackHTML(){const RC=recapCh();if(!RC||RECAP.back===true||recapAwayDays()<3)return "";const L=steps(CH);if((L[Math.min(S.pos||0,L.length-1)]||{}).k==="open"){RECAP.back=true;return ""}
+function recapBackHTML(){if(!whereData()||RECAP.back===true||recapAwayDays()<3)return "";const L=steps(CH);if((L[Math.min(S.pos||0,L.length-1)]||{}).k==="open"){RECAP.back=true;return ""}
   if(RECAP.back!==CH.num+":"+S.pos){if(RECAP.back)return (RECAP.back=true,"");RECAP.back=CH.num+":"+S.pos}
   return `<div class="rback" id="rback"><span>Been a while? Here's where you are in the story.</span><button type="button" class="btn ghost small" id="rbackgo" aria-haspopup="dialog">Where am I?</button></div>`}
 /* resume catch-up: openChapter marks the page it opens on; the card shows only while that page is on screen */
@@ -721,21 +729,26 @@ function recapRail(){const el=$("wherecard");if(!el)return;const RC=recapCh();el
   el.innerHTML=`<button type="button" class="btn ghost small" id="railwhere" aria-haspopup="dialog">Where am I?</button><p class="prog whereline">${esc(RC.here(CH.num,recapPid(),...recapArgs()))}</p>`;
   $("railwhere").onclick=()=>whereOpen($("railwhere"))}
 /* the chapter sheet (UX step 3): one modal sheet over the page with three tabs, Where am I?, Story so far and Contents
-   (a side panel on desktop, a bottom sheet on a phone). A course without recaps gets Contents alone. */
+   (a side panel on desktop, a bottom sheet on a phone). A book without recaps gets Where am I? from its intros, and Contents. */
+/* what Where am I? shows: the recaps' words for the page, or, for a book (or a chapter) without them, the chapter's own intro: what came
+   before it and who's in it (12/24). The intro is the opening page's text, so it never says more than the reader has reached. null: neither */
+function whereData(){if(TRACK!=="full"||!CH||!S)return null;const RC=recapCh();if(RC){const pid=recapPid(),A=recapArgs(),x=RC.recap(CH.num,pid,...A);if(x)return {RC,pid,A,x}}
+  const I=introCh();if(!I)return null;const L=steps(CH),cast=castList(),find=nm=>cast.find(c=>c.name===nm)||cast.find(c=>castShort(c.name)===castShort(nm));
+  return {RC:null,pid:null,A:null,x:{here:`Chapter ${CH.num} · ${secLabel(CH,L[Math.min(S.pos||0,L.length-1)])}`,short:I.prev,full:[],who:I.who.map(([name,line])=>({id:(find(name)||{}).id||name,name,line:line||""}))}}}
 function whereBody(mode,RC,x,pid,A){const n=CH.num;
   if(mode==="contents"){const L=steps(CH);return `<p class="where" id="wherehere">${esc(secLabel(CH,L[Math.min(S.pos,L.length-1)]))} · page ${Math.min(S.pos,L.length-1)+1} of ${L.length}</p>${secListHTML()}`}
   if(mode==="story")return `<p class="where" id="wherehere">${esc(x.here)}</p><div class="wshort wstory" id="wstory">${recapP(x.full.length?x.full:x.short)}</div>`;
-  const dup=pid==="open"&&!!$("recapcard")&&JSON.stringify(x.full)===JSON.stringify(RC.previously(n,...A));
+  const dup=!!RC&&pid==="open"&&!!document.querySelector('#recapcard[data-from="recaps"]')&&JSON.stringify(x.full)===JSON.stringify(RC.previously(n,...A));
   const byId={};castList().forEach(c=>byId[c.id]=c);
-  const who=x.who.map(o=>`<li>${avatar(byId[o.id]||{id:o.id,name:o.name},40)}<span><b>${esc(o.name)}</b><span class="wwl">${esc(o.line)}</span></span></li>`).join("");
+  const who=x.who.map(o=>`<li>${avatar(byId[o.id]||{id:o.id,name:o.name.replace(/ and /g," ")},40)}<span><b>${esc(o.name)}</b><span class="wwl">${esc(o.line)}</span></span></li>`).join("");
   return `<p class="where" id="wherehere">${esc(x.here)}</p>
-    <h3 class="wsub">The story so far</h3><div class="wshort" id="wshort">${recapP(x.short)}</div>
+    ${x.short.length?`<h3 class="wsub">The story so far</h3><div class="wshort" id="wshort">${recapP(x.short)}</div>`:""}
     ${dup?`<button type="button" class="linkbtn wmore" id="wcard">Read the full recap at the top of this page</button>`
       :x.full.length?`<button type="button" class="linkbtn wmore" id="wmore" aria-expanded="false" aria-controls="wfull">More</button><div class="wfull" id="wfull" hidden>${recapP(x.full)}</div>`:""}
-    ${who?`<h3 class="wsub">Who's in this scene</h3><ul class="wwho" id="wwho">${who}</ul>`:""}`}
-function whereOpen(from,mode){if(!CH||TRACK!=="full")return;const RC=recapCh();const ret=from&&from.id||RECAP.ret||null;whereClose(false);
-  const n=CH.num,pid=RC?recapPid():null,A=RC?recapArgs():null,x=RC?RC.recap(n,pid,...A):null;mode=mode||"where";if(!x)mode="contents";
-  const TABS=[...(x?[["where","Where am I?"],["story","Story so far"]]:[]),["contents","Contents"]],title=TABS.find(t=>t[0]===mode)[1];
+    ${who?`<h3 class="wsub">${RC?"Who's in this scene":"Who's in this chapter"}</h3><ul class="wwho" id="wwho">${who}</ul>`:""}`}
+function whereOpen(from,mode){if(!CH||TRACK!=="full")return;const ret=from&&from.id||RECAP.ret||null;whereClose(false);
+  const n=CH.num,D=whereData(),{RC=null,pid=null,A=null,x=null}=D||{};mode=mode||"where";if(!x||mode==="story"&&!RC)mode=x?"where":"contents";
+  const TABS=[...(x?[["where","Where am I?"]]:[]),...(RC?[["story","Story so far"]]:[]),["contents","Contents"]],title=TABS.find(t=>t[0]===mode)[1];
   const back=document.createElement("div");back.className="wback";back.id="wback";back.onclick=()=>whereClose(true);
   const el=document.createElement("section");el.className="wpanel";el.id="wpanel";if(pid)el.dataset.pid=pid;el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-labelledby","wtitle");el.tabIndex=-1;
   el.dataset.mode=mode;
@@ -2639,7 +2652,7 @@ async function routeTo(h){HASH_KNOWN=location.hash;const tok=navNext(),p=String(
    It used to skip a hash equal to the saved route, but that route lags a page that's still loading (and the render after a quick A, B, A),
    so going back to it was dropped and the last address asked for lost (UX step 5) */
 window.addEventListener("hashchange",()=>{const r=String(location.hash).replace(/^#/,"");if(r)routeTo(location.hash)});
-function navSync(){noteRoute();setTimeout(bdgToastNext,0);try{bookBarSync()}catch(e){console.error(e)}bmRail();const map={home:"homelink",library:"liblink",upcoming:"liblink",dash:"proglink",practice:"proglink",logprint:"proglink",final:"proglink",cert:"proglink",cast:"worldlink",fguide:"worldlink",map:"worldlink",book:"listenlink",guide:"guidelink",notes:"proglink",me:"username"};["liblink","homelink","proglink","worldlink","listenlink","guidelink","username"].forEach(id=>{const b=$(id);if(b)b.classList.remove("on")});
+function navSync(){noteRoute();setTimeout(bdgToastNext,0);setTimeout(swuNav,0);try{bookBarSync()}catch(e){console.error(e)}bmRail();const map={home:"homelink",library:"liblink",upcoming:"liblink",dash:"proglink",practice:"proglink",logprint:"proglink",final:"proglink",cert:"proglink",cast:"worldlink",fguide:"worldlink",map:"worldlink",book:"listenlink",guide:"guidelink",notes:"proglink",me:"username"};["liblink","homelink","proglink","worldlink","listenlink","guidelink","username"].forEach(id=>{const b=$(id);if(b)b.classList.remove("on")});
   const onId=!TRACK?"homelink":map[TRACK];if(onId&&$(onId))$(onId).classList.add("on");
   try{ctxSync()}catch(e){console.error(e)}try{if(window.frameSync)window.frameSync()}catch(e){console.error(e)} // the side panel for this page, then frame.js: dock and zones
   const cb=$("contlink");if(!cb)return;const lp=lastPlaceLabel();const inPlace=(TRACK==="full"||TRACK==="ref"||TRACK==="mock");
@@ -2764,7 +2777,42 @@ function offPaint(now){if(!OFF.can||TRACK!=="book"||!$("offpanel"))return;const 
 function offWire(){if(!OFF.can)return;const ed=store.get("bookEd."+COURSE.id,"story");$("page").querySelectorAll("[data-osave]").forEach(el=>el.onclick=()=>{const n=+el.dataset.osave,k=offK(COURSE.id,ed,n),s=el.dataset.off,M=BOOK.full[n]&&BOOK.full[n][ed];
     if(s==="saving"||s==="queued")return offStop(k);if(s==="saved"){const it=offItem(ed,n);if(confirm(`Remove chapter ${n} from this device? That frees ${offMB(it.size)}.`))offRemove(ed,n);return}if(M)offEnqueue(ed,n,M)});offRoom();offPaint(true)}
 /* every book's scripts, not only PMP's shell, so any book opens offline. sw.js fetches what its cache doesn't have yet. */
-if(SW_OK)navigator.serviceWorker.addEventListener("controllerchange",()=>{offWarm.done=false;offWarm();offTell()}); // a new worker took over: its cache starts with the shell only
+if(SW_OK)navigator.serviceWorker.addEventListener("controllerchange",()=>{offWarm.done=false;offWarm();offTell();const up=SWU.had;SWU.had=true;if(up)swuFound()}); // a new worker took over: its cache starts with the shell only
+/* ===== a new version, on the same open (12/24) =====
+   The worker opens the page from the version it has saved, so the first open after a deploy draws the old one while the new worker installs
+   and takes over (controllerchange). When it replaces an older worker (never on the first install) the page reloads once by itself, if that
+   costs the reader nothing: on the Library, or in the first seconds of an open they haven't touched. Anywhere else a small notice offers it,
+   and coming back to the Library does it. swuBusy lists what a reload never interrupts. One automatic reload per version (sessionStorage):
+   without storage to remember that, there is only the notice. */
+const SWU={had:SW_OK&&!!navigator.serviceWorker.controller,ver:null,off:false,going:false,touch:0,t0:performance.now(),at:Date.now(),last:null,t:0,ro:null};
+const SWU_EARLY=10000,SWU_EVERY=30*60000; // an open counts as untouched and new this long; how often coming back to the app asks for a new version
+["pointerdown","touchstart","keydown","wheel","input"].forEach(ev=>addEventListener(ev,()=>{SWU.touch=performance.now()},{passive:true,capture:true}));
+const swuShown=e=>e.getClientRects().length>0;
+function swuTest(){return TRACK==="mock"&&!!MS&&!MS.submitted||["practice","final","writing","verify"].includes(TRACK)||!!$("quizform")&&!(S&&S.quiz)} // a quiz, an exam or an essay is open
+function swuTyped(){const T="textarea,input:not([type]),input[type=text],input[type=email],input[type=password],input[type=search],input[type=number],[contenteditable=true]",a=document.activeElement;
+  return !!(a&&a.matches&&a.matches(T))||[...document.querySelectorAll(T)].some(e=>swuShown(e)&&e.value!==undefined&&e.value!==e.defaultValue)}
+function swuBusy(){return SIGNING_OUT||OFF.active>0||NAR.listening||!!NAR.soft||[NAR.audio,NAR.fx,...AMB.els,AMB.sting,window.__castAudio].some(a=>a&&!a.paused&&!a.ended)||swuTest()||swuTyped()||[...document.querySelectorAll('[role="dialog"],.qaover,.fzoom')].some(swuShown)}
+async function swuFound(){let v="";try{v=(await caches.keys()).filter(k=>/^halcyon-v\d/.test(k)).sort((a,b)=>parseInt(a.slice(9))-parseInt(b.slice(9))).pop()||""}catch(e){}SWU.ver=v||"new";SWU.off=false;swuSettle()}
+function swuSettle(arrived){if(!SWU.ver||SWU.going)return;clearTimeout(SWU.t);const now=performance.now(),lib=TRACK==="library";let tried=true;try{tried=sessionStorage.getItem("halcyon.swreload")===SWU.ver}catch(e){}
+  if(!tried&&!document.hidden&&offNet()&&(lib||!SWU.touch&&now-SWU.t0<SWU_EARLY)&&!swuBusy()){
+    if(arrived!==true&&SWU.touch&&now-SWU.touch<1000){SWU.t=setTimeout(swuSettle,1000);return} // a finger is on the Library right now
+    try{sessionStorage.setItem("halcyon.swreload",SWU.ver);SWU.going=true;swuKeep();location.reload();return}catch(e){}}
+  swuNote()}
+function swuNav(){const arrived=TRACK==="library"&&SWU.last!=="library";SWU.last=TRACK;if(SWU.ver)swuSettle(arrived)} // every page change (navSync)
+function swuNote(){let d=$("swnew");if(SWU.off||swuTest()){if(d)d.hidden=true;return}
+  if(!d){d=document.createElement("div");d.id="swnew";d.className="swnew";d.setAttribute("role","region");d.setAttribute("aria-label","New version");
+    d.innerHTML=`<span role="status"></span><button class="btn small" type="button" id="swgo">Refresh</button><button class="btn small ghost" type="button" id="swx" aria-label="Dismiss">✕</button>`;document.body.appendChild(d);
+    $("swgo").onclick=()=>{if(swuTyped()&&!confirm("What you typed here isn't saved yet. Refresh anyway?"))return;SWU.going=true;try{if((TRACK==="full"||TRACK==="ref")&&CH&&S)save()}catch(e){}swuKeep();location.reload()}; // the player's spot and waiting syncs go out on pagehide
+    $("swx").onclick=()=>{SWU.off=true;d.hidden=true};
+    if(window.ResizeObserver&&$("narbar")){SWU.ro=new ResizeObserver(swuPlace);SWU.ro.observe($("narbar"))}addEventListener("resize",swuPlace)}
+  d.hidden=false;swuPlace();const m=d.firstChild;if(!m.textContent)setTimeout(()=>{m.textContent="A new version is ready."},50)}
+/* the scroll goes with the reload: the browser's own restore gives up when the page is still short, so it's set again as the page fills in (up to 4 s, and never once the reader has touched anything) */
+function swuKeep(){try{sessionStorage.setItem("halcyon.swy",JSON.stringify([location.hash,Math.round(scrollY)]))}catch(e){}}
+(()=>{let k=null;try{k=JSON.parse(sessionStorage.getItem("halcyon.swy"));sessionStorage.removeItem("halcyon.swy")}catch(e){}if(!k||!(k[1]>0))return;let n=0,ok=0;
+  const t=setInterval(()=>{if(++n>40||ok>5||SWU.touch||location.hash!==k[0])return clearInterval(t);if(Math.abs(scrollY-k[1])<40){ok++;return}ok=0;if(document.documentElement.scrollHeight-innerHeight>=k[1]-40){scrMine(150);window.scrollTo({top:k[1],behavior:"instant"})}},100)})();
+function swuPlace(){const d=$("swnew"),nb=$("narbar"),r=nb&&!nb.hidden?nb.getBoundingClientRect():null;if(d)d.style.bottom=r&&r.height?Math.ceil(innerHeight-r.top)+12+"px":""} // above the player whatever its height; without one, the stylesheet's spot above the dock
+function swuCheck(){if(!SW_OK||document.hidden||!offNet()||Date.now()-SWU.at<SWU_EVERY)return;SWU.at=Date.now();navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{SWU.at=0})} // an installed app left open never navigates, so it asks when it's back in front
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){swuSettle();swuCheck()}});addEventListener("online",swuCheck);
 function offWarm(){if(!SW_OK||!offNet()||offWarm.done||(navigator.connection&&navigator.connection.saveData))return;offWarm.done=true;const urls=["qa.js","audio-manifest.json"];
   SHELF().forEach(c=>{(c.scripts||[]).forEach(x=>urls.push(c.root+x));if(c.id==="pmp"){const F=bookFiles(c);[...F.core,...F.ch,...F.later,...(F.recaps?[F.recaps]:[])].forEach(x=>urls.push(x))}["labs","recaps","intros"].forEach(f=>{if(c[f])urls.push(c.root+c[f])});if(c.final)urls.push(c.root+c.final);(c.mockFiles||[]).forEach(x=>urls.push(c.root+x));if(c.badges)urls.push(c.badges);
     const a=c.id==="pmp"?"audio/v2/":c.root+"audio/";urls.push(a+"audiobook.json",a+"bookmarks.json");
@@ -2773,7 +2821,8 @@ function offWarm(){if(!SW_OK||!offNet()||offWarm.done||(navigator.connection&&na
 let BOOK=null;
 let MARKS=null;
 async function bookMarks(){if(MARKS&&!(MARKS.miss&&offNet()))return MARKS;if(NOAUD())return MARKS={full:{}};const cid=COURSE.id;let M;try{const r=await fetch(R(V2("audio/bookmarks.json")),{cache:"no-store"});M=r.ok?await r.json():{full:{},miss:true}}catch(e){M={full:{},miss:true}}if(COURSE.id!==cid)return {full:{}};if(!offNet())offMarks(M);return MARKS=M} // a reply that lands after a course switch belongs to the old course
-const PIDS=c=>["open",...(c.lesson?["lesson"]:[]),...c.scenes.map((_,i)=>"s"+i),"end"];
+const lessonAfter=c=>c.lesson&&c.lesson.after?c.scenes.findIndex(sc=>sc.id===c.lesson.after):-1; // the decision the lesson plays after, or -1: right after the opening
+const PIDS=c=>{const P=["open",...c.scenes.map((_,i)=>"s"+i),"end"];if(c.lesson)P.splice(lessonAfter(c)+2,0,"lesson");return P}; // the chapter's story pages in the order they're read (stepsBase, focus mode off) and played
 function pidAt(n,ed,t){const L=MARKS&&MARKS.full[n]&&MARKS.full[n][ed];if(!L||!L.length)return null;let p=L[0][0];for(const [id,s] of L)if(s<=t+1)p=id;return p}
 function pidLabel(pid,n){const c=TRACKS.full.list().find(x=>x.num===n);return secName(c,pid)}
 function stepOfPid(c,pid){const L=steps(c);const k=pid==="open"||pid==="lesson"||pid==="end"?L.findIndex(x=>x.k===pid):L.findIndex(x=>x.k==="scene"&&x.i===+pid.slice(1));return Math.max(0,k)}
@@ -2918,7 +2967,8 @@ const AMB_PMP=[["launch",/hot fire|test stand|\bthe pad\b|launch pad|liftoff|ign
 const AMB_PILOT=[["cockpit",/\b(cruise|cruising|climb(ed|ing)?|descen(t|ding)|downwind|base leg|on final|short final|the pattern|clearing turns?|stall|slow flight|steep turn|level off|trim(med)?|yoke|rudder|altimeter|feet on the|[0-9],?[0-9]00 feet|in the air|airborne|aloft|windshield|side window|o.clock|the horizon|the nose)\b/i],["ramp",/\b(run.?up|mags?|magnetos?|start(ed)? the engine|engine (start|running|idling)|propeller|the prop|taxi(ed|ing)?|throttle|mixture|primer)\b/i],["hangar",/\bhangar\b/i],["airfield",/\b(ramp|tie.?downs?|tiedown|runway|windsock|airport|airfield|the field|walkaround|preflight|fuel (sample|cup|tank)|sumps?|chocks|Erie|FBO|tower)\b/i],["rain",/\brain\b|storm|thunder|downpour/i],["night",/midnight|\bnight\b|\bdark\b|stars/i],["morning",/kitchen|morning|breakfast|sunrise|dawn/i],["coffee",/coffee shop|café|cafe|barista/i],["car",/\bdrove\b|\bdrive\b|\bcar\b|truck|traffic|highway|I-25/i]];
 // Hearth (ASEP): aboard the station (the cabin, 12/13 Commissioning frame), then the Centennial plant in the flashbacks: the pressure test cell, the clean room, the high bay; the rest falls back to the shared rules
 const AMB_ASEP=[["cabin",/\b(aboard|the Keel|the house|quarter (one|two|three|four)|bunk|floated|floating|float|weightless|the lifeboat|capsule|in orbit|orbit)\b/i],["testcell",/test cell|\bchamber\b|pressure test|proof test|leak (test|check|rate)|\bpumps?\b|\bpsi\b/i],["cleanroom",/clean ?room|bunny suit|cleanroom/i],["highbay",/high bay|mockup|overhead crane|\bcrane\b|forklift|shop floor|the floor of the plant/i],...AMB_RULES.filter(([k])=>k!=="jet"&&k!=="servers"&&k!=="hospital")];
-function ambFor(text,kind){const id=COURSE&&COURSE.id,pilot=id==="pilot",asep=id==="asep";if(kind==="lesson")return PMP2()?"mission":pilot||asep?"briefing":"boardroom";for(const [k,re] of (PMP2()?AMB_PMP:pilot?AMB_PILOT:asep?AMB_ASEP:AMB_RULES))if(re.test(text))return k;return pilot?"briefing":"office"}
+const AMB_BOOK={pilot:AMB_PILOT,asep:AMB_ASEP}; // a book's own list; the rest share AMB_RULES (tests/book_features.test.mjs reads these keys)
+function ambFor(text,kind){const id=COURSE&&COURSE.id,brief=id==="pilot"||id==="asep";if(kind==="lesson")return PMP2()?"mission":brief?"briefing":"boardroom";for(const [k,re] of (PMP2()?AMB_PMP:AMB_BOOK[id]||AMB_RULES))if(re.test(text))return k;return id==="pilot"?"briefing":"office"}
 window.__amb=(t,k)=>ambFor(t,k); window.__steps=c=>stepsBase(c); // for tests/scene_extras.spec.mjs
 window.__ambq=()=>({hush:!!AMB.hush,loud:AMB.els.filter(a=>!a.paused&&a.volume>0).length}); // for tests/hold.spec.mjs
 function fade(a,to,ms){const from=a.volume,t0=performance.now();const step=()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k<1)requestAnimationFrame(step);else if(to===0)a.pause()};requestAnimationFrame(step)}
@@ -2959,7 +3009,7 @@ function bpPageWords(c,x){let m=BP_WORDS.get(c);if(!m){m={};BP_WORDS.set(c,m)}co
   else if(x.k==="scene"){const sc=c.scenes[x.i],o=sc.opts||[];w=bpWords(sc.text)+bpWords(o.map(y=>y.t))+(o.length?Math.round(o.reduce((a,y)=>a+bpWords([y.after,y.why]),0)/o.length):0)} // the scene, its choices, and one outcome with the mentor's reasoning
   else if(x.k==="drill")w=bpWords(c.drills[x.j]);else if(x.k==="exercise")w=bpWords(c.exercise);else if(x.k==="quiz")w=bpWords([c.quiz,c.cases]);
   return m[k]=w}
-function bpPageDone(c,st,x,p){if(!st)return false;if(x.k==="scene")return (st.picks||{})[x.i]!==undefined;if(x.k==="drill")return !!(st.drills&&st.drills[x.j]);if(x.k==="exercise")return !!st.ex;if(x.k==="quiz")return !!st.quiz;return p<(st.max||0)}
+function bpPageDone(c,st,x,p){if(!st)return false;if(x.k==="scene")return (st.picks||{})[x.i]!==undefined;if(x.k==="drill")return !!(st.drills&&st.drills[x.j]);if(x.k==="exercise")return !!st.ex;if(x.k==="quiz")return !!st.quiz;if(x.k==="lesson"&&typeof st.lr==="boolean")return st.lr;return p<(st.max||0)}
 function bookEdition(){return store.get("bookEd."+COURSE.id,"story")}
 /* {pct (0 to 100, unrounded), done, total pages, pub (published chapters), planned, cur (chapter to show), all (every published chapter done), mins left (null without timing)} */
 function bookProgress(withTime){const L=TRACKS.full.list(),ed=bookEdition(),B=withTime&&BOOK&&BOOK.full||{};let done=0,total=0,mins=0;const doneCh=[];
