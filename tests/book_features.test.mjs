@@ -24,7 +24,6 @@ import vm from "node:vm";
 
 const GAPS = {
   salvage: {
-    portraits: ["selby", "una", "greer", "zadie", "dov", "murdo", "ines", "kester", "diver", "fraser", "quietdiver", "maureen", "norrie", "surveyor", "pumphand", "lorne", "tugskipper", "newhand", "hammerman", "cook", "oldman"],
     banners: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
     scenes: ["f1s1", "f1s3", "f1s4", "f1s5", "f1s6", "f1s7", "f1s8", "f1s9", "f1s10", "f1s12", 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
     audio: [6, 7, 8, 9, 10, 11, 12],

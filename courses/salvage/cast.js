@@ -241,6 +241,11 @@ C.cast.push(
        unlock:3,
        title:`Bottom clip`,
        body:[`She dives for Dov. She lost a fingernail to the bottom clip, and then she went back down.`]
+     },
+     {
+       unlock:6,
+       title:`Effie`,
+       body:[`That's her name. Vic's the one who kept doing her clip up again.`]
      }
    ],
    quote:{unlock:3, text:`Every time I got it undone it did itself up again.`},
@@ -267,8 +272,8 @@ C.cast.push(
  },
  {
    id:`quietdiver`,
-   name:`The quiet diver`,
-   role:`The third of Dov's three.`,
+   name:`Basia`,
+   role:`The quiet diver, the third of Dov's three.`,
    firstChapter:6,
    speaker:`Quiet diver`,
    look:`Woman, 20s, pale hair in a short plait, watchful.`,
@@ -333,8 +338,8 @@ C.cast.push(
  },
  {
    id:`pumphand`,
-   name:`The pump hand`,
-   role:`One of the eleven.`,
+   name:`Angus`,
+   role:`The pump hand.`,
    firstChapter:8,
    speaker:`Pump hand`,
    look:`Man, 40s, big and quiet, a dark beard, shadows under his eyes.`,
@@ -396,6 +401,11 @@ C.cast.push(
        unlock:10,
        title:`Second day`,
        body:[`The yard sent them over with no coat. They say what they see, and they go red when they say it.`]
+     },
+     {
+       unlock:12,
+       title:`The tag board`,
+       body:[`Their name's Wren. Nobody had asked. They went into the sea after Una, in Murdo's jacket, and they held on to her and the boom.`]
      }
    ],
    quote:{unlock:10, text:`Can I put one?`},
@@ -404,7 +414,7 @@ C.cast.push(
  {
    id:`hammerman`,
    name:`The man with the hammer`,
-   role:`He's from Aberdeen, and he checks things.`,
+   role:`He's from Peterhead, and he checks things.`,
    firstChapter:10,
    speaker:`Man with the hammer`,
    look:`Man, 50s, square, bald, ear defenders round his neck, a small hammer in his hand.`,

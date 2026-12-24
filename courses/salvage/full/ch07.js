@@ -63,7 +63,7 @@
           `So never give them a number on its own. Early on, a figure might be off by a quarter one way or three quarters the other, and that's called a rough order of magnitude. Say it as a range: "Somewhere between three and seven." When you've broken the work up and priced the pieces you'll have what's called a definitive estimate, and that ought to be within about ten percent. In between, you say which one you're giving them. It's an honest word, rough. Use it.`,
           `<prop type="img" src="courses/salvage/figs/dia-c7-range.svg" title="Diagram: How good's the guess?" alt="A funnel that narrows from left to right. At the wide end, early on, is a rough order of magnitude. For a job that looks like 4 million, a quarter under is 3 and three quarters over is 7, so you say between three and seven. At the narrow end, once the work's broken up and priced, is a definitive estimate, within about ten percent: 3.6 to 4.4. A note says to give a range, say which one it is, and say when a better one's coming." w="640" h="707" say=""></prop>`,
           `The ways of getting there are the ones from the schedule pages. It's like that last job, so about the same. So much a ton, times the tons. Or add up every little piece. Money's got a few traps of its own on top. Some costs don't change however much you do, like the rent on a crane that's sitting there, and those are fixed costs. Some go up with the work, like fuel, and they're variable. Some belong to the job, and some are a slice of the office that you'd be paying for anyway. If two quotes are miles apart, it's usually that one of them's left something out, and you'll find out which when the bill comes.`,
-          `Ask what the estimate's standing on, too. What did you think the price of diesel was? How many days did you think we'd lose to weather? Write that beside the figure. Then when it moves you can see why, and you're having a talk about the weather instead of a row about whose fault it is.`
+          `Ask what the estimate's standing on, too. What did you think the price of diesel was? How many days did you think we'd lose to weather? Write that beside the figure. Then when it moves you can see why, and you're having a talk about the weather instead of an argument about whose fault it is.`
         ],
         terms:[
           [`Rough order of magnitude`,`An early figure with a wide range on it, given before the details are known.`],
@@ -123,15 +123,15 @@
         body:[
           `Get it all on one sheet. I don't care what sort of sheet.`,
           `Every pound, by job and not by shop. "Four hundred at the chandler's" is no good to me. Four hundred on the port side pump is, because then I can see what that pump's really costing. How you'll do this goes in the financial management plan, which older books call the cost management plan, and it wants settling before you start spending: who can buy, up to how much, what gets written down, how often it's added up, and what number makes somebody pick up a phone.`,
-          `Count what you've promised as well as what you've paid. If you've ordered a barge and the bill comes in a month, that money's gone. It just hasn't left yet. People get caught by that every time. The bank balance looks lovely, and there's sixty thousand in the post.`,
+          `Count what you've promised as well as what you've paid. If you've ordered a barge and the bill comes in a month, that money's gone. It just hasn't left yet. People get caught by that every time. The bank balance looks lovely, and there's sixty thousand in the post. Keep it in its own column, though. It isn't actual cost till the work's been done, so it goes in your forecast, and it stays out of what you've spent so far.`,
           `Then do it as you go. If you leave it till Friday, you'll have a bag of wet paper and three people who can't remember. Ten minutes a day. And let the crew see it. They'll save you more than any accountant, because they know which pump's drinking and who left a heater on, and nobody's ever told them it mattered.`,
           `On a job that goes in sprints it's the same sheet and there's less on it. The team's a steady cost. So you're watching the odd things, a tool somebody needs, a supplier's bill, and you're watching what each sprint bought.`
         ],
         terms:[
-          [`Committed cost`,`Money you've promised to pay and haven't paid yet. Count it with what's been spent.`],
+          [`Committed cost`,`Money you've promised to pay for something you haven't had yet. Count it in what the job will cost. It isn't actual cost until the work's done.`],
           [`Spend tracking`,`Recording costs against the work they were for, often enough to act on them.`]
         ],
-        exam:`Agree how costs will be tracked before spending starts, and track them by work package. Money that's been committed counts, even if the invoice hasn't come.`
+        exam:`Agree how costs will be tracked before spending starts, and track them by work package. Money that's been committed counts in your forecast, even if the invoice hasn't come.`
       },
       {
         h:`Planned, earned, spent`,
@@ -289,13 +289,13 @@
   scenes: [
     { id:`f7s1`, storyQuiet:true, domain:`Process`, task:`R6`, code:`R6.1`, title:`Eleven from eight`, q:`There's eleven hours of diesel, it's twelve hours to the tide, and nobody'll give me credit. What do I pay for first?`,
       text:(s,all,G)=>[
-        `I read it in the gutter, up to my knees. There was no real chance left of saving her, it said, and then either of us could end it. So it would end at eight o'clock that night. Unless I could show him he was wrong.`,
+        `I read it in the gutter, up to my knees. There was no real chance left of saving her, it said, and then either of us could end it. So it would end at eight o'clock that night. Unless I could show him he was wrong. He'd hired me to lose her. I wasn't losing her quickly enough.`,
         `<span class="said" data-who="Tamsin">"High water's at eight,"</span> I said.`,
         `<span class="said" data-who="Selby's man">"Is it?"</span> the man said.`,
         `Then all the pumps stopped.`,
         `We all looked at the sea. It had been at my knees. It came up over my belt, all in one go, like something getting on to a bed, and she groaned, and the whole of that deck went down an inch with us on it. Selby's man went up the ladder with the plastic sleeve in his teeth.`,
-        `They coughed, and they caught. The engineer had his arm in the fuel tank up to the shoulder, with a stick.`,
-        `<span class="said" data-who="Fitter" data-tone="Low, level, plain.">"She sucked air,"</span> the engineer said. <span class="said" data-who="Fitter">"That's eleven hours. I've rung the depot, and they've shut the account."</span>`,
+        `They coughed, and they caught. Clive, our engineer, had his arm in the fuel tank up to the shoulder, with a stick.`,
+        `<span class="said" data-who="Fitter" data-tone="Low, level, plain.">"She sucked air,"</span> Clive said. <span class="said" data-who="Fitter">"That's eleven hours. I've rung the depot, and they've shut the account."</span>`,
         `<span class="said" data-who="Zadie">"It's eight now,"</span> Zadie said. <span class="said" data-who="Zadie">"Eleven hours is seven o'clock. We need them till the top of the tide."</span>`],
       opts:[
         {t:`Find out what gets us to eight and buy that first. Then work out what it takes to finish.`, s:3, best:true, d:{trust:4,conf:5,health:3},
@@ -316,7 +316,7 @@
         `We'd got four pumps in the bottom of the engine room. There was a slate on the done rope, FOUR PUMPS RUNNING, and it had been there since Friday. I went down that steel stair in the dark, and I put my foot on the last step, and there was water on it. There oughtn't to have been, for another two steps.`,
         `My teeth hummed.`,
         `It went in at my boot and it came out at my fillings, and I was sat on the stairs four steps up. There was a cable in the water, and it was live.`,
-        `<span class="said" data-who="Lad" data-tone="Raised, easy.">"All four going?"</span> Robbie shouted down. <span class="said" data-who="Lad">"It says four!"</span>`],
+        `<span class="said" data-who="Lad" data-tone="Raised, easy.">"All four going?"</span> Robbie shouted down. <span class="said" data-who="Lad" data-tone="Raised, easy.">"It says four!"</span>`],
       opts:[
         {t:`Believe the slate, as it's on the done rope and nothing goes there until it's been tested.`, s:0, d:{trust:-2,conf:-3,health:-5},
           after:`It had been tested. It'd been tested on Friday.`,
@@ -328,12 +328,12 @@
           after:`So then it said three, and nobody knew which three, and I'd bought a pump.`,
           why:`You've made the board match the water, and you still don't know what's wrong. It could be the smallest thing in the world. Find out which one's stopped, and why, before you spend anything.`},
         {t:`Have the power off. Then go down there myself with a lamp and put a hand on all four.`, s:3, best:true, d:{trust:4,conf:4,health:5},
-          after:`Two minutes, the engineer gave me, with everything off and the sea coming in. I went along the row with my glove off. They're warm if they've been working, like a horse. That was one, and that was two, and that was three, and I put my hand on the last one, and it was as cold as a fish. I followed the cable along with my hand. Somebody had caught it with their foot, going by. It had come apart at the join, and the live end was lying in the water. I was about to sell my dad's boat, and it wanted plugging in. I plugged it in. Then I went up and had the slate down. <span class="said" data-who="Tamsin">"It isn't done if it's running,"</span> I said to Robbie. <span class="said" data-who="Tamsin">"It's only done till somebody looks."</span> So now there was a time chalked in the corner, and whoever wrote it had to have touched all four.`,
+          after:`Two minutes, Clive gave me, with everything off and the sea coming in. I went along the row with my glove off. They're warm if they've been working, like a horse. That was one, and that was two, and that was three, and I put my hand on the last one, and it was as cold as a fish. I followed the cable along with my hand. Somebody had caught it with their foot, going by. It had come apart at the join, and the live end was lying in the water. I was about to sell my dad's boat, and it wanted plugging in. I plugged it in. Then I went up and had the slate down. <span class="said" data-who="Tamsin">"It isn't done if it's running,"</span> I said to Robbie. <span class="said" data-who="Tamsin">"It's only done till somebody looks."</span> So now there was a time chalked in the corner, and whoever wrote it had to have touched all four.`,
           why:`A board only tells you what somebody wrote on it. Measure the thing itself, at the place where the work is, and do it often. Then agree what done means, so it can be checked. Here it meant that somebody had touched it, and when.`}
       ]},
     { id:`f7s3`, storyQuiet:true, domain:`Process`, task:`R6`, code:`R6.3`, title:`Wet pockets`, q:`The fish farmer's holding out his hand for Dad's boat, and nobody knows what we've really spent. What do I do first?`,
       text:(s,all,G)=>[
-        `I'd left the Tilly outside the lip, tied up to the rock, so that I could get away at any time. So we climbed over there to do it. Norrie was about seventy, and he smelled of salmon, and he never said one bad thing about her.`,
+        `I'd left the Tilly outside the lip, tied up to the rock, so that I could get away at any time. She was Dad's, and a man who did salmon would swap me a tank of diesel for her. So we climbed over there to do it. Norrie was about seventy, and he smelled of salmon, and he never said one bad thing about her.`,
         `The swell was picking her up and putting her down. I stood in between with my back on the rock and my boots on her side, holding her off, and every seventh one or so my knees came up to my ears.`,
         `<span class="said" data-who="Norrie">"Two thousand liters,"</span> Norrie said. <span class="said" data-who="Norrie">"For the boat, and her engine, and the hammer. Are you sure, lass?"</span>`,
         `I'd already got the key off the ring. It's got a bit of cork on it, so it floats. He held out his hand.`,
@@ -354,11 +354,11 @@
       ]},
     { id:`f7s4`, storyQuiet:true, domain:`Process`, task:`R6`, code:`R6.5`, title:`Two chalk lines`, q:`The line for what we've done and the line for what we've spent are pulling apart. What do I tell them it means?`,
       text:(s,all,G)=>[
-        `You've only ever seen the one side of her. Round the back of that ridge there's a wall, and it's the bottom of the ship. You've got to stand behind her to pull. So that was where the barge was going.`,
-        `So at noon I was hung down the back of her on a rope, with Zadie on the next one. There was a chalk line at the top, dead flat, and that was all we'd got to spend, three million. There were two more coming up from the bottom, and they got a new mark every two tides.`,
+        `At noon on Sunday I was hung down the back of the ship on a rope, with Zadie on the next one. There's a wall round there, behind the ridge, and it's the bottom of her. You've got to stand behind her to pull, so that was where the barge was going.`,
+        `We'd got three chalk lines on that wall. The top one was dead flat, and that was all the money there was. Three million. The other two were climbing up from the bottom, and they got a new mark every two tides.`,
         `Murdo was bringing the barge round underneath us with the workboat. <span class="said" data-who="Murdo" data-tone="Raised, cheerful.">"What about MacAulay Lifts?"</span> he shouted up. <span class="said" data-who="Lad" data-tone="Raised, easy.">"It sounds like a hotel!"</span> Robbie shouted down.`,
         `Then the swell got under the barge. It came along that wall like a drawer shutting. <span class="said" data-who="Zadie">"Feet,"</span> Zadie said, and we both got our knees up under our chins, and it went by below us.`,
-        `<span class="said" data-who="Zadie">"That's what we've done,"</span> Zadie said, when she could. <span class="said" data-who="Zadie">"One point two million. And that's what it cost us. One point eight."</span>`],
+        `<span class="said" data-who="Zadie">"That one's the work we've done,"</span> Zadie said, when she could. <span class="said" data-who="Zadie">"One point two million's worth. And that one's what we paid for it. One point eight."</span>`],
       opts:[
         {t:`Put it down to Wednesday's fire, as that was one bad night and we won't have another.`, s:0, d:{trust:-2,conf:-2,health:-3},
           after:`<span class="said" data-who="Zadie">"They come apart in the first week,"</span> Zadie said. She'd got her finger on it.`,
@@ -370,12 +370,12 @@
           after:`Zadie looked at the wet place where it had been. She drew it back in, from memory.`,
           why:`They're the ones who know why the pump drinks so much. If you hide it they can't help you with it. Leave it up where they walk past.`},
         {t:`Say that every pound's buying 67 pence of work, and it's been like that since the start.`, s:3, best:true, d:{trust:4,conf:5,health:3},
-          after:`<span class="said" data-who="Tamsin">"What's one point two over one point eight?"</span> I said. <span class="said" data-who="Zadie">"Sixty seven pence,"</span> Zadie said. <span class="said" data-who="Zadie">"That's what we get, for a pound."</span> I ran my thumb down to Wednesday, and you'd never have known there was a fire. It was only two lines getting further apart, all the way up. It wasn't a bad day. That's just what it cost. <span class="said" data-who="Tamsin">"And if we carry on like that?"</span> I said. She'd done it already. She leaned out and she put a cross on the wall, up past the end of her arm, a good yard over the flat line. It was four and a half million. <span class="said" data-who="Zadie">"Do you want me to rub it out?"</span> Zadie said. <span class="said" data-who="Tamsin">"No,"</span> I said. <span class="said" data-who="Tamsin">"Do it bigger."</span>`,
+          after:`<span class="said" data-who="Tamsin">"What's one point two over one point eight?"</span> I said. <span class="said" data-who="Zadie">"Sixty seven pence,"</span> Zadie said. <span class="said" data-who="Zadie">"That's what we get, for a pound."</span> I ran my thumb down to Wednesday, and you'd never have known there was a fire. It was only two lines getting further apart, all the way up. It wasn't a bad day. That's just what it cost. <span class="said" data-who="Tamsin">"And if we carry on like that?"</span> I said. She'd done it already. She leaned out and she put a cross on the wall, up past the end of her arm, a good yard over the flat line. It was four and a half million, for a three million pound job. <span class="said" data-who="Zadie">"Do you want me to rub it out?"</span> Zadie said. <span class="said" data-who="Tamsin">"No,"</span> I said. <span class="said" data-who="Tamsin">"Do it bigger."</span>`,
           why:`Work done over money spent. 1.2 over 1.8 is 0.67. When the gap grows by about the same each time it isn't bad luck, it's what the job costs. If nothing changes, three million over 0.67 is four and a half. Say it early, and put it where people can see.`}
       ]},
     { id:`f7s5`, storyQuiet:true, domain:`Process`, task:`R8`, code:`R8.8`, title:`The man with the paintbrush`, q:`We're at 80 percent of where we ought to be, and there's a man here painting a rail. Does it matter?`,
       text:(s,all,G)=>[
-        `<span class="said" data-who="Zadie">"And we're slow,"</span> Zadie said. We ought to have done half of it by then. We'd done forty percent. That's four fifths of where we should be.`,
+        `<span class="said" data-who="Zadie">"And we're slow,"</span> Zadie said. <span class="said" data-who="Zadie">"We ought to be halfway by now, and we've done forty percent. That's four jobs done for every five we planned. It's eighty percent."</span>`,
         `I'd got one leg back over the ridge when I saw him. He'd got a tin of white paint, and he was doing the rail, beautifully.`,
         `The constable had asked all twenty orange jackets about those rags. One of them had held a ladder that night for a very polite man in a jacket like his own, and he hadn't seen his face.`,
         `Four of ours were packing. They hadn't been paid since the eighth. One of them was the man who does the lights at Christmas. He came all the way along that ridge to find me, and he shook my hand, and he couldn't look at me. He'd got some things to see to at home, he said.`,
@@ -425,14 +425,14 @@
         `The next time it was Jory.`,
         `<span class="said" data-who="Jory">"I heard about the boat,"</span> Jory said. <span class="said" data-who="Jory">"Did you throw in the hammer?"</span>`,
         `<span class="said" data-who="Tamsin">"I had to,"</span> I said.`,
-        `<span class="said" data-who="Jory" data-tone="Low, level, careful.">"London wants mine at five,"</span> Jory said. <span class="said" data-who="Jory">"It isn't good, Tam. It's all true, and it isn't good."</span>`,
+        `<span class="said" data-who="Jory" data-tone="Low, level, careful.">"The insurer wants mine at five,"</span> Jory said. <span class="said" data-who="Jory">"It isn't good, Tam. It's all true, and it isn't good."</span>`,
         `He'd stopped there. He was leaving me a gap.`],
       opts:[
         {t:`Send all of them the same full page, so nobody can ever say that they were told less.`, s:1, d:{trust:2,conf:1,health:0},
           after:`It was a good page. Robbie read it out to them, all of it. At the end one of the divers said, so is there any fuel?`,
           why:`You were straight with everybody, and that's most of it. But somebody with wet hands wants one line, and an insurer wants the figures. Keep the facts the same, and change how much of them you give.`},
         {t:`Give them all the same facts, each as long as they need. The crew's goes on the hatch.`, s:3, best:true, d:{trust:5,conf:5,health:3},
-          after:`<span class="said" data-who="Tamsin">"Send it,"</span> I said. <span class="said" data-who="Tamsin" data-tone="Low, level, plain.">"If it's true, send it."</span> I don't think he'd thought I would. <span class="said" data-who="Jory">"Right,"</span> Jory said. <span class="said" data-who="Jory">"Yes. Right."</span> Then I did the rest of them, one to a breath. We're behind, and we're over on the money, and there's a pull at eight. Selby's man got just that. Greer got that with who'd be in which boat. Jory's had what we'd done and what we'd spent. For the crew it was one line, and I told Robbie to chalk it on the hatch, where they'd have to walk over it. He read it back to me. <span class="said" data-who="Lad">"Fuel at six,"</span> Robbie said. <span class="said" data-who="Lad">"Pumps dry at seven. Pull at eight."</span> It was the same news as London got. I went back down, and I got the last of the rope off with my teeth.`,
+          after:`<span class="said" data-who="Tamsin">"Send it,"</span> I said. <span class="said" data-who="Tamsin" data-tone="Low, level, plain.">"If it's true, send it."</span> I don't think he'd thought I would. <span class="said" data-who="Jory">"Right,"</span> Jory said. <span class="said" data-who="Jory">"Yes. Right."</span> Then I did the rest of them, one to a breath. We're behind, and we're over on the money, and there's a pull at eight. Selby's man got just that. Greer got that with who'd be in which boat. Jory's had what we'd done and what we'd spent. For the crew it was one line, and I told Robbie to chalk it on the hatch, where they'd have to walk over it. He read it back to me. <span class="said" data-who="Lad">"Fuel at six,"</span> Robbie said. <span class="said" data-who="Lad">"Pumps dry at seven. Pull at eight."</span> It was the same news as the insurer got. I went back down, and I got the last of the rope off with my teeth.`,
           why:`Everybody gets the same truth. What changes is how long it is, what it's for and where they'll find it. For the crew that's one line, somewhere they can't walk past it. If your facts are different depending on who's asking, somebody's going to compare them.`},
         {t:`Give the crew the good half, as they've got a hard night, and tell them the rest after.`, s:0, d:{trust:-4,conf:-1,health:-2},
           after:`Zadie had the other half on the wall, a yard high.`,
@@ -443,7 +443,8 @@
       ]},
     { id:`f7s8`, storyQuiet:true, domain:`Business Environment`, task:`B4`, code:`B4.4`, title:`The gray boat`, q:`The gray boat was across the way out at three. It moved, and now it's back. How do I stop this happening?`,
       text:(s,all,G)=>[
-        `There were four boats. The sisters went first, with Fraser. Then it was Murdo, then Norrie, and then it was me in the Tilly, with ten boxes of diesel under my feet and the hammer on a string.`,
+        `We'd got it settled. If one of us went over, the nearest turned back for the people, and the rest didn't stop.`,
+        `There were four boats. The sisters went first, with Fraser. Then it was Murdo, then Norrie, and then it was me in the Tilly, that was only mine till the tide, with ten boxes of diesel under my feet and the hammer on a string.`,
         `There's a gap in the harbor wall as wide as a road. The gray boat was right across it.`,
         `They'd barred him from the wreck on Wednesday. Nobody'd barred him from here. He'd been there at three, and I'd rung Greer, and he'd gone, and Zadie had moved the slate to done.`,
         `<span class="said" data-who="Kester" data-tone="Quiet, polite, even.">"Papers, please,"</span> Kester called across. There was that second. <span class="said" data-who="Kester">"You're carrying fuel in fish boxes. As the owner's man I ought to ask."</span>`,
@@ -469,7 +470,7 @@
         `I'd got my hand on the throttle. The other three don't stop. I kept her nose on the next one.`,
         `But I could see behind me. Murdo had turned round on top of a wave. He had both sisters in the back of his boat before the next one broke, and it broke on all of them, and when it had gone there wasn't a boat there at all, only his head, and an engine, coming up out of the white. Then he'd stopped the engine, and he was lying over the side with his arm in up to the neck. He was feeling about, like you do down the back of a settee.`,
         `He pulled. It was a boot, and it had Fraser on the other end of it, upside down.`,
-        `<span class="said" data-who="Murdo" data-tone="Raised, breathless, giddy.">"He says he can't feel his feet!"</span> Murdo shouted, on the radio. <span class="said" data-who="Murdo">"I've got one of them here!"</span>`,
+        `<span class="said" data-who="Murdo" data-tone="Raised, breathless, giddy.">"He says he can't feel his feet!"</span> Murdo shouted, on the radio. <span class="said" data-who="Murdo" data-tone="Raised, breathless, giddy.">"I've got one of them here!"</span>`,
         `We came in over the lip at six, with about a foot to spare. The sisters were in the bottom of Murdo's boat under a sail. The smaller one was being sick, and the older one wouldn't look at me.`],
       opts:[
         {t:`The one for surprises, and save the other, since we'll want that before the month's out.`, s:0, d:{trust:-1,conf:-2,health:-1},
@@ -487,9 +488,9 @@
       ]},
     { id:`f7s10`, storyQuiet:true, domain:`Process`, task:`R6`, code:`R6.6`, title:`Over the line`, q:`We're further over the money than I said we'd ever go, and nobody's asked. When do I tell them?`,
       text:(s,all,G)=>[
-        `The generator died at twenty past six with the first box still on the poles. It had been feeding four pumps all day, and not three. I'd plugged that in myself.`,
-        `So there weren't any pumps. We were pouring it in by hand, with a hat, because nobody could find the funnel, and the engineer was lying on his front, getting the air out of the pipe with his mouth and spitting. I went down to the engine room to look. It was at my waist, and it was still, and it was as black as the diesel. She'd started to tick, a long way down.`,
-        `Zadie was on the stairs with the sheet in her teeth and a lamp. <span class="said" data-who="Zadie">"You told London you'd ring if we went a quarter of a million over,"</span> she said. <span class="said" data-who="Zadie">"You told Greer the same. We're six hundred thousand over. We've been past it since Tuesday."</span>`,
+        `The generator died at twenty past six with the first box still on the poles. It had been feeding four pumps all day, and not three. That was me. I'd gone down and plugged the fourth one in.`,
+        `So there weren't any pumps. We were pouring it in by hand, with a hat, because nobody could find the funnel, and Clive was lying on his front, getting the air out of the pipe with his mouth and spitting. I went down to the engine room to look. It was at my waist, and it was still, and it was as black as the diesel. She'd started to tick, a long way down.`,
+        `Zadie was on the stairs with the sheet in her teeth and a lamp. <span class="said" data-who="Zadie">"You told the lenders you'd ring if we went a quarter of a million over,"</span> she said. <span class="said" data-who="Zadie">"You told Greer the same. One point two done, one point eight spent. That's six hundred thousand. We've been past it since Tuesday."</span>`,
         `<span class="said" data-who="Tamsin">"Has anybody asked?"</span> I said.`,
         `<span class="said" data-who="Zadie">"No,"</span> Zadie said. The water had got to the next step.`],
       opts:[
@@ -503,12 +504,12 @@
           after:`We couldn't get under it by cutting. We'd have had to sell the ship.`,
           why:`You'd be hiding it, and hoping. You're already past the line. Fixing it's a good idea, and it's a thing you tell them you're doing, not a thing you do so they won't find out.`},
         {t:`Ring them both now. Say how much it is, with the reasons and what I'm doing about it.`, s:3, best:true, d:{trust:5,conf:5,health:2},
-          after:`I got Greer and the woman in London on the one call, up to my ribs, shouting at the ceiling. <span class="said" data-who="Tamsin" data-tone="Shouted, plain.">"We're six hundred thousand over!"</span> I said. <span class="said" data-who="Tamsin">"I said I'd ring at two fifty! That was Tuesday, and I'm late!"</span> It was steel, I told them, and hoses, and doing things twice, and it wasn't one bad day. It was going to finish well over the three, I said, and there'd be no new kit till they'd seen the sum. The woman in London said that she'd had Jory's at five and she'd been wondering if I'd ring. <span class="said" data-who="Greer">"Where are you?"</span> Greer said. <span class="said" data-who="Greer">"What's that noise?"</span> And I said I was in the engine room, and that wasn't noise, that was the pumps, and I hadn't even noticed. They'd caught. It was the best thing I ever heard.`,
+          after:`I got Greer and the woman from the lenders on the one call, up to my ribs, shouting at the ceiling. <span class="said" data-who="Tamsin" data-tone="Shouted, plain.">"We're six hundred thousand over!"</span> I said. <span class="said" data-who="Tamsin" data-tone="Shouted, plain.">"I said I'd ring at two fifty! That was Tuesday, and I'm late!"</span> It was steel, I told them, and hoses, and doing things twice, and it wasn't one bad day. It was going to finish well over the three, I said, and there'd be no new kit till they'd seen the sum. The insurer sends the lenders a copy of Jory's. She'd had it at five, she said, and she'd been wondering if I'd ring. <span class="said" data-who="Greer">"Where are you?"</span> Greer said. <span class="said" data-who="Greer">"What's that noise?"</span> And I said I was in the engine room, and that wasn't noise, that was the pumps, and I hadn't even noticed. They'd caught. It was the best thing I ever heard.`,
           why:`You agreed how far over was too far, so that somebody would get a phone call when it happened. Make it before they find it. Say how much, why, where it's heading and what you're doing. If you're late with it, say that as well.`}
       ]},
     { id:`f7s11`, storyQuiet:true, domain:`Process`, task:`R6`, code:`R6.4`, title:`Four and a half`, q:`They'll send fuel money tonight if the job's going to come in under four million. It's four and a half. What do I say?`,
       text:(s,all,G)=>[
-        `The woman in London hadn't finished. She could send some money, she said, tonight, enough for a week's fuel. It'd only have to come in under four million. Would it?`,
+        `The woman from the lenders hadn't finished. She could send some money, she said, tonight, enough for a week's fuel. It'd only have to come in under four million. Would it?`,
         `<span class="said" data-who="Tamsin">"Can you hold on?"</span> I said.`,
         `Peg had been going round, switching off anything that wasn't a pump. Now she did the lights, and I was in the dark, in the water, and something had got hold of my foot.`,
         `It was one of the pumps. It'd pulled my bootlace in. It was having my boot, a bit at a time, and it was taking me down with it.`,
@@ -544,7 +545,7 @@
           after:`They had it by seven. The other five had it a day late, and every one of them noticed.`,
           why:`They do need it. But there's a report tonight, to seven people, and you promised they'd all hear the same thing at the same time. Use it. That's what it's there for.`},
         {t:`Send it at seven, like always, to all seven names. The photo, with how sure we are of it.`, s:3, best:true, d:{trust:5,conf:5,health:3},
-          after:`We'd moved it to seven o'clock when it went to seven people. I wrote it sat on the vent, and Zadie gave me the numbers. The box is meant to weigh nine tons. There ought to be nine tons on that chain, and there's a curve in it. We were very sure about the photo, and fairly sure about the sum. <span class="said" data-who="Lad">"What does it mean?"</span> Robbie said. <span class="said" data-who="Zadie">"It might only be jammed,"</span> Zadie said. <span class="said" data-who="Zadie">"Up against the side."</span> <span class="said" data-who="Tamsin">"Then I'm putting that we don't know,"</span> I said. I put in the money, and the boat, and the four pumps with the time on them. Jory had a read of it, and he took out a comma. Then he went and got the padlock off the pump space, and he put it on the hold. Nobody was going in there without the right suit. He'd rung the inspector for one, and it'd be the end of the week. All seven of them went, Greer and the constable and the inspector, and Una, and Inês, and London, and Mr. Selby. Seven o'clock exactly. Then I went to look for a boot.`,
+          after:`We'd moved it to seven o'clock when it went to seven people. I wrote it sat on the vent, and Zadie gave me the numbers. The box is meant to weigh nine tons. There ought to be nine tons on that chain, and there's a curve in it. We were very sure about the photo, and fairly sure about the sum. <span class="said" data-who="Lad">"What does it mean?"</span> Robbie said. <span class="said" data-who="Zadie">"It might only be jammed,"</span> Zadie said. <span class="said" data-who="Zadie">"Up against the side."</span> <span class="said" data-who="Tamsin">"Then I'm putting that we don't know,"</span> I said. I put in the money, and the boat, and the four pumps with the time on them. Jory had a read of it, and he took out a comma. Then he went and got the padlock off the pump space, and he put it on the hold. Nobody was going in there without the right suit. He'd rung the inspector for one, and it'd be the end of the week. All seven of them went, Greer and the constable and the inspector, and Una, and Inês, and Jory's boss, and Mr. Selby. Seven o'clock exactly. Then I went to look for a boot.`,
           why:`A report that goes out at the same time to the same names, good news or bad, is one that people believe. Put in what you've seen, the figures, and how sure you are of each. Leave your guesses out, or say that they're guesses. Then look at it together, every time.`},
         {t:`Send it with our best guess at what's happened in there, so somebody will have to act.`, s:0, d:{trust:-2,conf:1,health:-2},
           after:`Somebody did. It was a solicitor, and he wanted to know how I knew.`,
@@ -939,7 +940,7 @@
     }
   ],
   closing:(s,all,G)=>[
-    `Selby came at twenty past seven.`,
+    `The note went at seven, to all seven names, with the photo on it. Selby came at twenty past.`,
     `He needn't have. He could have sent his man. It was black dark by then, with the cloud down, and I was out on the ridge by myself in a pair of Peg's boots, waiting for the top of the tide, and somebody came along the rail with a torch, very carefully, with his bad arm tucked in.`,
     `<span class="said" data-who="Selby">"Is there room for one more?"</span> Selby said.`,
     `There was one rope. I'd got it round the post and round me, so I put the end round him and I tied it. He sat down. We'd got our feet on the wet deck, and there was nothing past our feet. Down there in the dark the pumps were going, all four of them.`,
@@ -953,7 +954,7 @@
     `I don't know why I said it. He didn't answer me, and I turned round to look at him, and he'd got his eyes shut.`,
     `<span class="said" data-who="Tamsin">"Maureen's got one,"</span> I said. <span class="said" data-who="Tamsin">"Wilf's Maureen. They've all got one. Why would you send money to them?"</span>`,
     `You could hear the winch turning over. It was twenty five to eight.`,
-    `<span class="said" data-who="Selby" data-tone="Quiet, halting, tired.">"It was my barge,"</span> Selby said. <span class="said" data-who="Selby">"That your father was towing. It was my office that sent you the plan."</span> He'd got his hands together between his knees. <span class="said" data-who="Selby" data-tone="Quiet, halting, tired.">"It said let go. Page eleven. If she starts to sink, let go of the line. I thought he'd read it to them. I thought anybody would let go."</span>`,
+    `<span class="said" data-who="Selby" data-tone="Quiet, halting, tired.">"It was my barge,"</span> Selby said. <span class="said" data-who="Selby" data-tone="Quiet, halting, tired.">"That your father was towing. It was my office that sent you the plan."</span> He'd got his hands together between his knees. <span class="said" data-who="Selby" data-tone="Quiet, halting, tired.">"It said let go. Page eleven. If she starts to sink, let go of the line. I thought he'd read it to them. I thought anybody would let go."</span>`,
     `<span class="said" data-who="Tamsin" data-tone="Quiet, level, cold.">"You knew she'd sink,"</span> I said.`,
     `He didn't say that he hadn't.`,
     `I'd always half known. You do. You know there's a stair there in the dark, and it still gets you when you put your foot on it.`,
@@ -974,7 +975,7 @@
     `I was crying. I looked at Selby, and he was looking at her, along the whole length of her, and he'd got a great big smile, like a boy. He meant it. I saw him mean it. And then he remembered.`,
     `He took the letter out of his coat, and he looked at his watch. It was three minutes to eight. He put it away again.`,
     `<span class="said" data-who="Selby">"Well,"</span> Selby said. <span class="said" data-who="Selby">"I was wrong."</span> He undid my knot, and he thanked me for the rope, and he went back along the rail in the dark, with one hand out. It all went in the Tide Book that night, every word he'd said, with the time.`,
-    `I rang London. It was still over four, I said, but not by as much. She'd pay for the fuel from Monday, she said, a week at a time, and see how we went.`,
+    `I rang the lenders. It was still over four, I said, but not by as much. She'd pay for the fuel from Monday, she said, a week at a time, and see how we went.`,
     `Nobody went to bed. We sat in a row along the ridge with blankets on, and the reindeer went round. Una had the whole shop on the radio, singing, and they'd got the words wrong, and Murdo put them right. Dov did the low part. Robbie had drawn the van, with a light on it. I'd given Fraser his jumper back, and he'd gone to sleep on my shoulder with his mouth open, and I didn't move for half an hour.`,
     `Jory came and sat on the other side. I told him what Selby had said, all of it.`,
     `<span class="said" data-who="Jory">"You had him on a rope,"</span> Jory said.`,
@@ -983,6 +984,7 @@
     `<span class="said" data-who="Tamsin">"One set of waves,"</span> I said.`,
     `He nodded. He got something out of his pocket, in a bit of paper. It was the other pasty, with a J in the corner. He'd been carrying it about all day. He broke it, and he gave me the big half. It was worse than mine.`,
     `There was still what Dad had asked me, on the phone. Jory had got pastry all down his coat, and he was humming. I didn't tell him.`,
+    `<!--scene-->`,
     `Norrie took the Tilly home at eleven, on the last of the water. I showed him where you hit her. She started on the third one, and I stood on the lip till I couldn't tell her engine from the sea.`,
     `Zadie found me there. She'd got Dov's phone.`,
     `<span class="said" data-who="Zadie">"He's just had another look down there,"</span> she said. <span class="said" data-who="Zadie">"It isn't jammed. If it was only jammed it'd have come loose when she moved, and it'd be pulling like mad. That chain ought to be as tight as a string."</span> She turned it round so that I could see. <span class="said" data-who="Zadie" data-tone="Quiet, slow, level.">"There's nothing hanging on it."</span>`,

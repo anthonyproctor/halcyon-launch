@@ -239,7 +239,7 @@
       a:0
     },
     {
-      q:`A project manager needs a lead for a group of testers. The best person for it lives eight hours ahead of the main office. What should the project manager do?`,
+      q:`A project manager needs a lead for the testers who work with two agile teams and a hardware supplier. The best person for it lives eight hours ahead of the main office. What should the project manager do?`,
       why:`Leaving somebody out for their own good is still leaving them out. She knows better than you what the hours would mean, and she may have an idea about how to manage them. Ask, and let her choose.`,
       task:`P3`,
       domain:`People`,
@@ -408,7 +408,7 @@
       a:3
     },
     {
-      q:`A project's old sponsor moved to another division in March. She still rings the team with suggestions, and people act on them because they like her. What should the project manager do?`,
+      q:`A project's old sponsor moved to another division in March. She still rings the agile team and the building crew with suggestions, and people act on them because they like her. What should the project manager do?`,
       why:`She means well, and the team now has two bosses. The two of them can settle that in one conversation, and she might make a good supporter. Being polite and saying nothing means the calls go on, and so does the confusion.`,
       task:`P4`,
       domain:`People`,
@@ -465,7 +465,7 @@
       a:0
     },
     {
-      q:`Warehouse staff have come to believe that a new system will end the night shift. That was never in the plan. It launches in two months. What should the project manager do?`,
+      q:`A new warehouse system is being built in sprints, for a launch date that's fixed. Staff have come to believe that it'll end the night shift. That was never in the plan. The launch is in two months. What should the project manager do?`,
       why:`They'll be disappointed, and it'd be a lot worse on launch day. Say it yourself, so that they can ask questions, and be honest about what they will get. Passing it through the shift leaders is how the last rumor started.`,
       task:`P5`,
       domain:`People`,

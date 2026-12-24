@@ -94,7 +94,7 @@
       approach:`agile`
     },
     {
-      q:`A large program has five teams working toward a single release. Each team has its own goals, and integration keeps failing. What is the best way for the project manager to build a common vision?`,
+      q:`A large program has three agile teams and two hardware teams on fixed plans, all working toward a single release. Each team has its own goals, and integration keeps failing. What is the best way for the project manager to build a common vision?`,
       opts:[
         `Create a shared program roadmap that every team plans against`,
         `Assign one team to own integration across the program`,
@@ -484,7 +484,7 @@
       a:[3, 4]
     },
     {
-      q:`At the start of a project, the sponsor says the project must hit its date, stay within budget, and deliver every requested feature, with no flexibility on any of them. Early estimates show all three can't be met together. What should the project manager do?`,
+      q:`At the start of a hybrid project to build a visitor center and its app, the sponsor says it must hit its date, stay within budget, and deliver every requested feature, with no flexibility on any of them. Early estimates show all three can't be met together. What should the project manager do?`,
       opts:[
         `Show the sponsor the estimates and agree on what flexes`,
         `Accept all three targets and plan to recover during execution`,
@@ -526,7 +526,7 @@
       approach:`agile`
     },
     {
-      q:`Two new team members are struggling with the organization's change control process, and an experienced lead offers to help them. What should the project manager do?`,
+      q:`Two new team members have only ever worked on agile teams. They're struggling with a hybrid project's change control process, and an experienced lead offers to help them. What should the project manager do?`,
       opts:[
         `Send the two members to a formal training course`,
         `Set up regular sessions with the lead, with goals`,
@@ -706,7 +706,7 @@
       a:[2, 4]
     },
     {
-      q:`A project is handing a new system over to an operations team that wasn't involved in building it. What is the best way to ensure knowledge transfer?`,
+      q:`A project built its software in sprints and installed its hardware to a fixed plan. It's handing the new system over to an operations team that wasn't involved in building it. What is the best way to ensure knowledge transfer?`,
       opts:[
         `Deliver the full documentation set on go-live day`,
         `Keep the project team on call for a month after go-live`,

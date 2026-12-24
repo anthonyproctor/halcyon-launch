@@ -258,7 +258,7 @@
       a:2
     },
     {
-      q:`A client has had a finished module for three weeks. The contract gives them ten days to accept it or list its faults. It doesn't say what happens if they don't answer. They haven't. What should the project manager do?`,
+      q:`An agile team is delivering modules under a fixed price contract, and the client has had a finished one for three weeks. The contract gives them ten days to accept it or list its faults. It doesn't say what happens if they don't answer. They haven't. What should the project manager do?`,
       why:`Silence isn't acceptance, unless the contract says that it is. The call may turn up something ordinary, such as a tester who's been ill. If you wait for the end, every module will be up for argument at once.`,
       task:`R2`,
       domain:`Process`,
@@ -300,7 +300,7 @@
       a:2
     },
     {
-      q:`New parcel lockers are meant to cut the time that people wait at a post office. They open in three weeks. Nobody has ever measured how long people wait. What should the project manager do?`,
+      q:`New parcel lockers, with an app that's being built in sprints, are meant to cut the time that people wait at a post office. They open in three weeks. Nobody has ever measured how long people wait. What should the project manager do?`,
       why:`In three weeks the chance is gone. Without a figure from before, nobody can say if the waiting got shorter. A count of lockers in use is worth having, and it says nothing about the line at the counter.`,
       task:`R3`,
       domain:`Process`,
@@ -784,7 +784,7 @@
       a:1
     },
     {
-      q:`A company makes hospital beds, with an app that controls them. Which two activities are managing quality, and not controlling it?`,
+      q:`A company makes hospital beds to a fixed design, and builds the app that controls them in sprints. Which two activities are managing quality, and not controlling it?`,
       why:`Managing quality looks at how the work is being done, so that the results can be trusted. Controlling quality looks at the results. Measuring beds, trying the alarm and rejecting the loose rails are all checks on the thing itself.`,
       task:`R7`,
       domain:`Process`,
@@ -963,7 +963,7 @@
       a:0
     },
     {
-      q:`A weekly status meeting has 22 people in it and lasts for 90 minutes. Each lead reads out a report that everybody has already been sent. What should the project manager do?`,
+      q:`A project with agile teams and building contractors has one weekly status meeting. It has 22 people in it and lasts for 90 minutes. Each lead reads out a report that everybody has already been sent. What should the project manager do?`,
       why:`22 people for 90 minutes is 33 hours a week, and most of it is spent hearing what they could read. Bring them together for what needs a room, with those who are part of it. Cancelling it saves the time, and loses the one place where they can settle things.`,
       task:`R9`,
       domain:`Process`,

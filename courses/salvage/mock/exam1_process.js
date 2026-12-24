@@ -64,7 +64,7 @@
   ],
   questions:[
     {
-      q:`A company has publicly committed to cut its carbon emissions by 30 percent. The plan for a new warehouse covers scope, cost, and schedule but doesn't mention emissions. What should the project manager do?`,
+      q:`A company has publicly committed to cut its carbon emissions by 30 percent. A new warehouse is being built to a fixed plan, and an agile team is writing its control software. The plan covers scope, cost, and schedule but doesn't mention emissions. What should the project manager do?`,
       opts:[
         `Leave emissions to the facilities team after handover`,
         `Report the building's emissions once it's running`,
@@ -120,7 +120,7 @@
       approach:`hybrid`
     },
     {
-      q:`The PMO requires a 40-page plan template for every project. The project manager is leading a six-week internal project with four team members. What should the project manager do first?`,
+      q:`The PMO requires a 40-page plan template for every project. The project manager is leading a six-week internal project with four team members, with a booked office move and a small app built in sprints. What should the project manager do first?`,
       opts:[
         `Fill in every section of the PMO template`,
         `Skip the template for a short, low risk project`,
@@ -683,7 +683,7 @@
       approach:`agile`
     },
     {
-      q:`The cost performance index has dropped from 0.98 to 0.86 over three reporting periods. What should the project manager do next?`,
+      q:`A project has a fixed building plan and an agile software team, and tracks one budget for both. Its cost performance index has dropped from 0.98 to 0.86 over three reporting periods. What should the project manager do next?`,
       opts:[
         `Wait one more period to confirm the trend`,
         `Ask the sponsor for funding to cover the overrun`,
@@ -871,7 +871,7 @@
       a:1
     },
     {
-      q:`A museum's new gallery and its visitor guide app are ten days late on the critical path. The opening date can't move, and there's no more money. Which two steps could win back the time?`,
+      q:`A museum's new gallery, and a visitor guide app that's being built in sprints, are ten days late on the critical path. The opening date can't move, and there's no more money. Which two steps could win back the time?`,
       why:`Fast tracking costs risk and no money, and trimming scope cuts critical work. A night crew needs money that isn't there. Speeding up a job with float changes nothing, and the fire inspection isn't theirs to drop.`,
       task:`R8`,
       domain:`Process`,
@@ -991,7 +991,7 @@
       a:1
     },
     {
-      q:`Every team lead reports green status, but the project manager's data shows key milestones slipping and defects rising. What should the project manager do?`,
+      q:`A project has two agile teams and a construction crew. Every team lead reports green status, but the project manager's data shows key milestones slipping and defects rising. What should the project manager do?`,
       opts:[
         `Report green, trusting the leads who are closest to the work`,
         `Report red to the sponsor before talking to the leads`,

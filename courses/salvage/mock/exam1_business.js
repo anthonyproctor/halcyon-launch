@@ -48,7 +48,7 @@
       approach:`predictive`
     },
     {
-      q:`A project manager joins a program where steering committee meetings keep getting cancelled. Decisions that need executive input sit for weeks. What should the project manager do?`,
+      q:`A project manager joins a program with two agile teams and a fixed price building contract. Its steering committee meetings keep getting cancelled. Decisions that need executive input sit for weeks. What should the project manager do?`,
       opts:[
         `Email the open decisions to each executive for a quick reply`,
         `Ask the PMO to reschedule the committee meetings for next month`,
@@ -124,7 +124,7 @@
       ]
     },
     {
-      q:`A project will store customers' payment card data. Midway through design, a team member points out that the industry's card security standard applies, and nobody has planned for it. What should the project manager do next?`,
+      q:`A project is fitting out shops to a fixed plan and building their payment app in sprints. The app will store customers' card data. Midway through design, a team member points out that the industry's card security standard applies, and nobody has planned for it. What should the project manager do next?`,
       opts:[
         `Confirm what the standard requires of the design`,
         `Add a security test in the final week before launch`,
@@ -166,15 +166,15 @@
       approach:`agile`
     },
     {
-      q:`A project manager learns a vendor's product does not meet a data privacy standard the organization must follow. The vendor contract is already signed. What should the project manager do first?`,
+      q:`A regulator orders a project to stop digging a tunnel until it has looked into a crack in the wall. The project manager has survey data that shows the crack is old and harmless. What should the project manager do?`,
       opts:[
-        `Issue a notice of termination to the vendor for nonperformance`,
-        `Ask the vendor for a remediation plan and a delivery date`,
-        `Get a signed statement from the vendor that they meet the standard`,
-        `Review the contract's remedies with procurement and compliance`
+        `Carry on with the digging, and send the regulator the survey data`,
+        `Carry on in the other half of the tunnel until the review is over`,
+        `Stop, and take it that the order is final until the regulator calls`,
+        `Stop, give the regulator the survey data, and ask it to look again`
       ],
       a:3,
-      why:`With a signed contract, the PM first learns what the contract allows, working with procurement and compliance, who own the vendor relationship and the standard. Asking the vendor for a fix is the likely next step, but it comes after you know your rights, and it goes through procurement. Termination without that review is premature, and a signed statement doesn't change what the product does.`,
+      why:`An order from an authority gets followed, even when you think it's wrong. Then you use the way that's there for arguing with it: in writing, with the evidence, and up to an appeal if it comes to that. Stopping and saying nothing keeps to the order, but the regulator never sees what you know.`,
       task:`B2`,
       domain:`Business Environment`,
       approach:`predictive`
@@ -241,7 +241,7 @@
       approach:`hybrid`
     },
     {
-      q:`A team member finds a defect fix that would also change how a feature works for users. The fix is small. What should the project manager do?`,
+      q:`An agile team is building features inside a scope that a change board has approved. A team member finds a defect fix that would also change how a feature works for users. The fix is small. What should the project manager do?`,
       opts:[
         `Route the fix through change control as a change`,
         `Approve the fix yourself as a routine defect repair`,
@@ -255,7 +255,7 @@
       approach:`hybrid`
     },
     {
-      q:`Stakeholders complain that the change control process takes six weeks and is slowing the project down. What should the project manager do?`,
+      q:`A project builds its hardware to a fixed plan and its software in two week sprints. Stakeholders complain that the change control process takes six weeks and is slowing the project down. What should the project manager do?`,
       opts:[
         `Let the PM approve any change that seems urgent`,
         `Work with stakeholders on a lighter path for small changes`,
@@ -346,7 +346,7 @@
       approach:`predictive`
     },
     {
-      q:`A functional manager keeps pulling a key specialist off the project for other work, which blocks the team. What should the project manager do first?`,
+      q:`A functional manager keeps pulling a key specialist off the project for other work, which blocks the sprint team and the installers. What should the project manager do first?`,
       opts:[
         `Ask the sponsor to secure the specialist full time for the project`,
         `Ask the specialist to tell you before taking other work`,
@@ -576,7 +576,7 @@
       approach:`predictive`
     },
     {
-      q:`Six weeks after go-live, usage data shows many staff have gone back to the old process. What should the project manager do?`,
+      q:`A new system was built in sprints and went live on the date in a fixed plan. Six weeks later, usage data shows many staff have gone back to the old process. What should the project manager do?`,
       opts:[
         `Hand the adoption problem to operations at closure`,
         `Turn off the old process to force the switch`,

@@ -111,7 +111,7 @@
       a:[1, 0, 2]
     },
     {
-      q:`In a chat channel with 40 people in it, the client's lead and the project's designer are trading sharper and sharper messages about a layout. What should the project manager do first?`,
+      q:`On a hybrid project, the client's lead signs off a fixed building plan, and the designer works in sprints. In a chat channel with 40 people in it, the two of them are trading sharper and sharper messages about a layout. What should the project manager do first?`,
       why:`Get it out of the crowd and into a conversation, where people hear each other's voices. A fair summary would help on another day. In front of 38 other people, it's one more thing to be right about.`,
       task:`P2`,
       domain:`People`,
@@ -170,7 +170,7 @@
       a:1
     },
     {
-      q:`A director wants to give a large bonus to one analyst for a launch that six people worked on together. The analyst looks uncomfortable. What should the project manager do?`,
+      q:`A director wants to give a large bonus to one analyst for a launch that six people worked on together, three of them in an agile team and three on the building contract. The analyst looks uncomfortable. What should the project manager do?`,
       why:`The director is acting on half a picture, so fill in the rest. Rewarding one person for shared work tells five others what their part was worth. Thanks in a meeting won't cover that.`,
       task:`P3`,
       domain:`People`,
@@ -228,7 +228,7 @@
       a:3
     },
     {
-      q:`The engagement matrix marks a department head as supportive. He agrees with everything in meetings, and his staff miss every review date. What should the project manager do?`,
+      q:`The engagement matrix marks a department head as supportive. He agrees with everything in meetings, and his staff miss every sprint review and every stage gate. What should the project manager do?`,
       why:`What people do tells you more than what they say in a meeting. There may be a simple reason, such as too few staff, so ask. Reminders treat it as forgetting. Going to his boss first would cost you the support that you do have.`,
       task:`P4`,
       domain:`People`,
@@ -312,7 +312,7 @@
       a:3
     },
     {
-      q:`Operations expects all 200 of its staff to be trained on a new system. The approved plan pays for 40. The first course is in a month. What should the project manager do?`,
+      q:`Operations expects all 200 of its staff to be trained on a new system that's being built in sprints. The approved budget pays for 40. The first course is in a month. What should the project manager do?`,
       why:`Somebody has to choose, and they can't until they see the same facts. Having 40 people teach the rest might turn out to be the answer. If operations hears about it from the timetable, it'll look like a broken promise.`,
       task:`P5`,
       domain:`People`,
@@ -609,7 +609,7 @@
       a:0
     },
     {
-      q:`An app has to work without a signal, and that's written in its acceptance criteria. It doesn't. The customer's lead says, "Don't worry about it, I'll sign." What should the project manager do?`,
+      q:`An agile team has built the app for a new line of machines, on a fixed price contract. The app has to work without a signal, and that's written in its acceptance criteria. It doesn't. The customer's lead says, "Don't worry about it, I'll sign." What should the project manager do?`,
       why:`The lead may be right that it doesn't matter. Then the agreed list should say so, because six months from now somebody will read that line and find it wasn't met. Taking the signature today is quick, and it leaves two records that don't agree. If the customer won't change the line, then it's still agreed work, and you finish it.`,
       task:`R2`,
       domain:`Process`,
@@ -623,7 +623,7 @@
       a:2
     },
     {
-      q:`A project will save $20,000 a month once it's live at month 12. For an extra $30,000, the part that brings in half of the saving could go live at month 6. Is that worth doing?`,
+      q:`A project is fitting out a warehouse to a fixed plan and building its software in sprints. It'll save $20,000 a month once it's live at month 12. For an extra $30,000, the part that brings in half of the saving could go live at month 6. Is that worth doing?`,
       why:`Half of the saving is $10,000 a month, and six months of that is $60,000. Take off the extra $30,000 and it's $30,000 better off. $60,000 leaves out what it cost to get there early.`,
       task:`R3`,
       domain:`Process`,
@@ -699,7 +699,7 @@
       a:[0, 4]
     },
     {
-      q:`Three hired testers are due to start in week 5. The part they're meant to test has slipped to week 8. What should the project manager do?`,
+      q:`Three hired testers are booked to a fixed plan, and start in week 5. An agile team's app is ready, but the machine it runs on, which is the part they're meant to test, has slipped to week 8. What should the project manager do?`,
       why:`People are booked to match the work, so when the work moves, try to move the booking. If some of the days can't move, writing test scripts is worth paying for. "Helping out" for three weeks mostly means three people looking for a chair.`,
       task:`R4`,
       domain:`Process`,
@@ -1003,7 +1003,7 @@
       a:3
     },
     {
-      q:`A dashboard is brought up to date on Mondays. Every Friday a group uses it to decide where crews will go that weekend, and lately crews have gone to jobs that were already finished. What should the project manager do?`,
+      q:`A project's crews work to a fixed plan, and its app team works in sprints. One dashboard covers them both, and it's brought up to date on Mondays. Every Friday a group uses it to decide where crews will go that weekend, and lately crews have gone to jobs that were already finished. What should the project manager do?`,
       why:`People trust a screen, so it should say how old it is, and a weekly choice needs data that's ready when they choose. The crews go out on the weekend, so a choice made on Monday would be just as out of date by then. More detail on old figures is still old.`,
       task:`R9`,
       domain:`Process`,
@@ -1214,7 +1214,7 @@
       a:3
     },
     {
-      q:`In May, a change board approved a heavier door for a server room. In June it approved moving the servers to another building. Nobody has linked the two. What should the project manager do?`,
+      q:`In May, a hybrid project's change board approved a heavier door for a server room. In June, after a sprint review, it approved moving the servers to another building. Nobody has linked the two. What should the project manager do?`,
       why:`Each decision made sense by itself, and the second may have made the first pointless. The board needs to see them side by side. You may well be right that the door isn't needed. It was approved by the board, so the board takes it back.`,
       task:`B3`,
       domain:`Business Environment`,
@@ -1259,7 +1259,7 @@
       a:0
     },
     {
-      q:`An issue that's costing $2,000 a day was sent up to the sponsor ten days ago with three options. There's been no reply. What should the project manager do?`,
+      q:`An agile team can't finish its release until a building contractor and the client agree on a cable route. The issue's costing $2,000 a day, and it was sent up to the sponsor ten days ago with three options. There's been no reply. What should the project manager do?`,
       why:`Sending it up isn't the end of your part. "$20,000 so far, and we need to know by Thursday" is easier to answer than three options and no date. Silence isn't a yes, and going over the sponsor's head comes after you've tried the sponsor again.`,
       task:`B4`,
       domain:`Business Environment`,
@@ -1310,16 +1310,16 @@
       ]
     },
     {
-      q:`A hybrid project's risk register was filled in at the start. It's five months later, and no risk has been added or closed. What should the project manager do?`,
-      why:`After five months the project's doing different work, so it has different risks, and the people doing the work will know them. Checking old scores is worth an hour. It can only tell you about the things that somebody thought of in the first week.`,
+      q:`On a hybrid project, an AI tool ranks the change requests that come from the sprint teams and the building crews. It put a small site's drain last, and a week later the site flooded. Who's accountable for the ranking?`,
+      why:`A tool can do the sorting, and it can't be accountable for it. A named person checks what it says before anybody acts, and answers for the result. The site may well have had something to say, and it still wasn't the one who chose the order.`,
       task:`B5`,
       domain:`Business Environment`,
       approach:`hybrid`,
       opts:[
-        `Go through the list, and confirm that every one of the scores is right`,
-        `Look for new risks with the people closest to the work now`,
-        `Close the risks that haven't happened, and keep the rest as they are`,
-        `Leave it as it is, since a list that doesn't change shows good planning`
+        `The maker of the tool, since it was the tool that put the drain last`,
+        `The person on the project who approved the list and acted on it`,
+        `The small site, since it could have argued with its place on the list`,
+        `Nobody, since all that a tool like that can do is make a suggestion`
       ],
       a:1
     },
@@ -1380,7 +1380,7 @@
       a:1
     },
     {
-      q:`Staff at one depot are against a new stock system. Three years ago they learned another one, and the company dropped it after a year. What should the project manager do?`,
+      q:`A new stock system is being built in sprints, and it'll open in five depots on fixed dates. Staff at one depot are against it. Three years ago they learned another one, and the company dropped it after a year. What should the project manager do?`,
       why:`They've got a good reason, so it's worth hearing before you try to change their minds. If you leave out the last system, they'll bring it up without you. Being told that it's here to stay is what they heard three years ago.`,
       task:`B7`,
       domain:`Business Environment`,

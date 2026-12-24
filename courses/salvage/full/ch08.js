@@ -222,7 +222,9 @@
           `You baked forty loaves from a sack that ought to make fifty. They're good loaves. You could just sell them.`,
           `Or you could go and weigh the flour. It isn't a disaster. It's only different from what you worked out, and that means there's something about your baking you've got wrong, and tomorrow's order's built on it. Collect the facts. When did it change? What else changed? Agile people call it inspect and adapt, and do it at the end of every sprint. You can do it on a Tuesday with a set of scales.`,
           `Use the data you've got and say where it came from. If somebody else owns the figures, and they look wrong, tell them so and ask them to check it, and don't build on it while they're looking. Say how sure you are as well. "It's 80 percent likely to be the filter" is useful. "It's fine" isn't.`,
-          `Computers are good at this. An AI tool'll go through ten years of logs before you've found your glasses, and it'll spot a pattern you'd never have seen. It'll also tell you something completely wrong in a very confident voice. So let it look, and then have somebody who knows the job check what it says before anybody acts on it. And don't give it anything that isn't yours to share.`
+          `Computers are good at this. An AI tool'll go through ten years of logs before you've found your glasses, and it'll spot a pattern you'd never have seen. It'll also tell you something completely wrong in a very confident voice. So let it look, and then have somebody who knows the job check what it says before anybody acts on it.`,
+          `There are three ways to use one. It can automate, and do a dull job by itself, like typing up the minutes. It can assist, and give you a first go at something, like a risk list. Or it can augment, and work through a hard question alongside you, like which of two suppliers to trust. The harder the job, the more a person's got to look at what comes back. Even the minutes want a quick read, in case it's put down something nobody said.`,
+          `It learned everything it knows off what people did before. If they always gave the good jobs to the same sort of person, so will it, and it won't mention it. That's bias, so ask who's been left out. Privacy's the next one. Don't put in names, prices or anybody's medical notes unless your organization's said that you can, in that tool. And put a person's name on the answer. It can't stand up in a room and say it was wrong, so somebody has to be the one who will.`
         ],
         terms:[
           [`Inspect and adapt`,`Look at what really happened, change something because of it, and go on.`],
@@ -231,7 +233,7 @@
             `A choice made on evidence, with where it came from and how sure you are said out loud.`
           ]
         ],
-        exam:`A result that doesn't match the forecast gets looked into before the work goes on, even if it's inside the limits. When the data's in doubt, flag it and ask for it to be checked. An AI tool's answer needs a person's review.`
+        exam:`A result that doesn't match the forecast gets looked into before the work goes on, even if it's inside the limits. When the data's in doubt, flag it and ask for it to be checked. An AI tool's answer needs a person's review, a look for bias, and a named person who's accountable for it. Private data stays out unless it's been allowed.`
       },
       {
         h:`When it isn't a risk any more`,
@@ -257,7 +259,7 @@
       text:(s,all,G)=>[
         `We did the ninety seconds up there, clipped on. What's done, what's next, what's stuck? Nothing was stuck. There were eleven of us and a storm coming, and nothing was stuck.`,
         `<span class="said" data-who="Tamsin">"Lovely,"</span> I said.`,
-        `We're all on one line up there, from post to post along the ridge. The pump hand leaned back. He's a big quiet man with a beard. The post at his end folded over, quite gently, and the whole line went slack.`,
+        `We're all on one line up there, from post to post along the ridge. Angus leaned back, our pump hand. He's a big quiet man with a beard. The post at his end folded over, quite gently, and the whole line went slack.`,
         `We all sat down. That's eleven of us, one after another, and then we were all going down the front of her on our backsides with the sea coming up to meet us. Then the next post held. I was looking at my own boots with nothing behind them but water, and Zadie was in my lap.`,
         `<span class="said" data-who="Lad">"I thought that'd happen,"</span> Robbie said.`,
         `He'd seen the post was rusted through when he had his dinner.`,
@@ -269,10 +271,10 @@
           after:`I got to nine, and I was quite pleased with it. It hadn't got a post on it.`,
           why:`You know what's gone wrong on your other jobs. They know what's going wrong on this one, as they're the ones with their hands on it. The list has to come from everybody, or it's only a list of what you've already thought of.`},
         {t:`Go round before they pick any work. Each one chalks up a thing that could kill us.`, s:3, best:true, d:{trust:6,conf:3,health:6},
-          after:`Jory went along the ridge with the school's box, and I said nobody was picking up a job till they'd done me a slate. One bad thing each, and hang it on the rope with the work. There turned out to be eleven ways to die on that ship, and Robbie had spelled his wrong. RALE, with an E on the end. One of the divers put SWELL. The pump hand wrote something and rubbed it out, and then he put PUMP QUITS. Murdo sent his up on the hook, and it said ME SINGING. Mine took me the longest. SOMETHING I SIGNED, I put, and Jory read it twice, and he hung it up with the others and never said a word. Dov had done his before I'd finished talking. THE WIRE, it said. He'd gone to look at the other posts. They were all on one rope now, and you couldn't take a job off it without moving a way to die.`,
+          after:`Jory went along the ridge with the school's box, and I said nobody was picking up a job till they'd done me a slate. One bad thing each, and hang it on the rope with the work. There turned out to be eleven ways to die on that ship, and Robbie had spelled his wrong. RALE, with an E on the end. Effie put SWELL. Angus wrote something and rubbed it out, and then he put PUMP QUITS. Murdo sent his up on the hook, and it said ME SINGING. Mine took me the longest. SOMETHING I SIGNED, I put, and Jory read it twice, and he hung it up with the others and never said a word. Dov had done his before I'd finished talking. THE WIRE, it said. He'd gone to look at the other posts. They were all on one rope now, and you couldn't take a job off it without moving a way to die.`,
           why:`Something that might happen, and would matter if it did, is a risk. You find them by asking everybody, one at a time, each time you're about to choose the work. Then you hang them with the work, where people have to look at them. Doing it once at the start isn't enough, because nobody had leaned on that post then.`},
         {t:`Ask if anybody's worried about anything, and write down whatever they come out with.`, s:1, d:{trust:2,conf:1,health:2},
-          after:`Zadie had two. The engineer had one, and it was about the fuel. Then there was a gap, and I said, anybody else? They all shook their heads, and Robbie shook his the hardest.`,
+          after:`Zadie had two. Clive had one, and it was about the fuel. Then there was a gap, and I said, anybody else? They all shook their heads, and Robbie shook his the hardest.`,
           why:`You're asking, and you're writing it down, and that's most of it. But a question to everybody gets answered by whoever's used to talking. Go round, so that each of them has to give you one.`},
         {t:`Have a quiet word with Robbie, as he's the one who'd seen it and never said a thing.`, s:0, d:{trust:-3,conf:0,health:-3},
           after:`He said sorry six times. The other ten watched me talking to him, and I don't think it made any of them want to come and tell me something.`,
@@ -280,13 +282,14 @@
       ]},
     { id:`f8s2`, storyQuiet:true, domain:`Business Environment`, task:`B5`, code:`B5.4`, title:`I thought somebody would say`, q:`There's more than one pull going at once tonight, and nobody called that one. Who says stop, and when?`,
       text:(s,all,G)=>[
+        `By half past two there were eleven slates on that rope, and every one of them was something that could kill us.`,
         `There's the wire in the middle, that's the big pull. Then there's a chain at each end of the ship that you wind in by hand, to keep her level. We tried the chains on their own first, at a quarter to three, just to get the slack out.`,
         `There's a gauge, and it doesn't tell you tons, it tells you how much you're using of what that chain's good for. Zadie had said thirty would do it. It read thirty, and then forty, and there were six or seven of us stood round it. Sixty, and I remember thinking, that's a lot. Seventy five.`,
         `I'd got my hand on the rail. There's a joint in it, where the two halves meet, and there's a gap there that you could get a hand in, and I'd got mine in it. It was getting smaller.`,
         `I pulled. My hand came out, and my glove didn't.`,
         `It was still in there up to the wrist, as flat as a leaf. The chain had hooked itself under a post, and it was bending the whole ridge. I'd got the bare hand flat on my helmet by then, and I was shouting.`,
         `<span class="said" data-who="Zadie">"Ninety three,"</span> Zadie said. She'd got her pencil on it.`,
-        `<span class="said" data-who="Pump hand" data-tone="Low, slow, ashamed.">"I thought somebody would say,"</span> the pump hand said.`,
+        `<span class="said" data-who="Pump hand" data-tone="Low, slow, ashamed.">"I thought somebody would say,"</span> Angus said.`,
         `Anybody can stop us. I'd told them that on the first day, and they'd all have done it for a bent clip. Only there were seven of us watching that needle, and every one of us could see six other people watching it.`],
       opts:[
         {t:`Call every stop myself, since there ought to be just the one voice when it's dark.`, s:0, d:{trust:-3,conf:1,health:-4},
@@ -311,15 +314,15 @@
         `There wasn't anybody on the winch. Murdo was up at the other end with a bacon roll in each hand.`,
         `<span class="said" data-who="Murdo">"That wasn't me,"</span> Murdo said.`,
         `The surveyor had both his hands tucked under his arms. He was having a look at the place where they'd been.`,
-        `It was the pump hand, up on the ridge, looking for the football. His phone had found a wireless called Puffin, and Puffin wanted a password. He'd tried puffin. <span class="said" data-who="Pump hand" data-tone="Raised, slow, plain.">"There's a picture of a winch,"</span> he called down. <span class="said" data-who="Pump hand">"It's got a button."</span>`,
+        `It was Angus, up on the ridge, looking for the football. His phone had found a wireless called Puffin, and Puffin wanted a password. He'd tried puffin. <span class="said" data-who="Pump hand" data-tone="Raised, slow, plain.">"There's a picture of a winch,"</span> he called down. <span class="said" data-who="Pump hand">"It's got a button."</span>`,
         `PUFFIN, it says on the side of the barge, in letters a foot high.`,
-        `It'd be forty minutes to put right, the engineer said. The surveyor looked at the sky.`],
+        `It'd be forty minutes to put right, Clive said, he's Clive. The surveyor looked at the sky.`],
       opts:[
         {t:`Change the password now, and leave the cable on the rope till the survey's finished.`, s:1, d:{trust:2,conf:2,health:2},
-          after:`So it had a good password, and nobody had written down whose job the cable was. At half past eight that night the engineer remembered it. We were putting our gloves on.`,
+          after:`So it had a good password, and nobody had written down whose job the cable was. At half past eight that night Clive remembered it. We were putting our gloves on.`,
           why:`A new password's quick and it does help. But the winch would still be on the air while a man's got his fingers in the wire. This is work that everything else depends on, so do the whole of it, first, with a name on it.`},
         {t:`Hang it first. Nobody pulls without a new password, a cable and one operator.`, s:3, best:true, d:{trust:4,conf:4,health:7},
-          after:`It went on the front of the rope, before the wire, before the pumps. The engineer took the wireless out of that winch altogether and ran a cable from it to a box on a post. There's a key to the box, and that went round Murdo's neck on a bit of string. There were only the gauges left on the wireless after that, with a new password that he wouldn't tell me. <span class="said" data-who="Murdo">"Is it puffin two?"</span> Murdo said. The engineer went a bit red. He went off and changed it again.`,
+          after:`It went on the front of the rope, before the wire, before the pumps. Clive took the wireless out of that winch altogether and ran a cable from it to a box on a post. There's a key to the box, and that went round Murdo's neck on a bit of string. There were only the gauges left on the wireless after that, with a new password that he wouldn't tell me. <span class="said" data-who="Murdo">"Is it puffin two?"</span> Murdo said. Clive went a bit red. He went off and changed it again.`,
           why:`If a computer runs a machine, then whoever gets into the computer runs the machine. That's an IT security risk, and it goes on the list with the others and gets an owner. It isn't an extra to do when there's time. Until it's fixed you can't trust anything that hangs off it, so it goes to the top.`},
         {t:`Tell everyone to stay off the wireless, as nobody here meant to do any harm by it.`, s:0, d:{trust:1,conf:-3,health:-5},
           after:`They all put their phones away. Then the surveyor pointed at the headland, and there was a boy up there, sat on his bike, holding his up to get a signal.`,
@@ -330,7 +333,7 @@
       ]},
     { id:`f8s4`, storyQuiet:true, domain:`Business Environment`, task:`B5`, code:`B5.2`, title:`One and one`, q:`I've got eleven things that could kill us and five people free. Which ones get somebody?`,
       text:(s,all,G)=>[
-        `The surveyor was about halfway along when a pump got loose.`,
+        `It was half past four, up on the ridge, and the surveyor was about halfway along the wire when a pump got loose.`,
         `A swell came in along the gutter and lifted the end one off its blocks, and Robbie and I went up a ladder each. It went by under my boots with a noise like a tram.`,
         `Then that was all anybody could talk about. Three of them were off to get chains before I'd got my breath back. Robbie had bolted in a new post by now, and he rubbed out RALE and wrote PUMP GETS LOOSE.`,
         `The yard gang were on the shields. I'd got five people, and no more coming till there was water over the lip at about twenty to eight.`],
@@ -374,7 +377,7 @@
       text:(s,all,G)=>[
         `It was half past six and nearly dark. It took four of us to hold the last shield up while Robbie got the pins in. Zadie had chalked her sum on the back of it. I was reading it with my cheek on the steel.`,
         `<span class="said" data-who="Zadie">"Fifteen in a hundred it goes wrong, if we pull tonight,"</span> Zadie said. <span class="said" data-who="Zadie">"Then it's six hundred thousand pounds. If we leave her for the storm it's forty in a hundred, and three hundred thousand."</span>`,
-        `The engineer thought we should go tonight, it was all rigged. One of the divers thought we should go home. Greer had come out for this, in shirtsleeves, and hadn't said a word, and was looking at the wire.`],
+        `Clive thought we should go tonight, it was all rigged. Vic thought we should go home. Greer had come out for this, in shirtsleeves, and hadn't said a word, and was looking at the wire.`],
       opts:[
         {t:`Go tonight, since it's all rigged and we'd have it to do again after the storm.`, s:0, d:{trust:0,conf:-3,health:-4},
           after:`<span class="said" data-who="Greer">"That's a reason to be annoyed,"</span> Greer said. <span class="said" data-who="Greer">"It isn't a reason to pull."</span>`,
@@ -400,24 +403,24 @@
         `<span class="said" data-who="Tamsin">"What do I wear?"</span> I said.`,
         `He thought about it properly. He looked at my overalls, and then at my hair.`,
         `<span class="said" data-who="Murdo">"Not that,"</span> Murdo said.`,
-        `I was still laughing when I got back up on the ridge. They were all along the rail in the dark. <span class="said" data-who="Tamsin">"Everybody all right?"</span> I said, and they all said yes. <span class="said" data-who="Pump hand">"Good to go, boss,"</span> the pump hand said. He leaned back on his line to show me. I put my lamp on it. He'd clipped one end of it to his belt, and then he'd clipped the other end to his belt as well. That was sixty feet of wet roof he'd got behind him, and he was leaning on nothing at all. I got a fistful of his jacket. He had a long look at that clip, and he said, oh.`],
+        `I was still laughing when I got back up on the ridge. They were all along the rail in the dark. <span class="said" data-who="Tamsin">"Everybody all right?"</span> I said, and they all said yes. <span class="said" data-who="Pump hand">"Good to go, boss,"</span> Angus said. He leaned back on his line to show me. I put my lamp on it. He'd clipped one end of it to his belt, and then he'd clipped the other end to his belt as well. That was sixty feet of wet roof he'd got behind him, and he was leaning on nothing at all. I got a fistful of his jacket. He had a long look at that clip, and he said, oh.`],
       opts:[
         {t:`Eyes shut, fingers up, none to five. Then ask the low ones why and put that right.`, s:3, best:true, d:{trust:7,conf:3,health:6},
-          after:`Five was I'm sure, I told them, and none was I'm not going. They shut their eyes, and I kept mine open, and there were a lot of fours. <span class="said" data-who="Murdo">"Mine's five,"</span> Murdo said, in our ears, from round the back. Robbie had two up. Only half of what's on the radio ever gets through down by the pumps, he said, and it might not be the half with stop in it. We shone the big lamp down there from the ridge, and if it ever went out, they were to come up. The pump hand had one finger up, and when he opened his eyes he looked at it as if it was somebody else's. He hadn't slept since Sunday. That's what he'd written on his slate, before he rubbed it out. He went ashore, and he was asleep before they'd let go of the rope. Dov had three up. He saw me looking. <span class="said" data-who="Dov">"Three's yes,"</span> Dov said. That left us one short at the pumps. My brother was already taking his glasses off. He put them in Peg's pocket. <span class="said" data-who="Jory">"I'm good with pumps,"</span> Jory said. He is, too. He used to mend Dad's.`,
+          after:`Five was I'm sure, I told them, and none was I'm not going. They shut their eyes, and I kept mine open, and there were a lot of fours. <span class="said" data-who="Murdo">"Mine's five,"</span> Murdo said, in our ears, from round the back. Robbie had two up. Only half of what's on the radio ever gets through down by the pumps, he said, and it might not be the half with stop in it. We shone the big lamp down there from the ridge, and if it ever went out, they were to come up. Angus had one finger up, and when he opened his eyes he looked at it as if it was somebody else's. He hadn't slept since Sunday. That's what he'd written on his slate, before he rubbed it out. He went ashore, and he was asleep before they'd let go of the rope. Dov had three up. He saw me looking. <span class="said" data-who="Dov">"Three's yes,"</span> Dov said. That left us one short at the pumps. My brother was already taking his glasses off. He put them in Peg's pocket. <span class="said" data-who="Jory">"I'm good with pumps,"</span> Jory said. He is, too. He used to mend Dad's.`,
           why:`Tired people who like you will say yes. So make them all answer in the same second, where they can't see each other or you, and then go to the lowest hands and ask. That's a fist of five. You aren't counting votes. Whoever's holding up a one knows something. You want to hear it before you start.`},
         {t:`Ask each of them to their face if they're really all right to keep going tonight.`, s:0, d:{trust:1,conf:-1,health:-3},
-          after:`Robbie was fine, he said. They all were. The pump hand was fine too. He had to hold on to the rail to tell me.`,
+          after:`Robbie was fine, he said. They all were. Angus was fine too. He had to hold on to the rail to tell me.`,
           why:`You're the boss and you're stood right in front of them. They'll give you the answer they think you want, and the most tired one'll be the quickest. Take your face out of it, and give them a way of saying two.`},
         {t:`Eyes shut and fingers up, and if most of them have got a four or better, we go.`, s:1, d:{trust:2,conf:2,health:1},
           after:`It was mostly fours. By the time I'd added it all up, the two and the one had put their hands down again.`,
           why:`That's the right way to ask. But you've turned it into a vote, and the people you needed were the two who lost it. Go to the lowest hands, find out what they know, and deal with that before you go.`},
         {t:`Tell them it's on me, so that nobody has to feel they're letting the others down.`, s:0, d:{trust:2,conf:-2,health:-4},
-          after:`Well, it did them good, you could see it. They all stood up a bit straighter, and the pump hand did it with his eyes shut.`,
+          after:`Well, it did them good, you could see it. They all stood up a bit straighter, and Angus did it with his eyes shut.`,
           why:`It's kind, and it takes a weight off them. It takes away their reason to say anything, too. You don't need them to feel better about it, you need to know what they've seen.`}
       ]},
     { id:`f8s8`, storyQuiet:true, domain:`Business Environment`, task:`B5`, code:`B5.3`, title:`The low part`, q:`We're forty minutes in and it's all going right. Who's looking at the slates?`,
       text:(s,all,G)=>[
-        `We started at nine. We'd walked it again, with Jory in it. It was still forty seconds. If I turned my head one way there was Murdo, a long way down in his own little light, and if I turned it the other way there were six lamps in a row along the edge of the sea.`,
+        `We started at nine. Angus had gone ashore to sleep, and my brother had got his place at the pumps. So we'd walked the way out again, all six of them, up the church's ladders, with Murdo leaning on the brake and counting. It was still forty seconds. If I turned my head one way there was Murdo, a long way down in his own little light, and if I turned it the other way there were six lamps in a row along the edge of the sea.`,
         `You take a bit in, and you let the water come up under her, and then you take a bit more. Fifty six. By twenty past, it was fifty five.`,
         `Murdo had been singing since the first turn of the drum, and he'd got a headset on, so as to have both his hands. There's a low part, and he won't go on to the next verse till he's had it out of you. There was Dov, on the bow chain, looking straight ahead of him and doing the low part. Zadie was humming it into her sums. Down at the pumps even Jory was doing it, and Jory can't sing.`,
         `<span class="said" data-who="Una" data-tone="Level, stern.">"Murdo MacAulay,"</span> Una said.`,
@@ -439,7 +442,7 @@
           after:`She'd need ten minutes and a flat surface, she said. She looked about for one.`,
           why:`She'd get you a better number, and it'd be out of date. You worked out what to do about a swell when you had time to think, and it's written down behind you. Do that first.`},
         {t:`Read all of them out, now and every ten minutes. Do what this one tells us to do.`, s:3, best:true, d:{trust:4,conf:5,health:6},
-          after:`One of the divers read them out over the radio, all eleven, the way they do the register at school, and somebody had to answer to every one. THE WIRE. Eighty, Zadie said. PUMP QUITS. Six running, Jory said. Number four was hers, SWELL, and we'd chalked what to do on the back of it at teatime. Slack off when the big ones come through, and pull in between. We did, and I got my teeth back, and she chalked a tick on it and the time. <span class="said" data-who="Diver">"ME SINGING,"</span> she read out. <span class="said" data-who="Murdo" data-tone="Easy, dry.">"Still a danger,"</span> Murdo said. After that it was every ten minutes, and people started looking round for it. Every other time, the diver and Zadie swapped places on the gauge.`,
+          after:`Effie read them out over the radio, all eleven, the way they do the register at school, and somebody had to answer to every one. THE WIRE. Eighty, Zadie said. PUMP QUITS. Six running, Jory said. Number four was hers, SWELL, and we'd chalked what to do on the back of it at teatime. Slack off when the big ones come through, and pull in between. We did, and I got my teeth back, and she chalked a tick on it and the time. <span class="said" data-who="Diver">"ME SINGING,"</span> she read out. <span class="said" data-who="Murdo" data-tone="Easy, dry.">"Still a danger,"</span> Murdo said. After that it was every ten minutes, and people started looking round for it. Every other time, Effie and Zadie swapped places on the gauge.`,
           why:`Risks change while you're busy. So look at the whole list on a beat, out loud, and ask each time if anything's different and if what we did has worked. That's monitoring. It matters most when things are going well, since that's when everybody stops.`}
       ]},
     { id:`f8s9`, storyQuiet:true, domain:`Process`, task:`R1`, code:`R1.9`, title:`Eighty eight`, q:`Zadie's sum says eighty. The gauge says eighty eight. We're nearly there. What do I do?`,
@@ -459,7 +462,7 @@
           after:`<span class="said" data-who="Zadie">"But why's it eighty eight?"</span> Zadie said. Nobody knew. So we'd have been chaining her up with whatever it was still going on.`,
           why:`You might have to, but you don't know enough yet. If something's wrong it'll still be wrong when you've chained her. Take the load down to where it's safe, find out what's changed, and then choose.`},
         {t:`Ease it to seventy and hold her there. Nobody pulls again till we know the reason.`, s:3, best:true, d:{trust:5,conf:5,health:7},
-          after:`Seventy, I said, and hold her there. It went so quiet that I could hear the water running off her. So what's changed, I said, since twenty to ten? All six pumps were running, the engineer said. <span class="said" data-who="Jory">"One of them's only running,"</span> Jory said. He'd gone along the row and put his hand on every hose. The fifth one was flat. It was making all the right noises. That was ten minutes of water, all leaning on us. He lay down in it and got his arm up the pipe, right to the shoulder. He said a word that Dad used to say. And out came a bath mat. It was ours, and we'd had it round Inês's wall. The hose jumped, and the gauge came down with nobody touching it. Seventy, sixty six, sixty four. PUMP QUITS, it said on the slate, and the diver chalked a tick on it. That was it, then. That was the bad thing. It had come, and we'd found it. Somebody laughed. Then we all did.`,
+          after:`Seventy, I said, and hold her there. It went so quiet that I could hear the water running off her. So what's changed, I said, since twenty to ten? All six pumps were running, Clive said. <span class="said" data-who="Jory">"One of them's only running,"</span> Jory said. He'd gone along the row and put his hand on every hose. The fifth one was flat. It was making all the right noises. That was ten minutes of water, all leaning on us. He lay down in it and got his arm up the pipe, right to the shoulder. He said a word that Dad used to say. And out came a bath mat. It was ours, and we'd had it round Inês's wall. The hose jumped, and the gauge came down with nobody touching it. Seventy, sixty six, sixty four. PUMP QUITS, it said on the slate, and Effie chalked a tick on it. That was it, then. That was the bad thing. It had come, and we'd found it. Somebody laughed. Then we all did.`,
           why:`When what you're seeing doesn't match what you worked out, one of them's wrong, and you need to know which before you go on. Make it safe, collect the facts, fix it, look again. Then carry on. Agile teams call that inspect and adapt, and you can do it in the middle of a job.`},
         {t:`Keep pulling, as we've only a degree and a half left and the limit's ninety five.`, s:0, d:{trust:-2,conf:-5,health:-7},
           after:`I'd got the button in my hand. Then I saw the chalk mark on the glass, where Robbie had put it, and the needle was on the wrong side of it.`,
@@ -468,7 +471,7 @@
     { id:`f8s10`, storyQuiet:true, domain:`Business Environment`, task:`B4`, code:`B4.5`, title:`Hold it`, q:`The controls are gone, and there are six people below her. What do I say to Murdo?`,
       text:(s,all,G)=>[
         `<span class="said" data-who="Zadie">"Fifty three,"</span> Zadie said.`,
-        `We'd got one more degree to go. The gauge was in the sixties, and dropping. Round the back Murdo had started again, from verse one. I let myself look down the front, at my brother. He was soaked, he'd got black grease up to his elbows, and he was looking up at me with a great big grin on his face. I could feel the same one on mine.`,
+        `It had only been a bath mat, stuck up the fifth pump. We'd got one more degree to go. The gauge was in the sixties, and dropping. Round the back Murdo had started again, from verse one. I let myself look down the front, at my brother. He was soaked, he'd got black grease up to his elbows, and he was looking up at me with a great big grin on his face. I could feel the same one on mine.`,
         `There was a crack.`,
         `It wasn't even loud. It was only the one strand, out of that whole wire, and it took the control box off its post on the way past.`,
         `Every shield on that ridge rang. She gave a lurch that put me down on one knee. Then I heard the drum start to run, and it was paying out, and nobody had told it to.`,
@@ -476,8 +479,8 @@
         `The chains couldn't hold her, not if she went all at once. She'd go over on her front. That's where the pumps were. They hadn't heard it go, down there, with six engines running. I could see Robbie's lamp. He was bending down to pick something up.`,
         `<span class="said" data-who="Murdo" data-tone="Easy, level, plain.">"I've no controls,"</span> Murdo said. He said it in the same voice he'd ask for the sugar. <span class="said" data-who="Murdo" data-tone="Easy, level, plain.">"She's not answering. I'm at the brake. What do you want?"</span>`],
       opts:[
-        {t:`Get the engineer to the box, since with the controls back we can let her down gently.`, s:0, d:{trust:0,conf:-1,health:-6},
-          after:`The engineer was at the pumps. He was one of the six. <span class="said" data-who="Tamsin" data-tone="Level, quick, controlled.">"Hold it, Murdo,"</span> I said. <span class="said" data-who="Tamsin">"Forty seconds."</span>`,
+        {t:`Get Clive to the box, since with the controls back we can let her down gently.`, s:0, d:{trust:0,conf:-1,health:-6},
+          after:`Clive was at the pumps. He was one of the six. <span class="said" data-who="Tamsin" data-tone="Level, quick, controlled.">"Hold it, Murdo,"</span> I said. <span class="said" data-who="Tamsin" data-tone="Level, quick, controlled.">"Forty seconds."</span>`,
           why:`Gently would be lovely. But there isn't any box, and the man who'd mend it is one of the people underneath. When it's already happening you don't go looking for a better plan. You use the one that you made for this.`},
         {t:`Hold it by hand, as we walked it. Get the six of them clear, and then let her go.`, s:3, best:true, d:{trust:4,conf:5,health:7},
           after:`<span class="said" data-who="Tamsin">"Hold it,"</span> I said. <span class="said" data-who="Tamsin">"Forty seconds."</span> <span class="said" data-who="Murdo" data-tone="Level, steady, plain.">"Holding,"</span> Murdo said. The drum stopped. I put the big lamp out. It went dark down the front, and six heads came round all at the same time. Three jobs open and no more, it says on that hatch, in my writing. This made four. I looked one way, and he'd got both his arms round that lever and his boots up against the drum. I looked the other way. They were on the ladders. <span class="said" data-who="Murdo" data-tone="Level, steady, even.">"One,"</span> Murdo said. He always counts out loud.`,
@@ -492,9 +495,9 @@
     { id:`f8s11`, storyQuiet:true, domain:`Business Environment`, task:`B4`, code:`B4.6`, title:`Forty seconds`, q:`Everybody's telling me something different, and she's still moving. What happens now?`,
       text:(s,all,G)=>[
         `<span class="said" data-who="Murdo" data-tone="Level, steady, even.">"Nine,"</span> Murdo said. <span class="said" data-who="Murdo" data-tone="Level, steady, even.">"Ten."</span>`,
-        `It's a long way up a church ladder in wet boots. Peg came over the rail, and I pulled her in behind the shield by her collar. That was one. The engineer was two. The first of the divers was three.`,
+        `It's a long way up a church ladder in wet boots. Peg came over the rail, and I pulled her in behind the shield by her collar. That was one. Clive was two. Basia was three.`,
         `<span class="said" data-who="Murdo" data-tone="Level, steady, strained.">"Twenty two,"</span> Murdo said. He was keeping good time. You could tell he'd got something heavy on. But he sounded all right.`,
-        `The other diver was four. Then nobody came. I got my head out past the shield. Robbie was halfway up, and his boot had gone through between two rungs. Jory was underneath him with a shoulder under his backside, pushing.`,
+        `Vic was four. Then nobody came. I got my head out past the shield. Robbie was halfway up, and his boot had gone through between two rungs. Jory was underneath him with a shoulder under his backside, pushing.`,
         `<span class="said" data-who="Murdo" data-tone="Level, steady, strained.">"Thirty one,"</span> Murdo said. <span class="said" data-who="Murdo" data-tone="Level, steady, strained.">"Thirty two."</span>`,
         `Out came the boot. Robbie landed on his face next to me. That was five.`,
         `<span class="said" data-who="Murdo" data-tone="Level, steady, strained.">"Thirty six. Thirty seven."</span>`,
@@ -507,7 +510,7 @@
         `<!--hold:5.5-->`,
         `She went back to fifty eight, and it took her a while, with the chains crying out at both ends, and nobody watched. Dov was down that wall before me. I'm going to leave that part out. Dov closed his eyes for him, and then he sat down next to him, and he stayed there. When I looked round, Jory had come down too. He was standing on the deck of the barge with his hands open.`,
         `Up on the ridge the slates were still knocking, and the one on the middle rope said STAND HER UP.`,
-        `Then she groaned and slid another foot, and everybody started talking. We had to get off her, now, all of us, Zadie said, and the engineer said if the pumps went under we'd have oil in the sea by midnight, and nobody was to touch anything on that barge, Peg said, it had to be left how it was. Robbie had his phone in his hand. He couldn't work it, he was crying so hard.`,
+        `Then she groaned and slid another foot, and everybody started talking. We had to get off her, now, all of us, Zadie said, and Clive said if the pumps went under we'd have oil in the sea by midnight, and nobody was to touch anything on that barge, Peg said, it had to be left how it was. Robbie had his phone in his hand. He couldn't work it, he was crying so hard.`,
         `<span class="said" data-who="Lad" data-tone="Low, broken, quiet.">"Somebody's got to ring his mam,"</span> Robbie said.`],
       opts:[
         {t:`One call, with Greer, the coastguard and the constable. Agree who does what. I'll go to Una.`, s:3, best:true, d:{trust:6,conf:7,health:5},
@@ -517,7 +520,7 @@
           after:`Greer said to get back aboard and start the pumps. Then the constable said that nobody was to set foot on her. I'd got one in each ear.`,
           why:`They're the right three. But one at a time they'll each tell you something that the other two haven't heard, and you're the only one who knows it doesn't fit. Get them talking to each other, and leave with one list.`},
         {t:`Let the four of them get on with it, since they're all right and they know their jobs.`, s:0, d:{trust:-1,conf:-3,health:-5},
-          after:`The engineer went back down the ladder to his pumps, by himself, in the dark, on the side she was sliding to. Nobody had told him not to.`,
+          after:`Clive went back down the ladder to his pumps, by himself, in the dark, on the side she was sliding to. Nobody had told him not to.`,
           why:`They are all right, and they can't all happen. You can't keep the barge as it was and save the pumps and be off her at the same time, unless somebody says who does which. That needs the people in charge of each, together, now.`},
         {t:`Ring Una this minute, before somebody else does, and see to the ship after that.`, s:0, d:{trust:-3,conf:1,health:-5},
           after:`It rang once. Then I put it down. I couldn't do that to her with a telephone.`,
@@ -526,8 +529,8 @@
     { id:`f8s12`, storyQuiet:true, domain:`Business Environment`, task:`B6`, code:`B6.2`, title:`The boat with its engine on`, q:`There's a tide in the morning. They'd go back out there if I asked. Do I ask?`,
       text:(s,all,G)=>[
         `I went to the harbor. I'll tell you about that in a minute.`,
-        `They'd put the crew in the boat shed on Skarra, with a stove. I went down there at two in the morning to see if anyone had made them get dry. There was nobody in there but the pump hand. He was sat on a crate with his boots on the wrong feet. He'd slept right through it, and somebody had had to wake him up and tell him.`,
-        `<span class="said" data-who="Pump hand" data-tone="Quiet, slow, numb.">"I'd have been down there,"</span> he said. <span class="said" data-who="Pump hand">"That was my place, that your brother had."</span>`,
+        `They'd put the crew in the boat shed on Skarra, with a stove. I went down there at two in the morning to see if anyone had made them get dry. There was nobody in there but Angus. He was sat on a crate with his boots on the wrong feet. He'd slept right through it, and somebody had had to wake him up and tell him.`,
+        `<span class="said" data-who="Pump hand" data-tone="Quiet, slow, numb.">"I'd have been down there,"</span> he said. <span class="said" data-who="Pump hand" data-tone="Quiet, slow, numb.">"That was my place, that your brother had."</span>`,
         `I didn't say anything. I could hear an engine going, outside.`,
         `They were all in the boat, with their wet things back on and Peg at the wheel, bumping up and down against the harbor wall in the dark. Robbie was trying to coil a rope, and he kept having to start again.`,
         `<span class="said" data-who="Rigger">"There's water over the lip from eight,"</span> Peg said to me. <span class="said" data-who="Rigger">"The storm's not till night. She's at fifty eight, and the chains held. We could get her back to where he had her."</span>`,
@@ -820,16 +823,16 @@
       approach:`hybrid`
     },
     {
-      q:`A risk the team has been monitoring for months occurs during a checkout. What should the project manager do?`,
+      q:`A hybrid project uses an AI tool to shortlist contractors from its past records. The team notices that it never picks a firm from outside the city, though several are qualified. What should the project manager do first?`,
       opts:[
-        `Log it as an issue, give it an owner, and respond`,
-        `Close the risk, since it can no longer be a future uncertain event`,
-        `Increase the contingency reserve to cover the impact on the budget`,
-        `Repeat the risk's qualitative analysis before taking any action`
+        `Check what the tool learned from, and have a person review the list`,
+        `Keep the list, since a tool can't have a favorite the way people do`,
+        `Add two firms from outside the city by hand, and carry on as before`,
+        `Stop using AI tools on the project, and go back to a printed list`
       ],
       a:0,
-      why:`When a risk occurs it becomes an issue. Log it with an owner and priority, execute the planned response, and inform the relevant stakeholders.`,
-      task:`B4`,
+      why:`The tool learned from old choices, so it's copied an old habit. That's bias. Find out where it came from, and have somebody who'll answer for the list look at it. Adding two firms by hand mends this list and leaves the next one just as lopsided.`,
+      task:`B5`,
       domain:`Business Environment`,
       approach:`hybrid`
     },
@@ -954,7 +957,7 @@
     `It was quarter to eleven. Jory drove the boat, because my hands wouldn't do it. It's four miles, and I'd had all of that to think of how to say it, and I hadn't thought of anything.`,
     `They'd mended the light on the north pier. You could see the whole quay. The shop had its door open and its lights on, and there were people all along the wall by the road, forty or fifty of them, and not one of them had come any nearer than that.`,
     `Una was at the edge, at the top of the steps, by herself. She had his jacket over her arm.`,
-    `She'd brought it down for him. I don't know when. She might have been on her way with it already, to give him a row. She might have picked it up off the chair after.`,
+    `She'd brought it down for him. I don't know when. She might have been on her way with it already, to give him a telling off. She might have picked it up off the chair after.`,
     `I climbed out and I stood in front of her.`,
     `<span class="said" data-who="Tamsin" data-tone="Quiet, level, slow.">"Murdo's dead,"</span> I said. <span class="said" data-who="Tamsin" data-tone="Quiet, level, slow.">"The wire went. There were six people down on the low side, and I told him to hold the winch till they were clear. He held it."</span>`,
     `She'd known for the best part of an hour, and I watched it go in all the same.`,

@@ -664,10 +664,15 @@
       approach:`hybrid`
     },
     {
-      q:`An activity has an optimistic estimate of 4 days, a most likely estimate of 6 days, and a pessimistic estimate of 14 days. What is its PERT (beta) estimate?`,
-      opts:[`6 days`,`8 days`,`7 days`,`14 days`],
+      q:`Task A comes first and takes 4 days. Task B takes 6 days, and can't start until 3 days after A has finished. Task C takes 8 days, and can start 2 days before A finishes. The work's done when B and C are both done. How long will it take?`,
+      opts:[
+        `10 days`,
+        `12 days`,
+        `13 days`,
+        `14 days`
+      ],
       a:2,
-      why:`(O + 4M + P) / 6 = (4 + 24 + 14) / 6 = 42 / 6 = 7 days. Eight days is the triangular average, (4 + 6 + 14) / 3.`,
+      why:`A lag is added and a lead is taken away. B starts at 4 + 3 = 7 and ends at 7 + 6 = 13. C starts at 4 minus 2, so 2, and ends at 2 + 8 = 10. The later one is 13. Ten days leaves out B's lag, and 12 leaves out both the lag and the lead.`,
       task:`R8`,
       domain:`Process`,
       approach:`predictive`

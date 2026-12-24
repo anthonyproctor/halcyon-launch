@@ -249,7 +249,7 @@
       a:2
     },
     {
-      q:`A software team wants to change the form of the messages it sends to a packing machine. It's a one day job for them. The machine's maker is building to the old form. What should the project manager do?`,
+      q:`An agile software team wants to change the form of the messages it sends to a packing machine. It's a one day job in the next sprint. The machine's maker is building to the old form, on a fixed price contract. What should the project manager do?`,
       why:`The message is where the two halves meet, so neither one owns it alone. A day for one could be a month for the other. Saying no straight off might be the right end to it, but nobody has asked the maker yet.`,
       task:`B3`,
       domain:`Business Environment`,
@@ -338,7 +338,7 @@
       a:2
     },
     {
-      q:`The nurse who was testing a hospital's new system for her ward has left her job. Testing is half done, and it's due to end in two weeks. What should the project manager do?`,
+      q:`The nurse who was testing a hospital's new system for her ward has left her job. She'd tried out the work from every sprint. Testing is half done, and the plan has it ending in two weeks. What should the project manager do?`,
       why:`The tests need somebody who knows the work on a ward, and the ward's the place to find one. Some of them may not need that. The testers know the steps by now. What they don't know is when a step's wrong.`,
       task:`B4`,
       domain:`Business Environment`,
@@ -561,7 +561,7 @@
       cq:2
     },
     {
-      q:`To help bring in a new system, each department was asked to name somebody whom staff could go to. All ten names that came back are managers. Few people have gone to them. What should the project manager do?`,
+      q:`A new system is changing every sprint, and it goes live on a fixed date. To help bring it in, each department was asked to name somebody whom staff could go to. All ten names that came back are managers. Few people have gone to them. What should the project manager do?`,
       why:`Every office has somebody that people turn to, and it's rarely the one with the title. Those are the ones that a change spreads through. Asking managers to make time is a fair try, but few people like to look lost in front of their boss.`,
       task:`B7`,
       domain:`Business Environment`,
@@ -603,7 +603,7 @@
       a:2
     },
     {
-      q:`In May, a bank's branches will get a new till system. Two other projects have picked May as well, for new uniforms and new opening hours. What should the project manager do?`,
+      q:`A new till system has been built in sprints, and a fixed plan has it going into a bank's branches in May. Two other projects have picked May as well, for new uniforms and new opening hours. What should the project manager do?`,
       why:`Each project sees one change, and a branch sees three in the same week. They've got to be planned as one. Moving yours out of the way might be how it ends, and nobody will know that until the three have talked.`,
       task:`B7`,
       domain:`Business Environment`,
