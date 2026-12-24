@@ -21,6 +21,7 @@ const COURSES = win.HALCYON_COURSES.filter(c => c.status === "live");
    Each is only ignored as a "Failed to load resource" 404 for that URL shape. Anything else fails the test. */
 const IGNORE_404 = [
   /\/cast\/(v2\/)?voice\/[\w-]+\.mp3$/,
+  /^\/api\/metar$/, // the live weather lab: this test server has no API, so the lab shows its sample report, on purpose
   /\/audio\/(v2\/)?pages\/[\w-]+\/timings\.json$/,
   /\/audio\/(v2\/)?(audiobook|bookmarks)\.json$/,
   /\/audio\/(v2\/)?(pages\/[\w-]+\/)?[\w-]+\.mp3$/, // mp3s are on R2 and untracked since 2026-10-12, so a CI checkout has none

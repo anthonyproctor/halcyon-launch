@@ -549,7 +549,7 @@ html.fzopen,html.fzopen body{overflow:hidden}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .upshelf{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px}.upshelf b{font-family:var(--story);font-size:var(--fs-lead);font-weight:600}.upshelf p{margin:0;font-size:var(--fs-ui)}.upshelf .upstat{margin:4px 0}.upshelf .linkbtn{align-self:flex-start;margin-top:auto}
 .upsec{border-top:1px solid var(--line);padding-top:24px;margin-top:24px}
-.upfinale{display:grid;gap:16px}.upfinale img{width:100%;aspect-ratio:5/2;object-fit:cover;border-radius:var(--r-md);border:1px solid var(--line);display:block}
+.upfinale{display:grid;gap:16px}@media (min-width:641px){.upfinale .upcover{aspect-ratio:auto;min-height:220px;padding:24px 28px}}.upfinale img{width:100%;aspect-ratio:5/2;object-fit:cover;border-radius:var(--r-md);border:1px solid var(--line);display:block}
 @media (max-width:640px){.upbook{grid-template-columns:minmax(0,1fr);gap:16px}.upcover{aspect-ratio:auto;min-height:0;max-width:none;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 12px;border-radius:var(--r-md)}.upcover b{display:none}.upcover{justify-content:space-between;padding:12px 16px}.upcover .upplace{border-top:0;padding-top:0;margin-top:0}}
 .xyhint{font-size:var(--fs-meta);color:var(--muted);margin:6px 0 0}@media(min-width:760px){.xyhint{display:none}}
 
@@ -1157,7 +1157,7 @@ body.withbar .toast{bottom:calc(var(--mini-h) + var(--s-4) + env(safe-area-inset
 @media (max-width:699px){.contcard .cvtype{padding:var(--s-2) var(--s-3);align-content:center}.contcard .cvtype b{display:none}} /* too small for the title, and the card says it right beside it */
 .cvtype b{font-family:var(--story);font-size:var(--fs-title);font-weight:500;line-height:var(--lh-tight)}
 .cvexam{font-family:var(--mono);font-size:var(--fs-meta);letter-spacing:.06em;text-transform:uppercase;opacity:.85}
-.cv-salvage{background:var(--id-salv-mid)}.cv-cphims{background:var(--id-cphims-teal)}.cv-asep{background:var(--id-asep-purple)}.cv-gh300{background:var(--id-gh-purple)}.cv-lsat{background:var(--id-cisa-top)}.cv-afoqt{background:var(--id-pilot-mid)}
+.cv-pilot{background:var(--id-pilot-hi)}.cv-salvage{background:var(--id-salv-mid)}.cv-cphims{background:var(--id-cphims-teal)}.cv-asep{background:var(--id-asep-purple)}.cv-gh300{background:var(--id-gh-purple)}.cv-lsat{background:var(--id-cisa-top)}.cv-afoqt{background:var(--id-pilot-mid)}
 @media (max-width:860px){.libgrid{grid-template-columns:minmax(0,1fr)}}
 .ctx .xray>.prog{display:none}
 /* a phone: who's in the scene is one row you can swipe, not three rows ahead of the story */

@@ -5,9 +5,11 @@ import fs from 'fs';
 import {segments,stripTags} from './voices.mjs';
 import {introSegs,courseIntroSegs} from './intro_v2.mjs';
 const A=process.argv.slice(2);const [track,nArg,outPath]=A;const n=+nArg;const STORY=A.includes('--story');const CID=A.includes('--course')?A[A.indexOf('--course')+1]:null;const V2=A.includes('--v2')&&!CID;
+const DRAFT=A.includes('--draft'); // --draft: write the script even when someone has no voice yet (tests/mentors.test.mjs); never for a render
 globalThis.window={};
 let C,CO={},SRC='';
-if(CID){new Function('window',fs.readFileSync('courses.js','utf8'))(globalThis.window);CO=window.HALCYON_COURSES.find(c=>c.id===CID);
+if(CID){new Function('window',fs.readFileSync('courses.js','utf8'))(globalThis.window);CO=window.HALCYON_COURSES.find(c=>c.id===CID);CO={...CO,...window.HALCYON_MENTOR(CO,n)}; // this chapter's teacher (Payload changes teachers with its story), the same setting engine.js reads
+ 
   SRC=fs.readFileSync(`courses/${CID}/full/ch${String(n).padStart(2,'0')}.js`,'utf8');new Function('window',SRC)(globalThis.window);C=window.HALCYON_DATA[CID][track].find(c=>c.num===n)}
 else{const file=track==='ref'?`chapters/ch${n}.js`:`full/${V2?'v2/':''}ch${String(n).padStart(2,'0')}.js`;
 if(V2){new Function('window',fs.readFileSync('full/v2/preview.js','utf8'))(globalThis.window);CO={leads:window.HALCYON_V2.course.leads}}
@@ -24,7 +26,9 @@ const VJ=JSON.parse(fs.readFileSync(new URL('./gemini_voices.json',import.meta.u
 {const ck=CID||'pmp',cast=VJ.courses[ck]||{};
  const who=[...new Set([...SRC.matchAll(/<prop\b(?:[^>"]|"[^"]*")*?\sdata-who=\\?"([^"\\]+)/g)].map(m=>m[1]))];
  const miss=who.filter(w=>!cast[w]&&!(ck==='pmp'&&VJ.default[w]));
- if(miss.length){console.error(`pages.mjs: ${ck} ch${n}: a prop is voiced by ${miss.join(', ')}, with no voice for ${miss.length>1?'them':'that name'} in tools/gemini_voices.json courses.${ck}. Cast ${miss.length>1?'them':'it'} there, or fix the data-who, before building narration. No fallback.`);process.exit(2)}}
+ if(miss.length){console.error(`pages.mjs: ${ck} ch${n}: a prop is voiced by ${miss.join(', ')}, with no voice for ${miss.length>1?'them':'that name'} in tools/gemini_voices.json courses.${ck}. Cast ${miss.length>1?'them':'it'} there, or fix the data-who, before building narration. No fallback.`);if(!DRAFT)process.exit(2)}
+ // a book whose teacher changes (courses.js mentors): the new teacher needs a voice of their own too
+ if(CO.mentors&&!cast[MV]){console.error(`pages.mjs: ${ck} ch${n}: ${MV} teaches this chapter, with no voice in tools/gemini_voices.json courses.${ck}. Cast them there before building narration. No fallback.`);if(!DRAFT)process.exit(2)}}
 // must match engine.js order(): balanced placement from order.js
 new Function('window',fs.readFileSync('order.js','utf8'))(globalThis.window);
 globalThis.window.HalcyonOrder.build([{key:(track==='ref'?'ref':'full')+C.num+'dec',items:C.scenes.map(sc=>({id:sc.id,n:sc.opts.length,correct:sc.opts.findIndex(o=>o.best)}))}]);

@@ -54,7 +54,7 @@ window.HALCYON_REVIEW.pilot={
       {name:"Alcohol", where:"91.17", d:"Not within 8 hours of a drink, not under the influence, not at 0.04 or more, not on a drug that hurts your judgment. The AIM's 12 to 24 hours is advice, not the rule.", ch:5, sec:2},
       {name:"Oxygen", where:"91.211", d:"Crew uses it after 30 minutes above 12,500 up to 14,000, the whole time above 14,000, and above 15,000 everyone aboard must be provided it.", ch:3, sec:1},
       {name:"VFR fuel", where:"91.151", d:"Enough to the first intended landing plus 30 minutes by day, 45 at night, at normal cruise.", ch:7, sec:0},
-      {name:"After scuba", where:"AIM", d:"12 hours without decompression stops, 24 with them, before flying up to 8,000 feet. 24 hours before going higher.", ch:8, sec:8}
+      {name:"After scuba", where:"AIM", d:"12 hours without decompression stops, 24 with them, before flying up to 8,000 feet. 24 hours before going higher.", ch:5, sec:4}
     ]},
     {group:"The airplane's paperwork", items:[
       {name:"Documents aboard", where:"AROW, 91.203", d:"Airworthiness certificate (displayed), registration, operating limitations, weight and balance. The maintenance records stay on the ground.", ch:2, sec:5},
@@ -96,6 +96,7 @@ window.HALCYON_REVIEW.pilot={
     ]},
     {group:"On the chart and off it", items:[
       {name:"Special use airspace", d:"Prohibited (P) and restricted (R) are regulatory: stay out, or get permission when R is active. MOAs, alert (A) and warning (W) areas are cautions. Controlled firing areas aren't charted.", ch:9, sec:6},
+      {name:"SFRA and ADIZ", where:"Part 93, 91.161 and Part 99", d:"Washington's SFRA: flight plan, two way radio and an assigned code, plus free FAA training for VFR within 60 NM. An ADIZ: flight plan, two way radio, and an assigned code, not 1200.", ch:9, sec:6},
       {name:"Military training routes", d:"Four digits: no segment above 1,500 AGL. Three digits: at least one segment above it.", ch:6, sec:2},
       {name:"Sectional numbers", d:"Obstruction top in bold MSL with its height AGL in parentheses. The maximum elevation figure in each grid square. The airport data block gives elevation, lighting, longest runway and CTAF.", ch:9, sec:6},
       {name:"TFRs and NOTAMs", where:"91.137 to 91.145", d:"TFRs are FDC NOTAMs, and most aren't on the chart. Checking them is part of preflight.", ch:9, sec:7}
@@ -109,12 +110,14 @@ window.HALCYON_REVIEW.pilot={
     {group:"Airports and traffic", items:[
       {name:"The pattern", d:"1,000 AGL for propeller airplanes unless published. Join at 45 degrees to midfield downwind. Left turns unless marked or assigned.", ch:6, sec:0},
       {name:"Segmented circle", d:"The wind cone's big end points into the wind. Land into it, then read the pattern indicator for that runway.", ch:6, sec:1},
+      {name:"Tetrahedron and MULTICOM", d:"The small end of a tetrahedron points the way to land, and it isn't a wind indicator. No tower and no UNICOM: self announce on 122.9.", ch:6, sec:1},
       {name:"Right of way", where:"91.113", d:"Distress first. Then balloon, glider, towing or refueling, airship, everyone else. Converging: the one on the right. Head on: both turn right. Overtaking: the one being passed has the right of way, and the one passing goes right. Landing: the lower one, without cutting in.", ch:6, sec:2},
       {name:"Wake turbulence", d:"Worst behind heavy, clean, slow airplanes, and in a light quartering tailwind. Land past their touchdown, lift off before their rotation.", ch:11, sec:4},
       {name:"Markings and signs", d:"Hold on the solid side of the hold line. Red with white letters is mandatory. A black sign with yellow letters tells you where you are, a yellow sign with black letters tells you where to go.", ch:11, sec:5},
       {name:"Airport lights", d:"PAPI: two white and two red is on path. White and green beacon: civil land airport. Taxiways blue. Pilot controlled lights: 7, 5 or 3 clicks in 5 seconds, 15 minutes.", ch:9, sec:2},
+      {name:"Centerline and touchdown lights", d:"Centerline: white, then red and white from 3,000 feet to go, then all red for the last 1,000. Touchdown zone: white bars in the first 3,000 feet.", ch:9, sec:2},
       {name:"LAHSO and red lights", d:"You can decline LAHSO, and students shouldn't take it. Red runway status lights mean stop and call ATC, even with a clearance.", ch:11, sec:6},
-      {name:"Taxiing in wind", d:"Quartering headwind: yoke into the wind, elevator neutral. Quartering tailwind: yoke away from the wind and held forward.", ch:5, sec:10}
+      {name:"Taxiing in wind", d:"Quartering headwind: yoke into the wind, elevator neutral. Quartering tailwind: yoke away from the wind and held forward.", ch:5, sec:11}
     ]}
   ],
   codes:[
@@ -129,6 +132,7 @@ window.HALCYON_REVIEW.pilot={
     {group:"TAF and time", items:[
       {name:"Valid period", f:"TAF KXYZ 251720Z 2518/2618", means:"Issued, then valid from and to. A TAF covers 5 SM around the runways.", ex:"Valid 1800Z on the 25th to 1800Z on the 26th.", ch:4, sec:2},
       {name:"Change groups", f:"FM260200 / TEMPO 2520/2524 / PROB30", means:"FM replaces everything from that time. TEMPO is short changes, an hour or less each, under half the period. PROB30 is a 30 percent chance.", ex:"FM260200 is a whole new forecast from 0200Z on the 26th.", ch:4, sec:2},
+      {name:"Older change groups", f:"PROB40 / BECMG 2522/2524", means:"The FAA's test figure is an older TAF, so you may see these. PROB40 is a 40 percent chance. BECMG is a gradual change over the hours listed.", ex:"The Weather Service now uses only PROB30 and leaves BECMG out.", ch:4, sec:2},
       {name:"Zulu to local", f:"Mountain Daylight = UTC minus 6, Standard = UTC minus 7", means:"Convert before you decide anything.", ex:"1800Z is noon MDT, 1100 MST.", ch:4, sec:2}
     ]},
     {group:"Winds and temperatures aloft (FB)", items:[
@@ -150,7 +154,9 @@ window.HALCYON_REVIEW.pilot={
     {group:"Hazards", items:[
       {name:"Stable and unstable air", d:"Stable: stratus, smooth air, steady rain, poor visibility. Unstable: cumulus, bumps, showers, good visibility. An inversion is stable.", ch:3, sec:2},
       {name:"Fronts", d:"Every front brings a wind shift. Cold fronts are fast and showery with clearing behind. Warm fronts are slow, layered and low visibility ahead.", ch:4, sec:0},
-      {name:"Thunderstorms", d:"Cumulus stage is updrafts. Mature starts when rain reaches the ground. Dissipating is downdrafts. Microburst: headwind, then downdraft, then tailwind.", ch:10, sec:5},
+      {name:"Highs, lows and wind", d:"Northern hemisphere: clockwise and out around a high, counterclockwise and in around a low. Close isobars mean strong wind. Friction near the ground makes the surface wind cut across toward the low.", ch:4, sec:0},
+      {name:"Thunderstorms", d:"Cumulus stage is updrafts. Mature starts when rain reaches the ground. Dissipating is downdrafts.", ch:8, sec:8},
+      {name:"Microburst", d:"Headwind first, then the downdraft, then a tailwind that eats your airspeed. On a dry day the only warning may be virga or a ring of dust.", ch:10, sec:5},
       {name:"Fog", d:"Radiation fog on clear, calm nights. Advection fog when moist air moves over cooler ground. Upslope fog needs wind pushing air uphill.", ch:3, sec:5},
       {name:"Icing and frost", d:"Structural ice needs visible moisture and freezing temperatures. Clear ice is worse than rime. Frost comes off completely before flight.", ch:3, sec:5},
       {name:"Mountain wave", d:"Lenticular clouds mark it, and rotor under the crests can be severe to extreme.", ch:3, sec:5}
@@ -166,11 +172,11 @@ window.HALCYON_REVIEW.pilot={
       {name:"Altimeter not reset", f:"Error ≈ (setting in the window minus the local setting) x 1,000 feet", means:"From high pressure to low without resetting, the altimeter reads higher than you are.", ex:"Window 30.10, local 29.90: you're about 200 feet lower than it shows.", ch:3, sec:6}
     ]},
     {group:"Weight and balance", note:"One running example: empty 1,500 lb at 39.0 in, front seats 340 lb at 37.0, 40 gallons of fuel at 48.0, a 50 lb bag at 95.0.", items:[
-      {name:"Fuel weight", f:"Avgas = 6 lb per gallon", means:"Turn gallons into pounds before anything else.", ex:"40 gallons x 6 = 240 lb.", ch:7, sec:6},
-      {name:"Moment", f:"Moment = weight x arm", means:"Pound inches. Arms are measured from the datum, positive aft.", ex:"Front seats: 340 x 37.0 = 12,580.", ch:7, sec:6},
-      {name:"CG", f:"CG = total moment / total weight", means:"Then check it against the envelope.", ex:"58,500 + 12,580 + 11,520 + 4,750 = 87,350; 87,350 / 2,130 = 41.0 inches aft of the datum.", ch:7, sec:6},
-      {name:"Weight shift", f:"Change in CG = weight moved x distance moved / total weight", means:"Rearrange it for whatever the question leaves out.", ex:"Move the bag from 95 to 73 inches: 50 x 22 / 2,130 = 0.5, so the CG goes forward to about 40.5.", ch:7, sec:6},
-      {name:"Useful load", f:"Useful load = maximum weight minus basic empty weight", means:"Pilot, passengers, baggage, usable fuel and drainable oil.", ex:"2,300 minus 1,500 = 800 lb.", ch:7, sec:5}
+      {name:"Fuel weight", f:"Avgas = 6 lb per gallon", means:"Turn gallons into pounds before anything else.", ex:"40 gallons x 6 = 240 lb.", ch:7, sec:7},
+      {name:"Moment", f:"Moment = weight x arm", means:"Pound inches. Arms are measured from the datum, positive aft.", ex:"Front seats: 340 x 37.0 = 12,580.", ch:7, sec:7},
+      {name:"CG", f:"CG = total moment / total weight", means:"Then check it against the envelope.", ex:"58,500 + 12,580 + 11,520 + 4,750 = 87,350; 87,350 / 2,130 = 41.0 inches aft of the datum.", ch:7, sec:7},
+      {name:"Weight shift", f:"Change in CG = weight moved x distance moved / total weight", means:"Rearrange it for whatever the question leaves out.", ex:"Move the bag from 95 to 73 inches: 50 x 22 / 2,130 = 0.5, so the CG goes forward to about 40.5.", ch:7, sec:7},
+      {name:"Useful load", f:"Useful load = maximum weight minus basic empty weight", means:"Pilot, passengers, baggage, usable fuel and drainable oil.", ex:"2,300 minus 1,500 = 800 lb.", ch:7, sec:6}
     ]},
     {group:"Wind and turns", items:[
       {name:"Crosswind component", f:"Crosswind = wind x sin(angle). Headwind = wind x cos(angle).", means:"Runways, ATIS and tower winds are magnetic. METAR and TAF winds are true.", ex:"Runway 35, tower wind 020 at 20: angle 30°, crosswind 20 x 0.5 = 10 knots, headwind about 17.", ch:6, sec:3},
@@ -183,9 +189,10 @@ window.HALCYON_REVIEW.pilot={
       {name:"Time, speed, distance", f:"Time = distance / groundspeed", means:"Hours times 60 for minutes.", ex:"135 NM at 90 knots = 1.5 hours, 90 minutes.", ch:10, sec:3},
       {name:"Fuel with reserve", f:"Fuel = burn x (time + 0.5 hour by day, or 0.75 at night)", means:"91.151 reserve, to the first intended landing.", ex:"1.5 hours at 8 gph: day 8 x 2.0 = 16 gallons; night 8 x 2.25 = 18.", ch:7, sec:0},
       {name:"Compass chain", f:"TC ± WCA = TH ± variation = MH ± deviation = CH", means:"East is least, west is best. Right wind correction adds.", ex:"TC 090, 6° right = TH 096, 10° east = MH 086, deviation +2 = CH 088.", ch:10, sec:2},
-      {name:"60 to 1 rule", f:"Degrees off = miles off x 60 / miles flown", means:"About 1 mile off for each degree, every 60 miles.", ex:"4 NM off after 40 NM: 4 x 60 / 40 = 6° off course.", ch:8, sec:10},
+      {name:"60 to 1 rule", f:"Degrees off = miles off x 60 / miles flown", means:"About 1 mile off for each degree, every 60 miles.", ex:"4 NM off after 40 NM: 4 x 60 / 40 = 6° off course.", ch:7, sec:5},
       {name:"VOR time to station", f:"Minutes = seconds for the bearing change / degrees of change", means:"Put the station off your wingtip and time it.", ex:"10° in 90 seconds = 9 minutes to the station.", ch:9, sec:5},
-      {name:"Glide distance", f:"About 1.5 NM per 1,000 feet AGL in the 172N, in still air", means:"Best glide, flaps up. Wind changes the answer.", ex:"6,000 AGL: about 9 NM.", ch:7, sec:9},
+      {name:"VOR and DME range", f:"Low VOR: 40 NM. Terminal VOR: 25 NM.", means:"DME reads the slant distance, off most when you're high and close.", ex:"Right over the station at about 6,000 feet, DME reads 1 mile.", ch:9, sec:5},
+      {name:"Glide distance", f:"About 1.5 NM per 1,000 feet AGL in the 172N, in still air", means:"Best glide, flaps up. Wind changes the answer.", ex:"6,000 AGL: about 9 NM.", ch:7, sec:10},
       {name:"Pro rata share", f:"Least the pilot pays = (fuel + oil + airport fees + rental) / everyone aboard", means:"Count the pilot. Nothing else is shareable.", ex:"$360 rental + $40 landing fee, pilot and 3 friends: 400 / 4 = $100.", ch:2, sec:8},
       {name:"Calendar months", f:"Count to the last day of the month", means:"Medicals, flight reviews, annuals and the knowledge test window all run to month end.", ex:"Flight review on September 3, 2026: good through September 30, 2028.", ch:11, sec:11}
     ]}
@@ -193,16 +200,19 @@ window.HALCYON_REVIEW.pilot={
   aero:[
     {group:"How it flies", items:[
       {name:"Four forces", d:"In straight, level, unaccelerated flight the opposing forces are equal. Lift greater than weight means a climb is starting.", ch:1, sec:1},
+      {name:"How a wing lifts", d:"Faster air over the curved top has lower pressure (Bernoulli). The wing also turns air downward, and the air pushes back (Newton).", ch:1, sec:1},
+      {name:"Drag and L/D max", d:"Parasite drag grows with speed, induced drag shrinks. Total drag is lowest where they cross. That's L/D max, and it's best glide speed.", ch:3, sec:8},
+      {name:"Stability", d:"Static is the first tendency after a bump. Dynamic is what happens over time. Dihedral helps in roll, the vertical tail in yaw.", ch:7, sec:8},
       {name:"Axes and controls", d:"Ailerons roll, elevator pitches, rudder yaws. Aileron alone yaws the nose away from the turn: adverse yaw.", ch:1, sec:3},
       {name:"Trim tab", d:"Relieves control pressure, and moves opposite the elevator.", ch:1, sec:3},
       {name:"Left turning tendencies", d:"Torque, spiraling slipstream, P factor (the descending right blade bites more) and gyroscopic precession. Worst at high power, low airspeed and high angle of attack. Right rudder fixes it.", ch:6, sec:7},
-      {name:"Stalls", d:"A wing stalls at its critical angle of attack, at any airspeed or attitude. Recovery starts by reducing the angle of attack.", ch:5, sec:7},
+      {name:"Stalls", d:"A wing stalls at its critical angle of attack, at any airspeed or attitude. Recovery starts by reducing the angle of attack.", ch:5, sec:8},
       {name:"Spins", d:"A stall plus yaw. Power idle, ailerons neutral, full opposite rudder, brisk forward elevator.", ch:6, sec:8},
       {name:"Maneuvering speed", d:"VA drops as weight drops. In the 172N: 97 KIAS at 2,300 lb, 89 at 1,950, 80 at 1,600. It isn't marked on the dial.", ch:3, sec:9},
-      {name:"Ground effect", d:"Less induced drag within about a wingspan of the ground. It can lift you off before the airplane can climb.", ch:7, sec:5},
+      {name:"Ground effect", d:"Less induced drag within about a wingspan of the ground. It can lift you off before the airplane can climb.", ch:7, sec:6},
       {name:"Slow flight", d:"Flown with no stall warning under ACS 6C, airspeed plus 10, minus 0. Behind the power curve, pitch holds airspeed and power holds altitude.", ch:3, sec:8},
       {name:"Steep turns", d:"About 45° of bank. The outside wing goes faster and makes more lift, so the bank tends to steepen. If the nose drops, take out bank before adding back pressure.", ch:3, sec:10},
-      {name:"Ground reference", d:"Around a point, the steepest bank is where groundspeed is highest, heading downwind. The shallowest is upwind.", ch:7, sec:8}
+      {name:"Ground reference", d:"Around a point, the steepest bank is where groundspeed is highest, heading downwind. The shallowest is upwind.", ch:7, sec:9}
     ]},
     {group:"The airspeed indicator", note:"The 172N's marks, in KIAS.", items:[
       {name:"White arc, 41 to 85", d:"Flap range. Bottom is VSO, stall in landing configuration. Top is VFE, maximum flap extended speed.", ch:6, sec:6},
@@ -211,8 +221,9 @@ window.HALCYON_REVIEW.pilot={
       {name:"Red line, 160", d:"VNE, never exceed.", ch:6, sec:6}
     ]},
     {group:"Engine and systems", items:[
-      {name:"Magnetos", d:"Make their own spark, so an electrical failure doesn't stop the engine. A broken P lead leaves a mag hot. No drop on the mag check is a problem too.", ch:5, sec:8},
+      {name:"Magnetos", d:"Make their own spark, so an electrical failure doesn't stop the engine. A broken P lead leaves a mag hot. No drop on the mag check is a problem too.", ch:5, sec:9},
       {name:"Carburetor ice", d:"First sign with a fixed pitch prop is lost RPM. Carb heat with ice: RPM drops, then rises. The mixture gets richer as you climb.", ch:2, sec:4},
+      {name:"Constant speed propeller", d:"Throttle sets manifold pressure, propeller control sets RPM. Adding power: propeller, then throttle. Taking it off: throttle, then propeller.", ch:2, sec:4},
       {name:"Detonation", d:"Too lean, too hot, or the wrong grade of fuel.", ch:2, sec:4},
       {name:"Ammeter", d:"Shows whether the alternator is charging or the battery is carrying the load.", ch:4, sec:9},
       {name:"Pitot static failures", d:"Blocked static: altimeter frozen, VSI at zero. Blocked pitot and drain: airspeed acts like an altimeter. Alternate static reads a little high.", ch:3, sec:6},
@@ -225,7 +236,7 @@ window.HALCYON_REVIEW.pilot={
     {r:"Count calendar months to the end of the month.", why:"An annual done any day in August is good through August 31 the next year.", ch:2, sec:5},
     {r:"The PIC decides.", why:"Final authority for the flight and the one who says the airplane is in condition for safe flight.", ch:1, sec:4},
     {r:"Students never carry passengers.", why:"Not by day, not at night, not if a friend asks nicely.", ch:6, sec:10},
-    {r:"Stall recovery starts with angle of attack.", why:"Lower the nose first, then wings level and power.", ch:5, sec:7},
+    {r:"Stall recovery starts with angle of attack.", why:"Lower the nose first, then wings level and power.", ch:5, sec:8},
     {r:"Disoriented? Believe the instruments.", why:"Your inner ear lies in turns, accelerations and the dark.", ch:8, sec:7},
     {r:"Ask for help early.", why:"Urgency starts at doubt about position, fuel or weather. Lost? Climb, then use every resource.", ch:8, sec:2},
     {r:"Engine fire: fuel off. Alternator out: shed load.", why:"Then land, at the nearest suitable airport for the alternator.", ch:8, sec:1},
@@ -233,15 +244,15 @@ window.HALCYON_REVIEW.pilot={
     {r:"Flight following never replaces see and avoid.", why:"It's workload permitting, and it isn't a clearance into Class B.", ch:4, sec:8},
     {r:"Datalink weather is a strategy tool.", why:"The picture shows where weather was. Use it to go around an area, not between two cells.", ch:9, sec:4},
     {r:"The rule beats the recommendation.", why:"8 hours is the reg and 12 to 24 is the AIM's advice. Pick the one the question asks for.", ch:5, sec:2},
-    {r:"Name the hazardous attitude, then its antidote.", why:"Anti-authority, impulsivity, invulnerability, macho, resignation. The test gives you a thought and wants the match.", ch:5, sec:4},
-    {r:"External pressure feeds get-there-itis.", why:"It's the E in PAVE, and managing it is the biggest key to risk management.", ch:5, sec:5},
-    {r:"Personal minimums only get tighter.", why:"Set them ahead of time, and never loosen them to finish one flight.", ch:5, sec:6},
+    {r:"Name the hazardous attitude, then its antidote.", why:"Anti-authority, impulsivity, invulnerability, macho, resignation. The test gives you a thought and wants the match.", ch:5, sec:5},
+    {r:"External pressure feeds get-there-itis.", why:"It's the E in PAVE, and managing it is the biggest key to risk management.", ch:5, sec:6},
+    {r:"Personal minimums only get tighter.", why:"Set them ahead of time, and never loosen them to finish one flight.", ch:5, sec:7},
     {r:"Mark it and move on.", why:"Two minutes a question, most need far less. A blank is wrong, so answer everything.", ch:10, sec:11}
   ],
   contrasts:[
     {topic:"Pressure vs. density altitude", l:["Pressure altitude","Density altitude"], a:"Height above the 29.92 datum. Read it with 29.92 set.", b:"Pressure altitude corrected for temperature. What the airplane feels.", ch:2, sec:1},
-    {topic:"VX vs. VY", l:["VX","VY"], a:"Best angle. Most height per distance, for clearing obstacles.", b:"Best rate. Most height per minute.", ch:7, sec:5},
-    {topic:"Forward vs. aft CG", l:["Forward","Aft"], a:"More stable, higher stall speed, heavier flare, a little slower.", b:"Less stable, lighter controls, a little faster, harder stall and spin recovery.", ch:7, sec:7},
+    {topic:"VX vs. VY", l:["VX","VY"], a:"Best angle. Most height per distance, for clearing obstacles.", b:"Best rate. Most height per minute.", ch:7, sec:6},
+    {topic:"Forward vs. aft CG", l:["Forward","Aft"], a:"More stable, higher stall speed, heavier flare, a little slower.", b:"Less stable, lighter controls, a little faster, harder stall and spin recovery.", ch:7, sec:8},
     {topic:"Cold vs. warm front", l:["Cold front","Warm front"], a:"Fast and steep, showers or storms, then clearing and gusty wind.", b:"Slow and gentle, layered cloud, steady rain and fog ahead.", ch:4, sec:0},
     {topic:"FM vs. TEMPO", l:["FM","TEMPO"], a:"A whole new set of conditions from that time on.", b:"Short changes, an hour or less each, covering under half the period.", ch:4, sec:2},
     {topic:"Clear vs. rime ice", l:["Clear","Rime"], a:"Glossy and heavy, from large supercooled drops. Worse.", b:"Rough and milky, from small drops.", ch:3, sec:5},
@@ -250,8 +261,8 @@ window.HALCYON_REVIEW.pilot={
     {topic:"Flight review vs. passenger currency", l:["61.56","61.57"], a:"Can you fly as PIC at all? Every 24 calendar months.", b:"Can you carry passengers? 3 takeoffs and landings in 90 days.", ch:11, sec:11},
     {topic:"Night for logging vs. night for passengers", l:["Logging night","Night passengers"], a:"End of evening civil twilight to the start of morning civil twilight.", b:"1 hour after sunset to 1 hour before sunrise. Position lights are a third clock: sunset to sunrise.", ch:9, sec:0},
     {topic:"Flashing green", l:["On the ground","In the air"], a:"Cleared to taxi.", b:"Return for landing.", ch:4, sec:10},
-    {topic:"Best glide vs. minimum sink", l:["Best glide","Minimum sink"], a:"Farthest distance per foot of altitude. 65 KIAS in the 172N.", b:"Slower. Longest time aloft, less distance.", ch:7, sec:9},
-    {topic:"Forced vs. precautionary landing", l:["Forced","Precautionary"], a:"You have to land now. Flight can't continue.", b:"You choose to, because going on is possible but unwise.", ch:7, sec:9},
+    {topic:"Best glide vs. minimum sink", l:["Best glide","Minimum sink"], a:"Farthest distance per foot of altitude. 65 KIAS in the 172N.", b:"Slower. Longest time aloft, less distance.", ch:7, sec:10},
+    {topic:"Forced vs. precautionary landing", l:["Forced","Precautionary"], a:"You have to land now. Flight can't continue.", b:"You choose to, because going on is possible but unwise.", ch:7, sec:10},
     {topic:"Hypemic vs. histotoxic hypoxia", l:["Hypemic","Histotoxic"], a:"Blood can't carry oxygen. Carbon monoxide.", b:"Cells can't use it. Alcohol, drugs, poisons.", ch:3, sec:1},
     {topic:"Hyperventilation vs. hypoxia", l:["Hyperventilation","Hypoxia"], a:"Too much breathing. Slow down, talk out loud.", b:"Too little oxygen. Get to oxygen or lower.", ch:5, sec:1},
     {topic:"Narrow vs. wide runway", l:["Narrower than usual","Wider than usual"], a:"Looks high, so you fly low.", b:"Looks low, so you fly high.", ch:9, sec:3},

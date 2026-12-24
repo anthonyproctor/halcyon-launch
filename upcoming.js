@@ -47,13 +47,14 @@ window.HALCYON_UPCOMING={
   },
 
   shelf:{
-    title:"More chapters on the way",
-    intro:"Books you can start today. Each one shows how many chapters are out, and the rest are being written.",
+    title:"Books you can start today",
+    intro:"Each one shows how many chapters are out, and what's still being made.",
+    written:["salvage"], // every chapter is out to read and the audiobook is still being recorded: the pill says Fully written
     ids:["salvage","cphims","lsat","asep","gh300"] // cphims: rebuilt as No Match, 2026-12-21
   },
 
   finale:{
-    course:"pilot", title:"Payload", status:"In production", art:"/courses/pilot/art/full-ch01.svg",
+    course:"pilot", title:"Payload", status:"Fully written", cover:{line:"Eagle", place:"Eagle, Colorado", exam:"Private pilot"}, // a title card until the book has its own art
     paras:[
       "Callum Brody is a big mountain skier still paying for the fall in Alaska that nearly ended his career. He takes his first flying lesson at Eagle, and that night, asleep in his truck by the airport fence, he watches a stranger read his name off the door.",
       "All 12 chapters are out to read now. The audiobook is on the way."

@@ -2,6 +2,7 @@
 // Danny's Logbook picks its own ambience loops (cockpit, ramp, hangar, airfield, a briefing room for lessons), and a lesson,
 // decision or debrief page shows its scene picture when courses/<id>/art/scenes/<key>.svg exists (assets.js lists it).
 import { test, expect } from "@playwright/test";
+import { goSec } from "./fixtures/frame.mjs";
 
 async function toLesson(page, route) {
   await page.goto(route);
@@ -11,7 +12,7 @@ async function toLesson(page, route) {
   await expect(page.locator("#page .lesson").first()).toBeVisible();
 }
 
-test("Danny's Logbook ch1 lesson: Abby is in the In this scene strip, first", async ({ page }) => {
+test("Payload ch1 lesson: Abby is in the In this scene strip, first", async ({ page }) => {
   await toLesson(page, "/#pilot/full/1");
   const first = page.locator("#page .xray .xp").first();
   await expect(first).toHaveAttribute("data-x", "abby");
@@ -22,7 +23,7 @@ test("Commission ch1 lesson: Vern is in the In this scene strip", async ({ page 
   await expect(page.locator('#page .xray .xp[data-x="vern"]')).toHaveCount(1);
 });
 
-test("Danny's Logbook ambience: lessons in the briefing room, flying in the cockpit, the ramp for a run-up; other books unchanged", async ({ page }) => {
+test("Payload ambience: lessons in the briefing room, flying in the cockpit, the ramp for a run-up; other books unchanged", async ({ page }) => {
   await page.goto("/#pilot/full/1");
   await expect(page.locator("#fnext")).toBeVisible({ timeout: 15_000 });
   const r = await page.evaluate(() => [window.__amb("", "lesson"), window.__amb("We leveled off at 5,500 feet and I trimmed for cruise.", ""),
@@ -46,8 +47,11 @@ test("a scene picture shows on the lesson page when its file is listed, and noth
   await toLesson(page, "/#pilot/full/1");
   const listed = await page.evaluate(() => (window.HALCYON_ASSETS || []).includes("courses/pilot/art/scenes/f1-lesson.svg"));
   const pic = page.locator("#page .scenepic img");
-  if (listed) await expect(pic).toHaveAttribute("src", /courses\/pilot\/art\/scenes\/f1-lesson\.svg$/);
-  else await expect(pic).toHaveCount(0);
+  expect(listed).toBe(false); await expect(pic).toHaveCount(0); // the old book's pictures are off Payload (2026-12-24)
+  await page.goto("about:blank"); await page.goto("/#asep/full/1"); await expect(page.locator("#fnext")).toBeVisible({ timeout: 15_000 });
+  const scene = await page.evaluate(() => (window.HALCYON_ASSETS || []).find(f => /^courses\/asep\/art\/scenes\/f1s\d+\.(jpg|svg)$/.test(f))), k = +/f1s(\d+)/.exec(scene)[1];
+  await goSec(page, { label: /^Decision 1:/ }); if (k === 1) await expect(page.locator("#page .scenepic img")).toHaveAttribute("src", new RegExp(scene.replace(/\./g, "\\.")));
+  await page.goto("about:blank");
   await page.goto("/#cphims/full/1");
   await expect(page.locator("#fnext")).toBeVisible({ timeout: 15_000 });
   await page.locator("#fnext").click();
@@ -63,4 +67,13 @@ test("lesson.after: Hearth's Full edition plays the lesson after the crisis scen
       return { after: c.lesson.after, second: L[1], at: L.indexOf("lesson"), prev: L[L.indexOf("lesson") - 1], count: L.filter(k => k === "lesson").length }; });
   });
   for (const x of r) { expect(x.second).not.toBe("lesson"); expect(x.count).toBe(1); expect(x.prev === x.after || x.prev === "drill" || x.prev === "exercise").toBeTruthy(); }
+});
+
+test("No Cure, No Pay ambience: the sea, the hull and the weather, never an office, a hospital or a server room; words match whole", async ({ page }) => {
+  await page.goto("/#salvage/full/1"); await expect(page.locator("#fnext")).toBeVisible({ timeout: 15_000 });
+  const amb = L => page.evaluate(L => L.map(([t, k]) => window.__amb(t, k || "")), L);
+  expect(await amb([["", "lesson"], ["Nothing to match here."], ["The hospital rang the office about the server."], ["It rained all morning."], ["The wind got up."], ["The generator went off next to my head."], ["We went down into the engine room."], ["She put the kettle on in the kitchen."]]))
+    .toEqual(["surf", "surf", "surf", "rain", "wind", "testcell", "hangar", "morning"]);
+  await page.goto("about:blank"); await page.goto("/#cisa/full/1"); await expect(page.locator("#fnext")).toBeVisible({ timeout: 15_000 });
+  expect(await amb([["He walked toward the door and heard it crack."], ["It struck him in the brainstorm."], ["The racks were off."], ["She worked nights on the ward."], ["A truck went by."]])).toEqual(["office", "office", "servers", "hospital", "car"]);
 });

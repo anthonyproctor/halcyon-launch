@@ -2,7 +2,7 @@
 //   intros      intros.js has words (what came before, or who's who) for every published chapter
 //   recaps      a recaps file with a recap for every page: the opening, the lesson, each decision and the ending
 //   portraits   a picture for every person in the cast list
-//   cover       a Library cover (engine.js COVER_ART) whose file exists
+//   cover       a Library cover picture (engine.js COVER_ART) whose file exists; a plain title card counts as missing
 //   banners     a banner picture for every chapter
 //   scenes      a picture for every decision (a gap is a chapter number when the whole chapter has none, else the decision's id)
 //   diagrams    at least one teaching diagram (figs/dia-*) in every chapter
@@ -24,14 +24,12 @@ import vm from "node:vm";
 
 const GAPS = {
   salvage: {
-    banners: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
-    scenes: ["f1s1", "f1s3", "f1s4", "f1s5", "f1s6", "f1s7", "f1s8", "f1s9", "f1s10", "f1s12", 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+    banners: [6, 7, 8, 9, 10, 11, 12],
+    scenes: ["f1s1", "f1s4", "f1s6", "f1s7", "f1s9", "f1s10", "f2s1", "f2s3", "f2s5", "f2s6", "f2s7", "f2s8", "f2s9", "f2s11", "f2s12", "f3s1", "f3s2", "f3s3", "f3s4", "f3s6", "f3s7", "f3s9", "f3s10", "f3s11", "f4s1", "f4s2", "f4s3", "f4s4", "f4s5", "f4s6", "f4s8", "f4s9", "f4s10", "f5s1", "f5s2", "f5s3", "f5s4", "f5s5", "f5s6", "f5s7", "f5s11", "f5s12", 6, 7, 8, 9, 10, 11, 12],
     audio: [6, 7, 8, 9, 10, 11, 12],
-    labs: "all",
     guide: "all",
     voices: "all",
     badges: "all",
-    ambience: "all",
     welcome: "all",
   },
   cphims: {
@@ -73,8 +71,10 @@ const GAPS = {
   },
   pilot: {
     recaps: "all",
-    portraits: ["callum", "jules", "tavo", "dex", "voss", "rourke", "nestor", "sasha", "pryce", "hermosillo", "keeper", "talia", "simone"],
-    scenes: ["f1s1", "f1s3", "f2s9", "f2s10", "f3s4", "f3s5", "f3s6", "f3s12", "f4s1", "f4s6", "f4s7", "f4s8", "f5s1", "f5s5", "f5s10", "f5s11", "f6s5", "f6s8", "f6s9", "f7s1", "f7s3", "f7s6", "f7s8", "f7s12", "f8s4", "f8s7", "f9s3", "f9s6", "f9s11", "f10s2", "f10s3", "f10s5", "f11s1", "f11s8", "f11s11", "f11s12", "f12s5", "f12s6", "f12s7"],
+    portraits: "all",
+    cover: "all",
+    banners: "all",
+    scenes: "all",
     audio: "all",
     guide: "all",
     voices: "all",

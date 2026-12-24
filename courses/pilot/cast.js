@@ -2,7 +2,7 @@
 // given chapter. Chapters 1 to 12 are written: every card and section is safe for the chapter it unlocks at and true on every decision
 // path, written from courses/pilot/full/ch01.js to ch12.js. Add later sections as chapters land, and never unlock a fact before its chapter.
 // No intro lines yet: a card's intro is what its "Hear" button plays, and the old samples in cast/voice are the old story
-// (Danny's Logbook), so nobody gets one until the new cast is recorded. Abby, Marisol and Biscuit keep their portraits.
+// (Danny's Logbook), so nobody gets one until the new cast is recorded. The old portraits are off the picture list too (tools/asset_manifest.mjs RETIRED).
 (function(){
 const D=window.HALCYON_DATA=window.HALCYON_DATA||{};
 const C=D.pilot=D.pilot||{};

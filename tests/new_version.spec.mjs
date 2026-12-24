@@ -117,6 +117,15 @@ test("an open quiz: no reload and no notice until it's left", async ({ page }) =
   await goSec(page, { label: /^Opening/ }); await expect(note(page)).toBeVisible(); await settled(page, 1);
 });
 
+test("a phone opened again right on a half finished quiz: never reloaded, not even untouched in the first seconds, and what's picked stays", async ({ page }) => {
+  await returning(page, "#cisa/full/1"); await open(page, "#cisa/full/1"); await goSec(page, { label: /^Quiz/ }); await expect(page.locator("#quizform")).toBeVisible();
+  await page.goto("about:blank"); page.loads = 0; await page.goto(url("#cisa/full/1")); await expect(page.locator("#quizform")).toBeVisible({ timeout: 20_000 }); // back on the quiz, nothing touched yet
+  deploy(); await update(page); await tookOver(page); await settled(page, 1); await expect(note(page)).toHaveCount(0);
+  for (const q of [0, 1, 2]) await page.locator(`#quizform input[name=q${q}]`).first().check();
+  for (let i = 0; i < 3; i++) { await kick(page); await page.waitForTimeout(500) } // locked and unlocked
+  await settled(page, 1); await expect(note(page)).toBeHidden(); expect(await page.locator("#quizform input:checked").count()).toBe(3); expect(await title(page)).not.toBe(NEW);
+});
+
 test("an open practice exam: no reload and no notice, and the Library brings the new version", async ({ page }) => {
   await returning(page, "#cisa/mock/1"); await open(page, "#cisa/mock/1"); await page.locator("#exam").click(); await expect(page.locator("#mocktime")).toBeVisible();
   await page.locator("#page input[name=mq]").first().check(); deploy(); await update(page); await tookOver(page); await kick(page);

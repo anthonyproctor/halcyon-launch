@@ -319,7 +319,7 @@ C.mock.push({ part:`M3: Practice exam 3`, questions:[
         `Illustration A`,
         `Illustration D`],
   a:1, why:`On a two bar VASI the near bar is the lower row and the far bar the upper. On the glide path the near bar shows white and the far bar red, red over white, which is A. All white, as in C, means high. All red, as in D, means low (AIM 2-1-2).`,
-  task:`III.A`, domain:`Airport and flight` },
+  task:`III.B`, domain:`Airport and flight` },
 
 { fig:`<prop type="img" src="courses/pilot/figs/fig-sectional-20.webp" title="Figure 20. Sectional Chart Excerpt" alt="FAA figure 20, sectional chart excerpt of a coastal area with airports, airspace boundaries and numbered red markers at the points the questions ask about" w="1600" h="2128"></prop>`,
   q:`Using the figure, you'll land at Newport News/Williamsburg (PHF) at night, after the tower has closed. On what frequency should you self-announce?`,

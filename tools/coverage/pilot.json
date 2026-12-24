@@ -39,7 +39,7 @@
     {"ch": 11, "sec": 11, "h": "After: passengers, reviews, and what's next", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 906
+   "depth": 914
   },
   {
    "id": "PA.I.A.K2",
@@ -120,10 +120,11 @@
    "refs": [
     {"ch": 1, "sec": 0, "h": "The road to a private pilot certificate", "auto": true},
     {"ch": 6, "sec": 9, "h": "What has to be true before I get out", "auto": true},
+    {"ch": 9, "sec": 8, "h": "Medicals, papers, and your address", "auto": true},
     {"ch": 10, "sec": 7, "h": "Dolly's papers, and what you can sign", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 220
+   "depth": 246
   },
   {
    "id": "PA.I.A.K5",
@@ -386,12 +387,11 @@
    "refs": [
     {"ch": 2, "sec": 6, "h": "Required equipment, and flying with something broken", "auto": true},
     {"ch": 2, "sec": 7, "h": "What the tracking sites see", "auto": true},
-    {"ch": 5, "sec": 9, "h": "Ice where it doesn't belong", "auto": true},
-    {"ch": 7, "sec": 5, "h": "Weight: the number you control", "auto": true},
-    {"ch": 8, "sec": 0, "h": "Switches off, and the walkaround after", "auto": true}
+    {"ch": 5, "sec": 10, "h": "Ice where it doesn't belong", "auto": true},
+    {"ch": 7, "sec": 6, "h": "Weight: the number you control", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 201
+   "depth": 181
   },
   {
    "id": "PA.I.B.K4",
@@ -516,7 +516,7 @@
     {"ch": 4, "sec": 2, "h": "The TAF, and what time it really is", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 192
+   "depth": 201
   },
   {
    "id": "PA.I.C.K2d",
@@ -658,7 +658,7 @@
     {"ch": 4, "sec": 2, "h": "The TAF, and what time it really is", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 138
+   "depth": 142
   },
   {
    "id": "PA.I.C.K3c",
@@ -706,7 +706,7 @@
     {"ch": 3, "sec": 2, "h": "Rising air cools: lapse rates, cloud bases, and stability", "auto": true},
     {"ch": 3, "sec": 5, "h": "Fog, frost, icing, and mountain wave", "auto": true},
     {"ch": 4, "sec": 1, "h": "The METAR, one group at a time", "auto": true},
-    {"ch": 5, "sec": 9, "h": "Ice where it doesn't belong", "auto": true}
+    {"ch": 5, "sec": 10, "h": "Ice where it doesn't belong", "auto": true}
    ],
    "status": "independently assessed",
    "depth": 263
@@ -734,7 +734,7 @@
     {"ch": 4, "sec": 0, "h": "Air masses and fronts", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 285
+   "depth": 289
   },
   {
    "id": "PA.I.C.K3f",
@@ -758,7 +758,7 @@
    "refs": [
     {"ch": 3, "sec": 2, "h": "Rising air cools: lapse rates, cloud bases, and stability", "auto": true},
     {"ch": 4, "sec": 1, "h": "The METAR, one group at a time", "auto": true},
-    {"ch": 8, "sec": 9, "h": "An old forecast, and the sky", "auto": true}
+    {"ch": 8, "sec": 8, "h": "An old forecast, and the sky", "auto": true}
    ],
    "status": "independently assessed",
    "depth": 272
@@ -811,7 +811,7 @@
     {"ch": 3, "sec": 3, "h": "Winds aloft and the prog charts", "auto": true},
     {"ch": 3, "sec": 4, "h": "AIRMETs, SIGMETs, and PIREPs", "auto": true},
     {"ch": 7, "sec": 4, "h": "Mountains, canyons, and the 2,000 foot ask", "auto": true},
-    {"ch": 8, "sec": 9, "h": "An old forecast, and the sky", "auto": true},
+    {"ch": 8, "sec": 8, "h": "An old forecast, and the sky", "auto": true},
     {"ch": 10, "sec": 5, "h": "Storms out here", "auto": true}
    ],
    "status": "independently assessed",
@@ -837,7 +837,7 @@
    ],
    "refs": [
     {"ch": 3, "sec": 5, "h": "Fog, frost, icing, and mountain wave", "auto": true},
-    {"ch": 5, "sec": 9, "h": "Ice where it doesn't belong", "auto": true}
+    {"ch": 5, "sec": 10, "h": "Ice where it doesn't belong", "auto": true}
    ],
    "status": "independently assessed",
    "depth": 131
@@ -868,7 +868,7 @@
     {"ch": 4, "sec": 1, "h": "The METAR, one group at a time", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 196
+   "depth": 200
   },
   {
    "id": "PA.I.C.K3k",
@@ -890,10 +890,10 @@
     {"ch": 1, "sec": 4, "h": "Who's in charge, and what you check first", "auto": true},
     {"ch": 2, "sec": 1, "h": "Density altitude, and why July is a different airport", "auto": true},
     {"ch": 3, "sec": 5, "h": "Fog, frost, icing, and mountain wave", "auto": true},
-    {"ch": 5, "sec": 9, "h": "Ice where it doesn't belong", "auto": true}
+    {"ch": 5, "sec": 10, "h": "Ice where it doesn't belong", "auto": true}
    ],
    "status": "practiced",
-   "depth": 328
+   "depth": 337
   },
   {
    "id": "PA.I.C.K3l",
@@ -964,7 +964,7 @@
     "cross[- ]country (flight )?planning"
    ],
    "refs": [
-    {"ch": 8, "sec": 10, "h": "Lost", "auto": true},
+    {"ch": 7, "sec": 5, "h": "Lost", "auto": true},
     {"ch": 9, "sec": 6, "h": "Special use airspace, and the rest of the chart", "auto": true},
     {"ch": 10, "sec": 0, "h": "Pilotage: matching the chart to the dirt", "auto": true},
     {"ch": 10, "sec": 1, "h": "Dead reckoning, and the wind triangle", "auto": true},
@@ -1018,7 +1018,7 @@
     {"ch": 7, "sec": 2, "h": "How high: the hemisphere and the floor under you", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 54
+   "depth": 46
   },
   {
    "id": "PA.I.D.K3a",
@@ -1044,8 +1044,8 @@
     {"ch": 2, "sec": 2, "h": "What thin air does to the engine, the prop, and the wing", "auto": true},
     {"ch": 7, "sec": 2, "h": "How high: the hemisphere and the floor under you", "auto": true},
     {"ch": 7, "sec": 4, "h": "Mountains, canyons, and the 2,000 foot ask", "auto": true},
-    {"ch": 7, "sec": 8, "h": "Ground reference: flying a shape over the ground", "auto": true},
-    {"ch": 7, "sec": 9, "h": "When the engine quits", "auto": true},
+    {"ch": 7, "sec": 9, "h": "Ground reference: flying a shape over the ground", "auto": true},
+    {"ch": 7, "sec": 10, "h": "When the engine quits", "auto": true},
     {"ch": 10, "sec": 1, "h": "Dead reckoning, and the wind triangle", "auto": true},
     {"ch": 10, "sec": 2, "h": "True, magnetic, compass", "auto": true},
     {"ch": 10, "sec": 3, "h": "Time, speed, distance, fuel", "auto": true},
@@ -1053,7 +1053,7 @@
     {"ch": 12, "sec": 1, "h": "How high she'll climb, and what flaps cost", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 366
+   "depth": 357
   },
   {
    "id": "PA.I.D.K3b",
@@ -1083,7 +1083,7 @@
     {"ch": 10, "sec": 3, "h": "Time, speed, distance, fuel", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 510
+   "depth": 519
   },
   {
    "id": "PA.I.D.K3c",
@@ -1174,14 +1174,14 @@
    ],
    "refs": [
     {"ch": 4, "sec": 5, "h": "The veil, the transponder, and ADS-B Out", "auto": true},
+    {"ch": 7, "sec": 5, "h": "Lost", "auto": true},
     {"ch": 8, "sec": 2, "h": "Asking for help", "auto": true},
     {"ch": 8, "sec": 3, "h": "Getting found: ELTs, and what's listening", "auto": true},
-    {"ch": 8, "sec": 9, "h": "An old forecast, and the sky", "auto": true},
-    {"ch": 8, "sec": 10, "h": "Lost", "auto": true},
+    {"ch": 8, "sec": 8, "h": "An old forecast, and the sky", "auto": true},
     {"ch": 10, "sec": 6, "h": "Diverting, and being intercepted", "auto": true}
    ],
    "status": "practiced",
-   "depth": 112
+   "depth": 113
   },
   {
    "id": "PA.I.E.K1",
@@ -1233,7 +1233,7 @@
     {"ch": 10, "sec": 2, "h": "True, magnetic, compass", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 205
+   "depth": 199
   },
   {
    "id": "PA.I.E.K3",
@@ -1255,13 +1255,13 @@
     "ADIZ"
    ],
    "refs": [
-    {"ch": 5, "sec": 5, "h": "PAVE, 3P, and DECIDE", "auto": true},
+    {"ch": 5, "sec": 6, "h": "PAVE, 3P, and DECIDE", "auto": true},
     {"ch": 7, "sec": 0, "h": "Going somewhere", "auto": true},
     {"ch": 8, "sec": 3, "h": "Getting found: ELTs, and what's listening", "auto": true},
     {"ch": 9, "sec": 6, "h": "Special use airspace, and the rest of the chart", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 199
+   "depth": 277
   },
   {
    "id": "PA.I.E.K4",
@@ -1310,14 +1310,14 @@
     {"ch": 2, "sec": 3, "h": "Reading a performance table", "auto": true},
     {"ch": 3, "sec": 9, "h": "What a bank costs", "auto": true},
     {"ch": 4, "sec": 9, "h": "Fuel, oil, and electrical", "auto": true},
-    {"ch": 5, "sec": 8, "h": "Four strokes and two magnetos", "auto": true},
-    {"ch": 5, "sec": 10, "h": "Wind on the ramp, and the point where you quit", "auto": true},
+    {"ch": 5, "sec": 9, "h": "Four strokes and two magnetos", "auto": true},
+    {"ch": 5, "sec": 11, "h": "Wind on the ramp, and the point where you quit", "auto": true},
     {"ch": 6, "sec": 5, "h": "Going around, and the slip", "auto": true},
-    {"ch": 7, "sec": 5, "h": "Weight: the number you control", "auto": true},
-    {"ch": 7, "sec": 6, "h": "Balance: arms, moments, and the box you have to stay in", "auto": true}
+    {"ch": 7, "sec": 6, "h": "Weight: the number you control", "auto": true},
+    {"ch": 7, "sec": 7, "h": "Balance: arms, moments, and the box you have to stay in", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 342
+   "depth": 346
   },
   {
    "id": "PA.I.F.K2a",
@@ -1388,10 +1388,11 @@
     "(flap|takeoff|landing|clean) configuration"
    ],
    "refs": [
-    {"ch": 5, "sec": 8, "h": "Four strokes and two magnetos", "auto": true}
+    {"ch": 3, "sec": 8, "h": "Slow flight", "auto": true},
+    {"ch": 5, "sec": 9, "h": "Four strokes and two magnetos", "auto": true}
    ],
    "status": "explained",
-   "depth": 10
+   "depth": 28
   },
   {
    "id": "PA.I.F.K2d",
@@ -1418,7 +1419,7 @@
     {"ch": 4, "sec": 0, "h": "Air masses and fronts", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 139
+   "depth": 143
   },
   {
    "id": "PA.I.F.K2e",
@@ -1437,11 +1438,11 @@
     "CG (limits|envelope|range)"
    ],
    "refs": [
-    {"ch": 7, "sec": 6, "h": "Balance: arms, moments, and the box you have to stay in", "auto": true},
-    {"ch": 7, "sec": 7, "h": "Forward CG, aft CG, and how each one bites", "auto": true}
+    {"ch": 7, "sec": 7, "h": "Balance: arms, moments, and the box you have to stay in", "auto": true},
+    {"ch": 7, "sec": 8, "h": "Forward CG, aft CG, and how each one bites", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 257
+   "depth": 350
   },
   {
    "id": "PA.I.F.K2f",
@@ -1464,7 +1465,7 @@
     "CG (envelope|limits)"
    ],
    "refs": [
-    {"ch": 7, "sec": 6, "h": "Balance: arms, moments, and the box you have to stay in", "auto": true}
+    {"ch": 7, "sec": 7, "h": "Balance: arms, moments, and the box you have to stay in", "auto": true}
    ],
    "status": "independently assessed",
    "depth": 230
@@ -1492,11 +1493,11 @@
     {"ch": 1, "sec": 1, "h": "Four forces", "auto": true},
     {"ch": 3, "sec": 8, "h": "Slow flight", "auto": true},
     {"ch": 3, "sec": 9, "h": "What a bank costs", "auto": true},
-    {"ch": 5, "sec": 7, "h": "Stalls", "auto": true},
+    {"ch": 5, "sec": 8, "h": "Stalls", "auto": true},
     {"ch": 6, "sec": 7, "h": "Why she pulls left", "auto": true}
    ],
    "status": "practiced",
-   "depth": 243
+   "depth": 337
   },
   {
    "id": "PA.I.G.K1a",
@@ -1520,7 +1521,7 @@
     {"ch": 1, "sec": 2, "h": "Parts of the airplane", "auto": true},
     {"ch": 1, "sec": 3, "h": "Three axes and the controls that move them", "auto": true},
     {"ch": 3, "sec": 10, "h": "Steep turns", "auto": true},
-    {"ch": 5, "sec": 10, "h": "Wind on the ramp, and the point where you quit", "auto": true},
+    {"ch": 5, "sec": 11, "h": "Wind on the ramp, and the point where you quit", "auto": true},
     {"ch": 6, "sec": 4, "h": "Crosswind takeoffs and landings", "auto": true},
     {"ch": 6, "sec": 5, "h": "Going around, and the slip", "auto": true},
     {"ch": 6, "sec": 7, "h": "Why she pulls left", "auto": true},
@@ -1528,7 +1529,7 @@
     {"ch": 8, "sec": 7, "h": "Your inner ear lies", "auto": true}
    ],
    "status": "practiced",
-   "depth": 405
+   "depth": 408
   },
   {
    "id": "PA.I.G.K1b",
@@ -1554,13 +1555,13 @@
     {"ch": 4, "sec": 9, "h": "Fuel, oil, and electrical", "auto": true},
     {"ch": 6, "sec": 5, "h": "Going around, and the slip", "auto": true},
     {"ch": 6, "sec": 6, "h": "The colors on the airspeed indicator", "auto": true},
-    {"ch": 7, "sec": 9, "h": "When the engine quits", "auto": true},
+    {"ch": 7, "sec": 10, "h": "When the engine quits", "auto": true},
     {"ch": 12, "sec": 1, "h": "How high she'll climb, and what flaps cost", "auto": true},
     {"ch": 12, "sec": 2, "h": "The balked landing, by the book", "auto": true},
     {"ch": 12, "sec": 3, "h": "Soft fields, and strips that only go one way", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 442
+   "depth": 445
   },
   {
    "id": "PA.I.G.K1c",
@@ -1586,14 +1587,14 @@
     {"ch": 2, "sec": 2, "h": "What thin air does to the engine, the prop, and the wing", "auto": true},
     {"ch": 2, "sec": 4, "h": "The carburetor, carb ice, and the mixture", "auto": true},
     {"ch": 4, "sec": 9, "h": "Fuel, oil, and electrical", "auto": true},
-    {"ch": 5, "sec": 8, "h": "Four strokes and two magnetos", "auto": true},
-    {"ch": 7, "sec": 9, "h": "When the engine quits", "auto": true},
-    {"ch": 8, "sec": 0, "h": "Switches off, and the walkaround after", "auto": true},
+    {"ch": 5, "sec": 9, "h": "Four strokes and two magnetos", "auto": true},
+    {"ch": 7, "sec": 10, "h": "When the engine quits", "auto": true},
+    {"ch": 8, "sec": 0, "h": "Switches off", "auto": true},
     {"ch": 8, "sec": 1, "h": "Fire, smoke, and electricity", "auto": true},
     {"ch": 12, "sec": 2, "h": "The balked landing, by the book", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 616
+   "depth": 626
   },
   {
    "id": "PA.I.G.K1d",
@@ -1622,7 +1623,7 @@
     {"ch": 12, "sec": 3, "h": "Soft fields, and strips that only go one way", "auto": true}
    ],
    "status": "explained",
-   "depth": 159
+   "depth": 165
   },
   {
    "id": "PA.I.G.K1e",
@@ -1646,7 +1647,7 @@
    "refs": [
     {"ch": 1, "sec": 4, "h": "Who's in charge, and what you check first", "auto": true},
     {"ch": 4, "sec": 9, "h": "Fuel, oil, and electrical", "auto": true},
-    {"ch": 7, "sec": 9, "h": "When the engine quits", "auto": true}
+    {"ch": 7, "sec": 10, "h": "When the engine quits", "auto": true}
    ],
    "status": "independently assessed",
    "depth": 188
@@ -1674,12 +1675,12 @@
     {"ch": 2, "sec": 5, "h": "Airworthiness: the paperwork that makes the airplane legal", "auto": true},
     {"ch": 4, "sec": 5, "h": "The veil, the transponder, and ADS-B Out", "auto": true},
     {"ch": 4, "sec": 9, "h": "Fuel, oil, and electrical", "auto": true},
-    {"ch": 5, "sec": 8, "h": "Four strokes and two magnetos", "auto": true},
-    {"ch": 8, "sec": 0, "h": "Switches off, and the walkaround after", "auto": true},
+    {"ch": 5, "sec": 9, "h": "Four strokes and two magnetos", "auto": true},
+    {"ch": 8, "sec": 0, "h": "Switches off", "auto": true},
     {"ch": 8, "sec": 1, "h": "Fire, smoke, and electricity", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 274
+   "depth": 270
   },
   {
    "id": "PA.I.G.K1g",
@@ -1709,7 +1710,7 @@
     {"ch": 8, "sec": 1, "h": "Fire, smoke, and electricity", "auto": true}
    ],
    "status": "explained",
-   "depth": 194
+   "depth": 190
   },
   {
    "id": "PA.I.G.K1h",
@@ -1844,7 +1845,7 @@
     {"ch": 8, "sec": 1, "h": "Fire, smoke, and electricity", "auto": true}
    ],
    "status": "explained",
-   "depth": 67
+   "depth": 61
   },
   {
    "id": "PA.I.H.K1a",
@@ -1911,7 +1912,7 @@
     "barotrauma"
    ],
    "refs": [
-    {"ch": 8, "sec": 8, "h": "Ears, stomachs, and scuba", "auto": true}
+    {"ch": 5, "sec": 4, "h": "Ears, stomachs, and scuba", "auto": true}
    ],
    "status": "practiced",
    "depth": 99
@@ -1939,7 +1940,7 @@
     {"ch": 8, "sec": 7, "h": "Your inner ear lies", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 152
+   "depth": 151
   },
   {
    "id": "PA.I.H.K1e",
@@ -1959,7 +1960,7 @@
     "sick sacks?"
    ],
    "refs": [
-    {"ch": 8, "sec": 8, "h": "Ears, stomachs, and scuba", "auto": true}
+    {"ch": 5, "sec": 4, "h": "Ears, stomachs, and scuba", "auto": true}
    ],
    "status": "practiced",
    "depth": 38
@@ -2009,7 +2010,7 @@
     {"ch": 9, "sec": 8, "h": "Medicals, papers, and your address", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 73
+   "depth": 70
   },
   {
    "id": "PA.I.H.K1h",
@@ -2031,13 +2032,13 @@
     {"ch": 1, "sec": 4, "h": "Who's in charge, and what you check first", "auto": true},
     {"ch": 5, "sec": 1, "h": "IMSAFE", "auto": true},
     {"ch": 5, "sec": 3, "h": "Tired, thirsty, hungry, cold", "auto": true},
-    {"ch": 5, "sec": 5, "h": "PAVE, 3P, and DECIDE", "auto": true},
+    {"ch": 5, "sec": 6, "h": "PAVE, 3P, and DECIDE", "auto": true},
     {"ch": 8, "sec": 6, "h": "Your eyes at night", "auto": true},
     {"ch": 8, "sec": 7, "h": "Your inner ear lies", "auto": true},
     {"ch": 9, "sec": 8, "h": "Medicals, papers, and your address", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 483
+   "depth": 480
   },
   {
    "id": "PA.I.H.K1i",
@@ -2128,7 +2129,7 @@
    ],
    "refs": [
     {"ch": 5, "sec": 2, "h": "Bottle to throttle", "auto": true},
-    {"ch": 8, "sec": 8, "h": "Ears, stomachs, and scuba", "auto": true}
+    {"ch": 5, "sec": 4, "h": "Ears, stomachs, and scuba", "auto": true}
    ],
    "status": "independently assessed",
    "depth": 156
@@ -2180,7 +2181,7 @@
     {"ch": 5, "sec": 1, "h": "IMSAFE", "auto": true}
    ],
    "status": "practiced",
-   "depth": 146
+   "depth": 207
   },
   {
    "id": "PA.I.H.K4",
@@ -2205,8 +2206,8 @@
    ],
    "refs": [
     {"ch": 5, "sec": 0, "h": "The part that fails most", "auto": true},
-    {"ch": 5, "sec": 5, "h": "PAVE, 3P, and DECIDE", "auto": true},
-    {"ch": 5, "sec": 6, "h": "Personal minimums", "auto": true}
+    {"ch": 5, "sec": 6, "h": "PAVE, 3P, and DECIDE", "auto": true},
+    {"ch": 5, "sec": 7, "h": "Personal minimums", "auto": true}
    ],
    "status": "independently assessed",
    "depth": 335
@@ -2229,11 +2230,11 @@
    ],
    "refs": [
     {"ch": 5, "sec": 1, "h": "IMSAFE", "auto": true},
-    {"ch": 5, "sec": 6, "h": "Personal minimums", "auto": true},
+    {"ch": 5, "sec": 7, "h": "Personal minimums", "auto": true},
     {"ch": 9, "sec": 8, "h": "Medicals, papers, and your address", "auto": true}
    ],
    "status": "explained",
-   "depth": 163
+   "depth": 160
   },
   {
    "id": "PA.II.A.K2",
@@ -2278,11 +2279,10 @@
     "control surfaces"
    ],
    "refs": [
-    {"ch": 1, "sec": 4, "h": "Who's in charge, and what you check first", "auto": true},
-    {"ch": 8, "sec": 0, "h": "Switches off, and the walkaround after", "auto": true}
+    {"ch": 1, "sec": 4, "h": "Who's in charge, and what you check first", "auto": true}
    ],
    "status": "practiced",
-   "depth": 54
+   "depth": 21
   },
   {
    "id": "PA.II.A.K3b",
@@ -2301,11 +2301,10 @@
     "control (hinges|cables)"
    ],
    "refs": [
-    {"ch": 1, "sec": 4, "h": "Who's in charge, and what you check first", "auto": true},
-    {"ch": 8, "sec": 0, "h": "Switches off, and the walkaround after", "auto": true}
+    {"ch": 1, "sec": 4, "h": "Who's in charge, and what you check first", "auto": true}
    ],
    "status": "practiced",
-   "depth": 96
+   "depth": 63
   },
   {
    "id": "PA.II.A.K3c",
@@ -2330,7 +2329,7 @@
     {"ch": 4, "sec": 9, "h": "Fuel, oil, and electrical", "auto": true}
    ],
    "status": "practiced",
-   "depth": 75
+   "depth": 77
   },
   {
    "id": "PA.II.A.K3d",
@@ -2425,13 +2424,12 @@
    "refs": [
     {"ch": 1, "sec": 4, "h": "Who's in charge, and what you check first", "auto": true},
     {"ch": 5, "sec": 1, "h": "IMSAFE", "auto": true},
-    {"ch": 8, "sec": 0, "h": "Switches off, and the walkaround after", "auto": true},
     {"ch": 8, "sec": 1, "h": "Fire, smoke, and electricity", "auto": true},
     {"ch": 11, "sec": 6, "h": "Hold short, and red lights in the pavement", "auto": true},
     {"ch": 12, "sec": 2, "h": "The balked landing, by the book", "auto": true}
    ],
    "status": "practiced",
-   "depth": 285
+   "depth": 258
   },
   {
    "id": "PA.II.B.K3",
@@ -2472,7 +2470,7 @@
     "baggage compartment"
    ],
    "refs": [
-    {"ch": 7, "sec": 5, "h": "Weight: the number you control", "auto": true}
+    {"ch": 7, "sec": 6, "h": "Weight: the number you control", "auto": true}
    ],
    "status": "explained",
    "depth": 19
@@ -2497,7 +2495,7 @@
     "clear prop"
    ],
    "refs": [
-    {"ch": 7, "sec": 9, "h": "When the engine quits", "auto": true}
+    {"ch": 7, "sec": 10, "h": "When the engine quits", "auto": true}
    ],
    "status": "explained",
    "depth": 36
@@ -2541,7 +2539,7 @@
     "starter warning"
    ],
    "refs": [
-    {"ch": 5, "sec": 8, "h": "Four strokes and two magnetos", "auto": true}
+    {"ch": 5, "sec": 9, "h": "Four strokes and two magnetos", "auto": true}
    ],
    "status": "explained",
    "depth": 44
@@ -2563,7 +2561,7 @@
     "starter (stays|remains) engaged"
    ],
    "refs": [
-    {"ch": 5, "sec": 8, "h": "Four strokes and two magnetos", "auto": true}
+    {"ch": 5, "sec": 9, "h": "Four strokes and two magnetos", "auto": true}
    ],
    "status": "explained",
    "depth": 21
@@ -2591,7 +2589,7 @@
     {"ch": 9, "sec": 7, "h": "NOTAMs, and who gets inside a TFR", "auto": true}
    ],
    "status": "explained",
-   "depth": 172
+   "depth": 236
   },
   {
    "id": "PA.II.D.K2",
@@ -2641,7 +2639,7 @@
     {"ch": 11, "sec": 5, "h": "Reading the pavement", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 165
+   "depth": 183
   },
   {
    "id": "PA.II.D.K4",
@@ -2663,7 +2661,7 @@
     {"ch": 6, "sec": 1, "h": "No tower: the circle by the windsock, and the frequency", "auto": true}
    ],
    "status": "explained",
-   "depth": 126
+   "depth": 159
   },
   {
    "id": "PA.II.D.K5",
@@ -2733,7 +2731,7 @@
     {"ch": 6, "sec": 1, "h": "No tower: the circle by the windsock, and the frequency", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 33
+   "depth": 35
   },
   {
    "id": "PA.II.D.K6c",
@@ -2821,7 +2819,7 @@
     "mag drop"
    ],
    "refs": [
-    {"ch": 5, "sec": 8, "h": "Four strokes and two magnetos", "auto": true}
+    {"ch": 5, "sec": 9, "h": "Four strokes and two magnetos", "auto": true}
    ],
    "status": "practiced",
    "depth": 26
@@ -2845,7 +2843,7 @@
    ],
    "refs": [
     {"ch": 2, "sec": 4, "h": "The carburetor, carb ice, and the mixture", "auto": true},
-    {"ch": 5, "sec": 8, "h": "Four strokes and two magnetos", "auto": true}
+    {"ch": 5, "sec": 9, "h": "Four strokes and two magnetos", "auto": true}
    ],
    "status": "practiced",
    "depth": 97
@@ -2869,12 +2867,12 @@
    "refs": [
     {"ch": 3, "sec": 9, "h": "What a bank costs", "auto": true},
     {"ch": 4, "sec": 9, "h": "Fuel, oil, and electrical", "auto": true},
-    {"ch": 5, "sec": 8, "h": "Four strokes and two magnetos", "auto": true},
+    {"ch": 5, "sec": 9, "h": "Four strokes and two magnetos", "auto": true},
     {"ch": 6, "sec": 5, "h": "Going around, and the slip", "auto": true},
-    {"ch": 7, "sec": 6, "h": "Balance: arms, moments, and the box you have to stay in", "auto": true}
+    {"ch": 7, "sec": 7, "h": "Balance: arms, moments, and the box you have to stay in", "auto": true}
    ],
    "status": "explained",
-   "depth": 223
+   "depth": 227
   },
   {
    "id": "PA.III.A.K1",
@@ -2907,7 +2905,7 @@
     {"ch": 10, "sec": 4, "h": "GPS, and the tablet on your knee", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 540
+   "depth": 557
   },
   {
    "id": "PA.III.A.K2",
@@ -2986,15 +2984,16 @@
     {"ch": 4, "sec": 5, "h": "The veil, the transponder, and ADS-B Out", "auto": true},
     {"ch": 4, "sec": 10, "h": "When the radio quits: light guns", "auto": true},
     {"ch": 7, "sec": 3, "h": "The transponder and ADS-B: on means on", "auto": true},
+    {"ch": 7, "sec": 5, "h": "Lost", "auto": true},
     {"ch": 8, "sec": 1, "h": "Fire, smoke, and electricity", "auto": true},
     {"ch": 8, "sec": 2, "h": "Asking for help", "auto": true},
-    {"ch": 8, "sec": 9, "h": "An old forecast, and the sky", "auto": true},
-    {"ch": 8, "sec": 10, "h": "Lost", "auto": true},
+    {"ch": 8, "sec": 8, "h": "An old forecast, and the sky", "auto": true},
     {"ch": 9, "sec": 5, "h": "The VOR, and a fix from two of them", "auto": true},
+    {"ch": 9, "sec": 6, "h": "Special use airspace, and the rest of the chart", "auto": true},
     {"ch": 10, "sec": 6, "h": "Diverting, and being intercepted", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 428
+   "depth": 460
   },
   {
    "id": "PA.III.A.K5",
@@ -3138,7 +3137,7 @@
     {"ch": 6, "sec": 1, "h": "No tower: the circle by the windsock, and the frequency", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 154
+   "depth": 156
   },
   {
    "id": "PA.III.B.K2",
@@ -3187,7 +3186,7 @@
     {"ch": 6, "sec": 2, "h": "Who gives way", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 209
+   "depth": 211
   },
   {
    "id": "PA.III.B.K4",
@@ -3232,10 +3231,10 @@
    "refs": [
     {"ch": 2, "sec": 1, "h": "Density altitude, and why July is a different airport", "auto": true},
     {"ch": 2, "sec": 3, "h": "Reading a performance table", "auto": true},
-    {"ch": 5, "sec": 10, "h": "Wind on the ramp, and the point where you quit", "auto": true},
+    {"ch": 5, "sec": 11, "h": "Wind on the ramp, and the point where you quit", "auto": true},
     {"ch": 6, "sec": 3, "h": "Wind on the runway", "auto": true},
-    {"ch": 7, "sec": 5, "h": "Weight: the number you control", "auto": true},
-    {"ch": 7, "sec": 9, "h": "When the engine quits", "auto": true},
+    {"ch": 7, "sec": 6, "h": "Weight: the number you control", "auto": true},
+    {"ch": 7, "sec": 10, "h": "When the engine quits", "auto": true},
     {"ch": 10, "sec": 1, "h": "Dead reckoning, and the wind triangle", "auto": true},
     {"ch": 10, "sec": 5, "h": "Storms out here", "auto": true},
     {"ch": 11, "sec": 4, "h": "The air a big airplane leaves behind", "auto": true}
@@ -3260,8 +3259,8 @@
     "V ?sub ?[XY]"
    ],
    "refs": [
-    {"ch": 5, "sec": 7, "h": "Stalls", "auto": true},
-    {"ch": 7, "sec": 5, "h": "Weight: the number you control", "auto": true}
+    {"ch": 5, "sec": 8, "h": "Stalls", "auto": true},
+    {"ch": 7, "sec": 6, "h": "Weight: the number you control", "auto": true}
    ],
    "status": "independently assessed",
    "depth": 30
@@ -3285,7 +3284,7 @@
    ],
    "refs": [
     {"ch": 2, "sec": 3, "h": "Reading a performance table", "auto": true},
-    {"ch": 5, "sec": 8, "h": "Four strokes and two magnetos", "auto": true}
+    {"ch": 5, "sec": 9, "h": "Four strokes and two magnetos", "auto": true}
    ],
    "status": "explained",
    "depth": 23
@@ -3335,11 +3334,11 @@
    "refs": [
     {"ch": 2, "sec": 1, "h": "Density altitude, and why July is a different airport", "auto": true},
     {"ch": 2, "sec": 3, "h": "Reading a performance table", "auto": true},
-    {"ch": 5, "sec": 10, "h": "Wind on the ramp, and the point where you quit", "auto": true},
+    {"ch": 5, "sec": 11, "h": "Wind on the ramp, and the point where you quit", "auto": true},
     {"ch": 6, "sec": 3, "h": "Wind on the runway", "auto": true},
     {"ch": 6, "sec": 4, "h": "Crosswind takeoffs and landings", "auto": true},
-    {"ch": 7, "sec": 5, "h": "Weight: the number you control", "auto": true},
-    {"ch": 7, "sec": 9, "h": "When the engine quits", "auto": true},
+    {"ch": 7, "sec": 6, "h": "Weight: the number you control", "auto": true},
+    {"ch": 7, "sec": 10, "h": "When the engine quits", "auto": true},
     {"ch": 10, "sec": 1, "h": "Dead reckoning, and the wind triangle", "auto": true},
     {"ch": 10, "sec": 5, "h": "Storms out here", "auto": true},
     {"ch": 11, "sec": 4, "h": "The air a big airplane leaves behind", "auto": true}
@@ -3368,10 +3367,10 @@
     {"ch": 6, "sec": 3, "h": "Wind on the runway", "auto": true},
     {"ch": 6, "sec": 4, "h": "Crosswind takeoffs and landings", "auto": true},
     {"ch": 6, "sec": 5, "h": "Going around, and the slip", "auto": true},
-    {"ch": 7, "sec": 8, "h": "Ground reference: flying a shape over the ground", "auto": true}
+    {"ch": 7, "sec": 9, "h": "Ground reference: flying a shape over the ground", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 167
+   "depth": 170
   },
   {
    "id": "PA.IV.C.K1",
@@ -3393,10 +3392,10 @@
    "refs": [
     {"ch": 2, "sec": 1, "h": "Density altitude, and why July is a different airport", "auto": true},
     {"ch": 2, "sec": 3, "h": "Reading a performance table", "auto": true},
-    {"ch": 5, "sec": 10, "h": "Wind on the ramp, and the point where you quit", "auto": true},
+    {"ch": 5, "sec": 11, "h": "Wind on the ramp, and the point where you quit", "auto": true},
     {"ch": 6, "sec": 3, "h": "Wind on the runway", "auto": true},
-    {"ch": 7, "sec": 5, "h": "Weight: the number you control", "auto": true},
-    {"ch": 7, "sec": 9, "h": "When the engine quits", "auto": true},
+    {"ch": 7, "sec": 6, "h": "Weight: the number you control", "auto": true},
+    {"ch": 7, "sec": 10, "h": "When the engine quits", "auto": true},
     {"ch": 10, "sec": 1, "h": "Dead reckoning, and the wind triangle", "auto": true},
     {"ch": 10, "sec": 5, "h": "Storms out here", "auto": true},
     {"ch": 11, "sec": 4, "h": "The air a big airplane leaves behind", "auto": true}
@@ -3421,8 +3420,8 @@
     "V ?sub ?[XY]"
    ],
    "refs": [
-    {"ch": 5, "sec": 7, "h": "Stalls", "auto": true},
-    {"ch": 7, "sec": 5, "h": "Weight: the number you control", "auto": true}
+    {"ch": 5, "sec": 8, "h": "Stalls", "auto": true},
+    {"ch": 7, "sec": 6, "h": "Weight: the number you control", "auto": true}
    ],
    "status": "independently assessed",
    "depth": 30
@@ -3446,7 +3445,7 @@
    ],
    "refs": [
     {"ch": 2, "sec": 3, "h": "Reading a performance table", "auto": true},
-    {"ch": 5, "sec": 8, "h": "Four strokes and two magnetos", "auto": true}
+    {"ch": 5, "sec": 9, "h": "Four strokes and two magnetos", "auto": true}
    ],
    "status": "explained",
    "depth": 23
@@ -3469,11 +3468,11 @@
    ],
    "refs": [
     {"ch": 6, "sec": 5, "h": "Going around, and the slip", "auto": true},
-    {"ch": 7, "sec": 5, "h": "Weight: the number you control", "auto": true},
+    {"ch": 7, "sec": 6, "h": "Weight: the number you control", "auto": true},
     {"ch": 12, "sec": 3, "h": "Soft fields, and strips that only go one way", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 85
+   "depth": 87
   },
   {
    "id": "PA.IV.C.K5",
@@ -3568,11 +3567,11 @@
    "refs": [
     {"ch": 2, "sec": 1, "h": "Density altitude, and why July is a different airport", "auto": true},
     {"ch": 2, "sec": 3, "h": "Reading a performance table", "auto": true},
-    {"ch": 5, "sec": 10, "h": "Wind on the ramp, and the point where you quit", "auto": true},
+    {"ch": 5, "sec": 11, "h": "Wind on the ramp, and the point where you quit", "auto": true},
     {"ch": 6, "sec": 3, "h": "Wind on the runway", "auto": true},
     {"ch": 6, "sec": 4, "h": "Crosswind takeoffs and landings", "auto": true},
-    {"ch": 7, "sec": 5, "h": "Weight: the number you control", "auto": true},
-    {"ch": 7, "sec": 9, "h": "When the engine quits", "auto": true},
+    {"ch": 7, "sec": 6, "h": "Weight: the number you control", "auto": true},
+    {"ch": 7, "sec": 10, "h": "When the engine quits", "auto": true},
     {"ch": 10, "sec": 1, "h": "Dead reckoning, and the wind triangle", "auto": true},
     {"ch": 10, "sec": 5, "h": "Storms out here", "auto": true},
     {"ch": 11, "sec": 4, "h": "The air a big airplane leaves behind", "auto": true}
@@ -3601,10 +3600,10 @@
     {"ch": 6, "sec": 3, "h": "Wind on the runway", "auto": true},
     {"ch": 6, "sec": 4, "h": "Crosswind takeoffs and landings", "auto": true},
     {"ch": 6, "sec": 5, "h": "Going around, and the slip", "auto": true},
-    {"ch": 7, "sec": 8, "h": "Ground reference: flying a shape over the ground", "auto": true}
+    {"ch": 7, "sec": 9, "h": "Ground reference: flying a shape over the ground", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 167
+   "depth": 170
   },
   {
    "id": "PA.IV.E.K1",
@@ -3626,10 +3625,10 @@
    "refs": [
     {"ch": 2, "sec": 1, "h": "Density altitude, and why July is a different airport", "auto": true},
     {"ch": 2, "sec": 3, "h": "Reading a performance table", "auto": true},
-    {"ch": 5, "sec": 10, "h": "Wind on the ramp, and the point where you quit", "auto": true},
+    {"ch": 5, "sec": 11, "h": "Wind on the ramp, and the point where you quit", "auto": true},
     {"ch": 6, "sec": 3, "h": "Wind on the runway", "auto": true},
-    {"ch": 7, "sec": 5, "h": "Weight: the number you control", "auto": true},
-    {"ch": 7, "sec": 9, "h": "When the engine quits", "auto": true},
+    {"ch": 7, "sec": 6, "h": "Weight: the number you control", "auto": true},
+    {"ch": 7, "sec": 10, "h": "When the engine quits", "auto": true},
     {"ch": 10, "sec": 1, "h": "Dead reckoning, and the wind triangle", "auto": true},
     {"ch": 10, "sec": 5, "h": "Storms out here", "auto": true},
     {"ch": 11, "sec": 4, "h": "The air a big airplane leaves behind", "auto": true}
@@ -3654,8 +3653,8 @@
     "V ?sub ?[XY]"
    ],
    "refs": [
-    {"ch": 5, "sec": 7, "h": "Stalls", "auto": true},
-    {"ch": 7, "sec": 5, "h": "Weight: the number you control", "auto": true}
+    {"ch": 5, "sec": 8, "h": "Stalls", "auto": true},
+    {"ch": 7, "sec": 6, "h": "Weight: the number you control", "auto": true}
    ],
    "status": "independently assessed",
    "depth": 30
@@ -3679,7 +3678,7 @@
    ],
    "refs": [
     {"ch": 2, "sec": 3, "h": "Reading a performance table", "auto": true},
-    {"ch": 5, "sec": 8, "h": "Four strokes and two magnetos", "auto": true}
+    {"ch": 5, "sec": 9, "h": "Four strokes and two magnetos", "auto": true}
    ],
    "status": "explained",
    "depth": 23
@@ -3729,11 +3728,11 @@
    "refs": [
     {"ch": 2, "sec": 1, "h": "Density altitude, and why July is a different airport", "auto": true},
     {"ch": 2, "sec": 3, "h": "Reading a performance table", "auto": true},
-    {"ch": 5, "sec": 10, "h": "Wind on the ramp, and the point where you quit", "auto": true},
+    {"ch": 5, "sec": 11, "h": "Wind on the ramp, and the point where you quit", "auto": true},
     {"ch": 6, "sec": 3, "h": "Wind on the runway", "auto": true},
     {"ch": 6, "sec": 4, "h": "Crosswind takeoffs and landings", "auto": true},
-    {"ch": 7, "sec": 5, "h": "Weight: the number you control", "auto": true},
-    {"ch": 7, "sec": 9, "h": "When the engine quits", "auto": true},
+    {"ch": 7, "sec": 6, "h": "Weight: the number you control", "auto": true},
+    {"ch": 7, "sec": 10, "h": "When the engine quits", "auto": true},
     {"ch": 10, "sec": 1, "h": "Dead reckoning, and the wind triangle", "auto": true},
     {"ch": 10, "sec": 5, "h": "Storms out here", "auto": true},
     {"ch": 11, "sec": 4, "h": "The air a big airplane leaves behind", "auto": true}
@@ -3762,10 +3761,10 @@
     {"ch": 6, "sec": 3, "h": "Wind on the runway", "auto": true},
     {"ch": 6, "sec": 4, "h": "Crosswind takeoffs and landings", "auto": true},
     {"ch": 6, "sec": 5, "h": "Going around, and the slip", "auto": true},
-    {"ch": 7, "sec": 8, "h": "Ground reference: flying a shape over the ground", "auto": true}
+    {"ch": 7, "sec": 9, "h": "Ground reference: flying a shape over the ground", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 167
+   "depth": 170
   },
   {
    "id": "PA.IV.M.K1",
@@ -3809,11 +3808,11 @@
    "refs": [
     {"ch": 2, "sec": 1, "h": "Density altitude, and why July is a different airport", "auto": true},
     {"ch": 2, "sec": 3, "h": "Reading a performance table", "auto": true},
-    {"ch": 5, "sec": 10, "h": "Wind on the ramp, and the point where you quit", "auto": true},
+    {"ch": 5, "sec": 11, "h": "Wind on the ramp, and the point where you quit", "auto": true},
     {"ch": 6, "sec": 3, "h": "Wind on the runway", "auto": true},
     {"ch": 6, "sec": 5, "h": "Going around, and the slip", "auto": true},
-    {"ch": 7, "sec": 5, "h": "Weight: the number you control", "auto": true},
-    {"ch": 7, "sec": 9, "h": "When the engine quits", "auto": true},
+    {"ch": 7, "sec": 6, "h": "Weight: the number you control", "auto": true},
+    {"ch": 7, "sec": 10, "h": "When the engine quits", "auto": true},
     {"ch": 10, "sec": 1, "h": "Dead reckoning, and the wind triangle", "auto": true},
     {"ch": 10, "sec": 5, "h": "Storms out here", "auto": true},
     {"ch": 11, "sec": 4, "h": "The air a big airplane leaves behind", "auto": true},
@@ -3846,7 +3845,7 @@
     {"ch": 11, "sec": 7, "h": "The flight, and the numbers", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 130
+   "depth": 133
   },
   {
    "id": "PA.IV.M.K4",
@@ -3947,7 +3946,7 @@
     {"ch": 12, "sec": 2, "h": "The balked landing, by the book", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 272
+   "depth": 275
   },
   {
    "id": "PA.V.A.K1",
@@ -3967,7 +3966,7 @@
    ],
    "refs": [
     {"ch": 3, "sec": 10, "h": "Steep turns", "auto": true},
-    {"ch": 5, "sec": 7, "h": "Stalls", "auto": true},
+    {"ch": 5, "sec": 8, "h": "Stalls", "auto": true},
     {"ch": 6, "sec": 10, "h": "What you still can't do", "auto": true},
     {"ch": 8, "sec": 7, "h": "Your inner ear lies", "auto": true},
     {"ch": 11, "sec": 7, "h": "The flight, and the numbers", "auto": true},
@@ -4003,7 +4002,7 @@
     {"ch": 11, "sec": 7, "h": "The flight, and the numbers", "auto": true}
    ],
    "status": "practiced",
-   "depth": 168
+   "depth": 171
   },
   {
    "id": "PA.V.A.K2b",
@@ -4022,7 +4021,7 @@
    ],
    "refs": [
     {"ch": 3, "sec": 10, "h": "Steep turns", "auto": true},
-    {"ch": 5, "sec": 7, "h": "Stalls", "auto": true},
+    {"ch": 5, "sec": 8, "h": "Stalls", "auto": true},
     {"ch": 11, "sec": 7, "h": "The flight, and the numbers", "auto": true}
    ],
    "status": "independently assessed",
@@ -4049,7 +4048,7 @@
     {"ch": 6, "sec": 6, "h": "The colors on the airspeed indicator", "auto": true}
    ],
    "status": "practiced",
-   "depth": 74
+   "depth": 76
   },
   {
    "id": "PA.V.A.K2d",
@@ -4070,10 +4069,10 @@
    ],
    "refs": [
     {"ch": 3, "sec": 9, "h": "What a bank costs", "auto": true},
-    {"ch": 5, "sec": 7, "h": "Stalls", "auto": true}
+    {"ch": 5, "sec": 8, "h": "Stalls", "auto": true}
    ],
    "status": "practiced",
-   "depth": 52
+   "depth": 53
   },
   {
    "id": "PA.V.A.K2e",
@@ -4114,7 +4113,7 @@
     "division of attention"
    ],
    "refs": [
-    {"ch": 7, "sec": 8, "h": "Ground reference: flying a shape over the ground", "auto": true}
+    {"ch": 7, "sec": 9, "h": "Ground reference: flying a shape over the ground", "auto": true}
    ],
    "status": "independently assessed",
    "depth": 54
@@ -4138,7 +4137,7 @@
    ],
    "refs": [
     {"ch": 6, "sec": 4, "h": "Crosswind takeoffs and landings", "auto": true},
-    {"ch": 7, "sec": 8, "h": "Ground reference: flying a shape over the ground", "auto": true}
+    {"ch": 7, "sec": 9, "h": "Ground reference: flying a shape over the ground", "auto": true}
    ],
    "status": "explained",
    "depth": 58
@@ -4162,8 +4161,8 @@
    ],
    "refs": [
     {"ch": 2, "sec": 2, "h": "What thin air does to the engine, the prop, and the wing", "auto": true},
-    {"ch": 7, "sec": 8, "h": "Ground reference: flying a shape over the ground", "auto": true},
-    {"ch": 7, "sec": 9, "h": "When the engine quits", "auto": true},
+    {"ch": 7, "sec": 9, "h": "Ground reference: flying a shape over the ground", "auto": true},
+    {"ch": 7, "sec": 10, "h": "When the engine quits", "auto": true},
     {"ch": 10, "sec": 1, "h": "Dead reckoning, and the wind triangle", "auto": true},
     {"ch": 10, "sec": 3, "h": "Time, speed, distance, fuel", "auto": true}
    ],
@@ -4187,7 +4186,7 @@
    ],
    "refs": [
     {"ch": 6, "sec": 1, "h": "No tower: the circle by the windsock, and the frequency", "auto": true},
-    {"ch": 7, "sec": 8, "h": "Ground reference: flying a shape over the ground", "auto": true}
+    {"ch": 7, "sec": 9, "h": "Ground reference: flying a shape over the ground", "auto": true}
    ],
    "status": "explained",
    "depth": 91
@@ -4210,7 +4209,7 @@
     "nav log"
    ],
    "refs": [
-    {"ch": 8, "sec": 10, "h": "Lost", "auto": true},
+    {"ch": 7, "sec": 5, "h": "Lost", "auto": true},
     {"ch": 10, "sec": 0, "h": "Pilotage: matching the chart to the dirt", "auto": true},
     {"ch": 10, "sec": 1, "h": "Dead reckoning, and the wind triangle", "auto": true},
     {"ch": 10, "sec": 3, "h": "Time, speed, distance, fuel", "auto": true}
@@ -4242,7 +4241,7 @@
     {"ch": 10, "sec": 2, "h": "True, magnetic, compass", "auto": true}
    ],
    "status": "explained",
-   "depth": 24
+   "depth": 27
   },
   {
    "id": "PA.VI.A.K3",
@@ -4265,7 +4264,7 @@
     {"ch": 9, "sec": 6, "h": "Special use airspace, and the rest of the chart", "auto": true}
    ],
    "status": "practiced",
-   "depth": 54
+   "depth": 48
   },
   {
    "id": "PA.VI.A.K4a",
@@ -4309,7 +4308,7 @@
     {"ch": 7, "sec": 2, "h": "How high: the hemisphere and the floor under you", "auto": true}
    ],
    "status": "explained",
-   "depth": 54
+   "depth": 46
   },
   {
    "id": "PA.VI.A.K4c",
@@ -4329,7 +4328,7 @@
     "(highway|railroad|river) (intersection|crossing|bend)"
    ],
    "refs": [
-    {"ch": 8, "sec": 10, "h": "Lost", "auto": true},
+    {"ch": 7, "sec": 5, "h": "Lost", "auto": true},
     {"ch": 10, "sec": 0, "h": "Pilotage: matching the chart to the dirt", "auto": true}
    ],
    "status": "independently assessed",
@@ -4359,7 +4358,7 @@
     {"ch": 10, "sec": 3, "h": "Time, speed, distance, fuel", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 152
+   "depth": 143
   },
   {
    "id": "PA.VI.A.K5b",
@@ -4404,8 +4403,8 @@
     {"ch": 1, "sec": 0, "h": "The road to a private pilot certificate", "auto": true},
     {"ch": 2, "sec": 2, "h": "What thin air does to the engine, the prop, and the wing", "auto": true},
     {"ch": 7, "sec": 0, "h": "Going somewhere", "auto": true},
-    {"ch": 7, "sec": 8, "h": "Ground reference: flying a shape over the ground", "auto": true},
-    {"ch": 7, "sec": 9, "h": "When the engine quits", "auto": true},
+    {"ch": 7, "sec": 9, "h": "Ground reference: flying a shape over the ground", "auto": true},
+    {"ch": 7, "sec": 10, "h": "When the engine quits", "auto": true},
     {"ch": 9, "sec": 1, "h": "What the certificate needs, and what a student can't do", "auto": true},
     {"ch": 10, "sec": 1, "h": "Dead reckoning, and the wind triangle", "auto": true},
     {"ch": 10, "sec": 3, "h": "Time, speed, distance, fuel", "auto": true}
@@ -4463,10 +4462,10 @@
    ],
    "refs": [
     {"ch": 2, "sec": 4, "h": "The carburetor, carb ice, and the mixture", "auto": true},
-    {"ch": 5, "sec": 8, "h": "Four strokes and two magnetos", "auto": true}
+    {"ch": 5, "sec": 9, "h": "Four strokes and two magnetos", "auto": true}
    ],
    "status": "explained",
-   "depth": 142
+   "depth": 163
   },
   {
    "id": "PA.VI.A.K7",
@@ -4486,7 +4485,7 @@
     "course correction"
    ],
    "refs": [
-    {"ch": 8, "sec": 10, "h": "Lost", "auto": true}
+    {"ch": 7, "sec": 5, "h": "Lost", "auto": true}
    ],
    "status": "independently assessed",
    "depth": 52
@@ -4512,11 +4511,12 @@
     "91\\.171"
    ],
    "refs": [
-    {"ch": 8, "sec": 10, "h": "Lost", "auto": true},
-    {"ch": 9, "sec": 5, "h": "The VOR, and a fix from two of them", "auto": true}
+    {"ch": 7, "sec": 5, "h": "Lost", "auto": true},
+    {"ch": 9, "sec": 5, "h": "The VOR, and a fix from two of them", "auto": true},
+    {"ch": 9, "sec": 6, "h": "Special use airspace, and the rest of the chart", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 246
+   "depth": 309
   },
   {
    "id": "PA.VI.B.K2",
@@ -4537,7 +4537,7 @@
     "direct[- ]to"
    ],
    "refs": [
-    {"ch": 8, "sec": 10, "h": "Lost", "auto": true},
+    {"ch": 7, "sec": 5, "h": "Lost", "auto": true},
     {"ch": 10, "sec": 4, "h": "GPS, and the tablet on your knee", "auto": true}
    ],
    "status": "independently assessed",
@@ -4661,7 +4661,7 @@
     "determine (your )?position"
    ],
    "refs": [
-    {"ch": 8, "sec": 10, "h": "Lost", "auto": true}
+    {"ch": 7, "sec": 5, "h": "Lost", "auto": true}
    ],
    "status": "independently assessed",
    "depth": 21
@@ -4689,14 +4689,15 @@
     {"ch": 4, "sec": 5, "h": "The veil, the transponder, and ADS-B Out", "auto": true},
     {"ch": 4, "sec": 8, "h": "Flight following", "auto": true},
     {"ch": 7, "sec": 1, "h": "Flight plans, and the sheet on the counter", "auto": true},
+    {"ch": 7, "sec": 5, "h": "Lost", "auto": true},
     {"ch": 8, "sec": 2, "h": "Asking for help", "auto": true},
     {"ch": 8, "sec": 3, "h": "Getting found: ELTs, and what's listening", "auto": true},
-    {"ch": 8, "sec": 9, "h": "An old forecast, and the sky", "auto": true},
-    {"ch": 8, "sec": 10, "h": "Lost", "auto": true},
+    {"ch": 8, "sec": 8, "h": "An old forecast, and the sky", "auto": true},
+    {"ch": 9, "sec": 6, "h": "Special use airspace, and the rest of the chart", "auto": true},
     {"ch": 10, "sec": 6, "h": "Diverting, and being intercepted", "auto": true}
    ],
    "status": "explained",
-   "depth": 216
+   "depth": 240
   },
   {
    "id": "PA.VII.A.K1",
@@ -4719,7 +4720,7 @@
    "refs": [
     {"ch": 3, "sec": 7, "h": "How much room over the rocks", "auto": true},
     {"ch": 3, "sec": 8, "h": "Slow flight", "auto": true},
-    {"ch": 5, "sec": 7, "h": "Stalls", "auto": true},
+    {"ch": 5, "sec": 8, "h": "Stalls", "auto": true},
     {"ch": 6, "sec": 7, "h": "Why she pulls left", "auto": true},
     {"ch": 11, "sec": 7, "h": "The flight, and the numbers", "auto": true}
    ],
@@ -4748,18 +4749,18 @@
     {"ch": 3, "sec": 7, "h": "How much room over the rocks", "auto": true},
     {"ch": 3, "sec": 8, "h": "Slow flight", "auto": true},
     {"ch": 3, "sec": 9, "h": "What a bank costs", "auto": true},
-    {"ch": 5, "sec": 7, "h": "Stalls", "auto": true},
+    {"ch": 5, "sec": 8, "h": "Stalls", "auto": true},
     {"ch": 6, "sec": 3, "h": "Wind on the runway", "auto": true},
     {"ch": 6, "sec": 6, "h": "The colors on the airspeed indicator", "auto": true},
     {"ch": 6, "sec": 7, "h": "Why she pulls left", "auto": true},
     {"ch": 6, "sec": 8, "h": "Spins", "auto": true},
     {"ch": 7, "sec": 4, "h": "Mountains, canyons, and the 2,000 foot ask", "auto": true},
-    {"ch": 7, "sec": 5, "h": "Weight: the number you control", "auto": true},
-    {"ch": 7, "sec": 7, "h": "Forward CG, aft CG, and how each one bites", "auto": true},
+    {"ch": 7, "sec": 6, "h": "Weight: the number you control", "auto": true},
+    {"ch": 7, "sec": 8, "h": "Forward CG, aft CG, and how each one bites", "auto": true},
     {"ch": 8, "sec": 7, "h": "Your inner ear lies", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 530
+   "depth": 531
   },
   {
    "id": "PA.VII.B.K2",
@@ -4781,7 +4782,7 @@
    ],
    "refs": [
     {"ch": 3, "sec": 8, "h": "Slow flight", "auto": true},
-    {"ch": 5, "sec": 7, "h": "Stalls", "auto": true},
+    {"ch": 5, "sec": 8, "h": "Stalls", "auto": true},
     {"ch": 6, "sec": 9, "h": "What has to be true before I get out", "auto": true}
    ],
    "status": "independently assessed",
@@ -4805,7 +4806,7 @@
     "overshoot(ing)? final"
    ],
    "refs": [
-    {"ch": 5, "sec": 7, "h": "Stalls", "auto": true},
+    {"ch": 5, "sec": 8, "h": "Stalls", "auto": true},
     {"ch": 6, "sec": 8, "h": "Spins", "auto": true}
    ],
    "status": "independently assessed",
@@ -4830,12 +4831,12 @@
    ],
    "refs": [
     {"ch": 3, "sec": 8, "h": "Slow flight", "auto": true},
-    {"ch": 5, "sec": 7, "h": "Stalls", "auto": true},
+    {"ch": 5, "sec": 8, "h": "Stalls", "auto": true},
     {"ch": 8, "sec": 7, "h": "Your inner ear lies", "auto": true},
     {"ch": 12, "sec": 3, "h": "Soft fields, and strips that only go one way", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 136
+   "depth": 135
   },
   {
    "id": "PA.VII.C.K1",
@@ -4859,18 +4860,18 @@
     {"ch": 3, "sec": 7, "h": "How much room over the rocks", "auto": true},
     {"ch": 3, "sec": 8, "h": "Slow flight", "auto": true},
     {"ch": 3, "sec": 9, "h": "What a bank costs", "auto": true},
-    {"ch": 5, "sec": 7, "h": "Stalls", "auto": true},
+    {"ch": 5, "sec": 8, "h": "Stalls", "auto": true},
     {"ch": 6, "sec": 3, "h": "Wind on the runway", "auto": true},
     {"ch": 6, "sec": 6, "h": "The colors on the airspeed indicator", "auto": true},
     {"ch": 6, "sec": 7, "h": "Why she pulls left", "auto": true},
     {"ch": 6, "sec": 8, "h": "Spins", "auto": true},
     {"ch": 7, "sec": 4, "h": "Mountains, canyons, and the 2,000 foot ask", "auto": true},
-    {"ch": 7, "sec": 5, "h": "Weight: the number you control", "auto": true},
-    {"ch": 7, "sec": 7, "h": "Forward CG, aft CG, and how each one bites", "auto": true},
+    {"ch": 7, "sec": 6, "h": "Weight: the number you control", "auto": true},
+    {"ch": 7, "sec": 8, "h": "Forward CG, aft CG, and how each one bites", "auto": true},
     {"ch": 8, "sec": 7, "h": "Your inner ear lies", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 530
+   "depth": 531
   },
   {
    "id": "PA.VII.C.K2",
@@ -4892,7 +4893,7 @@
    ],
    "refs": [
     {"ch": 3, "sec": 8, "h": "Slow flight", "auto": true},
-    {"ch": 5, "sec": 7, "h": "Stalls", "auto": true},
+    {"ch": 5, "sec": 8, "h": "Stalls", "auto": true},
     {"ch": 6, "sec": 9, "h": "What has to be true before I get out", "auto": true}
    ],
    "status": "independently assessed",
@@ -4915,7 +4916,7 @@
     "steep climb"
    ],
    "refs": [
-    {"ch": 5, "sec": 7, "h": "Stalls", "auto": true}
+    {"ch": 5, "sec": 8, "h": "Stalls", "auto": true}
    ],
    "status": "explained",
    "depth": 20
@@ -4939,12 +4940,12 @@
    ],
    "refs": [
     {"ch": 3, "sec": 8, "h": "Slow flight", "auto": true},
-    {"ch": 5, "sec": 7, "h": "Stalls", "auto": true},
+    {"ch": 5, "sec": 8, "h": "Stalls", "auto": true},
     {"ch": 8, "sec": 7, "h": "Your inner ear lies", "auto": true},
     {"ch": 12, "sec": 3, "h": "Soft fields, and strips that only go one way", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 136
+   "depth": 135
   },
   {
    "id": "PA.VII.D.K1",
@@ -4965,7 +4966,7 @@
    ],
    "refs": [
     {"ch": 6, "sec": 8, "h": "Spins", "auto": true},
-    {"ch": 7, "sec": 7, "h": "Forward CG, aft CG, and how each one bites", "auto": true}
+    {"ch": 7, "sec": 8, "h": "Forward CG, aft CG, and how each one bites", "auto": true}
    ],
    "status": "independently assessed",
    "depth": 87
@@ -5010,10 +5011,10 @@
     "PARE\\b"
    ],
    "refs": [
-    {"ch": 5, "sec": 10, "h": "Wind on the ramp, and the point where you quit", "auto": true},
+    {"ch": 5, "sec": 11, "h": "Wind on the ramp, and the point where you quit", "auto": true},
     {"ch": 6, "sec": 5, "h": "Going around, and the slip", "auto": true},
     {"ch": 6, "sec": 8, "h": "Spins", "auto": true},
-    {"ch": 7, "sec": 7, "h": "Forward CG, aft CG, and how each one bites", "auto": true}
+    {"ch": 7, "sec": 8, "h": "Forward CG, aft CG, and how each one bites", "auto": true}
    ],
    "status": "practiced",
    "depth": 57
@@ -5038,7 +5039,7 @@
     {"ch": 10, "sec": 2, "h": "True, magnetic, compass", "auto": true}
    ],
    "status": "explained",
-   "depth": 24
+   "depth": 27
   },
   {
    "id": "PA.VIII.A.K1b",
@@ -5142,7 +5143,7 @@
     {"ch": 10, "sec": 2, "h": "True, magnetic, compass", "auto": true}
    ],
    "status": "explained",
-   "depth": 24
+   "depth": 27
   },
   {
    "id": "PA.VIII.B.K1b",
@@ -5246,7 +5247,7 @@
     {"ch": 10, "sec": 2, "h": "True, magnetic, compass", "auto": true}
    ],
    "status": "explained",
-   "depth": 24
+   "depth": 27
   },
   {
    "id": "PA.VIII.C.K1b",
@@ -5350,7 +5351,7 @@
     {"ch": 10, "sec": 2, "h": "True, magnetic, compass", "auto": true}
    ],
    "status": "explained",
-   "depth": 24
+   "depth": 27
   },
   {
    "id": "PA.VIII.D.K1b",
@@ -5478,7 +5479,7 @@
     {"ch": 8, "sec": 7, "h": "Your inner ear lies", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 53
+   "depth": 52
   },
   {
    "id": "PA.VIII.E.K3",
@@ -5499,7 +5500,7 @@
     "regain VMC"
    ],
    "refs": [
-    {"ch": 8, "sec": 9, "h": "An old forecast, and the sky", "auto": true}
+    {"ch": 8, "sec": 8, "h": "An old forecast, and the sky", "auto": true}
    ],
    "status": "practiced",
    "depth": 7
@@ -5550,7 +5551,7 @@
     {"ch": 8, "sec": 2, "h": "Asking for help", "auto": true}
    ],
    "status": "explained",
-   "depth": 253
+   "depth": 247
   },
   {
    "id": "PA.VIII.F.K2",
@@ -5571,13 +5572,14 @@
     "GPS"
    ],
    "refs": [
-    {"ch": 8, "sec": 10, "h": "Lost", "auto": true},
+    {"ch": 7, "sec": 5, "h": "Lost", "auto": true},
     {"ch": 9, "sec": 5, "h": "The VOR, and a fix from two of them", "auto": true},
+    {"ch": 9, "sec": 6, "h": "Special use airspace, and the rest of the chart", "auto": true},
     {"ch": 10, "sec": 4, "h": "GPS, and the tablet on your knee", "auto": true},
     {"ch": 10, "sec": 6, "h": "Diverting, and being intercepted", "auto": true}
    ],
    "status": "explained",
-   "depth": 295
+   "depth": 358
   },
   {
    "id": "PA.VIII.F.K3",
@@ -5642,7 +5644,7 @@
     "(power|throttle) (to )?idle"
    ],
    "refs": [
-    {"ch": 5, "sec": 10, "h": "Wind on the ramp, and the point where you quit", "auto": true},
+    {"ch": 5, "sec": 11, "h": "Wind on the ramp, and the point where you quit", "auto": true},
     {"ch": 6, "sec": 8, "h": "Spins", "auto": true},
     {"ch": 8, "sec": 1, "h": "Fire, smoke, and electricity", "auto": true}
    ],
@@ -5695,7 +5697,7 @@
     {"ch": 8, "sec": 1, "h": "Fire, smoke, and electricity", "auto": true}
    ],
    "status": "practiced",
-   "depth": 39
+   "depth": 42
   },
   {
    "id": "PA.IX.B.K1",
@@ -5716,7 +5718,7 @@
    ],
    "refs": [
     {"ch": 1, "sec": 1, "h": "Four forces", "auto": true},
-    {"ch": 7, "sec": 9, "h": "When the engine quits", "auto": true},
+    {"ch": 7, "sec": 10, "h": "When the engine quits", "auto": true},
     {"ch": 9, "sec": 9, "h": "When something happens: NTSB 830", "auto": true},
     {"ch": 11, "sec": 7, "h": "The flight, and the numbers", "auto": true}
    ],
@@ -5740,10 +5742,11 @@
     "maximum glide"
    ],
    "refs": [
-    {"ch": 7, "sec": 9, "h": "When the engine quits", "auto": true}
+    {"ch": 3, "sec": 8, "h": "Slow flight", "auto": true},
+    {"ch": 7, "sec": 10, "h": "When the engine quits", "auto": true}
    ],
    "status": "practiced",
-   "depth": 40
+   "depth": 58
   },
   {
    "id": "PA.IX.B.K2b",
@@ -5762,7 +5765,7 @@
    ],
    "refs": [
     {"ch": 1, "sec": 1, "h": "Four forces", "auto": true},
-    {"ch": 7, "sec": 9, "h": "When the engine quits", "auto": true}
+    {"ch": 7, "sec": 10, "h": "When the engine quits", "auto": true}
    ],
    "status": "practiced",
    "depth": 65
@@ -5785,9 +5788,9 @@
    ],
    "refs": [
     {"ch": 2, "sec": 3, "h": "Reading a performance table", "auto": true},
-    {"ch": 5, "sec": 10, "h": "Wind on the ramp, and the point where you quit", "auto": true},
+    {"ch": 5, "sec": 11, "h": "Wind on the ramp, and the point where you quit", "auto": true},
     {"ch": 6, "sec": 3, "h": "Wind on the runway", "auto": true},
-    {"ch": 7, "sec": 9, "h": "When the engine quits", "auto": true},
+    {"ch": 7, "sec": 10, "h": "When the engine quits", "auto": true},
     {"ch": 10, "sec": 1, "h": "Dead reckoning, and the wind triangle", "auto": true},
     {"ch": 10, "sec": 5, "h": "Storms out here", "auto": true},
     {"ch": 11, "sec": 4, "h": "The air a big airplane leaves behind", "auto": true}
@@ -5813,7 +5816,7 @@
    ],
    "refs": [
     {"ch": 2, "sec": 1, "h": "Density altitude, and why July is a different airport", "auto": true},
-    {"ch": 7, "sec": 9, "h": "When the engine quits", "auto": true}
+    {"ch": 7, "sec": 10, "h": "When the engine quits", "auto": true}
    ],
    "status": "explained",
    "depth": 70
@@ -5837,7 +5840,7 @@
     "spiral down"
    ],
    "refs": [
-    {"ch": 7, "sec": 9, "h": "When the engine quits", "auto": true}
+    {"ch": 7, "sec": 10, "h": "When the engine quits", "auto": true}
    ],
    "status": "explained",
    "depth": 57
@@ -5862,13 +5865,13 @@
    ],
    "refs": [
     {"ch": 2, "sec": 5, "h": "Airworthiness: the paperwork that makes the airplane legal", "auto": true},
-    {"ch": 8, "sec": 0, "h": "Switches off, and the walkaround after", "auto": true},
     {"ch": 8, "sec": 2, "h": "Asking for help", "auto": true},
     {"ch": 8, "sec": 3, "h": "Getting found: ELTs, and what's listening", "auto": true},
-    {"ch": 10, "sec": 6, "h": "Diverting, and being intercepted", "auto": true}
+    {"ch": 10, "sec": 6, "h": "Diverting, and being intercepted", "auto": true},
+    {"ch": 11, "sec": 9, "h": "Postflight, with people near the prop", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 117
+   "depth": 110
   },
   {
    "id": "PA.IX.B.K6",
@@ -5889,14 +5892,14 @@
    ],
    "refs": [
     {"ch": 4, "sec": 5, "h": "The veil, the transponder, and ADS-B Out", "auto": true},
+    {"ch": 7, "sec": 5, "h": "Lost", "auto": true},
     {"ch": 8, "sec": 2, "h": "Asking for help", "auto": true},
     {"ch": 8, "sec": 3, "h": "Getting found: ELTs, and what's listening", "auto": true},
-    {"ch": 8, "sec": 9, "h": "An old forecast, and the sky", "auto": true},
-    {"ch": 8, "sec": 10, "h": "Lost", "auto": true},
+    {"ch": 8, "sec": 8, "h": "An old forecast, and the sky", "auto": true},
     {"ch": 10, "sec": 6, "h": "Diverting, and being intercepted", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 177
+   "depth": 178
   },
   {
    "id": "PA.IX.C.K1",
@@ -5916,7 +5919,7 @@
     "fouled plugs?"
    ],
    "refs": [
-    {"ch": 7, "sec": 9, "h": "When the engine quits", "auto": true},
+    {"ch": 7, "sec": 10, "h": "When the engine quits", "auto": true},
     {"ch": 9, "sec": 9, "h": "When something happens: NTSB 830", "auto": true}
    ],
    "status": "independently assessed",
@@ -6012,7 +6015,7 @@
     {"ch": 8, "sec": 1, "h": "Fire, smoke, and electricity", "auto": true}
    ],
    "status": "explained",
-   "depth": 18
+   "depth": 14
   },
   {
    "id": "PA.IX.C.K2e",
@@ -6034,7 +6037,7 @@
     {"ch": 6, "sec": 5, "h": "Going around, and the slip", "auto": true}
    ],
    "status": "explained",
-   "depth": 12
+   "depth": 15
   },
   {
    "id": "PA.IX.C.K2f",
@@ -6056,7 +6059,7 @@
     {"ch": 8, "sec": 1, "h": "Fire, smoke, and electricity", "auto": true}
    ],
    "status": "explained",
-   "depth": 18
+   "depth": 12
   },
   {
    "id": "PA.IX.C.K3",
@@ -6076,13 +6079,13 @@
     "induction fire"
    ],
    "refs": [
-    {"ch": 5, "sec": 8, "h": "Four strokes and two magnetos", "auto": true},
-    {"ch": 7, "sec": 9, "h": "When the engine quits", "auto": true},
-    {"ch": 8, "sec": 0, "h": "Switches off, and the walkaround after", "auto": true},
+    {"ch": 5, "sec": 9, "h": "Four strokes and two magnetos", "auto": true},
+    {"ch": 7, "sec": 10, "h": "When the engine quits", "auto": true},
+    {"ch": 8, "sec": 0, "h": "Switches off", "auto": true},
     {"ch": 8, "sec": 1, "h": "Fire, smoke, and electricity", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 210
+   "depth": 203
   },
   {
    "id": "PA.IX.C.K4",
@@ -6103,7 +6106,7 @@
     {"ch": 8, "sec": 1, "h": "Fire, smoke, and electricity", "auto": true}
    ],
    "status": "explained",
-   "depth": 18
+   "depth": 12
   },
   {
    "id": "PA.IX.C.K5",
@@ -6147,13 +6150,13 @@
    "refs": [
     {"ch": 2, "sec": 5, "h": "Airworthiness: the paperwork that makes the airplane legal", "auto": true},
     {"ch": 2, "sec": 6, "h": "Required equipment, and flying with something broken", "auto": true},
-    {"ch": 8, "sec": 0, "h": "Switches off, and the walkaround after", "auto": true},
     {"ch": 8, "sec": 2, "h": "Asking for help", "auto": true},
     {"ch": 8, "sec": 3, "h": "Getting found: ELTs, and what's listening", "auto": true},
-    {"ch": 10, "sec": 6, "h": "Diverting, and being intercepted", "auto": true}
+    {"ch": 10, "sec": 6, "h": "Diverting, and being intercepted", "auto": true},
+    {"ch": 11, "sec": 9, "h": "Postflight, with people near the prop", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 125
+   "depth": 118
   },
   {
    "id": "PA.IX.D.K2",
@@ -6175,7 +6178,7 @@
     {"ch": 8, "sec": 1, "h": "Fire, smoke, and electricity", "auto": true}
    ],
    "status": "explained",
-   "depth": 31
+   "depth": 26
   },
   {
    "id": "PA.IX.D.K3a",
@@ -6283,7 +6286,7 @@
     {"ch": 8, "sec": 2, "h": "Asking for help", "auto": true}
    ],
    "status": "explained",
-   "depth": 8
+   "depth": 9
   },
   {
    "id": "PA.XI.A.K1",
@@ -6333,8 +6336,8 @@
    "refs": [
     {"ch": 9, "sec": 2, "h": "Lights on the ground", "auto": true}
    ],
-   "status": "independently assessed",
-   "depth": 209
+   "status": "explained",
+   "depth": 231
   },
   {
    "id": "PA.XI.A.K3",
@@ -6454,7 +6457,7 @@
     {"ch": 6, "sec": 2, "h": "Who gives way", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 133
+   "depth": 135
   },
   {
    "id": "PA.XI.A.K8",
@@ -6501,13 +6504,12 @@
    ],
    "refs": [
     {"ch": 4, "sec": 9, "h": "Fuel, oil, and electrical", "auto": true},
-    {"ch": 5, "sec": 8, "h": "Four strokes and two magnetos", "auto": true},
-    {"ch": 8, "sec": 0, "h": "Switches off, and the walkaround after", "auto": true},
+    {"ch": 5, "sec": 9, "h": "Four strokes and two magnetos", "auto": true},
     {"ch": 9, "sec": 4, "h": "Flying it at night", "auto": true},
     {"ch": 11, "sec": 9, "h": "Postflight, with people near the prop", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 115
+   "depth": 96
   },
   {
    "id": "PA.XII.A.K2",
@@ -6527,13 +6529,12 @@
    ],
    "refs": [
     {"ch": 4, "sec": 9, "h": "Fuel, oil, and electrical", "auto": true},
-    {"ch": 8, "sec": 0, "h": "Switches off, and the walkaround after", "auto": true},
     {"ch": 8, "sec": 2, "h": "Asking for help", "auto": true},
     {"ch": 10, "sec": 6, "h": "Diverting, and being intercepted", "auto": true}
    ],
    "status": "independently assessed",
-   "depth": 110
+   "depth": 55
   }
  ],
- "seeded": "2026-12-21"
+ "seeded": "2026-12-24"
 }

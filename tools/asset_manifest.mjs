@@ -5,12 +5,15 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+// pictures that stay on disk but no longer belong to their book, so the engine never asks for them (2026-12-24): Payload replaced Danny's Logbook, and these
+// .svg banners, scene pictures and portraits are still the old story's. Its teaching diagrams (figs/dia-*) stay. New Payload art goes in as .jpg and is listed
+const RETIRED = [/^courses\/pilot\/(art|art\/scenes|cast)\/[^/]+\.svg$/];
 export function assetList() {
   const dirs = ["art", "art/v2", "cast", "cast/v2"];
   for (const c of fs.readdirSync(path.join(ROOT, "courses"))) for (const d of ["art", "art/scenes", "cast"]) dirs.push(`courses/${c}/${d}`);
   const out = [];
   for (const d of dirs) { let names = []; try { names = fs.readdirSync(path.join(ROOT, d)) } catch (e) { continue }
-    for (const f of names) if (/\.(jpg|jpeg|png|webp|svg)$/i.test(f) && fs.statSync(path.join(ROOT, d, f)).isFile()) out.push(`${d}/${f}`) }
+    for (const f of names) if (/\.(jpg|jpeg|png|webp|svg)$/i.test(f) && fs.statSync(path.join(ROOT, d, f)).isFile() && !RETIRED.some(x => x.test(`${d}/${f}`))) out.push(`${d}/${f}`) }
   return out.sort();
 }
 // exam figure pictures (courses/<id>/figs/*.webp|png, 2026-11-07): the engine warms them into the offline cache with the course's scripts

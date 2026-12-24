@@ -1781,7 +1781,7 @@ def c6_papi():
         y += 90
     s, y = rows(y + 16, [("Usually on the left side", "The glidepath is normally 3 degrees.", INK),
                          ("Obstacle clearance", "Only within 10 degrees of the centerline and a few miles out. Don't start down on it until you're lined up.", RED),
-                         ("Two light PAPI", "Centennial's runway 28 has one. One white and one red is on the glidepath.", INK)], 44)
+                         ("Two light PAPI", "Some runways have only two. One white and one red is on the glidepath.", INK)], 44)
     g += s
     h = y + 12
     return card(h, g, "PAPI"), h
@@ -2020,7 +2020,7 @@ def c7_spin():
         y += h + 12
     s, y = rows(y + 10, [("When it stops", "Neutralize the rudder, then ease out of the dive without pulling hard enough to stall again.", INK),
                          ("Four phases", "Entry, incipient, developed, recovery.", INK2),
-                         ("Why we don't spin Biscuit", "Spins eat altitude fast. North of Wolcott the first turn alone would take you from 11,500 down to the 10,500 floor, so the ACS asks you to know spins, not fly one.", RED)], 44)
+                         ("Why we don't spin Biscuit", "Spins eat altitude fast. North of Wolcott the first turn alone would take you from 11,500 down to 10,500, the floor over the ridge, so the ACS asks you to know spins, not fly one.", RED)], 44)
     g += s
     h = y + 12
     return card(h, g, "Spin recovery"), h
@@ -2245,7 +2245,7 @@ def c8_runwayill():
                       ("Featureless: water, snow, a dark field", "Feels high, so you fly low. At night, the black hole approach.", RED),
                       ("Rain on the windshield", "Feels higher than you are.", RED),
                       ("Haze", "The runway looks farther away, so you end up low.", RED),
-                      ("Very clear air at a high airport", "The runway looks closer, so you end up high. That's Centennial.", TEAL),
+                      ("Very clear air at a high airport", "The runway looks closer, so you end up high. That's Eagle.", TEAL),
                       ("Bright lights, nothing around them", "Look closer, so you fly high.", TEAL)], 44)
     g += s
     s, y = note(y, "Anything that makes you feel high makes you fly low, and low hits things. Check the altimeter, use the PAPI.", 44)
@@ -2377,7 +2377,7 @@ def c9_hemispheric():
     g += T(cx - 90, cy - 40, ["180 to 359", "EVEN", "thousands", "+ 500"], 24, "middle", MAR, lh=30)
     g += T(cx + 86, cy + 100, "7,500, 9,500", 22, "middle", TEAL, 400) + T(cx - 86, cy + 100, "6,500, 8,500", 22, "middle", MAR, 400)
     s, y = rows(530, [("Magnetic course", "Not heading. The rule keeps eastbound and westbound traffic 1,000 feet apart.", INK),
-                      ("Only above 3,000 AGL", "Level cruise more than 3,000 feet above the surface, below 18,000 MSL. Under the Denver shelves you're usually lower than that, and the floors win.", RED)], 44)
+                      ("Only above 3,000 AGL", "Level cruise more than 3,000 feet above the surface, below 18,000 MSL.", RED)], 44)
     g += s
     h = y + 12
     return card(h, g, "Hemispheric rule"), h
@@ -2520,7 +2520,7 @@ def c10_pcl():
         y += 70
     s, y = rows(y + 16, [("Within 5 seconds", "Click the mic on the frequency in the Chart Supplement.", INK),
                          ("Seven first, always", "On some systems three won't wake everything. Start high, then dial it down.", RED),
-                         ("15 minute timer", "It restarts on your last click. Click again overhead or turning final, so the runway doesn't go dark under you.", MAR)], 44)
+                         ("15 minute timer", "It restarts on your last click. Click again overhead or turning base, so the runway doesn't go dark under you.", MAR)], 44)
     g += s
     h = y + 12
     return card(h, g, "Pilot controlled lighting"), h
@@ -2665,7 +2665,7 @@ DIAGRAMS["c11-prorata"] = c11_prorata
 def c11_clocks():
     g = title("The clocks, counted to the end of the month")
     items = [("Third class medical, under 40 at the exam", 60, "calendar months", "April 2026 exam: good through April 30, 2031", TEAL),
-             ("Medical, 40 or older at the exam", 24, "calendar months", "Walt, March 2025: through March 31, 2027", TEAL),
+             ("Medical, 40 or older at the exam", 24, "calendar months", "March 2025 exam: good through March 31, 2027", TEAL),
              ("Flight review, 61.56", 24, "calendar months", "December 2024: good through December 31, 2026", MAR),
              ("Knowledge test, 61.39", 24, "calendar months", "Passed January 2027: through January 31, 2029", MAR),
              ("BasicMed exam", 48, "calendar months", "Plus the online course every 24", INK2),
