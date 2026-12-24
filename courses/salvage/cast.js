@@ -6,6 +6,7 @@ C.cast=C.cast||[];
 C.cast.push(
  {
    id:`tamsin`,
+   intro:`I'm Tamsin Pascoe. When a ship's dying and everybody sensible has got off her, I get on. This one's lying on her side on a rock in the Atlantic, and I've got twenty eight days. If she doesn't float, I don't get paid. I haven't spoken to my twin in two years, and he's holding my rope. Oh, and something in there's knocking.`,
    name:`Tamsin Pascoe`,
    role:`Salvor, 30. The narrator.`,
    firstChapter:1,
@@ -33,6 +34,7 @@ C.cast.push(
  },
  {
    id:`jory`,
+   intro:`Jory Pascoe. I work for the ship's insurer, and I'm Tamsin's twin. I'm the elder, by eleven minutes, and I do think it shows. I count the waves on our dad's watch, so that somebody does. She'll tell you I'm cross with her. I've brought a good coat to a shipwreck to hold a rope for her. You can decide.`,
    name:`Jory Pascoe`,
    role:`Works for the ship's insurer, 30. Tamsin's twin.`,
    firstChapter:1,
@@ -57,6 +59,7 @@ C.cast.push(
  },
  {
    id:`selby`,
+   intro:`Hello, it's Bastian. Bastian Selby. The Halcyon's my ship, I'm afraid. I'm no use on a wreck, I'd only be in the way, so what I do is ring people up and ask how they're getting on. Have you eaten? Nobody ever has. Go and get something hot, love, and ring me back after. I'll be up.`,
    name:`Bastian Selby`,
    role:`Owner of the Halcyon, 43.`,
    firstChapter:1,
@@ -81,6 +84,7 @@ C.cast.push(
  },
  {
    id:`una`,
+   intro:`Skarra harbor. This is Una MacAulay, harbormaster. I read the notices to mariners at ten. If there's a light out, I'll say so, and if there's a gale coming, I'll say that, and I'll use the same voice for both. You'd do well to stay on for the end. That's when I say what's in at the shop.`,
    name:`Una MacAulay`,
    role:`Harbormaster on Skarra, 50.`,
    firstChapter:1,
@@ -105,6 +109,7 @@ C.cast.push(
  },
  {
    id:`greer`,
+   intro:`Greer. I'm the government's salvage officer. If I give an order about a ship, it's done there and then, and you can shout at me afterward. I'm here for the oil. I don't want any of it in the sea. I've got three other wrecks on and a dentist waiting, so tell me the worst bit first, would you?`,
    name:`Greer`,
    role:`The government's salvage officer, 44. They/them.`,
    firstChapter:1,
@@ -124,6 +129,7 @@ C.cast.push(
  },
  {
    id:`zadie`,
+   intro:`I'm Zadie, I'm the naval architect. I work out why ships fall over, and what it'd take to make one change its mind. It's all weight, and where the weight is. Give me the angle and I'm happy. Don't tell me it's about sixty, though. Is it sixty? Go and look again. I'll wait. I've got plenty of pencils.`,
    name:`Zadie`,
    role:`Naval architect, 27.`,
    firstChapter:1,
@@ -143,6 +149,7 @@ C.cast.push(
  },
  {
    id:`dov`,
+   intro:`Dov. I run the divers. I have three, and I had three yesterday, and that is the job. If one of them doesn't like something, we stop. Nobody has to say why, and nobody laughs. I tell you a thing one time. So listen the first time. It's cheaper.`,
    name:`Dov`,
    role:`Dive supervisor, 35.`,
    firstChapter:1,
@@ -162,6 +169,7 @@ C.cast.push(
  },
  {
    id:`murdo`,
+   intro:`Murdo MacAulay, I'm on the crane! You'll hear me before you see me. I do sing, aye. Nobody's asked me to, and one or two have asked me not to. If you're ever dangling off something and a big hook comes down past your nose, that's me, pal. Just clip on, and I'll find you somewhere nice to sit.`,
    name:`Murdo MacAulay`,
    role:`Crane operator, 23.`,
    firstChapter:1,
@@ -182,6 +190,7 @@ C.cast.push(
  },
  {
    id:`ines`,
+   intro:`I am Inês Duarte, second officer of the Halcyon. It's written with a hat on the E. People leave off the hat, and I put it back. I have a torch and the top bunk, and I've been winning at noughts and crosses. She thinks I cheat. She's on the other side of the glass, so what can she do?`,
    name:`Inês Duarte`,
    role:`Second officer of the Halcyon, 28.`,
    firstChapter:2,
@@ -212,6 +221,7 @@ C.cast.push(
  },
  {
    id:`kester`,
+   intro:`I'm Kester. I was first officer on the Halcyon. I've brought soup out for everybody, and proper mugs, because it doesn't taste right out of plastic. Do take one. They're hot, so hold it by the handle. If I'm slow to answer you, I'm sorry. I like to get a thing right. I would like the mugs back, when you've finished.`,
    name:`Kester`,
    role:`First officer of the Halcyon, 36.`,
    firstChapter:2,
@@ -231,6 +241,7 @@ C.cast.push(
  },
  {
    id:`diver`,
+   intro:`I'm one of Dov's three. You'll not see much of me. I'm the bubbles. It's black down there, and you do most of it by feel, so I couldn't tell you what color the ship is. When Dov says down, I sit down, wherever I am. I've sat in some terrible places. It was a puddle, last time.`,
    name:`The diver`,
    role:`One of Dov's three.`,
    firstChapter:2,
@@ -253,6 +264,7 @@ C.cast.push(
  },
  {
    id:`fraser`,
+   intro:`Fraser. I mind a radar for the rocket range, nights mostly, in a hut at the far end of Skarra. It's me and a kettle and whatever's going by. I can't tell you what I've seen. I can tell you there's a form. If you've walked all the way out here in the dark, you'd better have a cup of tea first.`,
    name:`Fraser`,
    role:`Minds a radar at the rocket range, 32.`,
    firstChapter:5,
@@ -272,6 +284,7 @@ C.cast.push(
  },
  {
    id:`quietdiver`,
+   intro:`Basia. I dive for Dov. I come from Gdynia. My English is, I think, forty words, and when I'm tired, ten. In the water is good. In the water nobody has English. On the boat everybody talks, very fast, and says, yes, love, in a minute. I know this one. Minute is long.`,
    name:`Basia`,
    role:`The quiet diver, the third of Dov's three.`,
    firstChapter:6,
@@ -289,6 +302,7 @@ C.cast.push(
  },
  {
    id:`maureen`,
+   intro:`Hello, my bird, it's Maureen, down in Falmouth. I was married to Wilf. I ring Tamsin once a year, on the day, and I don't keep her long. She thinks I don't know who sends me an envelope on the first of the month. Well, it comes with fish scales in it. I've never said. I just give the postman a look.`,
    name:`Maureen`,
    role:`Wilf's widow, in Falmouth.`,
    firstChapter:7,
@@ -306,6 +320,7 @@ C.cast.push(
  },
  {
    id:`norrie`,
+   intro:`Good day to you. I'm Norrie. I farm the salmon here on Skarra, and I've a tank of diesel that you could park next to a bus. I'm never in a hurry. If you want something off me, I'll have a wee look at what you've brought, and I'll not say a bad word. Then I'll ask what else you've got.`,
    name:`Norrie`,
    role:`A salmon farmer on Skarra.`,
    firstChapter:7,
@@ -319,6 +334,7 @@ C.cast.push(
  },
  {
    id:`surveyor`,
+   intro:`I look at wire. That's the job, and I've come over from Aberdeen to do it. I go along it on my knees, every foot, with my bare hands, because a hand'll find what a lamp won't. I bring my own bit of carpet. It's two hours. Ask me at one hour, and I'll tell you it's two.`,
    name:`The surveyor`,
    role:`Checks wires for a living.`,
    firstChapter:8,
@@ -338,6 +354,7 @@ C.cast.push(
  },
  {
    id:`pumphand`,
+   intro:`Angus. I look after the pumps. When they're running nobody knows I'm here, and that suits me fine. I'm not a big talker. I did have the football on, or I was trying to. You wouldn't think you could get in much bother that way, looking for a football match. You'd be surprised.`,
    name:`Angus`,
    role:`The pump hand.`,
    firstChapter:8,
@@ -355,6 +372,7 @@ C.cast.push(
  },
  {
    id:`lorne`,
+   intro:`Lorne. I've the tug Bryony, and two bad knees, and a carrier bag of love stories. I'll not hear a word against them. Somebody always turns up in the rain. I knew Tamsin's father forty years. I taught that girl to swear, and I'm told she's kept it up. No, I'll not say what I charge. Did anybody ask?`,
    name:`Lorne`,
    role:`Skipper of the tug Bryony.`,
    firstChapter:9,
@@ -374,6 +392,7 @@ C.cast.push(
  },
  {
    id:`tugskipper`,
+   intro:`Come aboard, mind the gap, it moves. You'll have been sent by my nephew. He does the ropes for the ferry, and he can't keep a thing to himself. She's a good old tug. She's a bit short of crew, there's just me, so I've stopped bothering with boots. If something rolls at you, get your back against it. It does that.`,
    name:`The uncle`,
    role:`He's got an old tug and nobody to crew it.`,
    firstChapter:9,
@@ -391,6 +410,7 @@ C.cast.push(
  },
  {
    id:`newhand`,
+   intro:`Hello. Sorry. I'm the new one. It's my second day. I'm nineteen. Nobody said to bring a coat, so that's my own fault really. I'm not cold. I don't know what most of this is called yet. If I see something funny I just say it, and then I go red. I'm probably doing it now.`,
    name:`The new one`,
    role:`Nineteen, and new.`,
    firstChapter:10,
@@ -413,6 +433,7 @@ C.cast.push(
  },
  {
    id:`hammerman`,
+   intro:`I hit things with a hammer. Then I listen. Good steel rings and bad steel doesn't, and folk will argue with me, but they'll not argue with that. I'm from Peterhead. I came out here behind a tug, and I was sick the whole road. I'm not here to be liked. Wheesht a minute. Listen.`,
    name:`The man with the hammer`,
    role:`He's from Peterhead, and he checks things.`,
    firstChapter:10,
@@ -430,6 +451,7 @@ C.cast.push(
  },
  {
    id:`cook`,
+   intro:`I'm the cook on the Bryony. It's soup, mostly. It's the one thing that stays in a mug in a big sea. I've two little girls at home, and they won't touch it. They'll have toast. I've got one pot, and it's a very big one, and it's always on. Get that down you. There's more.`,
    name:`The cook`,
    role:`Cooks on the Bryony.`,
    firstChapter:12,
