@@ -521,3 +521,110 @@ def trip_beep():
     b = (np.sin(2 * np.pi * 2050 * k) + 0.16 * np.sin(2 * np.pi * 6150 * k) + 0.07 * np.sin(2 * np.pi * 4100 * k)) * env
     place(x, b, 0.01); place(x, b, 0.17); wet = conv(x, room(0.12, 0.018, 500, 5000, 331)); return x + 0.12 * unit(wet)
 write("trip-beep", trip_beep(), 0.002, 0.06)
+
+# ---- 2026-12-24: Caution Three. Uses the helpers above (soft, unit, conv, wander, modes, pulses, room)
+def ticks(out, at, body, contact, gain=1.0):
+    """one small hard contact (contact: seconds) on an object that rings with body"""
+    place(out, gain * unit(np.convolve(body, np.hanning(max(4, int(contact * SR))))), at)
+
+# horn-two: a small motorcycle's horn, two short notes the same: a steel disc hammered by a coil about 400 times a second, so every
+# overtone's there and the disc's own shape makes it nasal; it takes a moment to speak and sags as it's let go. Outdoors, a little away
+def horn_two():
+    out = np.zeros(int(1.5 * SR)); t = T(1.5)
+    disc = modes(900, 5200, 14, 401, 0.0022, 0.2, 0.0, 0.0, 0.03) + 0.25 * np.concatenate([[1.0], np.zeros(len(T(0.03)) - 1)])
+    for j, (at, d) in enumerate(((0.02, 0.24), (0.42, 0.34))):
+        k = T(d + 0.05); m = len(k); on = np.clip(k / 0.018, 0, 1) * np.clip((d + 0.03 - k) / 0.03, 0, 1)
+        f = 392 * (1 - 0.07 * np.exp(-k / 0.012) - 0.05 * np.clip((k - d) / 0.03, 0, 1)) * (1 + 0.003 * wander(m, 30, 402 + j))
+        ph = np.cumsum(f) / SR; saw = sum(np.sin(2 * np.pi * h * ph + 0.35 * h * h) / h ** 0.75 for h in range(1, 22))     # a pushed, clipped swing of the disc
+        x = unit(conv(np.tanh(1.6 * unit(saw)), disc)); buzz = unit(soft(noise(m, 404 + j), 1500, 5000)) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * ph)))
+        place(out, (x + 0.1 * buzz) * on * (1 + 0.08 * wander(m, 12, 406 + j)), at)
+    echo = conv(out, room(0.8, 0.13, 300, 2200, 408)); slap = np.zeros(len(out)); place(slap, soft(out, 300, 1500, 1), 0.085)
+    return soft(out + 0.16 * unit(echo) + 0.12 * slap, 260, 4200, 1)
+write("horn-two", horn_two(), 0.004, 0.25)
+
+# pencil-dot: a soft pencil set down on paper over a clipboard, and a tiny turn of the point
+def pencil_dot():
+    out = np.zeros(int(0.36 * SR)); board = modes(430, 2100, 14, 411, 0.006, 0.5, 0.2, 0.2, 0.07); wood = modes(1900, 7200, 16, 412, 0.0025, 0.3, 0.2, 0.1, 0.03)
+    ticks(out, 0.01, board, 0.0009, 0.75); ticks(out, 0.0103, wood, 0.0004, 0.8)
+    k = T(0.085); grain = unit(soft(noise(len(k), 413), 1800, 7500, 1) * np.clip(0.4 + wander(len(k), 90, 414), 0, 1.4)) * np.sin(np.pi * k / 0.085) ** 1.5
+    place(out, 0.2 * grain, 0.045); ticks(out, 0.142, wood, 0.0005, 0.1)
+    return np.tanh(1.8 * soft(out, 330, 7500, 1))
+write("pencil-dot", pencil_dot(), 0.002, 0.1)
+
+# lighter: a metal flip lighter, open and shut, never lit: the cam's snap and the lid's small ring, then the lid home with a duller clack
+def lighter():
+    out = np.zeros(int(0.95 * SR)); lid = modes(2300, 9500, 16, 421, 0.045, 0.7, 0.3, 0.5, 0.35); case = modes(850, 5200, 16, 422, 0.012, 0.5, 0.2, 0.3, 0.12)
+    ticks(out, 0.01, case, 0.0005, 0.45); ticks(out, 0.021, case, 0.0004, 0.8); ticks(out, 0.022, lid, 0.0003, 0.6)
+    ticks(out, 0.47, case, 0.0009, 1.0); ticks(out, 0.471, lid, 0.0004, 0.22); ticks(out, 0.483, case, 0.0007, 0.35)
+    wet = conv(out, room(0.2, 0.03, 500, 5000, 423)); return np.tanh(1.7 * soft(out + 0.12 * unit(wet), 500, 9000, 1))
+write("lighter", lighter(), 0.002, 0.15)
+
+# glass-tick: a crumb of windshield dropped on a china plate: it lands, bounces twice and settles, the plate ringing under it
+def glass_tick():
+    out = np.zeros(int(0.85 * SR)); rng = np.random.default_rng(431)
+    plate = modes(2050, 8600, 15, 437, 0.06, 0.6, 0.0, 0.6, 0.6); crumb = modes(5200, 11500, 9, 433, 0.006, 0.4, 0.2, 0.2, 0.05)
+    for at, g in ((0.012, 1.0), (0.108, 0.42), (0.166, 0.2), (0.2, 0.1), (0.219, 0.05)): ticks(out, at, plate, 0.00035, g * rng.uniform(0.9, 1.1)); ticks(out, at, crumb, 0.00015, 0.45 * g)
+    return soft(out, 900, 10000, 1)
+write("glass-tick", glass_tick(), 0.002, 0.3)
+
+# drip: gasoline dripping in an upside down car: two slow drops into a shallow puddle on sheet metal. Each: a tiny tap, then the bubble it
+# pulls under rings and climbs in pitch
+def drip():
+    out = np.zeros(int(1.9 * SR)); tin = modes(380, 3000, 14, 441, 0.018, 0.5, 0.4, 0.3, 0.15)
+    for at, f0, g in ((0.02, 690, 0.9), (0.09, 1240, 0.16), (1.12, 610, 1.0), (1.185, 1100, 0.2), (1.235, 1560, 0.08)):
+        k = T(0.16); f = f0 * (1 + 0.55 * (1 - np.exp(-k / 0.03))); bub = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.clip(k / 0.0025, 0, 1) * np.exp(-k / 0.021)
+        place(out, g * bub, at + 0.011); ticks(out, at, tin, 0.0011, 0.38 * g)
+    wet = conv(out, room(0.45, 0.07, 250, 2600, 442)); return soft(out + 0.22 * unit(wet), 220, 4200, 1)
+write("drip", drip(), 0.002, 0.3)
+
+# typewriter-key: one key on an old manual: the key goes down, the type bar slaps paper on the roller, it falls back, the carriage moves one
+def typewriter_key():
+    out = np.zeros(int(0.52 * SR)); frame = modes(170, 1500, 14, 451, 0.02, 0.5, 0.3, 0.3, 0.2); bar = modes(1600, 7000, 18, 452, 0.007, 0.4, 0.2, 0.3, 0.08)
+    ticks(out, 0.008, frame, 0.003, 0.22)
+    ticks(out, 0.05, frame, 0.0012, 0.95); ticks(out, 0.05, bar, 0.0004, 0.8)
+    k = T(0.012); place(out, 0.45 * unit(soft(noise(len(k), 453), 900, 5000, 1)) * np.exp(-k / 0.003), 0.05)
+    ticks(out, 0.108, frame, 0.0022, 0.24); ticks(out, 0.121, bar, 0.0007, 0.22); ticks(out, 0.134, bar, 0.0005, 0.15)
+    wet = conv(out, room(0.25, 0.035, 250, 3000, 454)); return np.tanh(1.7 * soft(out + 0.15 * unit(wet), 130, 7500, 1))
+write("typewriter-key", typewriter_key(), 0.002, 0.12)
+
+# ratchet: a socket wrench swung back: the pawl dropping over the gear's teeth, the swing quick in the middle, then a second shorter one
+def ratchet():
+    out = np.zeros(int(1.45 * SR)); rng = np.random.default_rng(461); pawl = modes(1500, 8200, 18, 462, 0.0055, 0.4, 0.2, 0.3, 0.06); handle = modes(520, 2100, 9, 463, 0.022, 0.6, 0.3, 0.4, 0.16)
+    for start, n, span in ((0.015, 9, 0.44), (0.86, 6, 0.3)):
+        u = (np.arange(n) + 0.5) / n; at = start + span * (np.arccos(1 - 2 * u) / np.pi)                         # an arm swings slow, fast, slow
+        for s in at:
+            g = rng.uniform(0.75, 1.1); ticks(out, s + rng.normal(0, 0.0015), pawl, 0.0004, g); ticks(out, s, handle, 0.0008, 0.35 * g); ticks(out, s + 0.004, pawl, 0.0003, 0.25 * g)
+    wet = conv(out, room(0.3, 0.05, 400, 4000, 464)); return np.tanh(1.5 * soft(out + 0.14 * unit(wet), 400, 8000, 1))
+write("ratchet", ratchet(), 0.002, 0.2)
+
+# tent-zipper: one long pull of a coil zipper: hundreds of teeth a second, slow to start, quick, slowing at the corner, the cloth humming with it
+def tent_zipper():
+    dur = 1.15; t = T(dur); n = len(t)
+    r = np.interp(t, [0, 0.12, 0.45, 0.62, 0.7, 0.95, dur], [70, 260, 430, 300, 340, 210, 60]) * (1 + 0.1 * wander(n, 14, 471)); g = (r / 430) ** 0.8
+    p = pulses(r, 472, 0.06, 0.35); teeth = conv(conv(p, np.hanning(12)), modes(1500, 8800, 30, 473, 0.0016, 0.2, 0.0, 0.1, 0.02)); cloth = conv(p, modes(260, 1200, 12, 474, 0.006, 0.3, 0.2, 0.2, 0.06))
+    rub = unit(soft(noise(n, 475), 1200, 7000, 1)) * (0.5 + 0.5 * unit(conv(p, np.exp(-T(0.004) / 0.001))))
+    x = (unit(teeth) + 0.35 * unit(cloth) + 0.35 * rub) * g * np.interp(t, [0, 0.03, dur - 0.09, dur - 0.05, dur], [0, 1, 1, 0, 0])
+    ticks(x, dur - 0.075, modes(900, 5000, 12, 476, 0.008, 0.4, 0.2, 0.2, 0.06), 0.0008, 0.5); return soft(x, 260, 8000, 1)
+write("tent-zipper", tent_zipper(), 0.02, 0.06)
+
+# open-line: a helmet intercom left on with nobody talking: soft narrow hiss, a little uneven, a faint crackle twice
+def open_line():
+    dur = 3.0; t = T(dur); n = len(t); rng = np.random.default_rng(481)
+    hiss = unit(soft(noise(n, 482), 420, 2900, 3)) * (1 + 0.12 * wander(n, 3, 483)) + 0.25 * unit(soft(noise(n, 484), 900, 1300, 2)) * (1 + 0.5 * wander(n, 6, 485))
+    pops = np.zeros(n)
+    for c in (0.95, 2.05):
+        for s in c + rng.exponential(0.03, 6): pops[int(s * SR)] += rng.normal(0, 1)
+    return hiss + 0.35 * unit(soft(conv(pops, np.hanning(14)), 500, 2800, 2))
+write("open-line", open_line(), 0.35, 0.6)
+
+# train-start: a long freight train taking up its slack: couplings banging one after another, coming near, going by, running off down the line
+def train_start():
+    dur = 3.95; n = int(dur * SR); out = np.zeros(n); rng = np.random.default_rng(491)
+    knuckle = [modes(105, 700, 14, 492 + j, 0.075, 0.6, 0.3, 0.5, 0.5) + 0.6 * modes(700, 3200, 26, 495 + j, 0.022, 0.5, 0.4, 0.4, 0.5) for j in range(3)]
+    at, gap, k = 0.05, 0.21, 0
+    while at < dur - 0.55:
+        near = 1 / (1 + ((at - 1.55) / 0.55) ** 2); hit = np.zeros(int(0.55 * SR)); ticks(hit, 0.0, knuckle[k % 3][:int(0.5 * SR)], rng.uniform(0.0015, 0.003), 1.0); ticks(hit, 0.028, knuckle[(k + 1) % 3][:int(0.4 * SR)], 0.002, 0.35)
+        place(out, soft(hit, 70, 500 + 3000 * near, 1) * (0.12 + 0.88 * near) * rng.uniform(0.8, 1.15), at + rng.normal(0, 0.012)); at += gap; gap *= 0.965; k += 1
+    groan = unit(soft(noise(n, 499), 45, 190)) * np.interp(T(dur)[:n], [0, 1.2, 2.2, dur], [0.05, 0.3, 0.4, 0.15]); wet = conv(out, room(1.5, 0.3, 90, 1200, 500))
+    return soft(out + 0.35 * wet * np.std(out) / np.std(wet) + 0.16 * groan, 60, 3600, 1)
+write("train-start", train_start(), 0.03, 0.6)

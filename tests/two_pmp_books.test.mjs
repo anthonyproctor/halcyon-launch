@@ -6,7 +6,8 @@ const C = W.HALCYON_COURSES, pmp = C.find(c => c.id === "pmp"), sal = C.find(c =
 
 test("every course owns its own block of progress keys, clear of the account records at 99990 to 99992", () => {
   const b = C.map(c => c.base); assert.equal(new Set(b).size, C.length);
-  b.forEach(x => { assert.equal(x % 10000, 0); assert.ok(x + 9999 < 99990 || x < 90000) });
+  b.forEach(x => { assert.equal(x % 10000, 0); assert.ok(x + 999 < 99990) });
+  // a book's records stop at base + 999 (engine.js), so the last block, 90000, clears the account records too. It's the last one: the server takes keys up to 99999
   assert.equal(sal.base, 80000);
 });
 test("badge ids don't overlap", () => {

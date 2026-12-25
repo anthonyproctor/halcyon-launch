@@ -21,5 +21,16 @@
   function lessonSplit(c){const L=c&&c.lesson,s=L&&L.split;if(!s)return null;const N=L.sections.length,all=[...Array(N).keys()],after=L.after?c.scenes.findIndex(x=>x.id===L.after):-1,i=c.scenes.findIndex(x=>x.id===s.before);
     const two=s.two||all.filter(k=>k>=s.at),one=s.one||all.filter(k=>!two.includes(k));
     return one.length&&two.length&&[...one,...two].sort((a,b)=>a-b).join()===all.join()&&i>after+1?{one,two,i,after}:null}
-  G.HalcyonOrder={lessonSplit,build,get:(id,n)=>ORD[id]||[...Array(n).keys()],perm:(key,n)=>shuffle([...Array(n).keys()],rng(hash(key))),_ORD:ORD};
+  // Story pages between decisions (2026-12-24): chapter.between = [{after: the id of the decision it follows, title, text: [paragraphs]}, ...]. Everyone gets the same page,
+  // whatever they picked. A page's id is "b" and that decision's index ("b9"), then "_1", "_2" for more after the same one, so adding a page elsewhere never renames it.
+  // The one place that reads it, for the app, tools/pages.mjs and tools/book_marks.mjs. In reading order; a page whose decision isn't in the chapter is left out (check_course names it).
+  function placed(c,list,has,letter){const n={};return (list||[]).map(b=>({...b,i:c.scenes.findIndex(x=>x.id===b.after)})).filter(b=>b.i>=0&&Array.isArray(b[has])&&b[has].length).sort((a,b)=>a.i-b.i).map(b=>{const k=n[b.i]=(n[b.i]??-1)+1;return {...b,pid:letter+b.i+(k?"_"+k:"")}})}
+  function between(c){return c?placed(c,c.between,"text","b"):[]}
+  // Practice sets (2026-12-24): chapter.practice = [{after, title, intro, items: [quiz items]}, ...]. On screen only. Placed like a story page, after it when both follow one decision. Ids "p4", "p4_1"
+  function practice(c){return c?placed(c,c.practice,"items","p"):[]}
+  // lesson.first:true (2026-12-24): the lesson, or part one of a split one, comes before the chapter's opening. Off by default, and lesson.after wins over it
+  function lessonFirst(c){const L=c&&c.lesson;return !!(L&&L.first===true&&!L.after)}
+  // Which lesson pages have anything to say: a page of nothing but screen:true sections has no recording, and no mark in the Audiobook. {lesson, lesson2}
+  function lessonSpoken(c){const L=c&&c.lesson;if(!L)return {lesson:false,lesson2:false};const S=lessonSplit(c),say=a=>a.some(k=>!L.sections[k].screen);return S?{lesson:say(S.one),lesson2:say(S.two)}:{lesson:!L.sections.length||say(L.sections.map((_,k)=>k)),lesson2:false}}
+  G.HalcyonOrder={lessonSplit,lessonFirst,lessonSpoken,between,practice,build,get:(id,n)=>ORD[id]||[...Array(n).keys()],perm:(key,n)=>shuffle([...Array(n).keys()],rng(hash(key))),_ORD:ORD};
 })(typeof window!=="undefined"?window:globalThis);

@@ -2,7 +2,7 @@
 // usage: node tools/pages.mjs ref|full N out.json [--story] [--course <id>] [--v2]   (no --course = the PMP course)
 // --v2: the PMP v2 draft in full/v2/chNN.js, with the v2 mentor leads from full/v2/preview.js; render_pages.py then writes audio/v2/pages/fN so v1 audio is never overwritten
 import fs from 'fs';
-import {segments,stripTags} from './voices.mjs';
+import {segments,stripTags,fullSay} from './voices.mjs';
 import {introSegs,courseIntroSegs} from './intro_v2.mjs';
 const A=process.argv.slice(2);const [track,nArg,outPath]=A;const n=+nArg;const STORY=A.includes('--story');const CID=A.includes('--course')?A[A.indexOf('--course')+1]:null;const V2=A.includes('--v2')&&!CID;
 const DRAFT=A.includes('--draft'); // --draft: write the script even when someone has no voice yet (tests/mentors.test.mjs); never for a render
@@ -63,7 +63,7 @@ const SCENE=/^\s*<!--scene-->\s*$/,SFX=/^\s*<!--sfx:([a-z0-9-]+)-->\s*$/;const m
   if(hd){segs[kh]={pause:+hd[1],hold:true};skip=true;return}
   if(SCENE.test(String(t))){const k=segs.length-1;if(k>=0&&'pause' in segs[k])segs[k]={...segs[k],scene:true};skip=true;return}
   const fx=String(t).match(SFX);if(fx){const k=segs.length-1;if(k>=0&&'pause' in segs[k])segs[k]={...segs[k],sfx:fx[1]};else segs.push({pause:0,sfx:fx[1]});skip=true;return}
-  segments(String(t),v).forEach(x=>segs.push(x))};const pause=s=>{if(skip){skip=false;return}segs.push({pause:s})};return {segs,say,pause}};
+  segments(fullSay(String(t),STORY),v).forEach(x=>segs.push(x))};const pause=s=>{if(skip){skip=false;return}segs.push({pause:s})};return {segs,say,pause}};
 // opening
 {const {segs,say,pause}=mk();say('narrator',`Chapter ${W[C.num]}. ${C.title}.`);pause(0.8);C.opening.forEach(p=>{say('narrator',p);pause(0.5)});pages.open=segs}
 // lesson (full only)
@@ -71,13 +71,16 @@ const SCENE=/^\s*<!--scene-->\s*$/,SFX=/^\s*<!--sfx:([a-z0-9-]+)-->\s*$/;const m
 // 2026-12-03: in a first-person chapter (narrator "as" the hero, this chapter in as_chapters) a lesson's <!--story--> paragraph is the
 // hero telling it ("I told her about Wes"), so it reads in the narrator voice, not the mentor's; the mentor's tagged lines keep hers. A decision's question there ("I've found three copies...") is the hero thinking too: narrator voice, options stay in the system voice
 const NAS=CID&&((VJ.courses[CID]||{}).narrator)||{};const FP=!!NAS.as&&(!NAS.as_chapters||NAS.as_chapters.map(Number).includes(Number(n)));
+// a section marked screen:true (2026-12-24, "On screen only" in the app) is never read: a table or a list a listener can't use. It keeps its number, so a split still counts it
 // a lesson in two halves (lesson.split, order.js lessonSplit, 2026-12-24): part two is a page of its own, "lesson2". Nothing new is said: the lesson is built whole,
 // then its sections are dealt to the two pages, so every paragraph is the one already recorded. spec.lesson_order lists the lesson's segments as they were on the
 // one page, [page, index] each: tools/render_pages_gemini.py joins a voice's lines into requests in that order, so a split sends the requests the whole lesson sent
 const SPLIT=track==='full'?globalThis.window.HalcyonOrder.lessonSplit(C):null;let LORDER=null;
-if(C.lesson){const LV=CO.lessonVoice||MV;const {segs,say,pause}=mk();const cut=[];say(LV,CID||V2?`${C.lesson.title}.`:`Ruth's whiteboard. ${C.lesson.title}.`);pause(0.6);C.lesson.sections.forEach(s=>{cut.push(segs.length);say(LV,s.h+'.');pause(0.3);s.body.forEach(p=>{const st=String(p).startsWith('<!--story-->');say(FP&&st?'narrator':LV,String(p).replace('<!--story-->','').replace('<!--full-->',''));pause(0.35)});if(s.exam){say(LV,'How the exam asks it. '+s.exam);pause(0.5)}});
+if(C.lesson){const LV=CO.lessonVoice||MV;const {segs,say,pause}=mk();const cut=[];say(LV,CID||V2?`${C.lesson.title}.`:`Ruth's whiteboard. ${C.lesson.title}.`);pause(0.6);C.lesson.sections.forEach(s=>{cut.push(segs.length);if(s.screen)return;say(LV,s.h+'.');pause(0.3);s.body.forEach(p=>{const st=String(p).startsWith('<!--story-->');say(FP&&st?'narrator':LV,String(p).replace('<!--story-->','').replace('<!--full-->',''));pause(0.35)});if(s.exam){say(LV,'How the exam asks it. '+s.exam);pause(0.5)}});
   if(!SPLIT)pages.lesson=segs;else{cut.push(segs.length);const ix=k=>Array.from({length:cut[k+1]-cut[k]},(_,j)=>cut[k]+j),one=[...Array.from({length:cut[0]},(_,j)=>j),...SPLIT.one.flatMap(ix)],two=SPLIT.two.flatMap(ix);
-    pages.lesson=one.map(i=>segs[i]);pages.lesson2=two.map(i=>segs[i]);const at=new Map([...one.map((i,j)=>[i,['lesson',j]]),...two.map((i,j)=>[i,['lesson2',j]])]);LORDER=segs.map((_,i)=>at.get(i))}}
+    pages.lesson=one.map(i=>segs[i]);pages.lesson2=two.map(i=>segs[i]);const at=new Map([...one.map((i,j)=>[i,['lesson',j]]),...two.map((i,j)=>[i,['lesson2',j]])]);LORDER=segs.map((_,i)=>at.get(i))}
+  // a lesson page of nothing but screen sections says nothing: no page, no recording, no place in the plan (order.js lessonSpoken, 2026-12-25)
+  const SP=globalThis.window.HalcyonOrder.lessonSpoken(C);for(const p of ['lesson','lesson2'])if(pages[p]&&!SP[p]){delete pages[p];if(LORDER)LORDER=LORDER.filter(x=>x[0]!==p)}}
 // scenes and outcomes
 C.scenes.forEach((sc,i)=>{
   {const {segs,say,pause}=mk();say(SV,`Decision ${W[i+1]}. ${sc.title||sc.task}.`);pause(0.5);sc.text(BEST[i],AB,GB).forEach(p=>{say('narrator',p);pause(0.35)});
@@ -85,6 +88,9 @@ C.scenes.forEach((sc,i)=>{
   sc.opts.forEach((o,j)=>{const {segs,say,pause}=mk();say('narrator',o.after);pause(0.5);say(MV,RUTH_LEADS[o.s][i%3]+' '+o.why);
     if(!o.best){const b=sc.opts.find(x=>x.best);pause(0.3);say(MV,'The best answer: '+b.t+' '+b.why)}pages[`o${i}_${j}`]=segs});
 });
+// story pages between decisions (chapter.between, order.js between, 2026-12-24): the same for every reader, so one page each. The title is on the screen only: the story just goes on
+const BET=track==='full'?globalThis.window.HalcyonOrder.between(C):[];
+BET.forEach(b=>{const {segs,say,pause}=mk();b.text.forEach(p=>{say('narrator',p);pause(0.5)});pages[b.pid]=segs});
 // closing
 {const {segs,say,pause}=mk();C.closing(FINAL,AB,GB).forEach(p=>{say('narrator',p);pause(0.5)});pages.end=segs}
 // alternates: same page as a middling run would see it, when the wording differs
@@ -131,9 +137,14 @@ const HERO=CID&&((VJ.courses[CID]||{}).narrator||{}).as||null;
 if(track==='full'){const I=V2?introSegs(n,false,mk):CID?courseIntroSegs(CID,n,false,mk,SV,HERO):null;if(I)pages.intro=I}
 // lesson.after (a scene id): the Full edition plays the lesson after that scene's outcome, matching engine.js stepsBase (Hearth, 2026-12-14)
 const LA=C.lesson&&C.lesson.after&&C.scenes.some(sc=>sc.id===C.lesson.after)?C.lesson.after:null;
-const plan=[...(pages.intro?['intro']:[]),'open',...(C.lesson&&!LA?['lesson']:[]),...C.scenes.flatMap((sc,i)=>[...(SPLIT&&SPLIT.i===i?['lesson2']:[]),'s'+i,`o${i}_${sc.opts.findIndex(o=>o.best)}`,...(LA===sc.id?['lesson']:[])]),'end'];
+// lesson.first: the lesson, or its part one, plays before the opening (order.js lessonFirst, 2026-12-24)
+const LF=globalThis.window.HalcyonOrder.lessonFirst(C);
+const plan=[...(pages.intro?['intro']:[]),...(LF?['lesson']:[]),'open',...(C.lesson&&!LA&&!LF?['lesson']:[]),...C.scenes.flatMap((sc,i)=>[...(SPLIT&&SPLIT.i===i?['lesson2']:[]),'s'+i,`o${i}_${sc.opts.findIndex(o=>o.best)}`,...BET.filter(b=>b.i===i).map(b=>b.pid),...(LA===sc.id?['lesson']:[])]),'end'].filter(p=>pages[p]);
 if(STORY){ // novel edition: story only, best path, no options, no lesson, no debriefs
-  const {segs,say,pause}=mk();if(track==='full'){const I=V2?introSegs(n,true,mk):CID?courseIntroSegs(CID,n,true,mk,'narrator',HERO):null;if(I){segs.push(...I)}}say('narrator',`Chapter ${W[C.num]}. ${C.title}.`);pause(1);C.opening.forEach(p=>{say('narrator',p);pause(0.5)});pause(1.2);
+  const {segs,say,pause}=mk();if(track==='full'){const I=V2?introSegs(n,true,mk):CID?courseIntroSegs(CID,n,true,mk,'narrator',HERO):null;if(I){segs.push(...I)}}say('narrator',`Chapter ${W[C.num]}. ${C.title}.`);pause(1);
+  const beats=L=>{L=L.filter(s=>!s.screen).flatMap(s=>s.body).filter(p=>typeof p==='string'&&p.startsWith('<!--story-->')&&!p.includes('<!--full-->'));L.forEach(p=>{say('narrator',p.replace('<!--story-->',''));pause(0.5)});if(L.length)pause(0.8)};
+  const EARLY=CID&&LF&&!Number.isInteger(C.lesson.storyAt)?(SPLIT?SPLIT.one:C.lesson.sections.map((_,k)=>k)):[];beats(EARLY.map(k=>C.lesson.sections[k])); // lesson.first: its story paragraphs come before the opening here too, unless storyAt places them
+  C.opening.forEach(p=>{say('narrator',p);pause(0.5)});pause(1.2);
   // Ruth's console page (PMP v2): the story leans on its lines, so the novel edition plays the page alone where the lesson sits, no teaching (2026-10-20)
   // 2026-10-22: a longer beat on each side, and Ruth's lesson.storyBridge first so a listener knows whose words these are and when
   // 2026-10-25: lesson.storyAtClosing ("At 10:40 the mail came.") plays the page in the closing, right before the paragraph that starts
@@ -145,7 +156,7 @@ if(STORY){ // novel edition: story only, best path, no options, no lesson, no de
   // course books: the lesson's story paragraphs (marked <!--story--> at the start) play where the lesson sits, no teaching (Hearth, 2026-10-20).
   // <!--story--><!--full--> marks a story paragraph for the Full edition only: the Story edition skips it, so the mentor's sayings don't stack (Hearth, 2026-12-13)
   // the narrator reads them and Colleen voices her own tagged lines; lesson.storyAt (a scene index) plays them before that scene, on her Saturday
-  const mentorBeat=()=>{const L=C.lesson.sections.flatMap(s=>s.body).filter(p=>typeof p==='string'&&p.startsWith('<!--story-->')&&!p.includes('<!--full-->'));L.forEach(p=>{say('narrator',p.replace('<!--story-->',''));pause(0.5)});if(L.length)pause(0.8)};
+  const mentorBeat=()=>beats(C.lesson.sections.filter((_,k)=>!EARLY.includes(k)));
   const AT=CID&&C.lesson?(Number.isInteger(C.lesson.storyAt)?C.lesson.storyAt:0):-1;
   C.scenes.forEach((sc,i)=>{if(i===AT)mentorBeat();
     // short game prompts go; in course books a short question someone actually says (a data-who line) stays
@@ -161,7 +172,8 @@ if(STORY){ // novel edition: story only, best path, no options, no lesson, no de
     // (same text and voice, so it comes from the cache)
     // Story only drops the stock lead ("That's the move." played 28 to 48 times a book and put the mentor in scenes she isn't in) and keeps
     // the take itself after a longer beat; scene.storyQuiet:true holds it entirely where it would land inside a big moment (2026-10-23 listener pass)
-    say('narrator',b.after);if(!sc.storyQuiet&&b.why){pause(1.0);say(MV,b.why)}pause(1.4)});
+    say('narrator',b.after);if(!sc.storyQuiet&&b.why){pause(1.0);say(MV,b.why)}pause(1.4);
+    BET.filter(x=>x.i===i).forEach(x=>{x.text.forEach(p=>{say('narrator',p);pause(0.5)});pause(0.9)})});
   // the novel ends on the story, not the game's ending card or readiness meter (2026-10-20)
   {let placed=false;C.closing(FINAL,AB,GB).filter(p=>!/^(<b>)?Your ending:|readiness in this chapter ended at/.test(p.trim())).forEach(p=>{
     if(atClose&&!placed&&stripTags(p).trim().startsWith(atClose)){consolePage();placed=true}say('narrator',p);pause(0.5)});

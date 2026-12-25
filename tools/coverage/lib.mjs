@@ -3,15 +3,16 @@
 //
 // A course loads the same way the app loads it: courses.js gives each course's script list (PMP: full/v2/ch*.js, mock/*.js, final/pmp.js).
 // Lesson prose = lesson.sections[].body paragraphs plus the section's exam line. A paragraph marked <!--story--> or holding a <prop>
-// (Ruth's console log page) is story, not teaching, and never earns coverage. terms arrays are on screen only (tools/pages.mjs never
+// (Ruth's console log page) is story, not teaching, and never earns coverage, except the cells of a table in it (tableText). terms arrays are on screen only (tools/pages.mjs never
 // narrates them), so a term can make an objective "mentioned" but never "explained".
 import fs from 'fs';
 import path from 'path';
 import {execFileSync} from 'child_process';
 import {fileURLToPath} from 'url';
+import {withOffShelf} from '../course_entry.mjs';
 
 export const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-export const COURSES = ['afoqt', 'asep', 'pilot', 'pmp', 'salvage', 'cphims', 'gh300', 'cisa', 'lsat'];
+export const COURSES = ['afoqt', 'asep', 'pilot', 'pmp', 'salvage', 'cphims', 'gh300', 'cisa', 'lsat', 'rally'];
 
 // --ref <git ref>: read course files from git instead of the working tree (to test a gate against an older text, e.g. before a fix)
 export function reader(ref) {
@@ -29,7 +30,7 @@ export const badSplits = course => course.chapters.filter(c => c.lesson && c.les
 export function courseEntries() {
   const w = {};
   run(fs.readFileSync(path.join(REPO, 'courses.js'), 'utf8'), w);
-  return w.HALCYON_COURSES;
+  return withOffShelf(w, REPO).HALCYON_COURSES;
 }
 
 // {id, entry, meta, chapters[], mocks[{part, questions[]}], finals[], files{chapterNum: path}, errors[]}
@@ -68,11 +69,15 @@ export const strip = s => String(s ?? '').replace(/<!--story-->|<!--full-->/g, '
 export const wc = s => (strip(s).match(/[A-Za-z0-9][A-Za-z0-9'’.-]*/g) || []).length;
 export const isStory = raw => typeof raw === 'string' && (raw.startsWith('<!--story-->') || /<prop\b/.test(raw));
 
-// Every lesson paragraph with its place: {ch, sec, h, kind: 'body'|'exam', story, text, words}
+// a table on a page the reader studies teaches what's in its cells (2026-12-25), though the <prop> around it is otherwise story. Not one in a <!--story--> paragraph
+export const tableText = raw => typeof raw === 'string' && !raw.startsWith('<!--story-->') && /<prop\b/.test(raw) ? [...raw.matchAll(/<table\b[\s\S]*?<\/table>/g)].map(m => strip(m[0])).join(' ') : '';
+
+// Every lesson paragraph with its place: {ch, sec, h, kind: 'body'|'table'|'exam', story, text, words}
 export function lessonParas(course) {
   const out = [];
   for (const c of course.chapters) (c.lesson?.sections || []).forEach((s, sec) => {
     (s.body || []).forEach((raw, i) => out.push({ch: c.num, sec, i, h: s.h, kind: 'body', story: isStory(raw), text: strip(raw), words: wc(raw)}));
+    (s.body || []).forEach((raw, i) => { const t = tableText(raw); if (t) out.push({ch: c.num, sec, i, h: s.h, kind: 'table', story: false, text: t, words: wc(t)}) });
     if (s.exam) out.push({ch: c.num, sec, i: -1, h: s.h, kind: 'exam', story: false, text: strip(s.exam), words: wc(s.exam)});
   });
   return out;
@@ -101,7 +106,7 @@ const NEUTRAL = () => ({flags: {}, score: 0, m: {trust: 50, conf: 50, health: 50
 const sceneText = sc => { try { return (sc.text(NEUTRAL(), {}, {}) || []).map(strip).join(' ') } catch { return '' } };
 const afterTask = (c, after) => (c.scenes || []).find(sc => sc.id === after)?.task; // exercise.after and drill.after hold the id of the scene they follow (engine.js steps())
 const afterAt = (c, after) => (c.scenes || []).findIndex(sc => sc.id === after); // a drill or exercise sits with the decision it follows
-// {kind: quiz|decision|exercise|drill|case|mock|final, ch (Infinity for mock/final), id, at (the decision's index, or the one a drill or exercise follows; quizzes have none: they come after everything), task, stem, key, why}
+// {kind: quiz|decision|exercise|drill|practice|case|mock|final, ch (Infinity for mock/final), id, at (the decision's index, or the one a drill or exercise follows; quizzes have none: they come after everything), task, stem, key, why}
 export function items(course) {
   const out = [];
   for (const c of course.chapters) {
@@ -113,6 +118,7 @@ export function items(course) {
       stem: strip(ex.intro) + ' ' + strip(it.prompt), key: strip(it.choices?.[it.answer]), why: strip(it.why)})));
     (c.drills || []).forEach((d, i) => out.push({kind: 'drill', ch: c.num, id: `ch${c.num} drill ${i + 1} (${strip(d.title)})`, at: afterAt(c, d.after), task: d.task || afterTask(c, d.after),
       stem: (d.setup || []).map(strip).join(' '), key: (d.fields || []).map(f => strip(f.label)).join(' '), why: [].concat(d.solution || []).map(strip).join(' ')}));
+    (QW.HalcyonOrder.practice(c)).forEach(s => s.items.forEach((q, i) => out.push({kind: 'practice', ch: c.num, id: `ch${c.num} practice ${s.pid} (${strip(s.title)}) item ${i + 1}`, at: s.i, task: q.task, stem: strip(q.q), key: strip(QT.keyText(q)), why: strip(q.why)})));
     (c.cases || []).forEach((cs, k) => (cs.questions || cs.items || []).forEach((q, i) => out.push({kind: 'case', ch: c.num, id: `ch${c.num} case ${k + 1} q${i + 1}`, task: q.task,
       stem: [].concat(cs.setup || cs.text || []).map(strip).join(' ') + ' ' + strip(q.q), key: strip(QT.keyText(q)), why: strip(q.why)})));
   }

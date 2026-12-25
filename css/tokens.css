@@ -103,6 +103,9 @@
   /* figure pictures (figs.js, AFOQT): --plhi/--pllo shade the aircraft, --fb1..3 the block faces; --figbg frames FAA figures */
   --plhi:#dfe9ef; --pllo:#24485c; --fb1:#fbfaf7; --fb2:#d8d2c5; --fb3:#b3ab9b;
   --figbg:#ffffff; --figdim:none;
+  /* the plain dial face (figs.js look="official"): light sky, dark ground and black marks in both themes, as on the test's screen */
+  --of-sky:#f3f1ea; --of-gnd:#5b564e; --of-ink:#14120f; --of-ring:#cfcabd; --of-face:#f3f1ea; --of-white:#ffffff;
+  --pv-road:#45413b; --pv-yellow:#ffc91f; --pv-red:#b3181e; --pv-black:#14120f; /* pavement and airport signs keep their real colors in both themes */
   /* print */
   --print-ink:#000000; --print-paper:#ffffff;
   /* the ID cards on the profile page (one per book; an ID card is an object, like a badge) */

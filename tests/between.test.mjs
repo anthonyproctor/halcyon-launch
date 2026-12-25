@@ -1,0 +1,36 @@
+// Story pages between two decisions (chapter.between, 2026-12-24, docs/QUESTION_TYPES.md): read by order.js, used by the app, the narration script and the audiobook's marks.
+import { test } from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import { spawnSync } from "node:child_process"; import { fileURLToPath } from "node:url";
+const ROOT = fileURLToPath(new URL("..", import.meta.url)), read = f => fs.readFileSync(path.join(ROOT, f), "utf8"), W = {}; new Function("window", read("order.js"))(W); const between = W.HalcyonOrder.between;
+const ch = o => ({ num: 1, opening: ["x"], scenes: ["a", "b", "c", "d"].map(id => ({ id })), lesson: { after: "a", sections: [{}, {}, {}], split: { at: 1, before: "d" } }, drills: [{ after: "c" }], quiz: [], ...o });
+const P = (after, title = "T") => ({ after, title, text: ["One.", "Two."] });
+
+test("a page's id says which decision it follows, and a page elsewhere never renames it", () => {
+  assert.deepEqual(between(ch({})), []); assert.deepEqual(between(ch({ between: [P("c"), P("a", "1"), P("a", "2"), P("zz"), { after: "b", title: "T", text: [] }] })).map(b => [b.pid, b.title]), [["b0", "1"], ["b0_1", "2"], ["b2", "T"]]);
+});
+const eng = read("engine.js"), part = eng.slice(eng.indexOf('const STORY=()=>store.get("storymode",false);'), eng.indexOf("function prefsNow()"));
+const app = (c, story = false) => new Function("window", "store", "labsOf", "TRACKS", `${part}\nreturn {steps,relayout,stepKey}`)(W, { get: (k, d) => k === "storymode" ? story : d }, () => [], { full: { list: () => [c] } });
+const keys = (c, story) => { const A = app(c, story); return A.steps(c).map(A.stepKey).join(" ") };
+test("page order: right after its decision, before that decision's lesson and drill, in both reading modes", () => {
+  const c = ch({ between: [P("a"), P("c"), P("c")] }); assert.equal(keys(c), "open scene0 b0 lesson scene1 scene2 b2 b2_1 drill0 lesson2 scene3 quiz end"); assert.equal(keys(c, true), "open scene0 b0 scene1 scene2 b2 b2_1 scene3 end lesson lesson2 drill0 quiz");
+  assert.equal(keys(ch({})), "open scene0 lesson scene1 scene2 drill0 lesson2 scene3 quiz end");
+});
+for (const story of [false, true]) test(`saved places: gaining a page, moving it and losing it keeps everyone where they were${story ? ", in Focus mode" : ""}`, () => {
+  const c0 = ch({}), c1 = ch({ between: [P("b")] }), c2 = ch({ between: [P("a"), P("b"), P("b")] }), all = [c0, c1, c2].map(c => { const A = app(c, story); return { A, L: A.steps(c).map(A.stepKey) } });
+  for (const from of all) for (const to of all) for (let pos = 0; pos < from.L.length; pos++) for (let max = pos; max < from.L.length; max++) { const st = { pos: all[0].L.indexOf(from.L[pos]), max: all[0].L.indexOf(from.L[max]), lx: 0, picks: {} }; if (st.pos < 0 || st.max < 0) continue; st.sx = `3:${st.pos}.${st.max}`; // saved in halves already
+    from.A.relayout(1, st); assert.equal(from.L[st.pos], from.L[pos]); to.A.relayout(1, st); assert.equal(to.L[st.pos], from.L[pos]); assert.equal(to.L[st.max], from.L[max]); const again = { ...st }; to.A.relayout(1, again); assert.deepEqual(again, st) }
+  const b = all[1].L.indexOf("b1"), on = { pos: b, max: b, lx: 0, picks: {}, sx: `3:${b}.${b}`, bx: `b1:${b}.${b}` }; all[0].A.relayout(1, on); assert.equal(all[0].L[on.pos], "scene1"); assert.equal(on.bx, undefined); // the page is gone: back to its decision
+});
+test("a chapter with none keeps its saved state byte for byte", () => { const c = { ...ch({}), lesson: { sections: [{}] } }, st = { pos: 4, max: 6, picks: {} }; app(c).relayout(1, st); assert.deepEqual(st, { pos: 4, max: 6, picks: {} }) });
+
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "between-")); process.on("exit", () => fs.rmSync(tmp, { recursive: true, force: true }));
+for (const f of ["courses.js", "order.js", "figs.js"]) fs.copyFileSync(path.join(ROOT, f), path.join(tmp, f)); fs.cpSync(path.join(ROOT, "tools"), path.join(tmp, "tools"), { recursive: true, filter: s => !/__pycache__|\/pron(\/|$)/.test(s) }); fs.cpSync(path.join(ROOT, "courses/salvage/full"), path.join(tmp, "courses/salvage/full"), { recursive: true }); fs.copyFileSync(path.join(ROOT, "courses/salvage/intros.js"), path.join(tmp, "courses/salvage/intros.js"));
+const script = story => { const r = spawnSync(process.execPath, ["tools/pages.mjs", "full", "3", path.join(tmp, "o.json"), "--course", "salvage", "--draft", ...(story ? ["--story"] : [])], { cwd: tmp, encoding: "utf8", env: { ...process.env, VARIANT_RUNS: "50" } }); assert.equal(r.status, 0, r.stderr); return JSON.parse(fs.readFileSync(path.join(tmp, "o.json"), "utf8")) };
+test("the narration: one page after the best outcome in Full, once in the Story edition, and every other page unchanged", () => { const a = script(), as = script(true), f = path.join(tmp, "courses/salvage/full/ch03.js");
+  fs.appendFileSync(f, '\n(c=>{c.between=[{after:c.scenes[4].id,title:"Nobody reads this",text:["The harbor went quiet.","Nobody moved."]}]})(window.HALCYON_DATA.salvage.full.find(c=>c.num===3));'); const b = script(), bs = script(true);
+  const i = b.plan.indexOf("b4"); assert.match(b.plan[i - 1], /^o4_/); assert.deepEqual(b.plan.filter(p => p !== "b4"), a.plan); assert.deepEqual(b.pages.b4.filter(s => s.t).map(s => [s.v, s.t]), [["narrator", "The harbor went quiet."], ["narrator", "Nobody moved."]]); for (const k in a.pages) assert.deepEqual(b.pages[k], a.pages[k], k);
+  const t = bs.pages.story.filter(s => s.t).map(s => s.t); assert.equal(t.filter(x => x === "The harbor went quiet.").length, 1); assert.deepEqual(t.filter(x => !["The harbor went quiet.", "Nobody moved."].includes(x)), as.pages.story.filter(s => s.t).map(s => s.t)); assert.ok(!t.includes("Nobody reads this")) });
+test("a lesson page of only screen sections: it's in the app, and neither audio edition, the plan nor the read order has it", () => { const f = path.join(tmp, "courses/salvage/full/ch03.js"), src = fs.readFileSync(f, "utf8"), add = js => fs.writeFileSync(f, src + `\n(c=>{delete c.lesson.after;c.lesson.split={at:2,before:c.scenes[6].id};${js}})(window.HALCYON_DATA.salvage.full.find(c=>c.num===3));`);
+  add(""); const a = script(), as = script(true); add("c.lesson.sections.forEach((s,i)=>{if(i>1)s.screen=true})"); const b = script(), bs = script(true); assert.ok(a.pages.lesson2 && a.plan.includes("lesson2")); assert.ok(!b.pages.lesson2 && !b.plan.includes("lesson2")); assert.deepEqual(b.pages.lesson, a.pages.lesson); assert.deepEqual(b.plan, a.plan.filter(p => p !== "lesson2"));
+  assert.ok(b.lesson_order.every(([p, i]) => b.pages[p][i])); assert.ok(Object.values(b.pages).every(p => p.some(s => s.t)), "no empty page"); assert.ok(bs.pages.story.length <= as.pages.story.length);
+  add("c.lesson.sections.forEach((s,i)=>{if(i<2)s.screen=true})"); const c = script(); assert.ok(!c.pages.lesson && c.pages.lesson2); assert.ok(c.lesson_order.every(([p, i]) => c.pages[p][i])); fs.writeFileSync(f, src);
+  const { lessonSpoken } = W.HalcyonOrder, x = ch({}); assert.deepEqual(lessonSpoken(x), { lesson: true, lesson2: true }); x.lesson.sections = [{}, { screen: true }, { screen: true }]; assert.deepEqual(lessonSpoken(x), { lesson: true, lesson2: false }); assert.equal(keys(x), keys(ch({}))) }); // the page itself stays where it was

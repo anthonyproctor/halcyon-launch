@@ -73,6 +73,9 @@ class Renderer(unittest.TestCase):
         code = SRC[SRC.index("ep = []; fx_at = []"):SRC.index('whole = b"".join(ep)')]
         g = {"spec": {"plan": ["open", "s0"]}, "PCM": {"open": b"\0\0" * SR * 10, "s0": b"\0\0" * SR * 20}, "SR": SR, "timings": {"open": {}, "s0": {"hold": [[7.25, 5.5]]}}}
         exec(code, g); self.assertEqual(g["hold_at"], [[10 + 1.2 + 7.25, 5.5]])
+        # a story page between decisions ("b10", tools/pages.mjs) is a page like any other: both its holds land, after the outcome's short gap, not a decision's long one
+        g = {"spec": {"plan": ["s10", "o10_3", "b10", "end"]}, "PCM": {k: b"\0\0" * SR * 10 for k in ("s10", "o10_3", "b10", "end")}, "SR": SR, "timings": {"b10": {"hold": [[2.5, 3.0], [7.0, 3.0]]}}}
+        exec(code, g); at = 10 + 4 + 10 + 1.2; self.assertEqual(g["hold_at"], [[round(at + 2.5, 3), 3.0], [round(at + 7.0, 3), 3.0]]); self.assertEqual(len(b"".join(g["ep"])) // 2, int(SR * (at + 10 + 1.2 + 10 + 1.2)))
 
     def test_flac_tag(self):
         g = self.E.run(spec(), UNTIL_ROUNDS, {"GEMINI_RUNS": "0"}); d = tempfile.mkdtemp(); f = os.path.join(d, "x.flac"); h = [[61.234, 5.5]]

@@ -3,7 +3,7 @@
 // in memory, so they hold whichever chapters are on.
 import { test } from "node:test"; import assert from "node:assert"; import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import { spawnSync } from "node:child_process"; import { fileURLToPath } from "node:url";
 import { loadCourse, planSplits, lessonSplit, splitPlan, wc, isTaughtBefore, items } from "../tools/coverage/lib.mjs";
-const ROOT = fileURLToPath(new URL("..", import.meta.url)), PLAN = splitPlan(), BOOKS = Object.keys(PLAN), planned = Object.fromEntries(BOOKS.map(c => [c, planSplits(loadCourse(c)).chapters]));
+const ROOT = fileURLToPath(new URL("..", import.meta.url)), OW = {}, lessonSpoken = (new Function("window", fs.readFileSync(new URL("../order.js", import.meta.url), "utf8"))(OW), OW.HalcyonOrder.lessonSpoken), PLAN = splitPlan(), BOOKS = Object.keys(PLAN), planned = Object.fromEntries(BOOKS.map(c => [c, planSplits(loadCourse(c)).chapters]));
 const each = f => { for (const c of BOOKS) for (const ch of planned[c]) if (PLAN[c][ch.num]) f(c, ch, lessonSplit(ch)) };
 
 test("the plan: every split fits its chapter, the halves are 40 to 60 percent give or take a point or two, and there's story in between", () => {
@@ -73,5 +73,5 @@ test("saved places: a place an older copy of the app saved over the new one is r
 // ---- the audio gate
 test("a recorded chapter's lesson is in two halves in the app exactly when its audio is", () => {
   for (const c of BOOKS) for (const ch of loadCourse(c).chapters) { const f = path.join(ROOT, `courses/${c}/audio/pages/f${ch.num}/timings.json`); if (!fs.existsSync(f)) continue; const T = JSON.parse(fs.readFileSync(f, "utf8"));
-    if (T.lesson) assert.equal(!!T.lesson2, !!lessonSplit(ch), `${c} ${ch.num}: ${lessonSplit(ch) ? "the chapter is split but its audio isn't: rebuild it (tools/narrate_course.sh), or turn the split off (tools/lesson_split.mjs --off)" : "the audio is split but the chapter isn't: tools/lesson_split.mjs --on"}`) }
+    if (T.lesson) assert.equal(!!T.lesson2, !!lessonSplit(ch) && lessonSpoken(ch).lesson2, `${c} ${ch.num}: ${lessonSplit(ch) ? "the chapter is split but its audio isn't: rebuild it (tools/narrate_course.sh), or turn the split off (tools/lesson_split.mjs --off)" : "the audio is split but the chapter isn't: tools/lesson_split.mjs --on"}`) }
 });

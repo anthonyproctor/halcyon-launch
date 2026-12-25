@@ -1,0 +1,15 @@
+// Caution Three's "Story so far" (courses/rally/recaps.js) against its chapters: a recap for every page the app has, one call line for each choice, and words that hold up on any path.
+// The PMP book's own check is tools/check_recaps.mjs; this is the same idea for a book with lessons in two halves and chapters of seven to twelve decisions.
+import { test } from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs";
+const at = p => new URL("../" + p, import.meta.url), W = {}, run = p => new Function("window", fs.readFileSync(at(p), "utf8"))(W);
+run("order.js"); run("courses/rally/recaps.js"); for (const f of fs.readdirSync(at("courses/rally/full/")).filter(f => /^ch\d+\.js$/.test(f)).sort()) run("courses/rally/full/" + f);
+const R = W.HALCYON_RECAPS, CH = W.HALCYON_DATA.rally.full, O = W.HalcyonOrder, pages = c => ["open", "lesson", ...(O.lessonSplit(c) ? ["lesson2"] : []), ...c.scenes.map((_, i) => "s" + i), "end"];
+let seed = 20261225; const rnd = n => (seed = (seed * 1103515245 + 12345) % 2147483648) % n;
+const good = (t, where) => { assert.equal(typeof t, "string", where); assert.ok(t.trim(), where); assert.doesNotMatch(t, /undefined|null|NaN|\[object|[\u2013\u2014]|<[a-z]| - /i, `${where}: ${t}`) };
+test("every chapter, every page, and a call line for every choice", () => { for (const c of CH) { const r = R.ch[c.num]; assert.ok(r, `chapter ${c.num}`); assert.equal(r.calls.length, c.scenes.length, `ch${c.num} calls`); r.calls.forEach((row, i) => { assert.equal(row.length, c.scenes[i].opts.length, `ch${c.num} call ${i}`); row.forEach(t => good(t, `ch${c.num} call ${i}`)) });
+  assert.deepEqual(Object.keys(r.pages).filter(p => !/^b\d/.test(p)).sort(), pages(c).sort(), `ch${c.num} pages`) } });
+test("the lesson's places are the chapters' own", () => { for (const c of CH) { const S = O.lessonSplit(c), r = R.ch[c.num], after = c.lesson.after ? c.scenes.findIndex(s => s.id === c.lesson.after) : undefined; assert.equal(r.L2, S ? S.i : undefined, `ch${c.num} L2`); assert.equal(r.L, after, `ch${c.num} L`) } });
+test("any path through the book reads right, and names only people it knows", () => { for (let k = 0; k < 400; k++) { const all = {}; for (const c of CH) { const picks = {}, n = k % 4 ? c.scenes.length : rnd(c.scenes.length + 1); for (let i = 0; i < n; i++) picks[i] = k % 5 ? rnd(c.scenes[i].opts.length) : c.scenes[i].opts.findIndex(o => o.best); const s = { picks, flags: {} };
+  const pre = R.previously(c.num, s, all, {}); assert.ok(pre.length >= 2, `ch${c.num} previously`); pre.forEach(t => good(t, `ch${c.num} previously`));
+  for (const p of pages(c)) { const x = R.recap(c.num, p, s, all, {}); assert.ok(x, `ch${c.num} ${p}`); good(x.here, `ch${c.num} ${p} here`); assert.ok(x.short.length + x.full.length, `ch${c.num} ${p}`); [...x.short, ...x.full].forEach(t => good(t, `ch${c.num} ${p}`)); assert.ok(x.who.length, `ch${c.num} ${p} who`); x.who.forEach(w => { good(w.name, `ch${c.num} ${p} who`); good(w.line, `ch${c.num} ${p} ${w.name}`) }) }
+  if (k % 7) all[c.num] = s } } });

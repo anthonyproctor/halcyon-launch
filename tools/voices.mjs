@@ -4,7 +4,7 @@
 import {readFileSync} from 'fs';
 // picture figures (figs.js, AFOQT 2026-11-07: dials, plane, blocks, xytable) speak their readings, the same words as the svg's aria-label, never the markup.
 // figs.js loads only when such a figure shows up, so other books read exactly as before
-let FIGS=null;const figSay=a=>{if(!/^(dials|plane|blocks|xytable|grid|heat|burndown|burnup|tree|fishbone)$/.test(a.kind||''))return null;if(!FIGS){const w={};new Function('window',readFileSync(new URL('../figs.js',import.meta.url),'utf8'))(w);FIGS=w.HalcyonFigs}return FIGS.say(a)};
+let FIGS=null;const figSay=a=>{if(!/^(dials|plane|blocks|xytable|scatter|road|sketch|grid|heat|burndown|burnup|tree|fishbone)$/.test(a.kind||''))return null;if(!FIGS){const w={};new Function('window',readFileSync(new URL('../figs.js',import.meta.url),'utf8'))(w);FIGS=w.HalcyonFigs}return FIGS.say(a)};
 const MON={JAN:'January',FEB:'February',MAR:'March',APR:'April',MAY:'May',JUN:'June',JUL:'July',AUG:'August',SEP:'September',SEPT:'September',OCT:'October',NOV:'November',DEC:'December'};
 const KEEP=new Set(['FD','AR','ARA','LOS','UNR','VLV','PM','PMI','PMO','ECO','EVM','CPI','SPI','TCPI','EAC','ETC','AI','CEO','ISS','NASA','SOW','WBS','RACI']); // acronyms Kokoro should spell
 const tc=x=>String(x||'').toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
@@ -77,6 +77,14 @@ function propSpeech(html){return qa(html).replace(/<prop\s+((?:[^>"]|"[^"]*")*)>
   if(a.type==='chart')return `${a.title?a.title+'. ':''}${b}`;
   return b})}
 const SIGN_STOP=new Set('The Then That This There They Their She Her His Over After And But When Where What Sent Subject Monday Tuesday Wednesday Thursday Friday Saturday Sunday January February March April May June July August September October November December Mrs Miss'.split(' '));
+/* full="..." on a prop (2026-12-24): a small table the Full edition reads aloud and the Story edition passes over. Put it beside say="", which stays what the Story
+   edition hears. full="table" reads the table itself, row by row, each cell after its column's name (a What column goes without, and ! marks are read as danger
+   marks); full="any other words" reads those. The screen shows the prop either way. engine.js fullWords makes the same words, so Listen can light them */
+const DMARK=['','one danger mark','two danger marks','three danger marks'];
+export function tableWords([H,...R]){return R.map(r=>r.map((c,i)=>!c?'':/^!{1,3}$/.test(c)?DMARK[c.length]:/^what$/i.test(H[i])||!H[i]?c:`${H[i]} ${c}`).filter(Boolean).join(', ')+'.').join(' ')}
+const rowsOf=b=>[...b.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].map(r=>[...r[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map(c=>unent(stripTags(c[1],' ')).replace(/\s+/g,' ').trim()));
+export function fullSay(html,story){return html.replace(/<prop\s+((?:[^>"]|"[^"]*")*)>([\s\S]*?)<\/prop>/g,(m,at,body)=>{const f=/(?:^|\s)full="([^"]*)"/.exec(at);if(!f)return m;const rest=at.replace(/(^|\s)(?:full|say)="[^"]*"/g,'$1'),was=(/(?:^|\s)say="([^"]*)"/.exec(at)||[])[1]||'';
+  return `<prop ${rest.trim()} say="${story?was:f[1]==='table'?tableWords(rowsOf(body)).replace(/"/g,'&quot;'):f[1]}">${body}</prop>`})}
 export function segments(html, base){
   html=propSpeech(html);
   // a message quoted in bold in the narration and signed with an initial ("...Let's talk Monday. G.</b>") says the name the

@@ -1,0 +1,24 @@
+// The three timed drills (2026-12-24): a timed round to a saved score, Learn with its whys, the keys, and the Speed card on Progress.
+import { test, expect } from "@playwright/test";
+import { rally, open, noSide, LOOKS, SIZES } from "./fixtures/rally.mjs";
+
+const rec = page => page.evaluate(() => { const b = window.HALCYON_COURSES.find(c => c.id === "rally").base + 980; return JSON.parse(localStorage.getItem("halcyon.c" + b) || "null") });
+const start = async (page, d, step, how) => { await open(page, "drill/" + d); await page.locator(`[name=dstep][value="${step}"]`).check(); await page.locator(how).click() };
+
+for (const [n, viewport, colorScheme] of LOOKS) test(`a timed table round, ${n} ${colorScheme}`, async ({ page }) => { test.setTimeout(60_000);
+  await page.setViewportSize(viewport); await page.emulateMedia({ colorScheme, reducedMotion: "reduce" }); await rally(page); await start(page, "page", 2, "#dtimed"); await expect(page.locator(".dans .dbtn")).toHaveCount(5, { timeout: 8000 });
+  const box = await page.evaluate(() => { const r = q => document.querySelector(q).getBoundingClientRect(); return { bottom: r(".dans").bottom, h: innerHeight, g: document.querySelector(".sct").scrollWidth - document.querySelector(".sct").clientWidth } });
+  expect(box.bottom).toBeLessThanOrEqual(box.h); if (n === "1280") expect(box.g).toBeLessThanOrEqual(0); expect(await noSide(page)).toBe(0); // table, question and answers on one screen
+  for (let i = 0; i < 20; i++) { await expect(page.locator(".dcount")).toHaveText(`${i + 1} of 20`); await page.waitForTimeout(160); i % 2 ? await page.keyboard.press("1") : await page.locator(".dans .dbtn").first().click() }
+  await expect(page.locator("#page h1")).toHaveText(/^\d+ of 20$/); await expect(page.locator(".dres")).toContainText("Seconds each"); const r = await rec(page); expect(r.log).toHaveLength(1); expect(r.log[0]).toMatchObject({ d: "page", step: 2, n: 20, reached: 20, ...(n === "390" ? { w: "phone" } : {}) }); expect(await noSide(page)).toBe(0);
+  await open(page, "progress"); await expect(page.locator(".dspeed")).toContainText(`${r.log[0].right} of 20`); await expect(page.locator(".dspeed")).toContainText("No timed rounds yet."); expect(await noSide(page)).toBe(0) });
+
+for (const [n, viewport] of SIZES) test(`Learn says why and doesn't count, ${n}`, async ({ page }) => { test.setTimeout(60_000); await page.setViewportSize(viewport); await rally(page); await start(page, "page", 1, "#dlearn");
+  for (let i = 0; i < 10; i++) { await page.waitForTimeout(160); await page.locator(".dans .dbtn").first().click(); await expect(page.locator(".dfix")).toContainText("Swap X and Y"); const seen = await page.evaluate(() => { const c = document.querySelector(".sct .sat").getBoundingClientRect(), g = document.querySelector(".sct").getBoundingClientRect(); return c.top >= g.top && c.bottom <= g.bottom + 1 && c.left >= g.left && c.right <= g.right }); expect(seen).toBe(true); await expect(page.locator("#dnext")).toBeFocused(); await page.keyboard.press("Enter") }
+  await expect(page.locator("#page h1")).toHaveText(/ of 10$/); const r = await rec(page); expect(r.log[0].learn).toBe(1); expect(r.best).toEqual({}) });
+
+test("the Dial: two questions about one dial, then four pictures", async ({ page }) => { await rally(page); await start(page, "dial", 1, "#dlearn"); await expect(page.locator("#dq")).toHaveText("Which way is it leaning?"); await page.waitForTimeout(160); await page.keyboard.press("1"); await expect(page.locator("#dq")).toHaveText("Climb, level or dive?"); await page.waitForTimeout(160); await page.keyboard.press("2"); await expect(page.locator(".dfix")).toContainText("It's ");
+  await page.locator("#dstop").click(); await page.locator('[name=dstep][value="3"]').check(); await page.locator("#dlearn").click(); await expect(page.locator(".dans .dbtn")).toHaveCount(4); await expect(page.locator(".dans .dbtn").first()).toHaveAttribute("aria-label", /^1\. .+/); await page.waitForTimeout(160); await page.keyboard.press("3"); await expect(page.locator(".dfix")).toContainText("Compass.") });
+
+test("the clock stops a round, and stopping early saves nothing", async ({ page }) => { await page.clock.install(); await rally(page); await open(page, "drill/stack"); await page.locator('[name=dstep][value="1"]').check(); await page.locator("#dtimed").click(); await page.clock.runFor(3500); await expect(page.locator(".dans .dbtn")).toHaveCount(5); await page.locator("#dstop").click(); expect(await rec(page)).toBe(null);
+  await page.locator("#dtimed").click(); await page.clock.runFor(3500); await expect(page.locator(".dclock")).toHaveText(/2:\d\d/); await page.clock.runFor(152_000); await expect(page.locator("#page h1")).toHaveText("0 of 10"); await expect(page.locator(".callout")).toContainText("You didn't get to 10") });

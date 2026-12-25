@@ -16,6 +16,8 @@ Every kind keeps `q`, `why`, `task`, `domain` and `approach`. Scoring is all or 
 - A chart can be `evm`, `cfd`, `control`, `network` or any project chart below. The bar chart isn't a drawing, so it can't hold spots.
 - `say` on a spot names the place. It mustn't hint at the answer, because it's the reader's text alternative.
 
+**Rating items.** `rate:true` on a `match` item (with `reuse:true, fixedOrder:true`) shows each action beside the whole scale and pays part credit: 2 points for the same rating, 1 for one step away. A form that's all rating items shows its points. Anywhere it's mixed, the item counts as one question with part credit. The final scores it the same way.
+
 ## Project charts
 
 Six drawings in `figs.js`. Each is a `<prop type="chart" kind="..." title="...">` and works in a chapter, a case's `text`, an item's `fig` and a point question. The reading in words is built from the values. Add `say="..."` to change what narration says. A point question always needs its own `say`.
@@ -36,6 +38,25 @@ Six drawings in `figs.js`. Each is a `<prop type="chart" kind="..." title="...">
 - A heat map is low to 5 and high from 15. Change that with `low` and `high`.
 - A fishbone takes 2 to 4 groups of 1 to 3 causes, 14 characters a cause.
 - The checkers fail a missing value, chances that don't add to 1, a label that won't fit and a kind the app can't draw.
+
+## Tables, dials, blocks and the roadbook box
+
+```html
+<prop type="chart" kind="scatter" title="..." seed="7" n="17"></prop>                                  a scattered table, X and Y from -n to n (5 to 17); at="x,y" marks a cell
+<prop type="chart" kind="xytable" title="..." card="rally" n="17"></prop>                              the same table off HALCYON_DATA.rally.card, 35 rows of 70 digits
+<prop type="chart" kind="dials" title="..." look="official" bank="-30" pitch="10" heading="90"></prop> show="attitude" draws the first dial alone
+<prop type="chart" kind="blocks" title="..." boxes="..." labels="..." from="low,high"></prop>          from is the corner you look from; mark, apart and hit are for the drills
+<prop type="chart" kind="road" title="..." total="8.40" since="0.36" turn="hard left" heading="275" marks="2"></prop>   or rows="total,since,turn,heading,marks;..."
+<prop type="chart" kind="sketch" title="..." show="balance"></prop>                                    a teaching drawing: balance, axes, parallel, right, cars, forces, wing, copter, lights, line, machines, slopes, snug, cone, runway, pattern, airspace, signs, lever, moon, circuits, table, down, test or shapes
+```
+
+- The turns are straight, left, right, bear left, bear right, hard left, hard right, keep left, keep right and cross. `marks` is 0 to 3.
+- A table's label describes the table and never reads a value.
+
+## What the Full edition reads
+
+- `full="table"` beside `say=""` on a prop reads its table row by row in the Full edition. `full="Some words."` reads those words. The Story edition stays on `say`.
+- `screen:true` on a lesson section keeps it on the page, labeled "On screen only", and out of every recording. A lesson page with nothing but these sections has no recording: the Listen button hides there, and the Audiobook goes straight on.
 
 ## Test center only types
 
@@ -66,6 +87,55 @@ Quizzes and exams aren't narrated today. `HalcyonQ.say(item, key)` and `HalcyonQ
 - **Point:** the question, "The chart." with its `say`, each spot with its `say`. Then "The answer is spot B." and that spot.
 - **Pull:** the question, the line with "blank one" and "blank two" in the gaps, then "For blank one: over, under, or exactly on." Then the full line with the right words in it.
 
+## A story page between two decisions
+
+A chapter can carry story pages of its own between decisions. Everyone gets the same page, whatever they picked.
+
+```js
+between: [
+  { after:`f1s10`, title:`Five forty one`, text:[`First paragraph.`, `<!--sfx:radio-squelch-->`, `Next paragraph.`] },
+],
+```
+
+- `after` is the id of the decision it follows. It comes right after that decision, before a drill, an exercise or a lesson that follows the same one. Use as many as you like, and more than one after the same decision plays in the order written.
+- `text` is a list of paragraphs, written like the opening: speaker tags, props, `<!--sfx:...-->`, `<!--scene-->` (a gap on the page) and `<!--hold:3-->` all work, and a page can have more than one hold. A hold goes between two paragraphs with no other marker beside it. `text` can't be a function.
+- The page opens once its decision is answered. It counts in the book's progress, and it has its own bookmark, Contents line and read along.
+- Both audio editions read it right after the decision's outcome. The title is on the screen only.
+- Its page id is `b` and the decision's place counting from 0, so `b9` follows decision 10, then `b9_1` for a second one. A picture named `art/scenes/f1-b9` shows on it, and a recaps file can give it words under `b9`. Without them, Story so far uses the decision's.
+- Add it before the chapter's recorded. A recorded chapter needs its audio built again.
+
+## A lesson before the opening
+
+`lesson: { first:true, ... }` puts the lesson before the chapter's opening. With `split`, only part one moves and part two stays where `split` puts it. Leave it out and nothing changes. It can't be combined with `lesson.after`.
+
+- The "Previously" card and the spoken intro move with it, to the top of the chapter's first page. In the Full edition the order is intro, lesson, then "Chapter eight" and the opening.
+- The Story edition has no lesson. It says the chapter's name, then that lesson's `<!--story-->` paragraphs, then the opening. Set `lesson.storyAt` to place them yourself.
+- Focus mode keeps its own order, with the story first.
+- Set it before the chapter ships, and before it's recorded.
+
 ## Typed numbers
 
 A drill field with a negative answer needs nothing special. On a touch screen every typed drill box has a plus and minus button, because a phone's number keypad may have no minus key, and it's on every box so it never gives the sign away. In a lab, set `kb:"text"` on a number question whose answer can be negative.
+
+## How many decisions
+
+A chapter has 12 decisions unless `courses.js` says otherwise: `scenes:11` for the whole book, `scenesIn:{6:9, 8:10}` for single chapters. Only `check_course` and Caution Three's roadbook read it. Scores, progress, badges and the audio tools count what's in the chapter.
+
+## Practice sets
+
+Any number of them in a chapter. On the screen only: neither audio edition says a word of one.
+
+```js
+practice: [
+  { after:`f6s5`, title:`What holds it up`, intro:`Three to try before you go on.`, items:[
+    { q:`...`, opts:[`...`,`...`,`...`,`...`], a:2, why:`...`, task:`AI`, domain:`Science and Aviation`, fig:`<prop type="chart" kind="dials" ...></prop>` },
+  ] },
+],
+```
+
+- `after` is the decision it follows, as in `between`. When both follow the same decision, the story page comes first. In Focus mode the set waits with the drills.
+- Items are quiz items: any question type, `fig`, and pictures for choices. Four or five choices. `intro` is one paragraph or a list.
+- The app shows one at a time, checks it, says why, and offers another try. "Skip this set" is always there, and nothing in the chapter waits for it.
+- The choices are shuffled, so don't write "if you picked b" in a `why`. Say what the choice said.
+- The first answer to each item counts toward its area on Progress. It doesn't touch the chapter quiz or the chapter's score.
+- The coverage tools count the items as practice, tested where the set sits.

@@ -223,6 +223,7 @@ const byId=Object.fromEntries(COURSES.map(c=>[c.id,c]));
 const LIBKEY=99990;
 function decode(k){k=Number(k);
   if(k===LIBKEY)return {kind:"lib",label:"Library (pins and last played)"};
+  if(k===99992)return {kind:"other"}; // the reset mark, never a book's record
   if(k===99991)return {kind:"lib",label:"Reading settings (name tags)"};
   const c=COURSES.find(c=>Number.isInteger(c.base)&&k>=c.base&&k<c.base+10000);if(!c)return {kind:"other"};
   const r=k-c.base,pmp=c.id==="pmp";
@@ -231,6 +232,7 @@ function decode(k){k=Number(k);
   if(pmp&&r>=101&&r<=199)return {kind:"old",c,n:r-100,label:"Full Course, first edition (retired)"};
   if(r>=1&&r<=99)return {kind:"ref",c,n:r,label:pmp?"Refresher, first edition (retired)":"Refresher"};
   if(r===900||r===901)return {kind:r===900?"mock":"mockres",c,f:1};
+  if(Array.isArray(c.pages)&&(r===980||r===981))return {kind:"side",c,label:r===980?"Timed drills":"Practice decks"}; // Caution Three's own records
   if(r>=910&&r<=999)return {kind:(r-910)%2?"mockres":"mock",c,f:2+Math.floor((r-910)/2)};
   if(pmp&&r===904)return {kind:"side",c,label:"Audiobook place and Labs waiting"};
   const side={902:"Practice sets",903:pmp?"Audiobook place, first edition (retired)":"Audiobook place and Labs waiting",905:"Study log",906:"Final assessment",907:"Bookmarks",908:"Badges and readiness"};
@@ -252,11 +254,11 @@ function loadChapters(c){return loading[c.id]||=Promise.all(chapterFiles(c).map(
 const preview=loadScript("full/v2/preview.js");
 /* a Full Course chapter's step count, as engine.js steps() builds it (the same count in Focus mode): opening, lesson, each decision, each drill
    placed after a decision, the exercise, Labs when the saved place was laid out with them (lx), the quiz and the ending. The last step is done. */
-function stepCount(ch,lx,sx){const ids=new Set((ch.scenes||[]).map(s=>s.id));return 4+(ch.scenes||[]).length+(ch.drills||[]).filter(d=>ids.has(d.after)).length+(ch.exercise?1:0)+(lx?1:0)+(sx?1:0)} // sx: a chapter whose lesson is in two halves has one page more (engine.js relayout)
+function stepCount(ch,lx,sx,bx){const ids=new Set((ch.scenes||[]).map(s=>s.id));return 4+(ch.scenes||[]).length+(ch.drills||[]).filter(d=>ids.has(d.after)).length+(ch.exercise?1:0)+(lx?1:0)+(sx?1:0)+(bx?String(bx).split(":")[0].split(",").length:0)} // sx: a chapter whose lesson is in two halves has one page more; bx: the story pages between decisions its place was saved with, "b9,b9_1:12.12" (engine.js relayout)
 const num=v=>typeof v==="number"&&isFinite(v)?v:null;
 function fullStatus(p,c,n){const ch=(CHAP[c.id]||{})[n],sc=ch?(ch.scenes||[]).length:0,picks=num(p.picks)||0,pos=num(p.pos)||0;
   const quiz=num(p.qr)!=null&&num(p.qn)?`, quiz ${p.qr}/${p.qn}`:"";
-  if(p.done||(ch&&pos>=stepCount(ch,p.lx,p.sx)-1))return {done:true,text:"Done"+quiz,title:p.done?"Finished "+exact(p.done):""};
+  if(p.done||(ch&&pos>=stepCount(ch,p.lx,p.sx,p.bx)-1))return {done:true,text:"Done"+quiz,title:p.done?"Finished "+exact(p.done):""};
   if(picks)return {text:sc?`${Math.min(picks,sc)} of ${sc} decisions${quiz}`:`${picks} decision${picks>1?"s":""} made${quiz}`};
   if(pos>0)return {text:"Started"+quiz};
   return {text:"Not started"}}

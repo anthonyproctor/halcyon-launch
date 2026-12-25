@@ -1,0 +1,21 @@
+// lesson.first (2026-12-24, docs/QUESTION_TYPES.md): the lesson, or part one of a split one, before the chapter's opening. Off by default.
+import { test } from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import { spawnSync } from "node:child_process"; import { fileURLToPath } from "node:url";
+const ROOT = fileURLToPath(new URL("..", import.meta.url)), read = f => fs.readFileSync(path.join(ROOT, f), "utf8"), W = {}; new Function("window", read("order.js"))(W); const first = W.HalcyonOrder.lessonFirst;
+const ch = L => ({ num: 1, scenes: ["a", "b", "c"].map(id => ({ id })), lesson: { sections: [{}, {}], ...L } });
+const eng = read("engine.js"), part = eng.slice(eng.indexOf('const STORY=()=>store.get("storymode",false);'), eng.indexOf("function prefsNow()")), pids = /^const lessonAfter=.*\nconst PIDS=.*$/m.exec(eng)[0];
+const app = (c, story) => new Function("window", "store", "labsOf", "TRACKS", "CH", "TRACK", `${part}\n${pids}\nreturn {steps,stepKey,PIDS}`)(W, { get: (k, d) => k === "storymode" ? story : d }, () => [], { full: { list: () => [c] } }, c, "full");
+const keys = (c, story) => { const A = app(c, story); return A.steps(c).map(A.stepKey).join(" ") };
+test("page order: only part one moves, focus mode doesn't change, and lesson.after wins", () => {
+  assert.equal(first(ch({})), false); assert.equal(first(ch({ first: true, after: "a" })), false); assert.equal(keys(ch({})), "open lesson scene0 scene1 scene2 quiz end"); assert.equal(keys(ch({ first: true })), "lesson open scene0 scene1 scene2 quiz end");
+  const s = ch({ first: true, split: { at: 1, before: "c" } }); assert.equal(keys(s), "lesson open scene0 scene1 lesson2 scene2 quiz end"); assert.deepEqual(app(s).PIDS(s), ["lesson", "open", "s0", "s1", "lesson2", "s2", "end"]); assert.equal(keys(s, true), keys(ch({ split: { at: 1, before: "c" } }), true));
+});
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "first-")); process.on("exit", () => fs.rmSync(tmp, { recursive: true, force: true }));
+for (const f of ["courses.js", "order.js", "figs.js"]) fs.copyFileSync(path.join(ROOT, f), path.join(tmp, f)); fs.cpSync(path.join(ROOT, "tools"), path.join(tmp, "tools"), { recursive: true, filter: s => !/__pycache__|\/pron(\/|$)/.test(s) }); fs.cpSync(path.join(ROOT, "courses/salvage/full"), path.join(tmp, "courses/salvage/full"), { recursive: true }); fs.copyFileSync(path.join(ROOT, "courses/salvage/intros.js"), path.join(tmp, "courses/salvage/intros.js"));
+const script = story => { const r = spawnSync(process.execPath, ["tools/pages.mjs", "full", "3", path.join(tmp, "o.json"), "--course", "salvage", "--draft", ...(story ? ["--story"] : [])], { cwd: tmp, encoding: "utf8", env: { ...process.env, VARIANT_RUNS: "50" } }); assert.equal(r.status, 0, r.stderr); return JSON.parse(fs.readFileSync(path.join(tmp, "o.json"), "utf8")) };
+test("the narration: the same pages in a new order, and part one's story paragraphs before the opening in the Story edition", () => {
+  const f = path.join(tmp, "courses/salvage/full/ch03.js"), src = fs.readFileSync(f, "utf8"), add = js => fs.writeFileSync(f, src + `\n(c=>{delete c.lesson.after;delete c.lesson.storyAt;c.lesson.split={at:2,before:c.scenes[6].id};c.lesson.sections[0].body.push("<!--story-->The first beat.");c.lesson.sections[2].body.push("<!--story-->The second beat.");${js}})(window.HALCYON_DATA.salvage.full.find(c=>c.num===3));`);
+  add(""); const a = script(), as = script(true); add("c.lesson.first=true"); const b = script(), bs = script(true);
+  const core = L => L.filter(p => p !== "intro"); assert.deepEqual(core(b.plan).slice(0, 3), ["lesson", "open", "s0"]); assert.deepEqual(core(a.plan).slice(0, 3), ["open", "lesson", "s0"]); assert.deepEqual([...b.plan].sort(), [...a.plan].sort()); assert.deepEqual(b.pages, a.pages);
+  const said = x => x.pages.story.filter(s => s.t).map(s => s.t), at = (L, re) => L.findIndex(t => re.test(t)), A = said(as), B = said(bs); assert.deepEqual([...A].sort(), [...B].sort());
+  const open = A[at(A, /^Chapter three\./) + 1]; assert.ok(A.indexOf("The first beat.") > A.indexOf(open)); assert.ok(at(B, /^Chapter three\./) < B.indexOf("The first beat.") && B.indexOf("The first beat.") < B.indexOf(open)); assert.ok(B.indexOf("The second beat.") > B.indexOf(open));
+});

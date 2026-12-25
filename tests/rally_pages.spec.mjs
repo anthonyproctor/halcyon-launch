@@ -1,0 +1,13 @@
+// The Test day page, the formula sheet under a word problem, and the roadbook that fills in (2026-12-24).
+import { test, expect } from "@playwright/test";
+import { rally, open, noSide, LOOKS } from "./fixtures/rally.mjs";
+
+for (const [n, viewport, colorScheme] of LOOKS) test(`Test day, the sheet and the roadbook, ${n} ${colorScheme}`, async ({ page }) => { const errs = []; page.on("pageerror", e => errs.push(String(e))); await page.setViewportSize(viewport); await page.emulateMedia({ colorScheme }); await rally(page);
+  await open(page, ""); await expect(page.locator("#page")).toContainText("Test day"); await page.locator('[data-xp^="testday"]').first().click(); await expect(page.locator("#page h1")).toHaveText("What you're sitting for"); await expect(page.locator("#page table").first().locator("tbody tr")).not.toHaveCount(0); expect(await noSide(page)).toBe(0);
+  await open(page, "mock/2"); await page.locator("#practice").click(); await page.locator(".faid summary").click(); await expect(page.locator(".faidb")).toContainText("2.2 pounds"); expect(await noSide(page)).toBe(0); await open(page, "mock/4"); await page.locator("#practice").click(); await expect(page.locator(".faid")).toHaveCount(0); // word problems only
+  await open(page, "roadbook"); await expect(page.locator(".rlamp")).toHaveCount(11); await expect(page.locator("button.rbox")).toHaveCount(0); await expect(page.locator("#page")).toContainText("they're all blank"); expect(await noSide(page)).toBe(0); expect(errs).toEqual([]) });
+
+test("a decision answered draws its box, and the box opens it again", async ({ page }) => { await rally(page); await open(page, "full/1"); test.skip(!await page.evaluate(() => !!(window.HALCYON_DATA.rally.full || []).length || !!document.querySelector("#chsheetbtn")), "chapter 1 isn't here yet");
+  await page.locator("#chsheetbtn").click(); const t = page.locator("#wtab-contents"); if (await t.count()) await t.click(); await page.locator("#wpanel [data-sec]", { hasText: /^Decision 1:/ }).click(); await page.locator(".choice").first().click(); await open(page, "roadbook"); await expect(page.locator("button.rbox.pencil")).toHaveCount(1); await page.locator("button.rbox.pencil").click(); await expect(page.locator(".choice").first()).toBeVisible() });
+
+test("the other courses have none of these pages", async ({ page }) => { await rally(page); await page.goto("/#afoqt"); await expect(page.locator("#page h1")).toBeVisible(); await expect(page.locator("[data-xp]")).toHaveCount(0); await page.goto("/#afoqt/progress"); await expect(page.locator("#page h1, #page h2").first()).toBeVisible(); await expect(page.locator(".dspeed")).toHaveCount(0) });

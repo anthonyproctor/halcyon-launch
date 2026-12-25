@@ -26,11 +26,14 @@ const dur=f=>{try{return +execFileSync('ffprobe',['-v','error','-show_entries','
 const STING=[dur('audio/sting-open.mp3'),dur('audio/sting-close.mp3')]; // tools/add_stings.sh wraps every edition in these
 const layout=f=>{try{const t=(JSON.parse(execFileSync('ffprobe',['-v','error','-show_entries','format_tags','-of','json',f]).toString()).format||{}).tags||{};const k=Object.keys(t).find(x=>x.toLowerCase()==='halcyon_layout');return k?JSON.parse(t[k]):null}catch(e){return null}}; // AUDIO_V3 (tools/master_v3.py): {head, tail} seconds around the chapter's own audio; null = the sting layout above
 const lessonAfter=C=>C.lesson&&C.lesson.after&&C.scenes.some(sc=>sc.id===C.lesson.after)?C.lesson.after:null; // the lesson plays after this scene (tools/pages.mjs, engine.js); null = right after the opening
-const lessonSplit=(()=>{const w={};new Function('window',fs.readFileSync('order.js','utf8'))(w);return w.HalcyonOrder.lessonSplit})(); // a lesson in two halves (order.js); part two's mark sits on its first section heading
+const lessonSplit=(()=>{const w={};new Function('window',fs.readFileSync('order.js','utf8'))(w);return w.HalcyonOrder.lessonSplit})();
+const lessonSpoken=(()=>{const w={};new Function('window',fs.readFileSync('order.js','utf8'))(w);return w.HalcyonOrder.lessonSpoken})(); // a lesson page of only screen sections isn't recorded, so it has no mark
+const lessonFirst=(()=>{const w={};new Function('window',fs.readFileSync('order.js','utf8'))(w);return w.HalcyonOrder.lessonFirst})(); // lesson.first: the lesson plays before the opening
+const between=(()=>{const w={};new Function('window',fs.readFileSync('order.js','utf8'))(w);return w.HalcyonOrder.between})(); // story pages between decisions (order.js): each has its own mark, on its first line // a lesson in two halves (order.js); part two's mark sits on its first section heading
 function timed(C,ed,mp3){ // page timings -> [[word, time]] on the episode clock, or null when they don't match this mp3
   const tf=`${ADIR}/pages/f${C.num}${ed==='story'?'s':''}/timings.json`;if(!fs.existsSync(tf)||!fs.existsSync(mp3))return null;
   const T=JSON.parse(fs.readFileSync(tf,'utf8'));
-  const LA=lessonAfter(C),S2=lessonSplit(C);const plan=ed==='story'?['story']:[...(T.intro?['intro']:[]),'open',...(C.lesson&&!LA?['lesson']:[]),...C.scenes.flatMap((sc,i)=>[...(S2&&S2.i===i?['lesson2']:[]),'s'+i,`o${i}_${sc.opts.findIndex(o=>o.best)}`,...(LA===sc.id?['lesson']:[])]),'end']; // = tools/pages.mjs plan (lesson2: the second half of a lesson in two halves)
+  const LA=lessonAfter(C),S2=lessonSplit(C);const plan=ed==='story'?['story']:[...(T.intro?['intro']:[]),...(lessonFirst(C)?['lesson']:[]),'open',...(C.lesson&&!LA&&!lessonFirst(C)?['lesson']:[]),...C.scenes.flatMap((sc,i)=>[...(S2&&S2.i===i?['lesson2']:[]),'s'+i,`o${i}_${sc.opts.findIndex(o=>o.best)}`,...between(C).filter(b=>b.i===i).map(b=>b.pid),...(LA===sc.id?['lesson']:[])]),'end'].filter(p=>!/^lesson2?$/.test(p)||lessonSpoken(C)[p]); // = tools/pages.mjs plan (lesson2: the second half of a lesson in two halves)
   if(plan.some(p=>!T[p]))return null;
   const out=[],LAY=layout(mp3);let off=LAY?LAY.head:STING[0];
   for(const p of plan){for(const [w,a] of T[p].w){const x=norm(w);if(!x.length)out.push(['#',off+a]);for(const y of x)out.push([y,off+a])}off+=T[p].d+(p.startsWith('s')&&p!=='story'?4:1.2)} // pauses = render_pages*.py episode
@@ -68,8 +71,8 @@ for(const f of fs.readdirSync(CDIR).filter(f=>/^ch\d+\.js$/.test(f)).sort()){
     let ws=timed(C,ed,mp3);const src=ws?'timings':'whisper';if(!ws){if(!fs.existsSync(file))continue;ws=words(file)}SRC[src]++;
     const MARK=/^\s*<!--(?:scene|sfx:[a-z0-9-]+|hold:[\d.]+)-->\s*$/,said=a=>a.filter(p=>!MARK.test(String(p))); // scene, sound effect and hold markers (tools/pages.mjs) are never read aloud: never an anchor
     const anchors=[['open',said(C.opening)[0]]];
-    const LA=lessonAfter(C),lesson=()=>{if(ed==='study'&&C.lesson)anchors.push(['lesson',CID||V2?`${C.lesson.title}.`:`Ruth's whiteboard. ${C.lesson.title}.`])};if(!LA)lesson();const S2=lessonSplit(C);
-    C.scenes.forEach((sc,i)=>{if(S2&&S2.i===i&&ed==='study')anchors.push(['lesson2',C.lesson.sections[S2.two[0]].h+'. '+plain(C.lesson.sections[S2.two[0]].body[0])]);const t=said(sc.text(st,{},{}));anchors.push(['s'+i,ed==='study'?`Decision ${W[i+1]}. ${sc.title||''}. ${plain(t[0])}`:(t.find(keep)||t[0])]);if(LA===sc.id)lesson()});
+    const LA=lessonAfter(C),lesson=()=>{if(ed==='study'&&C.lesson&&lessonSpoken(C).lesson)anchors.push(['lesson',CID||V2?`${C.lesson.title}.`:`Ruth's whiteboard. ${C.lesson.title}.`])};if(!LA)lesson();if(lessonFirst(C)&&anchors.length>1)anchors.reverse();const S2=lessonSplit(C);
+    C.scenes.forEach((sc,i)=>{if(S2&&S2.i===i&&ed==='study'&&lessonSpoken(C).lesson2){const s=C.lesson.sections[S2.two.find(k=>!C.lesson.sections[k].screen)];anchors.push(['lesson2',s.h+'. '+plain(s.body[0])])}const t=said(sc.text(st,{},{}));anchors.push(['s'+i,ed==='study'?`Decision ${W[i+1]}. ${sc.title||''}. ${plain(t[0])}`:(t.find(keep)||t[0])]);between(C).filter(b=>b.i===i).forEach(b=>anchors.push([b.pid,said(b.text)[0]]));if(LA===sc.id)lesson()});
     anchors.push(['end',said(C.closing(st,{},{}))[0]]);
     let cur=0;const marks=[];
     for(const [pid,a] of anchors){const k=find(ws,a,cur);if(k===null){miss++;console.log(`miss ch${C.num} ${ed} ${pid}`);continue}cur=k+1;marks.push([pid,+Math.max(0,ws[k][1]-LEAD).toFixed(1)])}

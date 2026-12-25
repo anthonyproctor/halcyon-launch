@@ -1,0 +1,2189 @@
+{
+ "course": "rally",
+ "taxonomy": "official",
+ "outline": {
+  "name": "Air Force Officer Qualifying Test (AFOQT) Form T subtests",
+  "version": "Form T (effective 2014-08-01), computer delivered through Pearson VUE; counts and times from the Pearson page updated 2026-11-19",
+  "source": "Pearson VUE AFOQT page https://www.pearsonvue.com/us/en/afoqt.html (read 2026-12-24); OATTS https://af-oatts.github.io and its public content repository (read 2026-12-24); AFOQT Information Pamphlet Form T, AFPT 997, 1 Aug 2015; Rutgers AFROTC AFOQT page (Jul 2026); AFPC PCSM pages; Halcyon teaching audit, 2026-12-24",
+  "read": "2026-12-24",
+  "notes": "No official source publishes fine objectives. IDs are Halcyon's. They match tools/coverage/afoqt.json where the objective is the same, so the two courses can be compared. Changed for this course: the six Situational Judgment competencies of 2015 are replaced by the four OATTS names, and the format is rating five actions, not picking most and least. New objectives come from OATTS module topics (functions, graphing, factoring, assumptions, aircraft lights, airspace, navigation, weather, the formula sheet) and from what Pearson names (rotary wing, airport security). Situational Judgment, Physical Science and the SDI feed none of the six scores, so depth there can be light. Match phrases use this book's plain words. refs are empty until chapters exist: run tools/coverage/seed.mjs rally after each chapter. Screen sections count as lesson prose because they are lesson.sections. Not verified: DAFMAN 36-2664 first hand, a calculator rule, how judgment is scored."
+ },
+ "objectives": [
+  {
+   "id": "AFOQT.TEST.scores",
+   "text": "Know the twelve parts, the six scores and what feeds them, the minimums, the retest rules and what is on the desk.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19); Rutgers AFROTC (Jul 2026) citing DAFMAN 36-2664; AFPC score FAQ; OATTS, the Air Force AFOQT and TBAS familiarization software (AFRL, cleared Aug to Sep 2025, read 2026-12-24)",
+   "group": "The whole test",
+   "kind": "procedural",
+   "tasks": [],
+   "match": [
+    "six scores",
+    "twelve parts",
+    "verbal 15",
+    "90 days",
+    "waiver",
+    "best result",
+    "percentile",
+    "voucher",
+    "pilot score"
+   ],
+   "refs": [
+    {"ch": 1, "sec": 8, "h": "Six scores, two tries", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 98
+  },
+  {
+   "id": "AFOQT.TEST.pacing",
+   "text": "Pace a whole sitting: clock marks, guessing with no penalty, recovering from a bad part, and the break.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19); AFOQT Information Pamphlet Form T (2015-08-01)",
+   "group": "The whole test",
+   "kind": "procedural",
+   "tasks": [],
+   "match": [
+    "the clock",
+    "halfway",
+    "twenty seconds left",
+    "mark (every|all)",
+    "nothing comes off",
+    "one breath",
+    "bad part",
+    "the break",
+    "guess"
+   ],
+   "refs": [
+    {"ch": 1, "sec": 6, "h": "The test", "auto": true},
+    {"ch": 1, "sec": 9, "h": "Working the card, slowly", "auto": true},
+    {"ch": 9, "sec": 5, "h": "The clock", "auto": true},
+    {"ch": 12, "sec": 1, "h": "The next one doesn't know", "auto": true},
+    {"ch": 12, "sec": 4, "h": "When one goes bad", "auto": true},
+    {"ch": 12, "sec": 5, "h": "The last minute", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 377
+  },
+  {
+   "id": "AFOQT.VA.relationships",
+   "text": "Recognize how two words are related (purpose, part to whole, degree, sequence in time, cause, comparison, synonym or antonym) and find the pair or word that shows the same relationship.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19); AFOQT Information Pamphlet Form T (AFPT 997, updated 2015-08-01)",
+   "group": "Subtest 1: Verbal Analogies (VA)",
+   "kind": "judgment",
+   "tasks": [
+    "VA"
+   ],
+   "match": [
+    "analog(y|ies)",
+    "is to .{1,40} as",
+    "part to whole",
+    "part-to-whole",
+    "relationship types?",
+    "word pairs?",
+    "degree of intensity",
+    "cause and effect",
+    "the first pair",
+    "the link",
+    "sentence with a verb",
+    "which way does it run",
+    "stronger",
+    "kind of",
+    "goes with it"
+   ],
+   "refs": [
+    {"ch": 1, "sec": 8, "h": "Six scores, two tries", "auto": true},
+    {"ch": 3, "sec": 9, "h": "The bridges", "auto": true},
+    {"ch": 3, "sec": 10, "h": "When nothing fits", "auto": true},
+    {"ch": 12, "sec": 3, "h": "What to do in each part", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 241
+  },
+  {
+   "id": "AFOQT.VA.format",
+   "text": "Know the VA format and pace: 25 items in 8 minutes, completing an analogy or choosing a full matching pair from 5 options.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19); AFOQT Information Pamphlet Form T (AFPT 997, updated 2015-08-01)",
+   "group": "Subtest 1: Verbal Analogies (VA)",
+   "kind": "procedural",
+   "tasks": [
+    "VA"
+   ],
+   "match": [
+    "verbal analogies",
+    "complete the analogy",
+    "25 (items|questions) in 8 minutes",
+    "8 minutes",
+    "bridge sentence",
+    "state the relationship",
+    "twenty five in eight",
+    "nineteen seconds",
+    "25 .{0,20}8 min"
+   ],
+   "refs": [
+    {"ch": 3, "sec": 9, "h": "The bridges", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 13
+  },
+  {
+   "id": "AFOQT.AR.rate-time-distance",
+   "text": "Solve distance, rate and time word problems, including combined and opposing speeds and unit conversion.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19) (named content)",
+   "group": "Subtest 2: Arithmetic Reasoning (AR)",
+   "kind": "calculation",
+   "tasks": [
+    "AR"
+   ],
+   "match": [
+    "distance (equals|=) rate",
+    "rate times time",
+    "d ?= ?rt",
+    "miles per hour",
+    "knots",
+    "closing speed",
+    "average speed",
+    "travel time",
+    "rate x time",
+    "same clock",
+    "same way",
+    "at each other",
+    "miles an hour",
+    "downstream"
+   ],
+   "refs": [
+    {"ch": 1, "sec": 7, "h": "What's on the formula sheet", "auto": true},
+    {"ch": 5, "sec": 1, "h": "Two on a job, and the slow half", "auto": true},
+    {"ch": 5, "sec": 7, "h": "Rates", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 191
+  },
+  {
+   "id": "AFOQT.AR.ratio-proportion",
+   "text": "Solve ratio, proportion and scale word problems, including map scales and recipes.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19) (named content)",
+   "group": "Subtest 2: Arithmetic Reasoning (AR)",
+   "kind": "calculation",
+   "tasks": [
+    "AR"
+   ],
+   "match": [
+    "ratios?",
+    "proportions?",
+    "proportional",
+    "cross[- ]multipl",
+    "scale factor",
+    "map scale",
+    "inversely proportional",
+    "parts? to",
+    "splitting by parts",
+    "corner to corner",
+    "more of one",
+    "how much for each one",
+    "how many hundreds"
+   ],
+   "refs": [
+    {"ch": 4, "sec": 14, "h": "Same shape, different size", "auto": true},
+    {"ch": 5, "sec": 0, "h": "Say it first", "auto": true},
+    {"ch": 5, "sec": 8, "h": "Ratios and parts", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 170
+  },
+  {
+   "id": "AFOQT.AR.percent",
+   "text": "Solve percent word problems: percent of a number, percent change, discount, interest and tax.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19) (named content)",
+   "group": "Subtest 2: Arithmetic Reasoning (AR)",
+   "kind": "calculation",
+   "tasks": [
+    "AR"
+   ],
+   "match": [
+    "percent(age)?",
+    "percent (increase|decrease|change)",
+    "simple interest",
+    "compound interest",
+    "discount",
+    "markup",
+    "sales tax",
+    "percent",
+    "going backward"
+   ],
+   "refs": [
+    {"ch": 5, "sec": 9, "h": "Percent", "auto": true},
+    {"ch": 5, "sec": 11, "h": "Mixtures, and two on a job", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 119
+  },
+  {
+   "id": "AFOQT.AR.mixture-work",
+   "text": "Solve mixture and combined work problems, such as blending solutions or two crews sharing a job.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19) (named content)",
+   "group": "Subtest 2: Arithmetic Reasoning (AR)",
+   "kind": "calculation",
+   "tasks": [
+    "AR"
+   ],
+   "match": [
+    "mixtures?",
+    "solution concentration",
+    "concentration",
+    "combined (work|rate)",
+    "work problems?",
+    "working together",
+    "per hour together",
+    "alloy",
+    "pure stuff",
+    "two on a job",
+    "add the rates",
+    "leak",
+    "drains",
+    "on one job",
+    "gets done in an hour",
+    "what (they|each one) gets? done",
+    "the slow half"
+   ],
+   "refs": [
+    {"ch": 5, "sec": 1, "h": "Two on a job, and the slow half", "auto": true},
+    {"ch": 5, "sec": 11, "h": "Mixtures, and two on a job", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 90
+  },
+  {
+   "id": "AFOQT.AR.number",
+   "text": "Reason with integers and basic number facts in word problems: averages, remainders, ordering, counting and unit cost.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19) (named content)",
+   "group": "Subtest 2: Arithmetic Reasoning (AR)",
+   "kind": "calculation",
+   "tasks": [
+    "AR"
+   ],
+   "match": [
+    "integers?",
+    "averages?",
+    "arithmetic mean",
+    "remainders?",
+    "consecutive (integers|numbers)",
+    "unit (cost|price)",
+    "even and odd",
+    "whole numbers?",
+    "average = total",
+    "average of",
+    "leftovers",
+    "numbers in a row",
+    "ages",
+    "both groups"
+   ],
+   "refs": [
+    {"ch": 4, "sec": 8, "h": "What numbers are called", "auto": true},
+    {"ch": 5, "sec": 1, "h": "Two on a job, and the slow half", "auto": true},
+    {"ch": 5, "sec": 10, "h": "Averages", "auto": true},
+    {"ch": 5, "sec": 13, "h": "The old standards", "auto": true},
+    {"ch": 8, "sec": 12, "h": "Flat shapes", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 206
+  },
+  {
+   "id": "AFOQT.AR.geometry",
+   "text": "Solve geometry word problems: perimeter, area and volume of everyday shapes and containers.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19) (named content)",
+   "group": "Subtest 2: Arithmetic Reasoning (AR)",
+   "kind": "calculation",
+   "tasks": [
+    "AR"
+   ],
+   "match": [
+    "perimeter",
+    "area of",
+    "volume of",
+    "cubic (feet|inches|yards|meters)",
+    "square (feet|yards|meters)",
+    "circumference",
+    "rectangular (box|container|tank)",
+    "square yards?",
+    "square feet",
+    "length x width",
+    "radius squared"
+   ],
+   "refs": [
+    {"ch": 5, "sec": 6, "h": "The formula sheet", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 53
+  },
+  {
+   "id": "AFOQT.AR.format",
+   "text": "Know the AR format and pace: 25 word problems in 29 minutes (about 70 seconds each), 5 choices, scratch paper and no calculator assumed.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19); AFOQT Information Pamphlet Form T (AFPT 997, updated 2015-08-01); Halcyon outline review 2026-11-07 (calculator rule unverified)",
+   "group": "Subtest 2: Arithmetic Reasoning (AR)",
+   "kind": "procedural",
+   "tasks": [
+    "AR"
+   ],
+   "match": [
+    "arithmetic reasoning",
+    "29 minutes",
+    "word problems?",
+    "set up the (equation|problem)",
+    "scratch paper",
+    "without a calculator",
+    "estimat(e|ing) the answer",
+    "eliminate answer choices",
+    "seventy seconds",
+    "70 sec",
+    "word problems"
+   ],
+   "refs": [
+    {"ch": 1, "sec": 6, "h": "The test", "auto": true},
+    {"ch": 12, "sec": 3, "h": "What to do in each part", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 38
+  },
+  {
+   "id": "AFOQT.AR.probability-counting",
+   "text": "Solve simple chance, counting and pairing problems.",
+   "source": "Halcyon; follows OATTS, the Air Force AFOQT and TBAS familiarization software (AFRL, cleared Aug to Sep 2025, read 2026-12-24) Arithmetic Reasoning",
+   "group": "Subtest 2: Arithmetic Reasoning (AR)",
+   "kind": "calculation",
+   "tasks": [
+    "AR"
+   ],
+   "match": [
+    "chances?",
+    "probability",
+    "picking a set",
+    "shakes hands",
+    "two sixes",
+    "ways there are"
+   ],
+   "refs": [
+    {"ch": 5, "sec": 12, "h": "Chances and choices", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 110
+  },
+  {
+   "id": "AFOQT.AR.formula-sheet",
+   "text": "Use the formula sheet given for this part, change units with it, and know what is not on it.",
+   "source": "OATTS, the Air Force AFOQT and TBAS familiarization software (AFRL, cleared Aug to Sep 2025, read 2026-12-24): Arithmetic Reasoning formula sheet",
+   "group": "Subtest 2: Arithmetic Reasoning (AR)",
+   "kind": "procedural",
+   "tasks": [
+    "AR"
+   ],
+   "match": [
+    "formula sheet",
+    "not on it",
+    "kilograms?",
+    "bigger unit",
+    "kilometers? to miles"
+   ],
+   "refs": [
+    {"ch": 5, "sec": 6, "h": "The formula sheet", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 55
+  },
+  {
+   "id": "AFOQT.WK.synonyms",
+   "text": "Know word meanings well enough to pick the closest synonym to a given word.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19); AFOQT Information Pamphlet Form T (AFPT 997, updated 2015-08-01)",
+   "group": "Subtest 3: Word Knowledge (WK)",
+   "kind": "definition",
+   "tasks": [
+    "WK"
+   ],
+   "match": [
+    "synonyms?",
+    "vocabulary",
+    "definitions? of",
+    "antonyms?",
+    "connotation",
+    "meaning of the word",
+    "same feel",
+    "good, bad or neutral",
+    "opposite",
+    "sounds? like (it|something else)",
+    "wrong feeling",
+    "good word or a bad word",
+    "where you saw it",
+    "the word they gave you"
+   ],
+   "refs": [
+    {"ch": 3, "sec": 1, "h": "The ones that rhyme", "auto": true},
+    {"ch": 3, "sec": 7, "h": "Twelve seconds a word", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 165
+  },
+  {
+   "id": "AFOQT.WK.word-parts",
+   "text": "Work out unfamiliar words from roots, prefixes and suffixes.",
+   "source": "Halcyon outline review 2026-11-07 (Halcyon breakdown)",
+   "group": "Subtest 3: Word Knowledge (WK)",
+   "kind": "definition",
+   "tasks": [
+    "WK"
+   ],
+   "match": [
+    "word roots?",
+    "prefix(es)?",
+    "suffix(es)?",
+    "Latin roots?",
+    "Greek roots?",
+    "word parts?",
+    "etymolog(y|ies)",
+    "pieces?",
+    "fronts",
+    "middles",
+    "means not"
+   ],
+   "refs": [
+    {"ch": 3, "sec": 0, "h": "Pieces of words", "auto": true},
+    {"ch": 3, "sec": 6, "h": "Fronts, middles and ends", "auto": true},
+    {"ch": 3, "sec": 7, "h": "Twelve seconds a word", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 316
+  },
+  {
+   "id": "AFOQT.WK.format",
+   "text": "Know the WK format and pace: 25 items in 5 minutes (about 12 seconds each), so answer fast and move on.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19); AFOQT Information Pamphlet Form T (AFPT 997, updated 2015-08-01)",
+   "group": "Subtest 3: Word Knowledge (WK)",
+   "kind": "procedural",
+   "tasks": [
+    "WK"
+   ],
+   "match": [
+    "word knowledge",
+    "5 minutes",
+    "five minutes",
+    "12 seconds",
+    "first instinct",
+    "don'?t (dwell|linger)",
+    "twelve seconds a word",
+    "twelve seconds",
+    "12 sec",
+    "closest",
+    "closest in meaning",
+    "most nearly means"
+   ],
+   "refs": [
+    {"ch": 1, "sec": 6, "h": "The test", "auto": true},
+    {"ch": 2, "sec": 5, "h": "Sideways, and the clock", "auto": true},
+    {"ch": 7, "sec": 5, "h": "The clock on reading", "auto": true},
+    {"ch": 12, "sec": 3, "h": "What to do in each part", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 56
+  },
+  {
+   "id": "AFOQT.MK.arithmetic",
+   "text": "Do arithmetic without a calculator: fractions, decimals, order of operations, factors, primes and multiples.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19) (named content)",
+   "group": "Subtest 4: Math Knowledge (MK)",
+   "kind": "calculation",
+   "tasks": [
+    "MK"
+   ],
+   "match": [
+    "fractions?",
+    "decimals?",
+    "order of operations",
+    "PEMDAS",
+    "common denominator",
+    "least common multiple",
+    "greatest common (factor|divisor)",
+    "prime (numbers?|factor)",
+    "reciprocals?",
+    "bottoms",
+    "flip the second",
+    "left to right",
+    "brackets",
+    "goes into",
+    "powers",
+    "take away the start",
+    "taking away a minus",
+    "two minuses",
+    "minus minus"
+   ],
+   "refs": [
+    {"ch": 1, "sec": 2, "h": "Pieces the same size", "auto": true},
+    {"ch": 1, "sec": 3, "h": "Take away a minus", "auto": true},
+    {"ch": 1, "sec": 5, "h": "What goes first", "auto": true},
+    {"ch": 4, "sec": 8, "h": "What numbers are called", "auto": true},
+    {"ch": 4, "sec": 9, "h": "Fractions, and what goes first", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 427
+  },
+  {
+   "id": "AFOQT.MK.algebra",
+   "text": "Solve algebra: linear equations, factoring, polynomials and algebra word problems.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19) (named content)",
+   "group": "Subtest 4: Math Knowledge (MK)",
+   "kind": "calculation",
+   "tasks": [
+    "MK"
+   ],
+   "match": [
+    "linear equations?",
+    "solve for x",
+    "factor(ing)? (the )?(polynomial|expression|quadratic)",
+    "quadratic",
+    "polynomials?",
+    "FOIL",
+    "isolate the variable",
+    "slope",
+    "both sides",
+    "take .{1,6} off",
+    "put it back",
+    "get .{1,3} by itself",
+    "just a box",
+    "in for t",
+    "if there.s a letter"
+   ],
+   "refs": [
+    {"ch": 1, "sec": 2, "h": "Pieces the same size", "auto": true},
+    {"ch": 4, "sec": 3, "h": "Both sides", "auto": true},
+    {"ch": 4, "sec": 10, "h": "Equations", "auto": true},
+    {"ch": 8, "sec": 0, "h": "The arrow", "auto": true},
+    {"ch": 8, "sec": 10, "h": "Points and lines", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 257
+  },
+  {
+   "id": "AFOQT.MK.systems",
+   "text": "Solve systems of two equations by substitution or elimination.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19) (named content)",
+   "group": "Subtest 4: Math Knowledge (MK)",
+   "kind": "calculation",
+   "tasks": [
+    "MK"
+   ],
+   "match": [
+    "systems? of equations",
+    "simultaneous equations",
+    "substitution",
+    "elimination method",
+    "two equations",
+    "two letters",
+    "stack them",
+    "no answer",
+    "two lines cross",
+    "set them equal",
+    "x \\+ y",
+    "x minus y",
+    "the letters match"
+   ],
+   "refs": [
+    {"ch": 4, "sec": 10, "h": "Equations", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 46
+  },
+  {
+   "id": "AFOQT.MK.inequalities",
+   "text": "Solve inequalities and absolute value problems, including flipping the sign when multiplying by a negative.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19) (named content)",
+   "group": "Subtest 4: Math Knowledge (MK)",
+   "kind": "calculation",
+   "tasks": [
+    "MK"
+   ],
+   "match": [
+    "inequalit(y|ies)",
+    "absolute values?",
+    "flip the (sign|inequality)",
+    "greater than or equal",
+    "number line",
+    "sign turns around",
+    "sign flips",
+    "all three parts",
+    "how far from zero",
+    "absolute value"
+   ],
+   "refs": [
+    {"ch": 4, "sec": 8, "h": "What numbers are called", "auto": true},
+    {"ch": 8, "sec": 5, "h": "When the sign flips", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 76
+  },
+  {
+   "id": "AFOQT.MK.exponents",
+   "text": "Work with exponents, roots and scientific notation.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19) (named content)",
+   "group": "Subtest 4: Math Knowledge (MK)",
+   "kind": "calculation",
+   "tasks": [
+    "MK"
+   ],
+   "match": [
+    "a power's the",
+    "little number up high",
+    "exponents?",
+    "powers? of",
+    "square roots?",
+    "radicals?",
+    "scientific notation",
+    "cube roots?",
+    "little numbers",
+    "same base",
+    "cube root",
+    "powers of ten",
+    "clearing a root",
+    "roots?",
+    "squared",
+    "to the (third|fourth|power|zero)",
+    "bases",
+    "minus power"
+   ],
+   "refs": [
+    {"ch": 1, "sec": 5, "h": "What goes first", "auto": true},
+    {"ch": 4, "sec": 4, "h": "Three corners", "auto": true},
+    {"ch": 4, "sec": 11, "h": "Powers and roots", "auto": true},
+    {"ch": 4, "sec": 13, "h": "Triangles", "auto": true},
+    {"ch": 6, "sec": 5, "h": "Two things that make nothing", "auto": true},
+    {"ch": 7, "sec": 4, "h": "A tight one", "auto": true},
+    {"ch": 7, "sec": 9, "h": "Square roots, for a minute", "auto": true},
+    {"ch": 8, "sec": 9, "h": "Fractions with letters, and roots on the bottom", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 525
+  },
+  {
+   "id": "AFOQT.MK.geometry",
+   "text": "Apply geometry facts: angles, triangles including Pythagoras, circles, polygons, area, volume and coordinate geometry.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19) (named content)",
+   "group": "Subtest 4: Math Knowledge (MK)",
+   "kind": "calculation",
+   "tasks": [
+    "MK"
+   ],
+   "match": [
+    "Pythagorean",
+    "hypotenuse",
+    "right triangles?",
+    "isosceles",
+    "supplementary",
+    "complementary angles?",
+    "circumference",
+    "diameter",
+    "radius",
+    "coordinate plane",
+    "right triangle",
+    "same shape",
+    "a slice",
+    "cone",
+    "parallelogram",
+    "parallel lines",
+    "two legs",
+    "legs? of a",
+    "leg squared",
+    "legs of \\d"
+   ],
+   "refs": [
+    {"ch": 1, "sec": 7, "h": "What's on the formula sheet", "auto": true},
+    {"ch": 4, "sec": 12, "h": "Angles", "auto": true},
+    {"ch": 4, "sec": 13, "h": "Triangles", "auto": true},
+    {"ch": 5, "sec": 6, "h": "The formula sheet", "auto": true},
+    {"ch": 8, "sec": 10, "h": "Points and lines", "auto": true},
+    {"ch": 8, "sec": 11, "h": "Circles", "auto": true},
+    {"ch": 8, "sec": 12, "h": "Flat shapes", "auto": true},
+    {"ch": 8, "sec": 13, "h": "Solid shapes, and making things bigger", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 425
+  },
+  {
+   "id": "AFOQT.MK.terms",
+   "text": "Know mathematical terms and principles, such as integer, prime, reciprocal, mean, median, and the properties of operations.",
+   "source": "AFOQT Information Pamphlet Form T (AFPT 997, updated 2015-08-01) ('terms and principles')",
+   "group": "Subtest 4: Math Knowledge (MK)",
+   "kind": "definition",
+   "tasks": [
+    "MK"
+   ],
+   "match": [
+    "mathematical terms?",
+    "median",
+    "reciprocal",
+    "distributive property",
+    "commutative",
+    "associative",
+    "rational numbers?",
+    "prime",
+    "integer",
+    "factor",
+    "multiple",
+    "complementary",
+    "supplementary"
+   ],
+   "refs": [
+    {"ch": 4, "sec": 8, "h": "What numbers are called", "auto": true},
+    {"ch": 8, "sec": 8, "h": "Multiplying out and factoring", "auto": true},
+    {"ch": 8, "sec": 14, "h": "Lists of numbers", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 144
+  },
+  {
+   "id": "AFOQT.MK.format",
+   "text": "Know the MK format and pace: 25 items in 22 minutes (about 53 seconds each), 5 choices, plugging in answers and estimating when algebra is slow.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19); AFOQT Information Pamphlet Form T (AFPT 997, updated 2015-08-01)",
+   "group": "Subtest 4: Math Knowledge (MK)",
+   "kind": "procedural",
+   "tasks": [
+    "MK"
+   ],
+   "match": [
+    "math knowledge",
+    "22 minutes",
+    "plug(ging)? in (the )?answers?",
+    "backsolv",
+    "back-solv",
+    "fifty three seconds",
+    "53 sec"
+   ],
+   "refs": [
+    {"ch": 1, "sec": 6, "h": "The test", "auto": true},
+    {"ch": 1, "sec": 8, "h": "Six scores, two tries", "auto": true},
+    {"ch": 12, "sec": 3, "h": "What to do in each part", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 38
+  },
+  {
+   "id": "AFOQT.MK.functions",
+   "text": "Evaluate a function, and a function inside a function.",
+   "source": "OATTS, the Air Force AFOQT and TBAS familiarization software (AFRL, cleared Aug to Sep 2025, read 2026-12-24): Math Knowledge",
+   "group": "Subtest 4: Math Knowledge (MK)",
+   "kind": "calculation",
+   "tasks": [
+    "MK"
+   ],
+   "match": [
+    "functions?",
+    "f\\(",
+    "f of",
+    "machine",
+    "inside first"
+   ],
+   "refs": [
+    {"ch": 8, "sec": 4, "h": "The machine", "auto": true},
+    {"ch": 8, "sec": 7, "h": "Functions", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 149
+  },
+  {
+   "id": "AFOQT.MK.factoring",
+   "text": "Multiply out binomials, factor, solve quadratics by factoring and simplify fractions with letters.",
+   "source": "OATTS, the Air Force AFOQT and TBAS familiarization software (AFRL, cleared Aug to Sep 2025, read 2026-12-24): Math Knowledge, factoring",
+   "group": "Subtest 4: Math Knowledge (MK)",
+   "kind": "calculation",
+   "tasks": [
+    "MK"
+   ],
+   "match": [
+    "factor(ing)?",
+    "multiply(ing)? out",
+    "two numbers that multiply",
+    "difference of squares",
+    "cancel what"
+   ],
+   "refs": [
+    {"ch": 4, "sec": 8, "h": "What numbers are called", "auto": true},
+    {"ch": 8, "sec": 8, "h": "Multiplying out and factoring", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 82
+  },
+  {
+   "id": "AFOQT.MK.coordinate",
+   "text": "Find slope, distance, midpoint and where lines cross on a graph.",
+   "source": "OATTS, the Air Force AFOQT and TBAS familiarization software (AFRL, cleared Aug to Sep 2025, read 2026-12-24): Math Knowledge, graphing",
+   "group": "Subtest 4: Math Knowledge (MK)",
+   "kind": "calculation",
+   "tasks": [
+    "MK"
+   ],
+   "match": [
+    "slope",
+    "how far (apart|between)",
+    "halfway",
+    "up over across",
+    "y = mx",
+    "parallel"
+   ],
+   "refs": [
+    {"ch": 8, "sec": 10, "h": "Points and lines", "auto": true},
+    {"ch": 8, "sec": 12, "h": "Flat shapes", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 91
+  },
+  {
+   "id": "AFOQT.MK.statistics",
+   "text": "Find mean, median, mode and range.",
+   "source": "OATTS, the Air Force AFOQT and TBAS familiarization software (AFRL, cleared Aug to Sep 2025, read 2026-12-24): Math Knowledge, terms",
+   "group": "Subtest 4: Math Knowledge (MK)",
+   "kind": "calculation",
+   "tasks": [
+    "MK"
+   ],
+   "match": [
+    "median",
+    "the mean",
+    "mean of",
+    "the range",
+    "the mode"
+   ],
+   "refs": [
+    {"ch": 8, "sec": 14, "h": "Lists of numbers", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 60
+  },
+  {
+   "id": "AFOQT.RC.main-idea",
+   "text": "Find the main idea, purpose and best summary of a professional military education style passage.",
+   "source": "AFOQT Information Pamphlet Form T (AFPT 997, updated 2015-08-01) (PME style prose); Halcyon outline review 2026-11-07 (Halcyon breakdown)",
+   "group": "Subtest 5: Reading Comprehension (RC)",
+   "kind": "judgment",
+   "tasks": [
+    "RC"
+   ],
+   "match": [
+    "main idea",
+    "central (idea|point)",
+    "author'?s (purpose|main point)",
+    "best summar(y|izes)",
+    "primary purpose",
+    "topic sentence",
+    "title for the passage",
+    "what.s it for",
+    "the whole thing",
+    "best summary",
+    "what it.s for",
+    "the main thing",
+    "cover all of it",
+    "answers are (all )?(in there|on the page)"
+   ],
+   "refs": [
+    {"ch": 7, "sec": 0, "h": "What it's for", "auto": true},
+    {"ch": 7, "sec": 6, "h": "Kinds of questions", "auto": true},
+    {"ch": 7, "sec": 7, "h": "One passage, all the way through", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 95
+  },
+  {
+   "id": "AFOQT.RC.inference",
+   "text": "Draw what the passage implies but does not say, and judge the author's attitude, using only the passage.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19) ('implied meaning'); AFOQT Information Pamphlet Form T (AFPT 997, updated 2015-08-01)",
+   "group": "Subtest 5: Reading Comprehension (RC)",
+   "kind": "judgment",
+   "tasks": [
+    "RC"
+   ],
+   "match": [
+    "infer(ence|red|s)?",
+    "impl(y|ies|ied)",
+    "implied",
+    "author'?s (tone|attitude)",
+    "suggests that",
+    "based (only )?on the passage",
+    "most likely agree",
+    "conclude",
+    "smallest step",
+    "how does it sound",
+    "fairly take"
+   ],
+   "refs": [
+    {"ch": 3, "sec": 8, "h": "Words that get mixed up", "auto": true},
+    {"ch": 7, "sec": 6, "h": "Kinds of questions", "auto": true},
+    {"ch": 7, "sec": 7, "h": "One passage, all the way through", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 143
+  },
+  {
+   "id": "AFOQT.RC.detail-and-context",
+   "text": "Locate stated details and work out the meaning of a word as used in the passage.",
+   "source": "Halcyon outline review 2026-11-07 (Halcyon breakdown)",
+   "group": "Subtest 5: Reading Comprehension (RC)",
+   "kind": "judgment",
+   "tasks": [
+    "RC"
+   ],
+   "match": [
+    "word in context",
+    "as used in (the )?(passage|line)",
+    "according to the passage",
+    "supporting details?",
+    "stated in the passage",
+    "specific details?",
+    "finger on",
+    "point to",
+    "little words",
+    "the usual meaning",
+    "find the line",
+    "where it says",
+    "can.t find the line"
+   ],
+   "refs": [
+    {"ch": 7, "sec": 1, "h": "Where does it say that?", "auto": true},
+    {"ch": 7, "sec": 3, "h": "Five traps", "auto": true},
+    {"ch": 7, "sec": 6, "h": "Kinds of questions", "auto": true},
+    {"ch": 7, "sec": 8, "h": "The traps have names", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 118
+  },
+  {
+   "id": "AFOQT.RC.format",
+   "text": "Know the RC format and pace: 25 items in 24 minutes, several passages with questions each, and try reading the questions first and the passage first to see which works.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19); AFOQT Information Pamphlet Form T (AFPT 997, updated 2015-08-01)",
+   "group": "Subtest 5: Reading Comprehension (RC)",
+   "kind": "procedural",
+   "tasks": [
+    "RC"
+   ],
+   "match": [
+    "reading comprehension",
+    "24 minutes",
+    "38 minutes",
+    "passages?",
+    "read the questions first",
+    "skim(ming)?",
+    "twenty four minutes",
+    "questions first",
+    "minute and a half"
+   ],
+   "refs": [
+    {"ch": 7, "sec": 5, "h": "The clock on reading", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 45
+  },
+  {
+   "id": "AFOQT.RC.assumption",
+   "text": "Name what a passage takes for granted, and choose the best summary.",
+   "source": "OATTS, the Air Force AFOQT and TBAS familiarization software (AFRL, cleared Aug to Sep 2025, read 2026-12-24): Reading Comprehension, underlying assumptions",
+   "group": "Subtest 5: Reading Comprehension (RC)",
+   "kind": "judgment",
+   "tasks": [
+    "RC"
+   ],
+   "match": [
+    "assum",
+    "taking for granted",
+    "never says",
+    "best summary"
+   ],
+   "refs": [
+    {"ch": 7, "sec": 6, "h": "Kinds of questions", "auto": true},
+    {"ch": 7, "sec": 7, "h": "One passage, all the way through", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 75
+  },
+  {
+   "id": "AFOQT.RC.traps",
+   "text": "Reject choices that are true but not in the passage, too strong, too small, or backward.",
+   "source": "Halcyon; follows OATTS, the Air Force AFOQT and TBAS familiarization software (AFRL, cleared Aug to Sep 2025, read 2026-12-24) Reading Comprehension strategy",
+   "group": "Subtest 5: Reading Comprehension (RC)",
+   "kind": "judgment",
+   "tasks": [
+    "RC"
+   ],
+   "match": [
+    "not in (here|there)",
+    "too strong",
+    "too small",
+    "backward",
+    "the trap",
+    "little word"
+   ],
+   "refs": [
+    {"ch": 3, "sec": 10, "h": "When nothing fits", "auto": true},
+    {"ch": 7, "sec": 3, "h": "Five traps", "auto": true},
+    {"ch": 7, "sec": 8, "h": "The traps have names", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 212
+  },
+  {
+   "id": "AFOQT.SJ.communication",
+   "text": "Rate actions for how you share information: soon, to the right person, bad news first, and checked.",
+   "source": "OATTS, the Air Force AFOQT and TBAS familiarization software (AFRL, cleared Aug to Sep 2025, read 2026-12-24): Situational Judgment, communication skills",
+   "group": "Subtest 6: Situational Judgment (SJ)",
+   "kind": "judgment",
+   "tasks": [
+    "SJ"
+   ],
+   "match": [
+    "bad news",
+    "tell them",
+    "to their face",
+    "face to face",
+    "soon",
+    "say it",
+    "communicat"
+   ],
+   "refs": [
+    {"ch": 5, "sec": 4, "h": "Go to the person", "auto": true},
+    {"ch": 5, "sec": 14, "h": "Ten to rate", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 105
+  },
+  {
+   "id": "AFOQT.SJ.leading",
+   "text": "Rate actions for leading others: private on problems, public on credit, fair with work, and safe.",
+   "source": "OATTS, the Air Force AFOQT and TBAS familiarization software (AFRL, cleared Aug to Sep 2025, read 2026-12-24): Situational Judgment, leading others",
+   "group": "Subtest 6: Situational Judgment (SJ)",
+   "kind": "judgment",
+   "tasks": [
+    "SJ"
+   ],
+   "match": [
+    "lead(ing|er|s)?",
+    "in private",
+    "credit",
+    "hurt somebody",
+    "the team",
+    "whole group"
+   ],
+   "refs": [
+    {"ch": 3, "sec": 6, "h": "Fronts, middles and ends", "auto": true},
+    {"ch": 5, "sec": 14, "h": "Ten to rate", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 119
+  },
+  {
+   "id": "AFOQT.SJ.feedback",
+   "text": "Rate actions for taking feedback: ask for an example, check it, and change something.",
+   "source": "OATTS, the Air Force AFOQT and TBAS familiarization software (AFRL, cleared Aug to Sep 2025, read 2026-12-24): Situational Judgment, accepting feedback",
+   "group": "Subtest 6: Situational Judgment (SJ)",
+   "kind": "judgment",
+   "tasks": [
+    "SJ"
+   ],
+   "match": [
+    "feedback",
+    "ask for an example",
+    "don.t defend",
+    "which part lost",
+    "when you.re told",
+    "says? (it.s|your|you)",
+    "points? out",
+    "tells you",
+    "low mark",
+    "instructor",
+    "review"
+   ],
+   "refs": [
+    {"ch": 5, "sec": 4, "h": "Go to the person", "auto": true},
+    {"ch": 5, "sec": 14, "h": "Ten to rate", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 78
+  },
+  {
+   "id": "AFOQT.SJ.adaptability",
+   "text": "Rate actions for adapting: keep the goal, change the plan, and tell people.",
+   "source": "OATTS, the Air Force AFOQT and TBAS familiarization software (AFRL, cleared Aug to Sep 2025, read 2026-12-24): Situational Judgment, adaptability",
+   "group": "Subtest 6: Situational Judgment (SJ)",
+   "kind": "judgment",
+   "tasks": [
+    "SJ"
+   ],
+   "match": [
+    "adapt",
+    "has(n.t| not) changed",
+    "the deadline",
+    "your backup",
+    "is replaced",
+    "new system",
+    "turn on",
+    "instead",
+    "needed for",
+    "equipment",
+    "fill in for",
+    "change the plan",
+    "plan falls apart",
+    "keep the goal"
+   ],
+   "refs": [
+    {"ch": 5, "sec": 14, "h": "Ten to rate", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 46
+  },
+  {
+   "id": "AFOQT.SJ.format",
+   "text": "Know the format: 16 situations, five actions each rated from very unlikely to very likely, 80 ratings in 35 minutes. Ratings may repeat, nobody publishes the scoring, and it feeds none of the six scores.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19); OATTS, the Air Force AFOQT and TBAS familiarization software (AFRL, cleared Aug to Sep 2025, read 2026-12-24)",
+   "group": "Subtest 6: Situational Judgment (SJ)",
+   "kind": "procedural",
+   "tasks": [
+    "SJ"
+   ],
+   "match": [
+    "very likely",
+    "very unlikely",
+    "rat(e|ing)s?",
+    "16 situations",
+    "five actions",
+    "no single right"
+   ],
+   "refs": [
+    {"ch": 1, "sec": 6, "h": "The test", "auto": true},
+    {"ch": 5, "sec": 1, "h": "Two on a job, and the slow half", "auto": true},
+    {"ch": 5, "sec": 3, "h": "Five things you could do", "auto": true},
+    {"ch": 5, "sec": 7, "h": "Rates", "auto": true},
+    {"ch": 5, "sec": 14, "h": "Ten to rate", "auto": true},
+    {"ch": 12, "sec": 3, "h": "What to do in each part", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 175
+  },
+  {
+   "id": "AFOQT.SDI.inventory",
+   "text": "Know that the SDI is an unscored personality and work style inventory: there are no right answers, it feeds no composite, and it is answered honestly on first impression.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19) ('not graded'); AFOQT Information Pamphlet Form T (AFPT 997, updated 2015-08-01)",
+   "group": "Subtest 7: Self-Description Inventory (SDI)",
+   "kind": "definition",
+   "tasks": [
+    "SDI"
+   ],
+   "match": [
+    "self-description inventory",
+    "SDI",
+    "personality (inventory|assessment)",
+    "no right (or wrong )?answers?",
+    "unscored",
+    "not (scored|graded)",
+    "first impressions?",
+    "work style",
+    "the inventory",
+    "statements?",
+    "first honest answer",
+    "personality",
+    "no right answers?"
+   ],
+   "refs": [
+    {"ch": 11, "sec": 11, "h": "The inventory", "auto": true},
+    {"ch": 12, "sec": 3, "h": "What to do in each part", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 76
+  },
+  {
+   "id": "AFOQT.SDI.format",
+   "text": "Know the SDI format and pace (unscored): 240 statements in 45 minutes on a 5 point agree scale; keep a steady pace and save energy for the scored Part B subtests that follow.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19); AFOQT Information Pamphlet Form T (AFPT 997, updated 2015-08-01)",
+   "group": "Subtest 7: Self-Description Inventory (SDI)",
+   "kind": "procedural",
+   "tasks": [
+    "SDI"
+   ],
+   "match": [
+    "240 (statements|items)",
+    "45 minutes",
+    "agree scale",
+    "strongly (agree|disagree)",
+    "five-point",
+    "5-point",
+    "inventory",
+    "240"
+   ],
+   "refs": [
+    {"ch": 1, "sec": 6, "h": "The test", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 6
+  },
+  {
+   "id": "AFOQT.PS.mechanics",
+   "text": "Apply forces and physical laws: Newton's laws, motion, gravity, momentum, friction, pressure and buoyancy.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19) (named: forces, physical laws, simple machines)",
+   "group": "Subtest 8: Physical Science (PS)",
+   "kind": "calculation",
+   "tasks": [
+    "PS"
+   ],
+   "match": [
+    "Newton'?s (first|second|third)? ?laws?",
+    "f ?= ?ma",
+    "accelerat(e|ion)",
+    "momentum",
+    "friction",
+    "inertia",
+    "gravit(y|ational)",
+    "buoyan(t|cy)",
+    "Pascal'?s",
+    "velocity",
+    "force",
+    "weight",
+    "floats?",
+    "pressure"
+   ],
+   "refs": [
+    {"ch": 1, "sec": 6, "h": "The test", "auto": true},
+    {"ch": 4, "sec": 0, "h": "A seesaw", "auto": true},
+    {"ch": 4, "sec": 6, "h": "An airplane's a seesaw", "auto": true},
+    {"ch": 6, "sec": 0, "h": "Even", "auto": true},
+    {"ch": 6, "sec": 6, "h": "Four forces", "auto": true},
+    {"ch": 6, "sec": 7, "h": "How a wing works", "auto": true},
+    {"ch": 6, "sec": 8, "h": "Stalls", "auto": true},
+    {"ch": 6, "sec": 12, "h": "Instruments that run on air", "auto": true},
+    {"ch": 11, "sec": 1, "h": "Half a minute each", "auto": true},
+    {"ch": 11, "sec": 4, "h": "Moving", "auto": true},
+    {"ch": 11, "sec": 5, "h": "Work, energy, machines", "auto": true},
+    {"ch": 11, "sec": 6, "h": "Pressure, floating, gases", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 574
+  },
+  {
+   "id": "AFOQT.PS.simple-machines",
+   "text": "Understand simple machines and mechanical advantage: levers, pulleys, inclined planes, gears and work.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19) (named: forces, physical laws, simple machines)",
+   "group": "Subtest 8: Physical Science (PS)",
+   "kind": "calculation",
+   "tasks": [
+    "PS"
+   ],
+   "match": [
+    "simple machines?",
+    "mechanical advantage",
+    "levers?",
+    "fulcrum",
+    "pulleys?",
+    "inclined planes?",
+    "gears? ratio",
+    "wedge",
+    "screw",
+    "lever",
+    "ropes holding",
+    "torque",
+    "ramp"
+   ],
+   "refs": [
+    {"ch": 6, "sec": 3, "h": "A wing that goes in circles", "auto": true},
+    {"ch": 6, "sec": 10, "h": "Helicopters", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 53
+  },
+  {
+   "id": "AFOQT.PS.energy-heat",
+   "text": "Understand work, energy, power and heat: kinetic and potential energy, conservation, temperature and heat transfer.",
+   "source": "AFOQT Information Pamphlet Form T (AFPT 997, updated 2015-08-01) (sample items); Halcyon outline review 2026-11-07 (Halcyon breakdown)",
+   "group": "Subtest 8: Physical Science (PS)",
+   "kind": "definition",
+   "tasks": [
+    "PS"
+   ],
+   "match": [
+    "kinetic energy",
+    "potential energy",
+    "conservation of energy",
+    "joules?",
+    "watts?",
+    "heat transfer",
+    "conduction",
+    "convection",
+    "thermal expansion",
+    "radiation",
+    "kelvin",
+    "moving energy",
+    "height energy"
+   ],
+   "refs": [
+    {"ch": 11, "sec": 5, "h": "Work, energy, machines", "auto": true},
+    {"ch": 11, "sec": 7, "h": "Heat and stuff", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 63
+  },
+  {
+   "id": "AFOQT.PS.electricity-waves",
+   "text": "Understand basic electricity, magnetism, sound, light and optics.",
+   "source": "AFOQT Information Pamphlet Form T (AFPT 997, updated 2015-08-01) (sample items); Halcyon outline review 2026-11-07 (Halcyon breakdown)",
+   "group": "Subtest 8: Physical Science (PS)",
+   "kind": "definition",
+   "tasks": [
+    "PS"
+   ],
+   "match": [
+    "Ohm'?s law",
+    "voltage",
+    "electric(al)? current",
+    "resistors?",
+    "electrical resistance",
+    "circuits?",
+    "magnet(ic|ism)",
+    "wavelength",
+    "refraction",
+    "law of reflection",
+    "volts",
+    "static",
+    "one path",
+    "side by side",
+    "frequency",
+    "magnets?"
+   ],
+   "refs": [
+    {"ch": 6, "sec": 12, "h": "Instruments that run on air", "auto": true},
+    {"ch": 6, "sec": 13, "h": "Instruments that spin", "auto": true},
+    {"ch": 10, "sec": 7, "h": "How high, how fast", "auto": true},
+    {"ch": 11, "sec": 1, "h": "Half a minute each", "auto": true},
+    {"ch": 11, "sec": 8, "h": "Electricity and magnets", "auto": true},
+    {"ch": 11, "sec": 9, "h": "Sound and light", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 262
+  },
+  {
+   "id": "AFOQT.PS.matter-chemistry",
+   "text": "Understand matter and basic chemistry: states of matter, density, atoms, elements, compounds and the periodic table.",
+   "source": "AFOQT Information Pamphlet Form T (AFPT 997, updated 2015-08-01) (sample items); Halcyon outline review 2026-11-07 (Halcyon breakdown)",
+   "group": "Subtest 8: Physical Science (PS)",
+   "kind": "definition",
+   "tasks": [
+    "PS"
+   ],
+   "match": [
+    "states? of matter",
+    "density",
+    "atoms?",
+    "molecules?",
+    "chemical elements?",
+    "compounds?",
+    "periodic table",
+    "surface tension",
+    "boiling point",
+    "chemical reaction",
+    "proton",
+    "isotope",
+    "half life",
+    "sublimation",
+    "acid",
+    "covalent",
+    "noble gas"
+   ],
+   "refs": [
+    {"ch": 11, "sec": 10, "h": "Atoms and chemistry", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 97
+  },
+  {
+   "id": "AFOQT.PS.earth-space",
+   "text": "Understand basic astronomy and the air: seasons, tides, moon phases, planets, layers of the atmosphere, and weather from pressure.",
+   "source": "AFOQT Information Pamphlet Form T (AFPT 997, updated 2015-08-01) (sample items); Halcyon outline review 2026-11-07 (Halcyon breakdown)",
+   "group": "Subtest 8: Physical Science (PS)",
+   "kind": "definition",
+   "tasks": [
+    "PS"
+   ],
+   "match": [
+    "atmosphere",
+    "troposphere",
+    "stratosphere",
+    "solar system",
+    "planets?",
+    "orbit",
+    "weather fronts?",
+    "Earth'?s (axis|crust|core|rotation)",
+    "lunar|moon phases",
+    "tides",
+    "seasons",
+    "planets",
+    "moon",
+    "barometer"
+   ],
+   "refs": [
+    {"ch": 11, "sec": 12, "h": "Sky", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 90
+  },
+  {
+   "id": "AFOQT.PS.units",
+   "text": "Know SI units and measurement: base units for mass, length, time, force and energy, and metric prefixes.",
+   "source": "AFOQT Information Pamphlet Form T (AFPT 997, updated 2015-08-01) (sample items); Halcyon outline review 2026-11-07 (Halcyon breakdown)",
+   "group": "Subtest 8: Physical Science (PS)",
+   "kind": "definition",
+   "tasks": [
+    "PS"
+   ],
+   "match": [
+    "SI units?",
+    "International System of Units",
+    "kilograms?",
+    "newtons?",
+    "metric prefix(es)?",
+    "units of measure",
+    "base units?",
+    "newton",
+    "watt",
+    "pascal",
+    "kilo",
+    "vector"
+   ],
+   "refs": [
+    {"ch": 5, "sec": 6, "h": "The formula sheet", "auto": true},
+    {"ch": 11, "sec": 3, "h": "Units", "auto": true},
+    {"ch": 11, "sec": 4, "h": "Moving", "auto": true},
+    {"ch": 11, "sec": 5, "h": "Work, energy, machines", "auto": true},
+    {"ch": 11, "sec": 6, "h": "Pressure, floating, gases", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 165
+  },
+  {
+   "id": "AFOQT.PS.format",
+   "text": "Know the PS format and pace: 20 items in 10 minutes, 5 choices, high school level. It feeds none of the six scores.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19); AFOQT Information Pamphlet Form T (AFPT 997, updated 2015-08-01)",
+   "group": "Subtest 8: Physical Science (PS)",
+   "kind": "procedural",
+   "tasks": [
+    "PS"
+   ],
+   "match": [
+    "physical science",
+    "10 minutes",
+    "30 seconds (each|per)",
+    "high school (physics|science)",
+    "20 in ten minutes",
+    "know it or guess",
+    "30 sec"
+   ],
+   "refs": [
+    {"ch": 1, "sec": 6, "h": "The test", "auto": true},
+    {"ch": 12, "sec": 3, "h": "What to do in each part", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 14
+  },
+  {
+   "id": "AFOQT.TR.lookup",
+   "text": "Find the value where a given X column and Y row meet in a 35 by 35 grid running from -17 to 17, and match it to one of 5 choices without swapping, losing a sign or slipping a row.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19); AFOQT Information Pamphlet Form T (AFPT 997, updated 2015-08-01)",
+   "group": "Subtest 9: Table Reading (TR)",
+   "kind": "visual",
+   "tasks": [
+    "TR"
+   ],
+   "match": [
+    "table reading",
+    "X values?",
+    "Y values?",
+    "the (X|Y) (row|column)",
+    "intersect(ion|s)?",
+    "grid",
+    "negative (values|numbers)",
+    "across the top",
+    "down the side",
+    "the card",
+    "swap",
+    "minus on",
+    "column"
+   ],
+   "refs": [
+    {"ch": 1, "sec": 1, "h": "The card", "auto": true},
+    {"ch": 1, "sec": 8, "h": "Six scores, two tries", "auto": true},
+    {"ch": 1, "sec": 9, "h": "Working the card, slowly", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 442
+  },
+  {
+   "id": "AFOQT.TR.format",
+   "text": "Know the TR format and pace: 40 items in 7 minutes (about 10 seconds each); a perceptual speed test where accuracy comes first, then pace.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19); AFOQT Information Pamphlet Form T (AFPT 997, updated 2015-08-01)",
+   "group": "Subtest 9: Table Reading (TR)",
+   "kind": "procedural",
+   "tasks": [
+    "TR"
+   ],
+   "match": [
+    "40 (items|questions) in 7 minutes",
+    "7 minutes",
+    "seven minutes",
+    "10 seconds",
+    "perceptual speed",
+    "speed tests?",
+    "accuracy first",
+    "finger on",
+    "forty in seven",
+    "ten seconds each",
+    "40 in",
+    "10 sec"
+   ],
+   "refs": [
+    {"ch": 1, "sec": 9, "h": "Working the card, slowly", "auto": true},
+    {"ch": 12, "sec": 3, "h": "What to do in each part", "auto": true}
+   ],
+   "status": "practiced",
+   "depth": 17
+  },
+  {
+   "id": "AFOQT.IC.bank-and-pitch",
+   "text": "Read the attitude dial: light is sky, dark is ground, the white arrow stays still, bank from the white and black arrows and the higher end of the line, climb or dive from the line against the airplane.",
+   "source": "AFOQT Information Pamphlet Form T (AFPT 997, updated 2015-08-01); Pearson VUE AFOQT page (updated 2026-11-19)",
+   "group": "Subtest 10: Instrument Comprehension (IC)",
+   "kind": "visual",
+   "tasks": [
+    "IC"
+   ],
+   "match": [
+    "artificial horizon",
+    "attitude indicator",
+    "horizon line",
+    "bank(ed|ing)? (left|right|angle|pointer)",
+    "bank pointer",
+    "climb(s|ing)?\\b",
+    "dive\\b",
+    "diving",
+    "nose (up|down)",
+    "pitch (up|down|attitude)",
+    "white arrow",
+    "black arrow",
+    "black one",
+    "horizon",
+    "dark",
+    "low wing"
+   ],
+   "refs": [
+    {"ch": 1, "sec": 3, "h": "Take away a minus", "auto": true},
+    {"ch": 2, "sec": 1, "h": "Two arrows and a dot", "auto": true},
+    {"ch": 2, "sec": 6, "h": "The dial, cue by cue", "auto": true},
+    {"ch": 2, "sec": 8, "h": "One cue at a time", "auto": true},
+    {"ch": 4, "sec": 0, "h": "A seesaw", "auto": true},
+    {"ch": 4, "sec": 7, "h": "Three controls", "auto": true},
+    {"ch": 6, "sec": 1, "h": "It lets go", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 399
+  },
+  {
+   "id": "AFOQT.IC.heading",
+   "text": "Read the compass dial for the aircraft's heading.",
+   "source": "AFOQT Information Pamphlet Form T (AFPT 997, updated 2015-08-01); Pearson VUE AFOQT page (updated 2026-11-19)",
+   "group": "Subtest 10: Instrument Comprehension (IC)",
+   "kind": "visual",
+   "tasks": [
+    "IC"
+   ],
+   "match": [
+    "compass",
+    "heading",
+    "magnetic (compass|heading)",
+    "due (north|south|east|west)",
+    "northeast|northwest|southeast|southwest",
+    "compass card",
+    "looking north"
+   ],
+   "refs": [
+    {"ch": 2, "sec": 5, "h": "Sideways, and the clock", "auto": true},
+    {"ch": 2, "sec": 7, "h": "Which one is that?", "auto": true},
+    {"ch": 2, "sec": 8, "h": "One cue at a time", "auto": true},
+    {"ch": 6, "sec": 13, "h": "Instruments that spin", "auto": true},
+    {"ch": 10, "sec": 1, "h": "Runways", "auto": true},
+    {"ch": 10, "sec": 8, "h": "Finding your way", "auto": true},
+    {"ch": 11, "sec": 0, "h": "Where are we", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 335
+  },
+  {
+   "id": "AFOQT.IC.aircraft-views",
+   "text": "Pick the aircraft picture that matches both dials, using the convention that the observer looks north at the aircraft's altitude, with east to the right.",
+   "source": "AFOQT Information Pamphlet Form T (AFPT 997, updated 2015-08-01) (picture conventions)",
+   "group": "Subtest 10: Instrument Comprehension (IC)",
+   "kind": "visual",
+   "tasks": [
+    "IC"
+   ],
+   "match": [
+    "looking north",
+    "east (is )?(on|to) the right",
+    "observer",
+    "side view",
+    "nose (toward|towards|pointing)",
+    "tail toward",
+    "from behind",
+    "four (pictures|aircraft)",
+    "belly",
+    "its top",
+    "coming at you",
+    "nose to your"
+   ],
+   "refs": [
+    {"ch": 2, "sec": 4, "h": "You're always looking north", "auto": true},
+    {"ch": 2, "sec": 5, "h": "Sideways, and the clock", "auto": true},
+    {"ch": 2, "sec": 7, "h": "Which one is that?", "auto": true},
+    {"ch": 2, "sec": 8, "h": "One cue at a time", "auto": true},
+    {"ch": 6, "sec": 11, "h": "Which way's it going?", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 334
+  },
+  {
+   "id": "AFOQT.IC.format",
+   "text": "Know the IC format and pace: 25 items in 5 minutes (about 12 seconds each), two dials and 4 aircraft pictures; check one cue at a time to eliminate.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19); AFOQT Information Pamphlet Form T (AFPT 997, updated 2015-08-01)",
+   "group": "Subtest 10: Instrument Comprehension (IC)",
+   "kind": "procedural",
+   "tasks": [
+    "IC"
+   ],
+   "match": [
+    "instrument comprehension",
+    "5 minutes",
+    "12 seconds",
+    "one cue at a time",
+    "eliminat(e|ion)",
+    "two dials",
+    "twelve seconds",
+    "twenty five in five",
+    "one cue",
+    "12 sec"
+   ],
+   "refs": [
+    {"ch": 1, "sec": 6, "h": "The test", "auto": true},
+    {"ch": 2, "sec": 5, "h": "Sideways, and the clock", "auto": true},
+    {"ch": 12, "sec": 3, "h": "What to do in each part", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 51
+  },
+  {
+   "id": "AFOQT.BC.face-contact",
+   "text": "Count how many blocks a numbered block touches face to face, counting partial faces and never corner or edge contact.",
+   "source": "AFOQT Information Pamphlet Form T (AFPT 997, updated 2015-08-01); Pearson VUE AFOQT page (updated 2026-11-19)",
+   "group": "Subtest 11: Block Counting (BC)",
+   "kind": "visual",
+   "tasks": [
+    "BC"
+   ],
+   "match": [
+    "block counting",
+    "face to face",
+    "faces? touch",
+    "touch(es|ing)? (corners?|edges?)",
+    "corners? only",
+    "partial(ly)? (face|touch)",
+    "numbered blocks?",
+    "flat side",
+    "part of a face",
+    "edge",
+    "corner",
+    "touch(es)?"
+   ],
+   "refs": [
+    {"ch": 4, "sec": 4, "h": "Three corners", "auto": true},
+    {"ch": 4, "sec": 7, "h": "Three controls", "auto": true},
+    {"ch": 9, "sec": 1, "h": "What counts", "auto": true},
+    {"ch": 9, "sec": 3, "h": "The ones you can't see", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 208
+  },
+  {
+   "id": "AFOQT.BC.hidden-blocks",
+   "text": "See into a 3D pile: infer hidden blocks from support and symmetry, and track blocks above, below and to each side.",
+   "source": "AFOQT Information Pamphlet Form T (AFPT 997, updated 2015-08-01) ('see into' a pile); Halcyon outline review 2026-11-07 (Halcyon breakdown)",
+   "group": "Subtest 11: Block Counting (BC)",
+   "kind": "visual",
+   "tasks": [
+    "BC"
+   ],
+   "match": [
+    "hidden blocks?",
+    "three-dimensional",
+    "3-?D",
+    "isometric",
+    "spatial (reasoning|ability|awareness)",
+    "above and below",
+    "don.t make up blocks",
+    "under it",
+    "can.t tap",
+    "front to back",
+    "way does that row run",
+    "nothing floats",
+    "can.t see",
+    "hidden"
+   ],
+   "refs": [
+    {"ch": 9, "sec": 3, "h": "The ones you can't see", "auto": true},
+    {"ch": 11, "sec": 0, "h": "Where are we", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 192
+  },
+  {
+   "id": "AFOQT.BC.format",
+   "text": "Know the BC format and pace: 30 items in 5 minutes, about 10 seconds each, several items a pile.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19); AFOQT Information Pamphlet Form T (AFPT 997, updated 2015-08-01)",
+   "group": "Subtest 11: Block Counting (BC)",
+   "kind": "procedural",
+   "tasks": [
+    "BC"
+   ],
+   "match": [
+    "4\\.5 minutes",
+    "5 minutes",
+    "30 (items|questions)",
+    "per pile",
+    "10 seconds",
+    "system(atic)? count",
+    "thirty questions in five",
+    "ten seconds each",
+    "new pile"
+   ],
+   "refs": [
+    {"ch": 9, "sec": 5, "h": "The clock", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 18
+  },
+  {
+   "id": "AFOQT.AI.aerodynamics",
+   "text": "Understand flight physics: the four forces, how a wing makes lift, angle of attack, stalls and drag.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19) (named: flight physics); AFOQT Information Pamphlet Form T (AFPT 997, updated 2015-08-01)",
+   "group": "Subtest 12: Aviation Information (AI)",
+   "kind": "definition",
+   "tasks": [
+    "AI"
+   ],
+   "match": [
+    "four forces",
+    "(creates?|produces?|generat(e|es|ing)) lift",
+    "lift and drag",
+    "drag",
+    "thrust",
+    "angle of attack",
+    "stall(s|ed|ing)?",
+    "Bernoulli",
+    "airfoil",
+    "relative wind",
+    "lift",
+    "stall"
+   ],
+   "refs": [
+    {"ch": 4, "sec": 6, "h": "An airplane's a seesaw", "auto": true},
+    {"ch": 4, "sec": 7, "h": "Three controls", "auto": true},
+    {"ch": 6, "sec": 0, "h": "Even", "auto": true},
+    {"ch": 6, "sec": 1, "h": "It lets go", "auto": true},
+    {"ch": 6, "sec": 6, "h": "Four forces", "auto": true},
+    {"ch": 6, "sec": 7, "h": "How a wing works", "auto": true},
+    {"ch": 6, "sec": 8, "h": "Stalls", "auto": true},
+    {"ch": 6, "sec": 9, "h": "Turns and load", "auto": true},
+    {"ch": 6, "sec": 10, "h": "Helicopters", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 520
+  },
+  {
+   "id": "AFOQT.AI.controls",
+   "text": "Understand flight controls and maneuvering: ailerons, elevator, rudder, trim, flaps and the three axes.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19) (named: flight mechanics); Halcyon outline review 2026-11-07",
+   "group": "Subtest 12: Aviation Information (AI)",
+   "kind": "definition",
+   "tasks": [
+    "AI"
+   ],
+   "match": [
+    "ailerons?",
+    "elevators?",
+    "rudder",
+    "trim tabs?",
+    "flaps",
+    "roll axis",
+    "yaw",
+    "pitch axis",
+    "longitudinal axis",
+    "lateral axis",
+    "elevator",
+    "trim"
+   ],
+   "refs": [
+    {"ch": 4, "sec": 1, "h": "Three ways to turn it", "auto": true},
+    {"ch": 4, "sec": 7, "h": "Three controls", "auto": true},
+    {"ch": 6, "sec": 8, "h": "Stalls", "auto": true},
+    {"ch": 6, "sec": 9, "h": "Turns and load", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 235
+  },
+  {
+   "id": "AFOQT.AI.aircraft",
+   "text": "Know the parts of an airplane and what each is for, winglets included, and how balance and loading change the way it flies.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19) (named: rotary and fixed wing aircraft); AFOQT Information Pamphlet Form T (AFPT 997, updated 2015-08-01)",
+   "group": "Subtest 12: Aviation Information (AI)",
+   "kind": "definition",
+   "tasks": [
+    "AI"
+   ],
+   "match": [
+    "center of gravity",
+    "too far (forward|back)",
+    "seesaw",
+    "winglets?",
+    "stabilator",
+    "slats?",
+    "spoilers?",
+    "parts?, one line",
+    "dihedral",
+    "back of the airplane",
+    "tail"
+   ],
+   "refs": [
+    {"ch": 4, "sec": 0, "h": "A seesaw", "auto": true},
+    {"ch": 4, "sec": 1, "h": "Three ways to turn it", "auto": true},
+    {"ch": 4, "sec": 6, "h": "An airplane's a seesaw", "auto": true},
+    {"ch": 4, "sec": 7, "h": "Three controls", "auto": true},
+    {"ch": 6, "sec": 10, "h": "Helicopters", "auto": true},
+    {"ch": 6, "sec": 11, "h": "Which way's it going?", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 222
+  },
+  {
+   "id": "AFOQT.AI.instruments",
+   "text": "Know the basic flight instruments: airspeed indicator, altimeter, attitude indicator, heading and turn instruments.",
+   "source": "Halcyon outline review 2026-11-07 (Halcyon breakdown)",
+   "group": "Subtest 12: Aviation Information (AI)",
+   "kind": "definition",
+   "tasks": [
+    "AI"
+   ],
+   "match": [
+    "airspeed indicator",
+    "altimeter",
+    "attitude indicator",
+    "heading indicator",
+    "turn coordinator",
+    "vertical speed",
+    "pitot",
+    "static port",
+    "airspeed",
+    "spinning wheel"
+   ],
+   "refs": [
+    {"ch": 6, "sec": 12, "h": "Instruments that run on air", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 71
+  },
+  {
+   "id": "AFOQT.AI.airfield",
+   "text": "Know the airfield: runway numbers and markings, signs, lighting by color, the traffic pattern, right of way and tower light signals.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19) (named: airport rules); Halcyon outline review 2026-11-07",
+   "group": "Subtest 12: Aviation Information (AI)",
+   "kind": "definition",
+   "tasks": [
+    "AI"
+   ],
+   "match": [
+    "runway (numbers?|markings?|heading)",
+    "taxiway",
+    "traffic pattern",
+    "airport (lighting|beacon|markings?|security)",
+    "VASI",
+    "PAPI",
+    "hold(ing)? short",
+    "wind sock",
+    "control tower",
+    "runway",
+    "hold line",
+    "windsock",
+    "into the wind",
+    "downwind",
+    "right of way",
+    "flashing"
+   ],
+   "refs": [
+    {"ch": 4, "sec": 2, "h": "High, hot and heavy", "auto": true},
+    {"ch": 10, "sec": 0, "h": "Into the wind", "auto": true},
+    {"ch": 10, "sec": 1, "h": "Runways", "auto": true},
+    {"ch": 10, "sec": 3, "h": "Lights", "auto": true},
+    {"ch": 10, "sec": 4, "h": "The tower, with no radio", "auto": true},
+    {"ch": 10, "sec": 5, "h": "The pattern, and who goes first", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 410
+  },
+  {
+   "id": "AFOQT.AI.format",
+   "text": "Know the AI format and pace: 20 items in 8 minutes (24 seconds each), 5 choices; it feeds the Pilot and ABM composites.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19); AFOQT Information Pamphlet Form T (AFPT 997, updated 2015-08-01)",
+   "group": "Subtest 12: Aviation Information (AI)",
+   "kind": "procedural",
+   "tasks": [
+    "AI"
+   ],
+   "match": [
+    "aviation information",
+    "8 minutes",
+    "24 seconds",
+    "Pilot composite",
+    "ABM composite",
+    "24 sec",
+    "last part of the day",
+    "end of the day"
+   ],
+   "refs": [
+    {"ch": 1, "sec": 6, "h": "The test", "auto": true},
+    {"ch": 12, "sec": 3, "h": "What to do in each part", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 14
+  },
+  {
+   "id": "AFOQT.AI.helicopters",
+   "text": "Know helicopter controls and hazards: collective, cyclic, pedals, torque, hover power, extra lift moving off, settling with power, autorotation.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19) (rotary wing)",
+   "group": "Subtest 12: Aviation Information (AI)",
+   "kind": "definition",
+   "tasks": [
+    "AI"
+   ],
+   "match": [
+    "helicopter",
+    "collective",
+    "cyclic",
+    "pedals",
+    "tail rotor",
+    "hover",
+    "hanging still",
+    "autorotation"
+   ],
+   "refs": [
+    {"ch": 6, "sec": 3, "h": "A wing that goes in circles", "auto": true},
+    {"ch": 6, "sec": 10, "h": "Helicopters", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 226
+  },
+  {
+   "id": "AFOQT.AI.aircraft-lights",
+   "text": "Tell which way an aircraft is going from its red, green and white lights.",
+   "source": "OATTS, the Air Force AFOQT and TBAS familiarization software (AFRL, cleared Aug to Sep 2025, read 2026-12-24): Aviation Information, aircraft lights",
+   "group": "Subtest 12: Aviation Information (AI)",
+   "kind": "visual",
+   "tasks": [
+    "AI"
+   ],
+   "match": [
+    "red and green",
+    "only white",
+    "green one",
+    "steady green light",
+    "red one and a white",
+    "its left side",
+    "right wingtip",
+    "red left",
+    "red on the left",
+    "green on the right",
+    "white on the tail",
+    "which way.s it going",
+    "lights at night"
+   ],
+   "refs": [
+    {"ch": 6, "sec": 4, "h": "Red, left", "auto": true},
+    {"ch": 6, "sec": 11, "h": "Which way's it going?", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 153
+  },
+  {
+   "id": "AFOQT.AI.airspace",
+   "text": "Know airspace classes A to G, and prohibited, restricted, military operating and temporary restricted areas.",
+   "source": "OATTS, the Air Force AFOQT and TBAS familiarization software (AFRL, cleared Aug to Sep 2025, read 2026-12-24): Aviation Information, airspace",
+   "group": "Subtest 12: Aviation Information (AI)",
+   "kind": "definition",
+   "tasks": [
+    "AI"
+   ],
+   "match": [
+    "class",
+    "airspace",
+    "whose sky",
+    "prohibited",
+    "restricted",
+    "MOA",
+    "TFR",
+    "clearance"
+   ],
+   "refs": [
+    {"ch": 10, "sec": 6, "h": "Whose sky is it?", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 77
+  },
+  {
+   "id": "AFOQT.AI.navigation",
+   "text": "Know pilotage, dead reckoning, radio, satellite and inertial navigation, and heading against track.",
+   "source": "OATTS, the Air Force AFOQT and TBAS familiarization software (AFRL, cleared Aug to Sep 2025, read 2026-12-24): Aviation Information, navigation",
+   "group": "Subtest 12: Aviation Information (AI)",
+   "kind": "definition",
+   "tasks": [
+    "AI"
+   ],
+   "match": [
+    "pilotage",
+    "dead reckoning",
+    "GPS",
+    "VOR",
+    "inertial",
+    "finding your way",
+    "drift",
+    "crab"
+   ],
+   "refs": [
+    {"ch": 10, "sec": 8, "h": "Finding your way", "auto": true},
+    {"ch": 11, "sec": 0, "h": "Where are we", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 75
+  },
+  {
+   "id": "AFOQT.AI.designators",
+   "text": "Read an aircraft name: C cargo, F fighter, B bomber, T trainer, H helicopter, and a letter in front that changes the job, as K for tanker.",
+   "source": "OATTS, the Air Force AFOQT and TBAS familiarization software (AFRL, cleared Aug to Sep 2025, read 2026-12-24): Aviation Information strategies; AFI 16-401 symbol tables",
+   "group": "Subtest 12: Aviation Information (AI)",
+   "kind": "definition",
+   "tasks": [
+    "AI"
+   ],
+   "match": [
+    "letters?",
+    "cargo",
+    "tanker",
+    "bomber",
+    "K for",
+    "what it.s for"
+   ],
+   "refs": [
+    {"ch": 4, "sec": 10, "h": "Equations", "auto": true},
+    {"ch": 10, "sec": 9, "h": "Letters", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 170
+  },
+  {
+   "id": "AFOQT.AI.weather",
+   "text": "Know clouds, fronts, wind shear, thunderstorm outflow, and what heat, height and humidity do to an airplane.",
+   "source": "OATTS, the Air Force AFOQT and TBAS familiarization software (AFRL, cleared Aug to Sep 2025, read 2026-12-24): Aviation Information, weather",
+   "group": "Subtest 12: Aviation Information (AI)",
+   "kind": "definition",
+   "tasks": [
+    "AI"
+   ],
+   "match": [
+    "clouds?",
+    "anvil",
+    "thunderstorms?",
+    "wind shear",
+    "cold front",
+    "fog",
+    "thin air",
+    "hot, high",
+    "dew point"
+   ],
+   "refs": [
+    {"ch": 10, "sec": 0, "h": "Into the wind", "auto": true},
+    {"ch": 10, "sec": 10, "h": "Reading the sky", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 112
+  },
+  {
+   "id": "AFOQT.AI.rules",
+   "text": "Know the numbers and rules: transponder codes, cruising altitudes, speed below 10,000 feet, oxygen, altimeter setting, standard day.",
+   "source": "14 CFR 91.117, 91.121, 91.159, 91.211; FAA Aeronautical Information Manual",
+   "group": "Subtest 12: Aviation Information (AI)",
+   "kind": "definition",
+   "tasks": [
+    "AI"
+   ],
+   "match": [
+    "7500",
+    "7600",
+    "7700",
+    "odd thousands",
+    "250 knots",
+    "oxygen",
+    "29\\.92",
+    "standard day"
+   ],
+   "refs": [
+    {"ch": 10, "sec": 7, "h": "How high, how fast", "auto": true}
+   ],
+   "status": "explained",
+   "depth": 21
+  },
+  {
+   "id": "AFOQT.AI.security",
+   "text": "Know airport security words and habits: SIDA, sterile area, one badge one swipe, propped doors, locking the airplane.",
+   "source": "Pearson VUE AFOQT page (updated 2026-11-19) (airport security regulations)",
+   "group": "Subtest 12: Aviation Information (AI)",
+   "kind": "definition",
+   "tasks": [
+    "AI"
+   ],
+   "match": [
+    "SIDA",
+    "badge",
+    "sterile area",
+    "propped",
+    "lock the airplane",
+    "TSA"
+   ],
+   "refs": [
+    {"ch": 10, "sec": 11, "h": "Badges and gates", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 101
+  },
+  {
+   "id": "AFOQT.AI.load-factor",
+   "text": "Know what a bank does to load and stall speed, and what maneuvering speed protects.",
+   "source": "FAA Pilot's Handbook of Aeronautical Knowledge ch. 5",
+   "group": "Subtest 12: Aviation Information (AI)",
+   "kind": "definition",
+   "tasks": [
+    "AI"
+   ],
+   "match": [
+    "load",
+    "60 degrees",
+    "at 60",
+    "weigh double",
+    "twice your weight",
+    "maneuvering speed"
+   ],
+   "refs": [
+    {"ch": 6, "sec": 9, "h": "Turns and load", "auto": true}
+   ],
+   "status": "independently assessed",
+   "depth": 49
+  }
+ ],
+ "seeded": "2026-12-25"
+}

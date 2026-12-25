@@ -10,7 +10,7 @@ Three gates are built so far:
 | Taught before tested | `node tools/check_taught_before_tested.mjs <course>` | An item that tests something no earlier lesson teaches |
 | Audio parity | `node tools/check_audio_parity.mjs <course>` | Nothing yet. It only reports |
 
-Every command takes a course id (`afoqt asep pilot pmp salvage cphims gh300 cisa lsat`) or `all`. Add `--warn` to print without failing, so a book still being written can run it.
+Every command takes a course id (`afoqt asep pilot pmp salvage cphims gh300 cisa lsat rally`) or `all`. Add `--warn` to print without failing, so a book still being written can run it.
 
 ## The outline maps: tools/coverage/&lt;course&gt;.json
 
@@ -19,6 +19,7 @@ Each course has one machine-readable map of its official outline.
 | Course | Objectives | What they are |
 |---|---|---|
 | afoqt | 56 | Form T subtests and their content areas, plus a format objective per subtest. Some content splits are Halcyon's own, and the map's notes say which. |
+| rally | 73 | Form T again, for Caution Three, with the four judgment names and the topics from the Air Force's own practice software. IDs match afoqt's where the objective is the same. |
 | asep | 25 | The INCOSE SE Handbook 5th edition learning objectives |
 | pilot | 258 | ACS 6C knowledge elements for ASEL (risk elements not yet added) |
 | pmp | 164 | The July 2026 ECO: 26 tasks and 138 enablers |
