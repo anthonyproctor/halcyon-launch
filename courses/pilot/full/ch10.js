@@ -41,6 +41,7 @@
     `I chewed. It was the first thing anybody had asked me to do all week that I knew how to do.`
   ],
   lesson: {
+    split: { before: "f10s5", at: 5 }, // two halves with story between (order.js lessonSplit)
     title: `Sasha's Ground School: the long way around, and the test`,
     sections: [
       { h: `Pilotage: matching the chart to the dirt`,
@@ -252,10 +253,16 @@
     { id:`f10s5`, storyQuiet:true, domain:`Preflight`, task:`I.C`, title:`Twenty six and one`, q:`Price says twenty six and one, and the streaks under those bases don't touch the ground. What am I looking at?`,
       text:(s,all,G)=>[`She read the fuel column with one finger, the way Abby used to read a checklist.`,
         `<span class="said" data-who="Sasha">"Price to Canyonlands. Sixty nine miles. Forty minutes,"</span> Sasha said. <span class="said" data-who="Sasha">"That's five gallons and change, and two for the climb. You wrote eleven."</span>`,
-        `I didn't say anything.`,
+        `<span class="said" data-who="Callum" data-tone="Even, quick.">"I like a margin,"</span> I said.`,
+        `<span class="said" data-who="Sasha" data-tone="Flat, clear, low.">"That's not a margin. That's a landing,"</span> Sasha said.`,
         `Eleven was the truth. Eleven was another takeoff, another climb, half an hour more in the air. I'd made the fuel honest because fuel is what kills you. I'd made the route a lie because a route is only a line.`,
-        `She looked at the number a long time. Then at me.`,
-        `Then she pulled my logbook across the table, uncapped her pen, and wrote.`,
+        `She put her cup down. <span class="said" data-who="Sasha" data-tone="Low, dry, careful.">"Last night you stopped, and I figured it was her. I can live with it being her,"</span> Sasha said. <span class="said" data-who="Sasha" data-tone="Low, clear, direct.">"Is it her, or is it this?"</span>`,
+        `<span class="said" data-who="Callum" data-tone="Quiet, plain.">"It was her,"</span> I said.`,
+        `<span class="said" data-who="Sasha" data-tone="Low, angry, level.">"Then don't hide behind her. She was my roommate before she was your anything. I know what she'd say about eleven gallons,"</span> Sasha said. Her eyes were wet, and she looked at me like that was my problem.`,
+        `I looked at the pencil line where it stopped at Canyonlands. <span class="said" data-who="Callum" data-tone="Low, tight, honest.">"I can't tell you,"</span> I said.`,
+        `<span class="said" data-who="Sasha" data-tone="Flat, tired, dry.">"That's the first true thing you've said at this table."</span>`,
+        `She got up. She stood at the sink with her back to me until I thought she was going to tell me to get out of her house. <span class="said" data-who="Sasha" data-tone="Low, tired, level.">"If I don't sign it, you'll go anyway, and you'll go stupid,"</span> Sasha said, to the window.`,
+        `Then she sat down, pulled my logbook across the table, uncapped her pen, and wrote it hard enough to mark the next page.`,
         `<prop type="doc" title="Sasha's endorsement, in my logbook" say="I have reviewed the cross country planning of Callum Brody. I find the planning and preparation to be correct to make the solo flight from Lennox private strip to Canyonlands, via Green River and Price, with landings at Green River, Price and Canyonlands, in a Cessna 172, on May fifteenth, twenty twenty seven. Day V F R only. Wheels down at Canyonlands by sunset, eight twenty four P M. S. Lennox, C F I.">I have reviewed the cross country planning of Callum Brody. I find the planning and preparation to be correct to make the solo flight from Lennox private strip to KCNY via U34 and KPUC with landings at U34, KPUC and KCNY in a C172 on 5/15/27.<br>Day VFR only. Wheels down at KCNY by sunset, 8:24 PM.<br>S. Lennox, CFI</prop>`,
         `I'd traded one pen for another, and this one knew what she was signing.`,
         `<span class="said" data-who="Sasha">"I'll be at Canyonlands Sunday,"</span> Sasha said. That was all she said.`,

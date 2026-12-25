@@ -10,16 +10,18 @@
 // Fails (exit 1) on any objective that is absent or only mentioned, unless --warn. Depth = words of non-story lesson prose in the
 // verified refs that match the objective, shared prose split between every objective it matches. Depth flags thin coverage; it
 // never certifies sufficiency.
-import {loadCourse, loadMap, analyze, COURSES, STATUSES, pad, args} from './coverage/lib.mjs';
+import {loadCourse, loadMap, analyze, lessonSplit, planSplits, badSplits, wc, COURSES, STATUSES, pad, args} from './coverage/lib.mjs';
 
 const {flags, pos} = args();
 const list = pos[0] === 'all' ? COURSES : pos;
-if (!list.length) { console.error('usage: node tools/check_coverage.mjs <course>|all [--warn] [--json] [--quiet]'); process.exit(2) }
+if (!list.length) { console.error('usage: node tools/check_coverage.mjs <course>|all [--warn] [--json] [--quiet] [--planned]'); process.exit(2) }
 let bad = 0; const json = {};
 for (const cid of list) {
   const map = loadMap(cid);
   if (!map) { console.log(`\n${cid}: NO OUTLINE MAP (tools/coverage/${cid}.json missing): every objective counts as absent`); if (!flags.warn) bad++; json[cid] = {missing: true}; continue }
-  const course = loadCourse(cid, {ref: flags.ref});
+  const course = loadCourse(cid, {ref: flags.ref}); if (flags.planned) planSplits(course);
+  // lessons in two halves (lesson.split): a split that doesn't fit its chapter fails; the halves' shares are printed. Coverage itself doesn't change: both halves are lesson
+  const badS = badSplits(course), halves = course.chapters.filter(c => c.lesson && lessonSplit(c)).map(c => { const S = lessonSplit(c), w = c.lesson.sections.map(s => wc(s.h) + s.body.reduce((a, p) => a + wc(p), 0) + wc(s.exam || '')), T = w.reduce((a, b) => a + b, 0); return `ch${c.num} ${Math.round(S.one.reduce((a, i) => a + w[i], 0) / T * 100)}%` });
   const A = analyze(course, map);
   const rows = map.objectives.map(o => A.res.get(o.id));
   const n = Object.fromEntries(STATUSES.map(s => [s, rows.filter(r => r.status === s).length]));
@@ -46,6 +48,8 @@ for (const cid of list) {
   const thin = rows.filter(r => r.depth > 0 && r.depth < 80);
   if (thin.length) console.log(`  thin (explained by under 80 words of matching prose): ${thin.length}: ${thin.slice(0, 12).map(r => r.o.id).join(', ')}${thin.length > 12 ? ' ...' : ''}`);
   console.log(`  refs: ${allRefs} (${autoRefs} auto, not yet confirmed by a reviewer)${brokenRefs.length ? `; ${brokenRefs.length} no longer hold: ${brokenRefs.slice(0, 8).join(', ')}` : ''}`);
+  if (halves.length) console.log(`  lessons in two halves (part one's share): ${halves.join(', ')}`);
+  if (badS.length) { console.log(`  ${flags.warn ? 'WARN' : 'FAIL'}: lesson.split doesn't fit chapter ${badS.join(', ')} (order.js lessonSplit), so the lesson plays whole`); if (!flags.warn) bad++ }
   if (drift.length) console.log(`  status changed since the map was seeded (${drift.length}): ${drift.slice(0, 8).join('; ')}${drift.length > 8 ? ' ...' : ''}`);
   if (fresh.length) console.log(`  ${fresh.length} sections now explain an objective but aren't refs yet (run tools/coverage/seed.mjs ${cid})`);
   if (fails.length) { console.log(`  ${flags.warn ? 'WARN' : 'FAIL'}: ${fails.length} objectives absent or only mentioned: ${fails.map(r => r.o.id).join(', ')}`); if (!flags.warn) bad++ }

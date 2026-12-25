@@ -13,7 +13,7 @@ const keys = p => p.evaluate(() => Object.fromEntries(Object.keys(localStorage).
 test("the Library shows one PMP book, and its About page doesn't send anyone to another", async ({ page }) => {
   const e = errors(page);
   await page.goto("/#library");
-  await expect(page.locator('[data-course="salvage"] .libnote')).toHaveText(`${sal.shelfNote}${out < sal.planned ? ` ${out} of ${sal.planned} chapters ${out === 1 ? "is" : "are"} out.` : ""}`);
+  if (!sal.shelfNote) await expect(page.locator('[data-course="salvage"] .libnote')).toHaveCount(0); else await expect(page.locator('[data-course="salvage"] .libnote')).toHaveText(`${sal.shelfNote}${out < sal.planned ? ` ${out} of ${sal.planned} chapters ${out === 1 ? "is" : "are"} out.` : ""}`);
   await expect(page.locator('#page .libcard', { hasText: "Project Management Professional" })).toHaveCount(1);
   await page.locator('[data-about="salvage"]').click();
   await expect(page.locator("#page h1")).toHaveText(sal.full_title);

@@ -18,7 +18,13 @@ export function reader(ref) {
   return p => ref ? execFileSync('git', ['show', `${ref}:${p}`], {cwd: REPO, encoding: 'utf8', maxBuffer: 64 << 20}) : fs.readFileSync(path.join(REPO, p), 'utf8');
 }
 const run = (src, win) => new Function('window', 'document', src)(win, undefined);
-const QW = {}; run(fs.readFileSync(path.join(REPO, 'qtypes.js'), 'utf8'), QW); const QT = QW.HalcyonQ; // the right answer in words for every question type
+const QW = {}; run(fs.readFileSync(path.join(REPO, 'qtypes.js'), 'utf8'), QW); const QT = QW.HalcyonQ; run(fs.readFileSync(path.join(REPO, 'order.js'), 'utf8'), QW); export const lessonSplit = QW.HalcyonOrder.lessonSplit;
+export const splitPlan = () => JSON.parse(fs.readFileSync(path.join(REPO, 'tools/lesson_splits.json'), 'utf8')); // where each lesson splits (tools/lesson_split.mjs)
+// --planned: check a course as if every planned split were on, whatever its chapter files say today
+export function planSplits(course) { const P = splitPlan()[course.id] || {}; course.chapters.forEach(c => { if (c.lesson && P[c.num]) c.lesson.split = P[c.num] }); return course }
+// splits that are in a chapter but don't fit it, so the lesson would quietly play whole
+export const badSplits = course => course.chapters.filter(c => c.lesson && c.lesson.split && !lessonSplit(c)).map(c => c.num);
+// QT: the right answer in words for every question type
 
 export function courseEntries() {
   const w = {};
@@ -80,21 +86,32 @@ export function lessonTerms(course) {
   return out;
 }
 
+// ---------- reading order inside a chapter (a lesson in two halves: lesson.split, order.js, 2026-12-24) ----------
+// Everything in a chapter used to count as taught before that chapter's items. With a split lesson, the items between the halves (the
+// decisions from the lesson up to the split, and the drills and exercise after them) can only lean on part one or an earlier chapter.
+// Items before the lesson itself (lesson.after) and everything after part two keep the old rule.
+export function isTaughtBefore(course, ch, sec, it) {
+  if (ch !== it.ch) return ch < it.ch;
+  const c = course.chapters.find(x => x.num === ch), S = c && lessonSplit(c);
+  return !S || S.one.includes(sec) || !(it.at > S.after && it.at < S.i);
+}
+
 // ---------- items (everything that assesses) ----------
 const NEUTRAL = () => ({flags: {}, score: 0, m: {trust: 50, conf: 50, health: 50}, picks: {}});
 const sceneText = sc => { try { return (sc.text(NEUTRAL(), {}, {}) || []).map(strip).join(' ') } catch { return '' } };
 const afterTask = (c, after) => (c.scenes || []).find(sc => sc.id === after)?.task; // exercise.after and drill.after hold the id of the scene they follow (engine.js steps())
-// {kind: quiz|decision|exercise|drill|case|mock|final, ch (Infinity for mock/final), id, task, stem, key, why}
+const afterAt = (c, after) => (c.scenes || []).findIndex(sc => sc.id === after); // a drill or exercise sits with the decision it follows
+// {kind: quiz|decision|exercise|drill|case|mock|final, ch (Infinity for mock/final), id, at (the decision's index, or the one a drill or exercise follows; quizzes have none: they come after everything), task, stem, key, why}
 export function items(course) {
   const out = [];
   for (const c of course.chapters) {
     (c.scenes || []).forEach((sc, i) => { const b = (sc.opts || []).find(o => o.best) || {};
-      out.push({kind: 'decision', ch: c.num, id: `ch${c.num} decision ${i + 1}${sc.id ? ' (' + sc.id + ')' : ''}`, task: sc.task, stem: sceneText(sc) + ' ' + strip(sc.q), key: strip(b.t), why: strip(b.why)}) });
+      out.push({kind: 'decision', ch: c.num, id: `ch${c.num} decision ${i + 1}${sc.id ? ' (' + sc.id + ')' : ''}`, at: i, task: sc.task, stem: sceneText(sc) + ' ' + strip(sc.q), key: strip(b.t), why: strip(b.why)}) });
     (c.quiz || []).forEach((q, i) => out.push({kind: 'quiz', ch: c.num, id: `ch${c.num} quiz ${i + 1}`, task: q.task, stem: strip(q.q), key: strip(QT.keyText(q)), why: strip(q.why)}));
     const exs = Array.isArray(c.exercise) ? c.exercise : c.exercise ? [c.exercise] : [];
-    exs.forEach((ex, k) => (ex.items || []).forEach((it, i) => out.push({kind: 'exercise', ch: c.num, id: `ch${c.num} exercise${exs.length > 1 ? k + 1 : ''} item ${i + 1}`, task: it.task || afterTask(c, ex.after),
+    exs.forEach((ex, k) => (ex.items || []).forEach((it, i) => out.push({kind: 'exercise', ch: c.num, id: `ch${c.num} exercise${exs.length > 1 ? k + 1 : ''} item ${i + 1}`, at: afterAt(c, ex.after), task: it.task || afterTask(c, ex.after),
       stem: strip(ex.intro) + ' ' + strip(it.prompt), key: strip(it.choices?.[it.answer]), why: strip(it.why)})));
-    (c.drills || []).forEach((d, i) => out.push({kind: 'drill', ch: c.num, id: `ch${c.num} drill ${i + 1} (${strip(d.title)})`, task: d.task || afterTask(c, d.after),
+    (c.drills || []).forEach((d, i) => out.push({kind: 'drill', ch: c.num, id: `ch${c.num} drill ${i + 1} (${strip(d.title)})`, at: afterAt(c, d.after), task: d.task || afterTask(c, d.after),
       stem: (d.setup || []).map(strip).join(' '), key: (d.fields || []).map(f => strip(f.label)).join(' '), why: [].concat(d.solution || []).map(strip).join(' ')}));
     (c.cases || []).forEach((cs, k) => (cs.questions || cs.items || []).forEach((q, i) => out.push({kind: 'case', ch: c.num, id: `ch${c.num} case ${k + 1} q${i + 1}`, task: q.task,
       stem: [].concat(cs.setup || cs.text || []).map(strip).join(' ') + ' ' + strip(q.q), key: strip(QT.keyText(q)), why: strip(q.why)})));

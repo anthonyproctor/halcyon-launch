@@ -171,7 +171,7 @@ def lines_from_words(segs, words, pid):
         flanked = (i == 0 or "pause" in segs[i - 1]) and (i + 1 == len(segs) or "pause" in segs[i + 1])
         out.append({"pid": pid, "i": i, "who": seg["v"], "text": seg["t"], "tone": seg.get("tone"), "words": len(src),
                     "spoken": sum(spoken(w) for w in src) + sym, "syl": sum(syllables(w) for w in src), "start": ws[0][1], "end": ws[-1][2],
-                    "pauses": round(gaps, 3), "heading": pid == "lesson" and flanked and len(src) <= 8})
+                    "pauses": round(gaps, 3), "heading": pid in ("lesson", "lesson2") and flanked and len(src) <= 8})
     if k != len(words): return None, f"{len(words)} timing words, {k} text words"
     if tot and bad / tot > 0.03: return None, f"{bad} of {tot} words differ from the text"
     return finish(out), None

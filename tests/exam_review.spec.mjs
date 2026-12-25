@@ -181,7 +181,7 @@ for (const { id, body } of BOOKS) {
       const h = await page.evaluate(([id, n, sec]) => window.HALCYON_DATA[id].full.find(x => x.num === n).lesson.sections[sec].h, [id, n, sec]);
       await page.locator(`#page .rvgo[data-rvch="${n}"][data-rvsec="${sec}"]`).first().click();
       await expect(page).toHaveURL(new RegExp(`#${id}/full/${n}$`));
-      const el = page.locator("#page section.lesson").nth(sec);
+      const el = page.locator(`#page section.lesson[data-sec="${sec}"]`); // by its number, not its place: a lesson can be in two halves
       await expect(el.locator("h2")).toHaveText(h);
       await expect(el).toBeInViewport();
       await page.locator("#rvback").click();

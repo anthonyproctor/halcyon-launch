@@ -359,8 +359,19 @@ SHORT_MAX = int(os.environ.get("GEMINI_SHORT_MAX", "3"))
 def _last_sentence(t, n=24):
     t = re.sub(r"\s+", " ", t).strip(); parts = re.split(r"(?<=[.!?])\s+", t); w = parts[-1].split()
     return " ".join(w[-n:])
-if os.environ.get("GEMINI_SHORT_CTX") != "0":
+# ---- a lesson in two halves (lesson.split, tools/pages.mjs, 2026-12-24): two pages, lesson and lesson2, dealt from one lesson. spec["lesson_order"] is that
+# lesson's segments in the order they had on the one page, [page, index] each. The mentor's lines are joined into requests in THAT order, so a chapter
+# whose lesson is split sends exactly the requests it sent before (all cached, nothing new to pay for) and each page takes its own lines out of them.
+# joined() walks the pages as one list of (page, index) per run of text; without lesson_order it is every page by itself, as always.
+LORDER = [tuple(x) for x in spec.get("lesson_order") or []]
+def joined():
+    done = False
     for pid, segs in spec["pages"].items():
+        if LORDER and pid in ("lesson", "lesson2"):
+            if not done: done = True; yield LORDER, [spec["pages"][p][i] for p, i in LORDER]
+        else: yield [(pid, i) for i in range(len(segs))], segs
+if os.environ.get("GEMINI_SHORT_CTX") != "0":
+    for _, segs in joined():
         prev = None
         for i, seg in enumerate(segs):
             if "pause" in seg: continue
@@ -390,7 +401,7 @@ def split_pairs(segs):
 # so an untoned line keeps the request text, cache entry and pinned take it always had (2026-10-12: grouping by tone instead
 # dropped the toned lines out of Garrett's and Quinn's ch2 story runs, which re-synthesized those runs and lost takes Anthony had
 # approved). The toned lines of a run are then sent as their own run, one per tone, in page order.
-for pid, segs in spec["pages"].items():
+for at, segs in joined():
     by_who = {}
     for i, seg in enumerate(segs):
         if "t" in seg and runs_on(seg["v"]) and not seg.get("ctx"): by_who.setdefault(seg["v"], []).append(i)
@@ -408,10 +419,10 @@ for pid, segs in spec["pages"].items():
             by_tone = {}
             for n, j in enumerate(chunk):
                 if segs[j].get("tone"): by_tone.setdefault(segs[j]["tone"], []).append(j)
-                else: RUN_OF[(pid, j)] = (" ".join(texts), n, texts)
+                else: RUN_OF[at[j]] = (" ".join(texts), n, texts)
             for tj in by_tone.values():
                 tt = [say(gem_text(segs[j])) for j in tj]
-                for n, j in enumerate(tj): RUN_OF[(pid, j)] = (" ".join(tt), n, tt)
+                for n, j in enumerate(tj): RUN_OF[at[j]] = (" ".join(tt), n, tt)
 def request_text(pid, i, seg):
     """what is sent to Gemini for this segment: its own text, or its whole run"""
     r = RUN_OF.get((pid, i)); return r[0] if r else say(gem_text(seg))
@@ -507,6 +518,11 @@ for pid, st in STATE.items():
     w = reuse_why_not(pid, st)
     if w is None: REUSED[pid] = st
     else: WHY_NOT[pid] = w
+if LORDER and "lesson2" in spec["pages"] and "lesson" in STATE and "lesson2" not in STATE:
+    # first render after a split: the whole lesson's record is the only one there is. Its pace hints are numbered on the one page, so they move with their lines to
+    # the two pages (a hint still only goes back on a line whose request and take are the ones it was made for); both pages render, from cached takes
+    old = STATE["lesson"]
+    for p in ("lesson", "lesson2"): STATE[p] = dict(old, fp="", hints=[[LORDER[h[0]][1]] + h[1:] for h in old.get("hints", []) if h[0] < len(LORDER) and LORDER[h[0]][0] == p])
 PACE_ORIG = {}   # (pid, seg index) -> (request key before the hint, its RUN_OF entry), for hinted lines
 for pid, st in STATE.items():  # a changed page gets back the pace hints it ended with, on lines whose request and take are unchanged
     if pid in REUSED: continue
@@ -524,13 +540,20 @@ for pid, segs in spec["pages"].items():
     for i, seg in enumerate(segs):
         if "t" in seg:
             v, st = cast_seg(seg); jobs[(v, st, request_text(pid, i, seg))] = None
-HELD = set() if os.environ.get("REROLL_HELD") == "1" else {k for k in jobs if k + (_take(k),) in KNOWN}  # requests that are not new: reported, never re-rolled
+CACHE_ONLY = os.environ.get("GEMINI_CACHE_ONLY", "")  # 1: a rebuild that must not cost anything (a lesson split): it stops before the first call if one line isn't cached, and nothing is re-rolled. check: say how many lines are cached, and stop there: nothing is sent or written
+def not_cached(keys): return [k for k in keys if not G.has_clip(G._cache_path(k[2], k[0], k[1], _take(k)))]
+if CACHE_ONLY == "check":
+    need = not_cached(jobs); print(f"{course} {key}: {len(jobs)} requests on {len(spec['pages']) - len(REUSED)} pages, {len(jobs) - len(need)} cached, {len(need)} not" + "".join(f"\n  {k[0]}: {k[2][:110]}" for k in need[:20])); sys.exit(3 if need else 0)
+HELD = set(jobs) if CACHE_ONLY else set() if os.environ.get("REROLL_HELD") == "1" else {k for k in jobs if k + (_take(k),) in KNOWN}  # requests that are not new: reported, never re-rolled
 def may_reroll(pid, rk): return pid not in REUSED and rk not in HELD
 if not os.environ.get("RETIME"):
     print(f"incremental {key}: " + ("FULL=1, every page renders" if FULL else f"{len(REUSED)} of {len(spec['pages'])} pages reused, {len(spec['pages']) - len(REUSED)} to render"
           + (f" ({', '.join(f'{p}: {w}' for p, w in list(WHY_NOT.items())[:6])}{' ...' if len(WHY_NOT) > 6 else ''})" if WHY_NOT else "")
           + (f", {len(HELD)} unchanged requests held" if HELD else "")), file=sys.stderr, flush=True)
 def run_jobs(keys):
+    if CACHE_ONLY:
+        need = not_cached(keys)
+        if need: sys.exit(f"GEMINI_CACHE_ONLY=1: {len(need)} requests aren't in the cache, nothing was sent and nothing was written:\n" + "\n".join(f"  {k[0]}: {k[2][:110]}" for k in need[:20]))
     for k in keys:  # takes this render makes new (a re-roll asked for before the render, or one made in the rounds below)
         if not G.has_clip(G._cache_path(k[2], k[0], k[1], G.current_take(k[2], k[0], k[1]))): NEW_HERE.add(k)
     got = G.synth_many([(t, v, st) for (v, st, t) in keys], workers=int(os.environ.get("GEMINI_WORKERS", "4")), log=lambda m: print(m, file=sys.stderr, flush=True))

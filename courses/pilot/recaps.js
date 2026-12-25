@@ -5,12 +5,14 @@
 // The lesson: in chapters 8 and 9 it plays after a scene (lesson.after), and everywhere else it plays right after the opening. L is the index
 // of the scene it follows, and chapters without an L have it after the opening, so their lesson page recaps the opening and shows no call line.
 // In chapters 8 and 9, a lesson opened early from Contents only uses what the opening page shares.
+// lesson2 is part two of a lesson split in two halves (lesson.split in the chapter). L2 is the index of the decision it comes right before.
+// It recaps up to that decision and shows the call just before it, and opened early it gets the opening's. A chapter that isn't split never asks for it.
 //
 // Shape (the same as courses/salvage/recaps.js): window.HALCYON_RECAPS = {
-//   version, pids:[...15 page ids],
+//   version, pids:[...16 page ids],
 //   people: { id: { name, lines:[[chapter, pageId, text], ...] } }   // who a character is, as known by that point; the newest line at or before the page wins
 //   ch: { N: {
-//     L: (chapters 8 and 9) index of the scene the lesson plays after
+//     L: (chapters 8 and 9) index of the scene the lesson plays after,  L2: (not chapters 8 and 12) index of the decision part two of the lesson comes before
 //     before: [str] (chapter 1 only, "Before you start"),  previously: (s,all,G)=>[str] (chapters 2 to 12, "Previously on")
 //     calls: [[str,str,str,str] x 12]   // one line per option of each scene: what I did and what came of it
 //     notes: { pageId: {title, text:[str]} }   // "getting your bearings", chapters 1 to 3 only, shown after that page
@@ -27,12 +29,12 @@
 // House rules: plain words, contractions, no em or en dashes, no spaced hyphens.
 (function(){
 const R={version:`2026-12-24`, ch:{}, people:{}};
-R.pids=[`open`,`lesson`,`s0`,`s1`,`s2`,`s3`,`s4`,`s5`,`s6`,`s7`,`s8`,`s9`,`s10`,`s11`,`end`];
+R.pids=[`open`,`lesson`,`lesson2`,`s0`,`s1`,`s2`,`s3`,`s4`,`s5`,`s6`,`s7`,`s8`,`s9`,`s10`,`s11`,`end`];
 const P=s=>(s&&s.picks)||{};                                   // this chapter's picks
 const CHOSE=(n,i,t)=>(s,all)=>{const p=all&&all[n]&&all[n].picks;return p&&t[p[i]]||null};   // previously: one line for what the reader chose at scene i of chapter n, option by option
 
 // ---------- Chapter 1, Control Route ----------
-R.ch[1]={
+R.ch[1]={L2:4,
  before:[
   `It's Friday, December 11, 2026, at first light, on top of a run called the Hourglass at a ski resort in Colorado named Bellows.`,
   `I'm Callum Brody. I'm twenty nine, and I ski big mountains on camera for a living.`,
@@ -121,7 +123,7 @@ R.ch[1]={
    short:[`I've met Abby Strand, who's going to fly with me, and she wanted to know what kind of shape I was in.`],
    full:[`I'm at the Eagle flying club for one flight, and it has to be down before the light goes.`,
     `Abby's the mountain instructor, and she's leaving for the airlines in May.`,
-    `Marisol's the mechanic, and she told Abby to be nice to me.`],
+    `She asked me to tell her anything, and I kept my head injury to myself.`],
    who:[`abby`,`marisol`]},
   s3:{d:`2026-12-11`,here:`Friday, before four, under the left wing`,
    short:[`Biscuit was sitting in the shade with frost all over her wings, and Abby gave me the checklist and kept quiet.`],
@@ -129,6 +131,12 @@ R.ch[1]={
     `It's twenty two degrees out, and every minute on the ramp's a minute less in the sky.`,
     `Marisol showed me the little latch at the top of the right door, the one everybody forgets.`],
    who:[`abby`,`marisol`,`biscuit`]},
+  lesson2:{d:`2026-12-11`,here:`Friday, nearly four, under the left wing`,
+   short:[`We stopped under the wing, with a little crystal of ice turning over in the fuel sample.`],
+   full:[`Ice in the tank can stop the engine, and I'd thought it was pretty.`,
+    `Abby gave me the checklist and kept quiet, and we're still on the ground.`,
+    `There was frost all over Biscuit when I got here, thick enough to write my name in.`],
+   who:[`abby`,`biscuit`]},
   s4:{d:`2026-12-11`,here:`Friday, about four, in the left seat`,
    short:[`There was a little crystal of ice turning over in the fuel sample.`],
    full:[`I'm still on the ground with Abby, checking the airplane before my first flight.`,
@@ -157,7 +165,7 @@ R.ch[1]={
    short:[`Abby pulled the power off to see what I'd do, and she told me nothing was wrong with the airplane.`],
    full:[`The engine's only ticking over, and we're coming down over a hayfield by the river.`,
     `She'd made me say it out loud before she let go, so there's never any question who's flying.`,
-    `For a second I was back in that hole in the snow, with my hand on a face that wasn't breathing.`],
+    `My stomach remembers falling, and it thought we were doing Alaska again.`],
    who:[`abby`,`biscuit`]},
   s9:{d:`2026-12-11`,here:`Friday, after four, still over the hayfield`,
    short:[`Abby told me to bring the power back in, and I did, and nothing happened.`],
@@ -173,7 +181,7 @@ R.ch[1]={
    who:[`abby`,`biscuit`]},
   s11:{d:`2026-12-11`,here:`Friday, just after sunset, in Hangar Six`,
    short:[`We're down. Abby asked me why I want this, and I said it was for the view, and she didn't believe me.`],
-   full:[`The snow moved off, and Abby landed us in the last of the light.`,
+   full:[`She'd known about my head the whole time, and she said if I leave one out again, she won't fly with me.`,
     `I nearly told her the truth, that I can't ski the big lines anymore and I want to land on them.`,
     `She leaves in May, so if I ever found the money I'd be paying somebody who's on her way out.`],
    who:[`abby`,`biscuit`,`marisol`]},
@@ -185,7 +193,7 @@ R.ch[1]={
    who:[`abby`,`voss`,`tavo`,`marisol`]}}};
 
 // ---------- Chapter 2, Pressure ----------
-R.ch[2]={
+R.ch[2]={L2:7,
  previously:[
   `On Friday I dug a buried skier out of a slide at nine minutes, and my sister Jules filmed it.`,
   `She's been paying off the helicopter bill from my fall in Alaska, fourteen thousand dollars a month, and one more late payment puts all of it on her.`,
@@ -278,18 +286,18 @@ R.ch[2]={
    short:[`Marisol showed me a little brass plate out of a carburetor and asked me when it ices up.`],
    full:[`This is my first real lesson with Abby.`,
     `It's a wet, cold day, and there was fog on the river till noon.`,
-    `We had to wait for the frost to come off the wings before we could go anywhere.`],
+    `She saw what was under my thumbnail, too, and she knew it wasn't grease.`],
    who:[`marisol`,`abby`,`biscuit`]},
   s4:{d:`2026-12-14`,here:`Monday, before five, back in Hangar Six`,
    short:[`Out over the valley the engine sagged and started to shake, and there was canyon on both sides of us.`],
-   full:[`I'd been looking at the view with the power pulled back.`,
+   full:[`I'd told her I never met the big man, and I was working up to taking it back.`,
     `Abby kept her hands in her lap and told me it was still my airplane.`,
     `We're back on the ground, and Marisol's got the plugs out.`],
    who:[`marisol`,`abby`,`biscuit`]},
   s5:{d:`2026-12-21`,here:`Monday, December 21, and then the week of Christmas`,
    short:[`Marisol showed me a black spark plug and asked me what it said about us.`],
    full:[`That was the only lesson I could pay for.`,
-    `The engine nearly quit on us, and I'd been looking at the view.`,
+    `Then somebody texted me that a dressing I'd tied had bled through, and I took the red bag over to Summit.`,
     `January's payment is due on the first, and I still don't have it.`],
    who:[`marisol`,`abby`,`jules`]},
   s6:{d:`2026-12-30`,here:`Wednesday, December 30, and then Thursday, January 7`,
@@ -298,6 +306,12 @@ R.ch[2]={
     `There was half a blue pill in the sink, and Jules flushed it.`,
     `Voss gave me six thousand dollars in cash and paid for ten lessons, and he already knew I wanted to fly.`],
    who:[`voss`,`dex`,`jules`,`nestor`]},
+  lesson2:{d:`2027-01-07`,here:`Thursday, after six in the evening, in Summit's hangar`,
+   short:[`We stopped in Summit's hangar, with my coat on and a pickup loaded for a frozen lake.`],
+   full:[`Tonight I'm going to stand at the far end of the ice while Voss's airplane lands on it.`,
+    `Voss says the airplane's perfect, and I've only got to worry about the ice.`,
+    `Nestor's getting better, and he told me to be careful of the water under it.`],
+   who:[`voss`,`rourke`,`nestor`]},
   s7:{d:`2027-01-07`,here:`Thursday, seven at night, on the road to a frozen lake`,
    short:[`Tonight I'm going to stand at the end of a frozen lake while Voss's airplane lands on it.`],
    full:[`I gave Jules the six thousand and told her it was from a charity thing, and she paid January early.`,
@@ -336,7 +350,7 @@ R.ch[2]={
    who:[`rourke`,`nestor`,`voss`,`abby`]}}};
 
 // ---------- Chapter 3, Right Seat ----------
-R.ch[3]={
+R.ch[3]={L2:6,
  previously:[
   `The big man's name is Rourke, and he'd come to get me because a man named Nestor had a hole in his leg.`,
   `I packed the wound while Gage Voss leaned on it and asked Nestor who else he'd talked to.`,
@@ -434,27 +448,33 @@ R.ch[3]={
   s4:{d:`2027-01-19`,here:`Tuesday morning, at Hangar Six`,
    short:[`Abby's got the forecast up, and she's making me read every line of it.`],
    full:[`She told me I smell like a highway accident, and I told her it was a bonfire.`,
-    `The wind gets here at noon, and it's strong up high already.`],
+    `Voss wants to know by noon if we can fly tonight, and the answer's in the same forecast.`],
    who:[`abby`]},
   s5:{d:`2027-01-19`,here:`Tuesday morning, out on the ramp`,
    short:[`There are two warnings out for the mountains this morning, one for rough air and one for peaks you can't see.`],
-   full:[`Abby's letting me make the calls, and she tells me after what she thinks of them.`,
+   full:[`There's a white pickup outside the fence, and it's waiting for my answer.`,
     `We want to be back on the ground well before noon.`],
    who:[`abby`,`biscuit`]},
+  lesson2:{d:`2027-01-19`,here:`Tuesday morning, out on the ramp`,
+   short:[`We stopped on the ramp, with smooth gray clouds stacked up over the Gore and no wind at all down here.`],
+   full:[`I told Voss no for tonight, and I don't know yet what that costs me.`,
+    `The white pickup's still behind us at the fence with its engine running.`,
+    `Abby pointed up at the sky and asked me where we go.`],
+   who:[`abby`,`voss`]},
   s6:{d:`2027-01-19`,here:`Tuesday morning, in Biscuit, on the ramp`,
    short:[`There were smooth gray clouds stacked up over the Gore, and they weren't moving at all.`],
    full:[`They're pretty, and they mean the wind's doing something ugly under them.`,
-    `Down here the windsock was hanging limp.`],
+    `I told Voss no for tonight, and I'm waiting to hear what that costs me.`],
    who:[`abby`,`biscuit`]},
   s7:{d:`2027-01-19`,here:`Tuesday morning, out over the sage`,
    short:[`Abby said I'm making every radio call today, and she's a passenger with opinions.`],
    full:[`The last time I tried it on my own I said, hi, it's Callum Brody.`,
-    `We're headed out west to practice, away from the Gore.`],
+    `Voss texted back that a no is what he pays me for, and that it's Thursday instead.`],
    who:[`abby`,`biscuit`]},
   s8:{d:`2027-01-19`,here:`Tuesday morning, out over the sage`,
    short:[`We're going to fly slowly on purpose, and Abby wanted me to pick the height and say why.`],
    full:[`There's a ridge on the north side out here that goes up to nine thousand feet.`,
-    `The strange clouds are twenty miles east of us, and they still haven't moved.`],
+    `Abby's noticed I fly better than I did last time, and I told her I've been practicing in my head.`],
    who:[`abby`,`biscuit`]},
   s9:{d:`2027-01-19`,here:`Tuesday morning, out over the sage`,
    short:[`I had Biscuit going as slowly as she'll go, and the stall horn started to chirp.`],
@@ -463,7 +483,7 @@ R.ch[3]={
    who:[`abby`,`biscuit`]},
   s10:{d:`2027-01-19`,here:`Tuesday morning, near the ridge`,
    short:[`I was in a steep turn, and the altimeter was running down.`],
-   full:[`I'd picked out a pale rock on the ridge to turn around, and I'd let the bank get away from me.`,
+   full:[`Abby asked me if that bonfire was Thursday, and I let the bank get away from me.`,
     `Abby said one word, and the word was altitude.`],
    who:[`abby`,`biscuit`]},
   s11:{d:`2027-01-19`,here:`Tuesday, before noon, still in the air`,
@@ -479,7 +499,7 @@ R.ch[3]={
    who:[`abby`,`voss`,`tavo`]}}};
 
 // ---------- Chapter 4, Bravo ----------
-R.ch[4]={
+R.ch[4]={L2:3,
  previously:[
   `Voss put me in the left seat of his gray airplane one night and turned off every light on it, and we nearly hit a jet.`,
   `I landed on the ice at Elkhorn five times, and he wrote it up as a lesson to two airports we never went to.`,
@@ -563,6 +583,12 @@ R.ch[4]={
    full:[`It was dry over there, and there's snow in the forecast for the end of the day.`,
     `It's a hundred miles to Centennial, and I've never flown that far.`],
    who:[`abby`,`biscuit`]},
+  lesson2:{d:`2027-02-10`,here:`Wednesday afternoon, leaving Eagle`,
+   short:[`We stopped on the way out of Eagle, with a hundred miles of mountains between us and Centennial.`],
+   full:[`It's my first long flight, and Abby's letting me run it.`,
+    `There's a sock full of money against my heel, and I can feel it every time I touch the brakes.`,
+    `There's snow in the forecast for the end of the day.`],
+   who:[`abby`,`biscuit`]},
   s3:{d:`2027-02-10`,here:`Wednesday afternoon, leaving Eagle`,
    short:[`Ground told us to hold short and monitor the tower, and the tower was a mess.`],
    full:[`I could feel the sock full of money against my heel every time I touched the brakes.`,
@@ -617,7 +643,7 @@ R.ch[4]={
    who:[`abby`,`jules`,`voss`,`rourke`]}}};
 
 // ---------- Chapter 5, Probe ----------
-R.ch[5]={
+R.ch[5]={L2:5,
  previously:[
   `Sasha Lennox kept the photo and told me to stay off the lakes, and I didn't tell Voss about her.`,
   `Abby and I flew to Centennial with twenty seven thousand dollars of lake money in my bag, and the radio died in the snow, and we landed on a light from the tower.`,
@@ -709,13 +735,19 @@ R.ch[5]={
    who:[`abby`,`nestor`]},
   s4:{d:`2027-02-28`,here:`Sunday, at Hangar Six`,
    short:[`Abby asked me what I'd been thinking up there, and I said, it won't be me.`],
-   full:[`It's what I always think on a slope, that it's going to be somebody else.`,
+   full:[`I nearly said Nestor's name first, and I don't think she missed it.`,
     `Yesterday I was standing over the somebody else.`],
    who:[`abby`,`nestor`]},
+  lesson2:{d:`2027-02-28`,here:`Sunday, at Hangar Six`,
+   short:[`We stopped at Hangar Six, with a card in front of me for the wind and the sleep I won't fly past.`],
+   full:[`My hands shook in the airplane today, and they'd never done that before.`,
+    `Abby asked me if fifteen hours was all of it, and I said yes.`,
+    `The other logbook was in the bag against my foot, and it's all nights.`],
+   who:[`abby`]},
   s5:{d:`2027-03-02`,here:`Tuesday, six in the morning, at my place`,
    short:[`Abby gave me a blank card, to write down the wind and the sleep I won't fly past.`],
    full:[`She said the worksheet's the thinking, and the card's what goes in the airplane.`,
-    `My last lesson ended early, with my hands shaking.`],
+    `She asked me if fifteen hours was all of it, and I said yes.`],
    who:[`abby`]},
   s6:{d:`2027-03-02`,here:`Tuesday afternoon, at Summit, and then Thursday morning`,
    short:[`I looked out this morning, and there was snow blowing off every ridge in the Gore.`],
@@ -757,7 +789,7 @@ R.ch[5]={
    who:[`abby`,`voss`,`tavo`,`rourke`]}}};
 
 // ---------- Chapter 6, First Solo ----------
-R.ch[6]={
+R.ch[6]={L2:3,
  previously:[
   `I told Voss nobody had seen me out on the lakes, and then on a probe line I found Nestor's body in a slide on the Hourglass, and I didn't say I knew him.`,
   `Abby came over that night, and she stayed.`,
@@ -841,6 +873,12 @@ R.ch[6]={
    full:[`I laid it all out on the counter like the night before a big day in the mountains.`,
     `The logbook with Voss's writing in it is still in my flight bag, and I left it there.`],
    who:[`abby`,`voss`,`jules`]},
+  lesson2:{d:`2027-03-22`,here:`Monday morning, March 22`,
+   short:[`We stopped on Monday morning, when I was supposed to fly alone at nine, and I'm not flying today.`],
+   full:[`I was up with Jules till four, and I got two hours of sleep.`,
+    `She's putting Dex in the film, four seconds of him in the helicopter door with his eyes shut.`,
+    `She asked me whose fault it was, and I said the guy at the bar's.`],
+   who:[`abby`,`jules`,`dex`]},
   s3:{d:`2027-03-23`,here:`Tuesday morning, in Biscuit, north of Leadville`,
    short:[`I was up with Jules till four on Monday morning, so I didn't fly alone at nine like we'd planned.`],
    full:[`She's putting Dex in the film, four seconds of him in the helicopter door with his eyes shut.`,
@@ -885,7 +923,7 @@ R.ch[6]={
   s11:{d:`2027-03-23`,here:`Tuesday night, outside the bar, and then Saturday morning at Summit`,
    short:[`I flew alone today, and Tavo cut the tail off my shirt and asked me for a ride with Luz.`],
    full:[`He's been careful with me since Cross Creek, and tonight he forgot to be.`,
-    `Jules texted me that Dex would've filmed it from the ground and fallen over.`],
+    `Luz pulled him off his chair by the belt and danced with him, and he wouldn't let go of her hand all night.`],
    who:[`tavo`,`abby`,`jules`,`walt`]},
   end:{d:`2027-03-27`,here:`Saturday, half past seven in the morning, at Eagle`,
    short:[`Abby kissed me and asked me if I work for Gage Voss, and I told her no.`],
@@ -895,7 +933,7 @@ R.ch[6]={
    who:[`abby`,`voss`,`rourke`,`tavo`]}}};
 
 // ---------- Chapter 7, The Pass ----------
-R.ch[7]={
+R.ch[7]={L2:3,
  previously:[
   `There was a memorial for Dex, and his roommate said the pills come in on airplanes, out at Eagle.`,
   `I put mine on Voss's desk, and then I asked him to let me fly for him.`,
@@ -966,7 +1004,7 @@ R.ch[7]={
   s0:{d:`2027-04-10`,here:`Saturday afternoon, at Hangar Six`,
    short:[`Abby's got an email ready for a federal agent, and I've got three weeks to give her something bigger than me.`],
    full:[`Cirque renewed for two years, and Jules cried in my truck, and I'd never seen her do that.`,
-    `Abby knows about the logbook, and she still came back to my place, and we don't talk about it.`,
+    `Abby knows about the logbook, and she came back to me anyway, and asked me for something true, and I told her the wrong thing.`,
     `There's a gravel strip on the plateau that a white airplane goes to on Wednesdays.`],
    who:[`abby`,`jules`,`agent`]},
   s1:{d:`2027-04-13`,here:`Tuesday night, at my place, and then Wednesday before six`,
@@ -981,6 +1019,12 @@ R.ch[7]={
     `I got four hours of sleep, and I've never flown this airplane.`,
     `Voss wants another Saturday from me, in May.`],
    who:[`abby`,`voss`]},
+  lesson2:{d:`2027-04-14`,here:`Wednesday, seven in the morning, at Hangar Six`,
+   short:[`We stopped at Hangar Six, and the sheet on the clipboard says we're going to Leadville.`],
+   full:[`That's a lie, and I wrote it in my neatest handwriting.`,
+    `Leadville's east, and where I want to go is northwest.`,
+    `Marisol read it over my shoulder, and she didn't say anything.`],
+   who:[`abby`,`marisol`]},
   s3:{d:`2027-04-14`,here:`Wednesday, just after seven, on the ramp`,
    short:[`I wrote Leadville on the club's sheet in my neatest handwriting, and we're not going to Leadville.`],
    full:[`Leadville's east, and where I want to go is northwest.`,
@@ -1183,7 +1227,7 @@ R.ch[8]={L:5,
    who:[`abby`]}}};
 
 // ---------- Chapter 9, Owned ----------
-R.ch[9]={L:4,
+R.ch[9]={L:4, L2:7,
  previously:[
   `Abby was pinned in the wreck and hurt inside, and she talked me through all of it from her seat.`,
   `They searched the wrong mountains, because I'd written Leadville on the sheet.`,
@@ -1294,6 +1338,12 @@ R.ch[9]={L:4,
     `It's all typed, and you could still hear her in it.`,
     `The nights I flew for Voss aren't in the book Sasha's reading, and I told her where they are.`],
    who:[`sasha`,`abby`,`voss`]},
+  lesson2:{d:`2027-05-02`,here:`Sunday, after eight in the evening, in Sasha's barn`,
+   short:[`We stopped in Sasha's barn, with the sun down and one of the lights on her old airplane gone out.`],
+   full:[`The airplane's named Dolly, and Sasha wants me up in her at nine.`,
+    `She made me knock on every light with a knuckle, the way Abby used to.`,
+    `Abby had my truck in her notes, with the name on the door, and there were thirty one more lines I didn't read.`],
+   who:[`sasha`,`abby`,`dolly`]},
   s7:{d:`2027-05-02`,here:`Sunday night, in Dolly`,
    short:[`Sasha's old airplane is named Dolly, and one of her lights quit just before we were supposed to go up.`],
    full:[`Abby had my truck in her notes, too, with the name on the door.`,
@@ -1330,7 +1380,7 @@ R.ch[9]={L:4,
    who:[`abby`,`jules`,`sasha`]}}};
 
 // ---------- Chapter 10, Ghost Route ----------
-R.ch[10]={
+R.ch[10]={L2:4,
  previously:[
   `I'm losing three toes in June, and a federal agent named Teagan Pryce wants to know about the helicopter.`,
   `Tavo took over Voss's driving so I could pay the first of the month, and he opened the bag and gave it back, and Rourke shot him.`,
@@ -1421,13 +1471,19 @@ R.ch[10]={
    full:[`It's my long flight on my own, the one the examiner's going to read line by line.`,
     `Three airports are on the plan, and there's one more stop that isn't.`],
    who:[`sasha`]},
+  lesson2:{d:`2027-05-14`,here:`Friday evening, at Sasha's kitchen table`,
+   short:[`We stopped at Sasha's kitchen table, where she's checking my plan for Saturday, and she'd gotten as far as the fuel.`],
+   full:[`Dolly's got thirty eight gallons I can use, and there's a pump at Price, halfway.`,
+    `Voss wants me down on a dirt strip in the desert tomorrow, and it's not on the plan.`,
+    `Last night in the barn she kissed me, or I kissed her, and we haven't said a word about it.`],
+   who:[`sasha`,`voss`]},
   s4:{d:`2027-05-14`,here:`Friday evening, at the table, and then Saturday`,
    short:[`Sasha got to the fuel, and she wanted to know if I'm using the pump at Price.`],
    full:[`Dolly's got thirty eight gallons I can use, and Price is halfway.`,
     `Voss wants me down on a dirt strip in the desert at seven tomorrow, and it's not on the plan.`],
    who:[`sasha`,`voss`]},
   s5:{d:`2027-05-15`,here:`Saturday, six in the evening, leaving Price`,
-   short:[`Sasha saw fuel for a landing that isn't on my plan, and she looked at me, and she signed it anyway.`],
+   short:[`Sasha saw fuel for a landing that isn't on my plan, and she got angry, and I wouldn't tell her, and she signed it anyway.`],
    full:[`I've flown Dolly to Green River and then to Price, on my own, with every light on.`,
     `I told Jules I was flying, and she wrote back, ok, land.`,
     `There were gray streaks hanging under the clouds, and none of it got to the ground.`],
@@ -1473,7 +1529,7 @@ R.ch[10]={
    who:[`rourke`,`sasha`,`jules`]}}};
 
 // ---------- Chapter 11, Checkride ----------
-R.ch[11]={
+R.ch[11]={L2:7,
  previously:[
   `Tavo's funeral was in the church where he was going to get married.`,
   `Voss told me to bring the cream one home lit, and he'd found out about Sasha's airplane on his own.`,
@@ -1551,7 +1607,7 @@ R.ch[11]={
    short:[`I've booked the test for Saturday, June fifth, and Sasha found a line in my logbook with nothing next to it.`],
    full:[`My toes come off on the ninth, so it's before then or it's not for a long time.`,
     `I want Voss in an airplane with me, where he can't explain it, and I need the certificate for that.`,
-    `I haven't called Pryce yet.`],
+    `Sasha signed me off for the test, and she said the barn's a different thing, and I'd have to quit lying to her first.`],
    who:[`sasha`,`voss`,`pryce`]},
   s2:{d:`2027-06-05`,here:`Saturday, seven in the morning, at Hangar Six`,
    short:[`Voss has a meeting tonight he can't get to, and I sold him the ride.`],
@@ -1583,6 +1639,12 @@ R.ch[11]={
     `Talia asked me who my first passenger's going to be, and I said a man from Rifle with one bag.`,
     `She wanted me to show her Biscuit can do it.`],
    who:[`rourke`,`talia`,`biscuit`]},
+  lesson2:{d:`2027-06-05`,here:`Saturday, before ten, at the end of the taxiway`,
+   short:[`We stopped at the end of the taxiway, with Talia next to me, asking me if I'm fit to fly.`],
+   full:[`She's seen my toes, and they come off on Wednesday.`,
+    `She told me about a kid who said he was fine once, and nobody stopped him, and she never said anything.`,
+    `I'm braking with the ball of my foot.`],
+   who:[`talia`,`biscuit`]},
   s7:{d:`2027-06-05`,here:`Saturday, before ten, at the end of the taxiway`,
    short:[`Talia's seen my toes, and she asked me if I'm fit to fly.`],
    full:[`She told me about a kid who said he was fine once, and nobody stopped him, and she never said anything.`,
@@ -1811,9 +1873,10 @@ const lines=(arr,s,all,G)=>[].concat(val(arr,s,all,G)||[]).map(x=>val(x,s,all,G)
 const norm=(s,all,G)=>[s||{flags:{},picks:{}},all||{},G||{}];
 const late=n=>R.ch[n]&&R.ch[n].L!==undefined;                  // the lesson plays after a scene (chapters 8 and 9), not after the opening
 // the page a page's words come from: a lesson opened before the scene it follows is answered only gets what the opening gets
-const early=(n,pid,s)=>pid===`lesson`&&late(n)&&P(s)[R.ch[n].L]===undefined;
+const two=n=>R.ch[n]?R.ch[n].L2:undefined;                     // the decision part two of a split lesson comes right before
+const early=(n,pid,s)=>pid===`lesson`?late(n)&&P(s)[R.ch[n].L]===undefined:pid===`lesson2`&&two(n)!==undefined&&Array.from({length:two(n)},(_,i)=>P(s)[i]).includes(undefined);
 const src=(n,pid,s)=>early(n,pid,s)?`open`:pid;
-R.lineFor=(id,n,pid)=>{const p=R.people[id];if(!p)return null;const here=n*100+ORD(pid===`lesson`&&late(n)?`s`+(R.ch[n].L+1):pid);let best=null;
+R.lineFor=(id,n,pid)=>{const p=R.people[id];if(!p)return null;const here=n*100+ORD(pid===`lesson`&&late(n)?`s`+(R.ch[n].L+1):pid===`lesson2`&&two(n)!==undefined?`s`+two(n):pid);let best=null;
   for(const l of p.lines){if(l[0]*100+ORD(l[1])<=here)best=l}return best&&best[2]};
 R.here=(n,pid,s,all,G)=>{[s,all,G]=norm(s,all,G);const pg=R.ch[n]&&R.ch[n].pages[src(n,pid,s)];if(!pg)return ``;
   const [y,m,dd]=val(pg.d,s,all,G).split(`-`).map(Number);
@@ -1821,7 +1884,7 @@ R.here=(n,pid,s,all,G)=>{[s,all,G]=norm(s,all,G);const pg=R.ch[n]&&R.ch[n].pages
 R.previously=(n,s,all,G)=>{[s,all,G]=norm(s,all,G);const c=R.ch[n];if(!c)return [];return n===1?c.before.slice():lines(c.previously,s,all,G)};
 R.recap=(n,pid,s,all,G)=>{[s,all,G]=norm(s,all,G);const c=R.ch[n];if(!c||!c.pages[pid])return null;const at=src(n,pid,s),pg=c.pages[at];
   const short=lines(pg.short,s,all,G),full=(at===`open`?[]:short).concat(lines(pg.full,s,all,G));   // full opens with short's own line, so it stands alone in Story so far, and the resume card drops the repeat
-  const i=at===`end`?11:at===`lesson`?(late(n)?c.L:-1):/^s([1-9]|1[01])$/.test(at)?+at.slice(1)-1:-1, t=i>=0&&c.calls[i]&&c.calls[i][P(s)[i]];   // the call just made
+  const i=at===`end`?11:at===`lesson`?(late(n)?c.L:-1):at===`lesson2`?c.L2-1:/^s([1-9]|1[01])$/.test(at)?+at.slice(1)-1:-1, t=i>=0&&c.calls[i]&&c.calls[i][P(s)[i]];   // the call just made
   if(t){short.push(t);full.push(t)}
   return {pid, here:R.here(n,pid,s,all,G), short, full,
     who:(pg.who||[]).map(id=>({id,name:R.people[id]&&R.people[id].name,line:R.lineFor(id,n,at)})).filter(w=>w.name&&w.line),

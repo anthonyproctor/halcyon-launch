@@ -47,6 +47,7 @@
     `I lay there with my hand on the cracked glass until the roses were all I could smell.`
   ],
   lesson: {
+    split: { before: "f9s8", two: [2,3,7,8,9] }, // two halves with story between (order.js lessonSplit)
     after: `f9s5`,
     title: `Sasha's Ground School: after dark, and the paperwork after`,
     sections: [

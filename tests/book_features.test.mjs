@@ -24,7 +24,6 @@ import vm from "node:vm";
 
 const GAPS = {
   salvage: {
-    audio: [11, 12],
     voices: ["oldman"], // on purpose: he only speaks Gaelic and has no line in the book
   },
   cphims: {

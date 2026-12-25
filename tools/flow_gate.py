@@ -54,7 +54,7 @@ def check_page(pid, lines, v3=False):
         if n == 0 or L["dup"]: continue
         P = lines[n - 1]
         if L.get("planned_gap") is not None and L.get("gap_before") is not None:
-            left = L["gap_before"] - L["planned_gap"]; lim = GAP_LONG_LESSON_S if pid == "lesson" else GAP_LONG_S
+            left = L["gap_before"] - L["planned_gap"]; lim = GAP_LONG_LESSON_S if pid in ("lesson", "lesson2") else GAP_LONG_S
             if left > lim:
                 out.append(("GAP_LONG", L, P, f"{L['gap_before']:.2f} s of silence before it, {left:.2f} s more than the {L['planned_gap']:.2f} s the page lays"))
             if L.get("turn") and not L.get("after_pause") and L["gap_before"] < tmin:

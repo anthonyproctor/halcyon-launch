@@ -11,5 +11,15 @@
   // groups: [{key, items:[{id, n, correct}]}]
   function build(groups){groups.forEach(g=>{if(!g.items.length)return;const mod=Math.max(2,Math.min(5,...g.items.map(it=>it.n)));/* 5: LSAT quizzes have five choices, so the right one can land on E */const T=targets(g.key,g.items.length,mod);g.items.forEach((it,i)=>{ORD[it.id]=arrange(it.id,it.n,it.correct,T[i]%it.n)})})}
   // perm: a seeded shuffle of 0..n-1 (the final assessment's question order, a new key per attempt)
-  G.HalcyonOrder={build,get:(id,n)=>ORD[id]||[...Array(n).keys()],perm:(key,n)=>shuffle([...Array(n).keys()],rng(hash(key))),_ORD:ORD};
+  // A lesson in two halves (2026-12-24), with story in between. lesson.split = {before: the id of the decision part two comes right before, and which
+  // sections part two has: at (the first of them, when it's simply the rest of the lesson) or two (their numbers in lesson.sections, when a section had to
+  // change halves so nothing is tested before it's taught)}. one (optional) puts part one's sections in another order. The sections themselves never move in
+  // the file, so everything that points at a section by its number still does.
+  // The one place that reads it, for the app (engine.js), the narration builder (tools/pages.mjs, book_marks.mjs) and the release gates (tools/coverage/lib.mjs).
+  // Gives {one, two (section numbers, in reading order), i (that decision's index), after (the scene the lesson itself follows, -1 = the opening)}, or null: no
+  // split, or one that doesn't fit the chapter (every section in exactly one half, and at least one decision in between), and then the lesson plays whole, as before.
+  function lessonSplit(c){const L=c&&c.lesson,s=L&&L.split;if(!s)return null;const N=L.sections.length,all=[...Array(N).keys()],after=L.after?c.scenes.findIndex(x=>x.id===L.after):-1,i=c.scenes.findIndex(x=>x.id===s.before);
+    const two=s.two||all.filter(k=>k>=s.at),one=s.one||all.filter(k=>!two.includes(k));
+    return one.length&&two.length&&[...one,...two].sort((a,b)=>a-b).join()===all.join()&&i>after+1?{one,two,i,after}:null}
+  G.HalcyonOrder={lessonSplit,build,get:(id,n)=>ORD[id]||[...Array(n).keys()],perm:(key,n)=>shuffle([...Array(n).keys()],rng(hash(key))),_ORD:ORD};
 })(typeof window!=="undefined"?window:globalThis);

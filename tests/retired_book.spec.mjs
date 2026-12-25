@@ -27,7 +27,7 @@ test("it's off the Library, Coming next, Profile, the picture choices and My not
   const saved = () => page.evaluate(() => Object.fromEntries(["c201", "c202", "c203", "c905", "c907", "c908"].map(k => [k, localStorage.getItem("halcyon." + k)])));
   const before = await saved();
   await fresh(page, "/#library");
-  await expect(page.locator(`#page [data-course="${now.id}"] .libnote`)).toHaveText(now.shelfNote);
+  if (now.shelfNote) await expect(page.locator(`#page [data-course="${now.id}"] .libnote`)).toHaveText(now.shelfNote); else await expect(page.locator(`#page [data-course="${now.id}"] .libnote`)).toHaveCount(0);
   await expect(page.locator('#page [data-course="pmp"], #page [data-cont="pmp"], #page [data-about="pmp"]')).toHaveCount(0);
   await expect(page.locator("#libnew")).toHaveCount(0);
   await expect(page.locator("#libcont")).toContainText("Exception Noted"); // the CISA book, which they've also started

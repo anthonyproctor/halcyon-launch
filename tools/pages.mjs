@@ -71,7 +71,13 @@ const SCENE=/^\s*<!--scene-->\s*$/,SFX=/^\s*<!--sfx:([a-z0-9-]+)-->\s*$/;const m
 // 2026-12-03: in a first-person chapter (narrator "as" the hero, this chapter in as_chapters) a lesson's <!--story--> paragraph is the
 // hero telling it ("I told her about Wes"), so it reads in the narrator voice, not the mentor's; the mentor's tagged lines keep hers. A decision's question there ("I've found three copies...") is the hero thinking too: narrator voice, options stay in the system voice
 const NAS=CID&&((VJ.courses[CID]||{}).narrator)||{};const FP=!!NAS.as&&(!NAS.as_chapters||NAS.as_chapters.map(Number).includes(Number(n)));
-if(C.lesson){const LV=CO.lessonVoice||MV;const {segs,say,pause}=mk();say(LV,CID||V2?`${C.lesson.title}.`:`Ruth's whiteboard. ${C.lesson.title}.`);pause(0.6);C.lesson.sections.forEach(s=>{say(LV,s.h+'.');pause(0.3);s.body.forEach(p=>{const st=String(p).startsWith('<!--story-->');say(FP&&st?'narrator':LV,String(p).replace('<!--story-->','').replace('<!--full-->',''));pause(0.35)});if(s.exam){say(LV,'How the exam asks it. '+s.exam);pause(0.5)}});pages.lesson=segs}
+// a lesson in two halves (lesson.split, order.js lessonSplit, 2026-12-24): part two is a page of its own, "lesson2". Nothing new is said: the lesson is built whole,
+// then its sections are dealt to the two pages, so every paragraph is the one already recorded. spec.lesson_order lists the lesson's segments as they were on the
+// one page, [page, index] each: tools/render_pages_gemini.py joins a voice's lines into requests in that order, so a split sends the requests the whole lesson sent
+const SPLIT=track==='full'?globalThis.window.HalcyonOrder.lessonSplit(C):null;let LORDER=null;
+if(C.lesson){const LV=CO.lessonVoice||MV;const {segs,say,pause}=mk();const cut=[];say(LV,CID||V2?`${C.lesson.title}.`:`Ruth's whiteboard. ${C.lesson.title}.`);pause(0.6);C.lesson.sections.forEach(s=>{cut.push(segs.length);say(LV,s.h+'.');pause(0.3);s.body.forEach(p=>{const st=String(p).startsWith('<!--story-->');say(FP&&st?'narrator':LV,String(p).replace('<!--story-->','').replace('<!--full-->',''));pause(0.35)});if(s.exam){say(LV,'How the exam asks it. '+s.exam);pause(0.5)}});
+  if(!SPLIT)pages.lesson=segs;else{cut.push(segs.length);const ix=k=>Array.from({length:cut[k+1]-cut[k]},(_,j)=>cut[k]+j),one=[...Array.from({length:cut[0]},(_,j)=>j),...SPLIT.one.flatMap(ix)],two=SPLIT.two.flatMap(ix);
+    pages.lesson=one.map(i=>segs[i]);pages.lesson2=two.map(i=>segs[i]);const at=new Map([...one.map((i,j)=>[i,['lesson',j]]),...two.map((i,j)=>[i,['lesson2',j]])]);LORDER=segs.map((_,i)=>at.get(i))}}
 // scenes and outcomes
 C.scenes.forEach((sc,i)=>{
   {const {segs,say,pause}=mk();say(SV,`Decision ${W[i+1]}. ${sc.title||sc.task}.`);pause(0.5);sc.text(BEST[i],AB,GB).forEach(p=>{say('narrator',p);pause(0.35)});
@@ -125,7 +131,7 @@ const HERO=CID&&((VJ.courses[CID]||{}).narrator||{}).as||null;
 if(track==='full'){const I=V2?introSegs(n,false,mk):CID?courseIntroSegs(CID,n,false,mk,SV,HERO):null;if(I)pages.intro=I}
 // lesson.after (a scene id): the Full edition plays the lesson after that scene's outcome, matching engine.js stepsBase (Hearth, 2026-12-14)
 const LA=C.lesson&&C.lesson.after&&C.scenes.some(sc=>sc.id===C.lesson.after)?C.lesson.after:null;
-const plan=[...(pages.intro?['intro']:[]),'open',...(C.lesson&&!LA?['lesson']:[]),...C.scenes.flatMap((sc,i)=>['s'+i,`o${i}_${sc.opts.findIndex(o=>o.best)}`,...(LA===sc.id?['lesson']:[])]),'end'];
+const plan=[...(pages.intro?['intro']:[]),'open',...(C.lesson&&!LA?['lesson']:[]),...C.scenes.flatMap((sc,i)=>[...(SPLIT&&SPLIT.i===i?['lesson2']:[]),'s'+i,`o${i}_${sc.opts.findIndex(o=>o.best)}`,...(LA===sc.id?['lesson']:[])]),'end'];
 if(STORY){ // novel edition: story only, best path, no options, no lesson, no debriefs
   const {segs,say,pause}=mk();if(track==='full'){const I=V2?introSegs(n,true,mk):CID?courseIntroSegs(CID,n,true,mk,'narrator',HERO):null;if(I){segs.push(...I)}}say('narrator',`Chapter ${W[C.num]}. ${C.title}.`);pause(1);C.opening.forEach(p=>{say('narrator',p);pause(0.5)});pause(1.2);
   // Ruth's console page (PMP v2): the story leans on its lines, so the novel edition plays the page alone where the lesson sits, no teaching (2026-10-20)
@@ -161,5 +167,5 @@ if(STORY){ // novel edition: story only, best path, no options, no lesson, no de
     if(atClose&&!placed&&stripTags(p).trim().startsWith(atClose)){consolePage();placed=true}say('narrator',p);pause(0.5)});
    if(atClose&&!placed)throw new Error(`ch${n}: lesson.storyAtClosing "${atClose}" matches no closing paragraph`)}
   fs.writeFileSync(outPath,JSON.stringify({track,num:n,title:C.title,pages:{story:segs},plan:['story'],outkey:(track==='ref'?'r':'f')+n+'s',...(V2?{audio:'audio/v2'}:{}),narrator:CO&&CO.narratorVoice||undefined}));console.log('story edition');process.exit(0)}
-fs.writeFileSync(outPath,JSON.stringify({track,num:n,title:C.title,pages,plan,narrator:CO&&CO.narratorVoice||undefined,...(V2?{audio:'audio/v2'}:{})}));
+fs.writeFileSync(outPath,JSON.stringify({track,num:n,title:C.title,pages,plan,...(LORDER?{lesson_order:LORDER}:{}),narrator:CO&&CO.narratorVoice||undefined,...(V2?{audio:'audio/v2'}:{})}));
 console.log(Object.keys(pages).length,'pages');

@@ -252,11 +252,11 @@ function loadChapters(c){return loading[c.id]||=Promise.all(chapterFiles(c).map(
 const preview=loadScript("full/v2/preview.js");
 /* a Full Course chapter's step count, as engine.js steps() builds it (the same count in Focus mode): opening, lesson, each decision, each drill
    placed after a decision, the exercise, Labs when the saved place was laid out with them (lx), the quiz and the ending. The last step is done. */
-function stepCount(ch,lx){const ids=new Set((ch.scenes||[]).map(s=>s.id));return 4+(ch.scenes||[]).length+(ch.drills||[]).filter(d=>ids.has(d.after)).length+(ch.exercise?1:0)+(lx?1:0)}
+function stepCount(ch,lx,sx){const ids=new Set((ch.scenes||[]).map(s=>s.id));return 4+(ch.scenes||[]).length+(ch.drills||[]).filter(d=>ids.has(d.after)).length+(ch.exercise?1:0)+(lx?1:0)+(sx?1:0)} // sx: a chapter whose lesson is in two halves has one page more (engine.js relayout)
 const num=v=>typeof v==="number"&&isFinite(v)?v:null;
 function fullStatus(p,c,n){const ch=(CHAP[c.id]||{})[n],sc=ch?(ch.scenes||[]).length:0,picks=num(p.picks)||0,pos=num(p.pos)||0;
   const quiz=num(p.qr)!=null&&num(p.qn)?`, quiz ${p.qr}/${p.qn}`:"";
-  if(p.done||(ch&&pos>=stepCount(ch,p.lx)-1))return {done:true,text:"Done"+quiz,title:p.done?"Finished "+exact(p.done):""};
+  if(p.done||(ch&&pos>=stepCount(ch,p.lx,p.sx)-1))return {done:true,text:"Done"+quiz,title:p.done?"Finished "+exact(p.done):""};
   if(picks)return {text:sc?`${Math.min(picks,sc)} of ${sc} decisions${quiz}`:`${picks} decision${picks>1?"s":""} made${quiz}`};
   if(pos>0)return {text:"Started"+quiz};
   return {text:"Not started"}}

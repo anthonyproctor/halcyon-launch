@@ -39,6 +39,7 @@
     `I took it out.`
   ],
   lesson: {
+    split: { before: "f11s8", two: [4,5,6,7,10,11] }, // two halves with story between (order.js lessonSplit)
     title: `Sasha's Ground School: the checkride, and what you sign`,
     sections: [
       { h: `Three hours inside the window`,
@@ -158,11 +159,15 @@
           after:`Inside the window and legal. Three hours of steep turns on cracked ribs the day before is a tired man on the day. Sasha spread them out instead.`,
           why:`It meets 61.109(a)(4). But one three hour session the day before the test, with injuries, works against the IMSAFE fatigue check and leaves no time to fix what the session turns up.`},
         {t:`Three short flights on rested days, every checkride task in each.`, s:3, best:true, d:{trust:3,conf:3,health:1},
-          after:`Wednesday, Saturday, the next Tuesday. Steep turns, slow flight, stalls, the hood, short fields on her forty foot strip until I stopped flinching. One point two. One point one. One point one. She signed each one, then the endorsement for the test, and turned the book back around. <span class="said" data-who="Sasha">"I sign what I flew,"</span> Sasha said. <span class="said" data-who="Sasha">"I signed one for you in May with a hole in it. Not this one."</span>`,
+          after:`Wednesday, Saturday, the next Tuesday. Steep turns, slow flight, stalls, the hood, short fields on her forty foot strip until I stopped flinching. One point two. One point one. One point one. The first two, she talked. The last one, she chewed her ice the whole way around and never said a word, and when I shut Dolly down she said, <span class="said" data-who="Sasha">"Huh."</span>`,
           why:`Spreading the prep across rested days, inside the 2 calendar month window and covering every task the examiner will ask for, turns a line in the logbook into preparation. It's also what lets an instructor honestly sign the 61.39 endorsement.`}
       ]},
     { id:`f11s2`, storyQuiet:true, domain:`Preflight`, task:`I.C`, title:`Last light`, q:`Showers from eleven, storms after one, and the checkride starts at eight. How do I plan it?`,
-      text:(s,all,G)=>[`Tuesday, June 1. Four days to the checkride. That morning Sasha had signed for the last of my three hours of prep. That night I was at the condo in Vail.`,
+      text:(s,all,G)=>[`Tuesday, June 1. Four days to the checkride. That morning in Fruita, Sasha signed for the last of my three hours of prep, and then the endorsement for the test. She turned the book around to face me and kept hold of her side of it.`,
+        `<span class="said" data-who="Sasha" data-tone="Dry, clear, level.">"I sign what I flew. I signed one for you in May with a hole in it. Not this one,"</span> Sasha said. She didn't let go. <span class="said" data-who="Sasha" data-tone="Low, dry, careful.">"The other thing, in the barn. I'm not signing that either. Not till you quit lying to me."</span>`,
+        `<span class="said" data-who="Callum" data-tone="Quiet, careful.">"What about her?"</span> I said. Abby's hair tie was on my wrist, six inches from her hand.`,
+        `<span class="said" data-who="Sasha" data-tone="Low, plain, sad.">"She's not going anywhere. I wouldn't trust you if she did,"</span> Sasha said, and let go of the book.`,
+        `That night I was at the condo in Vail.`,
         `The first of the month. We were taping boxes in the kitchen. I put fourteen thousand of the Moab money in Jules's hand. Some, she'd said on her step. I figured she'd tell me when it was done.`,
         `She held it like it was hot. <span class="said" data-who="Jules" data-tone="Quiet, tight, flat.">"Okay, Cal,"</span> Jules said, and she didn't count it.`,
         `Jules counts everything. She counts limes. I saw that she hadn't, and I reached for the tape.`,
@@ -434,7 +439,8 @@
       ]},
     { id:`f11s11`, storyQuiet:true, domain:`Navigation and emergencies`, task:`IX`, title:`No flaps`, q:`No flaps, and I'm high on final with every PAPI light white. How do I get down?`,
       text:(s,all,G)=>[`10:35. Back to Eagle. Over the Flat Tops, west, the first tower of cloud was going up white, right on the forecast's time.`,
-        `Downwind for two five. Abeam the numbers. Power back, carb heat on, my hand on the flap switch.`,
+        `Downwind for two five. Jules was a speck on the FBO roof, all by herself. I found my truck in the lot. I couldn't find anybody on the tailgate.`,
+        `Abeam the numbers. Power back, carb heat on, my hand on the flap switch.`,
         `<span class="said" data-who="Talia">"Your flaps just failed. Your point is the aiming point,"</span> Talia said, and put her hand over the switch.`,
         `So no flaps, and the airplane floated on the descent like she had somewhere better to be. On final I was high. Every light on the PAPI, white.`],
       opts:[
@@ -452,7 +458,7 @@
           why:`A high approach with no flaps floats far past the point, and the slip to a landing is graded against a touchdown point. A plan to use the leftover runway isn't a stabilized approach.`}
       ]},
     { id:`f11s12`, storyQuiet:true, domain:`Airport and flight`, task:`IV`, title:`Two hundred feet`, q:`The short field point just slid under the nose, and I'm floating. What do I do?`,
-      text:(s,all,G)=>[`Around once more.`,
+      text:(s,all,G)=>[`Taxiing back for one more, I got a look at the lot. Rourke was back on my tailgate, with a paper cup in his hand. He'd gone for coffee. I'd just flown the worst four minutes of the morning over a cup of coffee.`,
         `<span class="said" data-who="Talia">"Short field. Your point is the first touchdown zone bars. On them, or no more than two hundred past,"</span> Talia said.`,
         `Final. Sixty one knots, full flaps, the bars parked dead still in the windshield. Still is good. Still means you'll hit it.`,
         `At two hundred feet the air went out from under us. Heat off the ramp, or the first breath of whatever was building over the Flat Tops. Biscuit sank. I added power, and she stopped sinking and floated, fast now, and the bars slid under the nose and kept going.`,

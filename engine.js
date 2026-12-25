@@ -309,7 +309,7 @@ function persist(tr,n,st){store.set("c"+keyOf(tr,n),st);if(SYNC){const k=keyOf(t
 /* A quiz retake opened from the network map is a side visit: it keeps your Continue place where it was (2026-12-20). */
 let REVISIT=null;
 function revisiting(n){return !!REVISIT&&!REVISIT.arm&&REVISIT.co===COURSE.id&&TRACK==="full"&&n===REVISIT.n}
-function save(){if(TRACK==="mock"){persistMock();return}if(TRACK==="full"&&CH&&S)S.lx=labsOf(CH).length?1:0;persist(TRACK,CH.num,S);if(!revisiting(CH.num)){store.set("cur",keyOf(TRACK,CH.num));store.set("lastplace."+COURSE.id,{t:TRACK,n:CH.num})}badgeSoon()}
+function save(){if(TRACK==="mock"){persistMock();return}if(TRACK==="full"&&CH&&S){S.lx=labsOf(CH).length?1:0;const sx=splitMark(CH,S);if(sx)S.sx=sx;else delete S.sx}persist(TRACK,CH.num,S);if(!revisiting(CH.num)){store.set("cur",keyOf(TRACK,CH.num));store.set("lastplace."+COURSE.id,{t:TRACK,n:CH.num})}badgeSoon()}
 function chapters(){return TRACKS[TRACK].list()}
 function globalFlags(){const G={};if(TRACK!=="full")return G;chNums(COURSE).forEach(n=>{if(n<CH.num){const st=load("full",n);if(st)Object.assign(G,st.flags||{})}});if(S&&S.flags)Object.assign(G,S.flags);return G}
 function allStates(){const o={};(TRACK==="full"?chNums(COURSE):chapters().map(c=>c.num)).forEach(n=>{o[n]=n===CH.num?S:load(TRACK,n)});return o} // every chapter the book has (UX step 5): a chapter page can be up before the others arrive
@@ -526,14 +526,25 @@ function refEnd(){
 
 /* ===== full course track ===== */
 const STORY=()=>store.get("storymode",false);
-function steps(c,lx){const out=stepsBase(c);if(lx===undefined?labsOf(c).length:lx){const e=out.findIndex(x=>x.k==="exercise");out.splice(e>=0?e+1:out.findIndex(x=>x.k==="quiz"),0,{k:"labs"})}return out}
+/* a lesson in two halves (lesson.split, read by HalcyonOrder.lessonSplit in order.js, 2026-12-24): part two is a page of its own, "lesson2", right before the
+   decision it names (Focus mode keeps the halves together at the end). A chapter without the field has one lesson page, exactly as before */
+const lessonSplit=c=>window.HalcyonOrder.lessonSplit?window.HalcyonOrder.lessonSplit(c):null,isLesson=k=>k==="lesson"||k==="lesson2";
+const lessonSecs=(c,k)=>{const S2=lessonSplit(c);return S2?(k==="lesson2"?S2.two:S2.one):c.lesson.sections.map((_,i)=>i)}; // the section numbers on a lesson page
+const lessonHalf=(c,k)=>lessonSplit(c)?(k==="lesson2"?", part two":", part one"):"";
+function steps(c,lx,sx){const out=stepsBase(c);{const S2=sx===undefined?lessonSplit(c):sx==null?null:{i:sx};if(S2){const l=out.findIndex(x=>x.k==="lesson");out.splice(STORY()?l+1:out.findIndex(x=>x.k==="scene"&&x.i===S2.i),0,{k:"lesson2"})}}if(lx===undefined?labsOf(c).length:lx){const e=out.findIndex(x=>x.k==="exercise");out.splice(e>=0?e+1:out.findIndex(x=>x.k==="quiz"),0,{k:"labs"})}return out}
 function stepsBase(c){if(STORY()){const out=[{k:"open"}];c.scenes.forEach((sc,i)=>out.push({k:"scene",i}));out.push({k:"end"},{k:"lesson"});(c.drills||[]).forEach((d,j)=>out.push({k:"drill",j}));if(c.exercise)out.push({k:"exercise"});out.push({k:"quiz"});return out}
   // lesson.after (a scene id): the lesson plays after that scene and its drills, so a chapter that opens on a crisis doesn't stop for it (Hearth, 2026-12-14)
   const LA=c.lesson&&c.lesson.after&&c.scenes.some(sc=>sc.id===c.lesson.after)?c.lesson.after:null;
   const out=LA?[{k:"open"}]:[{k:"open"},{k:"lesson"}];c.scenes.forEach((sc,i)=>{out.push({k:"scene",i});(c.drills||[]).forEach((d,j)=>{if(d.after===sc.id)out.push({k:"drill",j})});if(c.exercise&&c.exercise.after===sc.id)out.push({k:"exercise"});if(LA===sc.id)out.push({k:"lesson"})});out.push({k:"quiz"},{k:"end"});return out}
 /* saved places are step indexes; when a chapter gains (or loses) its Labs step, map the old index to the same step in the new list (st.lx records which list it was saved with) */
-function relayout(n,st){const c=TRACKS.full.list().find(x=>x.num===n);if(!c)return;const want=labsOf(c).length?1:0;if((st.lx||0)===want)return;
-  const kf=x=>x?x.k+(x.i??x.j??""):"",a=steps(c,!!st.lx),b=steps(c,!!want),mp=p=>Math.max(0,b.findIndex(x=>kf(x)===kf(a[Math.min(p||0,a.length-1)])));st.pos=mp(st.pos);st.max=mp(st.max);st.lx=want}
+/* the same for a lesson split in two (st.sx = "<index of the decision part two comes before>:<pos>.<max>", missing = one lesson page). The place is in it
+   because an app from before the split keeps the field but saves its own page numbers: a place that doesn't match was written by one, on the old list.
+   Whoever had read the lesson has read both halves, so its tick carries over to part two, and so does an Undo */
+const splitMark=(c,st)=>{const S2=lessonSplit(c);return S2?`${S2.i}:${st.pos||0}.${st.max||0}`:undefined};
+function relayout(n,st){const c=TRACKS.full.list().find(x=>x.num===n);if(!c)return;const want=labsOf(c).length?1:0,S2=lessonSplit(c),m=/^(\d+):(\d+)\.(\d+)$/.exec(st.sx||""),old=m&&+m[2]===(st.pos||0)&&+m[3]===(st.max||0)&&+m[1]<c.scenes.length?+m[1]:null,now=S2?S2.i:null;
+  if((st.lx||0)===want&&old===now)return;
+  if(now!==null&&old===null&&typeof st.lr2!=="boolean"){const p=steps(c,!!st.lx,null).findIndex(x=>x.k==="lesson");if(typeof st.lr==="boolean")st.lr2=st.lr;else if(p<(st.max||0))st.lr2=true}if(now===null)delete st.lr2;
+  const kf=x=>x?x.k+(x.i??x.j??""):"",a=steps(c,!!st.lx,old),b=steps(c,!!want,now),ix=k=>b.findIndex(x=>kf(x)===k),mp=p=>{const k=kf(a[Math.min(p||0,a.length-1)]);return Math.max(0,k==="lesson2"&&ix(k)<0?ix("lesson"):ix(k))};st.pos=mp(st.pos);st.max=mp(st.max);st.lx=want;if(now===null)delete st.sx;else st.sx=splitMark(c,st)}
 function prefsNow(){return {story:!!STORY(),amb:!!AMB.on,ambvol:AMB.vol,at:Date.now()}}
 function savePrefs(){lput({prefs:prefsNow()})}
 /* the account's reader settings at boot, from the book the app starts in, or the retired one it stands in for when those are newer: the settings are kept per book, and retiring one shouldn't lose them */
@@ -541,20 +552,22 @@ function bootPrefs(){let p=lget().prefs;COURSES.filter(c=>c.retired&&c.replacedB
 function applyPrefs(p){if(!p)return;if(p.amb!==undefined){AMB.on=!!p.amb;store.set("amb",AMB.on)}if(p.ambvol){AMB.vol=p.ambvol;store.set("ambvol",AMB.vol)}ambUI();if(p.story!==undefined&&!!p.story!==!!STORY())setStoryMode(!!p.story,true);const t=$("storytoggle");if(t)t.checked=STORY()}
 function setStoryMode(on,fromSync){const keyOf=st=>st?st.k+(st.i??st.j??""):"";let cur=null;if(TRACK==="full"&&CH&&S)cur=keyOf(steps(CH)[S.pos]);store.set("storymode",on);
   if(cur!==null){const ns=steps(CH);const idx=ns.findIndex(x=>keyOf(x)===cur);S.pos=Math.max(0,idx);S.max=Math.max(S.max||0,S.pos);save()}if(!fromSync)savePrefs();if(TRACK==="full"||TRACK==="ref")render()}
-function fullGo(p){const L=steps(CH);if(S.lr===false&&p>S.pos&&(L[S.pos]||{}).k==="lesson")delete S.lr;store.set(`readat.${BID()}.${CH.num}`,Date.now());if(p>=L.length)p=L.findIndex(x=>x.k==="end");S.pos=p;HOLD.k=null;S.max=Math.max(S.max||0,p);if(p>=L.length-1&&!S.doneAt)S.doneAt=new Date().toISOString();save();render();turnTo()} // doneAt: the chapter's completion date, shown on the certificate
+function fullGo(p){const L=steps(CH);if(p>S.pos){const k=(L[S.pos]||{}).k;if(k==="lesson"&&S.lr===false)delete S.lr;if(k==="lesson2"&&S.lr2===false)delete S.lr2}store.set(`readat.${BID()}.${CH.num}`,Date.now());if(p>=L.length)p=L.findIndex(x=>x.k==="end");S.pos=p;HOLD.k=null;S.max=Math.max(S.max||0,p);if(p>=L.length-1&&!S.doneAt)S.doneAt=new Date().toISOString();save();render();turnTo()} // doneAt: the chapter's completion date, shown on the certificate
 /* chapter sections: names, the lock rule (study items always open, story in order), and the list used by Contents, the side menu and ⏭ */
-function secName(c,pid){if(pid==="open")return "Opening";if(pid==="labs")return "Labs";if(pid==="lesson")return LESSON(c&&c.num);if(pid==="end")return "Chapter ending";const i=+String(pid).slice(1),sc=c&&c.scenes[i];return `Decision ${i+1}${sc?": "+(sc.title||sc.task):""}`}
+function secName(c,pid){if(pid==="open")return "Opening";if(pid==="labs")return "Labs";if(isLesson(pid))return LESSON(c&&c.num)+(c?lessonHalf(c,pid):"");if(pid==="end")return "Chapter ending";const i=+String(pid).slice(1),sc=c&&c.scenes[i];return `Decision ${i+1}${sc?": "+(sc.title||sc.task):""}`}
 function secLabel(c,x){return x.k==="scene"?secName(c,"s"+x.i):x.k==="drill"?`Drill: ${c.drills[x.j].title}`:x.k==="exercise"?`Exercise: ${c.exercise.title}`:x.k==="quiz"?"Quiz":x.k==="labs"?`Labs (${labsOf(c).length}, optional)`:secName(c,x.k)}
-function secOpen(p){const x=steps(CH)[p];if(!x)return false;if(["open","lesson","drill","exercise","quiz","labs"].includes(x.k))return true;
+function secOpen(p){const x=steps(CH)[p];if(!x)return false;if(["open","lesson","lesson2","drill","exercise","quiz","labs"].includes(x.k))return true;
   let f=CH.scenes.findIndex((_,i)=>S.picks[i]===undefined);if(f<0)f=CH.scenes.length; // first decision not yet answered
   return x.k==="scene"?x.i<=f:(f>=CH.scenes.length||p===S.pos)}
 function secDone(x,p){return x.k==="scene"?S.picks[x.i]!==undefined:x.k==="drill"?!!(S.drills&&S.drills[x.j]):x.k==="exercise"?!!S.ex:x.k==="quiz"?!!S.quiz:x.k==="labs"?labsDone(CH,S):x.k==="end"?CH.scenes.every((_,i)=>S.picks[i]!==undefined)&&(p<(S.max||0)||!!S.doneAt&&(S.max||0)>=p):bpPageDone(CH,S,x,p)} // the opening, the lesson and the ending: once the reader has moved past them, as the book's progress counts them. The ending also needs every decision answered (until then it's locked), and where it's the last page, reaching it with the chapter finished (doneAt) counts; a replay starts it over
 /* "Mark as read" on the lesson (12/24): S.lr in the chapter's saved state, so it syncs with it and a chapter reset or replay clears it. true: read.
    false: the reader took it back, which holds until they go on from the lesson again. Missing (every state saved before this): moved past it or not.
    It ticks the section and counts in the book's progress and time left. It never touches the locks, the score, S.max or the study log. */
-function lessonRead(){const p=steps(CH).findIndex(x=>x.k==="lesson");return p>=0&&secDone({k:"lesson"},p)}
+/* a lesson in two halves has a tick for each: S.lr for part one, S.lr2 for part two, both for the lesson page on screen */
+function lessonHere(){const L=steps(CH),x=L[Math.min(S.pos,L.length-1)];return x&&x.k==="lesson2"?"lesson2":"lesson"}
+function lessonRead(){const k=lessonHere(),p=steps(CH).findIndex(x=>x.k===k);return p>=0&&secDone({k},p)}
 function lessonReadHTML(){const on=lessonRead();return on?`<span class="lread" id="lread"><svg class="nic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Marked as read</span><button class="btn ghost" id="lreadbtn" type="button" data-on="1" aria-label="Undo, mark the lesson as not read">Undo</button>`:`<button class="btn ghost" id="lreadbtn" type="button">Mark as read</button>`}
-function lessonReadWire(){const b=$("lreadbtn");if(!b)return;b.onclick=()=>{const on=!b.dataset.on;S.lr=on;save();const w=$("lreadw");w.innerHTML=lessonReadHTML();lessonReadWire();$("lreadbtn").focus({preventScroll:true});$("lreadsay").textContent=on?"Lesson marked as read":"Lesson marked as not read";renderRail();try{bookBarSync()}catch(e){console.error(e)}}}
+function lessonReadWire(){const b=$("lreadbtn");if(!b)return;b.onclick=()=>{const on=!b.dataset.on;S[lessonHere()==="lesson2"?"lr2":"lr"]=on;save();const w=$("lreadw");w.innerHTML=lessonReadHTML();lessonReadWire();$("lreadbtn").focus({preventScroll:true});$("lreadsay").textContent=on?"Lesson marked as read":"Lesson marked as not read";renderRail();try{bookBarSync()}catch(e){console.error(e)}}}
 /* the chapter header (UX step 3): one row in place of the phase strip, the step dots, Contents, Where am I and Story so far */
 function chHeadHTML(st){const n=Math.min(S.pos,st.length-1)+1,lab=recapCh()?"Where am I, story so far and contents":"Contents",wh=!!whereData();
   return `<div class="chhead" id="chhead"><p class="chtitle"><span class="chn">Ch ${CH.num}</span> <span class="cht">${CH.title}</span></p><button type="button" class="chsheetbtn" id="chsheetbtn" aria-haspopup="dialog" aria-label="Page ${n} of ${st.length}. ${lab}"><span class="chpos">${n} of ${st.length}</span><svg class="chev" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><button type="button" class="chlisten" id="chlisten" hidden><svg class="nic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Listen</button>${bmBtnHTML("bmbtn",false,"Bookmark this page")}${wh?`<button type="button" class="wherebtn" id="wherebtn" aria-haspopup="dialog"><svg class="nic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>Where am I?</button>`:""}</div>`}
@@ -574,8 +587,8 @@ function fullRender(){PART_PAGE=false;
   let h=nav+recapCatchHTML()+recapBackHTML()+recapNotesHTML(); // #stepstart: where a page turn lands (turnTo)
   if(cur.k==="open"){
     h+=recapCardHTML()+chapterArt()+`<div class="kicker">${esc(CH.part)} · Chapter ${CH.num} · ${esc(CH.weeks)}</div><h1>${CH.title}</h1>${STORY()?"":`<div class="tags mb3">${(CH.tasks||[]).map(t=>`<span class="tag dom">${t} ${TASKNAMES[t]||""}</span>`).join("")}</div>`}${paras(CH.opening.map(p=>p))}${episodeCard(CH)}<div class="bar"><button class="btn" id="fnext" type="button">${STORY()?"Continue the story":"Next: the lesson"}</button></div>`;
-  }else if(cur.k==="lesson"){
-    const L=CH.lesson;h+=sceneArt(`f${CH.num}-lesson`)+`<div class="kicker">Chapter ${CH.num} · The lesson${LESSON()==="The lesson"?"":" · "+LESSON()}</div><h1>${esc(lessonTitle(CH))}</h1><p class="lessonintro">${MENTOR_SET().lessonIntro||`${esc(LESSON())} is the lesson: the ideas behind this chapter, before you make the decisions.`}</p>`+L.sections.map(s=>`<section class="lesson"><h2>${esc(s.h)}</h2>${paras(s.body)}${s.terms&&s.terms.length?`<dl class="terms">${s.terms.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join("")}</dl>`:""}${s.exam?`<div class="examtip"><b>How the exam asks it.</b> ${s.exam}</div>`:""}</section>`).join("")+videoCard(L.video,"Lesson video")+`<div class="bar"><button class="btn" id="fnext" type="button">Next: the decisions</button><span class="lreadw" id="lreadw">${lessonReadHTML()}</span><span class="sr" role="status" id="lreadsay"></span></div>`;
+  }else if(isLesson(cur.k)){const two=cur.k==="lesson2",half=lessonHalf(CH,cur.k); // part two shows no picture (the lesson's own was on part one)
+    const L=CH.lesson;h+=(two?"":sceneArt(`f${CH.num}-lesson`))+`<div class="kicker">Chapter ${CH.num} · The lesson${half}${LESSON()==="The lesson"?"":" · "+LESSON()}</div><h1>${esc(lessonTitle(CH))}</h1><p class="lessonintro">${two?"Part two of the lesson. The rest of the chapter uses it.":MENTOR_SET().lessonIntro||`${esc(LESSON())} is the lesson: the ideas behind this chapter, before you make the decisions.`}</p>`+lessonSecs(CH,cur.k).map(i=>[L.sections[i],i]).map(([s,i])=>`<section class="lesson" data-sec="${i}"><h2>${esc(s.h)}</h2>${paras(s.body)}${s.terms&&s.terms.length?`<dl class="terms">${s.terms.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join("")}</dl>`:""}${s.exam?`<div class="examtip"><b>How the exam asks it.</b> ${s.exam}</div>`:""}</section>`).join("")+(half&&!two?"":videoCard(L.video,"Lesson video"))+`<div class="bar"><button class="btn" id="fnext" type="button">${STORY()&&half&&!two?"Next: part two of the lesson":two&&!STORY()?"Back to the story":"Next: the decisions"}</button><span class="lreadw" id="lreadw">${lessonReadHTML()}</span><span class="sr" role="status" id="lreadsay"></span></div>`;
   }else if(cur.k==="scene"){
     const i=cur.i,sc=CH.scenes[i];h+=sceneHTML(sc,i,CH.scenes.length,S.picks[i],S);
   }else if(cur.k==="drill"){
@@ -608,7 +621,7 @@ function fullRender(){PART_PAGE=false;
   const nx=$("fnext");if(nx)nx.onclick=()=>fullGo(S.pos+1);
   if(cur.k==="scene"){const i=cur.i,sc=CH.scenes[i];
     if(S.picks[i]===undefined)$("page").querySelectorAll(".choice").forEach(b=>b.onclick=()=>{applyPick(S,sc,i,+b.dataset.j);save();render();const o=document.querySelector(".outcome");if(o&&$("page").contains(o)){scrMine(700);o.scrollIntoView({behavior:"smooth",block:"start"})}});
-    else{$("next").onclick=()=>fullGo(S.pos+1);$("redo").onclick=()=>{const p={...S.picks};delete p[i];const keep={pos:S.pos,max:S.max,drills:S.drills,ex:S.ex,quiz:S.quiz,labs:S.labs,lx:S.lx,rd:(S.rd||0)+1};if(S.doneAt)keep.doneAt=S.doneAt;if(typeof S.lr==="boolean")keep.lr=S.lr;const st=freshFull();Object.keys(p).map(Number).sort((a,b)=>a-b).forEach(k=>applyPick(st,CH.scenes[k],k,p[k]));Object.assign(st,keep);if(st.quiz)st.quiz.v.forEach((v,qi)=>{const x=CH.quiz[qi];st.dom[x.domain][1]+=3;if(qOk(x,v))st.dom[x.domain][0]+=3});S=st;save();render();turnTo()}}}
+    else{$("next").onclick=()=>fullGo(S.pos+1);$("redo").onclick=()=>{const p={...S.picks};delete p[i];const keep={pos:S.pos,max:S.max,drills:S.drills,ex:S.ex,quiz:S.quiz,labs:S.labs,lx:S.lx,rd:(S.rd||0)+1};if(S.doneAt)keep.doneAt=S.doneAt;if(typeof S.lr==="boolean")keep.lr=S.lr;if(typeof S.lr2==="boolean")keep.lr2=S.lr2;const st=freshFull();Object.keys(p).map(Number).sort((a,b)=>a-b).forEach(k=>applyPick(st,CH.scenes[k],k,p[k]));Object.assign(st,keep);if(st.quiz)st.quiz.v.forEach((v,qi)=>{const x=CH.quiz[qi];st.dom[x.domain][1]+=3;if(qOk(x,v))st.dom[x.domain][0]+=3});S=st;save();render();turnTo()}}}
   if(cur.k==="drill"){const d=CH.drills[cur.j];const f=$("drillform");if(f)f.onsubmit=e=>{e.preventDefault();const vals=d.fields.map((fl,fi)=>fl.pics?drillPick(fi):$("df"+fi).value.replace(/[$,%\s]/g,""));const ok=d.fields.map((fl,fi)=>{const v=parseFloat(vals[fi]);return !isNaN(v)&&Math.abs(v-fl.answer)<=(fl.tol??0.01)});S.drills[cur.j]={vals,ok};save();render()};const r=$("dretry");if(r)r.onclick=()=>{delete S.drills[cur.j];save();render()}}
   if(cur.k==="exercise"){const e=CH.exercise;const f=$("exform");if(f)f.onsubmit=ev=>{ev.preventDefault();const v=e.items.map((_,ii)=>{const x=$("ex"+ii).value;return x===""?-1:+x});S.ex={v,right:v.filter((x,ii)=>x===e.items[ii].answer).length};save();render()};const r=$("exretry");if(r)r.onclick=()=>{S.ex=null;save();render()}}
   if(cur.k==="quiz"){const q=CH.quiz;const f=$("quizform");
@@ -676,13 +689,15 @@ function recapSnap(){const now=Date.now();RECAP.t0=now;COURSES.forEach(c=>{let t
   RECAP.last[c.id]=t})}
 function recapAwayDays(){const t=RECAP.last[COURSE.id]||0;return t?(RECAP.t0-t)/864e5:0}
 /* page ids: the furthest story page at or before the current step that the reader has reached */
-function recapPidOf(x){return x.k==="open"||x.k==="lesson"||x.k==="end"?x.k:x.k==="scene"?"s"+x.i:null}
-function recapReached(pid){if(pid==="open")return true;if(pid==="lesson"&&CH.scenes.slice(0,lessonAfter(CH)+1).some((_,i)=>S.picks[i]===undefined))return false; /* a lesson that plays after a decision, opened early from Contents, hasn't been reached in the story */if(pid==="lesson")return true;const L=steps(CH),cur=recapPidOf(L[Math.min(S.pos||0,L.length-1)]||{});if(pid===cur)return true;
+function recapPidOf(x){return x.k==="open"||isLesson(x.k)||x.k==="end"?x.k:x.k==="scene"?"s"+x.i:null}
+function recapReached(pid){if(pid==="open")return true;if(pid==="lesson"&&CH.scenes.slice(0,lessonAfter(CH)+1).some((_,i)=>S.picks[i]===undefined))return false; /* a lesson that plays after a decision, opened early from Contents, hasn't been reached in the story */if(pid==="lesson")return true;if(pid==="lesson2")return !CH.scenes.slice(0,lessonSplit(CH).i).some((_,i)=>S.picks[i]===undefined);const L=steps(CH),cur=recapPidOf(L[Math.min(S.pos||0,L.length-1)]||{});if(pid===cur)return true;
   if(pid==="end")return CH.scenes.every((_,i)=>S.picks[i]!==undefined)&&(S.max||0)>=L.findIndex(x=>x.k==="end");return S.picks[+pid.slice(1)]!==undefined}
 /* a note shows after its page is finished: a decision once answered, the ending once the reader has moved past it */
-function recapDone(pid){return pid==="open"||pid==="lesson"||pid==="end"?recapReached(pid):S.picks[+pid.slice(1)]!==undefined}
+function recapDone(pid){return pid==="open"||isLesson(pid)||pid==="end"?recapReached(pid):S.picks[+pid.slice(1)]!==undefined}
 function recapPid(){const L=steps(CH),order=PIDS(CH);let best="open",bi=0;
-  for(let p=0;p<=Math.min(S.pos||0,L.length-1);p++){const pid=recapPidOf(L[p]);if(!pid||!recapReached(pid))continue;const o=order.indexOf(pid);if(o>bi){bi=o;best=pid}}return best}
+  for(let p=0;p<=Math.min(S.pos||0,L.length-1);p++){const pid=recapPidOf(L[p]);if(!pid||!recapReached(pid))continue;const o=order.indexOf(pid);if(o>bi){bi=o;best=pid}}
+  if(best==="lesson2"){const RC=recapsOf(),c=RC&&RC.ch[CH.num];if(!c||!c.pages||!c.pages.lesson2)return "lesson"} // a recaps file with no words for part two yet: the lesson's own
+  return best}
 function recapArgs(){return [S,allStates(),globalFlags()]}
 const recapP=a=>a.map(t=>`<p>${esc(t)}</p>`).join("");
 function recapTitle(n){return n===1?"Before you start":`Previously on ${COURSE.full_title||COURSE.title}`}
@@ -1273,7 +1288,8 @@ function finalPct(x){return x&&x[1]?Math.round(x[0]/x[1]*100):0}
 function finalRevisit(a){const miss={};Object.entries(a.task||{}).forEach(([t,[g,n]])=>{if(n>g)miss[t]=n-g});const ch={};
   Object.entries(miss).forEach(([t,k])=>taughtIn(t).forEach(({c})=>{const e=ch[c.num]||(ch[c.num]={c,n:0,tasks:[]});e.n+=k;e.tasks.push(t)}));
   return Object.values(ch).sort((x,y)=>y.n-x.n||x.c.num-y.c.num).slice(0,5)}
-function openLesson(n){openChapter("full",n);const p=steps(CH).findIndex(x=>x.k==="lesson");if(p>=0){S.max=Math.max(S.max||0,p);fullGo(p)}}
+function openLesson(n,sec){openChapter("full",n);const S2=sec>=0&&lessonSplit(CH),k=S2&&S2.two.includes(sec)?"lesson2":"lesson",p=steps(CH).findIndex(x=>x.k===k); // sec: a section, on whichever half has it
+  if(p>=0){S.max=Math.max(S.max||0,p);fullGo(p)}}
 function finalRender(){setTimeout(ambSync,0); // render() runs navSync; a deferred one here could undo a hash change made right after a confirm dialog
   $("railgame").hidden=true;$("mockcard").hidden=true;
   const qs=finalQuestions(),byId=finalById(),F=finalGet(),cd=courseDone(),pass=COURSE.finalPass||70;
@@ -1468,7 +1484,7 @@ function bmFind(id,co){const c=bmCourseOf(co),B=bmGet(c);return B.list.find(b=>b
 function bmPid(x){return x.k==="scene"?"s"+x.i:x.k==="drill"?"d"+x.j:x.k==="exercise"?"ex":x.k}
 function bmStep(c,pid){return steps(c).findIndex(x=>bmPid(x)===pid)}
 /* reading order inside a chapter, the same for every reader: opening, lesson, decisions (an Audiobook outcome sits with its decision), drills, exercise, labs, quiz, ending */
-function bmRank(b){const p=String(b.p||"");const m=/^[so](\d+)/.exec(p);const r=p==="open"?0:p==="lesson"?1:m?2+(+m[1])/100+(p[0]==="o"?.001:0):p[0]==="d"?3+(+p.slice(1)||0)/100:p==="ex"?4:p==="labs"?5:p==="quiz"?6:p==="end"?7:8;return r}
+function bmRank(b){const p=String(b.p||"");const m=/^[so](\d+)/.exec(p);const r=p==="open"?0:p==="lesson"?1:p==="lesson2"?1.5:m?2+(+m[1])/100+(p[0]==="o"?.001:0):p[0]==="d"?3+(+p.slice(1)||0)/100:p==="ex"?4:p==="labs"?5:p==="quiz"?6:p==="end"?7:8;return r}
 function bmSort(L){return L.slice().sort((a,b)=>a.n-b.n||bmRank(a)-bmRank(b)||(a.tr==="book")-(b.tr==="book")||(a.t||0)-(b.t||0)||a.c-b.c)}
 function bmEdName(ed){return ed==="study"?"Story + lessons":"Story only"}
 function bmWhere(b){return b.tr==="book"?`Audiobook, ${bmEdName(b.ed)}, at ${fmtT(b.t)}`:""}
@@ -1512,7 +1528,7 @@ function bmControl(btn,row,here){if(!btn||!row)return;let undo=null,pin=null; //
   btn._bmsync=sync;sync("")}
 /* chapter pages */
 function bmChapterHere(){if(TRACK!=="full"||!CH||!S)return null;const st=steps(CH),x=st[Math.min(S.pos,st.length-1)];if(!x)return null;const p=bmPid(x);
-  const title=x.k==="lesson"?`${LESSON()}: ${lessonTitle(CH)}`:x.k==="labs"?"Labs":secLabel(CH,x);
+  const title=isLesson(x.k)?`${LESSON()}${lessonHalf(CH,x.k)}: ${lessonTitle(CH)}`:x.k==="labs"?"Labs":secLabel(CH,x);
   return {id:`full:${CH.num}:${p}`,co:COURSE.id,tr:"full",n:CH.num,p,x:bmClip(title,90),ct:bmClip(CH.title,60)}}
 function bmWireChapter(){const tools=$("page").querySelector(".chhead"),btn=$("bmbtn");if(!tools||!btn)return;
   const row=document.createElement("div");row.className="bmrow";row.id="bmrow";row.hidden=true;tools.after(row);bmControl(btn,row,bmChapterHere)}
@@ -1609,7 +1625,7 @@ function logMerge(a,b){const out={v:1,days:{}},A=(a&&a.days)||{},B=(b&&b.days)||
     out.days[k]={t,a:[...new Set([...(x.a||[]),...(y.a||[])])]}});return out}
 function logWhat(){if(NAR.page==="book"&&NAR.book&&!NAR.audio.paused)return "b"+NAR.book.n;
   if(TRACK==="ref"&&CH)return "c"+CH.num;
-  if(TRACK==="full"&&CH&&S){const L=steps(CH),x=L[Math.min(S.pos||0,L.length-1)];return (({open:"c",end:"c",lesson:"l",scene:"s",drill:"d",exercise:"e",quiz:"q",labs:"x"})[x.k]||"c")+CH.num}
+  if(TRACK==="full"&&CH&&S){const L=steps(CH),x=L[Math.min(S.pos||0,L.length-1)];return (({open:"c",end:"c",lesson:"l",lesson2:"l",scene:"s",drill:"d",exercise:"e",quiz:"q",labs:"x"})[x.k]||"c")+CH.num}
   if(TRACK==="mock")return hasMock()?"m":null;if(TRACK==="practice")return "p";if(TRACK==="final")return "f";return null}
 function logAdd(sec,kind,what){sec=Math.round(sec);if(!(sec>0)||!COURSE)return;const L=logGet(),k=dayKey(Date.now()),D=L.days[k]||(L.days[k]={t:{},a:[]}),id=devId(),T=D.t[id]||(D.t[id]=[0,0]);
   sec=Math.min(sec,16*3600-T[0]-T[1]);if(sec<=0)return;T[kind==="l"?1:0]+=sec;if(what&&!D.a.includes(what)&&D.a.length<40)D.a.push(what);logSave(L);if(kind==="l"&&Date.now()-BDG.heard>60000){BDG.heard=Date.now();badgeSoon()}}
@@ -2014,7 +2030,7 @@ const PROPSEL=pre=>[".vh",".vm",".ph",".pm",".pb",".bubble"].map(x=>`${pre}.stor
 function narPageId(){
   if(TRACK==="ref"){if(S.step<0)return["open",".story p, "+PROPSEL("")];if(S.step>=CH.scenes.length)return["end",".story p, "+PROPSEL("")];const i=S.step,p=S.picks[i];return p===undefined?["s"+i,".story p, .choice span:not(.k), "+PROPSEL("")]:[`o${i}_${p}`,".outcome .story p, "+PROPSEL(".outcome ")]}
   const st=steps(CH)[Math.min(S.pos,steps(CH).length-1)];
-  if(st.k==="open")return["open","h1, .story p, "+PROPSEL("")];if(st.k==="lesson")return["lesson","h1, .lesson h2, .lesson .story p, .lesson .examtip, "+PROPSEL(".lesson ")];if(st.k==="end")return["end",".story p, "+PROPSEL("")];
+  if(st.k==="open")return["open","h1, .story p, "+PROPSEL("")];if(st.k==="lesson2")return["lesson2",".lesson h2, .lesson .story p, .lesson .examtip, "+PROPSEL(".lesson ")];if(st.k==="lesson")return["lesson","h1, .lesson h2, .lesson .story p, .lesson .examtip, "+PROPSEL(".lesson ")];if(st.k==="end")return["end",".story p, "+PROPSEL("")];
   if(st.k==="scene"){const p=S.picks[st.i];return p===undefined?["s"+st.i,"h2, .story p, .choice span:not(.k), "+PROPSEL("")]:[`o${st.i}_${p}`,".outcome .story p, "+PROPSEL(".outcome ")]}
   return[null,null];
 }
@@ -2081,7 +2097,7 @@ function narSheet(on,focus){const b=$("narbar");if(!b)return;on=!!on&&!b.hidden&
   narSlot();if(on&&!was&&focus)$("narplay").focus();else if(!on&&was&&focus&&x)x.focus()}
 function narUI(){const b=$("narbar");if(!b)return;const has=NAR.page==="car"||NAR.page==="book"||!!(NAR.key&&NAR.timings[NAR.key]&&NAR.page&&NAR.timings[NAR.key][NAR.page]);b.hidden=!has;document.body.classList.toggle("withbar",has);if(!has){narSheet(false);const cl=$("chlisten");if(cl&&!(NAR.key&&!NAR.timings[NAR.key]))cl.hidden=true;return} /* while the page's timings load, the header's Listen stays as it was: no flicker */
   if(NAR.page==="book"||!NAR.audio.paused)NAR.seen=true;b.classList.toggle("dormant",!NAR.seen);{const cl=$("chlisten");if(cl){cl.hidden=!!NAR.seen;cl.onclick=()=>$("narplay").click()}} /* before Listen, the chapter header carries it */document.body.classList.toggle("withmini",!!NAR.seen);narSlot();const gh=$("gohf");if(gh)gh.hidden=TRACK==="book"; // no "Audiobook" button while already on the Audiobook page
-  $("narplay").textContent=NAR.audio.paused?"▶ Listen":"❚❚ Pause";b.classList.toggle("book",NAR.page==="book");$("narlabel").textContent=NAR.page==="book"?`Ch ${NAR.book.n} · ${NAR.bsec?pidLabel(NAR.bsec,NAR.book.n):(NAR.book.ed==="story"?"Story only":"Story + lessons")}`:NAR.page==="car"?"Car mode · whole chapter":({intro:CH&&CH.num===1?"Before you start":"Previously",open:"Opening",lesson:LESSON(),end:"Chapter ending"}[NAR.page.replace(/_(alt|fixed|v\d+)$/,"")]||(NAR.page[0]==="s"?"Decision":"Outcome"));narTitle();}
+  $("narplay").textContent=NAR.audio.paused?"▶ Listen":"❚❚ Pause";b.classList.toggle("book",NAR.page==="book");$("narlabel").textContent=NAR.page==="book"?`Ch ${NAR.book.n} · ${NAR.bsec?pidLabel(NAR.bsec,NAR.book.n):(NAR.book.ed==="story"?"Story only":"Story + lessons")}`:NAR.page==="car"?"Car mode · whole chapter":({intro:CH&&CH.num===1?"Before you start":"Previously",open:"Opening",lesson:LESSON()+(CH&&TRACK==="full"?lessonHalf(CH,"lesson"):""),lesson2:LESSON()+", part two",end:"Chapter ending"}[NAR.page.replace(/_(alt|fixed|v\d+)$/,"")]||(NAR.page[0]==="s"?"Decision":"Outcome"));narTitle();}
 const INTROSEL="#recapcard .rct, #rcbody p, #rcbody li";
 // past the intro: this chapter's saved spot is in the opening (a real spot, as narAttach resumes it) or on a later page
 function narPastIntro(key){const P=lget().page;if(!P||P.key!==key||!P.pid||P.pid==="intro")return false;return P.pid.replace(/_(alt|fixed|v\d+)$/,"")!=="open"||P.t>2}
@@ -2152,7 +2168,7 @@ NAR.audio.addEventListener("ended",()=>{if(NAR.soft){softEnd("ended");return}if(
   if((NAR.page||"").replace(/_(alt|fixed|v\d+)$/,"")==="end"&&sleepChapterEnd()){NAR.listening=false;narUI();return} // the sleep timer's "End of chapter": the chapter's last page finished
   if(NAR.page==="intro"){NAR.introFor=NAR.key;narAttach();return} // the card's intro is done: on to the opening, still playing if it was
   if(!NAR.auto)return;const pid=NAR.page||"";
-  if(pid==="open"||pid==="lesson"){const b=$("fnext")||$("go");if(b)setTimeout(()=>{SCR.auto=true;b.click();SCR.auto=false},700)}
+  if(pid==="open"||isLesson(pid)){const b=$("fnext")||$("go");if(b)setTimeout(()=>{SCR.auto=true;b.click();SCR.auto=false},700)}
   else if(pid[0]==="o"){const b=$("next");if(b)setTimeout(()=>{SCR.auto=true;b.click();SCR.auto=false},900)}
   else NAR.listening=pid[0]==="s"?NAR.listening:false;});
 function foldInit(){document.querySelectorAll("details.fold").forEach(d=>{const k="fold."+d.id;const v=store.get(k,null);if(v!==null)d.open=v;d.addEventListener("toggle",()=>store.set(k,d.open))})}
@@ -2564,9 +2580,9 @@ function rvData(){const R=window.HALCYON_REVIEW;return COURSE&&R&&R[COURSE.id]||
 function rvLink(it){if(it.mock)return hasMock()?`<button class="linkbtn rvgo" type="button" data-rvmock="1">Taught in the practice exam</button>`:"";
   const c=TRACKS.full.list().find(x=>x.num===it.ch);if(!c)return "";const s=c.lesson&&c.lesson.sections[it.sec];
   return `<button class="linkbtn rvgo" type="button" data-rvch="${c.num}" data-rvsec="${s?+it.sec:-1}">Chapter ${c.num}${s?": "+esc(s.h):", the lesson"}</button>`}
-function rvGo(n,sec){RV.y=scrollY;openLesson(n);const pg=$("page");if(!pg)return;
+function rvGo(n,sec){RV.y=scrollY;openLesson(n,sec);const pg=$("page");if(!pg)return;
   const d=document.createElement("p");d.className="backlink";d.innerHTML=`<button class="linkbtn" type="button" id="rvback">← Back to the exam week review</button>`;pg.prepend(d);$("rvback").onclick=()=>{renderReview();scrMine(700);window.scrollTo(0,RV.y)};
-  const el=sec>=0?pg.querySelectorAll("section.lesson")[sec]:null;if(el){scrMine(700);el.scrollIntoView({block:"start"})}}
+  const el=sec>=0?pg.querySelector(`section.lesson[data-sec="${sec}"]`):null;if(el){scrMine(700);el.scrollIntoView({block:"start"})}}
 function renderReview(){setTimeout(ambSync,0);const D=rvData();if(!D){renderHome();return}TRACK="review";CH=null;setTimeout(navSync,0);$("railgame").hidden=true;$("mockcard").hidden=true;
   const sec=(id,title,html)=>`<section class="rvsec" id="rv-${id}" aria-labelledby="rvh-${id}"><h2 id="rvh-${id}">${title}</h2>${html}</section>`;
   const S=D.sections||[["formulas","The formulas","formulas"],["terms","Key terms","terms"],["rules","What the exam wants","rules"],["contrasts","Agile vs. predictive","contrasts"]];
@@ -2846,11 +2862,11 @@ let BOOK=null;
 let MARKS=null;
 async function bookMarks(){if(MARKS&&!(MARKS.miss&&offNet()))return MARKS;if(NOAUD())return MARKS={full:{}};const cid=COURSE.id;let M;try{const r=await fetch(R(V2("audio/bookmarks.json")),{cache:"no-store"});M=r.ok?await r.json():{full:{},miss:true}}catch(e){M={full:{},miss:true}}if(COURSE.id!==cid)return {full:{}};if(!offNet())offMarks(M);return MARKS=M} // a reply that lands after a course switch belongs to the old course
 const lessonAfter=c=>c.lesson&&c.lesson.after?c.scenes.findIndex(sc=>sc.id===c.lesson.after):-1; // the decision the lesson plays after, or -1: right after the opening
-const PIDS=c=>{const P=["open",...c.scenes.map((_,i)=>"s"+i),"end"];if(c.lesson)P.splice(lessonAfter(c)+2,0,"lesson");return P}; // the chapter's story pages in the order they're read (stepsBase, focus mode off) and played
+const PIDS=c=>{const P=["open",...c.scenes.map((_,i)=>"s"+i),"end"];if(c.lesson)P.splice(lessonAfter(c)+2,0,"lesson");const S2=lessonSplit(c);if(S2)P.splice(P.indexOf("s"+S2.i),0,"lesson2");return P}; // the chapter's story pages in the order they're read (stepsBase, focus mode off) and played
 function pidAt(n,ed,t){const L=MARKS&&MARKS.full[n]&&MARKS.full[n][ed];if(!L||!L.length)return null;let p=L[0][0];for(const [id,s] of L)if(s<=t+1)p=id;return p}
 function pidLabel(pid,n){const c=TRACKS.full.list().find(x=>x.num===n);return secName(c,pid)}
-function stepOfPid(c,pid){const L=steps(c);const k=pid==="open"||pid==="lesson"||pid==="end"?L.findIndex(x=>x.k===pid):L.findIndex(x=>x.k==="scene"&&x.i===+pid.slice(1));return Math.max(0,k)}
-function readPid(){const L=steps(CH);for(let p=Math.min(S.pos,L.length-1);p>=0;p--){const x=L[p];if(x.k==="open"||x.k==="lesson"||x.k==="end")return x.k;if(x.k==="scene")return "s"+x.i}return "open"}
+function stepOfPid(c,pid){const L=steps(c);const k=pid==="open"||isLesson(pid)||pid==="end"?L.findIndex(x=>x.k===pid):L.findIndex(x=>x.k==="scene"&&x.i===+pid.slice(1));return Math.max(0,k)}
+function readPid(){const L=steps(CH);for(let p=Math.min(S.pos,L.length-1);p>=0;p--){const x=L[p];if(x.k==="open"||isLesson(x.k)||x.k==="end")return x.k;if(x.k==="scene")return "s"+x.i}return "open"}
 function markTime(n,ed,pid){const L=MARKS&&MARKS.full[n]&&MARKS.full[n][ed];if(!L)return null;const order=PIDS(TRACKS.full.list().find(x=>x.num===n)||CH);for(let k=order.indexOf(pid);k>=0&&k<order.length;k++){const m=L.find(x=>x[0]===order[k]);if(m)return m[1]}return null}
 const readAt=n=>store.get(`readat.${BID()}.${n}`,0);
 function readFromBook(){const LB=lget().book;if(!LB)return;const pid=pidAt(LB.n,LB.ed,LB.t)||"open";if(NAR.page==="book")NAR.audio.pause();store.set("handoff.seen",LB.at||0);openChapter("full",LB.n);if(TRACK==="full"&&CH&&CH.num===LB.n)fullGo(stepOfPid(CH,pid))}
@@ -2907,7 +2923,7 @@ function bfBuild(J,c,ed){const L=(MARKS&&MARKS.full[J.n]&&MARKS.full[J.n][ed])||
   for(const [pid,t] of L){while(k<J.p.length&&J.p[k][2][0]<t-0.05)k++;if(k<J.p.length)(at[k]=at[k]||[]).push([pid,t])}
   if(L.length&&J.p.length&&!at[0]){const f=Object.keys(at).map(Number).sort((a,b)=>a-b)[0];if(f!=null&&f<=2){at[0]=at[f];delete at[f]}} // the chapter title line comes just before the opening mark
   const html=J.p.map(([pid,words,ts],i)=>{const h=(at[i]||[]).map(([p,t])=>`<button type="button" class="bfh" data-t="${t}">${esc(secName(c,p))}</button>`).join("");
-    const ws=words.split(" ");const cls=pid==="lesson"?" les":pid[0]==="o"?" deb":"";
+    const ws=words.split(" ");const cls=isLesson(pid)?" les":pid[0]==="o"?" deb":"";
     return `${h}<p class="bfp${cls}" data-t="${ts[0]}">${ws.map(w=>`<span class="bw">${esc(w)}</span>`).join(" ")}</p>`}).join("");
   const sec=document.createElement("section");sec.className="bfollow";sec.id="bfollow";sec.setAttribute("aria-label","Follow along");
   sec.innerHTML=`<div class="bfhead"><div><b>Chapter ${J.n}${c?": "+esc(c.title):""}</b><span class="prog">Playing ${ed==="story"?"Story only":"Story + lessons"} · Tap a paragraph to jump there</span></div>${bmBtnHTML("bfbm",false,"Bookmark this spot")}</div><div class="bmrow" id="bfbmrow" hidden></div><div class="bftext story" id="bftext" tabindex="0" aria-label="Chapter text">${html}</div>`;
@@ -3035,17 +3051,17 @@ function bpWords(v){if(v==null||typeof v==="number"||typeof v==="boolean")return
   if(Array.isArray(v))return v.reduce((a,x)=>a+bpWords(x),0);return Object.entries(v).reduce((a,[k,x])=>a+(BP_SKIP.has(k)?0:bpWords(x)),0)}
 const BP_SKIP=new Set(["id","after","task","domain","approach","video","src","a","s","d","best","flag"]); // ids, tags and links, not words on the page
 function bpPageWords(c,x){let m=BP_WORDS.get(c);if(!m){m={};BP_WORDS.set(c,m)}const k=x.k+(x.i??x.j??"");if(m[k]!==undefined)return m[k];let w=0;
-  if(x.k==="open")w=bpWords(c.opening);else if(x.k==="lesson")w=c.lesson?bpWords([c.lesson.title,c.lesson.sections]):0;else if(x.k==="end")w=bpWords(c.closing);
+  if(x.k==="open")w=bpWords(c.opening);else if(isLesson(x.k))w=c.lesson?bpWords([c.lesson.title,lessonSecs(c,x.k).map(i=>c.lesson.sections[i])]):0;else if(x.k==="end")w=bpWords(c.closing);
   else if(x.k==="scene"){const sc=c.scenes[x.i],o=sc.opts||[];w=bpWords(sc.text)+bpWords(o.map(y=>y.t))+(o.length?Math.round(o.reduce((a,y)=>a+bpWords([y.after,y.why]),0)/o.length):0)} // the scene, its choices, and one outcome with the mentor's reasoning
   else if(x.k==="drill")w=bpWords(c.drills[x.j]);else if(x.k==="exercise")w=bpWords(c.exercise);else if(x.k==="quiz")w=bpWords([c.quiz,c.cases]);
   return m[k]=w}
-function bpPageDone(c,st,x,p){if(!st)return false;if(x.k==="scene")return (st.picks||{})[x.i]!==undefined;if(x.k==="drill")return !!(st.drills&&st.drills[x.j]);if(x.k==="exercise")return !!st.ex;if(x.k==="quiz")return !!st.quiz;if(x.k==="lesson"&&typeof st.lr==="boolean")return st.lr;return p<(st.max||0)}
+function bpPageDone(c,st,x,p){if(!st)return false;if(x.k==="scene")return (st.picks||{})[x.i]!==undefined;if(x.k==="drill")return !!(st.drills&&st.drills[x.j]);if(x.k==="exercise")return !!st.ex;if(x.k==="quiz")return !!st.quiz;if(x.k==="lesson"&&typeof st.lr==="boolean")return st.lr;if(x.k==="lesson2"&&typeof st.lr2==="boolean")return st.lr2;return p<(st.max||0)}
 function bookEdition(){return store.get("bookEd."+COURSE.id,"story")}
 /* {pct (0 to 100, unrounded), done, total pages, pub (published chapters), planned, cur (chapter to show), all (every published chapter done), mins left (null without timing)} */
 function bookProgress(withTime){const L=TRACKS.full.list(),ed=bookEdition(),B=withTime&&BOOK&&BOOK.full||{};let done=0,total=0,mins=0;const doneCh=[];
   L.forEach(c=>{const st=TRACK==="full"&&CH&&S&&CH.num===c.num?S:load("full",c.num);const pg=steps(c).map((x,p)=>[x,p]).filter(([x])=>x.k!=="labs");
     const fin=!!st&&(!!st.doneAt||(st.pos||0)>=steps(c).length-1);if(fin)doneCh.push(c.num);
-    const A=B[c.num]&&B[c.num][ed],narr=x=>!!A&&(x.k==="open"||x.k==="scene"||x.k==="end"||(x.k==="lesson"&&ed!=="story"&&!!c.lesson));const nn=pg.filter(([x])=>narr(x)).length;
+    const A=B[c.num]&&B[c.num][ed],narr=x=>!!A&&(x.k==="open"||x.k==="scene"||x.k==="end"||(isLesson(x.k)&&ed!=="story"&&!!c.lesson));const nn=pg.filter(([x])=>narr(x)).length;
     pg.forEach(([x,p])=>{total++;if(fin||bpPageDone(c,st,x,p)){done++;return}if(withTime)mins+=narr(x)?A.min/nn:bpPageWords(c,x)/READ_WPM})});
   // the chapter named: the open one on a chapter page; elsewhere the last chapter played, or when that one's finished the next unfinished one after it
   const lp=store.get("lastplace."+COURSE.id,null),lpn=lp&&lp.t==="full"&&L.some(c=>c.num===lp.n)?lp.n:0,here=TRACK==="full"&&CH&&!revisiting(CH.num)?CH.num:lpn&&!doneCh.includes(lpn)?lpn:null;

@@ -74,7 +74,7 @@ function scoreChapter(c, n) {
     const pageLines = [];
     said.forEach(({s, i}, k) => {
       if (s.v === 'narrator' || s.v === 'system') return;  // system: a course's systemVoice (headers, prompts, options, recap), never cued
-      if (s.v.toLowerCase() === M && (pid === 'lesson' || /^o\d/.test(pid)) && !TAG.has(M + '|' + nk(s.t))) return;  // the mentor teaching, not a scene
+      if (s.v.toLowerCase() === M && (/^lesson2?$/.test(pid) || /^o\d/.test(pid)) && !TAG.has(M + '|' + nk(s.t))) return;  // the mentor teaching, not a scene
       const id = s.v + '|' + s.t; if (seen.has(id)) return; seen.add(id);
       const prev = said[k - 1] && said[k - 1].s.v === 'narrator' ? tail(said[k - 1].s.t, 30) : '';
       const next = said[k + 1] && said[k + 1].s.v === 'narrator' ? head(said[k + 1].s.t, 15) : '';
@@ -88,7 +88,7 @@ function scoreChapter(c, n) {
       pageLines.push(L); lines.push(L);
     });
     const top = pageLines.reduce((a, b) => (b.score > (a ? a.score : -1) ? b : a), null);
-    if (top && top.score >= 2 && pid !== 'lesson') { top.score += 1; top.why.push('peak of its page'); }
+    if (top && top.score >= 2 && !/^lesson2?$/.test(pid)) { top.score += 1; top.why.push('peak of its page'); }
   }
   const chars = lines.length, cued = lines.filter(L => L.tone).length;
   const loaded = lines.filter(L => L.score >= MIN);

@@ -21,7 +21,7 @@ export default async function handler(req, res) {
       // each progress row, cut down to what the admin page shows (never the whole saved state): a chapter's place, its picks and quiz,
       // the finished date, and for history records (practice exam results, final assessment, bookmarks) how many and the newest one's score
       const rows = await sql()`select p.user_id,p.chapter,p.updated_at as updated,
-        p.state->'step' as step, p.state->'score' as score, p.state->'pos' as pos, p.state->'lx' as lx, p.state->'doneAt' as done,
+        p.state->'step' as step, p.state->'score' as score, p.state->'pos' as pos, p.state->'lx' as lx, p.state->'sx' as sx, p.state->'doneAt' as done,
         case when jsonb_typeof(p.state->'picks')='object' then (select count(*) from jsonb_object_keys(p.state->'picks'))::int end as picks,
         p.state->'quiz'->'right' as qr,
         case when jsonb_typeof(p.state->'quiz'->'v')='array' then jsonb_array_length(p.state->'quiz'->'v') end as qn,
