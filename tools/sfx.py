@@ -376,3 +376,148 @@ def separation():
         place(out, (np.sin(2 * np.pi * 55 * kk) + 0.5 * bandpass(noise(q, 164 + j), 40, 400)) * np.exp(-kk * 9), s)
     return lowpass(out, 5000)
 write("separation", separation(), 0.005, 0.4)
+
+# ---- 2026-12-24: Payload, No Cure, No Pay, Caution Three. Struck and rubbed metal here is an impulse or a rubbing pulse train sent
+# through a fixed set of resonances (one object keeps its own notes whatever is done to it), many of them, unevenly spaced, in close
+# pairs that beat slowly, the high ones dying first.
+def soft(x, lo=0.0, hi=0.0, n=2):
+    """a gentle filter (n: steepness), so a knock keeps its shape where bandpass()'s brick wall would ring"""
+    f = np.fft.rfftfreq(len(x), 1 / SR); f[0] = 1e-3; g = np.ones(len(f))
+    if lo: g /= np.sqrt(1 + (lo / f) ** (2 * n))
+    if hi: g /= np.sqrt(1 + (f / hi) ** (2 * n))
+    return np.fft.irfft(np.fft.rfft(x) * g, len(x))
+def unit(x): return x / (np.max(np.abs(x)) + 1e-12)
+def conv(x, ir):
+    n = len(x) + len(ir); return np.fft.irfft(np.fft.rfft(x, n) * np.fft.rfft(ir, n), n)[:len(x)]
+def wander(n, hz, seed):
+    """a slow random drift, about -1 to 1, moving at up to hz"""
+    m = max(4, int(n / SR * hz * 2) + 4); p = np.random.default_rng(seed).uniform(-1, 1, m)
+    u = np.linspace(0, m - 1.001, n); i = u.astype(int); w = (1 - np.cos(np.pi * (u - i))) / 2
+    return p[i] * (1 - w) + p[i + 1] * w
+def modes(lo, hi, count, seed, tau, slope=0.6, roll=0.0, pair=0.6, dur=1.5):
+    """the ring of one metal object: count resonances spread unevenly from lo to hi Hz. tau: seconds the lowest takes to die to a third;
+    higher ones die faster (slope) and start quieter (roll). A share of them (pair) are split in two, a few Hz apart, and beat"""
+    rng = np.random.default_rng(seed); t = T(dur); out = np.zeros(len(t))
+    fs = np.linspace(lo, hi, count) * (1 + rng.uniform(-0.4, 0.4, count) * (hi - lo) / count / np.linspace(lo, hi, count))
+    for f in fs:
+        d = tau * (lo / f) ** slope * rng.uniform(0.55, 1.5); a = rng.uniform(0.25, 1) * (lo / f) ** roll
+        out += a * np.sin(2 * np.pi * f * t) * np.exp(-t / d)
+        if rng.random() < pair: out += 0.8 * a * np.sin(2 * np.pi * (f + rng.uniform(0.8, 5)) * t) * np.exp(-t / d)
+    return fades(out, 0, dur * 0.4) / np.sqrt((out ** 2).sum())
+def pulses(rate, seed, jitter=0.0, rough=0.0):
+    """one spike a cycle of rate (Hz, one value a sample), each a little early or late (jitter) and louder or softer (rough)"""
+    ph = np.cumsum(rate) / SR; k = np.flatnonzero(np.diff(np.floor(ph)) > 0); rng = np.random.default_rng(seed)
+    out = np.zeros(len(rate)); gap = SR / np.maximum(rate[k], 1)
+    at = np.clip(k + rng.normal(0, 1, len(k)) * jitter * gap, 0, len(out) - 1).astype(int)
+    np.add.at(out, at, np.maximum(0.05, 1 + rough * rng.normal(0, 1, len(k)))); return out
+def room(dur, tau, lo, hi, seed): return fades(soft(noise(len(T(dur)), seed) * np.exp(-T(dur) / tau), lo, hi), 0, dur * 0.4)
+
+# hull-knock, knock-three: a fist or a wrench on thick plate, heard through a ship: a blunt contact, the plate's own dull notes, and a
+# short dark tail of the steel spaces between. Every knock is the same plate, hit in a slightly different place
+def knocks(times, dur, hi, tail, seed=171):
+    n = int(dur * SR); out = np.zeros(n); rng = np.random.default_rng(seed); t = T(0.9)
+    m = int(0.0032 * SR); hit = np.zeros(int(0.9 * SR)); hit[:m] = np.hanning(m)
+    parts = [modes(lo, h, c, seed + j, tau, 0.75, 0.5, dur=0.9) for j, (lo, h, c, tau) in enumerate(((104, 430, 9, 0.12), (430, 1150, 16, 0.05), (1150, 2900, 24, 0.02)))]
+    thud = np.sin(2 * np.pi * (62 * t + 0.35 * (1 - np.exp(-t * 60)))) * np.exp(-t / 0.045)
+    for s, g in times:
+        w = np.array((1.0, 0.85, 0.5)) * rng.uniform(0.75, 1.25, 3)
+        k = sum(a * p for a, p in zip(w, parts)); place(out, g * (unit(conv(hit, k)) + 0.22 * thud), s)
+    wet = conv(out, room(1.1, tail, 90, 700, seed + 9)); wet *= np.std(out) / (np.std(wet) + 1e-12)
+    return soft(out + 0.35 * wet, 80, hi, 2)
+write("hull-knock", knocks([(0.03, 1.0), (0.86, 0.72)], 1.9, 800, 0.2), 0.004, 0.35)
+write("knock-three", knocks([(0.03, 0.95), (0.46, 1.0), (0.905, 0.9), (2.03, 0.92), (2.455, 1.0), (2.9, 0.88)], 3.7, 1300, 0.15), 0.004, 0.35)
+
+# sea-set: one big sea coming along a hull, from inside: a rising rush, the weight of it landing, the plates answering, then water
+# pouring off
+def sea_set():
+    dur = 3.9; t = T(dur); n = len(t)
+    turb = lambda hz, s: np.clip(1 + 0.55 * wander(n, hz, s), 0.1, 2)
+    low = unit(soft(noise(n, 251), 45, 260)) * np.interp(t, [0, 1.2, 1.75, 2.0, 2.8, dur], [0.05, 0.35, 0.8, 1.0, 0.3, 0.08]) * turb(6, 252)
+    rush = unit(soft(noise(n, 253), 250, 1100, 1)) * np.interp(t, [0, 0.9, 1.7, 2.05, 2.9, dur], [0.03, 0.2, 0.75, 0.9, 0.4, 0.08]) * turb(11, 254)
+    boom = unit(soft(noise(n, 257), 40, 105, 2)) * np.interp(t, [0, 1.55, 1.85, 2.0, 2.5, 3.0, dur], [0, 0, 0.9, 1.0, 0.35, 0, 0])
+    hit = np.zeros(n); place(hit, np.hanning(int(0.012 * SR)), 1.74); place(hit, 0.5 * np.hanning(int(0.016 * SR)), 1.93)
+    plates = unit(conv(hit, modes(75, 700, 20, 255, 0.2, 0.7, 0.4)))
+    drops = np.zeros(n); rng = np.random.default_rng(256)
+    for s in 2.0 + rng.exponential(0.55, 110):
+        if s > dur - 0.08: continue
+        kk = T(0.05); f0 = rng.uniform(260, 1100); place(drops, rng.uniform(0.2, 1) * np.sin(2 * np.pi * np.cumsum(f0 * (1 + 5 * kk)) / SR) * np.exp(-kk / 0.011) * np.clip(kk / 0.002, 0, 1), s)
+    return soft(0.8 * low + 0.95 * rush + 0.6 * boom + 0.3 * plates + 0.25 * unit(drops), 45, 2200, 1)
+write("sea-set", sea_set(), 0.6, 0.7)
+
+# engine-stop: a small engine cut from idle: it stops firing, turns over a few more times on its own weight, each stroke slower and
+# softer, and rocks to a stop. Plain enough for the airplane, a pump or a boat
+def engine_stop():
+    dur = 2.9; t = T(dur); n = len(t); rng = np.random.default_rng(260)
+    fire = np.interp(t, [0, 0.6, 1.0, 1.4, 1.8, 2.1, dur], [32, 31, 23, 14, 7, 0, 0]) * (1 + 0.03 * wander(n, 9, 261))
+    p = pulses(fire, 262, 0.04, 0.25); k = np.flatnonzero(p); lit = np.zeros(n); lit[k] = p[k] * np.where(t[k] < 0.6, 1, np.where(rng.random(len(k)) < (1.05 - t[k]) / 0.45, 0.8, 0.0))
+    pipe = modes(82, 700, 16, 263, 0.022, 0.4, 0.2, dur=0.4) + 0.7 * modes(700, 3200, 28, 264, 0.006, 0.3, 0.3, dur=0.4)
+    bang = conv(conv(lit, np.hanning(int(0.0022 * SR))), pipe); dead = np.clip((t - 0.5) / 0.4, 0, 1)
+    block = modes(90, 620, 14, 265, 0.022, 0.5, 0.25, dur=0.4); thud = conv(conv(p, np.hanning(int(0.005 * SR))), block)
+    puff = np.clip(conv(p, np.hanning(int(0.03 * SR))), 0, 1.5); chuff = unit(soft(noise(n, 266), 200, 1600, 1)) * puff
+    rock = np.zeros(n); place(rock, np.hanning(int(0.006 * SR)), 2.17); place(rock, 0.45 * np.hanning(int(0.007 * SR)), 2.36)
+    spin = unit(soft(noise(n, 267), 500, 2600, 1)) * (fire / 32) ** 1.3
+    x = unit(bang) + 0.45 * unit(thud) * (0.4 + 0.6 * dead) * np.interp(t, [0, 1.0, 2.1, dur], [1, 1, 0.6, 0.5]) + 0.28 * chuff * (0.5 + 0.5 * dead) * np.interp(t, [0, 1.0, 2.0, dur], [1, 1, 0.5, 0])
+    return soft(x + 0.3 * unit(conv(rock, block)) + 0.09 * spin, 65, 3600, 1)
+write("engine-stop", engine_stop(), 0.12, 0.35)
+
+# engine-tick: hot metal ticking as it cools: small dry ticks from three or four places, never evenly spaced, slowing down
+def engine_tick():
+    dur = 3.5; out = np.zeros(int(dur * SR)); rng = np.random.default_rng(271)
+    spots = [modes(lo, hi, 13, 272 + j, tau, 0.3, 0.2, 0.3, 0.2) for j, (lo, hi, tau) in enumerate(((1500, 6200, 0.007), (2100, 7800, 0.005), (1050, 4300, 0.010)))]
+    hit = np.hanning(int(0.0005 * SR)); s = 0.05; g = 0.15
+    while s < dur - 0.35:
+        j = rng.choice(3, p=(0.55, 0.3, 0.15)); a = rng.uniform(0.4, 1); place(out, a * unit(np.convolve(spots[j], hit)), s)
+        if rng.random() < 0.22: place(out, 0.4 * a * unit(np.convolve(spots[j], hit)), s + rng.uniform(0.018, 0.04))
+        s += g * rng.uniform(0.6, 1.5); g *= 1.09
+    wet = conv(out, room(0.25, 0.03, 400, 4000, 276)); return soft(out + 0.2 * unit(wet), 700, 7000, 1)
+write("engine-tick", engine_tick(), 0.002, 0.2)
+
+# sat-phone-ring: an old kitchen telephone's bell, in a bag: a clapper going back and forth between two brass gongs, each strike
+# adding to the last, two rings
+def bell_ring():
+    dur = 3.5; n = int(dur * SR); hits = [np.zeros(n), np.zeros(n)]; rng = np.random.default_rng(281); t = T(1.2)
+    for a in (0.02, 1.75):
+        for k in range(24): place(hits[k % 2], np.hanning(24) * rng.uniform(0.75, 1.1), a + k / 21.0 + rng.normal(0, 0.0012))
+    out = np.zeros(n)
+    for h, f0 in zip(hits, (1090, 1345)):
+        gong = sum(a * (np.sin(2 * np.pi * f0 * q * t) + 0.7 * np.sin(2 * np.pi * (f0 * q + b) * t)) * np.exp(-t / d)
+                   for q, a, d, b in ((1, 0.7, 0.19, 2.3), (1.52, 0.3, 0.09, 3.1), (1.97, 0.35, 0.07, 6.1), (2.63, 0.9, 0.08, 4.0), (3.4, 0.45, 0.04, 7.0), (4.31, 0.6, 0.035, 5.2), (6.2, 0.4, 0.02, 6.0)))
+        out += conv(h, fades(gong, 0, 0.4))
+    clack = conv(hits[0] + hits[1], modes(420, 3400, 20, 283, 0.006, 0.3, 0.1, dur=0.1))
+    return soft(unit(out) + 0.45 * unit(clack), 250, 3400, 1)
+write("sat-phone-ring", bell_ring(), 0.003, 0.3)
+
+# rotor-pass: a light helicopter coming up, going over and away: the blades' beat, their slap strongest as it comes on, the small tail
+# rotor's buzz and a thread of turbine, all shifted in pitch and dulled by the real distance (55 m/s, 60 m off at the closest)
+def rotor_pass():
+    dur = 3.95; t = T(dur); n = len(t); v, near, c = 55.0, 60.0, 340.0
+    e = np.linspace(-2.6, 2.7, 40000); dist = np.hypot(near, v * e); arr = e + dist / c - near / c + 1.9   # when each moment is heard
+    te = np.interp(t, arr, e); r = np.hypot(near, v * te); closing = -v * v * te / r / v                    # +1 coming on, -1 going away
+    ph = 19.4 * (te + 5); blade = np.floor(ph); frac = ph - blade; loud = (near / r) ** 1.4
+    each = np.random.default_rng(291).uniform(0.8, 1.15, 400)[blade.astype(int) % 400]
+    slap = np.exp(-((frac - 0.5) / 0.045) ** 2) * each; thump = np.exp(-((frac - 0.5) / 0.16) ** 2)
+    s1 = np.gradient(slap) ; s1 = unit(s1) * (0.45 + 0.55 * np.clip(closing + 0.3, 0, 1)); low = unit(soft(thump - thump.mean(), 14, 120))
+    wash = unit(soft(noise(n, 292), 140, 1500, 1)) * (0.25 + 0.9 * thump)
+    tph = 2 * np.pi * 69.5 * (te + 5); tail = sum(0.7 ** h * np.sin(h * tph + h) for h in range(1, 9)) * (1 + 0.2 * wander(n, 9, 293))
+    whine = np.sin(2 * np.pi * 2350 * (te + 5)) + 0.5 * np.sin(2 * np.pi * 3120 * (te + 5))
+    slaps = unit(soft(conv(s1, modes(110, 1500, 26, 294, 0.012, 0.4, 0.3, dur=0.2)), 90, 1800, 1))
+    x = 0.9 * slaps + 0.25 * low + 0.8 * wash + 0.2 * unit(soft(tail, 100, 1500, 1)) + 0.015 * whine * loud
+    bright = soft(x, 900, 0, 1); x = (x - bright) + bright * loud ** 1.2     # far off, the air takes the top
+    return soft(x * loud, 55, 4500, 1)
+write("rotor-pass", rotor_pass(), 0.4, 0.6)
+
+# ---- Caution Three
+# intercom-click: a helmet intercom opening: two small dry contacts and a breath of open line, closer than the airplane radio
+def intercom():
+    x = np.zeros(int(0.36 * SR)); body = modes(600, 4200, 20, 321, 0.009, 0.3, 0.1, 0.2, 0.08); m = np.hanning(26)
+    place(x, unit(np.convolve(body, m)), 0.004); place(x, 0.6 * unit(np.convolve(body, np.hanning(40))), 0.036)
+    k = T(0.3); line = unit(soft(noise(len(k), 322), 350, 3000)) * np.clip(k / 0.012, 0, 1) * np.exp(-k / 0.12)
+    return np.tanh(2.2 * soft(place(x, 0.3 * line, 0.036), 250, 4500, 1))
+write("intercom-click", intercom(), 0.002, 0.06)
+
+# trip-beep: the trip counter: two short clean beeps from a small piezo in a plastic case
+def trip_beep():
+    x = np.zeros(int(0.42 * SR)); k = T(0.075); env = np.clip(k / 0.004, 0, 1) * np.clip((0.075 - k) / 0.008, 0, 1)
+    b = (np.sin(2 * np.pi * 2050 * k) + 0.16 * np.sin(2 * np.pi * 6150 * k) + 0.07 * np.sin(2 * np.pi * 4100 * k)) * env
+    place(x, b, 0.01); place(x, b, 0.17); wet = conv(x, room(0.12, 0.018, 500, 5000, 331)); return x + 0.12 * unit(wet)
+write("trip-beep", trip_beep(), 0.002, 0.06)

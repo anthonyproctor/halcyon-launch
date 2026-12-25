@@ -1,3 +1,24 @@
 {
- "full": {}
+ "full": {
+  "1": {
+   "story": {
+    "src": "audio/story/full-ch01.mp3",
+    "min": 48.8
+   },
+   "study": {
+    "src": "audio/full-ch01.mp3",
+    "min": 80.2
+   }
+  },
+  "2": {
+   "story": {
+    "src": "audio/story/full-ch02.mp3",
+    "min": 45.9
+   },
+   "study": {
+    "src": "audio/full-ch02.mp3",
+    "min": 90.1
+   }
+  }
+ }
 }

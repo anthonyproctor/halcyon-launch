@@ -13,7 +13,7 @@ import gemini_tts as G
 from tests.test_render_rules import Env, UNTIL_ROUNDS
 
 SR = G.SR
-NAMES = ["phone-chime", "phone-buzz", "phone-ring", "engine-start", "radio-squelch", "car-door", "hangar-door", "fuel-drain"]
+NAMES = ["phone-chime", "phone-buzz", "phone-ring", "engine-start", "radio-squelch", "car-door", "hangar-door", "fuel-drain", "knock-three", "hull-knock", "engine-tick", "engine-stop", "sat-phone-ring", "sea-set", "rotor-pass", "intercom-click", "trip-beep"]
 
 
 class SfxFiles(unittest.TestCase):

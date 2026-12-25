@@ -10,8 +10,8 @@ Output, written over the mp3, at 44.1 kHz mono 192 kbps CBR:
   room tone under all of it (pink noise, ROOM_DBFS RMS, a fixed seed), so no pause is digital zero
   except inside a <!--hold:N--> silence (the halcyon_holds tag on the lossless copy): the room tone fades out before it and back in after
   gain to LUFS integrated, then a true peak limiter (4x oversampled) with its ceiling under TP_DBTP; the encoded mp3 is measured again
-  and the pass repeats with a lower ceiling or a gain correction until it is inside TP_DBTP and within 0.3 LU of LUFS (3 tries);
-  still outside after 3 tries: the mp3 is left as it was, and the exit code is 3 (narrate_*.sh then stop before syncing)
+  and the pass repeats with a lower ceiling or a gain correction until it is inside TP_DBTP and within 0.3 LU of LUFS (8 tries);
+  still outside after 8 tries: the mp3 is left as it was, and the exit code is 3 (narrate_*.sh then stop before syncing)
   everything up to the limiter is 32 bit float, so the limiter sees the real peaks
   an ID3 tag halcyon_layout = {"v": 3, "head": seconds before the chapter's first sample, "tail": seconds after its last, "sr"}
 book_marks.mjs, book_text.mjs and pace_gate.py read that tag, so word timings still land on the right words after the head padding.
@@ -89,7 +89,7 @@ def master(mp3, keep_src=False):
     gain_db, ceil_db = A3.LUFS - I0, A3.TP_DBTP - 0.6
     room = quiet_holds(pink(len(a), A3.ROOM_DBFS), A3.holds_of(src), head)
     out = os.path.join(tmp, "out.mp3"); tag = json.dumps({"v": 3, "head": head, "tail": tail, "sr": SR}, separators=(",", ":"))
-    for attempt in range(3):
+    for attempt in range(8):
         pre = os.path.join(tmp, "pre.wav"); write_f32(a * np.float32(10 ** (gain_db / 20)) + room, pre)
         lim = f"aresample={SR * 4},alimiter=limit={10 ** (ceil_db / 20):.5f}:attack=1:release=60:level=false,aresample={SR}"
         cmd = ["ffmpeg", "-loglevel", "error", "-y", "-i", pre, "-af", lim, "-ac", "1", "-ar", str(SR), "-c:a", "libmp3lame", "-b:a", f"{A3.OUT_KBPS}k",
@@ -98,6 +98,7 @@ def master(mp3, keep_src=False):
         I, LRA, TP = measure(out)
         ok_tp, ok_i = TP <= A3.TP_DBTP, abs(I - A3.LUFS) <= 0.3
         if ok_tp and ok_i: break
+        print(f"  master try {attempt + 1}: I {I:.1f} LUFS, TP {TP:.1f} dBTP, ceiling {ceil_db:.2f}, gain {gain_db:.2f}", file=sys.stderr, flush=True)
         if not ok_tp: ceil_db -= (TP - A3.TP_DBTP) + 0.2
         if not ok_i: gain_db += A3.LUFS - I
     ok = ok_tp and ok_i
