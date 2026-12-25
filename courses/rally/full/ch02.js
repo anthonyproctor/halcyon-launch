@@ -41,6 +41,7 @@
     `<span class="said" data-who="Rémy" data-tone="Raised, alarmed.">"Do we look like a bike?"</span>`,
     `<span class="said" data-who="Noa" data-tone="Loud, happy, quick.">"Today we do! Go!"</span>`,
     `We got nine. I counted them out loud. Somewhere around six he started to sing. It was some country song of Tate's, about a truck, and he only had about half the words, so he put in parts of the truck.`,
+    `He goes in a lot closer than you'd like. If they make him wait he'll put a wheel right up next to their door and leave it there. One guy looked across at us and crossed himself. There are three people who won't get back in a car with that man, and I'm not going to say they're wrong. I'd just never been one of them.`,
     `<span class="said" data-who="Rémy" data-tone="Out of breath, hoping.">"That was good, no?"</span> Rémy said. <span class="said" data-who="Rémy" data-tone="Out of breath, hoping.">"The last one?"</span>`,
     `<span class="said" data-who="Noa" data-tone="Warm, plain.">"That was really good."</span>`,
     `He was so pleased that he quit singing. I checked the number at the bottom of the page, and it matched. I felt great. I hadn't felt like that in a car in two years, and it scared me half to death.`,
@@ -235,7 +236,7 @@
         `It was fifty two. They read them out on the radio.`,
         `<span class="said" data-who="Noa" data-tone="Raised, urgent.">"There's a rule for that!"</span> I yelled. <span class="said" data-who="Noa" data-tone="Raised, urgent.">"On the back! Read it to me!"</span> I couldn't. I was watching the mirror. The yellow light wasn't coming and going anymore.`,
         `He held the sheet up against the wheel with his thumbs. He doesn't like reading English out loud. <span class="said" data-who="Rémy" data-tone="Loud, careful, reading.">"If you are caught in the open,"</span> Rémy read. <span class="said" data-who="Rémy" data-tone="Loud, careful, reading.">"W is the gust. Take w, divided by two, plus five. If it's more than thirty, stop where you are. Turn off the engine, and wait."</span>`,
-        `So if it was over thirty we had to sit, and if we were sitting when that truck got to us, we were done. We'd come eighty miles through that, and we'd be done.`,
+        `So if it was over thirty we had to sit, and if we were sitting when that truck got to us, we were done. We'd come all that way, and gotten that far through it, and we'd be done.`,
         `<span class="said" data-who="Rémy" data-tone="Low.">"Noa,"</span> Rémy said. <span class="said" data-who="Rémy" data-tone="Low.">"He's close."</span>`,
         `<span class="said" data-who="Noa" data-tone="Low.">"I see him."</span>`],
       opts:[
@@ -565,6 +566,7 @@
     `It was really dark then. It was really quiet.`,
     `<span class="said" data-who="Rémy" data-tone="Low, careful.">"The page for tomorrow says marathon night,"</span> Rémy said. <span class="said" data-who="Rémy" data-tone="Low, careful.">"No trucks. No Sully. One tent."</span>`,
     `<span class="said" data-who="Noa" data-tone="Low, unsteady.">"I read it,"</span> I said.`,
+    `I'd read it an hour before, under the light by the soup line, and then I'd gone around behind a truck and read it over. It's two words. I wanted to see them again. I'd spent three hours in the dark next to that man, saying left, and thinking about his hand. I wanted it back. I'd gotten pretty exact about where. He'd been so nice to me for two days, he'd done up my belts looking at the roof, and I wanted to know what he was like when he quit being nice. There was a tent pole between us about as big around as a broom, and I sat there and hated it.`,
     `I could hear him turn his head.`,
     `<span class="said" data-who="Rémy" data-tone="Very low.">"I know you did,"</span> he said. <span class="said" data-who="Rémy" data-tone="Very low.">"I'm asking how you read it."</span>`
   ],
