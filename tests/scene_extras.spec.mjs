@@ -47,7 +47,7 @@ test("a scene picture shows on the lesson page when its file is listed, and noth
   await toLesson(page, "/#pilot/full/1");
   const listed = await page.evaluate(() => (window.HALCYON_ASSETS || []).includes("courses/pilot/art/scenes/f1-lesson.svg"));
   const pic = page.locator("#page .scenepic img");
-  expect(listed).toBe(false); await expect(pic).toHaveCount(0); // the old book's pictures are off Payload (2026-12-24)
+  expect(listed).toBe(false); await expect(pic).toHaveAttribute("src", /pilot\/art\/scenes\/f1-lesson\.jpg$/); // the old book's drawings stay off Payload; its own paintings are in (2026-12-24)
   await page.goto("about:blank"); await page.goto("/#asep/full/1"); await expect(page.locator("#fnext")).toBeVisible({ timeout: 15_000 });
   const scene = await page.evaluate(() => (window.HALCYON_ASSETS || []).find(f => /^courses\/asep\/art\/scenes\/f1s\d+\.(jpg|svg)$/.test(f))), k = +/f1s(\d+)/.exec(scene)[1];
   await goSec(page, { label: /^Decision 1:/ }); if (k === 1) await expect(page.locator("#page .scenepic img")).toHaveAttribute("src", new RegExp(scene.replace(/\./g, "\\.")));

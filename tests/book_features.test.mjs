@@ -65,12 +65,7 @@ const GAPS = {
     welcome: "all",
   },
   pilot: {
-    portraits: "all",
-    cover: "all",
-    banners: "all",
-    scenes: "all",
     audio: "all",
-    voices: "all",
     welcome: "all",
   },
   cisa: {

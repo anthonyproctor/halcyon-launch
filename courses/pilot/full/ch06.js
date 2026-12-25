@@ -318,7 +318,7 @@
         `It was on my right. My eyes knew that before the rest of me did.`],
       opts:[
         {t:`Turn base now, and get down before it reaches the runway.`, s:0, d:{trust:-3,conf:-2,health:-5},
-          after:`I rolled into a tight base, and it filled the windshield, white belly and black prop, much closer than base should ever be. I pulled up and right, and its wake rolled Biscuit thirty degrees before I caught her. When I could see again, it was gone east.`,
+          after:`I rolled into a tight base, and it filled the windshield, white belly and black prop, much closer than base should ever be. I pulled up and right, and its wake rolled Biscuit thirty degrees before I caught her. When I could see again, it was going away east.`,
           why:`Cutting in front of converging traffic is how midairs happen. Under 91.113, an aircraft converging from your right has the right of way, and the pilot who gives way may not pass over, under, or ahead of it unless well clear.`},
         {t:`Hold my heading, and call it on the CTAF until it answers me.`, s:1, d:{trust:0,conf:-1,health:-2},
           after:`<span class="said" data-who="Callum">"PC-12 crossing Leadville at pattern altitude, Cessna on left downwind, do you have me?"</span> I said, twice. Nothing. It crossed ahead closer than I liked, and I was still talking to it when I should've been turning.`,

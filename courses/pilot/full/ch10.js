@@ -237,7 +237,7 @@
         `<span class="said" data-who="Sasha">"Price has a pump. You using it?"</span> Sasha said.`],
       opts:[
         {t:`Buy ten gallons at Price. That covers the rest and an hour.`, s:1, d:{trust:0,conf:0,health:0},
-          after:`Enough on paper, with the hour. Full would have been simpler, and the pump was right there.`,
+          after:`Enough on paper, with the hour. Full would have been simpler, and the pump was right there. I changed it to full.`,
           why:`Buying enough for the rest of the day plus a reserve is safe. Filling at a stop where fuel is easy to get leaves more margin for a diversion or a delay you didn't plan.`},
         {t:`Skip Price. On paper, she lands at Moab with two hours left.`, s:0, flag:`thinfuel`, d:{trust:-2,conf:-1,health:-3},
           after:`On paper. Paper didn't know about storms over the Swell, or a stop I hadn't written down.`,
@@ -312,7 +312,7 @@
           why:`Landing and waiting out a storm is always safe, and Price was close. The briefed diversion on the upwind side was also safe and kept the flight moving.`}
       ]},
     { id:`f10s7`, storyQuiet:true, domain:`Navigation and emergencies`, task:`VI`, title:`The ring`, q:`A dust ring is spreading under a dry shaft between me and the strip. What now?`,
-      text:(s,all,G)=>[`6:44. Past the storm, upwind of it. I turned back southeast over the far edge of the Swell and the desert opened out flat and red ahead. The strip was down there somewhere. Twelve miles. A scratch I couldn't see yet.`,
+      text:(s,all,G)=>[`6:44. Past the storm. I turned back southeast over the far edge of the Swell and the desert opened out flat and red ahead. The strip was down there somewhere. Twelve miles. A scratch I couldn't see yet.`,
         `Off my left wing the cell walked away into Utah with lightning in its skirts.`,
         `Ahead, another one. Smaller. Just a white puff with a gray streak hanging under it, and the streak didn't reach anything.`,
         `Then, under it, on the desert floor, a ring.`,

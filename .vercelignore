@@ -2,3 +2,7 @@
 /tools
 /tests
 /docs
+# the old Danny's Logbook drawings, replaced by Payload's paintings (2026-12-24)
+/courses/pilot/art/*.svg
+/courses/pilot/art/scenes/*.svg
+/courses/pilot/cast/*.svg

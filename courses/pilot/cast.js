@@ -1,17 +1,16 @@
 // Cast wiki for "Payload" (Private Pilot), rebuilt 2026-12-20 (Callum Brody). Each section unlocks after the reader reaches the
 // given chapter. Chapters 1 to 12 are written: every card and section is safe for the chapter it unlocks at and true on every decision
 // path, written from courses/pilot/full/ch01.js to ch12.js. Add later sections as chapters land, and never unlock a fact before its chapter.
-// No intro lines yet: a card's intro is what its "Hear" button plays, and the old samples in cast/voice are the old story
-// (Danny's Logbook), so nobody gets one until the new cast is recorded. The old portraits are off the picture list too (tools/asset_manifest.mjs RETIRED).
+// Each card's intro is what its "Hear" button plays (cast/voice/samples.json, recorded 2026-12-24, Biscuit's spoken by Marisol). Portraits are cast/*.jpg.
 (function(){
 const D=window.HALCYON_DATA=window.HALCYON_DATA||{};
 const C=D.pilot=D.pilot||{};
 C.cast=C.cast||[];
 C.cast.push(
- { id:`callum`, name:`Callum Brody`, role:`Big mountain skier, 29, nine months after a fall in Alaska. You.`, firstChapter:1, speaker:`Callum`,
+ { id:`callum`, intro:`I'm Callum Brody. I ski mountains for a living. Last March one of them threw me eight hundred feet, and the bill came to a hundred and ninety six thousand dollars. It's got my little sister's name on it. So I took a flying lesson. It went great. Then, in the middle of the night, a big guy knocked on my truck window, and he didn't want an autograph.`, name:`Callum Brody`, role:`Big mountain skier, 29, nine months after a fall in Alaska. You.`, firstChapter:1, speaker:`Callum`,
    look:`Man, 29, six foot, lean and heavy through the legs, a sunglass tan, sun bleached hair under a beanie, a nose that healed a little crooked, a beacon harness over a ski jacket.`,
    sections:[
-    {unlock:1, title:`Who he is`, body:[`Callum skis big mountain lines for film, and his sister Jules has shot every one of them. He's read the Hourglass at Bellows for ten winters. He learned his Spanish at sixteen in restaurant kitchens in Grand Junction.`,`Last March he fell eight hundred feet in Alaska. The helicopter bill settled at a hundred and ninety six thousand dollars, fourteen thousand on the first of every month. He can recite it like a frequency.`]},
+    {unlock:1, title:`Who he is`, body:[`Callum skis big mountain lines for film, and his sister Jules has shot every one of them. He's read the Hourglass at Bellows for ten winters. He learned his Spanish at sixteen in restaurant kitchens in Grand Junction.`,`Last March he fell eight hundred feet in Alaska. The bill settled at a hundred and ninety six thousand dollars, fourteen thousand on the first of every month. He can recite it like a frequency.`]},
     {unlock:1, title:`Friday, December 11`, body:[`At first light his sister said go, and he walked off the slope instead. At 11:20 it slid anyway, and he dug a buried guest out at nine minutes.`,`That afternoon he finally used the discovery flight Jules gave him for his birthday. That night he slept in his truck at the Eagle airport, with BRODY LINES on both doors in letters a foot high.`]},
     {unlock:2, title:`The hangar floor`, body:[`At 2:40 in the morning a big man knocked on his truck window and said two words. Callum packed a gunshot wound on Summit Air's hangar floor and held it for two hours.`,`In January he read a frozen reservoir for Gage Voss in the dark and told a King Air where to stop. It stopped there.`]},
     {unlock:3, title:`Right seat, left seat`, body:[`In January Voss put him in the left seat of a gray 172 at night and had him land it on bare ice by the light of his own flares, five times. It was the best line he'd skied in a year.`,`The same month, with Abby, a mountain wave he couldn't see dropped Biscuit fifteen hundred feet a minute toward a ridge, and they flew it out together.`]}
@@ -28,7 +27,7 @@ C.cast.push(
    quote:{unlock:1, text:`Not today.`},
    ties:[{unlock:1,id:`jules`,text:`His little sister. She films everything.`},{unlock:1,id:`tavo`,text:`His best friend. Had him at seven.`},{unlock:1,id:`abby`,text:`His instructor, for the first hour, anyway.`},{unlock:1,id:`biscuit`,text:`The first line in his logbook.`},{unlock:2,id:`voss`,text:`Pays him in cash.`},{unlock:2,id:`nestor`,text:`Held his leg for two hours.`}] },
 
- { id:`jules`, name:`Jules Brody`, role:`Callum's sister, 26. Films everything he skis and runs the company with his name on it.`, firstChapter:1, speaker:`Jules`,
+ { id:`jules`, intro:`Jules Brody. I film my brother skiing off things, and I run the company with his name on it. Yes, I talk in shot lists. Wide, tight, then you. This is his old parka, and I've rolled the sleeves four times, and I'm keeping it. He thinks he looks after me. It's adorable. And the light was perfect, by the way.`, name:`Jules Brody`, role:`Callum's sister, 26. Films everything he skis and runs the company with his name on it.`, firstChapter:1, speaker:`Jules`,
    look:`Woman, 26, small and quick, short dark blond hair cut with kitchen scissors, chipped black polish, an oversized pro model ski parka with the sleeves rolled four times, a long lens.`,
    sections:[
     {unlock:1, title:`The far ridge`, body:[`Jules lies on her stomach on the far ridge behind a lens as long as her arm, with a radio on each shoulder. She talks in shot lists when she's nervous. Wide, then tight, then you.`,`She runs Brody Lines, the little company that holds her brother's name. She lives in Minturn, and she's the only person who calls him Cal.`]},
@@ -48,7 +47,7 @@ C.cast.push(
    quote:{unlock:1, text:`Cal. It's gold. I will kill you and edit it to look like an accident.`},
    ties:[{unlock:1,id:`callum`,text:`Her big brother.`},{unlock:1,id:`dex`,text:`Her camera assistant. Carries the tripods.`}] },
 
- { id:`abby`, name:`Abby Strand`, role:`The flying club's mountain instructor at Eagle, 28. Leaving for the airlines in May.`, firstChapter:1, speaker:`Abby`,
+ { id:`abby`, intro:`Abby Strand. I teach mountain flying in Eagle, Colorado, till May. Then the airlines get me. Before we go anywhere I'll ask if you slept, if you're sick, if you're sad. I ask everybody. Then I hand you the checklist and follow you around the airplane with my mouth shut. Mostly. So, why do you want this?`, name:`Abby Strand`, role:`The flying club's mountain instructor at Eagle, 28. Leaving for the airlines in May.`, firstChapter:1, speaker:`Abby`,
    look:`Woman, 28, tall, a sun streaked ponytail, cheeks red from wind, a front tooth with a chip out of one corner, a headset around her neck.`,
    sections:[
     {unlock:1, title:`Who she is`, body:[`Abby teaches mountain flying for the Eagle Valley Flying Club. She starts at the airlines on May 2, and the club knows it. She hands you the club checklist and follows you around the airplane while you do it.`,`On a discovery flight she lets you do the walkaround and keeps her mouth shut. Mostly.`]},
@@ -64,7 +63,7 @@ C.cast.push(
    quote:{unlock:1, text:`Why do you want this?`},
    ties:[{unlock:1,id:`callum`,text:`Her discovery flight.`},{unlock:1,id:`marisol`,text:`The club's mechanic.`},{unlock:1,id:`biscuit`,text:`The club airplane she teaches in.`}] },
 
- { id:`tavo`, name:`Tavo Vela`, role:`Bellows ski patroller and Callum's best friend, 27.`, firstChapter:1, speaker:`Tavo`,
+ { id:`tavo`, intro:`Tavo Vela, ski patrol, Bellows. Best beard in Eagle County and the worst voice, and I'll sing on any channel you leave open. Callum Brody's my best friend. I dug him out of an avalanche once. Seven minutes. I hardly ever bring it up. I brought it up at breakfast. He owes me, like, all the beers.`, name:`Tavo Vela`, role:`Bellows ski patroller and Callum's best friend, 27.`, firstChapter:1, speaker:`Tavo`,
    look:`Man, 27, short and strong, a beard he's proud of, a red patrol jacket, frost in the beard.`,
    sections:[
     {unlock:1, title:`Patrol`, body:[`Tavo is a ski patroller at Bellows, Callum's best friend, and the worst singer in Eagle County, and he's proud of all three. He dug Callum out of a slide in 2025 at seven minutes.`,`When the Hourglass slid, he was second on the debris.`]},
@@ -77,7 +76,7 @@ C.cast.push(
    quote:{unlock:1, text:`Show off. I had you at seven.`},
    ties:[{unlock:1,id:`callum`,text:`His best friend.`},{unlock:3,id:`callum`,text:`His ride out of Leadville.`}] },
 
- { id:`dex`, name:`Dex Mahler`, role:`Jules's camera assistant, 24.`, firstChapter:1, speaker:`Dex`,
+ { id:`dex`, intro:`Hey, I'm Dex. I carry stuff for Jules. Two tripods, a thermos, whatever's heavy. We hiked up in the dark this morning so a guy could look at some snow and go, nah. Which, are you allowed to do that? I ask a lot of questions. The mullet's on purpose. I bleached it myself. You can kind of tell.`, name:`Dex Mahler`, role:`Jules's camera assistant, 24.`, firstChapter:1, speaker:`Dex`,
    look:`Man, 24, lanky, a bleached mullet sticking out of a beanie, two tripods and a thermos.`,
    sections:[
     {unlock:1, title:`Behind the lens`, body:[`Dex carries Jules's tripods and her thermos, and his bleached mullet sticks out of his beanie like a warning sign. He asks the question everybody else is thinking.`]},
@@ -88,8 +87,8 @@ C.cast.push(
    quote:{unlock:1, text:`Is he allowed to do that?`},
    ties:[{unlock:1,id:`jules`,text:`His boss, and his friend.`},{unlock:2,id:`callum`,text:`Breathed for him. Twice.`}] },
 
- { id:`marisol`, name:`Marisol Tran`, role:`The flying club's mechanic, at Eagle.`, firstChapter:1, speaker:`Marisol`,
-   look:`Vietnamese American woman, mid forties, short gray streaked hair, a pencil behind each ear, ropy forearms, dark navy work jacket over a gray shirt.`,
+ { id:`marisol`, intro:`Marisol Tran. I'm the mechanic for the flying club. If it's got a wing and it's in Hangar Six, I've had it apart. You want an almond? Okay. When I show you a latch, you look at the latch. Skip it and the door pops open on takeoff, and you'll think you're dying. You won't be. You'll be embarrassed.`, name:`Marisol Tran`, role:`The flying club's mechanic, at Eagle.`, firstChapter:1, speaker:`Marisol`,
+   look:`Vietnamese American woman, mid forties, short gray streaked hair, a pencil behind each ear, ropy forearms, dark navy fleece jacket over a gray shirt.`,
    sections:[
     {unlock:1, title:`The club's mechanic`, body:[`Marisol keeps the club's airplanes flying, eats almonds out of her hand behind the counter, and knows every quirk Biscuit has. Before she let Callum near the deice fluid, she walked him to the door and showed him the latch up top.`]},
     {unlock:2, title:`The throttle plate`, body:[`While Biscuit's frost melted in the sun, Marisol taught carb ice with a brass throttle plate out of a coffee can. If an engine runs rough, she pulls the plugs, even when she already knows why.`]}
@@ -101,7 +100,7 @@ C.cast.push(
    quote:{unlock:1, text:`If it ever won't click into BOTH, you don't go.`},
    ties:[{unlock:1,id:`biscuit`,text:`Knows every squawk on her.`},{unlock:1,id:`abby`,text:`The club's instructor.`}] },
 
- { id:`voss`, name:`Gage Voss`, role:`Owns Summit Air, the big hangar at Eagle, 34.`, firstChapter:1, speaker:`Voss`,
+ { id:`voss`, intro:`Gage Voss. Summit Air's mine, the big hangar on the south side. I like this field, and I like the people on it, so when the flying club needed a new hangar door, I bought them one. It's only a door. I have a good memory for faces. I've seen your work, I think. Come by sometime. We'll have a coffee.`, name:`Gage Voss`, role:`Owns Summit Air, the big hangar at Eagle, 34.`, firstChapter:1, speaker:`Voss`,
    look:`Man, 34, lean, tanned in December, quiet expensive clothes with no logos, reading glasses pushed up in his hair.`,
    sections:[
     {unlock:1, title:`Summit Air`, body:[`Voss owns Summit Air, the big hangar on the ramp at Eagle, and he gives the flying club money. He's soft spoken, and he remembers everything.`,`He knew Callum on sight. He liked the Haines segment. Shame about the knee.`]},
@@ -119,7 +118,7 @@ C.cast.push(
    quote:{unlock:1, text:`Marisol. Tell the board the check cleared.`},
    ties:[{unlock:1,id:`abby`,text:`Asked if she's still leaving.`},{unlock:1,id:`marisol`,text:`The club's mechanic.`},{unlock:2,id:`callum`,text:`Thanked him by name.`},{unlock:2,id:`rourke`,text:`Works for him.`}] },
 
- { id:`rourke`, name:`Rourke`, role:`Works for Gage Voss at Summit Air.`, firstChapter:2, speaker:`Rourke`,
+ { id:`rourke`, intro:`Rourke. I work for Mister Voss. I drive. I load. I hold your phone. You'll get it back. People like to talk in the truck. I don't mind. I don't do it.`, name:`Rourke`, role:`Works for Gage Voss at Summit Air.`, firstChapter:2, speaker:`Rourke`,
    look:`Man, 33, big, pale eyes, chapped lips, a dark softshell like a patroller's, hands in his pockets.`,
    sections:[
     {unlock:2, title:`Two words`, body:[`Rourke works for Voss at Summit Air. He's big, he's quiet, and he spends words like they cost him money. He drives, he loads, he carries, and he holds your phone.`]},
@@ -137,7 +136,7 @@ C.cast.push(
    quote:{unlock:2, text:`Medic. Now.`},
    ties:[{unlock:2,id:`voss`,text:`His boss.`},{unlock:2,id:`callum`,text:`Knocked on his window.`}] },
 
- { id:`nestor`, name:`Nestor Salgado`, role:`A loader at Summit Air. Two daughters in Rifle.`, firstChapter:2, speaker:`Nestor`,
+ { id:`nestor`, intro:`My name is Nestor. I load the airplanes, at night. I have two girls, in Rifle. One is eleven, and she wants a phone. One is seven, and she plays soccer in the snow, and she's very good. I'm her father, so I'm the one to ask. On the ice, listen to me. Be careful of the water underneath.`, name:`Nestor Salgado`, role:`A loader at Summit Air. Two daughters in Rifle.`, firstChapter:2, speaker:`Nestor`,
    look:`Man, forties, small, a gray work jacket with a reflective stripe, a phone with a cracked screen.`,
    sections:[
     {unlock:2, title:`The pilots' lounge`, body:[`Nestor came off the King Air at two in the morning with a gunshot wound high in his thigh. Callum packed it and held it, and changed his dressing twice a week after that, on a cot in Summit's pilots' lounge.`,`He has two daughters in Rifle, eleven and seven. He'd seen Callum's video, like everybody.`]}
@@ -145,7 +144,7 @@ C.cast.push(
    quote:{unlock:2, text:`Tú eres el del video.`},
    ties:[{unlock:2,id:`callum`,text:`Packed his wound.`}] },
 
- { id:`sasha`, name:`Sasha Lennox`, role:`Flies freight at night for Basalt Air Freight out of Grand Junction, 27.`, firstChapter:4, speaker:`Sasha`,
+ { id:`sasha`, intro:`Sasha Lennox. I haul freight out of Grand Junction, five nights a week, by myself, in a Caravan full of other people's boxes. I chew ice. It keeps me awake, and it keeps people from sitting next to me. Here's the deal. The night sky's where I work. If you do something dumb in it, I'm going to notice.`, name:`Sasha Lennox`, role:`Flies freight at night for Basalt Air Freight out of Grand Junction, 27.`, firstChapter:4, speaker:`Sasha`,
    look:`Woman, 27, cropped dark hair, freckles, wiry, a sleeve tattoo of the west half of the Denver sectional on her left forearm, a men's flight jacket with the patches picked off, a paper cup of ice.`,
    sections:[
     {unlock:4, title:`The photograph`, body:[`Sasha flies a Caravan at night out of Grand Junction five nights a week, and she has receivers on three ridges and a lens as long as a forearm. She put a photograph of Callum on the ice on the counter at Eagle, and then she kept it.`,`She roomed with Abby Strand when they were training to be instructors in Grand Junction.`]}
@@ -158,7 +157,7 @@ C.cast.push(
    quote:{unlock:4, text:`Cops look at everybody who flies at night, and I fly at night.`},
    ties:[{unlock:4,id:`abby`,text:`Her old roommate.`},{unlock:4,id:`callum`,text:`Has his picture.`},{unlock:9,id:`callum`,text:`Dressed his toes.`}] },
 
- { id:`pryce`, name:`Teagan Pryce`, role:`Special agent, Homeland Security Investigations, Denver, 31.`, firstChapter:9, speaker:`Pryce`,
+ { id:`pryce`, intro:`Teagan Pryce, Homeland Security Investigations. I'm a special agent, out of Denver. I don't sit down, and I don't stay long. I'll put a piece of paper in front of you and ask you two questions, and I usually know one of the answers. Then I leave my card. Most people put it in a drawer.`, name:`Teagan Pryce`, role:`Special agent, Homeland Security Investigations, Denver, 31.`, firstChapter:9, speaker:`Pryce`,
    look:`Woman, 31, small, a runner's build, a black braid over one shoulder, a runner's jacket.`,
    sections:[
     {unlock:9, title:`Two sheets of paper`, body:[`She came to Callum's bed in Aurora with the 182's radar track and the search's flight restriction, and asked him two questions. He answered both with something true. She left her card.`,`On May 3 she drove out to a dirt strip near Fruita to tell him what Abby's email said, and what it didn't.`]}
@@ -169,7 +168,7 @@ C.cast.push(
    quote:{unlock:9, text:`Why would she leave you out?`},
    ties:[{unlock:9,id:`abby`,text:`The name on Abby's email.`},{unlock:9,id:`callum`,text:`Very good at true.`}] },
 
- { id:`hermosillo`, name:`The man from Hermosillo`, role:`A guest in Gage Voss's office.`, firstChapter:5,
+ { id:`hermosillo`, intro:`Ah, you're very kind. My name isn't important. I'm from Hermosillo, a guest here, and they've given me the good chair. I love films about skiing. Where I live there's no snow, you understand, so to me these people are like astronauts. I always want to ask them the same thing. How long do you look, before you go?`, name:`The man from Hermosillo`, role:`A guest in Gage Voss's office.`, firstChapter:5,
    look:`Man, forties, elegant, a camel overcoat, legs crossed, a coffee cup in his hand.`,
    sections:[
     {unlock:5, title:`A fan`, body:[`He watched the Haines film three times and wanted to know how long Callum looked at the spine before he dropped. Then he asked how many people die in avalanches in Colorado in a winter, and whether they find all of them.`]}
@@ -179,21 +178,21 @@ C.cast.push(
    quote:{unlock:5, text:`Famoso. A los famosos nadie los ve. Nada más los miran.`},
    ties:[{unlock:5,id:`voss`,text:`Sat in his chair.`}] },
 
- { id:`keeper`, name:`The man at the strip`, role:`Watches a dirt strip in the San Rafael desert.`, firstChapter:10,
+ { id:`keeper`, intro:`This is a private strip. I watch it. It's me, a radio, a pickup, and about a million miles of red dirt, and I'm out of sunscreen. Nobody comes here by accident. You want to land, you turn your lights off. I get one bar of signal up on the ridge, so I watch a lot of ski movies. Don't laugh.`, name:`The man at the strip`, role:`Watches a dirt strip in the San Rafael desert.`, firstChapter:10,
    look:`Man, thirties, a sunburned neck, a rifle carried like a shovel, a radio clipped to his chest.`,
    sections:[
     {unlock:10, title:`The strip`, body:[`He keeps an old uranium era dirt strip in the Utah desert for somebody. He didn't like that Callum's airplane was lit. Then he got a look at Callum's face in the low sun and lowered the rifle a few inches. He'd watched the Haines film a hundred times.`]}],
    quote:{unlock:10, text:`You're the Haines guy.`},
    ties:[{unlock:10,id:`callum`,text:`A fan.`}] },
 
- { id:`talia`, name:`Talia Haskins`, role:`Designated pilot examiner at Eagle, 31.`, firstChapter:11, speaker:`Talia`,
+ { id:`talia`, intro:`Talia Haskins. I'm a pilot examiner. Before this I flew air tankers on wildfires, five seasons, one engine. People come in for a checkride and want to know if I'm the nice one. I don't know what they've heard. I'll read your logbook, every line. Then we'll go fly. I'd eat something first, if I were you.`, name:`Talia Haskins`, role:`Designated pilot examiner at Eagle, 31.`, firstChapter:11, speaker:`Talia`,
    look:`Woman, 31, freckled, sunburned forearms, a fleece vest, a pilot's watch on a canvas strap.`,
    sections:[
     {unlock:11, title:`The examiner`, body:[`Talia flew single engine air tankers for five fire seasons before she started giving checkrides. She watches how an applicant walks to the chair.`,`She asked to see Callum's feet. She asked if Voss had given him night. At the run up she asked if he was fit to fly, and let the answer be his.`]}],
    quote:{unlock:11, text:`He gave you night?`},
    ties:[{unlock:11,id:`callum`,text:`Gave him his checkride.`}] },
 
- { id:`simone`, name:`Simone Adair`, role:`A federal defense lawyer in Denver.`, firstChapter:11, speaker:`Simone`,
+ { id:`simone`, intro:`Simone Adair. I'm a federal defense lawyer in Denver. Nobody calls me because they're having a good day. I take my coffee black, and I wear running shoes, because courthouses are longer than they look. Tell me the truth. Once, and early. I won't make a face. I'll write down one line, and then we'll get to work.`, name:`Simone Adair`, role:`A federal defense lawyer in Denver.`, firstChapter:11, speaker:`Simone`,
    look:`Woman, late thirties, running shoes, a legal pad, black coffee.`,
    sections:[
     {unlock:11, title:`Once, and early`, body:[`Jules found her in one phone call on a Friday afternoon. She wants the truth from a client once, early, and she got it at Jules's kitchen table.`,`She gave a federal agent a window and nothing else: Saturday, last light, west of Eagle, details at noon.`]}
@@ -202,14 +201,14 @@ C.cast.push(
    quote:{unlock:11, text:`The truth. Once, and early.`},
    ties:[{unlock:11,id:`callum`,text:`His lawyer.`},{unlock:11,id:`jules`,text:`Came from her phone.`}] },
 
- { id:`walt`, name:`Walt Herrera`, role:`Works the FBO counter at Eagle two days a week. A retired airline dispatcher, 65.`, firstChapter:6, speaker:`Walt`,
+ { id:`walt`, intro:`Walt Herrera. I work the front counter at the Eagle airport, two days a week. I was an airline dispatcher. I did my course in nineteen eighty five, and then I spent a career telling captains about weather they didn't care for. I'm retired. I don't recall what I had for lunch. I can give you every tail number on the ramp.`, name:`Walt Herrera`, role:`Works the FBO counter at Eagle two days a week. A retired airline dispatcher, 65.`, firstChapter:6, speaker:`Walt`,
    look:`Latino man, 65, short gray hair, reading glasses hanging on a cord, a weathered face with a few lines, a tan canvas work jacket.`,
    sections:[
     {unlock:6, title:`The counter`, body:[`Walt works the FBO counter at Eagle two days a week and remembers every tail number on the field. He did his dispatcher course in 1985 and spent a career telling captains what they didn't want to hear about the weather.`,`At the bar the night of Callum's first solo he raised a club soda, and told him one thing about his instructor.`]}],
    quote:{unlock:6, text:`Your instructor's the best weather head I've met since 1985. Listen to her.`},
    ties:[{unlock:6,id:`abby`,text:`Thinks she's the best weather head on the field.`},{unlock:6,id:`callum`,text:`Raised a glass to his first solo.`}] },
 
- { id:`biscuit`, name:`Biscuit`, role:`N4791E, a 1978 Cessna 172N in the club's Hangar Six at Eagle.`, firstChapter:1,
+ { id:`biscuit`, intro:`That's Biscuit. She can't talk, so you get me. It's Marisol. She's a Cessna one seventy two, nineteen seventy eight, white with a maroon stripe. That's silver tape on the glare shield, and it's staying there. The fuel handle sticks, the door pops, and the tachometer lies by fifty. I wrote it all down. She's a good airplane.`, name:`Biscuit`, role:`N4791E, a 1978 Cessna 172N in the club's Hangar Six at Eagle.`, firstChapter:1,
    look:`A 1978 Cessna 172N in side view: white high wing airplane with a faded maroon stripe down the side, N4791E on the tail, wheel fairings, a red beacon on the tail.`,
    sections:[
     {unlock:1, title:`What she is`, body:[`Biscuit is N4791E, a 1978 Cessna 172N owned by the Eagle Valley Flying Club and kept in Hangar Six. She's white with a maroon stripe, and the crack in her glare shield is held together with silver tape.`]},

@@ -231,6 +231,206 @@
     "session",
     "chesna"
    ]
+  },
+  {
+   "term": "Callum",
+   "ok": [
+    "callum",
+    "calum",
+    "kalum",
+    "callam",
+    "colum",
+    "column"
+   ],
+   "wrong": [
+    "collin",
+    "calvin",
+    "kellum"
+   ]
+  },
+  {
+   "term": "Jules",
+   "ok": [
+    "jules",
+    "jewels",
+    "joules"
+   ],
+   "wrong": [
+    "julie",
+    "joel"
+   ]
+  },
+  {
+   "term": "Tavo",
+   "ok": [
+    "tavo",
+    "tavoh",
+    "tabo",
+    "tavow"
+   ],
+   "wrong": [
+    "taco",
+    "tava",
+    "travel"
+   ]
+  },
+  {
+   "term": "Voss",
+   "ok": [
+    "voss",
+    "vos",
+    "vause"
+   ],
+   "wrong": [
+    "boss",
+    "foss",
+    "vase"
+   ]
+  },
+  {
+   "term": "Rourke",
+   "ok": [
+    "rourke",
+    "rorke",
+    "roark",
+    "rork",
+    "roarke"
+   ],
+   "wrong": [
+    "work",
+    "rook"
+   ]
+  },
+  {
+   "term": "Sasha",
+   "ok": [
+    "sasha",
+    "sacha",
+    "sascha"
+   ],
+   "wrong": [
+    "sash",
+    "natasha"
+   ]
+  },
+  {
+   "term": "Pryce",
+   "ok": [
+    "pryce",
+    "price",
+    "prices"
+   ],
+   "wrong": [
+    "prize",
+    "prices are"
+   ]
+  },
+  {
+   "term": "Talia",
+   "ok": [
+    "talia",
+    "tahlia",
+    "thalia",
+    "talya"
+   ],
+   "wrong": [
+    "italia",
+    "tilly"
+   ]
+  },
+  {
+   "term": "Nestor",
+   "ok": [
+    "nestor",
+    "nester"
+   ],
+   "wrong": [
+    "chester",
+    "mister"
+   ]
+  },
+  {
+   "term": "Dex",
+   "ok": [
+    "dex",
+    "decks",
+    "deks"
+   ],
+   "wrong": [
+    "desk",
+    "deck"
+   ]
+  },
+  {
+   "term": "Fruita",
+   "ok": [
+    "fruita",
+    "fruta",
+    "frutta",
+    "fruitta",
+    "fruit a"
+   ],
+   "wrong": [
+    "frida",
+    "fritter"
+   ]
+  },
+  {
+   "term": "Ptarmigan",
+   "ok": [
+    "ptarmigan",
+    "tarmigan"
+   ],
+   "wrong": [
+    "tarragon"
+   ]
+  },
+  {
+   "term": "Sawatch",
+   "ok": [
+    "sawatch",
+    "swatch",
+    "suwatch",
+    "so watch"
+   ],
+   "wrong": [
+    "stopwatch"
+   ]
+  },
+  {
+   "term": "Cirque",
+   "ok": [
+    "cirque",
+    "sirk",
+    "serk",
+    "circ",
+    "kirk"
+   ],
+   "wrong": [
+    "circus",
+    "sir"
+   ]
+  },
+  {
+   "term": "Bellows",
+   "ok": [
+    "bellows"
+   ],
+   "wrong": [
+    "pillows",
+    "below"
+   ]
+  },
+  {
+   "term": "Leadville",
+   "ok": [
+    "leadville",
+    "ledville"
+   ],
+   "wrong": [
+    "lead bill",
+    "deadville"
+   ]
   }
  ]
 }

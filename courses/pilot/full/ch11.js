@@ -155,7 +155,7 @@
           after:`March was three months back from June. The window was April and May, and June up to the day.`,
           why:`For a June test, the preceding 2 calendar months are April and May, plus June itself. March falls outside the window no matter what was flown in it.`},
         {t:`Fly all three hours with Sasha on the fourth, so it's fresh.`, s:1, d:{trust:0,conf:0,health:-1},
-          after:`Inside the window and legal. Three hours of steep turns on cracked ribs the day before is a tired man on the day.`,
+          after:`Inside the window and legal. Three hours of steep turns on cracked ribs the day before is a tired man on the day. Sasha spread them out instead.`,
           why:`It meets 61.109(a)(4). But one three hour session the day before the test, with injuries, works against the IMSAFE fatigue check and leaves no time to fix what the session turns up.`},
         {t:`Three short flights on rested days, every checkride task in each.`, s:3, best:true, d:{trust:3,conf:3,health:1},
           after:`Wednesday, Saturday, the next Tuesday. Steep turns, slow flight, stalls, the hood, short fields on her forty foot strip until I stopped flinching. One point two. One point one. One point one. She signed each one, then the endorsement for the test, and turned the book back around. <span class="said" data-who="Sasha">"I sign what I flew,"</span> Sasha said. <span class="said" data-who="Sasha">"I signed one for you in May with a hole in it. Not this one."</span>`,
@@ -257,7 +257,7 @@
           after:`Prop blast across a ramp full of people, and the danger still in front of me.`,
           why:`Adding power on a ramp sends prop blast at people and property behind the airplane, and it doesn't remove the danger in front of it.`},
         {t:`Keep rolling slowly. She'll step aside once she sees me coming.`, s:0, d:{trust:-3,conf:-1,health:-4},
-          after:`She was looking at me through a screen. She wasn't seeing me coming.`,
+          after:`She was looking at me through a screen. She wasn't seeing me coming. I stood on the brakes.`,
           why:`The pilot in command is responsible for people near the airplane. Counting on someone to move puts a person next to a turning propeller.`}
       ]},
     { id:`f11s4`, storyQuiet:true, domain:`Preflight`, task:`I.A`, title:`Night`, q:`The examiner asks about the nine night entries before I certify the application. What does the rule say I do?`,
@@ -514,7 +514,7 @@
     {q:`The surface temperature is 70°F and the dewpoint is 48°F. The approximate base of convective clouds is`, opts:[`5,000 feet AGL`,`5,000 feet MSL`,`8,800 feet AGL`], a:0, why:`Spread = 22°F. 22 ÷ 4.4 = 5, times 1,000 = 5,000 feet AGL. The estimate gives height above the ground, not sea level.`, task:`I.C`, domain:`Preflight`}
   ],
   closing:(s,all,G)=>[
-    `Talia had her short field, on the second try. Taxiing in, I saw Jules up on the roof with both arms over her head, the camera in one fist, yelling something I couldn't hear over the engine. I shut down where nobody was walking.`,
+    `Talia had her short field. It took a go around to get it. Taxiing in, I saw Jules up on the roof with both arms over her head, the camera in one fist, yelling something I couldn't hear over the engine. I shut down where nobody was walking.`,
     `10:58 AM.`,
     `Talia printed it in the conference room, signed it, and turned it around.`,
     `<prop type="doc" title="The paper" say="Temporary airman certificate. Brody, Callum. Private pilot. Airplane single engine land.">TEMPORARY AIRMAN CERTIFICATE<br>BRODY, CALLUM<br>PRIVATE PILOT<br>AIRPLANE SINGLE ENGINE LAND</prop>`,

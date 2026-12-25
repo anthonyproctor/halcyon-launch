@@ -32,7 +32,7 @@ for (const n of [1, 8, 9, 11, 12]) test(`chapter ${n}: from the lesson on, the l
   if (SHOTS) { await page.locator(".outcome").scrollIntoViewIfNeeded(); await page.screenshot({ path: `${SHOTS}/payload-ch${n}-take.png` }) }
   const L = await page.evaluate(() => [...document.querySelectorAll(".mentor .who, #meters, .secs, .kicker, .lessonintro")].map(e => e.textContent).join(" | "));
   for (const o of others) { expect(L).not.toContain(o); if (n > 8 || o[0] === "S") expect(L).not.toContain(o.split(" ")[0] + "'s") }
-  await expect(page.locator("#page .chart img, #page .scenepic img")).toHaveCount(0); expect(bad).toEqual([]);
+  expect(await page.locator("#page .chart img, #page .scenepic img").evaluateAll(L => L.map(i => i.getAttribute("src")).filter(u => !/courses\/pilot\/art\/.+\.jpg$/.test(u)))).toEqual([]); // its own paintings (2026-12-24), never the old book's drawings expect(bad).toEqual([]);
 });
 
 test("away from the chapter: no next teacher before chapter 9, no name while chapter 9's lesson is ahead, then Sasha", async ({ page }) => {
@@ -47,7 +47,7 @@ test("away from the chapter: no next teacher before chapter 9, no name while cha
 for (const [name, viewport] of [["390", { width: 390, height: 844 }], ["1280", { width: 1280, height: 900 }]]) for (const colorScheme of ["light", "dark"])
   test(`covers and Coming next at ${name}, ${colorScheme}`, async ({ page }) => {
     await page.setViewportSize(viewport); await page.emulateMedia({ colorScheme }); await open(page, "/#library");
-    const card = page.locator('.libcard[data-course="pilot"]'); await expect(card.locator(".libcover img")).toHaveCount(0); await expect(card.locator(".cvtype b")).toHaveText("Payload");
+    const card = page.locator('.libcard[data-course="pilot"]'); await expect(card.locator(".libcover img")).toHaveAttribute("src", /pilot\/art\/cover\.jpg$/);
     if (SHOTS) { await card.scrollIntoViewIfNeeded(); await page.screenshot({ path: `${SHOTS}/library-${name}-${colorScheme}.png` }) }
     await open(page, "/#upcoming"); const s = page.locator(".upshelf", { hasText: "No Cure, No Pay" }), f = page.locator(".upfinale");
     await expect(s).toContainText("Fully written"); await expect(s).toContainText("All 12 chapters out"); await expect(s).not.toContainText("In production"); await expect(f).toContainText("Fully written"); await expect(f).toContainText("12 of 12 chapters out"); await expect(f.locator("img")).toHaveCount(0); expect((await f.locator(".upcover").boundingBox()).height).toBeLessThan(320);

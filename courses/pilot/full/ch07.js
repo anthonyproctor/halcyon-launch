@@ -436,10 +436,10 @@
           after:`Red knob, all the way out. The engine quit, and the noise went with it. Wind over the wings. Abby breathing. Fuel off, all the way. My door handle. Unlatched. Master, I thought. Didn't get there. The horn didn't quit. Her nose was up. Her wings were level. She said Callum once, like you'd say it to wake somebody. Then the hill. White in the glass, and then white in the cabin.`,
           why:`Before an off airport landing: mixture to idle cutoff and the fuel selector or shutoff off to cut the fire risk, ignition off, master off once the flaps are set, and the doors unlatched so a bent frame can't trap you.`},
         {t:`Throw both doors wide open right now, and leave the engine running.`, s:0, d:{trust:-2,conf:-1,health:-3},
-          after:`Unlatched, not open. And a running engine full of fuel is the fire waiting for us.`,
+          after:`Unlatched, not open. And a running engine full of fuel is the fire waiting for us. I pulled the red knob.`,
           why:`Unlatch the doors so they can't jam, but don't fly with them flung open. And shut off the fuel before contact, because fuel is what burns.`},
         {t:`Ignition off, but leave the fuel on for a clean, quick stop.`, s:0, d:{trust:-2,conf:-1,health:-4},
-          after:`Fuel on is fuel in the lines, under pressure, when the wing folds.`,
+          after:`Fuel on is fuel in the lines when the wing folds. I left the key alone and shut the fuel off.`,
           why:`Shutting off the fuel is the step that matters most for fire. Mixture to idle cutoff and the fuel selector or shutoff off come first.`}
       ]}
   ],
