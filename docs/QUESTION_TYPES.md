@@ -65,3 +65,7 @@ Quizzes and exams aren't narrated today. `HalcyonQ.say(item, key)` and `HalcyonQ
 - **Match:** the question, the instruction, "The items." with numbers, "The letters." with letters. Then "1 goes with C." with both texts, for each item.
 - **Point:** the question, "The chart." with its `say`, each spot with its `say`. Then "The answer is spot B." and that spot.
 - **Pull:** the question, the line with "blank one" and "blank two" in the gaps, then "For blank one: over, under, or exactly on." Then the full line with the right words in it.
+
+## Typed numbers
+
+A drill field with a negative answer needs nothing special. On a touch screen every typed drill box has a plus and minus button, because a phone's number keypad may have no minus key, and it's on every box so it never gives the sign away. In a lab, set `kb:"text"` on a number question whose answer can be negative.

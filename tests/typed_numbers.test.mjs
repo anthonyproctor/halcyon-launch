@@ -1,0 +1,10 @@
+// Typed number answers (engine.js numBox, 2026-12-24): a negative one can be typed on a phone whose keypad has no minus key.
+import { test } from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs";
+const read = f => fs.readFileSync(new URL("../" + f, import.meta.url), "utf8"), eng = read("engine.js");
+const src = eng.slice(eng.indexOf("function numBox("), eng.indexOf('document.addEventListener("pointerdown",e=>{if(e.target.closest&&e.target.closest("[data-neg]")'));
+const { numBox, numFlip, numText } = new Function("esc", src + "\nreturn {numBox,numFlip,numText}")(s => String(s).replace(/"/g, "&quot;"));
+test("the button flips the sign and keeps the digits", () => { assert.equal(numFlip(""), "-"); assert.equal(numFlip("5"), "-5"); assert.equal(numFlip("-5"), "5"); assert.equal(numFlip("\u22122.96"), "2.96"); assert.equal(numFlip("-"), "") });
+test("a minus sign from any keyboard reads as a minus", () => { for (const v of ["-5", "\u22125", "\u20135", " - 5 "]) assert.equal(parseFloat(numText(v)), -5, v); assert.equal(numText("$1,200"), "1200") });
+test("every open box has the button, a clean name and no hint of the sign; a checked one doesn't have it", () => { const a = numBox("df0", 'Slope of <b>the line</b>'); assert.match(a, /aria-label="Slope of the line"/); assert.match(a, /<button type="button"[^>]*data-neg="df0"[^>]*aria-label="Plus or minus, Slope of the line" aria-pressed="false"/); assert.match(numBox("df0", "x", "-5"), /aria-pressed="true"/); assert.doesNotMatch(numBox("df0", "x", "-5", true), /button/) });
+test("a lab number question with a fixed negative answer asks for the full keyboard", () => { const w = {}; for (const c of ["cisa", "pilot", "pmp", "salvage"]) if (fs.existsSync(new URL(`../courses/${c}/labs.js`, import.meta.url))) new Function("window", read(`courses/${c}/labs.js`))(w);
+  let n = 0; (function walk(o) { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === "object") { if (o.type === "number") { n++; if (o.a < 0) assert.equal(o.kb, "text", o.id) } Object.values(o).forEach(walk) } })(w.HALCYON_LABS); assert.ok(n > 20) });
