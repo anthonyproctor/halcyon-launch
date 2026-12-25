@@ -18,7 +18,7 @@
     `Greer had shut us down at half past two that morning. There was a notice taped to the barge. Nobody was to touch that winch, and nobody had. But somebody had to stay and keep the oil in her, so Greer said that four of us could, and that was me and Peg and Clive, our engineer, and then Greer looked at the three of us and made it four.`,
     `It wasn't a day yet.`,
     `Greer was lying on my legs, with two fists in the back of my belt. No coat. Peg had a steel bar to go across the split, with a bolt at each end. She could only do it up when the split was shut. And when it was shut, it was shut on me.`,
-    `<span class="said" data-who="Tamsin">"How many goes do you need?"</span> I said.`,
+    `<span class="said" data-who="Tamsin" data-tone="Level, plain.">"How many goes do you need?"</span> I said.`,
     `<span class="said" data-who="Rigger" data-tone="Low, level, tight.">"Three,"</span> Peg said. She had a look at my arm. <span class="said" data-who="Rigger">"Sorry, love."</span>`
   ],
   lesson: {
@@ -574,7 +574,7 @@
       text:(s,all,G)=>[
         `There wasn't a moon. Robbie had the wheel. I was lying on the front with a lamp. Jory had got hold of my feet. I'd rung the coastguard with my chin.`,
         `<span class="said" data-who="Fraser" data-tone="Low, slow, steady.">"There's a red star,"</span> Fraser said, in my ear, <span class="said" data-who="Fraser" data-tone="Low, slow, steady.">"just come up, over Uist. She was right under it when she went. I'm looking at your light now. Come north. Come north a bit more. That's it. You're under it. You're on her line."</span>`,
-        `<span class="said" data-who="Tamsin">"How far along?"</span>`,
+        `<span class="said" data-who="Tamsin" data-tone="Level, low.">"How far along?"</span>`,
         `<span class="said" data-who="Fraser">"I can't give you far,"</span> Fraser said. <span class="said" data-who="Fraser">"I can only tell you which side."</span> He'd got nothing out there but his own two eyes, so there wasn't anything he wasn't allowed to say. <span class="said" data-who="Fraser">"And it's climbing. They don't keep still. I've got you for ten minutes, maybe."</span>`,
         `We went along it slowly, up one side of those swells and down the other. I kept seeing her. It'd be a bit of foam.`,
         `<span class="said" data-who="Fraser">"Tamsin,"</span> Fraser said. <span class="said" data-who="Fraser" data-tone="Low, tight, level.">"Your light's gone out."</span>`,

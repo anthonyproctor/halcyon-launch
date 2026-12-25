@@ -99,7 +99,7 @@
    "Marisol": {"voice": "en-us-csagent-10", "style": "A woman's voice. Blunt, plain, warm underneath.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88, "f0_low": 110, "f0_char_low": 120},
    "Pryce": {"voice": "Achernar", "style": "A woman's voice. Cool, crisp, dry.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88},
    "Talia": {"voice": "en-us-concierge-8", "style": "A woman's voice. Even, level, unhurried.", "run": true, "gender": "f", "sim_min": 0.92, "tone_sim_min": 0.88},
-   "Simone": {"voice": "Pulcherrima", "style": "A woman's voice. Dry, plain, exact.", "run": true, "gender": "f", "f0_low": 102, "f0_char_low": 112},
+   "Simone": {"voice": "Despina", "style": "A woman's voice. Dry, plain, exact.", "run": true, "gender": "f"},
    "Rourke": {"voice": "en-us-csagent-12", "style": "A man's voice. Low, flat, unhurried.", "run": true, "gender": "m"},
    "Dex": {"voice": "Zubenelgenubi", "style": "A man's voice. Loose, friendly, quick.", "run": true, "gender": "m"},
    "Nestor": {"voice": "en-us-concierge-10", "style": "A man's voice. Light Mexican Spanish accent. Plain, frightened.", "run": true, "gender": "m"},

@@ -12,10 +12,10 @@
     [`Kester`,`First officer of the <i>Halcyon</i>. He brought the soup.`]
   ],
   opening: [
-    `<span class="said" data-who="Jory" data-tone="Low, level, cold.">"Didn't do what?"</span> Jory said.`,
+    `<span class="said" data-who="Jory" data-tone="Level, cold, careful.">"Didn't do what?"</span> Jory said.`,
     `<span class="said" data-who="Tamsin" data-tone="Quiet, level.">"Put the ship on the rocks,"</span> I said. I said it quietly, because everybody up there had been told whose watch it was.`,
     `We were hanging off the ladder, the two of us, at half past two in the morning, with our teeth going. I DIDNT DO IT. She'd held that up over her head for the best part of an hour to keep it dry, and what I'd written back was LATER. I'd had a whole slate. She read it, and she put hers down behind her.`,
-    `<span class="said" data-who="Jory">"Do you believe her?"</span> Jory said.`,
+    `<span class="said" data-who="Jory" data-tone="Level, dry.">"Do you believe her?"</span> Jory said.`,
     `<span class="said" data-who="Tamsin">"She cheats at noughts and crosses,"</span> I said.`,
     `<span class="said" data-who="Jory">"That's not a no."</span>`,
     `It wasn't, was it?`,
@@ -357,7 +357,7 @@
         `That was two bottles of air, and the clip was exactly as tight as when we'd started. What had I said the job was? Get the door open, they said, and I had, too.`],
       opts:[
         {t:`Break the door down into jobs that fit into one dive, with one name on each of them.`, s:3, best:true, d:{trust:5,conf:3,health:5},
-          after:`So what was there to undo? They told me, both at once, and I counted it off on my fingers, and then on theirs. Four clips. Two hinges, and the jack, and somebody to hold the jack, and a wedge, and a bag to put the bits in, because somebody'd been kneeling on a bolt. That was ten, and any one of them you could do on one bottle. Everybody got a finger, and they had to tell me which one was theirs. The bottom clip only got the one. <span class="said" data-who="Tamsin">"What've I missed?"</span> I said, and I only said it to be polite. Robbie had come down with the tea. <span class="said" data-who="Lad">"Who opens it?"</span> Robbie said. I had a look. I'd got a man down for the bag, and nobody at all for opening the door. So that was eleven, and Dov had that one, and Robbie forgot to give anybody the tea.`,
+          after:`So what was there to undo? They told me, both at once, and I counted it off on my fingers, and then on theirs. Four clips. Two hinges, and the jack, and somebody to hold the jack, and a wedge, and a bag to put the bits in, because somebody'd been kneeling on a bolt. That was ten, and any one of them you could do on one bottle. Everybody got a finger, and they had to tell me which one was theirs. The bottom clip only got the one. <span class="said" data-who="Tamsin">"What've I missed?"</span> I said, and I only said it to be polite. Robbie had come down with the tea. <span class="said" data-who="Lad" data-tone="Plain, unsure.">"Who opens it?"</span> Robbie said. I had a look. I'd got a man down for the bag, and nobody at all for opening the door. So that was eleven, and Dov had that one, and Robbie forgot to give anybody the tea.`,
           why:`Keep splitting it, till every bit's got one owner and somebody could finish it in one go. And when you think you've got the lot, ask round, because you've missed one, and it'll be at the edges. All the pieces have got to add up to the whole job. That's a work breakdown structure.`},
         {t:`Give one of them the clips and the other one the hinges, and let the third man rest.`, s:1, d:{trust:2,conf:1,health:2},
           after:`That was three dives for the clips, and nobody knew which clip we were on. And then it was the jack. We all looked at each other.`,
@@ -366,7 +366,7 @@
           after:`Nobody undid anything. It was very peaceful, and at that rate we'd have been in there by Wednesday.`,
           why:`They didn't get in each other's way because there were two of them. It happened because nobody had said who was doing what. Fix that, and you can have both of them working.`},
         {t:`Tell them to talk to each other more, as they're only a foot apart down there anyway.`, s:0, d:{trust:-4,conf:-1,health:-2},
-          after:`<span class="said" data-who="Diver">"With what?"</span> the diver said. She'd got a mouthpiece in her hand, and she held it up.`,
+          after:`<span class="said" data-who="Diver" data-tone="Plain, dry.">"With what?"</span> the diver said. She'd got a mouthpiece in her hand, and she held it up.`,
           why:`It isn't manners. Two people were given one big job and no idea where one half stopped. Split it up and put a name on each piece, and there's nothing left to argue about under water.`}
       ]},
     { id:`f3s4`, storyQuiet:true, domain:`Process`, task:`R3`, code:`R3.2`, title:`Air for six`, q:`I've got thirty slates on the rail and air for six dives. Which ones get done?`,

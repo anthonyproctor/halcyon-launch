@@ -281,7 +281,7 @@ SAY_COURSE = {"pilot": {"1600Z": "sixteen hundred Zulu", "M03": "minus three", "
     "Basia": "BAH-shah", "BASIA": "BAH-shah",
     "Penryn": "pen-RIN",
     "WREN": "Wren"}}
-if course == "salvage" and int(spec.get("num") or 1) > 1: SAY_COURSE["salvage"].update({"Dov": "Doughv", "Dov said": "Doughv said", "DON'T KNOW. DOV'S IN": "Don't know. Doughv's in"})  # rhymes with stove: best of six spellings (2026-12-22); chapter 1 is recorded without it, and its requests must not change
+if course == "salvage": SAY_COURSE["salvage"].update({"Dov": "Doughv", "Dov said": "Doughv said", "DON'T KNOW. DOV'S IN": "Don't know. Doughv's in"})  # rhymes with stove: best of six spellings (2026-12-22); chapter 1 too since its 2026-12-24 retakes
 if SAY_COURSE.get(course):
     SAY.update(SAY_COURSE[course])
     SAY_RE = re.compile(r"(?<![\w-])(" + "|".join(map(re.escape, sorted(SAY, key=len, reverse=True))) + r")(?![\w-])")
