@@ -30,6 +30,7 @@ A library of choose-your-path certification courses. Each one is a short novel w
 - **Focus mode:** hides scores and meters and moves the lesson to the end of the chapter. You still make every decision.
 - **Ambience:** quiet scene-matched background sound under the reading narration.
 - **Cast voice samples:** each Cast page's Hear button plays a short line in the voice that book's narration uses. `.ttsvenv/bin/python tools/cast_samples.py <course>` (pmp, pilot, cisa) remakes any sample whose voice or style in `tools/gemini_voices.json`, or whose line, changed since it was made; `--check` only lists the stale ones. The lines and what each mp3 was made from are in `samples.json` next to the samples (`cast/v2/voice/`, `courses/<id>/cast/voice/`). Run it after recasting a character.
+- **Welcome page clips:** `python3 tools/make_welcome.py <course>` cuts a book's "Play the first page" clip from its recorded chapter 1 and writes it into `welcome.html`. Run it after chapter 1 is recorded, or recorded again, and `tools/r2_sync.py` has uploaded it.
 - Focus mode and Ambience follow your account. The in-app **Guide** explains every control, and the site installs to an iPhone home screen as an app.
 
 ## Courses

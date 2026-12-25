@@ -21,7 +21,8 @@ def chirp(start,dur,f0,f1,amp):
 def write(name,x,gain=0.5):
     if ONLY and name not in ONLY: return
     x=x/np.max(np.abs(x))*gain; pcm=(x*32767).astype("<i2").tobytes()
-    subprocess.run(["ffmpeg","-loglevel","error","-y","-f","s16le","-ar",str(SR),"-ac","1","-i","-","-c:a","libmp3lame","-b:a","64k",f"audio/amb/{name}.mp3"],input=pcm,check=True); print(name)
+    # lame itself, not ffmpeg (2026-12-25): ffmpeg 9.1 writes the wrong start delay into a 22 kHz mp3, so 24 ms of the encoder's lead-in played every time a loop came round
+    subprocess.run(["lame","--quiet","-r","-s",str(SR/1000),"--bitwidth","16","--signed","--little-endian","-m","m","--cbr","-b","64","-","audio/amb/"+name+".mp3"],input=pcm,check=True); print(name)
 # murmur: band-limited noise modulated at syllable rate
 def murmur(seed): m=shaped(band(250,2500,0.6),seed); mod=0.5+0.5*shaped(band(2,6),seed+1); return m*mod
 roomtone=shaped(band(20,600,1.0),1)
@@ -118,3 +119,41 @@ clicks2=np.zeros(N)
 for s in rng.uniform(0,L,5): n=int(.02*SR); i=int(s*SR); clicks2[(i+np.arange(n))%N]+=shaped(band(1500,5000),47)[:n]*np.hanning(n)
 hum2=sum((0.55**h)*np.sin(2*np.pi*120*h*t) for h in range(1,5))
 write("cabin", 0.8*shaped(band(80,2500,0.7),48)+0.15*hum2+0.05*np.sin(2*np.pi*7400*t)+0.25*clicks2,0.36)
+
+# ===== Caution Three (rally, 2026-12-25): a desert race. The open desert is "wind", above. No loop here has a beep, a click train or a tone that could be taken
+# for a warning, and the mined road in chapters 11 and 12 never plays any of them (engine.js AMB_RALLY_MINED): it gets the wind alone. =====
+def slow(k, seed, lo=0.0):
+    """a slow swell between lo and 1 that loops: a few whole cycles over L"""
+    r = np.random.default_rng(seed); x = sum(np.sin(2*np.pi*(t*j/L + r.uniform())) / j for j in range(1, k + 1)); x = (x - x.min()) / (x.max() - x.min()); return lo + (1 - lo) * x
+def sway(k, seed): x = slow(k, seed) * 2 - 1; return x - np.mean(x)
+def lowpassed(x, hi): X = np.fft.rfft(x); return np.fft.irfft(X / (1 + (f / hi) ** 4), n=N)
+def unit(x): return x / np.max(np.abs(x))
+# rallycar: inside Barbara: an old four cylinder working through the floor, its note wandering with the ground, gravel under her, air through the hole where the
+# windshield was, and a loose panel that rattles over the rough bits
+r4 = np.random.default_rng(50); base = round(3300 / 60 * 2 * L) / L; ph = 2*np.pi*(base*t + 0.09*base*np.cumsum(sway(9, 51)) / SR)
+motor = lowpassed(sum((0.8**h) * np.sin(h*ph + r4.uniform(0, 6.28)) for h in range(1, 12)) + 0.5*np.sin(0.5*ph), 420) * (0.8 + 0.2*slow(12, 52))
+rough = slow(14, 53, 0.35); stones = shaped(band(900, 5200, 0.5), 54) * np.clip(env_events(r4.uniform(0, L, 1500), 0.02), 0, 1.5)
+rattle = shaped(band(1100, 2600), 55) * np.clip(env_events(r4.uniform(0, L, 260), 0.05), 0, 1) * np.clip(rough - 0.55, 0, 1)
+write("rallycar", 0.5*unit(motor) + 0.55*shaped(band(30, 260, 1.2), 56)*rough + 0.3*unit(stones)*rough + 0.22*unit(rattle) + 0.28*shaped(band(300, 2600, 0.8), 57), 0.36)
+# camp: the race camp after dark: low wind, canvas moving, a generator a long way off, people talking two rows over, a small fire
+canvas = shaped(band(90, 900, 0.8), 60) * np.clip(env_events(np.random.default_rng(61).uniform(0, L, 16), 1.1, "sin"), 0, 1)
+gen = lowpassed(engine(1500, 62, rough=0.01), 190); fire = shaped(band(700, 5000, 0.4), 63) * np.clip(env_events(np.random.default_rng(64).uniform(0, L, 110), 0.03), 0, 1)
+write("camp", 0.55*shaped(band(40, 500, 1.1), 65)*slow(5, 66, 0.4) + 0.3*unit(canvas) + 0.10*unit(gen) + 0.16*lowpassed(murmur(67), 900) + 0.10*unit(fire), 0.62)
+# village: a street with people in it: talk all around, sparrows, a light breeze, a few goat bells up the hill
+bells = np.zeros(N); r7 = np.random.default_rng(70)
+for s in r7.uniform(0, L, 11):
+    k = np.arange(int(.5*SR))/SR; fr = r7.uniform(820, 1150); idx = (int(s*SR) + np.arange(k.size)) % N; bells[idx] += r7.uniform(.3, 1) * (np.sin(2*np.pi*fr*k) + 0.5*np.sin(2*np.pi*fr*2.71*k)) * np.exp(-k*14) * np.minimum(1, k*400)
+sparrows = np.zeros(N)
+for s in r7.uniform(0, L, 26):
+    for j in range(int(r7.integers(1, 4))): sparrows += chirp(s + j*0.16, 0.07, r7.uniform(3000, 3800), r7.uniform(3400, 4600), r7.uniform(.2, .7))
+write("village", 0.4*shaped(band(50, 800, 1.0), 71) + 0.55*murmur(72) + 0.35*lowpassed(murmur(74), 700) + 0.10*unit(sparrows) + 0.06*bells, 0.42)
+# cargo: in the belly of a big four engine propeller plane at night: the props beating slowly against each other, air over the skin, straps creaking
+props = sum(sum((0.62**h) * np.sin(2*np.pi*h*(round(68*L) + d)/L*t + d) for h in range(1, 6)) for d in (-7, 0, 5, 16))
+creak = shaped(band(260, 900, 0.4), 80) * np.clip(env_events(np.random.default_rng(81).uniform(0, L, 9), 0.7, "sin"), 0, 1)
+write("cargo", 0.42*unit(props) + 0.6*shaped(band(40, 1500, 0.9), 82) + 0.2*shaped(band(20, 90, 0.5), 83) + 0.10*unit(creak), 0.45)
+# sandstorm: a wall of wind with sand in it: a deep roar that leans and lets go, a howl round the edges, and grit hissing along the metal in sheets
+lean = slow(7, 90, 0.4); howl = shaped(band(330, 520), 91) * slow(9, 92) + 0.7*shaped(band(560, 740), 93) * slow(11, 94)
+write("sandstorm", 0.75*shaped(band(35, 700, 0.9), 95)*lean + 0.22*unit(howl) + 0.10*shaped(band(600, 2600, 0.6), 98)*lean + 0.42*shaped(band(1700, 9500, 0.2), 96)*slow(13, 97, 0.15)*lean, 0.48)
+# tent: Noa's lessons: a small canvas room at night with the wind outside it. Close, soft and nearly nothing
+flap = shaped(band(70, 420, 0.9), 100) * np.clip(env_events(np.random.default_rng(101).uniform(0, L, 7), 1.6, "sin"), 0, 1)
+write("tent", 0.7*shaped(band(25, 320, 1.1), 102)*slow(4, 103, 0.6) + 0.16*unit(flap) + 0.07*shaped(band(400, 2500, 0.7), 104), 0.62)

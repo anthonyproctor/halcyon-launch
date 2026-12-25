@@ -159,7 +159,7 @@ const chOf=p=>{const m=/(^|\/)ch(\d+)\.js$/.exec(p);return m?+m[2]:0};
 function bookFiles(c){if(c._files)return c._files;const core=[],ch=[],later=[],intros=c.intros?c.root+c.intros:null;let recaps=c.recaps?c.root+c.recaps:null;
   if(c.id==="pmp"){const P=window.HALCYON_V2;if(!P)return {core,ch,later,recaps,intros};
     (P.files||[]).forEach(f=>{const p="full/v2/"+f;if(/^ch\d+\.js$/.test(f))ch.push(p);else if(f==="cast.js")core.push(p);else if(f==="recaps.js")recaps=p;else later.push(p)});later.push("courses/pmp/guide.js","courses/pmp/review.js")}
-  else (c.scripts||[]).forEach(x=>{const p=c.root+x;if(/(^|\/)full\/ch\d+\.js$/.test(x))ch.push(p);else if(/(^|\/)(meta|cast)\.js$/.test(x))core.push(p);else later.push(p)});
+  else (c.scripts||[]).forEach(x=>{const p=c.root+x;if(/(^|\/)full\/ch\d+\.js$/.test(x))ch.push(p);else if(/(^|\/)(meta|cast|alt)\.js$/.test(x))core.push(p);else later.push(p)});
   if(c.guide&&c.id!=="pmp")later.push(c.root+c.guide); // a book's field guide or Glossary (courses.js guide: "guide.js"), with the rest of the book like PMP's
   if(c.map&&c.id!=="pmp")later.push(c.root+c.map); // a book's network map (courses.js map: "map.js", World > Map), the same way
   if(c.labs)core.push(c.root+c.labs);
@@ -3059,9 +3059,11 @@ addEventListener("resize",()=>narTicks());
 /* ===== chapter art + "In this scene" cast strip ===== */
 function REF_ART(){return COURSE.refArt||{}}
 function chapterArt(){if(!CH)return "";const n=TRACK==="full"?CH.num:REF_ART()[CH.num];if(!n)return "";const nn=String(n).padStart(2,"0");
-  const img=imgTag("art/full-ch"+nn,'alt=""',"this.parentNode.remove()");return img?`<div class="chart">${img}</div>`:""}
+  const img=imgTag("art/full-ch"+nn,artAlt("ch"+nn+"-banner"),"this.parentNode.remove()");return img?`<div class="chart">${img}</div>`:""}
 /* scene pictures (2026-12-08): courses/<id>/art/scenes/<key>.svg, key f<n>-lesson, the decision's id (f1s5) or f<n>-end for the debrief; only drawn when assets.js lists the file */
-function sceneArt(key){if(TRACK!=="full"||!CH||!key)return "";const img=imgTag("art/scenes/"+key,'alt="" loading="lazy"',"this.parentNode.remove()");return img?`<div class="chart scenepic">${img}</div>`:""}
+/* what a banner or scene picture shows, for a reader who can't see it: a book that has courses/<id>/alt.js (Caution Three). The others' pictures stay unannounced, as they were */
+function artAlt(key){const D=(window.HALCYON_DATA||{})[COURSE.id];return `alt="${esc((D&&D.alt&&D.alt[key])||"")}"`}
+function sceneArt(key){if(TRACK!=="full"||!CH||!key)return "";const img=imgTag("art/scenes/"+key,artAlt(key)+' loading="lazy"',"this.parentNode.remove()");return img?`<div class="chart scenepic">${img}</div>`:""}
 function castStrip(){
   const pg=$("page");if(!pg||!(TRACK==="full"||TRACK==="ref")||!castList().length)return;const old=pg.querySelector(".xray");if(old)old.remove();
   const scope=[...pg.querySelectorAll(".outcome").length?pg.querySelectorAll(".story p, .outcome .story p"):pg.querySelectorAll(".story p, .lesson .story p, .choice span")];
@@ -3096,9 +3098,16 @@ const AMB_ASEP=[["cabin",/\b(aboard|the Keel|the house|quarter (one|two|three|fo
 /* No Cure, No Pay: the wreck on the Anvil and the island beside it. Weather first, then a pump room, inside the hull (the big metal room, "hangar"),
    a van, a kitchen, the pub, a meeting; everything else, the lessons too, is the sea. No office, hospital or server room, and no crickets (night) */
 const AMB_SALVAGE=[["rain",/\b(rain(s|ed|ing)?|the storm|thunder|downpours?|squalls?|hail)\b/i],["wind",/\b(gales?|gusts?|gusting|the wind|windy|helicopters?)\b/i],["testcell",/\b(pump room|generators?|compressors?|pumps (ran|running|were running|going))\b/i],["hangar",/\b(engine room|below decks?|passageways?|corridors?|companionway|(cargo|number (one|two|three|four|five)) holds?|the hold|inside (the|her) (hull|wreck|ship)|air pocket|cofferdam|accommodation block)\b/i],["car",/\b(drove|driving|in the (van|car|truck|lorry)|the road)\b/i],["morning",/\b(kitchens?|kettle|sunrise)\b/i],["coffee",/\b(the pub|pub|café|cafe|canteen|hotel bar)(?!\w)/i],["briefing",/\b(courtroom|boardroom|conference room|meeting room|village hall|church hall)\b/i]];
-const AMB_BOOK={pilot:AMB_PILOT,asep:AMB_ASEP,salvage:AMB_SALVAGE}; // a book's own list; the rest share AMB_RULES (tests/book_features.test.mjs reads these keys)
-function ambFor(text,kind){const id=COURSE&&COURSE.id,brief=id==="pilot"||id==="asep";if(kind==="lesson")return PMP2()?"mission":id==="salvage"?"surf":brief?"briefing":"boardroom";for(const [k,re] of (PMP2()?AMB_PMP:AMB_BOOK[id]||AMB_RULES))if(re.test(text))return k;return id==="pilot"?"briefing":id==="salvage"?"surf":"office"}
+/* Caution Three: a desert race. Bare wind is the fallback and the first rule: anything about a mine, and the pages round the coffin, get wind and nothing else. Then the
+   cargo plane, the dust storm, a wedding and a village, inside a tent, inside Barbara, the camp. The phrases are the book's own (tests/rally_ambience.test.mjs holds every page). */
+const AMB_RALLY=[["wind",/\b(a mine|mined|the coffin|side of the airplane|I typed it again|the ramp up|get out of your cars|we hit the water)\b/i],["cargo",/\b(floor of an airplane|down that airplane|inside an airplane|whole airplane|loadmaster)\b/i],["sandstorm",/\b(the light went orange|all brown|there was brown|in the brown|through the brown|the brown opened|brown (wall|light)|(a|the) gust|gust sheet|getting worse by three|hit us from the side|over our roof|headlights behind us)\b/i],["village",/\b(a wedding|the bride('s)?|left in the village|the jack (was|went))\b/i],["tent",/\b((the|a|somebody's) cot|(one|foot of) sleeping bag|(under|around) the lantern|the tool chest|call Barcelona)\b/i],["rallycar",/\b(we were doing (sixty|seventy|ninety|eighty)|(he was|we're) doing ninety|(got|had) her up to|foot flat|foot on the brake|he pumped it|looked at the dash|third gear|ninety at|hairpin|two wheels|had (both hands on the wheel, up|the one hand|it in second)|foot off the gas|the last one, for a while|all four of them hit|cat off a counter|calling them by|passed seventeen|honked back|he turned her around|miles without a word|old gravel road|one word, Noa)\b|brake!/i],["camp",/\b((the|this|in|to|of|a) camp|Sully (said|was crying)|on Barbara's hood|the loudspeaker|behind the generator|gas line|a fire that night|the (cook tent|fire|cook)|that crooked three|the water truck|Florian waited|Sully's truck|chalk)\b/i]];
+/* Chapters 11 and 12 are the mined road, and what the road sounds like tells you nothing. So no page or lesson there gets anything but the wind, whatever its words say:
+   no engine, no gravel, no hum. Only the two pages at home in January, after the race, are let out. */
+const AMB_RALLY_MINED=[["morning",/\b(the one with the rooster on it|the feed store)\b/i]];
+const AMB_BOOK={pilot:AMB_PILOT,asep:AMB_ASEP,salvage:AMB_SALVAGE,rally:AMB_RALLY}; // a book's own list; the rest share AMB_RULES (tests/book_features.test.mjs reads these keys)
+function ambFor(text,kind){const id=COURSE&&COURSE.id,brief=id==="pilot"||id==="asep",rally=id==="rally",mined=rally&&CH&&CH.num>10;if(kind==="lesson")return PMP2()?"mission":id==="salvage"?"surf":rally?(mined?"wind":"tent"):brief?"briefing":"boardroom";for(const [k,re] of (PMP2()?AMB_PMP:mined?AMB_RALLY_MINED:AMB_BOOK[id]||AMB_RULES))if(re.test(text))return k;return id==="pilot"?"briefing":id==="salvage"?"surf":rally?"wind":"office"}
 window.__amb=(t,k)=>ambFor(t,k); window.__steps=c=>stepsBase(c); // for tests/scene_extras.spec.mjs
+window.__ambcur=()=>AMB.cur; // for tests/rally_media.spec.mjs
 window.__ambq=()=>({hush:!!AMB.hush,loud:AMB.els.filter(a=>!a.paused&&a.volume>0).length}); // for tests/hold.spec.mjs
 function fade(a,to,ms){const from=a.volume,t0=performance.now();const step=()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k<1)requestAnimationFrame(step);else if(to===0)a.pause()};requestAnimationFrame(step)}
 function ambSync(){
@@ -3355,8 +3364,9 @@ function renderUpcoming(){setTimeout(ambSync,0);TRACK="upcoming";CH=null;$("rail
    saved chapter is 0% without loading anything. COURSE is swapped only for the length of one synchronous call. */
 /* Library covers (UX step 3): the book's chapter art where it exists, otherwise a typeset cover on the book's own ground
    (Payload has none of its own yet: its art is still the old book's, tools/asset_manifest.mjs RETIRED) */
-const COVER_ART={salvage:()=>"courses/salvage/art/cover.jpg",pilot:()=>"courses/pilot/art/cover.jpg",pmp:n=>`art/v2/full-ch${String(n).padStart(2,"0")}.svg`,cisa:()=>"courses/cisa/art/full-ch01.svg",asep:n=>`courses/asep/art/full-ch${String(n).padStart(2,"0")}.svg`};
-function libCover(c,n){const art=COVER_ART[c.id],first=art&&art(1),src=art&&art(n||1);
+const COVER_ART={rally:()=>"courses/rally/art/cover.jpg",salvage:()=>"courses/salvage/art/cover.jpg",pilot:()=>"courses/pilot/art/cover.jpg",pmp:n=>`art/v2/full-ch${String(n).padStart(2,"0")}.svg`,cisa:()=>"courses/cisa/art/full-ch01.svg",asep:n=>`courses/asep/art/full-ch${String(n).padStart(2,"0")}.svg`};
+function libCover(c,n){const own=COVER_ART[c.id],art=own&&(!ASSETS||ASSETS.has(own(1)))?own:null, // a cover that isn't painted yet is the typeset one, not a broken picture
+  first=art&&art(1),src=art&&art(n||1);
   return `<span class="libcover cv-${esc(c.id)}" aria-hidden="true">${art?`<img src="${esc(src)}" alt="" loading="lazy" decoding="async"${src!==first?` onerror="this.onerror=null;this.src='${esc(first)}'"`:""}>`:`<span class="cvtype"><span class="cvexam">${esc(c.title||"")}</span><b>${esc(c.full_title||c.title)}</b></span>`}</span>`}
 function libBpHTML(bp,c,kind){if(bp.wait)return `<span class="libbp libwait" data-bpwait="${esc(c.id)}" data-bpkind="${kind||"card"}">${bpBarHTML({pct:0},"thin",true)}<span class="prog">Counting your progress</span></span>`;
   return kind==="cont"?`<span class="libbp">${bpBarHTML(bp,"thin",true)}</span>`:`<span class="libbp">${bpBarHTML(bp,"thin",true)}<span class="prog">${esc(bpLabel(bp))}</span></span>`}

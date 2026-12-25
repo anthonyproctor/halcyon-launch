@@ -1,0 +1,53 @@
+{
+ "audio": "audio",
+ "samples": {
+  "noa": {
+   "who": "Noa",
+   "line": "I stop talking, you lift. Anybody lifts. It isn't even a rule, it's just your foot."
+  },
+  "remy": {
+   "who": "Rémy",
+   "line": "I can drive with three wheels. I can drive with no lights. I can't drive with that. So talk."
+  },
+  "paz": {
+   "who": "Paz",
+   "line": "They give it back. You stop for a wreck, you get it back, that's the rule, it's the only nice one they've got."
+  },
+  "arnaud": {
+   "who": "Arnaud",
+   "line": "It is broken. It was broken yesterday. Please sit down, I have ten minutes."
+  },
+  "joaquim": {
+   "who": "Joaquim",
+   "line": "They take you out for that, if the doctors see it. So eat with this one."
+  },
+  "sully": {
+   "who": "Sully",
+   "line": "So the counter was off, and I went to push the button to zero it, and I don't think I pushed it hard."
+  },
+  "ilaria": {
+   "who": "Ilaria",
+   "line": "I used to sleep with him, in case nobody's said. He's wonderful. Then you need something."
+  },
+  "birgit": {
+   "who": "Birgit",
+   "line": "I was about to be upside down. I hate that. My name is Birgit."
+  },
+  "dassine": {
+   "who": "Dassine",
+   "line": "Clear is only when you can see through. He isn't my goat, you know."
+  },
+  "florian": {
+   "who": "Florian",
+   "line": "You have a hundred and eleven rules left to follow today. Please have a good time."
+  },
+  "baye": {
+   "who": "Uncle Baye",
+   "line": "They drew it from an airplane. I drove it."
+  },
+  "barbara": {
+   "who": "narrator",
+   "line": "Barbara couldn't do twelve miles in ten minutes downhill."
+  }
+ }
+}

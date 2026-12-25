@@ -59,6 +59,7 @@
         exam: `Flat against flat, all of it or part of it.` },
       { h: `Same order, every time`, screen: true,
         body: [`Under. On top. Sides. Ends. Count in your head and don't change the order, ever.`,
+          `<prop type="img" src="courses/rally/figs/dia-r9-order.svg" title="Diagram: The same order, every time" alt="One long block with arrows to every flat face, numbered in the order you count. 1 is under it. 2 is on top. 3 is the sides, the two long faces. 4 is the ends, the two small square faces. It only counts if it's flat against flat, all of it or part of it. An edge doesn't, a corner doesn't and the ground doesn't." w="360" h="410" say=""></prop>`,
           `<prop type="chart" kind="blocks" title="A small pile" boxes="0,0,0,1,3,1;1,0,0,1,3,1;2,0,0,1,3,1;0,0,1,3,1,1;0,1,1,3,1,1;0,0,2,3,1,1" labels="1:5,2:4,3:3,4:2"></prop>`,
           `There are six blocks. Three on the bottom run front to back. Two lie across them. One's on top.`,
           `<prop type="doc" title="Counted" say=""><table><tr><th>Block</th><th>Under</th><th>On top</th><th>Sides</th><th>Ends</th><th>Total</th></tr><tr><td>1, the very top</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>2, across, the front one</td><td>3</td><td>0</td><td>1</td><td>0</td><td>4</td></tr><tr><td>3, across, the back one</td><td>3</td><td>1</td><td>1</td><td>0</td><td>5</td></tr><tr><td>4, on the bottom, on the right</td><td>0</td><td>2</td><td>1</td><td>0</td><td>3</td></tr></table></prop>`,

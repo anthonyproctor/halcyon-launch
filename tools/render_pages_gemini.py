@@ -76,7 +76,8 @@ if not course:
     course = cwd[-1] if len(cwd) > 1 and cwd[-2] == "courses" else "pmp"
 # spoken forms for one book only: a key like "DEN" or "6/28" means something else elsewhere, and a global key would change other
 # books' recorded requests (2026-10-25, pilot listener pass 2)
-SAY_COURSE = {"pilot": {"1600Z": "sixteen hundred Zulu", "M03": "minus three", "DEN": "Denver", "1 SM": "one mile", "3 SM": "three miles", "25 NM": "twenty five miles",
+SAY_COURSE = {"rally": {"Baye": "Bye", "Baye's": "Bye's"},  # Uncle Baye rhymes with "my" (2026-12-25)
+              "pilot": {"1600Z": "sixteen hundred Zulu", "M03": "minus three", "DEN": "Denver", "1 SM": "one mile", "3 SM": "three miles", "25 NM": "twenty five miles",
     "61.89(a)(6)": "sixty one point eight nine, A six", "91.211(a)(1)": "ninety one point two one one, A one", "61.56(c)": "sixty one point five six, C",
     "61.43(e)": "sixty one point four three, E", "21.197": "twenty one point one ninety seven", "261.18(c)": "two sixty one point eighteen, C",
     "3.403": "three point four oh three", "43.3(g)": "forty three point three, G", "43.7(f)": "forty three point seven, F", "47.40": "forty seven point forty",

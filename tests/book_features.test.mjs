@@ -64,19 +64,12 @@ const GAPS = {
     welcome: "all",
   },
   rally: {
-    portraits: "all",
-    cover: "all",
-    banners: "all",
-    scenes: "all",
-    diagrams: "all",
     audio: "all",
     voices: "all",
-    ambience: "all",
     welcome: "all",
   },
   pilot: {
-    audio: [4, 5, 6, 7, 8, 9, 10, 11, 12],
-    welcome: "all",
+    audio: [5, 6, 7, 8, 9, 10, 11, 12],
   },
   cisa: {
     recaps: "all",

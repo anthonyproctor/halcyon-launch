@@ -5,19 +5,21 @@ import { test, expect } from "@playwright/test";
 import { relist } from "./fixtures/relist.mjs";
 
 const W = {}; new Function("window", (await import("node:fs")).readFileSync(new URL("../courses.js", import.meta.url), "utf8"))(W); const COURSES = W.HALCYON_COURSES;
-// Only No Cure, No Pay has a clip (2026-12-24); the first PMP book, which had the only one before it, was retired 2026-12-22. CISA and pilot (2026-12-20) and CPHIMS as No Match (2026-12-21) were rebuilt: text first, no audio yet (checked below)
+// The books on the page and which of them have a clip are read from welcome.html, so tools/make_welcome.py can add one without a change here (2026-12-25).
+const ROWS = [...(await import("node:fs")).readFileSync(new URL("../welcome.html", import.meta.url), "utf8").matchAll(/^\s*\{id:"(\w+)",.*?clip:(null|\{url:A\+"([^"]+)", from:([\d.]+), to:([\d.]+))/gm)].map(m => ({ id: m[1], url: m[3], from: +m[4], to: +m[5] })).filter(b => !COURSES.some(c => c.id === b.id && (c.retired || c.status !== "live"))), CLIPS = ROWS.filter(b => b.url);
+// No Cure, No Pay (2026-12-24) and Payload (2026-12-25) have clips; the first PMP book, which had the only one before it, was retired 2026-12-22. CISA and pilot (2026-12-20) and CPHIMS as No Match (2026-12-21) were rebuilt: text first, no audio yet (checked below)
 
 async function stubAudio(page) {
   await page.route("https://audio.strakesystems.com/**", r => r.fulfill({ status: 204, body: "" }));
 }
 
-test("renders the headline, the six books (one clip, the rest text first), no retired book, the not affiliated line, and no endorsement words", async ({ page }) => {
+test("renders the headline, the books (a clip where chapter 1 is recorded, the rest text first), no retired book, the not affiliated line, and no endorsement words", async ({ page }) => {
   const errs = []; page.on("pageerror", e => errs.push(String(e)));
   await stubAudio(page);
   await page.goto("/welcome");
   await expect(page.locator("h1")).toContainText("listening to a story");
-  await expect(page.locator(".book")).toHaveCount(6);
-  await expect(page.locator(".book .play")).toHaveCount(1); await expect(page.locator(".book[data-book=salvage] .play")).toHaveCount(1);
+  await expect(page.locator(".book")).toHaveCount(ROWS.length); expect(ROWS.length).toBeGreaterThanOrEqual(6);
+  await expect(page.locator(".book .play")).toHaveCount(CLIPS.length); for (const id of ["salvage", "pilot"]) expect(CLIPS.map(b => b.id)).toContain(id); await expect(page.locator(".book[data-book=salvage] .play")).toHaveCount(1);
   const salvage = COURSES.find(c => c.id === "salvage");
   await expect(page.locator(".book[data-book=salvage] h3")).toHaveText("No Cure, No Pay");
   await expect(page.locator(".book[data-book=salvage] .meta")).toHaveText("All 12 chapters out");
@@ -40,13 +42,13 @@ test("renders the headline, the six books (one clip, the rest text first), no re
     expect(n).toBeGreaterThanOrEqual(1);
     await expect(card.locator("h3")).toHaveText(title);
     await expect(card.locator(".hero-name")).toHaveText(`You play ${hero}`);
-    await expect(card.locator(".play")).toHaveCount(0);
+    const clip = CLIPS.find(b => b.id === id); await expect(card.locator(".play")).toHaveCount(clip ? 1 : 0);
     await expect(card.locator(".meta")).toHaveText(n >= 12 ? "All 12 chapters out" : `${n} of 12 chapters out`);
-    await expect(card.locator(".src")).toHaveText(`New. ${n >= 12 ? "All 12 chapters are" : n > 1 ? `The first ${n} chapters are` : "Chapter one is"} ready to read; the audiobook comes next.`);
+    await expect(card.locator(".src")).toHaveText(clip ? "Chapter 1, the opening page" : `New. ${n >= 12 ? "All 12 chapters are" : n > 1 ? `The first ${n} chapters are` : "Chapter one is"} ready to read; the audiobook comes next.`);
   }
   await expect(page.locator("#book option[value=pilot]")).toHaveText("Payload (private pilot)");
   await expect(page.locator("#book option[value=cphims]")).toHaveText("No Match (CPHIMS)");
-  await expect(page.locator("footer")).toContainText("aren't affiliated with or endorsed by PMI, HIMSS, ISACA, INCOSE, GitHub, Microsoft, LSAC, or the FAA");
+  await expect(page.locator("footer")).toContainText("aren't affiliated with or endorsed by PMI, HIMSS, ISACA, INCOSE, GitHub, Microsoft, LSAC,"); await expect(page.locator("footer")).toContainText("the FAA");
   await expect(page.locator("footer")).toContainText("ASEP is an INCOSE certification.");
   const text = await page.locator("body").innerText();
   expect(text).not.toMatch(/\bapproved\b|guarantee|PDU|official/i);
@@ -106,3 +108,14 @@ for (const width of [390, 1280]) for (const scheme of ["light", "dark"]) {
     expect(bg).toBe(scheme === "dark" ? "oklch(0.165 0.008 60)" : "oklch(0.97 0.01 82)"); // the app's --bg tokens (css/tokens.css, UX step 3)
   });
 }
+
+test("every clip plays the take that's on the audio host, and Payload's runs from its start to its end and stops", async ({ page }) => {
+  const files = JSON.parse((await import("node:fs")).readFileSync(new URL("../audio-manifest.json", import.meta.url), "utf8")).files;
+  for (const b of CLIPS) { const [, stem, hash] = /^(.*)\.([0-9a-f]{12})\.mp3$/.exec(b.url); expect(files[stem + ".mp3"], b.id).toBe(hash); expect(b.to - b.from).toBeGreaterThan(19) } // a chapter 1 recorded again needs tools/make_welcome.py again
+  const P = CLIPS.find(b => b.id === "pilot"); expect(P.to - P.from).toBeLessThanOrEqual(40.8);
+  await stubAudio(page); await page.goto("/welcome");
+  await page.evaluate(() => { const a = document.getElementById("clipaudio"); let t = 0, on = false; Object.defineProperty(a, "currentTime", { get: () => t, set: v => { t = v } }); Object.defineProperty(a, "readyState", { get: () => 4 }); Object.defineProperty(a, "paused", { get: () => !on });
+    a.play = () => { on = true; return Promise.resolve() }; a.pause = () => { on = false; a.dispatchEvent(new Event("pause")) }; window.__at = v => { t = v; a.dispatchEvent(new Event("timeupdate")) } });
+  const play = page.locator(".book[data-book=pilot] .play"); await play.click(); expect(await page.locator("#clipaudio").evaluate(a => a.currentTime)).toBe(P.from); await page.evaluate(v => window.__at(v), P.to - 1); await expect(play).toHaveAttribute("aria-pressed", "true");
+  await page.evaluate(v => window.__at(v), P.to + .1); await expect(play).toHaveAttribute("aria-pressed", "false"); expect(await page.locator("#clipaudio").evaluate(a => a.currentTime)).toBe(P.from);
+});
