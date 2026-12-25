@@ -126,12 +126,12 @@ test("a reader with a saved spot past the intro resumes there, card or no card",
   expect(await page.evaluate(() => window.__nar.audio.currentTime)).toBeLessThan(23);
 });
 
-test("a failed intros.js load leaves the chapter page working, with no card", async ({ page }) => {
+test("a failed intros.js load leaves the chapter page working, with no intro card", async ({ page }) => {
   await page.route(/intros\.js/, r => r.abort());
   await page.goto("/#pilot/full/1");
   await expect(page.locator("#page h1")).toBeVisible({ timeout: 40_000 });
   await expect(page.locator("#page")).toContainText("First light, on top of the Hourglass"); // Payload ch1's opening (2026-12-20)
-  await expect(page.locator("#recapcard")).toHaveCount(0);
+  await expect(page.locator("#page")).not.toContainText("Jules Brody, Dex Mahler"); // the intro card's cast list. Payload has recaps since 2026-12-24, so its recap card shows instead
 });
 
 // 12/14: a book that loads whole first (its home page, Continue, a resume) skipped intros.js, so the card never came.

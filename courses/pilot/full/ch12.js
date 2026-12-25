@@ -195,9 +195,9 @@
           why:`Weight and balance is computed, not assumed. Two adults, a bag and most of the fuel in a 172 come closer to the limit than people think, and the CG matters even when the weight is fine.`}
       ]},
     { id:`f12s6`, storyQuiet:true, domain:`Preflight`, task:`I.F`, title:`The envelope`, q:`Two men, a thirty one pound bag and thirty four gallons. How do I check the loading?`,
-      text:(s,all,G)=>[`He wanted the bag in his lap. His hand was already on the strap, the knuckles white.`,
+      text:(s,all,G)=>[`Both numbers were on the form now. Voss wanted the bag in his lap. His hand was already on the strap, the knuckles white.`,
         `<span class="said" data-who="Voss" data-tone="Soft, tight, clipped.">"It rides with me,"</span> Voss said.`,
-        `I spread the form on the wing. The sun was low enough now that my pencil threw a shadow across the numbers. Out past the runway the plateau was going blue along its top, and over it the storm stood up white and flat headed, farther east than it had been at Eagle. Moving. Not dead yet.`],
+        `I spread the form on the stabilizer. The sun was low enough now that my pencil threw a shadow across the numbers. Out past the runway the plateau was going blue along its top, and over it the storm stood up white and flat headed, farther east than it had been at Eagle. Moving. Not dead yet.`],
       opts:[
         {t:`Skip the sheet. Two men and a bag in a 172 is always fine.`, s:0, d:{trust:-2,conf:-1,health:-2},
           after:`Always is the word in the accident reports.`,
@@ -213,11 +213,11 @@
           why:`The computational method: list each weight and arm, work each moment, total the weights and moments, divide for the CG, and check it against the envelope at that weight. It's the only way to know the loading is legal.`}
       ]},
     { id:`f12s7`, storyQuiet:true, domain:`Preflight`, task:`II`, title:`The right seat`, q:`He wants us gone in five minutes. How much of the checklist do I run?`,
-      text:(s,all,G)=>[`He climbed into the right seat and pulled the door shut himself.`,
+      text:(s,all,G)=>[`He climbed into the right seat with his lap empty and pulled the door shut himself.`,
         `Tavo had given that seat away in April. To the bride. He'd kept the back for himself, singing. June nineteenth was two Saturdays off. I didn't know what Luz was doing with the day. I hadn't asked.`,
         `I briefed him anyway. The belt, the harness, the door and how it opens, every passenger, the rule says. He listened to all of it like a man being read his rights.`,
         `<span class="said" data-who="Voss" data-tone="Soft, tight, clipped.">"We're late,"</span> Voss said. <span class="said" data-who="Voss" data-tone="Soft, tight, clipped.">"He doesn't wait."</span>`,
-        `${(s.flags.rushedpreflight||G.rushedpreflight)?`In December I'd skipped half a walkaround in the cold because the light was going. Nothing had been wrong. That's how it gets you.`:`In December I'd walked all the way around her in the cold with the light going, because Abby was watching. Nothing had been wrong. I'd done it anyway.`}`],
+        `${(s.flags.rushedpreflight||G.rushedpreflight)?`In December I'd skipped half a walkaround in the cold because the light was going. There'd been ice in the fuel that day.`:`In December I'd walked all the way around her in the cold with the light going, because Abby was watching. There'd been ice in the fuel that day.`}`],
       opts:[
         {t:`The run up only. She flew an hour ago, and nothing's changed.`, s:0, d:{trust:-2,conf:-1,health:-2},
           after:`An hour ago was Eagle. The fuel had sat in the sun at Rifle since then.`,
@@ -299,7 +299,7 @@
     { id:`f12s11`, storyQuiet:true, domain:`Airport and flight`, task:`IV`, title:`The near fence`, q:`One mile final, and the aspen beyond the meadow sit higher than I do. Where do I decide on a go around?`,
       text:(s,all,G)=>[`8:03. Down the north slope of the plateau, power back, flaps coming down in steps, the meadow getting long.`,
         `Wind. Gusts off the dying storm, out of the northwest, in pieces. Crab, then not, then crab.`,
-        `The meadow ran uphill. You land a strip like that uphill and take off down it, and the far end is a wall. These aspen didn't stand at the far end. They started there and kept going, up the hill, all the way to the ridge. Sixty feet tall at the bottom, with the ground under them climbing.`,
+        `I'd warned Voss once already. If we got low in there, we weren't climbing out. The meadow ran uphill. You land a strip like that uphill and take off down it, and the far end is a wall. These aspen didn't stand at the far end. They started there and kept going, up the hill, all the way to the ridge. Sixty feet tall at the bottom, with the ground under them climbing.`,
         `8:32 on my hand. Twenty nine minutes of light.`],
       opts:[
         {t:`In the flare, if it looks wrong. Full power, then flaps twenty.`, s:0, d:{trust:-2,conf:-1,health:-4},
@@ -320,7 +320,7 @@
         `Then Voss sat up.`,
         `A pickup on the ranch road, a mile off, where the road came out of the trees. No lights. Parked where nobody parks. They'd be good, Pryce had said. They weren't good enough.`,
         `<span class="said" data-who="Voss" data-tone="Soft, quiet, level.">"There's a truck on the road,"</span> Voss said. Quietly. Then, in the voice he'd used over a man on a hangar floor in December: <span class="said" data-who="Voss" data-tone="Soft, gentle, unhurried.">"If we land, your sister's name is on every deposit you made. That's her, Callum. Not you."</span>`,
-        `A hundred feet, and the near fence still ahead. I could still go around. I'd said so myself, twice.`,
+        `A hundred feet, and the near fence still ahead. One more second to change my mind.`,
         `I didn't.`,
         `On Thursday he'd called her Juliana. Nobody calls her that. Like he kept a copy of her somewhere.`],
       opts:[

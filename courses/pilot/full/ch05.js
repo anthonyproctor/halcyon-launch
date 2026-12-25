@@ -224,7 +224,7 @@
           why:`Keeping quiet hides the hazard from the one other person who can help manage it. The errors were already showing, and "fly extra carefully" isn't a plan for an impairment you can't fully see.`}
       ]},
     { id:`f5s4`, storyQuiet:true, domain:`Preflight`, task:`I.H`, title:`It won't be me`, q:`"It won't be me." Which attitude is that, and what's its antidote?`,
-      text:(s,all,G)=>[`Hangar Six, after. Abby uncapped a marker and didn't write anything yet. <span class="said" data-who="Abby">"Up there, right before you called it. What were you thinking?"</span> Abby asked.`,
+      text:(s,all,G)=>[`Hangar Six, after. Abby uncapped a marker and didn't write anything yet. <span class="said" data-who="Abby">"Up there, right before your hands started. What were you thinking?"</span> Abby asked.`,
         `<span class="said" data-who="Callum">"It won't be me,"</span> I said.`,
         `<span class="said" data-who="Abby">"Which one is that, and what do you say back to it? Word for word,"</span> Abby said.`],
       opts:[
@@ -261,7 +261,7 @@
       text:(s,all,G)=>[`Tuesday, March 2. 5:58 AM, my condo.`,
         `Out the bedroom window the Gore Range was smoking, long white plumes streaming east off every ridge. I read wind loading for a living. I pulled the weather anyway, on the edge of the bed.`,
         `<prop type="doc" title="KEGE, Tuesday 5:53 AM" say="Eagle, five fifty three. Wind two seven zero at sixteen, gusting twenty seven. Peak wind thirty one, half an hour ago. The TAF: from sixteen hundred Zulu, two eight zero at twenty, gusting thirty two."><code>METAR KEGE 021253Z 27016G27KT 10SM FEW120 M04/M15 A3002 RMK AO2 PK WND 26031/1224<br><br>TAF KEGE 021120Z 0212/0312 27015G25KT P6SM FEW120<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FM021600 28020G32KT P6SM SCT120<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;FM030200 29010KT P6SM SKC</code></prop>`,
-        ...((s.flags&&s.flags.nopersonalmins)?[`My card was still blank on the kitchen counter. I'd told Abby I'd decide fresh every day, and this was a day. The lesson was at nine.`]:[`My card was taped over Biscuit's mag switch. WIND 10. GUSTS 5 OVER. The lesson was at nine.`])],
+        ...((s.flags&&s.flags.nopersonalmins)?[`I'd brought the blank card back on Monday, and Abby had stood there till I filled it in. It was taped over Biscuit's mag switch now. WIND 10. GUSTS 5 OVER. The lesson was at nine.`]:[`My card was taped over Biscuit's mag switch. WIND 10. GUSTS 5 OVER. The lesson was at nine.`])],
       opts:[
         {t:`Fly it. The stronger wind in the TAF doesn't come until four this afternoon.`, s:0, flag:`ignoredwind`, d:{trust:-2,conf:-2,health:-4},
           after:`Abby met me at the wing at nine with the windsock standing straight out behind her like it was pointing at me. <span class="said" data-who="Abby">"One lap. You'll learn something,"</span> Abby said. One trip around the pattern took eleven minutes, and I spent every one of them with both hands clamped on the yoke. <span class="said" data-who="Abby">"Sixteen hundred Zulu is nine o'clock in March. And read the first line. It was over your card before you got out of bed,"</span> Abby said on the ground.`,
@@ -312,7 +312,7 @@
           why:`A blocked vent means no air into the tank, which means no fuel flow, usually right when you least want it. Show the mechanic, clear it properly, and prove air moves through it. Here, looking closer found a crack.`}
       ]},
     { id:`f5s8`, storyQuiet:true, domain:`Preflight`, task:`I.B`, title:`Monday's part`, q:`The new vent tube comes Monday. What does that mean for Tuesday's trip?`,
-      text:(s,all,G)=>[`The new tube would come from Denver on Monday. Abby read the red tag. Drank her coffee.`,
+      text:(s,all,G)=>[`The tube was cracked, and the new one would come from Denver on Monday. Abby read Marisol's red tag on the yoke. Drank her coffee.`,
         `Tuesday was the cross country to Grand Junction, the one the logbook needed.`,
         `<span class="said" data-who="Abby">"Your trip. Your airplane. What does Monday mean for Tuesday?"</span> Abby asked.`],
       opts:[
@@ -344,7 +344,7 @@
         `My knee surgeon. She'd said June.`,
         `<!--scene-->`,
         `Tuesday, March 9. 7:40 AM, Hangar Six.`,
-        `The new vent was on Biscuit, signed off Monday. Next to her, with its cowling off and its panel open like a mouth, was Voss's gray 172.`,
+        `The new vent was on Biscuit, signed off Monday. Next to her, in for its annual, with its cowling off and its panel open like a mouth, was Voss's gray 172.`,
         `Marisol held up a sandwich bag with a toggle switch in it, the hardware store kind, two cut wires hanging off it.`,
         `<span class="said" data-who="Marisol">"Under the panel, by the right knee,"</span> Marisol said. <span class="said" data-who="Marisol">"It kills the position lights, the beacon, the strobes and the transponder, all at once. It's not on any drawing Cessna ever made."</span>`,
         `She wrote it in the gray 172's logbook while I watched. What she'd found, where, that she'd taken it out, and her certificate number.`,
@@ -383,11 +383,11 @@
           after:`<span class="said" data-who="Abby">"Ten degrees, dewpoint minus seven, wide open throttle?"</span> Abby asked, with her hand already on the throttle. <span class="said" data-who="Abby">"Carb heat just takes away more."</span>`,
           why:`Carb ice is most likely at low power in moist air, and unlikely on a full throttle roll in air this dry. Carb heat cuts power further. The fix for a slow roll at the abort point is to stop.`},
         {t:`Keep going. Nine thousand feet of runway will get her off eventually.`, s:1, d:{trust:0,conf:-1,health:-2},
-          after:`She got off, eventually, and climbed like she was carrying a piano. <span class="said" data-who="Abby">"Nine thousand feet of runway did that. You didn't,"</span> Abby said on the crosswind leg, flat.`,
-          why:`On a very long runway it probably works out, which is why this isn't the worst choice. But the airplane is down on power, the climb will be poor, and you ignored the decision point you set. Stopping costs a minute.`}
+          after:`My taxiway went by. Then the next one. The needle crawled, and the tach still hadn't come back, and Abby reached over and pulled the power to idle. I got on the brakes, a lot faster than I'd have been at my taxiway, and it took a lot more runway. <span class="said" data-who="Abby">"That was your stop. You drove past it,"</span> Abby said, flat.`,
+          why:`On a very long runway it probably works out, which is why this isn't the worst choice. But the airplane is down on power, the climb will be poor, and you ignored the decision point you set. Every knot past it makes the stop longer and harder on the tires. Stopping at it costs a minute.`}
       ]},
     { id:`f5s11`, storyQuiet:true, domain:`Preflight`, task:`II`, title:`Cord`, q:`The left main shows white cord where it skidded. What now?`,
-      text:(s,all,G)=>[`I'd heard that shriek. On the taxiway I set the brakes and got out into the wind to look. The left main had a flat spot on it the size of my palm, shiny where it had skidded, and in the middle of the shine the rubber was gone. Something white and stringy showed through, like the weave inside a bandage.`,
+      text:(s,all,G)=>[`I'd heard the left wheel shriek when we stopped. On the taxiway I set the brakes and got out into the wind to look. The left main had a flat spot on it the size of my palm, shiny where it had skidded, and in the middle of the shine the rubber was gone. Something white and stringy showed through, like the weave inside a bandage.`,
         `Abby came around and looked at it with me and didn't say anything.`],
       opts:[
         {t:`Write it up, and keep Biscuit here until a mechanic sees it.`, s:3, best:true, d:{trust:3,conf:3,health:3},

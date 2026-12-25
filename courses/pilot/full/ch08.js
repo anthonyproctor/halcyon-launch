@@ -385,7 +385,7 @@
           why:`High open ground is exposed to wind and cold, and it's a long climb on a bad knee. The way out is down the drainage, toward roads and people.`}
       ]},
     { id:`f8s11`, storyQuiet:true, domain:`Navigation and emergencies`, task:`VI`, title:`Water down`, q:`Thirty one percent, and a long way to a road. How do I find my way out?`,
-      text:(s,all,G)=>[`The side canyon ran north. Its floor was a creek under the snow, and I could hear it under there, talking in the same voice the whole way down.`,
+      text:(s,all,G)=>[`I went alone. The side canyon ran north. Its floor was a creek under the snow, and I could hear it under there, talking in the same voice the whole way down.`,
         `My right knee wouldn't straighten. I walked like a man going down a staircase that never ended, the bag on my back, the iPad against my ribs. Every hundred steps I stopped and counted to twenty and went again.`,
         `May first was sixteen days away. Fourteen thousand dollars. If I died in this canyon it came anyway, and it came for her. That got me another hundred steps. Then another.`,
         `Halfway down, the creek fell over a rock step, a frozen waterfall twice my height. No way around. I sat down at the lip with the bag in my lap and my locked knee out in front of me like a post, and slid. The ice took the seat out of my pants and dropped me in the snow at the bottom on my back, and for a while I lay there looking at the sky, deciding whether to get up.`,
