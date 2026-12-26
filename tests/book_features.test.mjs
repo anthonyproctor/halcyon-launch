@@ -69,7 +69,6 @@ const GAPS = {
     welcome: "all",
   },
   pilot: {
-    audio: [12],
   },
   cisa: {
     recaps: "all",
