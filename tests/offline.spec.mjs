@@ -118,7 +118,7 @@ async function openApp(page, route = "#pmp/listen") {
   await page.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 30_000 });
   // every book's scripts warmed. Since v109 the controlled reload below opens from the cache at once, so it no longer buys warm the time
   // a network first reload did; waiting for one book's chapter (CISA ch01) left the last book (AFOQT) half saved when a test went offline
-  await expect.poll(() => page.evaluate(async () => { const k = await caches.keys(), c = await caches.open(k.find(x => /^halcyon-v/.test(x))); for (const co of window.HALCYON_COURSES.filter(x => x.status === "live")) for (const x of co.scripts || []) if (!(await c.match("/" + co.root + x))) return false; return !!(await c.match("/courses/cisa/full/ch01.js")) }), { timeout: 30_000 }).toBe(true);
+  await expect.poll(() => page.evaluate(async () => { const k = await caches.keys(), c = await caches.open(k.find(x => /^halcyon-v/.test(x))); for (const co of window.HALCYON_COURSES.filter(x => x.status === "live" && !x.retired)) for (const x of co.scripts || []) if (!(await c.match("/" + co.root + x))) return false; return !!(await c.match("/courses/cisa/full/ch01.js")) }), { timeout: 30_000 }).toBe(true);
   await page.goto("about:blank"); await page.goto(P(route)); // the first load wasn't under the worker
   await expect(page.locator('.brow[data-b="1"]')).toBeVisible();
 }
@@ -337,7 +337,7 @@ test("same-origin fallback: with no audio host a saved chapter plays from this s
 
 test("every book opens offline, with its Listen page", async ({ page, browserName }) => {
   await openApp(page);
-  const ids = await page.evaluate(() => window.HALCYON_COURSES.filter(c => c.status === "live").map(c => c.id));
+  const ids = await page.evaluate(() => window.HALCYON_COURSES.filter(c => c.status === "live" && !c.retired).map(c => c.id));
   expect(ids.length).toBeGreaterThan(3);
   await goOffline(page, browserName);
   for (const id of ids) {
@@ -353,7 +353,7 @@ test("every book opens offline, with its Listen page", async ({ page, browserNam
 // signal, every book, and the whole book still arrives from the worker's copy behind the first screen
 test("every book's chapter page and the Library open offline, and each book fills in whole", async ({ page, browserName }) => {
   await openApp(page);
-  const ids = await page.evaluate(() => window.HALCYON_COURSES.filter(c => c.status === "live").map(c => c.id));
+  const ids = await page.evaluate(() => window.HALCYON_COURSES.filter(c => c.status === "live" && !c.retired).map(c => c.id));
   await goOffline(page, browserName);
   await page.goto("about:blank"); await page.goto(P("#library"));
   await expect(page.locator('#page .libcard[data-course="salvage"]')).toBeVisible({ timeout: 20_000 });

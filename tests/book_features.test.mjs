@@ -64,8 +64,6 @@ const GAPS = {
     welcome: "all",
   },
   rally: {
-    audio: [10, 11, 12],
-    voices: "all",
   },
   pilot: {
   },
@@ -84,20 +82,6 @@ const GAPS = {
     welcome: "all",
   },
   lsat: {
-    recaps: "all",
-    portraits: "all",
-    cover: "all",
-    banners: "all",
-    scenes: "all",
-    diagrams: "all",
-    labs: "all",
-    guide: "all",
-    voices: "all",
-    badges: "all",
-    ambience: "all",
-    welcome: "all",
-  },
-  afoqt: {
     recaps: "all",
     portraits: "all",
     cover: "all",

@@ -3,51 +3,243 @@
  "samples": {
   "noa": {
    "who": "Noa",
-   "line": "I'm Noa Winslow. I sit in the right seat of a race car and tell the driver what's coming, about one second before it gets there. I'm very good at it. I got one word wrong, one time. This is the same race, the same desert, and a much worse car."
+   "line": "I'm Noa Winslow. I sit in the right seat of a race car and tell the driver what's coming, about one second before it gets there. I'm very good at it. I got one word wrong, one time. This is the same race, the same desert, and a much worse car.",
+   "made": {
+    "hash": "38b5694775fcac38",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "en-us-zali",
+    "style": "A woman's voice. Quick, dry, warm underneath.",
+    "take": 0,
+    "takes": 4,
+    "sim": 0.984,
+    "prev_sim": null,
+    "centroid_lines": 1460,
+    "f0": 152,
+    "gender": "f",
+    "heard": 0.997,
+    "seconds": 15.9,
+    "date": "2026-12-26"
+   }
   },
   "remy": {
    "who": "Rémy",
-   "line": "I drive. Noa tells me where, and I go there. People say I'm hard on navigators. It isn't true. I am very soft on them. It's the ground that's hard."
+   "line": "I drive. Noa tells me where, and I go there. People say I'm hard on navigators. It isn't true. I am very soft on them. It's the ground that's hard.",
+   "made": {
+    "hash": "8b8bbea010b0b3a3",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Achird",
+    "style": "A man's voice. Light French accent. Warm, sincere, easy.",
+    "take": 1,
+    "takes": 4,
+    "sim": null,
+    "prev_sim": null,
+    "centroid_lines": 0,
+    "f0": 143,
+    "gender": "m",
+    "heard": 0.995,
+    "seconds": 9.8,
+    "date": "2026-12-26"
+   }
   },
   "paz": {
    "who": "Paz",
-   "line": "Hi! I'm Paz. Number sixty one. I've got a motorcycle, a sleeping bag and four bucks, and I'm going to beat people with helicopters. Hey, do you have any gum? Do you know what seven ninths is?"
+   "line": "Hi! I'm Paz. Number sixty one. I've got a motorcycle, a sleeping bag and four bucks, and I'm going to beat people with helicopters. Hey, do you have any gum? Do you know what seven ninths is?",
+   "made": {
+    "hash": "e5b35ad5a6202df6",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Leda",
+    "style": "A woman's voice. Fast, bright, big hearted, grown up.",
+    "take": 2,
+    "takes": 4,
+    "sim": null,
+    "prev_sim": null,
+    "centroid_lines": 0,
+    "f0": 246,
+    "gender": "f",
+    "heard": 0.942,
+    "seconds": 10.7,
+    "date": "2026-12-26"
+   }
   },
   "arnaud": {
    "who": "Arnaud",
-   "line": "Good evening. I am Arnaud Delorme. I make the route, I type the pages, and I apologize for the coffee. Everything you need to know about tomorrow is on the paper. Please read it."
+   "line": "Good evening. I am Arnaud Delorme. I make the route, I type the pages, and I apologize for the coffee. Everything you need to know about tomorrow is on the paper. Please read it.",
+   "made": {
+    "hash": "b3af793036baf9e6",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Charon",
+    "style": "A man's voice. Light French accent. Gentle, tired, exact.",
+    "take": 1,
+    "takes": 4,
+    "sim": null,
+    "prev_sim": null,
+    "centroid_lines": 0,
+    "f0": 107,
+    "gender": "m",
+    "heard": 0.996,
+    "seconds": 13.9,
+    "date": "2026-12-26"
+   }
   },
   "joaquim": {
    "who": "Joaquim",
-   "line": "I'm Joaquim. I'm winning, I think. Somebody will tell me. If you see a white car upside down, tell the girl in it she owes me twenty euros."
+   "line": "I'm Joaquim. I'm winning, I think. Somebody will tell me. If you see a white car upside down, tell the girl in it she owes me twenty euros.",
+   "made": {
+    "hash": "698d95ab3de65cda",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Iapetus",
+    "style": "A man's voice. Light Portuguese accent. Lazy, warm, sleepy.",
+    "take": 3,
+    "takes": 4,
+    "sim": null,
+    "prev_sim": null,
+    "centroid_lines": 0,
+    "f0": 126,
+    "gender": "m",
+    "heard": 0.941,
+    "seconds": 11.4,
+    "date": "2026-12-26"
+   }
   },
   "sully": {
    "who": "Sully",
-   "line": "I'm Sully. I fix her. The car, I mean. I'm fine, it's just dusty in here. Did you check your belts? Can I check your belts?"
+   "line": "I'm Sully. I fix her. The car, I mean. I'm fine, it's just dusty in here. Did you check your belts? Can I check your belts?",
+   "made": {
+    "hash": "3e3e87e0ad90901f",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sadaltager",
+    "style": "A man's voice. Soft, high, apologetic.",
+    "take": 0,
+    "takes": 4,
+    "sim": null,
+    "prev_sim": null,
+    "centroid_lines": 0,
+    "f0": 138,
+    "gender": "m",
+    "heard": 0.953,
+    "seconds": 13.7,
+    "date": "2026-12-26"
+   }
   },
   "ilaria": {
    "who": "Ilaria",
-   "line": "Ilaria Corso. I drive the clean one. I used to date Rémy, and I tell everyone, because otherwise he will, and he tells it badly."
+   "line": "Ilaria Corso. I drive the clean one. I used to date Rémy, and I tell everyone, because otherwise he will, and he tells it badly.",
+   "made": {
+    "hash": "661d67622b3d0192",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Despina",
+    "style": "A woman's voice. Light Italian accent. Cool, bored, quick.",
+    "take": 2,
+    "takes": 4,
+    "sim": null,
+    "prev_sim": null,
+    "centroid_lines": 0,
+    "f0": 182,
+    "gender": "f",
+    "heard": 0.995,
+    "seconds": 8.9,
+    "date": "2026-12-26"
+   }
   },
   "birgit": {
    "who": "Birgit",
-   "line": "This is Birgit. I fly the medical helicopter. If you can hear me, that's good. If you can see me, please tell me which way up I am. One moment. I'm eating."
+   "line": "This is Birgit. I fly the medical helicopter. If you can hear me, that's good. If you can see me, please tell me which way up I am. One moment. I'm eating.",
+   "made": {
+    "hash": "4c6ea761022de35d",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Achernar",
+    "style": "A woman's voice. Light Norwegian accent. Flat, precise, matter of fact.",
+    "take": 0,
+    "takes": 4,
+    "sim": null,
+    "prev_sim": null,
+    "centroid_lines": 0,
+    "f0": 182,
+    "gender": "f",
+    "heard": 1.0,
+    "seconds": 10.9,
+    "date": "2026-12-26"
+   }
   },
   "dassine": {
    "who": "Dassine",
-   "line": "I'm Dassine. I run a crew. We go ahead, and then you come, and then you say how easy the road was. You're welcome. Is this anybody's bread?"
+   "line": "I'm Dassine. I run a crew. We go ahead, and then you come, and then you say how easy the road was. You're welcome. Is this anybody's bread?",
+   "made": {
+    "hash": "594c52c9727916af",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Pulcherrima",
+    "style": "A woman's voice. Light North African accent. Slow, calm, dry.",
+    "take": 1,
+    "takes": 4,
+    "sim": null,
+    "prev_sim": null,
+    "centroid_lines": 0,
+    "f0": 142,
+    "gender": "f",
+    "heard": 0.971,
+    "seconds": 13.3,
+    "date": "2026-12-26"
+   }
   },
   "florian": {
    "who": "Florian",
-   "line": "I'm Florian. I start the race. I have read the rulebook, both parts. Please stay behind the line. Ten. Nine."
+   "line": "I'm Florian. I start the race. I have read the rulebook, both parts. Please stay behind the line. Ten. Nine.",
+   "made": {
+    "hash": "19a21ff6bdf0b321",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sadachbia",
+    "style": "A man's voice. Light Swiss German accent. Polite, careful, nervous.",
+    "take": 3,
+    "takes": 4,
+    "sim": null,
+    "prev_sim": null,
+    "centroid_lines": 0,
+    "f0": 142,
+    "gender": "m",
+    "heard": 1.0,
+    "seconds": 11.6,
+    "date": "2026-12-26"
+   }
   },
   "baye": {
    "who": "Uncle Baye",
-   "line": "They call me Uncle Baye. I'm not everybody's uncle. I used to drive a truck. Quiet, please, there's a song on."
+   "line": "They call me Uncle Baye. I'm not everybody's uncle. I used to drive a truck. Quiet, please, there's a song on.",
+   "made": {
+    "hash": "a3b18a4e80072b21",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Algenib",
+    "style": "A man's voice. Light North African accent. Quiet, dry, few words.",
+    "take": 0,
+    "takes": 4,
+    "sim": null,
+    "prev_sim": null,
+    "centroid_lines": 0,
+    "f0": 99,
+    "gender": "m",
+    "heard": 0.964,
+    "seconds": 11.6,
+    "date": "2026-12-26"
+   }
   },
   "barbara": {
    "who": "narrator",
-   "line": "She doesn't talk. She makes a noise. Then she makes a different noise, and that's when you pull over."
+   "line": "She doesn't talk. She makes a noise. Then she makes a different noise, and that's when you pull over.",
+   "made": {
+    "hash": "b4fe9f68000701f5",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "en-us-zali",
+    "style": "A woman's voice. Low, dry and warm, telling one friend what happened to her. Natural pace, room between sentences.",
+    "take": 3,
+    "takes": 4,
+    "sim": null,
+    "prev_sim": null,
+    "centroid_lines": 0,
+    "f0": 160,
+    "gender": "f",
+    "heard": 1.0,
+    "seconds": 6.4,
+    "date": "2026-12-26"
+   }
   }
  }
 }
