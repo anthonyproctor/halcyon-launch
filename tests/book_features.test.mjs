@@ -64,7 +64,7 @@ const GAPS = {
     welcome: "all",
   },
   rally: {
-    audio: [7, 8, 9, 10, 11, 12],
+    audio: [10, 11, 12],
     voices: "all",
   },
   pilot: {
