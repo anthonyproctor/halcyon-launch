@@ -35,14 +35,9 @@ test("a page that names a mine gets the wind in any chapter, and lessons before 
 test("the race's loops are made by tools/ambience.py, and no loop is asked for that isn't", () => {
   const src = read("tools/ambience.py"); for (const [k] of [...w.AMB_RALLY, ...w.AMB_RALLY_MINED, ["tent"], ["wind"]]) assert.match(src, new RegExp(`write\\("${k}"`), k);
 });
-test("Hear buttons: every person in the cast has a line for tools/cast_samples.py, word for word from the book", () => {
+test("Hear buttons: everybody in the cast has a sample line, and it's the introduction the page shows (as in Payload and No Cure, No Pay)", () => {
   const M = JSON.parse(read("courses/rally/cast/voice/samples.json")).samples, V = JSON.parse(read("tools/gemini_voices.json")).courses.rally; assert.deepEqual(Object.keys(M).sort(), Array.from(D.cast, p => p.id).sort());
-  // the punctuation before "he said" is a comma in the book and the end of the sentence here, so words are compared, in order, inside one paragraph
-  const key = s => plain(s).toLowerCase().replace(/’/g, "'").replace(/[^a-z0-9' ]/g, " ").replace(/\s+/g, " ").trim(), paras = {};
-  for (let n = 1; n <= 12; n++) paras[n] = read(`courses/rally/full/ch${nn(n)}.js`).split("\n");
-  for (const id in M) { const { who, line } = M[id]; assert.ok(V[who], `${id}: ${who} has a voice`); let at = 0;
-    for (let n = 1; n <= 12 && !at; n++) for (const p of paras[n]) { const said = who === "narrator" ? p : [...p.matchAll(/data-who=\\?"([^"\\]+)[^>]*>(.*?)<\/span>/g)].filter(m => m[1] === who).map(m => m[2]).join(" "); if (key(said).includes(key(line))) { at = n; break } }
-    assert.ok(at, `${id}: "${line}" isn't in the book`); if (id !== "florian") assert.ok(at <= 3, `${id}: chapter ${at}`) } // Florian only counts down before chapter 6
+  for (const p of D.cast) { assert.ok(V[M[p.id].who], `${p.id}: ${M[p.id].who} has a voice`); assert.equal(M[p.id].line, p.intro, p.id) }
 });
 test("the alt text of the pictures goes with pictures this book can have", () => {
   run("courses/rally/alt.js"); const ids = new Set(FULL.flatMap(c => [`ch${nn(c.num)}-banner`, ...c.scenes.map(s => s.id)])), A = w.HALCYON_DATA.rally.alt;
