@@ -121,6 +121,7 @@ footer p{margin:0 0 8px}
       <label for="book">The book you want first
         <select id="book" name="book">
           <option value="any">Any of them</option>
+          <option value="rally">Caution Three (AFOQT)</option>
           <option value="pmp">The Halcyon Launch (PMP)</option>
           <option value="salvage">No Cure, No Pay (PMP)</option>
           <option value="cphims">No Match (CPHIMS)</option>
@@ -137,7 +138,7 @@ footer p{margin:0 0 8px}
   </section>
 
   <footer>
-    <p>These books are independent study stories. They aren't affiliated with or endorsed by PMI, HIMSS, ISACA, INCOSE, GitHub, Microsoft, LSAC, or the FAA, and they don't promise a passing score.</p>
+    <p>These books are independent study stories. They aren't affiliated with or endorsed by PMI, HIMSS, ISACA, INCOSE, GitHub, Microsoft, LSAC, the FAA, or the Air Force, and they don't promise a passing score.</p>
     <p>PMP and PMBOK are registered marks of the Project Management Institute, Inc. CPHIMS is a registered mark of HIMSS. LSAT and LawHub are trademarks of LSAC. CISA is a registered mark of ISACA. ASEP is an INCOSE certification.</p>
     <p>Narration uses synthetic voices.</p>
   </footer>
@@ -150,6 +151,7 @@ footer p{margin:0 0 8px}
   var A = "https://audio.strakesystems.com/";
   // the first page of chapter one of each book, clipped at a sentence end. A book with no recorded audio yet has clip null.
   var BOOKS = [
+    {id:"rally", hero:"Noa Winslow", cert:"AFOQT", clip:{url:A+"courses/rally/audio/pages/f1/open.85a7d5102bb4.mp3", from:5.4, to:45.3, src:"Chapter 1, the opening page"}},
     {id:"pmp", hero:"Sam Okafor", cert:"PMP", clip:{url:A+"audio/v2/pages/f1/open.1bc4e1f78ae1.mp3", from:0, to:42.6, src:"Chapter 1, the opening page"}},
     {id:"salvage", hero:"Tamsin Pascoe", cert:"PMP", clip:{url:A+"courses/salvage/audio/pages/f1/open.22caa84d56bf.mp3", from:0, to:62.4, src:"Chapter 1, the opening page"}},
     {id:"cphims", hero:"Declan Briggs", cert:"CPHIMS", clip:null}, // rebuilt as No Match 2026-12-21: chapter 1 is out, and its audio isn't recorded yet
