@@ -59,7 +59,7 @@ C.cast.push(
  },
  {
    id:`selby`,
-   intro:`Hello, it's Bastian. Bastian Selby. The Halcyon's my ship, I'm afraid. I'm no use on a wreck, I'd only be in the way, so what I do is ring people up and ask how they're getting on. Have you eaten? Nobody ever has. Go and get something hot, love, and ring me back after. I'll be up.`,
+   intro:`Hello, it's Bastian. Bastian Selby. The Halcyon's my ship, I'm afraid. I'm no use on a wreck, I'd only be in the way, so what I do is call people up and ask how they're getting on. Have you eaten? Nobody ever has. Go and get something hot, love, and call me back after. I'll be up.`,
    name:`Bastian Selby`,
    role:`Owner of the Halcyon, 43.`,
    firstChapter:1,
@@ -70,7 +70,7 @@ C.cast.push(
        unlock:1,
        title:`The owner`,
        body:[
-         `A tired, kind voice on the phone. He rang Tamsin when nobody else would, and he asked if she'd had breakfast.`
+         `A tired, kind voice on the phone. He called Tamsin when nobody else would, and he asked if she'd had breakfast.`
        ]
      },
      {
@@ -89,7 +89,7 @@ C.cast.push(
    role:`Harbormaster on Skarra, 50.`,
    firstChapter:1,
    speaker:`Una`,
-   look:`Woman, 50, straight backed, a long silver plait, an old oilskin.`,
+   look:`Woman, 50, straight backed, a long silver braid, an old oilskin.`,
    sections:[
      {
        unlock:1,
@@ -171,10 +171,10 @@ C.cast.push(
    id:`murdo`,
    intro:`Murdo MacAulay, I'm on the crane! You'll hear me before you see me. I do sing, aye. Nobody's asked me to, and one or two have asked me not to. If you're ever dangling off something and a big hook comes down past your nose, that's me, pal. Just clip on, and I'll find you somewhere nice to sit.`,
    name:`Murdo MacAulay`,
-   role:`Crane operator, 23.`,
+   role:`Crane operator, 26.`,
    firstChapter:1,
    speaker:`Murdo`,
-   look:`Man, 23, red hair, huge hands, no hood in any weather.`,
+   look:`Man, 26, red hair, huge hands, no hood in any weather.`,
    sections:[
      {
        unlock:1,
@@ -190,7 +190,7 @@ C.cast.push(
  },
  {
    id:`ines`,
-   intro:`I am Inês Duarte, second officer of the Halcyon. It's written with a hat on the E. People leave off the hat, and I put it back. I have a torch and the top bunk, and I've been winning at noughts and crosses. She thinks I cheat. She's on the other side of the glass, so what can she do?`,
+   intro:`I am Inês Duarte, second officer of the Halcyon. It's written with a hat on the E. People leave off the hat, and I put it back. I have a flashlight and the top bunk, and I've been winning at tic tac toe. She thinks I cheat. She's on the other side of the glass, so what can she do?`,
    name:`Inês Duarte`,
    role:`Second officer of the Halcyon, 28.`,
    firstChapter:2,
@@ -201,14 +201,14 @@ C.cast.push(
        unlock:2,
        title:`Behind the glass`,
        body:[
-         `She's been in the last corner of a cabin since the ship went over, on the end of the top bunk with a torch. She breathed on the window and put the hat back on her name with one finger.`,
+         `She's been in the last corner of a cabin since the ship went over, on the end of the top bunk with a flashlight. She breathed on the window and put the hat back on her name with one finger.`,
          `She can't hear anything through the steel. One flash is yes and two is no.`
        ]
      },
      {
        unlock:2,
        title:`How she plays`,
-       body:[`She cheats at noughts and crosses, and she'd like a cheese sandwich. No onion.`]
+       body:[`She cheats at tic tac toe, and she'd like a cheese sandwich. No onion.`]
      },
      {
        unlock:3,
@@ -221,7 +221,7 @@ C.cast.push(
  },
  {
    id:`kester`,
-   intro:`I'm Kester. I was first officer on the Halcyon. I've brought soup out for everybody, and proper mugs, because it doesn't taste right out of plastic. Do take one. They're hot, so hold it by the handle. If I'm slow to answer you, I'm sorry. I like to get a thing right. I would like the mugs back, when you've finished.`,
+   intro:`I'm Kester. I was first officer on the Halcyon. I've brought soup out for everybody, and real mugs, because it doesn't taste right out of plastic. Do take one. They're hot, so hold it by the handle. If I'm slow to answer you, I'm sorry. I like to get a thing right. I would like the mugs back, when you've finished.`,
    name:`Kester`,
    role:`First officer of the Halcyon, 36.`,
    firstChapter:2,
@@ -232,7 +232,7 @@ C.cast.push(
        unlock:2,
        title:`The soup`,
        body:[
-         `He got the twelve of them off the ship. He came out to the wreck with soup and proper mugs. Whatever you say to him, you wait a second for the answer.`
+         `He got the twelve of them off the ship. He came out to the wreck with soup and real mugs. Whatever you say to him, you wait a second for the answer.`
        ]
      }
    ],
@@ -266,10 +266,10 @@ C.cast.push(
    id:`fraser`,
    intro:`Fraser. I mind a radar for the rocket range, nights mostly, in a hut at the far end of Skarra. It's me and a kettle and whatever's going by. I can't tell you what I've seen. I can tell you there's a form. If you've walked all the way out here in the dark, you'd better have a cup of tea first.`,
    name:`Fraser`,
-   role:`Minds a radar at the rocket range, 32.`,
+   role:`Minds a radar at the rocket range, 33.`,
    firstChapter:5,
    speaker:`Fraser`,
-   look:`Man, 32, dark hair, very dark eyes, a broken nose, a wool jumper with a hole in it.`,
+   look:`Man, 33, dark hair, very dark eyes, a broken nose, a wool sweater with a hole in it.`,
    sections:[
      {
        unlock:5,
@@ -289,12 +289,12 @@ C.cast.push(
    role:`The quiet diver, the third of Dov's three.`,
    firstChapter:6,
    speaker:`Quiet diver`,
-   look:`Woman, 20s, pale hair in a short plait, watchful.`,
+   look:`Woman, 20s, pale hair in a short braid, watchful.`,
    sections:[
      {
        unlock:6,
        title:`Forty words`,
-       body:[`She's from Gdynia, and she hasn't got much English. She's fine in the water, where nobody talks.`]
+       body:[`She's from Gdynia, and she doesn't have much English. She's fine in the water, where nobody talks.`]
      }
    ],
    quote:{unlock:6, text:`Is not there.`},
@@ -302,7 +302,7 @@ C.cast.push(
  },
  {
    id:`maureen`,
-   intro:`Hello, my bird, it's Maureen, down in Falmouth. I was married to Wilf. I ring Tamsin once a year, on the day, and I don't keep her long. She thinks I don't know who sends me an envelope on the first of the month. Well, it comes with fish scales in it. I've never said. I just give the postman a look.`,
+   intro:`Hello, my bird, it's Maureen, down in Falmouth. I was married to Wilf. I call Tamsin once a year, on the day, and I don't keep her long. She thinks I don't know who sends me an envelope on the first of the month. Well, it comes with fish scales in it. I've never said. I just give the mailman a look.`,
    name:`Maureen`,
    role:`Wilf's widow, in Falmouth.`,
    firstChapter:7,
@@ -312,7 +312,7 @@ C.cast.push(
      {
        unlock:7,
        title:`The day`,
-       body:[`She rings Tamsin once a year, and she knows whose envelopes smell of fish.`]
+       body:[`She calls Tamsin once a year, and she knows whose envelopes smell of fish.`]
      }
    ],
    quote:{unlock:7, text:`Yours comes on the first.`},
@@ -339,7 +339,7 @@ C.cast.push(
    role:`Checks wires for a living.`,
    firstChapter:8,
    speaker:`Surveyor`,
-   look:`Man, 60s, narrow, gray, big scarred hands, a lamp round his neck and a square of carpet under his arm.`,
+   look:`Man, 60s, narrow, gray, big scarred hands, a lamp around his neck and a square of carpet under his arm.`,
    sections:[
      {
        unlock:8,
@@ -354,7 +354,7 @@ C.cast.push(
  },
  {
    id:`pumphand`,
-   intro:`Angus. I look after the pumps. When they're running nobody knows I'm here, and that suits me fine. I'm not a big talker. I did have the football on, or I was trying to. You wouldn't think you could get in much bother that way, looking for a football match. You'd be surprised.`,
+   intro:`Angus. I look after the pumps. When they're running nobody knows I'm here, and that suits me fine. I'm not a big talker. I did have the football on, or I was trying to. You wouldn't think you could get in much bother that way, looking for a soccer score. You'd be surprised.`,
    name:`Angus`,
    role:`The pump hand.`,
    firstChapter:8,
@@ -363,8 +363,8 @@ C.cast.push(
    sections:[
      {
        unlock:8,
-       title:`The football`,
-       body:[`He looks after the pumps. He was only trying to find the football on his phone.`]
+       title:`The soccer score`,
+       body:[`He looks after the pumps. He was only trying to find the soccer score on his phone.`]
      }
    ],
    quote:{unlock:8, text:`I thought somebody would say.`},
@@ -377,7 +377,7 @@ C.cast.push(
    role:`Skipper of the tug Bryony.`,
    firstChapter:9,
    speaker:`Lorne`,
-   look:`Man, 58, big gray beard, bad knees, a thick jumper and a carrier bag of paperbacks.`,
+   look:`Man, 58, big gray beard, bad knees, a thick sweater and a carrier bag of paperbacks.`,
    sections:[
      {
        unlock:9,
@@ -415,7 +415,7 @@ C.cast.push(
    role:`Nineteen, and new.`,
    firstChapter:10,
    speaker:`New hand`,
-   look:`Person, 19, slight, short brown hair, big ears, a thin hoodie, arms wrapped round themselves.`,
+   look:`Person, 19, slight, short brown hair, big ears, a thin hoodie, arms wrapped around themselves.`,
    sections:[
      {
        unlock:10,
@@ -438,7 +438,7 @@ C.cast.push(
    role:`He's from Peterhead, and he checks things.`,
    firstChapter:10,
    speaker:`Man with the hammer`,
-   look:`Man, 50s, square, bald, ear defenders round his neck, a small hammer in his hand.`,
+   look:`Man, 50s, square, bald, ear defenders around his neck, a small hammer in his hand.`,
    sections:[
      {
        unlock:10,

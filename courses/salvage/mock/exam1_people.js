@@ -170,7 +170,7 @@
     },
     {
       q:`Ten minutes before a client demo, two team members start a heated argument about who booked the only meeting room. What should the project manager do?`,
-      why:`It's a small matter at a bad moment, so take the heat out of it now and deal with it properly later. Making a ruling in front of a client embarrasses somebody. Smoothing it over is only a start, so do come back to it.`,
+      why:`It's a small matter at a bad moment, so take the heat out of it now and deal with it later. Making a ruling in front of a client embarrasses somebody. Smoothing it over is only a start, so do come back to it.`,
       task:`P2`,
       domain:`People`,
       approach:`agile`,
@@ -771,7 +771,7 @@
       approach:`predictive`
     },
     {
-      q:`In the wind farm road case, a reporter rings the site foreman to ask about the old wall. What should the foreman do?`,
+      q:`In the wind farm road case, a reporter calls the site foreman to ask about the old wall. What should the foreman do?`,
       why:`The plan says who speaks to newspapers. The foreman's part is to get the question to that person quickly. Saying nothing was found would be untrue, and that's a far worse story.`,
       task:`P8`,
       domain:`People`,

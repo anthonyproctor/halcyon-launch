@@ -58,7 +58,7 @@
       opts:[
         `Skip it, and send everybody the figures that a gate would look at`,
         `Hold it, and keep it short, since it's also about whether to go on`,
-        `Put it together with the next one, and cover both of them in one go`,
+        `Put it together with the next one, and cover both of them in one shot`,
         `Ask the sponsor to sign the gate off alone, and tell the others by email`
       ],
       a:1
@@ -194,14 +194,14 @@
       opts:[
         `Leave it as it is, and ask the foreman to keep the receipt for it`,
         `Have the fitting taken out, since it wasn't part of the design`,
-        `Tell the foreman to ring for an approval before spending any more money`,
+        `Tell the foreman to call for an approval before spending any more money`,
         `Write it up as a change, and send it to be reviewed in the usual way`
       ],
       a:3
     },
     {
       q:`On a hybrid project, the change board approves a change to the fixed hardware. It adds $30,000 and two weeks. The software work isn't affected. Finish the project manager's note.`,
-      why:`An approved change gets built into the baselines it touches, and here that's cost and schedule. The log records what was decided. Tell the software team anyway, because they share a project, and they'll plan round the new date.`,
+      why:`An approved change gets built into the baselines it touches, and here that's cost and schedule. The log records what was decided. Tell the software team anyway, because they share a project, and they'll plan around the new date.`,
       task:`B3`,
       domain:`Business Environment`,
       approach:`hybrid`,
@@ -242,7 +242,7 @@
       approach:`predictive`,
       opts:[
         `Have the drain moved now, and explain it when the board has its meeting`,
-        `Keep the trench open until the board meets, and let the crew work round it`,
+        `Keep the trench open until the board meets, and let the crew work around it`,
         `Ask the board for a quick decision, with both costs, before Friday`,
         `Fill in the trench, and put the request to the board with the later cost`
       ],
@@ -280,13 +280,13 @@
       a:[0, 2]
     },
     {
-      q:`Three agile teams keep losing time to the same slow login system. Each of them has found its own way round it. What should the project manager do?`,
-      why:`Looked at one team at a time, it's a nuisance. Added up, it might be somebody's salary, and that gets a system fixed. Sharing the best way round is a kind thing to do this week, and it helps the slow system to live on.`,
+      q:`Three agile teams keep losing time to the same slow login system. Each of them has found its own way around it. What should the project manager do?`,
+      why:`Looked at one team at a time, it's a nuisance. Added up, it might be somebody's salary, and that gets a system fixed. Sharing the best way around is a kind thing to do this week, and it helps the slow system to live on.`,
       task:`B4`,
       domain:`Business Environment`,
       approach:`agile`,
       opts:[
-        `Find out which way round it works best, and have all three teams use it`,
+        `Find out which way around it works best, and have all three teams use it`,
         `Ask each of the teams to report it, and leave the owner to add it up`,
         `Leave it alone, since every one of the teams has already found an answer`,
         `Add up the cost to all three, and take it to its owner as one issue`
@@ -411,7 +411,7 @@
         `Name one person to own it, and to watch for early signs`,
         `Take it off the list, since the supplier has made a promise`,
         `Look at it again when the board has its next yearly review`,
-        `Arrange now for a hired cold truck, to use if it's late`
+        `Arrange now for a rented cold truck, to use if it's late`
       ],
       a:[1, 4]
     },
@@ -610,7 +610,7 @@
       approach:`hybrid`,
       opts:[
         `Get the three projects together, and spread out what lands on the branches`,
-        `Go ahead in May, and leave the other two projects to work round you`,
+        `Go ahead in May, and leave the other two projects to work around you`,
         `Ask the branches which one of the three they'd rather have in the month`,
         `Put it back to the fall, so that the branches only have two to deal with`
       ],
@@ -618,7 +618,7 @@
     },
     {
       q:`A year ago, a warehouse moved to a safer way of loading. It went well. A third of the staff have joined since then, and many of those load in the old way. What should be done?`,
-      why:`The change was taught once, and people keep arriving. If it isn't in the first week's training, it'll fade a bit more every year. Running the launch again would work until the next ten people start.`,
+      why:`The change was taught once, and people keep arriving. If it isn't in the first week's training, it'll fade a little more every year. Running the launch again would work until the next ten people start.`,
       task:`B7`,
       domain:`Business Environment`,
       approach:`hybrid`,

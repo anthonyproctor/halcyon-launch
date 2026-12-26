@@ -125,7 +125,7 @@
       a:3
     },
     {
-      q:`Two architects on an agile team argue hard about every design, enjoy it, and go to lunch together afterward. The designs get better each time. A manager who's sat in once asks for it to be stopped. What should the project manager do?`,
+      q:`Two architects on an agile team argue hard about every design, enjoy it, and go to lunch together afterward. The designs get better each time. A manager who sat in once asks for it to be stopped. What should the project manager do?`,
       why:`Disagreeing about the work can be healthy, and this has all the signs of it. Agreeing in private would please the manager, and the rest of the team would lose the part that they learn from.`,
       task:`P2`,
       domain:`People`,
@@ -417,7 +417,7 @@
     },
     {
       q:`On a hybrid project, the only database expert has answered the same question for six different people this month. What should the project manager do?`,
-      why:`If six people have asked, a seventh will. Write it once, in the place where people go when they're stuck. An hour a day is kind, and it keeps all of the knowledge in one head, with a queue outside.`,
+      why:`If six people have asked, a seventh will. Write it once, in the place where people go when they're stuck. An hour a day is kind, and it keeps all of the knowledge in one head, with a line outside.`,
       task:`P7`,
       domain:`People`,
       approach:`hybrid`,
@@ -479,7 +479,7 @@
       approach:`predictive`,
       opts:[
         `Send him the list an hour early, with a kind note at the top`,
-        `Let it reach him with everybody else, and ring him in the afternoon`,
+        `Let it reach him with everybody else, and call him in the afternoon`,
         `See that he's told in person before noon, with the reasons`,
         `Ask one of his friends on the team to have a word with him`
       ],
@@ -714,7 +714,7 @@
     },
     {
       q:`A new developer joins an agile team of six at the start of a sprint. A manager says that the team can now take on a sixth more work. What should the project manager say?`,
-      why:`Somebody has to show the new person round, and that comes out of the team's own time. It pays back later. Giving them small stories to start with is a good idea, and somebody still has to help with those.`,
+      why:`Somebody has to show the new person around, and that comes out of the team's own time. It pays back later. Giving them small stories to start with is a good idea, and somebody still has to help with those.`,
       task:`R4`,
       domain:`Process`,
       approach:`agile`,
@@ -1010,7 +1010,7 @@
       approach:`hybrid`,
       opts:[
         `Move the group's meeting to Monday, when the figures are at their best`,
-        `Tell the group to ring each of the crews before it decides anything`,
+        `Tell the group to call each of the crews before it decides anything`,
         `Put the date of the data on it, and get fresh figures for Friday`,
         `Add more detail to the dashboard, and a guide on how to read each part`
       ],
@@ -1066,13 +1066,13 @@
     },
     {
       q:`An agile team hands a finished booking product to a support desk on Friday. The desk's manager asks who fixes faults after that. What should the project manager do?`,
-      why:`A handover needs a date and a clear line, so that nothing falls between two groups. Ringing the developers sounds helpful, but they'll be on other work with nobody paying for their time. A project that waits for perfect never closes.`,
+      why:`A handover needs a date and a clear line, so that nothing falls between two groups. Calling the developers sounds helpful, but they'll be on other work with nobody paying for their time. A project that waits for perfect never closes.`,
       task:`R10`,
       domain:`Process`,
       approach:`agile`,
       opts:[
         `Agree the date when it becomes the desk's, and who fixes what until then`,
-        `Tell the desk to ring the developers whenever it finds something wrong`,
+        `Tell the desk to call the developers whenever it finds something wrong`,
         `Keep the project open until nobody has found a fault for three months`,
         `Leave it with the desk, and see how it gets on as the faults come in`
       ],
@@ -1152,7 +1152,7 @@
         `Signatures on the attendance sheet from the training day`,
         `Posters about the rule on the wall of every cabin on site`,
         `A letter from the contractor that promises to follow it`,
-        `A walk round the site on a day when nobody's expecting it`
+        `A walk around the site on a day when nobody's expecting it`
       ],
       a:[0, 4]
     },
@@ -1187,7 +1187,7 @@
     },
     {
       q:`A change board approved a new floor at a cost of $12,000. Two days into the work, it's clear that it'll cost $25,000. What should the project manager do?`,
-      why:`The board said yes to a $12,000 floor, and this is a different deal. Maybe they still want it at $25,000. Maybe they'd sooner have carpet. You won't know until you ask, and cutting the testing to pay for a floor is a second change that nobody's agreed to.`,
+      why:`The board said yes to a $12,000 floor, and this is a different deal. Maybe they still want it at $25,000. Maybe they'd rather have carpet. You won't know until you ask, and cutting the testing to pay for a floor is a second change that nobody's agreed to.`,
       task:`B3`,
       domain:`Business Environment`,
       approach:`predictive`,
@@ -1236,7 +1236,7 @@
       kind:`multi`,
       choose:2,
       opts:[
-        `It puts the sprint goal at risk, and the team can't get round it`,
+        `It puts the sprint goal at risk, and the team can't get around it`,
         `One of the developers finds it annoying, and has said so twice`,
         `It's on a story that's close to the bottom of the backlog`,
         `The person who's holding it up has been asked twice and said no`,
@@ -1344,7 +1344,7 @@
       domain:`Business Environment`,
       approach:`agile`,
       opts:[
-        `Keep the second team's limit at three until it has got used to it`,
+        `Keep the second team's limit at three until it has gotten used to it`,
         `Take the limits away from both, and have the teams work the same`,
         `Have the second team try other limits, and measure each of them`,
         `Have the first team show the second one what it's doing wrong`
@@ -1388,7 +1388,7 @@
       opts:[
         `Ask what went wrong that time, and show them what's different now`,
         `Tell them what the new system can do, and leave the old one in the past`,
-        `Start with the other depots, and let this one come round by itself`,
+        `Start with the other depots, and let this one come around by itself`,
         `Have the depot's manager tell them that this one is here to stay`
       ],
       a:0

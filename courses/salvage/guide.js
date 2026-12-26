@@ -31,7 +31,7 @@ const halcyonLabels=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 6
 
 const anvil=svg("The Anvil, cut away","The rock cut away to show the hollow in its back. The ship lies on her side in the hollow. On the right is the lip, the only way out. A big tide covers the lip and a small one doesn't.",
  sea(150)+`<path d="M0 320 V120 L44 92 L84 104 L104 170 L128 250 L200 288 L284 270 L322 208 L346 176 L388 182 L420 250 L480 292 V320Z" fill="${ROCK}" stroke="#596876" stroke-width="2"/>`+ship(206,186,60,.72)+
- L("M8 150 H472","#7fd0a0",3,'stroke-dasharray="9 7"')+L("M300 198 H472",AMB,3,'stroke-dasharray="9 7"')+t(470,138,"A big tide",{a:"end",c:"#7fd0a0"})+t(470,222,"A small one",{a:"end",c:AMB})+t(366,300,"The lip",{a:"middle"})+L("M366 280 V190",CREAM,2)+t(20,62,"The Anvil")+t(20,82,"open sea all round",{z:17,c:MUTE}));
+ L("M8 150 H472","#7fd0a0",3,'stroke-dasharray="9 7"')+L("M300 198 H472",AMB,3,'stroke-dasharray="9 7"')+t(470,138,"A big tide",{a:"end",c:"#7fd0a0"})+t(470,222,"A small one",{a:"end",c:AMB})+t(366,300,"The lip",{a:"middle"})+L("M366 280 V190",CREAM,2)+t(20,62,"The Anvil")+t(20,82,"open sea all around",{z:17,c:MUTE}));
 
 const skarra=svg("Skarra, a sketch map","A sketch map, not to scale. The Anvil is four miles north of Skarra. Skarra has a harbor with a pier, and one shop. South Uist is off to the east.",
  `<path d="M118 196 L170 172 L236 176 L286 196 L306 236 L280 280 L214 300 L148 288 L104 250Z" fill="#4c6b4a" stroke="#d8cfa8" stroke-width="3"/>`+
@@ -67,13 +67,13 @@ const range=svg("The rocket range, a sketch map","A sketch map, not to scale. So
 // the arc: 0 is straight up, 60 is where she starts
 const P=(a,r)=>{const q=a*Math.PI/180;return [(240+r*Math.sin(q)).toFixed(1),(280-r*Math.cos(q)).toFixed(1)]};
 const mark=(a,s,c,from,r=226,o={})=>`<g${at(from)}>`+L(`M${P(a,150).join(" ")} L${P(a,200).join(" ")}`,c,5)+t(+P(a,r)[0]+(o.x||0),+P(a,r)[1]+(o.y||0),s,{c,a:o.a||"middle",z:o.z||20})+`</g>`;
-const fiftytwo=svg("Where her weight changes sides","A dial. Straight up is nought. Sixty is where she started. A line at fifty two marks the place where she stops fighting and starts to stand.",
+const fiftytwo=svg("Where her weight changes sides","A dial. Straight up is zero. Sixty is where she started. A line at fifty two marks the place where she stops fighting and starts to stand.",
  `<path d="M${P(0,176).join(" ")} A176 176 0 0 1 ${P(52,176).join(" ")} L240 280Z" fill="#5fa37a" opacity=".45"/><path d="M${P(52,176).join(" ")} A176 176 0 0 1 ${P(75,176).join(" ")} L240 280Z" fill="#a8412f" opacity=".5"/>`+L("M240 280 V92",MUTE,2,'stroke-dasharray="6 6"')+t(240,70,"0",{a:"middle",z:20})+
  mark(52,"52",AMB,0,222)+mark(60,"60","#fff6dc",0,226,{y:14})+t(248,196,"she'll stand",{c:"#bfe3cb",z:17})+t(414,282,"she won't",{a:"end",c:"#f3b8aa",z:17})+
  g(8,`<circle cx="${P(56,166)[0]}" cy="${P(56,166)[1]}" r="7" fill="${CREAM}"/>`+t(20,120,"Oct 17: 56"))+g(9,t(20,146,"Oct 19: 53,"))+g(9,t(20,168,"then back to 58"))+g(11,`<circle cx="${P(4,166)[0]}" cy="${P(4,166)[1]}" r="8" fill="#7fd0a0"/>`+t(20,196,"Oct 26: 4",{c:"#7fd0a0"}))+`<circle cx="240" cy="280" r="7" fill="${STEEL}"/>`);
 
 const tag=(x,y,back)=>`<g transform="translate(${x} ${y}) rotate(${back?9:-4})"><circle cx="0" cy="-16" r="4" fill="${STEEL}"/><rect x="-24" y="-12" width="48" height="38" rx="6" fill="${back?"#a8843c":AMB}" stroke="#6b5426" stroke-width="2"/><path d="M${back?"-14 14 H4 M-14 4 H12":"-14 2 H12 M-14 12 H4"}" stroke="#4a3a18" stroke-width="3"/></g>`;
-const tagboard=svg("The tag board","A wooden board with two rows of brass tags on hooks, one for each person. One tag is hung the other way round from the rest.",
+const tagboard=svg("The tag board","A wooden board with two rows of brass tags on hooks, one for each person. One tag is hung the other way around from the rest.",
  `<rect x="46" y="34" width="388" height="214" rx="8" fill="#5a4632" stroke="#8a6b48" stroke-width="4"/>`+[0,1,2,3,4].map(i=>tag(100+i*70,92,false)).join("")+[0,1,2,3,4].map(i=>tag(100+i*70,184,i===3)).join("")+t(240,290,"One's on backward. That's Jory.",{a:"middle"})+L("M310 270 V222",CREAM,2));
 
 const shackle=svg("A shackle","A steel U with a pin through its two ends. A thin twist of wire goes through the pin so it can't undo itself.",
@@ -86,7 +86,7 @@ const tidebook=svg("The Tide Book","A notebook, open, with a water stain. The fr
  `<rect x="70" y="40" width="340" height="236" rx="6" fill="#3a3028"/><rect x="82" y="50" width="316" height="216" fill="${CREAM}"/><path d="M240 50 V266" stroke="#a8412f" stroke-width="3"/><path d="M398 180 Q340 170 330 266 H398Z" fill="#c9b98a" opacity=".6"/>`+t(160,80,"Front: thought",{a:"middle",c:"#1c2b33",z:17})+t(320,80,"Back: did",{a:"middle",c:"#1c2b33",z:17})+L("M98 104 H222 M98 128 H210 M98 152 H226 M98 176 H190","#8a96a3",3)+L("M256 104 H380 M256 128 H372 M256 152 H384 M256 176 H380 M256 200 H352 M256 224 H318","#5b6670",3)+
  g(7,`<rect x="126" y="196" width="100" height="58" fill="#23395b" transform="rotate(-4 176 225)"/>`+t(176,221,"THE TIDE",{a:"middle",z:17})+t(176,243,"BOOK",{a:"middle",z:17})));
 
-const cabin=svg("The cabin under the water","A small room tipped on its side with the sea in the bottom of it. Six coat hooks go up the wall like stairs, four of them out of the water. Someone is sitting in the top corner with a torch. There's a round window.",
+const cabin=svg("The cabin under the water","A small room tipped on its side with the sea in the bottom of it. Six coat hooks go up the wall like stairs, four of them out of the water. Someone is sitting in the top corner with a flashlight. There's a round window.",
  `<path d="M56 252 L150 40 L424 160 L330 306 H80Z" fill="#26404e" stroke="${STEEL}" stroke-width="6" stroke-linejoin="round"/><path d="M80 199 H400 L330 303 H82 L60 252Z" fill="${SEA}"/>`+L("M80 199 H400","#8dbcd4",3)+
  [[96,258],[118,226],[142,184],[166,152],[190,120],[214,88]].map(([x,y])=>L(`M${x} ${y} h13 v-9`,y>199?"#8dbcd4":AMB,5)).join("")+`<circle cx="354" cy="172" r="25" fill="#0b141b" stroke="${STEEL}" stroke-width="5"/>`+
  `<circle cx="276" cy="124" r="12" fill="#e8c9a0"/><path d="M264 122 q12 -20 25 0" fill="#1c1512"/><path d="M262 166 q0 -30 16 -30 q16 0 18 30z" fill="#a8412f"/><path d="M296 150 l40 -18 v24z" fill="#f6d48a" opacity=".55"/>`+L("M246 168 H314","#8a6b48",7)+t(14,146,"Four",{c:AMB})+t(14,167,"hooks",{c:AMB})+t(14,30,"Air",{c:PALE})+L("M48 32 L162 66",PALE,2)+t(204,262,"The sea",{c:PALE})+t(470,284,"The window",{a:"end",z:17})+L("M424 266 L374 192",CREAM,2)+
@@ -115,7 +115,7 @@ const genroom=svg("The generator room","A plan of the back end of the ship, low 
 const slack=svg("Slack water","A line that goes up and down for how hard the tide is running. Where it touches the bottom, for a short time, is slack water.",
  `<path d="M20 230 Q90 60 160 226 Q170 238 196 238 Q222 238 232 226 Q300 60 372 226 Q384 238 402 238 H470 V262 H20Z" fill="${SEA}" opacity=".7"/>`+L("M20 230 Q90 60 160 226 Q170 238 196 238 Q222 238 232 226 Q300 60 372 226 Q384 238 402 238 Q426 238 440 214","#8dbcd4",5)+`<rect x="164" y="120" width="64" height="142" fill="#7fd0a0" opacity=".35"/>`+t(196,92,"Slack",{a:"middle",c:"#7fd0a0",z:20})+t(196,112,"go now",{a:"middle",c:"#7fd0a0",z:17})+t(90,74,"Running hard",{a:"middle"})+t(330,74,"Running hard",{a:"middle"})+t(90,292,"one way",{a:"middle",c:MUTE})+t(302,292,"the other way",{a:"middle",c:MUTE}));
 
-const tilly=svg("The Tilly","A small open boat, thirty foot long, the color of a sticking plaster, with a little wheelhouse and a hammer hung on a string.",
+const tilly=svg("The Tilly","A small open boat, thirty feet long, the color of a bandage, with a little wheelhouse and a hammer hung on a string.",
  sea(216)+`<path d="M70 176 H390 Q414 174 424 160 Q416 226 372 240 H118 Q78 234 70 176Z" fill="#d9a988" stroke="${CREAM}" stroke-width="4"/><path d="M128 176 V104 H216 L230 176Z" fill="${CREAM}" stroke="#8a6b48" stroke-width="3"/><rect x="142" y="118" width="60" height="28" fill="#23395b"/>`+L("M252 176 v18",AMB,2.5)+L("M252 194 v26","#8a6b48",6)+`<rect x="238" y="214" width="28" height="13" rx="2" fill="#8a96a3"/>`+t(280,214,"The hammer",{c:"#1c2b33"})+t(330,152,"Tilly",{z:24,c:CREAM})+t(240,290,"Dad's boat",{a:"middle"}));
 
 const drop=(y,n,from,c=CREAM)=>`<g${at(from)}>`+L(`M196 ${y} H258`,c,4)+t(270,y+7,n,{c,z:20})+`</g>`;
@@ -152,22 +152,22 @@ window.HALCYON_GUIDE=window.HALCYON_GUIDE||{};
 window.HALCYON_GUIDE.salvage=[
 // met in chapter 1
 E("halcyon","The Halcyon","The ship",["the Halcyon"],halcyon,
- "She's a cargo ship, twenty six hundred tons with what's in her. There's one big hold in the middle with a steel lid on it, and the bridge and the cabins are all at the back. Think of a house with one side of the roof in the sea. The ridge is the rail along her high side, and that's where we live. The roof's her deck, and it goes straight down into the water. In real life there are hundreds like her going round the coast of Europe, with timber and grain and steel in them, and you'd never look twice.",
+ "She's a cargo ship, twenty six hundred tons with what's in her. There's one big hold in the middle with a steel lid on it, and the bridge and the cabins are all at the back. Think of a house with one side of the roof in the sea. The ridge is the rail along her high side, and that's where we live. The roof's her deck, and it goes straight down into the water. In real life there are hundreds like her going around the coast of Europe, with timber and grain and steel in them, and you'd never look twice.",
  [[1,"She's at sixty degrees, in a hollow in a rock, with the Atlantic at the bottom of the roof. Twelve saved, they told us. Two drowned. Nobody aboard. When the big waves hit her she hums."],
   [2,"There's a rope ladder now, from the ridge down the wet part to the water. Her cabins go on past that, underneath."],
   [4,"There's a deckhouse up on the ridge. It's only a steel box, bolted on, with a stove in it, and it's the one place you can get warm."],
-  [8,"She came up four degrees on Sunday, so she's at fifty six. The pumps are down the front of her and the barge is round the back. You can only see them both from the ridge."],
+  [8,"She came up four degrees on Sunday, so she's at fifty six. The pumps are down the front of her and the barge is around the back. You can only see them both from the ridge."],
   [9,"She slid back to fifty eight on Tuesday night."],
   [11,"She's up. You can stand on her deck with your hands in your pockets. She's got a bench. I never knew she had a bench."],
   [12,"She's off the rock and she's back in the sea, and her front end's going under. My brother's in the front end."]],
  {scene:{from:1,src:"/courses/salvage/art/cover.jpg",w:1440,h:600,alt:"Painting of a cargo ship lying on her side in the sea, her deck facing us like a steep roof. Two people sit on the rail along the top.",caption:"That's her on the first morning, and that's us on the ridge. It's a painting, not a photo.",credit:AI,overlay:halcyonLabels}}),
 
 E("anvil","The Anvil","The rock she's on",["the Anvil","the lip"],anvil,
- "It's a rock out in the open sea, with a hollow in its back like a bath. There's always water in the hollow. Round the edge there's a lip, and that's the only way in or out for anything that floats. In real life you'd call a rock like that a skerry, and there are plenty of them off the west of Scotland. You won't find this one on a chart. You'll find Haskeir, though, out past North Uist, and there's nobody on that but seals and birds.",
+ "It's a rock out in the open sea, with a hollow in its back like a bath. There's always water in the hollow. Around the edge there's a lip, and that's the only way in or out for anything that floats. In real life you'd call a rock like that a skerry, and there are plenty of them off the west of Scotland. You won't find this one on a chart. You'll find Haskeir, though, out past North Uist, and there's nobody on that but seals and birds.",
  [[1,"It's four miles north of Skarra. She went in over the lip on one of the biggest tides of the month, and she'll not come out on a small one."],
   [2,"A small boat can get in over the lip for a while, either side of high water. After that nothing with a keel can, so there are hours when it's only us."],
   [11,"The rock belongs to Skarra, and they've let us have it for a pound. Jory's the only person who's ever read the lease. Seals have right of way. It's clause nine."],
-  [12,"We came off it at half past seven on Saturday night, October 30. She went up on the lip like a boat up a beach, and she stuck, and we had to stand there and wait for a wave."]]),
+  [12,"We came off it at seven thirty on Saturday night, October 30. She went up on the lip like a boat up a beach, and she stuck, and we had to stand there and wait for a wave."]]),
 
 E("skarra","Skarra","The island",["Skarra"],skarra,
  "It's a small island with one harbor, one shop and one road, and there's a radio going in every kitchen. The north pier sticks out past the harbor, with a light on the end. In real life the Outer Hebrides are a string of islands about a hundred and thirty miles long, and a lot of the people on them speak Gaelic. You can get a ferry to Uist or Barra or Stornoway. You can't get one to Skarra. It's only on our chart.",
@@ -184,7 +184,7 @@ E("tides","The tides","What we count in",["tides","high water","low water"],tide
  [[1,"We've got fifty four of them, from noon on October 3 to noon on October 31. Only the last few are big enough to float her out."],
   [2,"We plan two at a time, and then we have another look at her."],
   [5,"There are forty one left."],
-  [8,"You can use a small one as well. You let the water come up under her and do some of the lifting, and then you take in a bit more wire."],
+  [8,"You can use a small one as well. You let the water come up under her and do some of the lifting, and then you take in a little more wire."],
   [11,"This is the one we've been waiting for. It's twenty past seven at night, on Saturday, October 30."],
   [12,"Now it's going the other way. We've got till it turns."]]),
 
@@ -200,15 +200,15 @@ E("contract","The salvage contract","No cure, no pay",["no cure, no pay"],contra
  [[1,"It came out to me on the hull, with water going past my boots. It only says what I get paid."],
   [2,"I signed it, and I got a page off Selby as well, to say I'm in charge. The contract doesn't say that."],
   [4,"It's all other people's money till she's safe. The lenders have come in, so everybody's had their wages, and I owe some people in London more than my dad ever earned."],
-  [8,"If there's no real chance left, either of us can end it. Selby tried that on Sunday. She came up four degrees, and he'd got three minutes to go, and he put the letter away."],
+  [8,"If there's no real chance left, either of us can end it. Selby tried that on Sunday. She came up four degrees, and he had three minutes to go, and he put the letter away."],
   [11,"You get paid out of what you save. There weren't any satellites, and the ship's scrap. So I've saved a box."],
   [12,"We said we'd bring her to Stornoway. There's nothing in there about a beach."]]),
 
 E("hold","The hold","What she's carrying",["the hold"],hold,
- "It's the big space in the middle of her where the cargo goes. With the ship on her side it's like looking down a lift shaft. The lid's flat steel, about the size of a bus, and it's just under the ridge, so we write on it. In real life the lids are called hatch covers. Whatever's under them gets chained down, because a ship never keeps still, and a few tons of something sliding about can finish her off.",
+ "It's the big space in the middle of her where the cargo goes. With the ship on her side it's like looking down an elevator shaft. The lid's flat steel, about the size of a bus, and it's just under the ridge, so we write on it. In real life the lids are called hatch covers. Whatever's under them gets chained down, because a ship never keeps still, and a few tons of something sliding about can finish her off.",
  [[1,"There's a white box in there with three satellites in it. That's what the list says. It says they're worth a hundred and thirty eight million pounds. There are some drums as well, with a skull on them, so nobody goes in."],
   [8,"Dov got a phone down there on a stick. The box is hanging off its chains, and there ought to be nine tons on the top one, and it's slack. There's nothing hanging on it."],
-  [11,"It was empty. There wasn't even a bit of string in there. The drums had water in them."]]),
+  [11,"It was empty. There wasn't even a piece of string in there. The drums had water in them."]]),
 
 E("range","The rocket range","Why there's a date",["the rocket range","clear of the range"],range,
  "They fire rockets out over the sea from South Uist, and before they do it they tell the boats to get out of the way. You can ask them to wait. They'll send you the same notice back. In real life there really is a range on South Uist. It's been there since the 1950s, it shuts a great big piece of the Atlantic when it's firing, and it's had a radar on St Kilda for most of that time. The one on Skarra's ours.",
@@ -220,22 +220,22 @@ E("range","The rocket range","Why there's a date",["the rocket range","clear of 
 E("fiftytwo","Fifty two degrees","Where she changes her mind",["fifty two"],fiftytwo,
  "When a ship's gone over far enough, her own weight holds her down. You've got to pull her up till the weight changes sides. After that she wants to stand up by herself, and your trouble's stopping her from going straight over the other way. In real life it's called parbuckling, and I don't know who thought of that. The big one was the Costa Concordia, in Italy, in 2013. It took them nineteen hours.",
  [[1,"She's at sixty. Zadie says it changes sides at fifty two. About. So that's eight degrees of pulling, and then fifty two of trying to hold her back."],
-  [8,"Fifty six. She did all four of them in one go."],
+  [8,"Fifty six. She did all four of them in one shot."],
   [9,"We got her to fifty three on the Tuesday night. She's at fifty eight."],
   [11,"Four. Zadie says she's about upright."]]),
 
 E("tagboard","The tag board","Who's aboard",["tag board","brass tags"],tagboard,
- "It's a board with brass tags on it, and everybody's got one with their name scratched in. You turn yours when you come aboard, and you turn it back when you go home. Then if she goes, we know who we're looking for. In real life they do it down mines, and at big fires, with tags or cards or something you hand in. It's about the simplest safety kit there is, and it only works if you never skip it.",
- [[1,"Jory hangs his backward. He's left handed, and he's done it since we had coat pegs at school."],
+ "It's a board with brass tags on it, and everybody's got one with their name scratched in. You turn yours when you come aboard, and you turn it back when you go home. Then if she goes, we know who we're looking for. In real life they do it down mines, and at big fires, with tags or cards or something you hand in. It's about the simplest safety gear there is, and it only works if you never skip it.",
+ [[1,"Jory hangs his backward. He's left handed, and he's done it since we had coat hooks at school."],
   [4,"The night we got Inês out, eleven went in, and ten of the tags said out. I counted heads twice. The last one was mine. I'd forgotten to turn it."],
   [5,"That's how I knew where Jory was. There were eleven of us in that passage and twelve on the board, and one of them was on backward."],
   [9,"There's one that still says on. Nobody's said anything about it, and nobody's turned it."],
   [12,"All the tags said off, bar the one that always says on, and they were all hanging the same way. That was how I knew. Jory's was straight."]]),
 
 E("shackle","Shackles and pins","What holds it all together",["shackle","shackles"],shackle,
- "It's a steel U with a pin through the ends, and it joins one thing to another. The pin screws in. Then you put a bit of wire through it, so it can't shake itself undone. In real life that bit of wire's called mousing. It takes half a minute, and there's always somebody who'll tell you it's fine without.",
+ "It's a steel U with a pin through the ends, and it joins one thing to another. The pin screws in. Then you put a piece of wire through it, so it can't shake itself undone. In real life that bit of wire's called mousing. It takes half a minute, and there's always somebody who'll tell you it's fine without.",
  [[1,"Dov's lot will stop a whole job for one they don't like the look of. It costs you forty seconds, and nobody's allowed to laugh."],
-  [5,"Number three let go on Friday night, with six people out on the barge. The pin hadn't snapped. The wire was gone, and somebody had undone it. So Peg goes round every one on the ship now, twice a day, with a lamp."],
+  [5,"Number three let go on Friday night, with six people out on the barge. The pin hadn't snapped. The wire was gone, and somebody had undone it. So Peg goes around every one on the ship now, twice a day, with a lamp."],
   [10,"We bought some off a woman in Mallaig. Robbie broke two of them on purpose, and they went just where she said they would."]]),
 
 E("marigold","The Marigold","The tug I lost",["Marigold"],marigold,
@@ -244,11 +244,11 @@ E("marigold","The Marigold","The tug I lost",["Marigold"],marigold,
   [3,"There were four of them. Dad, and Wilf, and Petroc, and Sim. I post three envelopes on the first of every month."],
   [7,"I signed for that tow at four in the morning, and I'd never read page eleven. Jory told the inquiry. He was on his oath."],
   [8,"Page eleven said that if the barge starts to sink, let go of the line. It was Selby's barge, and it was his office that sent us the plan. Nobody read that page to Dad."],
-  [10,"Dad rang me that night and asked if I was happy with it. I said yes. I've told Jory now."]]),
+  [10,"Dad called me that night and asked if I was happy with it. I said yes. I've told Jory now."]]),
 
 E("tidebook","The Tide Book","The one you're reading",["tide book","job log"],tidebook,
  "It's my notebook. It's been wet, so some of it sticks. I rule a line down every page. The front's for what we thought was going to happen, and the back's for what did. In real life nearly every ship has to keep a log. You put the time, and what happened, and you don't go back and make it prettier, because one day somebody might ask to see it.",
- [[1,"I'm writing it out properly for whoever does this next, so you don't have to stand on a ship to learn it."],
+ [[1,"I'm writing it out in full for whoever does this next, so you don't have to stand on a ship to learn it."],
   [7,"It used to say JOB LOG on the front. Robbie did the new lettering, the night of the fire."],
   [11,"There's a rule at the front of it, and we all made it. IF IT NEEDS SOMEBODY TO HOLD IT, IT ISN'T READY."],
   [12,"I wrote it down at six minutes past two. The order, and that I hadn't done it, and why, and my name."]]),
@@ -256,7 +256,7 @@ E("tidebook","The Tide Book","The one you're reading",["tide book","job log"],ti
 // chapter 2
 E("cabin","The cabin under the water","Ten feet down",["coat hooks","hooks"],cabin,
  "It's a room about as big as a bathroom, lying on its side with the sea in the bottom of it. The water can't come in any further unless the air gets out, and the air's got nowhere to go. So there's a bit left, up in the last corner. When the tide comes up it squashes that smaller. In real life somebody's lived through it. He was a ship's cook, off Nigeria, in 2013, and his tug went down with him inside. He had two and a half days in the dark before a diver put a hand out and found him.",
- [[2,"There are six coat hooks on the wall, and they come up out of the water like stairs. I count how many are dry. There are four. There's a woman on the end of the top bunk with a torch."],
+ [[2,"There are six coat hooks on the wall, and they come up out of the water like stairs. I count how many are dry. There are four. There's a woman on the end of the top bunk with a flashlight."],
   [3,"She's Inês Duarte, the second officer. There's a hose in through her wall, and it blows air in and keeps the sea down. Somebody cut it on Sunday night. It's got two people sat on it now."],
   [4,"We got her out at five on Tuesday morning, through a hole shaped like a pear. She drew it."]]),
 
@@ -264,8 +264,8 @@ E("slates","The slates","Where the work is",["slates","waiting rope","middle rop
  "They're school slates, with wooden frames, and you write on them in chalk. There's one job on each, and they hang on a rope where everybody can see them. In real life people do it with cards on an office wall, or on a screen, and it's the same idea. You can see what's waiting and who's got what, and nobody has to ask.",
  [[2,"There's only the one to start with, and it's Murdo's. He's had it since he was six, and he chalks his lifts on it. It's how I talk to her through the glass."],
   [3,"The school sent over a whole box, with a sticker on it that says PLEASE COUNT THEM BACK IN. There are thirty jobs hung up along the rail."],
-  [6,"There are three ropes, one under another. Waiting, in hand and done. If you take a job, you put your name on it and you move it down yourself. There's a 3 on the hatch with a box round it. That's the most jobs we'll have open in the water at once. We had five, and it nearly cost us Dov."],
-  [9,"STAND HER UP is Murdo's own slate. It's still on the middle rope, and they all walk round it."],
+  [6,"There are three ropes, one under another. Waiting, in hand and done. If you take a job, you put your name on it and you move it down yourself. There's a 3 on the hatch with a box around it. That's the most jobs we'll have open in the water at once. We had five, and it nearly cost us Dov."],
+  [9,"STAND HER UP is Murdo's own slate. It's still on the middle rope, and they all walk around it."],
   [11,"I moved it. It's on the bottom rope now."]]),
 
 // chapter 3
@@ -281,28 +281,28 @@ E("barge","The crane barge","Murdo's",["crane barge","the barge"],barge,
  [[4,"It's in the hollow at the bottom of our deck, on four lines."],
   [5,"Friday's gale had it off its lines with six people aboard. We got all six. We'd forgotten about the barge by then, and it came in through the side of the ship."],
   [6,"Murdo's got it back, on chains this time, with a dent in it."],
-  [8,"We've had it moved round the back of her. That's where you've got to pull from."],
+  [8,"We've had it moved around the back of her. That's where you've got to pull from."],
   [9,"Greer's taped a notice to it. Nobody's to touch that winch, and nobody wants to."],
   [10,"We've got another one, from Stornoway. It's got a wall on it."]]),
 
 E("genroom","The generator room","Behind the thick door",["generators","switchboard"],genroom,
  "Down at the back of her, low down, there's a steel room with a door as thick as my arm. It's got six handles. Do up all six and the sea can't get past it. In real life a ship's a lot of boxes, and she can lose one or two of them and still get you home, as long as somebody shut the doors. You'd think they'd be shut. People prop them open with a fire extinguisher, because it's a nuisance when you're carrying the tea.",
  [[4,"It's where her own generators used to live. There's a passage outside, with a gray cupboard on the wall, and that's the switchboard."],
-  [5,"We'd put our two generators in there, because it was dry. The cables went out through the door to the switchboard, and if that got wet I'd have no pumps. I shut it on Friday night. Jory was on the other side. He'd got a ladder back there, up the air trunk, right up on to the roof of the bridge, and I told him about it, and I didn't know that the lid bolted down from the outside. Dov's made us a new lid. You can open this one from in there."]]),
+  [5,"We'd put our two generators in there, because it was dry. The cables went out through the door to the switchboard, and if that got wet I'd have no pumps. I shut it on Friday night. Jory was on the other side. He had a ladder back there, up the air trunk, right up on to the roof of the bridge, and I told him about it, and I didn't know that the lid bolted down from the outside. Dov's made us a new lid. You can open this one from in there."]]),
 
 // chapter 5
 E("slack","Slack water","When you can work",["slack water","when it'd go slack","slack at quarter past three","minutes of slack"],slack,
  "It's the bit in the middle, when the tide's stopped running one way and it hasn't started running the other. You get about forty minutes of it. After that it takes your legs off. It's the only time a diver's any use. In real life it might be an hour, or it might be five minutes, and it depends on where you are. It isn't always at high water, either, and that's caught out a lot of people who thought it was.",
- [[5,"We plan the whole day round it now. Who's in the water, and when it goes slack."],
+ [[5,"We plan the whole day around it now. Who's in the water, and when it goes slack."],
   [11,"On the calm night we got twelve minutes, and we spent ten of them checking the chains."]]),
 
 E("tilly","The Tilly","Dad's boat",["Tilly"],tilly,
- "She's thirty foot long and she's the color of a plaster. She'll do eleven knots if you're rude to her, and you have to start her with a hammer. In real life that isn't as mad as it sounds. When a starter motor sticks, a tap in the right place can wake it up. It won't say so in the manual.",
- [[5,"She came up from Falmouth on the back of a lorry."],
+ "She's thirty feet long and she's the color of a bandage. She'll do eleven knots if you're rude to her, and you have to start her with a hammer. In real life that isn't as mad as it sounds. When a starter motor sticks, a tap in the right place can wake it up. It won't say so in the manual.",
+ [[5,"She came up from Falmouth on the back of a truck."],
   [8,"I swapped her for a tank of diesel, to a man who does salmon. I gave him the hammer. I showed him where you hit her."]]),
 
 E("oil","The oil and the boom","Two hundred and ten tons",["the oil","the fuel","floating boom"],oil,
- "It's what she burns, and it's as thick as gravy. In real life a lot of ships run on the heavy stuff that's left over when they've made petrol, and it goes so stiff in the cold that you've got to warm it before it'll go down a pipe. The boom's a sort of floating fence, with a skirt hanging down under it, to keep in whatever leaks. It's very good on a flat sea. On a rough one the oil just goes over the top.",
+ "It's what she burns, and it's as thick as gravy. In real life a lot of ships run on the heavy stuff that's left over when they've made gas, and it goes so stiff in the cold that you've got to warm it before it'll go down a pipe. The boom's a sort of floating fence, with a skirt hanging down under it, to keep in whatever leaks. It's very good on a flat sea. On a rough one the oil just goes over the top.",
  [[5,"There's one skin of steel in between that and every beach on the island."],
   [6,"There's ninety tons out of her. The rest's chalked down the side of the ship, where they can see it from the boats."],
   [7,"There's sixty tons left."],
@@ -310,21 +310,21 @@ E("oil","The oil and the boom","Two hundred and ten tons",["the oil","the fuel",
 
 E("recorder","The ship's recorder","What was said on the bridge",["recorder","bracket"],recorder,
  "It listens. Anything anybody says on the bridge, it's got it, and it's got where she went and how fast. In real life they brought them in for big ships about twenty five years ago, after the planes had had them for ages. They're painted bright, so you can find them. There's often one up on the roof that'll float off by itself if she goes down, and it shouts for help on the radio till somebody picks it up.",
- [[5,"Ours has gone. Jory had his arm round the bracket, up on that roof, and there was only salt in it. Four bolts, done up by hand. So somebody had it away before they got in the boats, and they were tidy about it."],
+ [[5,"Ours has gone. Jory had his arm around the bracket, up on that roof, and there was only salt in it. Four bolts, done up by hand. So somebody had it away before they got in the boats, and they were tidy about it."],
   [10,"It was in Kester's bag, Inês says. There's always a second one, inside, and she knows where. It's in the store by the captain's door, and we've got a ship lying on it."],
   [11,"It's in a tin locker, and the locker's as flat as a book. It'll have to be cut out in a dry dock."]]),
 
 // chapter 6
-E("reindeer","The reindeer","It goes round",["reindeer"],reindeer,
- "There's a man who does the harbor up at Christmas, and he winds his lights on a drum as tall as he is. It's got a reindeer on it. We've got our hoses on it. In real life you'd hire a hose reel, and it'd be a great ugly iron thing, and it'd do the same job, which is to stop your divers getting tied up in what's lying about on the bottom. It wouldn't light up.",
- [[6,"Ours had broken, and I asked what we'd got that goes round."],
-  [8,"He went home on the Sunday, because I'd got no money to pay him with. That night we got our four degrees, and I looked over at Skarra, and there it was on the headland, going round."],
+E("reindeer","The reindeer","It goes around",["reindeer"],reindeer,
+ "There's a man who does the harbor up at Christmas, and he winds his lights on a drum as tall as he is. It's got a reindeer on it. We've got our hoses on it. In real life you'd rent a hose reel, and it'd be a great ugly iron thing, and it'd do the same job, which is to stop your divers getting tied up in what's lying around on the bottom. It wouldn't light up.",
+ [[6,"Ours had broken, and I asked what we had that goes around."],
+  [8,"He went home on the Sunday, because I had no money to pay him with. That night we got our four degrees, and I looked over at Skarra, and there it was on the headland, going around."],
   [12,"It's at the top of the big beach. That's what we're steering for."]]),
 
 // chapter 7
 E("winch","The winch and the wire","How you pull her up",["from the winch","on the winch","that winch","hear the winch","hold the winch","if the winch","the winch goes","there was the winch"],winch,
- "The winch is a big drum with a motor on it, and it's on the barge, round the back of the ship. A wire goes from the drum up to the ridge. The winch pulls on the ridge and the house sits up. There's a chain at each end of her as well, that you wind in by hand, to keep her level. In real life a wire like that is hundreds of little ones twisted together, and you can't always tell from the outside how tired it is. If it breaks it comes back faster than you can see. So you work out where it would go, and you don't stand there.",
- [[7,"We're going to have a pull at her tonight, at the top of the tide."],
+ "The winch is a big drum with a motor on it, and it's on the barge, around the back of the ship. A wire goes from the drum up to the ridge. The winch pulls on the ridge and the house sits up. There's a chain at each end of her as well, that you wind in by hand, to keep her level. In real life a wire like that is hundreds of little ones twisted together, and you can't always tell from the outside how tired it is. If it breaks it comes back faster than you can see. So you work out where it would go, and you don't stand there.",
+ [[7,"We're going to pull at her tonight, at the top of the tide."],
   [8,"It worked. We got four degrees. There's a gauge on it, and it doesn't tell you tons. It tells you how much you're using of what the wire's good for."],
   [9,"A man had been over every foot of it with his hands, and it was inside the limit. One strand went, on Tuesday night, and it took the controls with it. There's a brake on the drum that somebody can hold. Murdo held it."],
   [10,"This one's new, and the number on the steel's the same as the number on the paper. There's an inch of steel plate in front of the seat. The brake holds itself. You let go of it, and it's on."],
@@ -332,21 +332,21 @@ E("winch","The winch and the wire","How you pull her up",["from the winch","on t
 
 // chapter 9
 E("bryony","The Bryony","Lorne's tug",["Bryony"],bryony,
- "She's a tug, and she's Lorne's, and he's got a carrier bag of love stories in the wheelhouse. In real life a tug's mostly engine. She can pull a thing that's many times bigger than she is, as long as it's straight behind her. If the wire ever gets round to the side, it can pull her over.",
+ "She's a tug, and she's Lorne's, and he's got a carrier bag of love stories in the wheelhouse. In real life a tug's mostly engine. She can pull a thing that's many times bigger than she is, as long as it's straight behind her. If the wire ever gets around to the side, it can pull her over.",
  [[9,"Lorne's her skipper, and he's always got a book on the go."],
-  [10,"Lorne knew Dad for forty years. He tows, and he says when he stands clear, and nobody argues. We chalked it up on two slates, so he could have one on the boat. She's brought the new barge round from Stornoway."],
+  [10,"Lorne knew Dad for forty years. He tows, and he says when he stands clear, and nobody argues. We chalked it up on two slates, so he could have one on the boat. She's brought the new barge around from Stornoway."],
   [11,"The uncle's wire goes over the back of her. We've got the Halcyon on it."],
   [12,"He asked his crew one at a time, by their names, if they'd break an order. The cook went in the lifeboat. He'd left the soup on low."]]),
 
 // chapter 11
 E("tow","The tow","Four hundred yards of wire",["tow wire","the tow"],tow,
  "Lorne's in front, and she's four hundred yards behind him, and you'd swear there was nothing in between. There's a wire. It's under the water. You want it to sag like that, or every wave would snatch at it. So never, ever cut across behind a tug. In real life they show special lights at night to warn you. In bad weather they might go no faster than you'd walk to the shop. There's a lever for letting go. That's called slipping the tow, and you hope you'll never have to find out if it works.",
- [[11,"It's ninety miles to Stornoway, round the top. We've got to be clear of the range by noon on Sunday."],
-  [12,"There was a shorter way, through the narrow sound, and that's only fifty. Greer said no. There's nowhere in there to stop. Her front end was filling up, and Jory was in it, with both his feet on a valve. Greer told me to slip the tow. I've turned her round."]]),
+ [[11,"It's ninety miles to Stornoway, around the top. We've got to be clear of the range by noon on Sunday."],
+  [12,"There was a shorter way, through the narrow sound, and that's only fifty. Greer said no. There's nowhere in there to stop. Her front end was filling up, and Jory was in it, with both his feet on a valve. Greer told me to slip the tow. I've turned her around."]]),
 
 // chapter 12
 E("beach","The big beach","The only one they've got",["big beach"],beach,
- "Sand, and one road. There's only one big beach on Skarra, and it's this one. In real life people have been putting ships up beaches for as long as there've been ships. If she's going to sink you may as well choose where. It's no good on rock. And you've only got till the tide turns round, because it'll be back for her. The sand's very white, out there. It's mostly broken shells.",
- [[12,"They've parked every car on the island down the sides of it, with the lights on. There's a hundred and forty of them stood there in their boots."]])
+ "Sand, and one road. There's only one big beach on Skarra, and it's this one. In real life people have been putting ships up beaches for as long as there've been ships. If she's going to sink you may as well choose where. It's no good on rock. And you've only got till the tide turns around, because it'll be back for her. The sand's very white, out there. It's mostly broken shells.",
+ [[12,"They've parked every car on the island down the sides of it, with the lights on. There's a hundred and forty of them standing there in their boots."]])
 ];
 })();

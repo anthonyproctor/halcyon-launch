@@ -19,6 +19,16 @@
     "src": "audio/full-ch02.mp3",
     "min": 57.9
    }
+  },
+  "3": {
+   "story": {
+    "src": "audio/story/full-ch03.mp3",
+    "min": 45.0
+   },
+   "study": {
+    "src": "audio/full-ch03.mp3",
+    "min": 54.3
+   }
   }
  }
 }

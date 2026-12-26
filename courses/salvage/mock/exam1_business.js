@@ -76,8 +76,8 @@
       approach:`agile`
     },
     {
-      q:`In the wind farm road case, the site foreman suggests writing the move round the old wall as two orders of $20,000, so that the project manager can sign both today. What should the project manager do?`,
-      why:`It's one piece of work, so it's one decision, and it's over the limit. Splitting it gets round the rule that the limit is there for. The chair can decide by phone, so doing it properly doesn't cost much time.`,
+      q:`In the wind farm road case, the site foreman suggests writing the move around the old wall as two orders of $20,000, so that the project manager can sign both today. What should the project manager do?`,
+      why:`It's one piece of work, so it's one decision, and it's over the limit. Splitting it gets around the rule that the limit is there for. The chair can decide by phone, so doing it right doesn't cost much time.`,
       task:`B1`,
       domain:`Business Environment`,
       approach:`predictive`,
@@ -195,7 +195,7 @@
     },
     {
       q:`In the theater tour case, what should the project manager do about the narrower set?`,
-      why:`The project manager has the authority for this one, and it still needs a proper look. A narrower set moves the lights, and nobody has asked that team. Approving on the set builder's word alone misses half of the effect.`,
+      why:`The project manager has the authority for this one, and it still needs a real look. A narrower set moves the lights, and nobody has asked that team. Approving on the set builder's word alone misses half of the effect.`,
       task:`B3`,
       domain:`Business Environment`,
       approach:`hybrid`,
@@ -605,7 +605,7 @@
     },
     {
       q:`A hospital has moved its wards to tablets for patient notes. Day staff use them well. Night staff have gone back to paper. All of them had the same training, and the night staff say they like the tablets. There's one charger on the ward at night for eight tablets. What should the project manager do?`,
-      why:`They know how and they want to. What they haven't got is a tablet that works at three in the morning. In ADKAR, that's ability, so fix what's in the way. More training or more reasons would answer a question nobody asked.`,
+      why:`They know how and they want to. What they don't have is a tablet that works at three in the morning. In ADKAR, that's ability, so fix what's in the way. More training or more reasons would answer a question nobody asked.`,
       task:`B7`,
       domain:`Business Environment`,
       approach:`predictive`,

@@ -35,7 +35,7 @@
         `<prop type="chart" kind="cfd" title="The exam system, items by state, weeks 1 to 6" labels="W1,W2,W3,W4,W5,W6" done="2,5,8,10,12,13" review="2,3,5,8,11,14" building="6,6,6,6,6,6" waiting="30,26,21,16,11,7" say="A cumulative flow diagram over six weeks, 40 items in all. Done grows from 2 to 13, and grows more slowly each week or two. Review grows from 2 to 14. Building stays at 6. Waiting falls from 30 to 7."></prop>`,
         `Every item has to pass an accessibility review, and one specialist does all of them. Two developers have said they'd like to learn how.`,
         `Lecturers have asked for 22 types of question. Last year, four types covered nine exams out of ten.`,
-        `In the exam halls, the wireless network drops people when more than 60 connect. The network team says the halls are on next year's list. The students' union says that nobody has asked students who use screen readers what they need.`
+        `In the exam halls, the Wi-Fi network drops people when more than 60 connect. The network team says the halls are on next year's list. The students' union says that nobody has asked students who use screen readers what they need.`
       ]
     },
     {
@@ -114,7 +114,7 @@
     },
     {
       q:`A project manager takes over a hybrid project halfway through. The plan says one thing, and the teams have been doing another for two months. What should the project manager do first?`,
-      why:`Either one could be right. The teams might have found something better, or they might have drifted. You can't tell until you've asked. Rewriting the plan straight away approves two months of changes that nobody has looked at.`,
+      why:`Either one could be right. The teams might have found something better, or they might have drifted. You can't tell until you've asked. Rewriting the plan right away approves two months of changes that nobody has looked at.`,
       task:`R1`,
       domain:`Process`,
       approach:`hybrid`,
@@ -267,7 +267,7 @@
         `Treat it as accepted, and send the client a note to say that you have`,
         `Stop work on the next module until the client has answered on this one`,
         `Start the next module, and bring this one up when the whole job's done`,
-        `Ring the client, and get either a yes or a list of the faults in writing`
+        `Call the client, and get either a yes or a list of the faults in writing`
       ],
       a:3
     },
@@ -306,7 +306,7 @@
       domain:`Process`,
       approach:`hybrid`,
       opts:[
-        `Measure it a month after opening, once people have got used to them`,
+        `Measure it a month after opening, once people have gotten used to them`,
         `Measure the waiting time now, before the lockers have been opened`,
         `Count how many of the lockers are used, and report that in its place`,
         `Ask people after the opening if they think they're waiting for less time`
@@ -340,7 +340,7 @@
     },
     {
       q:`A new system will save a company money in four branches. North will bring 40 percent of the saving, and can't start until fall. East will bring 30 percent, South 20 and West 10, and all three are ready now. Only one can be done at a time, and each takes a month. Which should go first?`,
-      why:`Every month of waiting for North is a month with no saving at all. East starts to pay straight away, and the team will have learned a lot by the fall. Learning on the smallest is a good habit when there's real doubt, and nothing here says that there is.`,
+      why:`Every month of waiting for North is a month with no saving at all. East starts to pay right away, and the team will have learned a lot by the fall. Learning on the smallest is a good habit when there's real doubt, and nothing here says that there is.`,
       task:`R3`,
       domain:`Process`,
       approach:`hybrid`,
@@ -997,7 +997,7 @@
       domain:`Process`,
       approach:`agile`,
       opts:[
-        `It'll be six days, and she should ring again if it hasn't come by then`,
+        `It'll be six days, and she should call again if it hasn't come by then`,
         `It'll be 20 days at the most, and she may be pleased when it's sooner`,
         `It'll be ready when it's ready, since each request is different to the last`,
         `Most are done within six days, and you'll tell her if hers will be longer`
@@ -1113,7 +1113,7 @@
     },
     {
       q:`A hybrid project closed last week. Two laptops from its testing still hold copies of real customers' details. What should the project manager do?`,
-      why:`The reason for having the data ended with the project, so it shouldn't be kept. It has to be done properly, and shown to have been done. A cupboard's better than a desk, and it still leaves customers' details lying about.`,
+      why:`The reason for having the data ended with the project, so it shouldn't be kept. It has to be done right, and shown to have been done. A cupboard's better than a desk, and it still leaves customers' details lying around.`,
       task:`R10`,
       domain:`Process`,
       approach:`hybrid`,

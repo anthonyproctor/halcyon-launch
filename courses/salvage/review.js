@@ -25,17 +25,17 @@ window.HALCYON_REVIEW.salvage={
     {task:"B1",r:"No charter? Get one signed before the work starts.",why:"The sponsor's signature is what lets you use people and money. Start now and sort the paper later is a wrong answer.",ch:1,sec:1},
     {task:"B1",r:"Something's gone past your limit? Take it up, with a recommendation.",why:"Check the threshold first. Under it, you decide. Over it, bring what's happened, what it does to the job, the choices and the one you'd pick.",ch:1,sec:2},
     {task:"P3",r:"Somebody could get hurt? Stop it now.",why:"Make it safe in front of anybody, then have the talk in private. The paper and the schedule come after.",ch:6,sec:4},
-    {task:"P2",r:"Two people falling out? Ask each of them what they need.",why:"Find what's behind it before you pick a way to settle it. Taking a side, moving somebody or ringing the sponsor is too early.",ch:6,sec:0},
-    {task:"P2",r:"Small row about the work? Let them settle it.",why:"At a low level the people in it do it best, with help if they want it. When they start to say always and never, put somebody in the middle.",ch:6,sec:1},
-    {task:"P2",r:"A ground rule's been broken? Talk today, in private.",why:"Say what you saw, ask what happened and agree what'll be different. Saving it for the retrospective is wrong, and so is a telling off in front of the crew.",ch:6,sec:4},
+    {task:"P2",r:"Two people falling out? Ask each of them what they need.",why:"Find what's behind it before you pick a way to settle it. Taking a side, moving somebody or calling the sponsor is too early.",ch:6,sec:0},
+    {task:"P2",r:"Small argument about the work? Let them settle it.",why:"At a low level the people in it do it best, with help if they want it. When they start to say always and never, put somebody in the middle.",ch:6,sec:1},
+    {task:"P2",r:"A ground rule's been broken? Talk today, in private.",why:"Say what you saw, ask what happened and agree what'll be different. Saving it for the retrospective is wrong, and so is a scolding in front of the crew.",ch:6,sec:4},
     {task:"P3",r:"A good team's suddenly scrapping? Ask what changed.",why:"New people or a new job can put a team back in storming. Go over the rules and roles again together. Swapping people out is the distractor.",ch:6,sec:5},
     {task:"P3",r:"A steady person's acting out of character? Have a quiet word.",why:"Ask what's happened before you read them the rules. If you're angry yourself, steady yourself first.",ch:6,sec:8},
     {task:"P3",r:"Agile team stuck on a choice? Help them settle it.",why:"Clear the road and ask questions. Don't hand out the tasks or take over because a date's close.",ch:5,sec:9},
     {task:"P4",r:"A new stakeholder's turned up? Add them and go and talk.",why:"Put them in the register, find out what they need and engage them, whatever stage you're at.",ch:2,sec:0},
     {task:"P4",r:"Somebody's against it? Listen before you persuade.",why:"The resistant have usually been told plenty. Ask what it'll cost them and what you got wrong.",ch:2,sec:2},
     {task:"P5",r:"Stakeholders want different things? Go back to the objectives.",why:"Get them together, find the reason under each answer, and agree how you'll judge it. Voting and picking a side come much later, if ever.",ch:2,sec:4},
-    {task:"P1",r:"People have the vision wrong? Find out why.",why:"They may not have been told, or it may have changed, or they may not agree. Sending it round again fixes only one of those.",ch:1,sec:3},
-    {task:"P6",r:"Customer's unhappy? Find out why before you offer anything.",why:"What they're cross about often isn't the thing they said first. Then put what you learn into the plan or the backlog.",ch:11,sec:7},
+    {task:"P1",r:"People have the vision wrong? Find out why.",why:"They may not have been told, or it may have changed, or they may not agree. Sending it around again fixes only one of those.",ch:1,sec:3},
+    {task:"P6",r:"Customer's unhappy? Find out why before you offer anything.",why:"What they're mad about often isn't the thing they said first. Then put what you learn into the plan or the backlog.",ch:11,sec:7},
     {task:"P6",r:"Delivery's going to be different? Tell them now.",why:"Say what you can still promise and what you can't, and ask what it does to them. Early, it's news. On the day, it's a scandal.",ch:11,sec:6},
     {task:"P8",r:"Bad news to give? Start with whoever can stop it getting worse.",why:"Then the people it's happening to and your sponsor, then everybody else. Give facts, what you don't know, and when they'll hear again.",ch:2,sec:9},
     {task:"P8",r:"Asked to soften a report? Send the true one.",why:"Decline politely and in writing. Rounding, waiting till after the vote and leaving bits out are all wrong.",ch:11,sec:8},
@@ -52,23 +52,23 @@ window.HALCYON_REVIEW.salvage={
     {task:"B4",r:"Several things blocked at once? Rank them by what they stop.",why:"Critical path first, whoever's shouting. If one thing's stopped the whole team, the team swarms on it.",ch:4,sec:9},
     {task:"B5",r:"A trigger's gone off? Run the plan.",why:"You had the meeting last week, when it was quiet. Another meeting, or one more reading, is the distractor.",ch:8,sec:5},
     {task:"B5",r:"New risk? Put it in the register and look at it.",why:"Give it an owner and rate it before you choose an answer. We did risks in planning is never right.",ch:8,sec:0},
-    {task:"B2",r:"A rule's in the way? Ask whoever owns it exactly what it covers.",why:"Don't guess, don't work round it, and don't ask your sponsor to overrule a regulator.",ch:3,sec:9},
+    {task:"B2",r:"A rule's in the way? Ask whoever owns it exactly what it covers.",why:"Don't guess, don't work around it, and don't ask your sponsor to overrule a regulator.",ch:3,sec:9},
     {task:"B2",r:"A regulator says stop? Stop, then object.",why:"Say you don't agree there and then, write it down, and take it up the ladder. Carrying on while you argue isn't an option.",ch:11,sec:9},
     {task:"B8",r:"Something changed outside? Check what it says and when it starts.",why:"Then assess what it does to the scope or the backlog, and take it through change. Ignoring it and ripping up the plan are both wrong.",ch:1,sec:7},
     {task:"B1",r:"Could it look like a conflict of interest? Say so first.",why:"Tell the right people all of it, then keep out of the decision till they've agreed what to do.",ch:1,sec:8},
-    {task:"R1",r:"An AI tool's given you an answer? Have a person check it.",why:"Go back to the source and ask somebody who knows the job before anybody acts on it. You still answer for what goes out. Trusting it as it is and banning the lot are both distractors.",ch:8,sec:9}
+    {task:"R1",r:"An AI tool's given you an answer? Have a person check it.",why:"Go back to the source and ask somebody who knows the job before anybody acts on it. You still answer for what goes out. Trusting it as it is and banning everything are both distractors.",ch:8,sec:9}
   ],
   choose:[
     {group:"Pick by the work",items:[
       {task:"R1",name:"Predictive",where:"You know what you want, and changing it late costs a lot",d:"Plan it, agree it, and control changes against it. A bridge, a tunnel, anything with one go at it and somebody coming to inspect it.",ch:1,sec:4},
       {task:"R1",name:"Agile",where:"You'll find out what you need by doing it",d:"Work in short cycles, show it often, and let what you learn pick what's next. There's still a plan. It just gets changed on purpose.",ch:1,sec:4},
       {task:"R1",name:"Hybrid",where:"Some of each",d:"Choose for each part of the job, then agree the days when the parts have to meet and put those days in one plan. If the fixed parts have a fixed price and an inspector and the rest needs trying out, it's this one.",ch:1,sec:4},
-      {task:"R3",name:"Incremental or iterative",where:"They need some of it soon, or you won't get it right first time",d:"Incremental hands it over in pieces that each work by themselves. Iterative goes round again on the same thing to make it better. Most agile work does both.",ch:3,sec:5},
+      {task:"R3",name:"Incremental or iterative",where:"They need some of it soon, or you won't get it right first time",d:"Incremental hands it over in pieces that each work by themselves. Iterative goes around again on the same thing to make it better. Most agile work does both.",ch:3,sec:5},
       {task:"R8",name:"Kanban, or flow",where:"Work turns up all day",d:"No sprints needed. People pull the next job when there's room, and a limit on work in hand keeps it moving. Repairs and help desks suit it.",ch:5,sec:5}
     ]},
     {group:"Making a hybrid hold together",items:[
       {task:"R1",name:"Join the plans",d:"Put the agile team's release dates on the same plan as the fixed milestones, and look across it for clashes and gaps.",ch:4,sec:0},
-      {task:"B3",name:"Lock at the right height",d:"Baseline the steady parts in detail and the agile parts at the release. Moving stories round inside the release goal needs no change board. Breaking the date, the money or the goal does.",ch:4,sec:6},
+      {task:"B3",name:"Lock at the right height",d:"Baseline the steady parts in detail and the agile parts at the release. Moving stories around inside the release goal needs no change board. Breaking the date, the money or the goal does.",ch:4,sec:6},
       {task:"P8",name:"Report from one set of facts",d:"The sponsor's monthly page comes off the board the team's using. Keep two versions and one of them will soon be wrong.",ch:2,sec:6},
       {task:"R9",name:"Say which record wins",d:"If the board and the schedule disagree, somebody has to have settled which one you go by.",ch:12,sec:5}
     ]}
@@ -107,7 +107,7 @@ window.HALCYON_REVIEW.salvage={
       {extra:true,task:"R8",name:"Agile planned value and SPI",f:"PV = points planned by now / points in the release x release budget",means:"New here: the lesson gives you EV and CPI. PV works the same way, using the points you meant to have finished by this date. SPI is still EV / PV.",ex:"Same release, 90 points planned by now: PV = $144,000 and SPI = 128,000 / 144,000 = 0.89.",ch:7,sec:8}
     ]},
     {group:"Budgets and reserves",items:[
-      {extra:true,task:"R6",name:"Cost baseline and budget",f:"Baseline = work estimates + contingency reserve. Budget = baseline + management reserve.",means:"That's the usual way round. New here: some organizations keep contingency outside the cost baseline as well, so if a question sets it out differently, follow the question.",ex:"300,000 + 25,000 = $325,000 baseline. Add 15,000 for a $340,000 budget.",ch:7,sec:0},
+      {extra:true,task:"R6",name:"Cost baseline and budget",f:"Baseline = work estimates + contingency reserve. Budget = baseline + management reserve.",means:"That's the usual way around. New here: some organizations keep contingency outside the cost baseline as well, so if a question sets it out differently, follow the question.",ex:"300,000 + 25,000 = $325,000 baseline. Add 15,000 for a $340,000 budget.",ch:7,sec:0},
       {task:"R6",name:"Rough order of magnitude",f:"About 25 percent under to 75 percent over",means:"An early guess, given as a range. A definitive estimate comes later, from priced pieces, and it's within about 10 percent. These are rules of thumb, so if a question gives its own range, use that.",ex:"A rough $200,000 means $150,000 to $350,000.",ch:7,sec:1},
       {task:"R6",name:"Sprints the money will buy",f:"Money left / burn rate",means:"A steady team costs about the same each sprint.",ex:"$210,000 / $30,000 a sprint = 7 sprints.",ch:7,sec:8}
     ]},
@@ -119,7 +119,7 @@ window.HALCYON_REVIEW.salvage={
       {task:"R8",name:"Total float",f:"Late start minus early start",means:"How long a job can slip before the end date moves.",ex:"Early start 4, late start 9: 5 days.",ch:4,sec:3},
       {task:"R8",name:"Free float",f:"Next job's early start minus this job's early finish",means:"How long it can slip before it bothers the next one. If several jobs follow, use the earliest of their early starts. New here: that's the subtraction for what the lesson told you in words.",ex:"Early finish 6, next early start 8: 2 days.",extra:true,ch:4,sec:3},
       {task:"R8",name:"Leads and lags",f:"Next start = first job's finish + lag, or minus lead",means:"A lag is a wait you've got to leave in, like glue drying. A lead lets the next job start before the first one's done, so only use one where an overlap does no harm.",ex:"The first job finishes 5 days in. With no lag the next starts 5 days in. A 3 day lag makes it 8 days in, and a 2 day lead makes it 3 days in. On a calendar those are the mornings of day 6, day 9 and day 4.",ch:4,sec:3},
-      {task:"R8",name:"Crash cost per day",f:"Extra cost / days saved",means:"Buy the cheapest day on the critical path first, then add up the paths again.",ex:"$8,000 for 4 days is $2,000 a day. $2,500 for 1 day is dearer, so buy the first.",ch:4,sec:5}
+      {task:"R8",name:"Crash cost per day",f:"Extra cost / days saved",means:"Buy the cheapest day on the critical path first, then add up the paths again.",ex:"$8,000 for 4 days is $2,000 a day. $2,500 for 1 day costs more, so buy the first.",ch:4,sec:5}
     ]},
     {group:"Agile and flow",items:[
       {task:"R8",name:"Velocity forecast",f:"Points left / velocity, rounded up",means:"Do it with your slow sprint and your good one, and give the range.",ex:"120 points left at 22 to 27 a sprint: 5.5 to 4.4, so 5 to 6 sprints.",ch:5,sec:4},
@@ -137,7 +137,7 @@ window.HALCYON_REVIEW.salvage={
       {task:"R5",name:"Fixed price incentive fee",f:"Price = target price + buyer's share x (actual cost minus target cost), up to the ceiling",means:"You both feel an overrun and you both gain from a saving. The buyer stops paying at the ceiling.",ex:"Target cost 100,000, fee 10,000, split 70/30, ceiling 124,000. It costs 110,000: price is 110,000 + 7,000 = $117,000, so the seller's fee is $7,000.",ch:9,sec:4},
       {task:"R5",name:"Point of total assumption (PTA)",f:"(Ceiling price minus target price) / buyer's share + target cost",means:"Past this cost, the seller pays for all of the overrun.",ex:"Same deal: 14,000 / 0.7 = 20,000, plus 100,000 = $120,000.",ch:9,sec:4},
       {extra:true,task:"R5",name:"Cost plus incentive fee",f:"Fee = target fee minus seller's share x (actual cost minus target cost)",means:"New here: the buyer pays the allowed costs and only the fee moves. There's often a smallest and a biggest fee, and there's no ceiling price, so there's no PTA.",ex:"Target cost 50,000, fee 5,000, split 80/20, actual cost 60,000: fee is 5,000 minus 2,000 = $3,000, and the buyer pays $63,000.",ch:9,sec:3},
-      {extra:true,task:"R5",name:"Make or buy, or buy or hire: breakeven",f:"Extra cost up front / saving for each day of use",means:"New here: the lesson says count the whole cost of each way. Breakeven is the day the two come out the same. Use it for longer than that and paying up front wins.",ex:"Buy for 6,000 and run it for 50 a day, or hire at 200 a day: 6,000 / 150 = 40 days.",ch:9,sec:0}
+      {extra:true,task:"R5",name:"Make or buy, or buy or rent: breakeven",f:"Extra cost up front / saving for each day of use",means:"New here: the lesson says count the whole cost of each way. Breakeven is the day the two come out the same. Use it for longer than that and paying up front wins.",ex:"Buy for 6,000 and run it for 50 a day, or rent at 200 a day: 6,000 / 150 = 40 days.",ch:9,sec:0}
     ]},
     {group:"Risk",items:[
       {task:"B5",name:"Risk score",f:"Probability mark x impact mark",means:"It gives you an order, not a true number. Look at how soon it could happen too.",ex:"Likely 4, bad 3: a score of 12.",ch:8,sec:2},
@@ -157,7 +157,7 @@ window.HALCYON_REVIEW.salvage={
       {task:"P2",t:"Five levels of conflict",d:"A problem to solve, a disagreement, a contest, a crusade, a world war. The higher it goes, the less they can settle it alone, and at the top you separate them.",ch:6,sec:1},
       {task:"P2",t:"Five ways to settle it",d:"Withdraw, smooth, compromise, force, collaborate. With time and a relationship to keep, collaborating is the usual best answer. Danger or a rule calls for forcing.",ch:6,sec:2},
       {task:"P2",t:"Ground rules",d:"The behavior the team's agreed to expect of each other, written by the people who'll keep them.",ch:6,sec:3},
-      {task:"P2",t:"Conflict principles",d:"How a disagreement gets raised, how fast it goes up, and to whom. Share them with the team and with suppliers before there's a row.",ch:6,sec:3}
+      {task:"P2",t:"Conflict principles",d:"How a disagreement gets raised, how fast it goes up, and to whom. Share them with the team and with suppliers before there's a fight.",ch:6,sec:3}
     ]},
     {group:"Leading the team",items:[
       {task:"P3",t:"Tuckman's stages",d:"Forming, storming, norming, performing, adjourning. A team can go back a stage when the people or the work change.",ch:6,sec:5},
@@ -213,7 +213,7 @@ window.HALCYON_REVIEW.salvage={
       {task:"R1",t:"What AI is good for",d:"Going through a lot of data quickly and spotting patterns, or drafting something for a person to work on. Treat what comes out as a place to start looking.",ch:8,sec:9},
       {task:"R1",t:"What AI gets wrong",d:"It can give you a wrong answer in a very confident voice. New here: that's often called a hallucination, and it can also be out of date or lean one way because the data it learned from did.",extra:true,ch:8,sec:9},
       {task:"R1",t:"Human oversight",d:"Somebody who knows the job checks the output against the source before it's used. New here: write down who that is, and match the check to the harm a mistake could do. The person decides and stays accountable. The tool doesn't.",extra:true,ch:8,sec:9},
-      {task:"B2",t:"What you can put into it",d:"Nothing that isn't yours to share. New here: check your organization's policy and use approved tools. If private data's already gone in, report it through the incident process straight away.",extra:true,ch:8,sec:9},
+      {task:"B2",t:"What you can put into it",d:"Nothing that isn't yours to share. New here: check your organization's policy and use approved tools. If private data's already gone in, report it through the incident process right away.",extra:true,ch:8,sec:9},
       {task:"P8",t:"Dashboards and boards",d:"They're only as good as what's been put in. Check them against the real thing often enough that nobody's caught out.",ch:11,sec:8}
     ]},
     {group:"Contracts: who pays if it goes over?",items:[
@@ -228,24 +228,24 @@ window.HALCYON_REVIEW.salvage={
     ]},
     {group:"Schedule, quality and closing",items:[
       {task:"R8",t:"Critical chain",d:"The longest way through once you've allowed for the people and gear you've really got. Spare time goes in shared buffers, and you watch how fast they're used.",ch:4,sec:4},
-      {task:"R4",t:"Capacity",d:"Who and what you'll really have, with holidays and meetings taken off. Agile teams fit the work to it and leave some room.",ch:6,sec:10},
+      {task:"R4",t:"Capacity",d:"Who and what you'll really have, with vacations and meetings taken off. Agile teams fit the work to it and leave some room.",ch:6,sec:10},
       {task:"R7",t:"Rule of seven",d:"Seven points in a row on one side of the mean and the process is out of control, even inside the limits. Find what changed.",ch:10,sec:3},
       {task:"R7",t:"Which chart?",d:"Possible causes, fishbone. The few that matter most, Pareto. Change over time, control chart. Two things moving together, scatter diagram. Where work waits, value stream map.",ch:10,sec:4},
       {task:"R9",t:"Burndown, burnup, cumulative flow",d:"Burndown is what's left, and above the line is behind. Burnup shows if the scope moved. In a cumulative flow diagram, a band getting fatter is the bottleneck.",ch:5,sec:6},
-      {task:"R10",t:"The usual closing order",d:"Acceptance, handover, bills and contracts, lessons and the final report, archive, release the team. A cancelled project gets closed properly too.",ch:12,sec:9}
+      {task:"R10",t:"The usual closing order",d:"Acceptance, handover, bills and contracts, lessons and the final report, archive, release the team. A cancelled project gets closed right too.",ch:12,sec:9}
     ]}
   ],
   business:[
     {group:"Governance and ethics",items:[
       {task:"B1",t:"What governance means",d:"Who decides what, by what rules, who's told, and where a problem goes next.",ch:1,sec:2},
       {task:"B1",t:"Project charter",d:"The sponsor's signed page. It says the project exists, who's running it, and that they can use the organization's people and money.",ch:1,sec:1},
-      {task:"B1",t:"OPAs and EEFs",d:"Process assets are the organization's methods, templates and records for projects. Environmental factors are what's round you, like the law, the market and the culture.",ch:1,sec:2},
+      {task:"B1",t:"OPAs and EEFs",d:"Process assets are the organization's methods, templates and records for projects. Environmental factors are what's around you, like the law, the market and the culture.",ch:1,sec:2},
       {task:"B1",t:"Kinds of PMO",d:"Supportive hands you templates and advice. Controlling checks that you follow the method. Directive runs the projects itself.",ch:1,sec:0},
       {task:"B1",t:"Success criteria",d:"What has to be true for people to call it a success. Agreed early with the sponsor and the people it's for, each with a measure and a figure.",ch:5,sec:10},
       {task:"B1",t:"PMI's Code of Ethics",d:"Responsibility, respect, fairness, honesty. Mandatory standards are firm rules. Aspirational ones are what you try to live up to.",ch:1,sec:8}
     ]},
     {group:"Compliance and change",items:[
-      {task:"B2",t:"Compliance categories",d:"Security, health and safety, sustainability, regulatory. The category tells you who to ring.",ch:10,sec:6},
+      {task:"B2",t:"Compliance categories",d:"Security, health and safety, sustainability, regulatory. The category tells you who to call.",ch:10,sec:6},
       {task:"B2",t:"Compliance gap and control weakness",d:"A gap is a rule you don't meet or can't prove you do. A weakness is a safeguard you couldn't rely on, like one person always remembering.",ch:10,sec:6},
       {task:"B2",t:"Degree of compliance",d:"A count. 27 of 30 met with proof, two open with names and dates, one not checked yet.",ch:10,sec:7},
       {task:"B2",t:"Consequences of noncompliance",d:"Somebody hurt, a fine, the work stopped, a name nobody trusts. Set them out and take them to whoever owns the rule. You can't waive it.",ch:9,sec:7},
@@ -263,14 +263,14 @@ window.HALCYON_REVIEW.salvage={
       {task:"B5",t:"Tornado diagram",d:"Bars for each uncertain thing, longest at the top. The top one moves the answer most, so work on that. It's a picture of sensitivity analysis.",ch:8,sec:3},
       {task:"B5",t:"Answers to a threat",d:"Avoid it, mitigate it, transfer the cost, accept it, or escalate it if it's bigger than your job.",ch:8,sec:4},
       {task:"B5",t:"Answers to an opportunity",d:"Exploit makes it certain. Enhance makes it likelier. Share brings in somebody better placed. Accept and escalate work as they do for threats.",ch:8,sec:4},
-      {task:"B5",t:"Security and sustainability risks",d:"They go in the register like any other, with an owner and a response. If bank details change by email, ring the number you already had.",ch:8,sec:6}
+      {task:"B5",t:"Security and sustainability risks",d:"They go in the register like any other, with an owner and a response. If bank details change by email, call the number you already had.",ch:8,sec:6}
     ]},
     {group:"Improving, and the world outside",items:[
       {task:"B6",t:"PDCA and Kaizen",d:"Plan a small change, do it, check it, act on what you saw. Kaizen is lots of those, made by the people who do the work.",ch:5,sec:8},
       {task:"B6",t:"Lessons that travel",d:"If a lesson would help other teams, take it to whoever owns the standard. Leaving it in one project's register is only half the job.",ch:10,sec:9},
       {task:"B7",t:"ADKAR",d:"Awareness, desire, knowledge, ability, reinforcement. Find the first one that's missing and work there.",ch:11,sec:5},
       {task:"B7",t:"Kotter's eight steps",d:"For a whole organization: make it urgent, get a group to lead it, set the vision, tell everybody, clear the way, get an early win, keep going, and make it how things are done.",ch:11,sec:5},
-      {task:"B7",t:"Resistance to change",d:"It's information. Ask what's behind it before you try to talk anybody round, and try the change small first.",ch:11,sec:5},
+      {task:"B7",t:"Resistance to change",d:"It's information. Ask what's behind it before you try to talk anybody around, and try the change small first.",ch:11,sec:5},
       {task:"B7",t:"Reading the culture",d:"How people behave when nobody's told them to. Watch and ask before you plan a change, and look for the gap between what they say and what they do.",ch:1,sec:6},
       {task:"B8",t:"PESTLE",d:"Political, economic, social, technological, legal, environmental. A list to stop you forgetting a corner when you scan outside.",ch:1,sec:7},
       {task:"B8",t:"Horizon scanning",d:"Looking well ahead for what might turn up, with a day to look again. The near end gets a check every week or every sprint.",ch:11,sec:4}
@@ -278,11 +278,11 @@ window.HALCYON_REVIEW.salvage={
   ],
   pairs:[
     {task:"P2",topic:"Splitting it, or solving it",l:["Compromise","Collaborate"],a:"Each side gives something up. Quick, and nobody's delighted.",b:"You find out why each wants it and meet both needs. It takes longest and it lasts.",ch:6,sec:2},
-    {task:"P5",topic:"Bringing somebody on",l:["Coaching","Mentoring"],a:"One task or goal, now, mostly by asking questions.",b:"The whole person over a longer time, from somebody who's been there.",ch:6,sec:9},
+    {task:"P5",topic:"Helping somebody grow",l:["Coaching","Mentoring"],a:"One task or goal, now, mostly by asking questions.",b:"The whole person over a longer time, from somebody who's been there.",ch:6,sec:9},
     {task:"P3",topic:"Two charters",l:["Team charter","Project charter"],a:"The team writes it: how we work, decide and fall out.",b:"The sponsor signs it: this project exists, and you're running it.",ch:6,sec:3},
     {task:"P7",topic:"What people know",l:["Explicit","Tacit"],a:"You can write it down, so write it down.",b:"It's in their hands. Put two people side by side.",ch:12,sec:3},
     {task:"P6",topic:"After the sprint",l:["Review","Retrospective"],a:"The product, with stakeholders. What they say changes the backlog.",b:"The way of working, with the team. It ends with one or two changes to try.",ch:5,sec:2},
-    {task:"R8",topic:"Getting it back sooner",l:["Crashing","Fast tracking"],a:"More people or kit on critical work. It costs money.",b:"Overlapping work you'd planned in order. It adds risk, and you may do some of it twice.",ch:4,sec:5},
+    {task:"R8",topic:"Getting it back sooner",l:["Crashing","Fast tracking"],a:"More people or equipment on critical work. It costs money.",b:"Overlapping work you'd planned in order. It adds risk, and you may do some of it twice.",ch:4,sec:5},
     {task:"R4",topic:"Too much on one person",l:["Leveling","Smoothing"],a:"People can't be stretched, so the end date can move.",b:"Work moves only inside its float, so the end date holds.",ch:6,sec:10},
     {task:"R7",topic:"Two sorts of checking",l:["Quality assurance","Quality control"],a:"The way of working. Is it right, and is it being followed?",b:"The thing itself. Does it measure up?",ch:10,sec:1},
     {task:"R7",topic:"Lines on the chart",l:["Control limits","Specification limits"],a:"What the process does, worked out from its own history.",b:"What the customer or the rule will take.",ch:10,sec:3},
@@ -295,6 +295,6 @@ window.HALCYON_REVIEW.salvage={
     {task:"B5",topic:"After you've answered a risk",l:["Residual risk","Secondary risk"],a:"What's still left of the first one.",b:"A new one that your answer made. It goes in the register too.",ch:8,sec:4},
     {task:"B5",topic:"If it goes",l:["Contingency plan","Fallback plan"],a:"What you do when the trigger's met.",b:"What you do if that doesn't work.",ch:8,sec:5},
     {task:"B2",topic:"Fixing it",l:["Corrective action","Preventive action"],a:"Gets the work back to how it's meant to be going.",b:"Stops something going wrong later. Mending the faulty thing itself is a third sort, defect repair.",ch:10,sec:7},
-    {task:"B5",topic:"How much can we stand?",l:["Risk appetite","Risk threshold"],a:"The general feeling: we don't mind a few days.",b:"The number where somebody has to act: past ten days, ring me.",ch:8,sec:1}
+    {task:"B5",topic:"How much can we stand?",l:["Risk appetite","Risk threshold"],a:"The general feeling: we don't mind a few days.",b:"The number where somebody has to act: past ten days, call me.",ch:8,sec:1}
   ]
 };

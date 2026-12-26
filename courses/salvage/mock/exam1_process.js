@@ -47,7 +47,7 @@
         `Part of the road crosses soft ground. The team can lay matting, or use stone only.`,
         `<prop type="chart" kind="tree" title="Crossing the soft ground" scale="k" tree="Matting:-60|It sinks,0.1,-200|It holds,0.9,0;Stone only:-20|It sinks,0.4,-200|It holds,0.6,0" say="A decision tree with two choices, in thousands of dollars. Matting costs 60 up front, with a 10 percent chance of sinking and losing 200, and a 90 percent chance of holding. Stone only costs 20 up front, with a 40 percent chance of sinking and losing 200, and a 60 percent chance of holding."></prop>`,
         `The nearest quarry has closed, so stone now comes from farther away. The contractor has sent a bill for $18,000 of extra haulage. The contract says that the contractor finds the stone and pays to bring it in.`,
-        `Last week the crew uncovered an old stone wall. Moving the road round it will cost $40,000. The communications plan names one press officer as the only person who speaks to newspapers.`
+        `Last week the crew uncovered an old stone wall. Moving the road around it will cost $40,000. The communications plan names one press officer as the only person who speaks to newspapers.`
       ]
     },
     {
@@ -606,7 +606,7 @@
         `Ahead of schedule and over budget`
       ],
       a:1,
-      why:`At month 5 earned value ($300,000) sits below both planned value ($380,000) and actual cost ($370,000). EV below PV means behind schedule, SPI = 300 / 380 = 0.79. EV below AC means over budget, CPI = 300 / 370 = 0.81. Behind and under budget is the near miss: it comes from comparing AC with PV instead of with EV. The two ahead answers read the curves the wrong way round.`,
+      why:`At month 5 earned value ($300,000) sits below both planned value ($380,000) and actual cost ($370,000). EV below PV means behind schedule, SPI = 300 / 380 = 0.79. EV below AC means over budget, CPI = 300 / 370 = 0.81. Behind and under budget is the near miss: it comes from comparing AC with PV instead of with EV. The two ahead answers read the curves the wrong way around.`,
       task:`R6`,
       domain:`Process`,
       approach:`predictive`

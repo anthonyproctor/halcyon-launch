@@ -201,7 +201,7 @@
       domain:`People`,
       approach:`hybrid`,
       opts:[
-        `Ring each of them, and agree that they'll try each other first from now on`,
+        `Call each of them, and agree that they'll try each other first from now on`,
         `Ask both of the managers not to reply to any more of the leads' emails`,
         `Join the emails too, and step in when the tone or the facts go wrong`,
         `Send the whole team a reminder about when managers should be copied in`
@@ -268,7 +268,7 @@
     },
     {
       q:`Six people share the on call nights. Over the last 30 nights, two of them have covered 9 each, and the other four have covered 3 each. The two are worn out. Finish the project manager's note.`,
-      why:`30 nights between six people is 5 each, and 9 is 4 more than that. Thanks and pay are both nice, and neither gives anybody a night's sleep. The team has to live with the rota, so let the team shape it.`,
+      why:`30 nights between six people is 5 each, and 9 is 4 more than that. Thanks and pay are both nice, and neither gives anybody a night's sleep. The team has to live with the schedule, so let the team shape it.`,
       task:`P3`,
       domain:`People`,
       approach:`predictive`,
@@ -280,7 +280,7 @@
         {
           opts:[
             `thank the two for all their effort`,
-            `work out a fairer rota with all six`,
+            `work out a fairer schedule with all six`,
             `give the two some extra pay for it`
           ],
           a:1
@@ -309,7 +309,7 @@
       approach:`agile`,
       opts:[
         `Remind them how well the last two releases went, and send them home early`,
-        `Start on the next release straight away, so there's no time to dwell on it`,
+        `Start on the next release right away, so there's no time to dwell on it`,
         `Find out who approved the release, so that the rest can stop worrying`,
         `Get them talking about what happened, then pick something small to put right`
       ],
@@ -317,7 +317,7 @@
     },
     {
       q:`An apprentice on a building site tells the project manager that he cut twelve beams too short, and that nobody else has noticed. What should the project manager do?`,
-      why:`What you do next decides if the next apprentice speaks up. Thank him, and then look into it properly, because the drawing or the tape might be part of it. Letting it go is kind, and nobody learns anything from twelve beams.`,
+      why:`What you do next decides if the next apprentice speaks up. Thank him, and then look into it, because the drawing or the tape might be part of it. Letting it go is kind, and nobody learns anything from twelve beams.`,
       task:`P3`,
       domain:`People`,
       approach:`predictive`,
@@ -372,7 +372,7 @@
       domain:`People`,
       approach:`predictive`,
       opts:[
-        `Put up signs in week 3, to show which way round people should go`,
+        `Put up signs in week 3, to show which way around people should go`,
         `Give the baker the dates now, and ask what would keep the customers coming`,
         `Wait for the baker to raise it, and point to the notice in the paper`,
         `Offer the baker money for the lost week, and ask for a signed receipt in return`
@@ -408,7 +408,7 @@
       a:3
     },
     {
-      q:`A project's old sponsor moved to another division in March. She still rings the agile team and the building crew with suggestions, and people act on them because they like her. What should the project manager do?`,
+      q:`A project's old sponsor moved to another division in March. She still calls the agile team and the building crew with suggestions, and people act on them because they like her. What should the project manager do?`,
       why:`She means well, and the team now has two bosses. The two of them can settle that in one conversation, and she might make a good supporter. Being polite and saying nothing means the calls go on, and so does the confusion.`,
       task:`P4`,
       domain:`People`,
@@ -474,7 +474,7 @@
         `Ask the warehouse manager if the night shift could be ended as well`,
         `Say nothing for now, and let them find out what happens at launch`,
         `Tell them plainly that it won't, and what the system will do for them`,
-        `Tell the shift leaders, and let the news make its way round from them`
+        `Tell the shift leaders, and let the news make its way around from them`
       ],
       a:2
     },
@@ -500,7 +500,7 @@
       approach:`agile`,
       opts:[
         `Take the word beta off it, and fix whatever they find as fast as possible`,
-        `Give them the team's own numbers, and ask them not to ring too often`,
+        `Give them the team's own numbers, and ask them not to call too often`,
         `Agree with the hospital what a beta is and who'll help if it breaks`,
         `Put off the beta, until the app is good enough not to need any support`
       ],
@@ -553,12 +553,12 @@
     },
     {
       q:`After a leak on an earlier job, a client wants his own inspector to stand over every step of a plumbing contract. It would add three weeks. What should the project manager do?`,
-      why:`He's asking for an inspector, and what he wants is not to be flooded again. A pressure test that he watches might do that in an afternoon. Three weeks of standing about would cost him money and still might miss the one joint that matters.`,
+      why:`He's asking for an inspector, and what he wants is not to be flooded again. A pressure test that he watches might do that in an afternoon. Three weeks of standing around would cost him money and still might miss the one joint that matters.`,
       task:`P6`,
       domain:`People`,
       approach:`predictive`,
       opts:[
-        `Ask what he'd need to see to feel sure, and plan a few checks round that`,
+        `Ask what he'd need to see to feel sure, and plan a few checks around that`,
         `Let him inspect each of the steps, and add three weeks to the schedule`,
         `Show him the firm's record, and explain that the leak was somebody else's`,
         `Turn it down, and point him to what the contract says on inspections`
@@ -599,7 +599,7 @@
       a:[3, 4]
     },
     {
-      q:`A client gives a project nine out of ten in every survey. The client's accounts office rings each week about invoices with the wrong reference on them. What should the project manager do?`,
+      q:`A client gives a project nine out of ten in every survey. The client's accounts office calls each week about invoices with the wrong reference on them. What should the project manager do?`,
       why:`The survey went to one person, and somebody else has to deal with the project every week. All of it is what the client gets. Passing the calls on might mend one invoice at a time. The cause is in how they're made.`,
       task:`P6`,
       domain:`People`,
@@ -647,7 +647,7 @@
       domain:`People`,
       approach:`predictive`,
       opts:[
-        `Show the dates without any blame, and agree a faster way to turn drawings round`,
+        `Show the dates without any blame, and agree a faster way to turn drawings around`,
         `Take the blame for it this once, and keep things friendly with the client`,
         `Send the sponsor the emails, to prove who really caused the delay`,
         `Add three weeks to the next phase, and don't say where they came from`
@@ -736,7 +736,7 @@
       a:1
     },
     {
-      q:`A foreman has kept a notebook of sketches for 20 years. It's full of ways round problems, and only he can follow it. He moves to another site next month. What should the project manager do?`,
+      q:`A foreman has kept a notebook of sketches for 20 years. It's full of ways around problems, and only he can follow it. He moves to another site next month. What should the project manager do?`,
       why:`The sketches only mean something with him talking. Two people asking questions will find what's worth keeping, and they'll remember some of it too. Photographs keep the pages safe and leave them just as hard to read.`,
       task:`P7`,
       domain:`People`,
@@ -816,7 +816,7 @@
     },
     {
       q:`In the museum move case, how should the project manager get the project's news to the night guards?`,
-      why:`They haven't got a computer, so no change to the email will reach them. Ask what would: a sheet by the kettle, or two minutes when the shift changes. A plan that doesn't reach somebody needs a different way in.`,
+      why:`They don't have a computer, so no change to the email will reach them. Ask what would: a sheet by the kettle, or two minutes when the shift changes. A plan that doesn't reach somebody needs a different way in.`,
       task:`P8`,
       domain:`People`,
       approach:`predictive`,
@@ -845,7 +845,7 @@
       a:3
     },
     {
-      q:`An agile team's wall board looks good, and the sponsor stops to read it every day. The team has got into the habit of leaving blocked items off it. What should the project manager suggest?`,
+      q:`An agile team's wall board looks good, and the sponsor stops to read it every day. The team has gotten into the habit of leaving blocked items off it. What should the project manager suggest?`,
       why:`A board that anybody can read only works if it's true. The sponsor's making up their mind from it every day, and might even be able to clear something. A second, private version means that nobody knows which one to trust.`,
       task:`P8`,
       domain:`People`,
@@ -859,7 +859,7 @@
       a:2
     },
     {
-      q:`A supplier has heard a rumor that a project's about to be cancelled. The board has announced that it'll decide on the 9th. The supplier rings to ask if the rumor's true. What should the project manager say?`,
+      q:`A supplier has heard a rumor that a project's about to be cancelled. The board has announced that it'll decide on the 9th. The supplier calls to ask if the rumor's true. What should the project manager say?`,
       why:`Say what's known, what isn't, and when that changes. The date's public already, so there's no secret to keep. Telling them it isn't true would keep them working until the 9th, and they might never believe you again.`,
       task:`P8`,
       domain:`People`,
