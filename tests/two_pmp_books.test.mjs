@@ -15,19 +15,23 @@ test("badge ids don't overlap", () => {
   const a = new Set(ids("pmp")); ids("salvage").forEach(x => { assert.ok(x.startsWith("salvage-"), x); assert.ok(!a.has(x), x) });
 });
 test("the independence wording is the same as the first book's", () => ["independence", "logFoot", "marks", "certBody"].forEach(k => assert.equal(sal[k], pmp[k], k)));
-test("the first book is retired and names its replacement, and the listed one reads as the only PMP book", () => {
+test("both PMP books are off the shelf: the first names the second, the second names nobody until the new one is here; every other retired book has a live replacement", () => {
   assert.equal(pmp.retired, true); assert.equal(pmp.replacedBy, "salvage"); assert.equal(pmp.status, "live"); // its links and saved progress still work
-  assert.ok(!sal.retired); assert.equal(sal.sibling, undefined); assert.equal(sal.siblingNote, undefined);
+  assert.equal(sal.retired, true); assert.equal(sal.status, "live"); assert.equal(sal.replacedBy, undefined); // taken down 2026-12-26: its readers land on the Library (engine.js retiredTo)
+  assert.equal(sal.sibling, undefined); assert.equal(sal.siblingNote, undefined);
   for (const [k, v] of Object.entries(sal)) assert.doesNotMatch(JSON.stringify(v) || "", /two PMP|The Halcyon Launch|first (PMP )?book|new PMP book/i, k);
   if (sal.shelfNote) assert.doesNotMatch(sal.shelfNote, /[–—]|\s-\s/);
-  for (const c of C.filter(c => c.retired)) assert.ok(C.some(r => r.id === c.replacedBy && r.status === "live" && !r.retired), c.id);
+  const chain = c => { for (let i = 0; c && c.retired && i < C.length; i++) c = C.find(r => r.id === c.replacedBy); return c };
+  for (const c of C.filter(c => c.retired && c.replacedBy)) assert.ok(C.some(r => r.id === c.replacedBy), c.id + " names a book that is here");
+  for (const c of C.filter(c => c.retired && !["pmp", "salvage"].includes(c.id))) assert.ok(C.some(r => r.id === c.replacedBy && r.status === "live" && !r.retired), c.id);
+  assert.equal(chain(pmp), undefined); assert.equal(chain(sal), undefined); // no PMP book on the shelf
 });
 test("both books use the same exam tasks", () => {
   const eng = fs.readFileSync(at("engine.js"), "utf8").match(/let TASKNAMES=(\{[^;]*\});/), T = new Function("return " + eng[1])();
   assert.deepEqual(W.HALCYON_DATA.salvage.meta.TASKNAMES, T);
   assert.deepEqual(sal.examWeights, pmp.examWeights); assert.deepEqual(sal.taskDomain, pmp.taskDomain);
 });
-test("the files it names exist, and it's on the shelf only once chapter 1 is in", () => {
+test("the files it names exist, and it's live only once chapter 1 is in", () => {
   [...sal.scripts, sal.intros, "audio/audiobook.json", "audio/bookmarks.json"].forEach(f => assert.ok(fs.existsSync(at(sal.root + f)), f));
   const out = sal.scripts.includes("full/ch01.js"); assert.equal(sal.status === "live", out); assert.equal(sal.listed !== false, out);
 });

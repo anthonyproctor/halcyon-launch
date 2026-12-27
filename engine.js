@@ -45,16 +45,19 @@ const SHELF=()=>COURSES.filter(c=>c.status==="live"&&!c.retired);
 const HOMEBOOK=SHELF()[0]||COURSES[0]; // the book the app stands in before the reader has opened one
 let COURSE=HOMEBOOK;
 function courseById(id){return COURSES.find(c=>c.id===id)}
-/* A saved place in a retired book opens the book that replaced it (12/22). Asked at boot only, once the account's copy is in. A place the app
+/* A saved place in a retired book opens the book that replaced it (12/22), or the Library when nothing on the shelf has yet (12/26). Asked at boot only, once the account's copy is in. A place the app
    saved itself (the stored route, the account's cur) always moves. An address (#pmp/full/3) moves only when this reader was in the book before it
    was retired: an entry in the Library record, or this device's stored route. That's an installed app putting its last page back. With neither
-   it's a link somebody followed, and it opens. useCourse marks a retired book opened by this version (kept.<id>), and a marked book stays put.
+   it's a link somebody followed, and it opens. With no replacement only the stored route counts: a reader of a book that was taken down has nowhere
+   else to go on with it, so once their place has moved to the Library a link opens it for them too. useCourse marks a retired book opened by this version (kept.<id>), and a marked book stays put
+   (with no replacement, only at its own address: a plain open goes to the Library).
    A mark and not a date, because the first open after an update can still run the old engine from the service worker's copy, and that writes a fresh visit. */
-function retiredTo(c,link){if(!c||!c.retired||store.get("kept."+c.id,false))return null;
-  if(link&&!libget().last[c.id]&&String(store.get("route","")).split("/")[0]!==c.id)return null;return courseById(c.replacedBy)||HOMEBOOK}
+function successor(c){for(let i=0;c&&c.retired&&i<COURSES.length;i++)c=courseById(c.replacedBy);return c&&c.status==="live"&&!c.retired?c:null} // the listed book at the end of the replacedBy chain, or null
+function retiredTo(c,link){if(!c||!c.retired)return null;const to=successor(c);if(store.get("kept."+c.id,false)&&(link||to))return null;
+  if(link&&!(to&&libget().last[c.id])&&String(store.get("route","")).split("/")[0]!==c.id)return null;return to?to.id+"/home":"library"}
 async function openPlace(cur){const link=location.hash,r=link||store.get("route",""),to=retiredTo(courseById(String(r).replace(/^#/,"").split("/")[0]),!!link);
-  if(to)return routeTo(to.id+"/home");if(await routeTo(r))return true;
-  const on=retiredTo(courseOfKey(cur||0),false);return on?routeTo(on.id+"/home"):resumeFrom(cur)}
+  if(to)return routeTo(to);if(await routeTo(r))return true;
+  const on=retiredTo(courseOfKey(cur||0),false);return on?routeTo(on):resumeFrom(cur)} // a brand new reader has no place: key 0 is the first PMP book's, so they go where it goes
 /* two books for one exam (courses.js sibling): the other one, once both are live. The Library card and the About page then say which is which */
 function siblingOf(c){const s=c&&c.sibling&&courseById(c.sibling);return s&&s.status==="live"&&c.status==="live"&&!s.retired&&!c.retired?s:null}
 /* not affiliated: each course names its certifying body (certBody) and the marks it uses (marks) in courses.js */
@@ -593,8 +596,8 @@ function relayout(n,st){const c=TRACKS.full.list().find(x=>x.num===n);if(!c)retu
   const kf=stepKey,a=steps(c,!!st.lx,old,oldB),b=steps(c,!!want,now,nowB),ix=k=>b.findIndex(x=>kf(x)===k),mp=p=>{const k=kf(a[Math.min(p||0,a.length-1)]);return Math.max(0,k==="lesson2"&&ix(k)<0?ix("lesson"):/^[bp]\d/.test(k)&&ix(k)<0?ix("scene"+parseInt(k.slice(1),10)):ix(k))};st.pos=mp(st.pos);st.max=mp(st.max);st.lx=want;if(now===null)delete st.sx;else st.sx=splitMark(c,st);const bx=betweenMark(c,st);if(bx)st.bx=bx;else delete st.bx}
 function prefsNow(){return {story:!!STORY(),amb:!!AMB.on,ambvol:AMB.vol,at:Date.now()}}
 function savePrefs(){lput({prefs:prefsNow()})}
-/* the account's reader settings at boot, from the book the app starts in, or the retired one it stands in for when those are newer: the settings are kept per book, and retiring one shouldn't lose them */
-function bootPrefs(){let p=lget().prefs;COURSES.filter(c=>c.retired&&c.replacedBy===COURSE.id).forEach(c=>{const q=withCourse(c,()=>lget().prefs);if(q&&(!p||(q.at||0)>(p.at||0)))p=q});return p}
+/* the account's reader settings at boot, from the book the app starts in, or a retired one it stands in for (its replacement, or no book has replaced it yet) when those are newer: the settings are kept per book, and retiring one shouldn't lose them */
+function bootPrefs(){let p=lget().prefs;COURSES.filter(c=>c.retired&&(successor(c)||COURSE)===COURSE).forEach(c=>{const q=withCourse(c,()=>lget().prefs);if(q&&(!p||(q.at||0)>(p.at||0)))p=q});return p}
 function applyPrefs(p){if(!p)return;if(p.amb!==undefined){AMB.on=!!p.amb;store.set("amb",AMB.on)}if(p.ambvol){AMB.vol=p.ambvol;store.set("ambvol",AMB.vol)}ambUI();if(p.story!==undefined&&!!p.story!==!!STORY())setStoryMode(!!p.story,true);const t=$("storytoggle");if(t)t.checked=STORY()}
 function setStoryMode(on,fromSync){const keyOf=stepKey;let cur=null;if(TRACK==="full"&&CH&&S)cur=keyOf(steps(CH)[S.pos]);store.set("storymode",on);
   if(cur!==null){const ns=steps(CH);const idx=ns.findIndex(x=>keyOf(x)===cur);S.pos=Math.max(0,idx);S.max=Math.max(S.max||0,S.pos);save()}if(!fromSync)savePrefs();if(TRACK==="full"||TRACK==="ref")render()}
@@ -2937,7 +2940,7 @@ function swuPlace(){const d=$("swnew"),nb=$("narbar"),r=nb&&!nb.hidden?nb.getBou
 function swuCheck(){if(!SW_OK||document.hidden||!offNet()||Date.now()-SWU.at<SWU_EVERY)return;SWU.at=Date.now();navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{SWU.at=0})} // an installed app left open never navigates, so it asks when it's back in front
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){swuSettle();swuCheck()}});addEventListener("online",swuCheck);
 function offWarm(){if(!SW_OK||!offNet()||offWarm.done||(navigator.connection&&navigator.connection.saveData))return;offWarm.done=true;const urls=["qa.js","audio-manifest.json"];
-  SHELF().forEach(c=>{(c.scripts||[]).forEach(x=>urls.push(c.root+x));if(c.id==="pmp"){const F=bookFiles(c);[...F.core,...F.ch,...F.later,...(F.recaps?[F.recaps]:[])].forEach(x=>urls.push(x))}["labs","recaps","intros"].forEach(f=>{if(c[f])urls.push(c.root+c[f])});if(c.final)urls.push(c.root+c.final);(c.mockFiles||[]).forEach(x=>urls.push(c.root+x));if(c.badges)urls.push(c.badges);
+  SHELF().forEach(c=>{(c.scripts||[]).forEach(x=>urls.push(c.root+x));if(c.id==="pmp"){const F=bookFiles(c);[...F.core,...F.ch,...F.later,...(F.recaps?[F.recaps]:[])].forEach(x=>urls.push(x))}["labs","recaps","intros","guide"].forEach(f=>{if(c[f])urls.push(c.root+c[f])});if(c.final)urls.push(c.root+c.final);(c.mockFiles||[]).forEach(x=>urls.push(c.root+x));if(c.badges)urls.push(c.badges);
     const a=c.id==="pmp"?"audio/v2/":c.root+"audio/";urls.push(a+"audiobook.json",a+"bookmarks.json");
     (window.HALCYON_FIGS||[]).forEach(f=>{if(f.startsWith(c.root+"figs/"))urls.push(f)})}); // exam figure pictures (assets.js), so a quiz or mock opens offline with them
   navigator.serviceWorker.ready.then(reg=>{if(reg.active)reg.active.postMessage({type:"warm",urls:urls.map(offAbs)})}).catch(()=>{})}

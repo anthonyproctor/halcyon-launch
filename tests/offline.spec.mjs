@@ -60,6 +60,7 @@ function site(req, res) {
   if (u.pathname === "/audio/v2/episodes/ch01-story.json" && S.newTake) { const j = JSON.parse(fs.readFileSync(path.join(ROOT, u.pathname), "utf8")); j.p[0][1] = ["NEWTAKE", ...j.p[0][1].slice(1)]; res.writeHead(200, { "Content-Type": TYPES[".json"] }); return res.end(JSON.stringify(j)) }
   if (u.pathname === "/audio/v2/bookmarks.json" && S.marksShift) { const j = JSON.parse(fs.readFileSync(path.join(ROOT, u.pathname), "utf8")); j.full[1].story = j.full[1].story.map(([a, t]) => [a, t + S.marksShift]); res.writeHead(200, { "Content-Type": TYPES[".json"] }); return res.end(JSON.stringify(j)) }
   if (S.newCode && u.pathname === S.newCode.path) { S.newCode.asked = (S.newCode.asked || 0) + 1; res.writeHead(200, { "Content-Type": TYPES[".js"] }); return res.end(fs.readFileSync(path.join(ROOT, u.pathname), "utf8") + S.newCode.add) } // a deploy that changed one script
+  if (S.relist && u.pathname === "/courses.js") { res.writeHead(200, { "Content-Type": TYPES[".js"] }); return res.end(fs.readFileSync(path.join(ROOT, u.pathname), "utf8").replace(`{id:"${S.relist}",retired:true,`, `{id:"${S.relist}",`)) } // a retired book with its flag off
   if (S.portal && u.pathname === S.portal) { S.portalHits = (S.portalHits || 0) + 1; res.writeHead(200, { "Content-Type": "text/html" }); return res.end("<html><body>Sign in to the Wi-Fi</body></html>") } // a captive portal answering a script's address with its page
   let f = path.normalize(path.join(ROOT, decodeURIComponent(u.pathname))); if (u.pathname === "/") f = path.join(ROOT, "index.html");
   if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end("not found") }
@@ -356,8 +357,8 @@ test("every book's chapter page and the Library open offline, and each book fill
   const ids = await page.evaluate(() => window.HALCYON_COURSES.filter(c => c.status === "live" && !c.retired).map(c => c.id));
   await goOffline(page, browserName);
   await page.goto("about:blank"); await page.goto(P("#library"));
-  await expect(page.locator('#page .libcard[data-course="salvage"]')).toBeVisible({ timeout: 20_000 });
-  await expect(page.locator('#page .libcard[data-course="pmp"]')).toHaveCount(0); // retired 2026-12-22, and its pages still open below
+  await expect(page.locator('#page .libcard[data-course="cphims"]')).toBeVisible({ timeout: 20_000 });
+  await expect(page.locator('#page .libcard[data-course="pmp"], #page .libcard[data-course="salvage"]')).toHaveCount(0); // the retired PMP books
   for (const id of ids) {
     await page.goto("about:blank"); await page.goto(P(`#${id}/full/1`));
     await expect(page.locator("#chhead .chn"), id).toHaveText("Ch 1", { timeout: 20_000 });
@@ -369,9 +370,10 @@ test("every book's chapter page and the Library open offline, and each book fill
 // book scripts, so a quiz or practice test opened with no signal still shows its FAA figures
 test("exam figure pictures are in the offline cache and load with no network", async ({ page, browserName }) => {
   await openApp(page);
-  const figs = await page.evaluate(() => window.HALCYON_FIGS || []);
+  const [figs, off] = await page.evaluate(() => { const F = window.HALCYON_FIGS || [], gone = window.HALCYON_COURSES.filter(c => c.retired && c.root).map(c => c.root), g = f => gone.some(r => f.startsWith(r)); return [F.filter(f => !g(f)), F.filter(g)] });
   expect(figs.length).toBeGreaterThan(15);
   await expect.poll(() => page.evaluate(async fs => { let n = 0; for (const f of fs) if (await caches.match(new URL(f, location.href).href, { ignoreVary: true })) n++; return n }, figs), { timeout: 45_000 }).toBe(figs.length);
+  expect(await page.evaluate(async fs => { let n = 0; for (const f of fs) if (await caches.match(new URL(f, location.href).href, { ignoreVary: true })) n++; return n }, off)).toBe(0); // a retired book's aren't saved ahead
   await goOffline(page, browserName);
   const get = f => page.evaluate(async f => { const r = await fetch(f); return { ok: r.ok, type: r.headers.get("content-type"), size: (await r.blob()).size } }, f);
   const got = await get(figs.find(f => f.endsWith(".webp"))); // a real FAA figure
@@ -665,8 +667,23 @@ test("the practice exam isn't loaded at the start, and opens offline from the wo
   await goOnline(page, browserName);
 });
 
-test("the second PMP book's practice exam and final open offline too", async ({ page, browserName }) => {
+// taken down 2026-12-26: nothing of it is fetched ahead, but a link opens it, and what was opened with a signal opens without one
+test("the retired second PMP book isn't saved ahead; its practice exam and final, opened once from a link, open offline", async ({ page, browserName }) => {
   await openApp(page);
+  const held = () => page.evaluate(async () => { const c = await caches.open((await caches.keys()).find(x => /^halcyon-v/.test(x))); return (await c.keys()).map(q => new URL(q.url).pathname).filter(p => p.startsWith("/courses/salvage/") && p.endsWith(".js")) });
+  await expect.poll(() => page.evaluate(async () => !!(await caches.match("/courses/rally/testday.js"))), { timeout: 30_000 }).toBe(true); // the last book on the list is in
+  expect(await held()).toEqual([]);
+  await page.goto("about:blank"); await page.goto(P("#salvage/final")); await expect(page.locator("#fpreview")).toBeVisible({ timeout: 20_000 });
+  await page.goto(P("#salvage/mock/2")); await expect(page.locator("#page h1")).toHaveText("Practice exam 2", { timeout: 20_000 });
+  await expect.poll(async () => (await held()).filter(p => /\/mock\/exam|\/final\.js/.test(p)).length, { timeout: 20_000 }).toBe(7);
+  await goOffline(page, browserName);
+  await page.goto("about:blank"); await page.goto(P("#salvage/mock/2")); await expect(page.locator("#page h1")).toHaveText("Practice exam 2", { timeout: 20_000 });
+  await page.goto(P("#salvage/final")); await expect(page.locator("#fpreview")).toBeVisible({ timeout: 20_000 });
+  await goOnline(page, browserName);
+});
+
+test("listed again (its one flag off), the second PMP book's practice exam and final are saved ahead and open offline", async ({ page, browserName }) => {
+  W.state.relist = "salvage"; await openApp(page);
   const files = await page.evaluate(() => { const c = window.HALCYON_COURSES.find(x => x.id === "salvage"); return c.status === "live" && c.mockForms ? [...c.mockFiles, ...(c.final ? [c.final] : [])].map(x => "/" + c.root + x) : [] });
   test.skip(!files.length, "its practice exams aren't in yet");
   await expect.poll(() => page.evaluate(async L => { const k = (await caches.keys()).find(x => /^halcyon-v/.test(x)), c = await caches.open(k); return (await Promise.all(L.map(u => c.match(u)))).every(Boolean) }, files), { timeout: 30_000 }).toBe(true);

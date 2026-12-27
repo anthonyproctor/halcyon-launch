@@ -1,6 +1,7 @@
 // Payload on screen (2026-12-24): the teacher changes with the story (Abby 1 to 8, Sasha 9 to 11, Callum 12), and the old book's pictures are gone. Also the
 // Help page's audiobook lengths and what Coming next says about the two books that are fully written. PAYLOAD_SHOTS=dir saves pictures.
 import { test, expect } from "@playwright/test";
+import { relist } from "./fixtures/relist.mjs";
 import { goSec, openContents } from "./fixtures/frame.mjs";
 import fs from "node:fs";
 const SHOTS = process.env.PAYLOAD_SHOTS || "", LESSON = /Ground School|ground school/;
@@ -50,6 +51,8 @@ for (const [name, viewport] of [["390", { width: 390, height: 844 }], ["1280", {
     const card = page.locator('.libcard[data-course="pilot"]'); await expect(card.locator(".libcover img")).toHaveAttribute("src", /pilot\/art\/cover\.jpg$/);
     if (SHOTS) { await card.scrollIntoViewIfNeeded(); await page.screenshot({ path: `${SHOTS}/library-${name}-${colorScheme}.png` }) }
     await open(page, "/#upcoming"); const s = page.locator(".upshelf", { hasText: "No Cure, No Pay" }), f = page.locator(".upfinale");
+    await expect(page.locator(".upshelf", { hasText: "Hearth" })).toContainText("12 chapters out"); await expect(s).toHaveCount(0); // taken down 2026-12-26
+    await relist(page, "salvage"); await page.goto("about:blank"); await open(page, "/#upcoming"); // listed again, its card still reads as a fully written book's
     await expect(s).toContainText("Fully written"); await expect(s).toContainText("All 12 chapters out"); await expect(s).not.toContainText("In production"); await expect(f).toContainText("Fully written"); await expect(f).toContainText("12 of 12 chapters out"); await expect(f.locator("img")).toHaveCount(0); expect((await f.locator(".upcover").boundingBox()).height).toBeLessThan(320);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
     if (SHOTS) { await f.scrollIntoViewIfNeeded(); await page.screenshot({ path: `${SHOTS}/upcoming-${name}-${colorScheme}.png` }); await s.scrollIntoViewIfNeeded(); await page.screenshot({ path: `${SHOTS}/upshelf-${name}-${colorScheme}.png` }) }

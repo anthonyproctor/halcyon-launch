@@ -23,9 +23,6 @@ import fs from "node:fs";
 import vm from "node:vm";
 
 const GAPS = {
-  salvage: {
-    voices: ["oldman"], // on purpose: he only speaks Gaelic and has no line in the book
-  },
   cphims: {
     recaps: "all",
     portraits: "all",

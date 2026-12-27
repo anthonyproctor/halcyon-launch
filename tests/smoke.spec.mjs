@@ -133,8 +133,8 @@ test("library hides retired and listed:false books; Coming next and direct links
   const onShelf = await page.locator("#page .libgrid [data-course]").evaluateAll(els => els.map(e => e.dataset.course));
   const listed = COURSES.filter(c => c.listed !== false && !c.retired).map(c => c.id), hidden = COURSES.filter(c => c.listed === false).map(c => c.id);
   expect(hidden.sort()).toEqual([]); // gh300 listed 2026-10-23, all seven chapters live
-  expect(COURSES.filter(c => c.retired).map(c => c.id)).toEqual(["pmp", "afoqt"]); // Commission, the first AFOQT book, retired 2026-12-26 for Caution Three; the first PMP book, retired 2026-12-22: off the shelf and off Coming next, links still open it
-  expect(onShelf).not.toContain("pmp");
+  expect(COURSES.filter(c => c.retired).map(c => c.id)).toEqual(["pmp", "salvage", "afoqt"]); // No Cure, No Pay, taken down 2026-12-26 until the new PMP book is ready; Commission, the first AFOQT book, retired 2026-12-26 for Caution Three; the first PMP book, retired 2026-12-22: off the shelf and off Coming next, links still open it
+  for (const id of ["pmp", "salvage", "afoqt"]) expect(onShelf).not.toContain(id);
   expect(onShelf).toContain("gh300");
   expect(onShelf).toContain("cphims"); // listed 2026-10-14, six chapters live
   expect(onShelf.sort()).toEqual(listed.sort());

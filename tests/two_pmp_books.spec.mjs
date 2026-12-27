@@ -1,5 +1,5 @@
-// The two PMP books in a browser (2026-12-21). The first one was retired on 2026-12-22 (tests/retired_book.spec.mjs): it's off every list, but its
-// progress and links stay, so the two still have to keep apart. The one PMP book on the Library and its About page, the text only and not out yet
+// The two PMP books in a browser (2026-12-21). The first one was retired on 2026-12-22 and the second taken down on 2026-12-26 (tests/retired_book.spec.mjs):
+// they're off every list, but their progress and links stay, so the two still have to keep apart. No PMP book on the Library, the second one's About page by its link, the text only and not out yet
 // states, and progress, badges and readiness that stay with their own book. Runs once No Cure, No Pay's first chapter is out (courses.js status).
 import { test, expect } from "@playwright/test"; import fs from "node:fs";
 const W = {}; new Function("window", fs.readFileSync(new URL("../courses.js", import.meta.url), "utf8"))(W);
@@ -10,12 +10,13 @@ const errors = page => { const e = []; page.on("pageerror", x => e.push(x.messag
   page.on("response", r => { if (r.status() === 404 && /salvage/.test(r.url())) e.push("404 " + r.url()) }); return e };
 const keys = p => p.evaluate(() => Object.fromEntries(Object.keys(localStorage).filter(k => /^halcyon\.c\d+$/.test(k)).map(k => [k.slice(9), localStorage.getItem(k)])));
 
-test("the Library shows one PMP book, and its About page doesn't send anyone to another", async ({ page }) => {
+test("the Library shows no PMP book, and the second one's About page still opens from its link and doesn't send anyone to another", async ({ page }) => {
   const e = errors(page);
   await page.goto("/#library");
-  if (!sal.shelfNote) await expect(page.locator('[data-course="salvage"] .libnote')).toHaveCount(0); else await expect(page.locator('[data-course="salvage"] .libnote')).toHaveText(`${sal.shelfNote}${out < sal.planned ? ` ${out} of ${sal.planned} chapters ${out === 1 ? "is" : "are"} out.` : ""}`);
-  await expect(page.locator('#page .libcard', { hasText: "Project Management Professional" })).toHaveCount(1);
-  await page.locator('[data-about="salvage"]').click();
+  await expect(page.locator("#page .libcard").first()).toBeVisible();
+  await expect(page.locator('#page .libcard', { hasText: "Project Management Professional" })).toHaveCount(0);
+  await expect(page.locator('#page [data-course="salvage"], #page [data-about="salvage"]')).toHaveCount(0);
+  await page.goto("/#salvage/about");
   await expect(page.locator("#page h1")).toHaveText(sal.full_title);
   await expect(page.locator("#sibnote")).toHaveCount(0);
   await expect(page.locator("#page")).not.toContainText(/The Halcyon Launch|two PMP books/);
