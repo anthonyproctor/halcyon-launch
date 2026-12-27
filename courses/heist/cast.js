@@ -146,7 +146,7 @@ C.cast.push(
     {unlock:8, title:`Her daughter`, body:[`Kelly's name was Ruth. Her mother still thinks that Ruth taught grown men at a night school, and nobody's going to tell her any different.`]}
    ],
    quote:{unlock:9, text:`We always knew what we were getting for Christmas.`} }, // said in chapter 8: numbered 9 so it waits till 8 is finished
- { id:`backup`, intro:`Hrmf.`, name:`Backup`, role:`A dog, about the size of a couch.`, firstChapter:9,
+ { id:`backup`, intro:`This is Backup. He's my dog. He doesn't talk, and I've always liked that about him.`, name:`Backup`, role:`A dog, about the size of a couch.`, firstChapter:9,
    look:`A very big dog, a head like a bucket, asleep on somebody's feet.`,
    sections:[
     {unlock:9, title:`Who he is`, body:[`He's Price's dog. He's supposed to guard the house. He took one look at Mia, and he put his chin on her foot, and he sighed.`]}

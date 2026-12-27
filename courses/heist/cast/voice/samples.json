@@ -1,0 +1,465 @@
+{
+ "audio": "audio",
+ "samples": {
+  "dean": {
+   "who": "Dean",
+   "line": "I'm Dean Cade. I got out of prison this morning, and I've had a wonderful day. I was dead once, for two minutes. I didn't care for it. Sit down. What are you drinking?",
+   "made": {
+    "hash": "9d783863d7555c69",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Charon",
+    "style": "A man's voice, twenty nine, American, smooth and warm.",
+    "take": 0,
+    "takes": 5,
+    "sim": null,
+    "prev_sim": null,
+    "centroid_lines": 0,
+    "f0": 116,
+    "gender": "m",
+    "heard": 1.0,
+    "seconds": 11.7,
+    "date": "2026-12-27"
+   }
+  },
+  "mia": {
+   "who": "Mia",
+   "line": "Mia Costa. I open safes. He'll tell you I tried to drown him. If I'd been trying, he wouldn't be telling you.",
+   "made": {
+    "hash": "f33af370b7be3477",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Laomedeia",
+    "style": "A woman's voice, twenty eight, American, clear, cool and dry.",
+    "take": 3,
+    "takes": 5,
+    "sim": null,
+    "prev_sim": null,
+    "centroid_lines": 0,
+    "f0": 186,
+    "gender": "f",
+    "heard": 1.0,
+    "seconds": 6.8,
+    "date": "2026-12-27"
+   }
+  },
+  "gabe": {
+   "who": "Gabe",
+   "line": "Hey, I'm Gabe! I drive the ambulance. If you're meeting me at work, you're having a terrible night, and I'm so glad you're here. Do you want some cake?",
+   "made": {
+    "hash": "243f7f779a64392e",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "en-us-tutor-8",
+    "style": "A man's voice, thirty three, American, warm, quick and wide awake.",
+    "take": 4,
+    "takes": 5,
+    "sim": null,
+    "prev_sim": null,
+    "centroid_lines": 0,
+    "f0": 124,
+    "gender": "m",
+    "heard": 1.0,
+    "seconds": 7.7,
+    "date": "2026-12-27"
+   }
+  },
+  "jesse": {
+   "who": "Jesse",
+   "line": "It's Jesse. I'm fine. I'm tied up right now. That's a joke. Tell my brother I'm hilarious.",
+   "made": {
+    "hash": "27eff59ebc0be0a8",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Iapetus",
+    "style": "A young man's voice, twenty two, light and joking.",
+    "take": 2,
+    "takes": 5,
+    "sim": null,
+    "prev_sim": null,
+    "centroid_lines": 0,
+    "f0": 163,
+    "gender": "m",
+    "heard": 1.0,
+    "seconds": 7.6,
+    "date": "2026-12-27"
+   }
+  },
+  "sunshine": {
+   "who": "Sunshine",
+   "line": "Hello, hello! Are you having fun? Oh, good. I won't keep you. I've just got one tiny thing for you to steal.",
+   "made": {
+    "hash": "f105ed315aa32c72",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Zubenelgenubi",
+    "style": "A man's voice, forty five, rich and smooth, with a game show host's warm smile.",
+    "take": 3,
+    "takes": 5,
+    "sim": null,
+    "prev_sim": null,
+    "centroid_lines": 0,
+    "f0": 195,
+    "gender": "m",
+    "heard": 1.0,
+    "seconds": 8.1,
+    "date": "2026-12-27"
+   }
+  },
+  "widow": {
+   "who": "Widow",
+   "line": "I was married for six years. I'd like my passport now, please.",
+   "made": {
+    "hash": "3b098d9c35803c80",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "en-us-tutor-21",
+    "style": "A woman's voice, sixty, American, cool, smoky and elegant.",
+    "take": 1,
+    "takes": 5,
+    "sim": null,
+    "prev_sim": null,
+    "centroid_lines": 0,
+    "f0": 181,
+    "gender": "f",
+    "heard": 1.0,
+    "seconds": 4.7,
+    "date": "2026-12-27"
+   }
+  },
+  "junior": {
+   "who": "Junior",
+   "line": "I'm sorry to bother you. They call me Junior. Did you know my daddy? It's his birthday.",
+   "made": {
+    "hash": "364316ee22bc18fa",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "en-us-concierge-10",
+    "style": "A man's voice, forty, a rich Texan, soft, slow and polite.",
+    "take": 3,
+    "takes": 5,
+    "sim": null,
+    "prev_sim": null,
+    "centroid_lines": 0,
+    "f0": 121,
+    "gender": "m",
+    "heard": 0.985,
+    "seconds": 7.0,
+    "date": "2026-12-27"
+   }
+  },
+  "price": {
+   "who": "Price",
+   "line": "Price. I'm with the state. I'm looking for some money that went missing in a bathroom. Are you going to finish that shrimp?",
+   "made": {
+    "hash": "29ed23c8143b3a43",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Vindemiatrix",
+    "style": "A woman's voice, fifty two, American, dry, patient and amused.",
+    "take": 2,
+    "takes": 5,
+    "sim": null,
+    "prev_sim": null,
+    "centroid_lines": 0,
+    "f0": 182,
+    "gender": "f",
+    "heard": 1.0,
+    "seconds": 8.5,
+    "date": "2026-12-27"
+   }
+  },
+  "nash": {
+   "who": "Nash",
+   "line": "My name's Nash. I look after things at the Solitaire. You must be cold. Sit down, please. What can I get you?",
+   "made": {
+    "hash": "8966a1378607b9a0",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Umbriel",
+    "style": "A man's voice, forty five, American, very soft, warm and unhurried.",
+    "take": 0,
+    "takes": 5,
+    "sim": null,
+    "prev_sim": null,
+    "centroid_lines": 0,
+    "f0": 115,
+    "gender": "m",
+    "heard": 1.0,
+    "seconds": 8.8,
+    "date": "2026-12-27"
+   }
+  },
+  "senator": {
+   "who": "Senator",
+   "line": "My fellow Americans! Has anybody seen my swan?",
+   "made": {
+    "hash": "9a79fbda23402f08",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Algenib",
+    "style": "A man's voice, seventy, American, a grand old senator, gloriously drunk.",
+    "take": 1,
+    "takes": 5,
+    "sim": null,
+    "prev_sim": null,
+    "centroid_lines": 0,
+    "f0": 143,
+    "gender": "m",
+    "heard": 1.0,
+    "seconds": 7.0,
+    "date": "2026-12-27"
+   }
+  },
+  "bartender": {
+   "who": "Bartender",
+   "line": "Evening. What'll it be? I never forget a face. I never forget a tab, either.",
+   "made": {
+    "hash": "aaf6debc3f774f79",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "en-us-csagent-12",
+    "style": "A man's voice, sixty five, American, thin, quiet and tired.",
+    "take": 1,
+    "takes": 5,
+    "sim": null,
+    "prev_sim": null,
+    "centroid_lines": 0,
+    "f0": 93,
+    "gender": "m",
+    "heard": 1.0,
+    "seconds": 7.4,
+    "date": "2026-12-27"
+   }
+  },
+  "bandleader": {
+   "who": "Bandleader",
+   "line": "We've been playing since Wednesday. Is it still Wednesday? Have you got anything to eat?",
+   "made": {
+    "hash": "a235d2edfacdd307",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Fenrir",
+    "style": "A man's voice, fifty, American, worn out, drunk and sweet.",
+    "take": 0,
+    "takes": 5,
+    "sim": null,
+    "prev_sim": null,
+    "centroid_lines": 0,
+    "f0": 165,
+    "gender": "m",
+    "heard": 0.972,
+    "seconds": 8.5,
+    "date": "2026-12-27"
+   }
+  },
+  "kelly": {
+   "who": "Kelly",
+   "line": "Hi! I'm Kelly. Are you going to eat that? Okay, sit down, I'll deal you in. I should tell you, I can't keep a secret. I'm terrible! Look at my face!",
+   "made": {
+    "hash": "c94db1fed092a30e",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "en-us-tutor-14",
+    "style": "A woman's voice, twenty eight, American, bright, warm and quick, always about to laugh.",
+    "take": 3,
+    "takes": 5,
+    "sim": null,
+    "prev_sim": null,
+    "centroid_lines": 0,
+    "f0": 246,
+    "gender": "f",
+    "heard": 0.971,
+    "seconds": 11.1,
+    "date": "2026-12-27"
+   }
+  },
+  "priest": {
+   "who": "Priest",
+   "line": "Good evening, my child. I only came back for the one drink. Would you like to cut the cards?",
+   "made": {
+    "hash": "b8a3147bb61f1d1f",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Rasalgethi",
+    "style": "A man's voice, sixty five, American, gentle and a little drunk. A priest.",
+    "take": 3,
+    "takes": 5,
+    "sim": null,
+    "prev_sim": null,
+    "centroid_lines": 0,
+    "f0": 143,
+    "gender": "m",
+    "heard": 1.0,
+    "seconds": 7.5,
+    "date": "2026-12-27"
+   }
+  },
+  "walt": {
+   "who": "Walt",
+   "line": "Evening. I'm Walt. I've got the door till six. Have you seen a sandwich? It's got my name on it.",
+   "made": {
+    "hash": "6a5e500048370c43",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "en-us-podcaster-1",
+    "style": "A man's voice, sixty, American, slow, deep, gravelly, gentle and sad.",
+    "take": 2,
+    "takes": 5,
+    "sim": null,
+    "prev_sim": null,
+    "centroid_lines": 0,
+    "f0": 94,
+    "gender": "m",
+    "heard": 0.958,
+    "seconds": 9.9,
+    "date": "2026-12-27"
+   }
+  },
+  "howie": {
+   "who": "Howie",
+   "line": "Hey. I'm Howie. I didn't take it. Whatever Walt told you, I didn't take it.",
+   "made": {
+    "hash": "042b764f3e25378f",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Schedar",
+    "style": "A young man's voice, twenty two, American, quick and a little high.",
+    "take": 1,
+    "takes": 5,
+    "sim": null,
+    "prev_sim": null,
+    "centroid_lines": 0,
+    "f0": 170,
+    "gender": "m",
+    "heard": 0.972,
+    "seconds": 3.6,
+    "date": "2026-12-27"
+   }
+  },
+  "demolition": {
+   "who": "Demolition",
+   "line": "Morning. Is it morning? Mind the wires. They aren't hooked up to anything.",
+   "made": {
+    "hash": "75405fa7501b6cf4",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Algieba",
+    "style": "A man's voice, seventy, American, hoarse, mild and unhurried. Kind.",
+    "take": 3,
+    "takes": 5,
+    "sim": null,
+    "prev_sim": null,
+    "centroid_lines": 0,
+    "f0": 132,
+    "gender": "m",
+    "heard": 1.0,
+    "seconds": 6.8,
+    "date": "2026-12-27"
+   }
+  },
+  "dot": {
+   "who": "Dot",
+   "line": "Sit by me, honey. I'm Dot. I've had four husbands, and I can't say a word against any of them.",
+   "made": {
+    "hash": "f31be100afad3d28",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Gacrux",
+    "style": "A woman's voice, seventies, American, rich, amused, unhurried.",
+    "take": 4,
+    "takes": 5,
+    "sim": null,
+    "prev_sim": null,
+    "centroid_lines": 0,
+    "f0": 154,
+    "gender": "f",
+    "heard": 0.993,
+    "seconds": 7.5,
+    "date": "2026-12-27"
+   }
+  },
+  "mother": {
+   "who": "Mother",
+   "line": "Hello, dear. I'm down from Duluth. My daughter's a teacher, you know. She says that most of them never learn a thing.",
+   "made": {
+    "hash": "d5860a8a03f8dfd0",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "en-us-storyteller-9",
+    "style": "A woman's voice, sixties, light Midwestern American, warm, shy, open.",
+    "take": 1,
+    "takes": 5,
+    "sim": null,
+    "prev_sim": null,
+    "centroid_lines": 0,
+    "f0": 165,
+    "gender": "f",
+    "heard": 1.0,
+    "seconds": 8.2,
+    "date": "2026-12-27"
+   }
+  },
+  "backup": {
+   "who": "Price",
+   "line": "This is Backup. He's my dog. He doesn't talk, and I've always liked that about him.",
+   "made": {
+    "hash": "c6082d63e213ab35",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Vindemiatrix",
+    "style": "A woman's voice, fifty two, American, dry, patient and amused.",
+    "take": 2,
+    "takes": 5,
+    "sim": null,
+    "prev_sim": null,
+    "centroid_lines": 0,
+    "f0": 170,
+    "gender": "f",
+    "heard": 1.0,
+    "seconds": 6.8,
+    "date": "2026-12-27"
+   }
+  },
+  "nightclerk": {
+   "who": "Nightclerk",
+   "line": "County permits. It's ten working days.",
+   "made": {
+    "hash": "e3d90994361efc38",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Sadaltager",
+    "style": "A man's voice, fifties, American, prim, dry, a bit bored.",
+    "take": 4,
+    "takes": 5,
+    "sim": null,
+    "prev_sim": null,
+    "centroid_lines": 0,
+    "f0": 114,
+    "gender": "m",
+    "heard": 0.915,
+    "seconds": 3.4,
+    "date": "2026-12-27"
+   }
+  },
+  "vanman": {
+   "who": "Vanman",
+   "line": "You never know, with a van.",
+   "made": {
+    "hash": "f3ff8c71473cd585",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Alnilam",
+    "style": "A man's voice, forties, American, mild, sleepy, hopeful.",
+    "take": 1,
+    "takes": 5,
+    "sim": null,
+    "prev_sim": null,
+    "centroid_lines": 0,
+    "f0": 125,
+    "gender": "m",
+    "heard": 1.0,
+    "seconds": 1.9,
+    "date": "2026-12-27"
+   }
+  },
+  "groom": {
+   "who": "Groom",
+   "line": "I'm getting married! What time is it?",
+   "made": {
+    "hash": "eb7dbc8e2aafc35d",
+    "model": "gemini-3.8-flash-tts",
+    "voice": "Orus",
+    "style": "A man's voice, thirty, American, hoarse, blunt, funny.",
+    "take": 3,
+    "takes": 5,
+    "sim": null,
+    "prev_sim": null,
+    "centroid_lines": 0,
+    "f0": 186,
+    "gender": "m",
+    "heard": 1.0,
+    "seconds": 2.8,
+    "date": "2026-12-27"
+   }
+  }
+ }
+}

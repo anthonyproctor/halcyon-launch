@@ -72,7 +72,6 @@ const GAPS = {
     review: "all",
     labs: "all",
     guide: "all",
-    voices: "all",
     badges: "all",
     ambience: "all",
     welcome: "all",
