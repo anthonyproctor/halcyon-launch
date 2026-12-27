@@ -112,6 +112,19 @@ test.fixme("a tap in the Before you start card plays the intro from there, and a
   expect(norm(await wordNear(page, (await lastSeek(page)) + 0.06))).toBe(norm(first));
 });
 
+test("a tap in the lesson plays the lesson from there and stays on it, in every section of it", async ({ page, isMobile }) => {
+  // 2026-12-27: a lesson's sections carry data-sec, and the contents list's click handler took any data-sec for a page number: a tap in Abby's Ground School threw the reader into the story
+  await page.goto("/#pilot/full/1");
+  for (let i = 0; i < 40 && !await page.locator("#page section.lesson").count(); i++) { const n = page.locator("#fnext,#go,#next").first(); if (await n.count() && await n.isVisible()) await n.click(); else await page.locator("#page .choice").first().click(); await page.waitForTimeout(150) }
+  await page.waitForFunction(() => document.querySelectorAll("#page section.lesson p.ntap, #page section.lesson .ntap").length > 3);
+  const h1 = await page.locator("#page h1").first().textContent(), n = await page.locator("#page section.lesson").count(); expect(n).toBeGreaterThan(1); let was = -1;
+  for (const i of [...new Set([0, 1, n - 1])]) {
+    const p = page.locator("#page section.lesson").nth(i).locator(".story p.ntap").first(); await p.evaluate(e => e.scrollIntoView({ block: "center" })); await page.waitForTimeout(150);
+    const b = await p.boundingBox(), before = await seekCount(page); await tapAt(page, isMobile, b.x + 60, b.y + 10); await page.waitForTimeout(700);
+    await expect(page.locator("#page h1").first()).toHaveText(h1); expect(await page.evaluate(() => window.__nar.page)).toMatch(/^lesson/);
+    expect(await seekCount(page)).toBeGreaterThan(before); const t = await lastSeek(page); expect(t).toBeGreaterThan(was); was = t;
+  }
+});
 test("links, the card toggle and the cast strip never move the audio", async ({ page, isMobile }) => {
   await chapterOne(page);
   const quiet = async (what) => { const s = await state(page); expect(s.paused, what).toBe(true); expect(s.listening, what).toBe(false); expect(s.t, what).toBeLessThan(0.5) };

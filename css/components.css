@@ -1300,7 +1300,8 @@ body.withbar:has(#chlisten:not([hidden])){padding-bottom:var(--s-8)}
 .holdb{display:none;min-height:100vh;outline:none;padding-top:calc(var(--s-6) + env(safe-area-inset-top,0px))}/* the space for the notch is inside it, so the chapter row above is off the screen */
 .holdon>.holdb{display:block}
 .holdon>:is(.holda,.holdgo,.recap,.rback,.rnote){display:none}
-.holdgap{height:45vh}
+/* a stop on a page that can't turn (an opening, an ending): it was 45vh of nothing and read as a missing picture (Anthony, 12/27). A short space with three quiet dots */
+.holdgap{display:flex;align-items:center;justify-content:center;height:var(--s-14);margin:var(--s-4) 0;color:var(--muted)}.holdgap::before{content:"· · ·";font-family:var(--story);font-size:var(--fs-title);letter-spacing:.2em}
 /* a story page between decisions: more than one stop (engine.js holdPage), and a scene break, which is only space */
 .holdn>:is(.holda,.holdb,.holdgo){display:none}.holdn>:is(.holda,.holdb).on{display:block}.holdn>.holdgo.on{display:flex}.scbreak{height:var(--s-8)}
 /* a new version is ready (engine.js swuNote): above the player bar (its bottom is set from the bar), never over it; other small messages move up while it shows */

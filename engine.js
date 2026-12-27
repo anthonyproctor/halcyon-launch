@@ -2388,7 +2388,9 @@ function swRegister(){if(!SW_OK||swRegister.done)return;swRegister.done=true;nav
 /* ===== cast wiki ===== */
 function castList(){return DATA().cast||[]}
 // "The quiet diver" is somebody the story never names: the short form is "Quiet diver", never "The"
-function castShort(name){const n=name.replace(/^The /,"");return n===name?name.split(" ")[0]:n.charAt(0).toUpperCase()+n.slice(1)}
+// "Kelly's mother" isn't Kelly: a name that starts with somebody else's keeps all of it (castPoss, and the strip asks for their own voice)
+const castPoss=name=>/^\S+'s /.test(name);
+function castShort(name){if(castPoss(name))return name;const n=name.replace(/^The /,"");return n===name?name.split(" ")[0]:n.charAt(0).toUpperCase()+n.slice(1)}
 function storyReach(){let done=0;TRACKS.full.list().forEach(c=>{const st=c.num===(TRACK==="full"&&CH?CH.num:-1)?S:load("full",c.num);if(st&&(st.pos||0)>=steps(c).length-1)done=Math.max(done,c.num)});return done}
 /* image files: assets.js (tools/asset_manifest.mjs) lists the portraits and chapter art that exist, so a page asks only for a file
    that's there, .jpg before .svg. Without the list, fall back to trying the .jpg, then the .svg. */
@@ -3077,6 +3079,7 @@ function castStrip(){
   const text=scope.map(e=>e.textContent).join(" ");const speakers=new Set([...pg.querySelectorAll("[data-who]")].map(e=>e.dataset.who));
   const reach=store.get("spoilers",false)?99:Math.max(storyReach(),TRACK==="full"?CH.num:0);
   const who=castList().filter(c=>{if(c.firstChapter>Math.max(1,reach))return false;const first=c.name.split(" ")[0],last=c.name.split(" ").slice(-1)[0];
+    if(castPoss(c.name))return speakers.has(c.speaker||"");
     if(first==="The")return c.speaker?speakers.has(c.speaker):new RegExp(`\\b[Tt]${c.name.slice(1)}\\b`).test(text); // no name to look for, so "the" can't count as one
     return speakers.has(c.speaker||"")||new RegExp(`\\b(${first}|${last})\\b`).test(text)});
   const tutor=pg.querySelector(".lesson")&&castList().find(c=>c.name===MENTOR_FULL()||c.name.split(" ").includes(MENTOR())); // each book's lesson is taught by its mentor (Ruth, Abby, Colleen, Vern...)
@@ -3358,7 +3361,7 @@ function renderUpcoming(){setTimeout(ambSync,0);TRACK="upcoming";CH=null;$("rail
   const U=window.HALCYON_UPCOMING;if(!U){$("page").innerHTML=`<h1>Coming next</h1><p class="prog">Nothing to show yet.</p>`;return}
   const S2=U.series,F=U.finale,redo=U.rewrite&&!(courseById(U.rewrite.course)||{}).retired?U.rewrite:null,fc=courseById(F.course),fn=readyCount(fc);
   const shelf=U.shelf.ids.map(courseById).filter(c=>c&&c.status==="live"&&!c.retired).map(c=>{const n=readyCount(c),left=Math.max(0,(c.planned||n)-n);
-    return `<div class="upshelf"><span class="prog">${esc(c.exam||"")}</span><b>${esc(c.full_title||c.title)}</b><p>${esc((c.about||[c.story||""])[0])}</p><p class="upstat"><span class="pill">${(U.shelf.written||[]).includes(c.id)&&!left?"Fully written":"In production"}</span><span class="prog">${(U.shelf.written||[]).includes(c.id)&&!left?`All ${n} chapters out to read. The audiobook is being recorded, a chapter at a time.`:`${n===1?"Chapter 1 is out":`${n} chapters out`}${left?`, ${left} more coming`:""}`}</span></p><button class="linkbtn" type="button" data-upabout="${c.id}">About this book</button></div>`}).join("");
+    return `<div class="upshelf"><span class="prog">${esc(c.exam||"")}</span><b>${esc(c.full_title||c.title)}</b><p>${esc((c.about||[c.story||""])[0])}</p><p class="upstat"><span class="pill">${(U.shelf.written||[]).includes(c.id)&&!left?"Fully written":"In production"}</span><span class="prog">${(U.shelf.written||[]).includes(c.id)&&!left?`All ${n} chapters out to read. ${c.textOnly?"The audiobook comes later.":"The audiobook is being recorded, a chapter at a time."}`:`${n===1?"Chapter 1 is out":`${n} chapters out`}${left?`, ${left} more coming`:""}`}</span></p><button class="linkbtn" type="button" data-upabout="${c.id}">About this book</button></div>`}).join("");
   $("page").innerHTML=`<div class="kicker"><button class="linkbtn" type="button" id="uplib">Library</button> › Coming next</div><h1>Coming next</h1><div class="story"><p>${esc(U.intro)}</p></div>
    ${upBook(U.featured,"feat")}
    <section class="upseries"><h2>${esc(S2.title)}</h2><p class="lead">${esc(S2.intro)}</p><ol class="route">${S2.books.map(b=>`<li class="${b.n===1?"now":""}"><span class="rn">${b.n}</span><span class="rt"><span class="rk"><b>${esc(b.place)}</b><span class="tag${b.n===1?" dom":""}">${esc(b.exam)}</span><span class="prog">${esc(b.status)}</span></span><span class="rl">${esc(b.line)}</span></span></li>`).join("")}</ol></section>
@@ -3428,7 +3431,7 @@ async function boot(){
   bookCore(HOMEBOOK);await bookPre(HOMEBOOK);
   if($("ambtoggle")){ambUI();$("ambtoggle").onchange=e=>{AMB.on=e.target.checked;store.set("amb",AMB.on);AMB.cur=null;AMB.lastSting="";ambSync();savePrefs()};$("ambvol").oninput=e=>{AMB.vol=+e.target.value;store.set("ambvol",AMB.vol);AMB.els[AMB.i].volume=AMB.vol;savePrefs()}}
   if($("storytoggle")){$("storytoggle").checked=STORY();$("storytoggle").onchange=e=>setStoryMode(e.target.checked)}
-  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-sec]");if(b&&!b.disabled&&TRACK==="full"&&CH){const p=+b.dataset.sec;if(p!==S.pos)fullGo(p)}});
+  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".secs button[data-sec]"); /* the contents list only: a lesson's sections carry data-sec too, and a tap in one plays from there (12/27) */if(b&&!b.disabled&&TRACK==="full"&&CH){const p=+b.dataset.sec;if(p!==S.pos)fullGo(p)}});
   if($("listenlink"))$("listenlink").onclick=()=>{if(TRACK==="full"||TRACK==="ref")save();clearInterval(mockTimer);renderBook();top()};
   if($("guidelink"))$("guidelink").onclick=()=>{if(TRACK==="full"||TRACK==="ref")save();clearInterval(mockTimer);renderGuide();top()};
   /* info bubbles: hover on desktop, tap-and-hold-free toggle on touch */
