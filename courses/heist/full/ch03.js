@@ -1154,18 +1154,18 @@
       approach: `agile`
     },
     {
-      q: `A company can do only one of two projects, and it can afford either. Project X has a net present value of $70,000 over one year. Project Y has a net present value of $95,000 over three years. Which should it choose?`,
+      q: `A theater is refitting its box office to a fixed plan, and building a ticket app in short cycles. Which of these would work best as the shared vision for the whole project?`,
       opts: [
-        `Project X, because it returns the company's money two years sooner`,
-        `Project Y, because it has the higher net present value of the two`,
-        `Project X, because it earns more in each of the years that it runs`,
-        `Neither one, until both have been planned over the same three years`
+        `The most exciting ticket service that any theater's ever had`,
+        `Anybody in town can get a seat for tonight in under a minute`,
+        `A new counter, a seat map, a calendar and three ways to pay`,
+        `Everything finished by the first of June for under $300,000`
       ],
       a: 1,
-      why: `Net present value already allows for time, because later money's been discounted. When only one can be done, the higher value wins.`,
-      task: `R3`,
-      domain: `Process`,
-      approach: `predictive`
+      why: `A vision is short, and it says who the project's for and what will be different. The others are a boast that nobody can check, a list of parts, and a deadline with a budget.`,
+      task: `P1`,
+      domain: `People`,
+      approach: `hybrid`
     },
     {
       kind: `multi`,
@@ -1228,18 +1228,21 @@
       approach: `hybrid`
     },
     {
-      q: `A sponsor says, "We've put $2 million into this platform, so we have to finish it." New figures show that finishing would cost more than it would ever bring in. What should the project manager do?`,
+      kind: `multi`,
+      choose: 2,
+      q: `An agile team wrote its product vision together with its key stakeholders. The work will take a year, and people will come and go. Which two actions will help most to keep the vision shared?`,
       opts: [
-        `Agree, because stopping now would waste the $2 million already spent`,
-        `Finish the work at a slower pace, so that the cost is spread out`,
-        `Show the sponsor what each choice costs and brings from this point on`,
-        `Stop the project today, and tell the sponsor once the team has left`
+        `Send it to everybody in a message on the first of each month`,
+        `Go over it with each new person, and have them say it back`,
+        `Keep the first wording for the whole year, whatever happens`,
+        `Go back to it together when something important has changed`,
+        `Have the sponsor explain it to anybody who asks about it`
       ],
-      a: 2,
-      why: `The $2 million is a sunk cost, so it can't be a reason either way. Give the sponsor the costs and benefits from here and the choices. The decision to stop belongs to the sponsor.`,
-      task: `R3`,
-      domain: `Process`,
-      approach: `predictive`
+      a: [1,3],
+      why: `New people weren't there when it was made, so make sure they've understood it. And a vision can go out of date, so the people who made it look at it again after a big change. A message only shows that it was sent.`,
+      task: `P1`,
+      domain: `People`,
+      approach: `agile`
     },
     {
       q: `A theater is rewiring its stage to a fixed code. It's also trying out ideas for a new ticket app that nobody agrees on yet. How should the project manager run the work?`,

@@ -1189,17 +1189,17 @@
       approach: `hybrid`
     },
     {
-      q: `Midway through a sprint, a sales manager asks a developer to add a small feature for a client. What should happen to the request?`,
+      q: `An agile team is building an app that helps people find a parking space. New ideas for it come in every day, and many of them are good. What should the team hold each one up against first?`,
       opts: [
-        `The developer adds it, since it's small and a client asked`,
-        `The project manager moves the end of the sprint to fit it`,
-        `The sales manager takes it to the sponsor for approval`,
-        `It goes to the product owner, who places it in the backlog`
+        `The number of people who've asked for the same feature`,
+        `The features that the most popular rival apps have now`,
+        `The time that's left before the next release is due out`,
+        `The product vision that was agreed with the stakeholders`
       ],
       a: 3,
-      why: `New requests go to the product owner, who decides where they belong in the order. Work that slips in without that step is scope creep, and the sprint's length doesn't change.`,
-      task: `R1`,
-      domain: `Process`,
+      why: `The product vision says who the app's for, and what'll be different for them. An idea can be good and still not belong in this product. Demand, rivals and time only matter once the idea fits.`,
+      task: `P1`,
+      domain: `People`,
       approach: `agile`
     },
     {

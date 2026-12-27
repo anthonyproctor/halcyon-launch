@@ -1109,18 +1109,18 @@
       approach: `predictive`
     },
     {
-      q: `A schedule has been built from the team's own estimates, and the people it affects have reviewed it. What has to happen before it's used as the baseline?`,
+      q: `A hotel is adding screens where guests can check in, and the software's being built in short cycles. The hotel's manager says that the screens "have to feel quick." What should the project manager do before the work starts?`,
       opts: [
-        `The team adds a few spare days to the riskiest tasks`,
-        `The schedule has to be finished without any float in it`,
-        `Someone with the authority to approve it signs it off`,
-        `The first tasks are completed to show that it's realistic`
+        `Pass it on to the designers in the manager's own exact words`,
+        `Ask the supplier for the fastest screens that it's able to sell`,
+        `Agree with the manager on what quick is, and how to check it`,
+        `Treat it as only a wish, because a feeling can't be tested`
       ],
       a: 2,
-      why: `Estimates and reviews make a good draft. Approval by whoever has the authority makes it the baseline. From then on it changes only through an approved change.`,
-      task: `R8`,
-      domain: `Process`,
-      approach: `predictive`
+      why: `"Quick" is an expectation, and two people can picture it differently. Agree on something you can check, such as a guest having a key within two minutes. That's an acceptance criterion, and it's settled before the work starts.`,
+      task: `P6`,
+      domain: `People`,
+      approach: `hybrid`
     },
     {
       q: `The schedule for a warehouse project has been baselined. A client asks a team lead to move the racking forward by a week, and the lead agrees on the phone. What should the project manager do first?`,

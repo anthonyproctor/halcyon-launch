@@ -49,7 +49,7 @@ window.HALCYON_UPCOMING={
   shelf:{
     title:"Books you can start today",
     intro:"Each one shows how many chapters are out, and what's still being made.",
-    written:["salvage"], // every chapter is out to read and the audiobook is still being recorded: the pill says Fully written
+    written:["heist","salvage"], // every chapter is out to read and the audiobook is still being recorded, or hasn't been started (textOnly): the pill says Fully written
     ids:["heist","salvage","cphims","lsat","asep","gh300"] // cphims: rebuilt as No Match, 2026-12-21
   },
 

@@ -1,4 +1,4 @@
-// Two Minutes Dead on the shelf (2026-12-27): five of twelve chapters, text only. What a reader sees where a picture, a recording, an exam or chapter 6 isn't there yet,
+// Two Minutes Dead on the shelf (2026-12-27): all twelve chapters, text only. What a reader sees where a picture, a recording or an exam isn't there yet, what the World page keeps back,
 // and that its progress (keys from 100000, past the account records at 99990 to 99992) saves, goes up to the account and goes with Start over. Made-up players only.
 import { test, expect } from "@playwright/test"; import fs from "node:fs";
 const W = {}; new Function("window", fs.readFileSync(new URL("../courses.js", import.meta.url), "utf8"))(W); const C = W.HALCYON_COURSES, heist = C.find(c => c.id === "heist");
@@ -14,29 +14,58 @@ test("the entry in courses.js and the one in courses/heist/entry.js are the same
   for (const s of heist.scripts) expect(fs.existsSync(new URL("../" + heist.root + s, import.meta.url)), s).toBe(true);
 });
 
+// what a reader who has finished these chapters has saved: each at its last page (engine.js storyReach).
+const finish = (page, ...L) => page.evaluate(L => { for (const n of L) { const k = "halcyon.c" + (100100 + n), st = JSON.parse(localStorage.getItem(k) || "null") || { pos: 0, max: 0, picks: {}, m: { trust: 50, conf: 50, health: 50 }, score: 0, flags: {}, dom: { People: [0, 0], Process: [0, 0], "Business Environment": [0, 0] }, drills: {}, ex: null, quiz: null }; st.pos = st.max = 99; localStorage.setItem(k, JSON.stringify(st)) } }, L); // past the end is the end
+
 test("Library, home, About, World, Audiobook, Progress and Welcome read right with no pictures, exam or guide", async ({ page }) => {
   const e = watch(page);
   await page.goto("/#library"); const card = page.locator('.libcard[data-course="heist"]'); await expect(card.locator(".cvtype")).toContainText("Two Minutes Dead"); await expect(card.locator("img")).toHaveCount(0); await clean(page);
-  await page.goto("/#heist/home"); await expect(page.locator("#page .ctile")).toHaveCount(OUT); await expect(page.locator("#page")).toContainText("12 planned, more on the way"); await expect(page.locator("#mocksoon")).toBeVisible(); await expect(page.locator("#hfree")).toHaveCount(heist.textOnly ? 0 : 1); await clean(page);
-  await page.goto("/#heist/about"); await expect(page.locator("#page")).toContainText(`${OUT} ready now`); await expect(page.locator("#page .marks")).toContainText("isn't affiliated with or endorsed by Project Management Institute (PMI)"); await clean(page);
+  await page.goto("/#heist/home"); await expect(page.locator("#page .ctile")).toHaveCount(OUT); await expect(page.locator("#page")).toContainText(`0 of ${OUT} chapters done`); await expect(page.locator("#page")).not.toContainText("more on the way"); await expect(page.locator("#mockbtn, #finalbtn")).toHaveCount(0); await expect(page.locator("#mocksoon")).toBeVisible(); await expect(page.locator("#hfree")).toHaveCount(heist.textOnly ? 0 : 1); await clean(page);
+  await page.goto("/#heist/about"); await expect(page.locator("#page")).toContainText(`${OUT} chapters`); await expect(page.locator("#page")).not.toContainText("ready now"); await expect(page.locator("#page .marks")).toContainText("isn't affiliated with or endorsed by Project Management Institute (PMI)"); await clean(page);
   await page.goto("/#heist/cast"); await expect(page.locator("#page")).toContainText("Dean Cade"); await expect(page.locator("#page")).not.toContainText("Nash"); await clean(page); // chapter 2's people wait
   await page.goto("/#heist/listen"); if (heist.textOnly) { await expect(page.locator("#page")).toContainText("isn't recorded yet"); await expect(page.locator("#page .brow")).toHaveCount(0) }
   await page.goto("/#heist/progress"); await expect(page.locator("#page h1")).toBeVisible(); await clean(page);
+  await page.goto("/#upcoming"); const up = page.locator(".upshelf", { has: page.locator('[data-upabout="heist"]') }); await expect(up).toContainText("Fully written"); await expect(up).toContainText("The audiobook comes later."); await clean(page);
   await page.goto("/#me"); await expect(page.locator(".mecard .idcard")).toBeVisible(); await clean(page);
-  await page.goto("/welcome"); await expect(page.locator('.book[data-book="heist"] .meta')).toHaveText(`${OUT} of 12 chapters out`);
+  await page.goto("/welcome"); await expect(page.locator('.book[data-book="heist"] .meta')).toHaveText("All 12 chapters out");
   if (heist.textOnly) await expect(page.locator('.book[data-book="heist"] .play')).toHaveCount(0);
   expect(e).toEqual([]);
 });
 
-test("every chapter opens and every page of the last one draws; its end says the next one's coming", async ({ page }) => {
+test("all twelve chapters are in", () => { expect(OUT).toBe(12); expect(heist.planned).toBe(12) });
+
+test("every chapter opens, each one's end goes on to the next, and the last one ends with nothing to wait for", async ({ page }) => {
+  test.setTimeout(180_000);
   const e = watch(page), last = `c${heist.base + 100 + OUT}`;
   for (let n = 1; n <= OUT; n++) { await page.goto(`/#heist/full/${n}`); await expect(page.locator("#chhead .chn")).toHaveText(`Ch ${n}`); await expect(page.locator("#page .story p").first()).toBeVisible(); if (heist.textOnly) await expect(page.locator("#narbar:visible")).toHaveCount(0); await clean(page) }
-  for (let i = 0; i < 60 && !(await page.locator("#nextsoon").count()); i++) {
+  for (let i = 0; i < 60 && !(await page.locator("#replay").count()); i++) {
+    while (await page.locator("#page .holdgo:visible").count()) await page.locator("#page .holdgo:visible").first().click(); // a page that stops
     if (await page.locator("#page .choice").count()) await page.locator("#page .choice").first().click();
     await clean(page); const next = page.locator("#next, #fnext").first();
     if (await next.count()) await next.click(); else { await page.evaluate(k => { const s = JSON.parse(localStorage.getItem("halcyon." + k)); s.pos++; s.max = Math.max(s.max, s.pos); localStorage.setItem("halcyon." + k, JSON.stringify(s)) }, last); await page.reload(); await expect(page.locator("#chhead .chn")).toBeVisible() }
   }
-  await expect(page.locator("#nextsoon")).toHaveText(`Chapter ${OUT + 1} isn't out yet. It's on its way.`); await expect(page.locator("#nextch, #tomock, #tofinal")).toHaveCount(0);
+  await expect(page.locator("#replay")).toHaveText(`Replay chapter ${OUT}`); await expect(page.locator("#nextsoon, #nextch, #tomock, #tofinal")).toHaveCount(0); await expect(page.locator("#page")).not.toContainText("out yet");
+  for (let n = 1; n < OUT; n++) { await finish(page, n); await page.goto("about:blank"); await page.goto(`/#heist/full/${n}`); await expect(page.locator("#nextch")).toContainText(`Chapter ${n + 1}: `) }
+  await page.locator("#nextch").click(); await expect(page.locator("#chhead .chn")).toHaveText(`Ch ${OUT}`);
+  expect(e).toEqual([]);
+});
+
+test("the World page keeps back what a reader hasn't got to", async ({ page }) => {
+  test.setTimeout(180_000); const e = watch(page); await page.goto("/#heist/cast"); await expect(page.locator("#page .castcard").first()).toBeVisible();
+  const cast = await page.evaluate(() => window.HALCYON_DATA.heist.cast.map(c => ({ id: c.id, name: c.name, first: c.firstChapter, secs: c.sections.map(x => ({ n: x.unlock, title: x.title, body: x.body })), ties: (c.ties || []).map(t => ({ n: t.unlock, id: t.id, text: t.text })) })));
+  const all = JSON.stringify(cast); expect(all).not.toMatch(/[\u2013\u2014]| - /); expect(Math.max(...cast.flatMap(c => c.secs.map(x => x.n)))).toBeLessThan(12); // nothing about the last chapter, not even a locked heading
+  for (const c of cast) for (const t of c.ties) expect(cast.find(x => x.id === t.id).first, `${c.id} to ${t.id}`).toBeLessThanOrEqual(t.n); // a tie never names somebody you haven't met
+  for (const id of ["nash", "sunshine"]) expect(JSON.stringify(cast.find(c => c.id === id))).not.toMatch(id === "nash" ? /Sunshine|Jesse|\bphone/ : /Nash|security/);
+  for (const reach of [0, 1, 5, 6, 7, 8, 11, 12]) {
+    if (reach) await finish(page, reach); await page.goto("about:blank"); await page.goto("/#heist/cast"); await expect(page.locator("#page .castcard")).toHaveCount(cast.length); let seen = await page.locator("#page").innerText();
+    for (const c of cast) {
+      const card = page.locator(`#page .castcard[data-c="${c.id}"]`); if (c.first > Math.max(1, reach + 1)) { await expect(card).toBeDisabled(); await expect(card).toContainText("Not met yet"); continue }
+      await card.click(); await expect(page.locator("#page h1")).toHaveText(c.name); await expect(page.locator("#page")).not.toContainText(/undefined|NaN/); const t = await page.locator("#page").innerText(); seen += "\n" + t;
+      for (const x of c.secs) for (const b of x.body) expect(t.includes(b), `${c.id} "${x.title}" after chapter ${reach}`).toBe(x.n <= Math.max(1, reach));
+      await page.locator("#castback").click();
+    }
+    if (reach < 8) expect(seen, `after chapter ${reach}`).not.toMatch(/\bRuth\b|We always knew/); if (reach < 7) expect(seen).not.toMatch(/Duluth/); if (reach < 2) expect(seen).not.toMatch(/Kelly/); if (reach < 1) expect(seen).not.toMatch(/Nash|Price/); // a card opens once the chapter before its first is finished
+  }
   expect(e).toEqual([]);
 });
 

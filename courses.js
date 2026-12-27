@@ -219,5 +219,5 @@ W.HALCYON_COURSES.splice(W.HALCYON_COURSES.indexOf(s)+1,0,{id:"heist",status:"li
    "He's got thirty days, and he needs four people. The first one's Mia, the best safecracker in Nevada. She thinks he kept the money from the last job. He thought she did."],
   planned:12,fullName:"Full Course",fullHours:s.fullHours,mentor:"Dean",mentorFull:"Dean Cade",mentorRole:"Dean Cade, on the next stool, with a pen",lessonName:"Bar Napkins",options:4,scenes:12,levels:false,flags:[],
   stateTitle:"How the job's going",meters:[["trust","The crew's trust"],["conf","Confidence in you"],["health","Ready for the job"]],mockShort:s.mockShort,
-  speakers:["Dean","Mia","Gabe","Sunshine","Jesse","Junior","Widow","Guard","Dancer","Price","Nash","Senator","Bartender","Bandleader","Kelly","Priest","Clerk","Walt","Howie","Demolition"],
-  scripts:["meta.js","cast.js","full/ch01.js","full/ch02.js","full/ch03.js","full/ch04.js","full/ch05.js"]})})();
+  speakers:["Dean","Mia","Gabe","Sunshine","Jesse","Junior","Widow","Guard","Dancer","Price","Nash","Senator","Bartender","Bandleader","Kelly","Priest","Clerk","Walt","Howie","Demolition","Officer","Mother","Nightclerk","Vanman","Dispatcher","Groom"],
+  scripts:["meta.js","cast.js","full/ch01.js","full/ch02.js","full/ch03.js","full/ch04.js","full/ch05.js","full/ch06.js","full/ch07.js","full/ch08.js","full/ch09.js","full/ch10.js","full/ch11.js","full/ch12.js"]})})();

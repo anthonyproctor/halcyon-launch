@@ -1205,18 +1205,18 @@
       approach: `agile`
     },
     {
-      q: `Two copies of a design are in use, and crews are working from both. What should the project manager do first?`,
+      q: `At sprint planning, a developer repeats the product vision correctly, and then says, "I just don't think it's right." What should the project manager do first?`,
       opts: [
-        `Confirm which one is current, and withdraw the other`,
-        `Ask the crews to compare both copies before each job`,
-        `Let each crew keep the copy that it's already working from`,
-        `Have a third design drawn that combines the other two`
+        `Ask what the developer has seen that makes them doubt it`,
+        `Explain the vision again, with a clearer set of examples`,
+        `Ask the developer to go along with it for just this sprint`,
+        `Change the vision to something that everybody would support`
       ],
       a: 0,
-      why: `Check the dates and the source, keep one approved version where everybody can find it, and take the old one out of use.`,
-      task: `R9`,
-      domain: `Process`,
-      approach: `hybrid`
+      why: `The developer's understood it, so saying it again won't help. They don't agree, and there may be a good reason. Find the cause before you decide whether anything has to change.`,
+      task: `P1`,
+      domain: `People`,
+      approach: `agile`
     },
     {
       q: `A team has gotten slower for four sprints in a row. Members say that every change breaks something old. What's the best response?`,
