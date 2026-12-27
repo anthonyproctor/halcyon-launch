@@ -60,6 +60,23 @@ const GAPS = {
     ambience: "all",
     welcome: "all",
   },
+  heist: {
+    intros: "all",
+    recaps: "all",
+    portraits: "all",
+    cover: "all",
+    banners: "all",
+    scenes: "all",
+    diagrams: "all",
+    audio: "all",
+    review: "all",
+    labs: "all",
+    guide: "all",
+    voices: "all",
+    badges: "all",
+    ambience: "all",
+    welcome: "all",
+  },
   rally: {
   },
   pilot: {

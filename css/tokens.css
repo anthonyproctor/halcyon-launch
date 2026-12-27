@@ -121,6 +121,7 @@
   --id-asep-hi:#2c2d38; --id-asep-lo:#1a1b22; --id-asep-ink:#ece8f5; --id-asep-purple:#6a3d9a; --id-asep-top:#cdb6ea; --id-asep-logo:#b58ee0;
   --id-asep-photo:#3a3550; --id-asep-pale:#dccbf3; --id-asep-stripe:#e9b92c; --id-asep-hb:#f0c84a;
   --id-gh-hi:#ffffff; --id-gh-lo:#f4eefb; --id-gh-ink:#2b2140; --id-gh-purple:#7b3fa0; --id-gh-photo:#ece2f6; --id-gh-rim:#c9b0de; --id-gh-name:#24193a;
+  --id-heist-hi:#7a2438; --id-heist-lo:#3a0f1b; --id-heist-ink:#f7ece6; --id-heist-rim:#d9b06a; --id-heist-soft:#ecd2c8;
   --id-gh-foot:#6b5a85; --id-gh-card:#fbf6e6; --id-gh-card-rim:#d8d0b6; --id-gh-clip-hi:#c9ccd3; --id-gh-clip-lo:#9aa0aa;
 }
 :root[data-theme="dark"]{--prop-log:#e3866f;--plhi:#d3e5ef;--pllo:#2f5266;--fb1:#596069;--fb2:#3f454d;--fb3:#2d3238;--figbg:#2a2e33;--figdim:brightness(.9)}

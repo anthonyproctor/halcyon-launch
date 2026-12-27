@@ -1,12 +1,12 @@
 // A retired book (courses.js retired:true, replacedBy). The first PMP book, The Halcyon Launch, came off every list on 2026-12-22. Its files, its
-// saved progress and direct links stay. A device or account whose place is in it opened on No Cure, No Pay's home until that book was taken
-// down too, on 2026-12-26, with no replacement yet. Until the new PMP book is here a place in either one opens on the Library, and so does a brand
-// new reader. The last tests put a replacement in, the way it'll be done: replacedBy on No Cure, No Pay alone. Made-up players only.
+// saved progress and direct links stay. No Cure, No Pay, which replaced it, was taken down on 2026-12-26 and replaced by Two Minutes Dead (heist) on
+// 2026-12-27: a place in either one opens on the new book's home, and so does a brand new reader. No Cure, No Pay's readers may finish it (courses.js
+// keepOpen): the new book's home offers them their place, and a link opens it. One test takes replacedBy off again: then it's the Library. Made-up players only.
 import { test, expect } from "@playwright/test"; import fs from "node:fs";
 import { relist } from "./fixtures/relist.mjs"; import { seedMe } from "./fixtures/me_seed.mjs";
 const W = {}; new Function("window", fs.readFileSync(new URL("../courses.js", import.meta.url), "utf8"))(W);
 const old = W.HALCYON_COURSES.find(c => c.id === "pmp"), sal = W.HALCYON_COURSES.find(c => c.id === "salvage");
-test.skip(!old.retired || !sal.retired || !!sal.replacedBy, "a PMP book is on the shelf again");
+test.skip(!old.retired || !sal.retired || sal.replacedBy !== "heist", "the PMP books have moved again");
 const LOCAL = "http://localhost:4321", HOST = "http://halcyon.test", HOUR = 36e5;
 const ls = (page, k) => page.evaluate(k => JSON.parse(localStorage.getItem("halcyon." + k)), k);
 const put = async (page, kv) => { await page.goto(LOCAL + "/robots.txt"); await page.evaluate(kv => Object.entries(kv).forEach(([k, v]) => localStorage.setItem("halcyon." + k, JSON.stringify(v))), kv) };
@@ -17,8 +17,8 @@ const onHome = async (page, id) => { await expect(page.locator("#page h1")).toHa
 const CH = { pos: 3, max: 3, picks: { 0: 0 }, m: { trust: 50, conf: 50, health: 50 }, score: 0, flags: {}, dom: {}, drills: {}, ex: null, quiz: null };
 const visit = (at, id = "pmp") => ({ pins: [id], last: { [id]: { t: "full", n: 2, at } }, at });
 const BOOKS = [["pmp", 202, "the first PMP book"], ["salvage", 80102, "No Cure, No Pay"]];
-// courses.js with the replacement named: a listed book stands in for the new PMP book
-const replaced = page => page.route(/\/courses\.js(\?.*)?$/, async r => { const res = await r.fetch({ url: LOCAL + "/courses.js" }), was = await res.text(), b = was.replace('{id:"salvage",retired:true,', '{id:"salvage",retired:true,replacedBy:"cisa",'); if (b === was) throw new Error("no flag to change"); await r.fulfill({ response: res, body: b }) });
+// courses.js with no replacement named, the way it was for a day
+const unreplaced = page => page.route(/\/courses\.js(\?.*)?$/, async r => { const res = await r.fetch({ url: LOCAL + "/courses.js" }), was = await res.text(), b = was.replace('{id:"salvage",retired:true,replacedBy:"heist",', '{id:"salvage",retired:true,'); if (b === was) throw new Error("no flag to change"); await r.fulfill({ response: res, body: b }) });
 async function server(page, cur, progress) {
   await page.route(HOST + "/**", async r => { const req = r.request(), u = new URL(req.url());
     if (u.pathname === "/api/auth") return r.fulfill({ json: { user: { email: "robin@example.test", acct: "acct-u1", name: "Robin Vale", admin: false, tester: false, cur }, progress } });
@@ -71,33 +71,39 @@ test("No Cure, No Pay is off every list too: Library, Continue, Coming next, Pro
   expect(errs).toEqual([]);
 });
 
-test("a brand new reader lands on the Library to pick a book, with nothing of either PMP book loaded", async ({ page }) => {
+test("a brand new reader starts in Two Minutes Dead, with nothing of either older PMP book loaded", async ({ page }) => {
   const asked = []; page.on("request", r => { if (/\/full\/v2\/|\/courses\/(pmp|salvage)\//.test(r.url())) asked.push(r.url()) });
-  await page.goto("/"); await onLib(page); await expect(page.locator("#allh")).toHaveText("Pick a book"); await expect(page.locator("#libcont")).toHaveCount(0);
-  await page.reload(); await onLib(page); await fresh(page, "/"); await onLib(page);
+  await page.goto("/"); await onHome(page, "heist"); await expect(page.locator("#oldbook")).toHaveCount(0);
+  await page.reload(); await onHome(page, "heist"); await fresh(page, "/#library"); await onLib(page); await expect(page.locator("#allh")).toHaveText("Pick a book"); await expect(page.locator("#page .libcard").first()).toHaveAttribute("data-course", "heist");
   await fresh(page, "/#me"); await expect(page.locator(".mecard .idcard")).toBeVisible(); await expect(page.locator(".mecard .idcard")).not.toHaveClass(/id-(pmp|salvage)/);
   expect(asked).toEqual([]);
 });
 
-for (const [id, key, name] of BOOKS) test(`a place saved in ${name} opens the Library: a restored address, the stored route, and the last chapter`, async ({ page }) => {
+for (const [id, key, name] of BOOKS) test(`a place saved in ${name} opens Two Minutes Dead: a restored address, the stored route, and the last chapter`, async ({ page }) => {
   const at = `${id}/full/2`, drop = k => page.evaluate(k => localStorage.removeItem("halcyon." + k), k);
   // an installed app puts its last address back. The visit can even be newer than the update: the first open after it may run the old engine
-  for (const t of [Date.now() - 48 * HOUR, Date.now()]) { await put(page, { ["c" + key]: CH, cur: key, route: at, c99990: visit(t, id) }); await fresh(page, "/#" + at); await onLib(page) }
-  await page.reload(); await onLib(page); await fresh(page, "/"); await onLib(page);
-  await put(page, { route: id + "/home" }); await drop("c99990"); await fresh(page, `/#${id}/home`); await onLib(page); // only ever looked at its home
-  await put(page, { route: at }); await fresh(page, "/"); await onLib(page);
-  await put(page, { cur: key }); await drop("route"); await fresh(page, "/"); await onLib(page);
-  await put(page, { cur: id === "pmp" ? 900 : 80900 }); await drop("route"); await fresh(page, "/"); await onLib(page); // the practice exam was the last thing open
+  for (const t of [Date.now() - 48 * HOUR, Date.now()]) { await put(page, { ["c" + key]: CH, cur: key, route: at, c99990: visit(t, id) }); await fresh(page, "/#" + at); await onHome(page, "heist") }
+  await page.reload(); await onHome(page, "heist"); await fresh(page, "/"); await onHome(page, "heist");
+  await put(page, { route: id + "/home" }); await drop("c99990"); await fresh(page, `/#${id}/home`); await onHome(page, "heist"); // only ever looked at its home
+  await put(page, { route: at }); await fresh(page, "/"); await onHome(page, "heist");
+  await put(page, { cur: key }); await drop("route"); await fresh(page, "/"); await onHome(page, "heist");
+  await put(page, { cur: id === "pmp" ? 900 : 80900 }); await drop("route"); await fresh(page, "/"); await onHome(page, "heist"); // the practice exam was the last thing open
   expect(await ls(page, "c" + key)).toEqual(CH); // its progress is still there
 });
 
-for (const [id, key, name] of BOOKS) test(`a link still opens ${name} and stays put on a reload, for a stranger and for its own reader; a plain open after it goes to the Library`, async ({ page }) => {
+for (const [id, key, name] of BOOKS) test(`a link still opens ${name} for a stranger, and stays put on a reload and a plain open`, async ({ page }) => {
   const at = `${id}/full/3`, there = async () => { await expect(page.locator("#page .chhead")).toBeVisible(); await expect(page).toHaveURL(new RegExp(`#${at}$`)) };
-  await page.goto("/#" + at); await there(); await page.reload(); await there();
-  await fresh(page, "/"); await onLib(page); await expect(page.locator("#libcont, #libnew")).toHaveCount(0);
-  // someone who was reading it when it was taken down: the first open moves them to the Library, and a link works from then on
-  await page.evaluate(() => localStorage.clear()); await put(page, { ["c" + key]: CH, cur: key, route: `${id}/full/2`, c99990: visit(Date.now() - HOUR, id) });
-  await fresh(page, "/"); await onLib(page); await fresh(page, "/#" + at); await there(); await page.reload(); await there(); expect(await ls(page, "c" + key)).toEqual(CH);
+  await page.goto("/#" + at); await there(); await page.reload(); await there(); await fresh(page, "/"); await there();
+});
+
+test("someone who was reading No Cure, No Pay is moved to the new book once, is offered their place there, and can go on; a link works from then on too", async ({ page }) => {
+  const seed = () => put(page, { c80102: CH, cur: 80102, route: "salvage/full/2", "lastplace.salvage": { t: "full", n: 2 }, c99990: visit(Date.now() - HOUR, "salvage") });
+  await seed(); await fresh(page, "/"); await onHome(page, "heist"); await expect(page.locator("#oldbook")).toContainText("You were reading No Cure, No Pay");
+  await page.locator("#oldbookgo").click(); await expect(page.locator("#page .chhead")).toBeVisible(); await expect(page).toHaveURL(/#salvage\/full\/2$/);
+  await page.reload(); await expect(page).toHaveURL(/#salvage\/full\/2$/); await fresh(page, "/"); await expect(page).toHaveURL(/#salvage\/full\/2$/); expect(await ls(page, "c80102")).toMatchObject({ picks: CH.picks });
+  await page.evaluate(() => localStorage.clear()); await seed(); await fresh(page, "/"); await onHome(page, "heist"); await fresh(page, "/#salvage/mock/1"); await expect(page.locator("#page h1")).toHaveText("Practice exam 1");
+  await fresh(page, "/#heist/home"); await expect(page.locator("#oldbook")).toHaveCount(1); // still offered
+  await page.evaluate(() => localStorage.clear()); await put(page, { c202: CH, cur: 202, route: "pmp/full/2", c99990: visit(Date.now() - HOUR) }); await fresh(page, "/"); await onHome(page, "heist"); await expect(page.locator("#oldbook")).toHaveCount(0); // the first book isn't offered
 });
 
 test("No Cure, No Pay's home, lessons, Audiobook, practice exams, final and progress all open from a link, for someone who had read it", async ({ page }) => {
@@ -109,13 +115,13 @@ test("No Cure, No Pay's home, lessons, Audiobook, practice exams, final and prog
   expect(errs).toEqual([]);
 });
 
-for (const [id, key, name] of BOOKS) test(`after sign in, an account whose last chapter is in ${name} opens the Library, and its reader settings carry over`, async ({ page }) => {
+for (const [id, key, name] of BOOKS) test(`after sign in, an account whose last chapter is in ${name} opens Two Minutes Dead, and its reader settings carry over`, async ({ page }) => {
   const base = id === "pmp" ? 0 : 80000, prefs = id === "pmp" ? 904 : 80903;
   await server(page, key, { [key]: CH, [prefs]: { prefs: { story: true, amb: false, at: 5 }, at: 5 }, 99990: visit(Date.now() - HOUR, id) });
-  await page.goto(HOST + "/"); await onLib(page); // a new device: only the account's cur says where they were
+  await page.goto(HOST + "/"); await onHome(page, "heist"); // a new device: only the account's cur says where they were
   expect(await ls(page, "storymode")).toBe(true); expect(await ls(page, "amb")).toBe(false); expect(base + 0).toBeLessThan(key);
   await put(page, {}); await page.goto(HOST + "/robots.txt"); await page.evaluate(id => localStorage.setItem("halcyon.route", JSON.stringify(id + "/full/2")), id);
-  await fresh(page, HOST + `/#${id}/full/2`); await onLib(page); await page.reload(); await onLib(page);
+  await fresh(page, HOST + `/#${id}/full/2`); await onHome(page, "heist"); await page.reload(); await onHome(page, "heist");
 });
 
 test("a reader in another book, and one in Commission, land where they did before", async ({ page }) => {
@@ -125,10 +131,10 @@ test("a reader in another book, and one in Commission, land where they did befor
   await fresh(page, "/"); await onHome(page, "rally"); await fresh(page, "/#afoqt/full/2"); await onHome(page, "rally");
 });
 
-test("the day the new book is here, naming it on No Cure, No Pay alone sends both books' readers and new ones to it", async ({ page }) => {
-  await replaced(page);
-  for (const [id, key] of BOOKS) { await put(page, { ["c" + key]: CH, cur: key, route: `${id}/full/2`, c99990: visit(Date.now() - HOUR, id) }); await fresh(page, "/"); await onHome(page, "cisa"); await fresh(page, `/#${id}/full/2`); await onHome(page, "cisa"); await page.evaluate(() => localStorage.clear()) }
-  await fresh(page, "/"); await onHome(page, "cisa");
+test("with the replacement's name taken off No Cure, No Pay, both books' readers and new ones land on the Library", async ({ page }) => {
+  await unreplaced(page);
+  for (const [id, key] of BOOKS) { await put(page, { ["c" + key]: CH, cur: key, route: `${id}/full/2`, c99990: visit(Date.now() - HOUR, id) }); await fresh(page, "/"); await onLib(page); await fresh(page, `/#${id}/full/2`); await expect(page.locator("#page .chhead")).toBeVisible(); await page.evaluate(() => localStorage.clear()) }
+  await fresh(page, "/"); await onLib(page);
 });
 
 for (const [id, key, name] of BOOKS) test(`taking the one flag off brings ${name} back everywhere`, async ({ page }) => {

@@ -65,3 +65,11 @@ test("the account check comes after sign in and origin: signed out is 401, a for
   assert.equal(r.statusCode, 403);
   assert.equal(db.calls.length, 0);
 });
+
+test("a Two Minutes Dead record (base 100000) saves and becomes the place to resume, its side records don't, and a key past the last book is refused", async () => {
+  const db = fakeDB();
+  for (const chapter of [100101, 100905, 109999, 99991]) { const r = res(); await handler(db, U1)(put({ chapter, state: { pos: 2 } }, "tag-u1"), r); assert.equal(r.statusCode, 200, chapter + " " + r.body) }
+  assert.deepEqual(Object.keys(db.rows).sort(), ["u1:100101", "u1:100905", "u1:109999", "u1:99991"]);
+  assert.deepEqual(db.calls.filter(c => /^update users set cur/.test(c.q)).map(c => c.vals[0]), [100101]);
+  for (const chapter of [110000, 110101, 0, 1.5]) { const r = res(); await handler(db, U1)(put({ chapter, state: {} }, "tag-u1"), r); assert.equal(r.statusCode, 400, String(chapter)) }
+});

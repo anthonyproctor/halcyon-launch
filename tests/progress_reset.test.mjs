@@ -94,3 +94,11 @@ test("a database failure answers 500 with nothing erased said plainly, and other
   const r2 = res(); await handler(fakeDB(SEED), U1)({ method: "POST", url: "/api/progress", headers: { host: "h.test", origin: "https://h.test", "x-halcyon-account": "tag-u1" } }, r2);
   assert.equal(r2.statusCode, 405);
 });
+
+// Two Minutes Dead's keys (courses.js base 100000, 2026-12-27) come after the account records at 99990 to 99992, not before them like every other book's
+test("Start over erases a Two Minutes Dead record too, keeps its reader settings, and leaves the account records as they were", async () => {
+  const db = fakeDB({ "u1:100101": { pos: 5 }, "u1:100105": { pos: 1 }, "u1:100905": { days: {} }, "u1:100903": { book: { n: 1 }, prefs: { amb: false } }, "u1:99990": { pins: ["heist"], last: {} }, "u1:99991": { showwho: false }, "u2:100101": { pos: 2 } }), r = res();
+  await handler(db, U1)(del("tag-u1"), r);
+  assert.equal(r.statusCode, 200, r.body);
+  assert.deepEqual(db.rows, { "u1:100903": { prefs: { amb: false } }, "u1:99991": { showwho: false }, ["u1:" + RESET_KEY]: { reset: 1766000000000 }, "u2:100101": { pos: 2 } }); // 99990 (pins and last played) goes, as it always has
+});

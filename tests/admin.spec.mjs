@@ -22,7 +22,7 @@ const USERS = () => [
     { chapter: 101, updated: ago(30 * D), pos: 4, picks: 2 },
     { chapter: 3, updated: ago(31 * D), step: 10, score: 24 },
     { chapter: 99990, updated: ago(2 * H) },
-    { chapter: 100000, updated: ago(9 * D) }, // no course is past 99999: decodes as "other" (90000 is now Caution Three)
+    { chapter: 110000, updated: ago(9 * D) }, // no course is past 109999: decodes as "other" (100000 is Two Minutes Dead)
     { chapter: 40905, updated: ago(2 * H) },
     { chapter: 40908, updated: ago(1 * D) },
     { chapter: 908, updated: ago(6 * D) }],

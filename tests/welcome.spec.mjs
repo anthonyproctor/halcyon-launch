@@ -7,7 +7,7 @@ import { relist } from "./fixtures/relist.mjs";
 const W = {}; new Function("window", (await import("node:fs")).readFileSync(new URL("../courses.js", import.meta.url), "utf8"))(W); const COURSES = W.HALCYON_COURSES;
 // The books on the page and which of them have a clip are read from welcome.html, so tools/make_welcome.py can add one without a change here (2026-12-25).
 const ROWS = [...(await import("node:fs")).readFileSync(new URL("../welcome.html", import.meta.url), "utf8").matchAll(/^\s*\{id:"(\w+)",.*?clip:(null|\{url:A\+"([^"]+)", from:([\d.]+), to:([\d.]+))/gm)].map(m => ({ id: m[1], url: m[3], from: +m[4], to: +m[5] })).filter(b => !COURSES.some(c => c.id === b.id && (c.retired || c.status !== "live"))), CLIPS = ROWS.filter(b => b.url);
-// Caution Three and Payload (2026-12-25) have clips. No Cure, No Pay (2026-12-24) and the first PMP book have one too, but both are retired, so there's no PMP book on the page (2026-12-26). CISA and pilot (2026-12-20) and CPHIMS as No Match (2026-12-21) were rebuilt: text first, no audio yet (checked below)
+// Caution Three and Payload (2026-12-25) have clips. No Cure, No Pay (2026-12-24) and the first PMP book have one too, but both are retired; the PMP book on the page is Two Minutes Dead (2026-12-27), text only so far. CISA and pilot (2026-12-20) and CPHIMS as No Match (2026-12-21) were rebuilt: text first, no audio yet (checked below)
 
 async function stubAudio(page) {
   await page.route("https://audio.strakesystems.com/**", r => r.fulfill({ status: 204, body: "" }));
@@ -20,7 +20,7 @@ test("renders the headline, the books (a clip where chapter 1 is recorded, the r
   await expect(page.locator("h1")).toContainText("listening to a story");
   await expect(page.locator(".book")).toHaveCount(ROWS.length); expect(ROWS.length).toBeGreaterThanOrEqual(6);
   await expect(page.locator(".book .play")).toHaveCount(CLIPS.length); for (const id of ["rally", "pilot"]) expect(CLIPS.map(b => b.id)).toContain(id);
-  await expect(page.locator(".book .cert", { hasText: "PMP" })).toHaveCount(0); await expect(page.locator("#book option", { hasText: "PMP" })).toHaveCount(0); // neither PMP book, until the new one
+  await expect(page.locator(".book .cert", { hasText: "PMP" })).toHaveCount(1); await expect(page.locator("#book option", { hasText: "PMP" })).toHaveText("Two Minutes Dead (PMP)"); await expect(page.locator(".book").first()).toHaveAttribute("data-book", "heist"); // the new PMP book, and neither older one
   await expect(page.locator("#booklist")).not.toContainText(/No Cure, No Pay|The Halcyon Launch|Tamsin|Okafor/); await expect(page.locator("#book")).toHaveValue("any");
   for (const c of COURSES.filter(c => c.retired)) await expect(page.locator(`.book[data-book=${c.id}], #book option[value=${c.id}]`)).toHaveCount(0);
   await expect(page.locator(".book[data-book=lsat] .play")).toHaveCount(0); // new book: text first, audiobook next

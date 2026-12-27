@@ -10,8 +10,8 @@ test("every recorded chapter ships its timings and episode text", () => {
   for (const d of dirs) {
     const full = JSON.parse(fs.readFileSync(new URL(d + "/audiobook.json", root), "utf8")).full || {};
     for (const ch of Object.keys(full)) {
-      const cc = String(ch).padStart(2, "0"), want = [`${d}/pages/f${ch}/timings.json`];
-      if (full[ch].study) want.push(`${d}/pages/f${ch}s/timings.json`);
+      const cc = String(ch).padStart(2, "0"), want = [`${d}/pages/f${ch}s/timings.json`];
+      if (full[ch].study) want.push(`${d}/pages/f${ch}/timings.json`); // a chapter with only its story edition has no page by page recording (2026-12-27)
       for (const ed of ["story", "study"]) if (full[ch][ed]) want.push(`${d}/episodes/ch${cc}-${ed}.json`);
       for (const f of want) { n++; if (tracked ? !tracked.has(f) : !here(f)) miss.push(f) }
     }

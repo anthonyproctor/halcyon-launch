@@ -10,7 +10,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const W = {};
 const run = f => new Function("window", fs.readFileSync(path.join(ROOT, f), "utf8"))(W);
 run("courses.js"); run("badges.js");
-for (const c of W.HALCYON_COURSES) run(c.badges);
+for (const c of W.HALCYON_COURSES) if (c.badges) run(c.badges); // Two Minutes Dead has none yet (2026-12-27)
 const HB = W.HalcyonBadges, DEFS = W.HALCYON_BADGES;
 const course = id => W.HALCYON_COURSES.find(c => c.id === id);
 

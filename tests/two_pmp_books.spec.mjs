@@ -1,5 +1,5 @@
 // The two PMP books in a browser (2026-12-21). The first one was retired on 2026-12-22 and the second taken down on 2026-12-26 (tests/retired_book.spec.mjs):
-// they're off every list, but their progress and links stay, so the two still have to keep apart. No PMP book on the Library, the second one's About page by its link, the text only and not out yet
+// they're off every list, but their progress and links stay, so the two still have to keep apart. Neither is on the Library (Two Minutes Dead is, tests/heist.spec.mjs), the second one's About page by its link, the text only and not out yet
 // states, and progress, badges and readiness that stay with their own book. Runs once No Cure, No Pay's first chapter is out (courses.js status).
 import { test, expect } from "@playwright/test"; import fs from "node:fs";
 const W = {}; new Function("window", fs.readFileSync(new URL("../courses.js", import.meta.url), "utf8"))(W);
@@ -10,11 +10,11 @@ const errors = page => { const e = []; page.on("pageerror", x => e.push(x.messag
   page.on("response", r => { if (r.status() === 404 && /salvage/.test(r.url())) e.push("404 " + r.url()) }); return e };
 const keys = p => p.evaluate(() => Object.fromEntries(Object.keys(localStorage).filter(k => /^halcyon\.c\d+$/.test(k)).map(k => [k.slice(9), localStorage.getItem(k)])));
 
-test("the Library shows no PMP book, and the second one's About page still opens from its link and doesn't send anyone to another", async ({ page }) => {
+test("the Library shows neither older PMP book, only the new one, and the second one's About page still opens from its link and doesn't send anyone to another", async ({ page }) => {
   const e = errors(page);
   await page.goto("/#library");
   await expect(page.locator("#page .libcard").first()).toBeVisible();
-  await expect(page.locator('#page .libcard', { hasText: "Project Management Professional" })).toHaveCount(0);
+  await expect(page.locator('#page .libcard', { hasText: "Project Management Professional" })).toHaveCount(1); await expect(page.locator('#page .libcard[data-course="heist"]')).toHaveCount(1);
   await expect(page.locator('#page [data-course="salvage"], #page [data-about="salvage"]')).toHaveCount(0);
   await page.goto("/#salvage/about");
   await expect(page.locator("#page h1")).toHaveText(sal.full_title);

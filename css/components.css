@@ -194,6 +194,10 @@ body.withbar .toast{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
   color:var(--id-asep-logo);box-shadow:inset 0 0 0 .6cqw var(--id-asep-logo),inset 0 0 0 1.5cqw transparent,inset 0 0 0 1.85cqw var(--id-asep-logo);font-family:var(--mono);opacity:.92}
 .idqa span{font-size:2.5cqw;letter-spacing:.2em}.idqa b{font-size:4.6cqw;font-weight:600}
 /* GH-300: the Halcyon AI badge, a purple index card clipped to it where the earned cards stack up */
+.id-heist{background:linear-gradient(170deg,var(--id-heist-hi),var(--id-heist-lo));color:var(--id-heist-ink)}
+.id-heist .idtop{color:var(--id-heist-rim)}.id-heist .idphoto{background:var(--id-heist-lo);color:var(--id-heist-ink);box-shadow:inset 0 0 0 .45cqw var(--id-heist-rim)}
+.id-heist .idname{color:var(--id-heist-ink)}.id-heist .idrole,.id-heist .idno,.id-heist .idfoot{color:var(--id-heist-soft)}
+.id-heist .idslots i{box-shadow:inset 0 0 0 .35cqw var(--id-heist-rim)}.id-heist .idslots i.on{background:var(--id-heist-rim)}
 .id-gh300{background:linear-gradient(135deg,var(--id-gh-hi) 0%,var(--id-gh-lo) 100%);color:var(--id-gh-ink)}
 .id-gh300::before{inset:auto 0 0 0;height:1.6cqw;background:var(--id-gh-purple)}
 .id-gh300 .idtop{color:var(--id-gh-purple)}.id-gh300 .idorg{font-family:var(--story);font-size:5.2cqw;letter-spacing:.02em;text-transform:none}
@@ -1157,7 +1161,7 @@ body.withbar .toast{bottom:calc(var(--mini-h) + var(--s-4) + env(safe-area-inset
 @media (max-width:699px){.contcard .cvtype{padding:var(--s-2) var(--s-3);align-content:center}.contcard .cvtype b{display:none}} /* too small for the title, and the card says it right beside it */
 .cvtype b{font-family:var(--story);font-size:var(--fs-title);font-weight:500;line-height:var(--lh-tight)}
 .cvexam{font-family:var(--mono);font-size:var(--fs-meta);letter-spacing:.06em;text-transform:uppercase;opacity:.85}
-.cv-pilot{background:var(--id-pilot-hi)}.cv-salvage{background:var(--id-salv-mid)}.cv-cphims{background:var(--id-cphims-teal)}.cv-asep{background:var(--id-asep-purple)}.cv-gh300{background:var(--id-gh-purple)}.cv-lsat{background:var(--id-cisa-top)}.cv-afoqt{background:var(--id-pilot-mid)}
+.cv-heist{background:var(--id-heist-hi)}.cv-pilot{background:var(--id-pilot-hi)}.cv-salvage{background:var(--id-salv-mid)}.cv-cphims{background:var(--id-cphims-teal)}.cv-asep{background:var(--id-asep-purple)}.cv-gh300{background:var(--id-gh-purple)}.cv-lsat{background:var(--id-cisa-top)}.cv-afoqt{background:var(--id-pilot-mid)}
 @media (max-width:860px){.libgrid{grid-template-columns:minmax(0,1fr)}}
 .ctx .xray>.prog{display:none}
 /* a phone: who's in the scene is one row you can swipe, not three rows ahead of the story */
