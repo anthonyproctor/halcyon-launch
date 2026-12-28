@@ -719,7 +719,7 @@
         `<span class="said" data-who="Gabe" data-tone="Quick, shy.">"Nothing. Why?"</span>`,
         `<span class="said" data-who="Kelly" data-tone="On a radio, warm, amused.">"I've been thinking about it,"</span> Kelly said. <span class="said" data-who="Kelly" data-tone="On a radio, laughing.">"I'm serious. You're tall. You've got a car, and your own oxygen."</span>`,
         `He'd gone bright red. He put up one hand to fix his hair.`,
-        `And my knot let go.`,
+        `And the knot let go. It was mine.`,
         `There wasn't any noise. Earl just left. He started out slow, like he'd thought of something he had to do. Gabe grabbed for him, and he missed. And then the hill got him.`,
         `<span class="said" data-who="Dean" data-tone="Quick, sharp.">"Kelly,"</span> I said. <span class="said" data-who="Dean" data-tone="Shouting.">"Kelly! Get out of the way!"</span>`,
         `<span class="said" data-who="Kelly" data-tone="On a radio, warm.">"Gabe Novak,"</span> Kelly said.`,

@@ -17,6 +17,12 @@
     "src": "audio/story/full-ch03.mp3",
     "min": 42.6
    }
+  },
+  "5": {
+   "story": {
+    "src": "audio/story/full-ch05.mp3",
+    "min": 37.3
+   }
   }
  }
 }
