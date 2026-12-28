@@ -825,7 +825,7 @@
         `It wasn't supposed to be till Christmas. He'd said two weeks. But I got to it this time. I had it in my hand before it could do it twice.`,
         `It was loud in there, with the band going. So I put the phone up to one ear, and I stuck my finger in the other one.`,
         `<span class="said" data-who="Dean" data-tone="Quick, hopeful.">"Jesse?"</span> I said.`,
-        `<span class="said" data-who="Sunshine" data-tone="Delighted, warm.">"Dean!"</span> Sunshine said. <span class="said" data-who="Sunshine" data-tone="Delighted.">"Are you having fun?"</span>`,
+        `<span class="said" data-who="Sunshine" data-tone="Delighted, warm.">"Dean!"</span> Sunshine said. <span class="said" data-who="Sunshine" data-tone="Delighted, bouncing.">"Are you having fun?"</span>`,
         `I shut my eyes.`,
         `<span class="said" data-who="Dean" data-tone="Quiet.">"Let me talk to him,"</span> I said.`,
         `<span class="said" data-who="Sunshine" data-tone="Warm, fond.">"Oh, he's asleep! He's fine. He ate his soup."</span> I could hear him smiling. <span class="said" data-who="Sunshine" data-tone="Warm, unhurried.">"I won't keep you. I was only thinking about you, that's all. I like to know how my people are getting along."</span>`,
