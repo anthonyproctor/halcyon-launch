@@ -18,6 +18,12 @@
     "min": 42.6
    }
   },
+  "4": {
+   "story": {
+    "src": "audio/story/full-ch04.mp3",
+    "min": 39.2
+   }
+  },
   "5": {
    "story": {
     "src": "audio/story/full-ch05.mp3",
