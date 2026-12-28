@@ -436,9 +436,9 @@
       text:(s,all,G)=>[
         `<span class="said" data-who="Kelly" data-tone="Mouth full, cheerful.">"Don't get up,"</span> Kelly said.`,
         `She'd come up the fire escape in a gold dress, with a box of doughnuts in her teeth, and she got one leg in over the sink. The dress was open all the way down the back.`,
-        `<span class="said" data-who="Kelly" data-tone="Quick, happy.">"I need a zip. Oh, eggs!"</span>`,
+        `<span class="said" data-who="Kelly" data-tone="Quick, happy.">"Can you zip me? Oh, eggs!"</span>`,
         `And she sat down at the table, right in between us, and she started in on the eggs. Mia and I had one shirt on. I mean that we had one between us.`,
-        `You can't be mad at her. I tried. Mia still had the spatula in her hand, and I could see her thinking it over. Then she put it down, and she did up the zip.`,
+        `You can't be mad at her. I tried. Mia still had the spatula in her hand, and I could see her thinking it over. Then she put it down, and she zipped her up.`,
         `<span class="said" data-who="Mia" data-tone="Dry.">"You left the tag on,"</span> Mia said.`,
         `<span class="said" data-who="Kelly" data-tone="Alarmed.">"Don't touch that! It's four hundred dollars!"</span> Kelly tucked it back in. <span class="said" data-who="Kelly" data-tone="Proud.">"It's going back on Monday."</span>`,
         `She slapped a coaster on the table. It said six hundred thousand dollars.`,
