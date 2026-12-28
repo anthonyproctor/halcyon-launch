@@ -33,7 +33,7 @@
   "6": {
    "story": {
     "src": "audio/story/full-ch06.mp3",
-    "min": 40.4
+    "min": 41.2
    }
   },
   "7": {
@@ -54,10 +54,22 @@
     "min": 40.7
    }
   },
+  "10": {
+   "story": {
+    "src": "audio/story/full-ch10.mp3",
+    "min": 43.2
+   }
+  },
   "11": {
    "story": {
     "src": "audio/story/full-ch11.mp3",
     "min": 40.5
+   }
+  },
+  "12": {
+   "story": {
+    "src": "audio/story/full-ch12.mp3",
+    "min": 30.0
    }
   }
  }
