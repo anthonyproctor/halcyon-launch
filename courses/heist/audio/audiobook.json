@@ -47,6 +47,18 @@
     "src": "audio/story/full-ch08.mp3",
     "min": 42.0
    }
+  },
+  "9": {
+   "story": {
+    "src": "audio/story/full-ch09.mp3",
+    "min": 40.7
+   }
+  },
+  "11": {
+   "story": {
+    "src": "audio/story/full-ch11.mp3",
+    "min": 40.5
+   }
   }
  }
 }
