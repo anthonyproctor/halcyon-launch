@@ -32,7 +32,21 @@ test("Library, home, About, World, Audiobook, Progress and Welcome read right wi
   expect(e).toEqual([]);
 });
 
+// chapters recorded only as the story, with no page by page reading, as this book's were at first: the header's Listen has its own way of playing those (engine.js chStory).
+// These tests take the lessons edition away, so they still cover it now that the book has one. Routes added later run first and hand on with fallback().
+const storyOnly = async page => { await page.route(/heist\/audio\/audiobook\.json/, async r => { const b = JSON.parse(JSON.stringify({ full: BOOK })); Object.values(b.full).forEach(c => { delete c.study }); await r.fulfill({ json: b }).catch(() => {}) }); await page.route(/heist\/audio\/pages\/f\d+\/timings\.json/, r => r.fulfill({ status: 404, body: "" })) };
+const BOOK = JSON.parse(fs.readFileSync(new URL("../courses/heist/audio/audiobook.json", import.meta.url), "utf8")).full;
+
+test("a chapter with a lessons edition reads its own page aloud, and the Audiobook has both editions", async ({ page }) => {
+  await fakePlay(page); const n = Object.keys(BOOK).find(k => BOOK[k].study); expect(n).toBeTruthy();
+  await page.goto(`/#heist/full/${n}`); await expect(page.locator("#chlisten")).toBeVisible({ timeout: 15_000 }); expect(await tapListen(page)).toBe(true);
+  expect(await page.evaluate(() => __nar.page)).toBe("open"); expect(await page.evaluate(() => __nar.audio.src)).toMatch(new RegExp(`heist/audio/pages/f${n}/open`));
+  await page.goto("/#heist/listen"); await page.locator('[data-ed="study"]').click(); await expect(page.locator(`.brow[data-b="${n}"]`)).toBeEnabled(); await page.locator(`.brow[data-b="${n}"]`).click();
+  await expect.poll(() => page.evaluate(() => __nar.audio.src)).toContain(`heist/audio/full-ch${String(n).padStart(2, "0")}`);
+});
+
 test("a chapter page offers Listen and plays the story recording, and the Library puts the new book on top until it's opened", async ({ page }) => {
+  await storyOnly(page);
   await page.goto("/#heist/full/1"); await expect(page.locator("#chlisten")).toBeVisible({ timeout: 15_000 });
   await page.evaluate(() => { HTMLMediaElement.prototype.play = function () { this.muted = true; return Promise.resolve() } }); await page.locator("#chlisten").click();
   await expect.poll(() => page.evaluate(() => __nar.page + " " + __nar.book.ed + " " + __nar.book.n)).toBe("book story 1"); expect(await page.evaluate(() => __nar.audio.src)).toContain("heist/audio/story/full-ch01"); await expect(page.locator("#narbar")).toBeVisible();
@@ -41,7 +55,7 @@ test("a chapter page offers Listen and plays the story recording, and the Librar
 });
 
 test("Listen on a chapter page comes back after a failed request and after a slow reply from another book", async ({ page }) => {
-  let down = true; const J = /heist\/audio\/(audiobook|bookmarks)\.json/; await page.route(J, r => down ? r.abort() : r.continue());
+  let down = true; const J = /heist\/audio\/(audiobook|bookmarks)\.json/; await storyOnly(page); await page.route(J, r => down ? r.abort() : r.fallback());
   await page.goto("/#heist/full/1"); await expect(page.locator("#chhead .chn")).toHaveText("Ch 1"); await page.waitForTimeout(1500); await expect(page.locator("#chlisten")).toBeHidden(); down = false;
   await page.evaluate(() => { const now = Date.now.bind(Date); Date.now = () => now() + 31000; location.hash = "#heist/full/2" }); await expect(page.locator("#chlisten")).toBeVisible({ timeout: 15_000 });
   await page.evaluate(() => { location.hash = "#heist/full/1" }); await expect(page.locator("#chhead .chn")).toHaveText("Ch 1"); await expect(page.locator("#chlisten")).toBeVisible();
@@ -59,14 +73,14 @@ const tapListen = page => page.evaluate(() => { const n = window.__plays; docume
 const wanted = page => page.evaluate(() => { const N = window.__nar; return N.want != null ? N.want : window.__seeks.length ? window.__seeks[window.__seeks.length - 1] : N.audio.currentTime });
 
 test("the connection drops and comes back: Listen still starts at the page being read, and the list of places is asked for again", async ({ page }) => {
-  await fakePlay(page); let asked = 0, dead = false; await page.route(/heist\/audio\/bookmarks\.json/, r => { asked++; return dead ? r.abort() : r.continue() }); await toDecision(page); const was = asked;
+  await storyOnly(page); await fakePlay(page); let asked = 0, dead = false; await page.route(/heist\/audio\/bookmarks\.json/, r => { asked++; return dead ? r.abort() : r.continue() }); await toDecision(page); const was = asked;
   dead = true; await page.evaluate(() => { dispatchEvent(new Event("offline")); dispatchEvent(new Event("online")) }); await expect.poll(() => asked).toBeGreaterThan(was); await expect(page.locator("#chlisten")).toBeVisible();
   const failed = asked; dead = false; await expect.poll(() => asked, { timeout: 15_000 }).toBeGreaterThan(failed); // it tries again by itself
   dead = true; await page.evaluate(() => dispatchEvent(new Event("online"))); expect(await tapListen(page)).toBe(true); expect(Math.abs(await wanted(page) - spot(1, "s0"))).toBeLessThan(1.5); expect(spot(1, "s0")).toBeGreaterThan(30);
 });
 
 test("the list of places fails on the first try: it's asked for again before the tap, and a tap that beats it moves to the page when it lands", async ({ page }) => {
-  await fakePlay(page); let mode = "fail", asked = 0, go; await page.route(/heist\/audio\/bookmarks\.json/, async r => { asked++; if (mode === "fail") return r.abort(); if (mode === "hold") await new Promise(ok => go = ok); return r.continue() });
+  await storyOnly(page); await fakePlay(page); let mode = "fail", asked = 0, go; await page.route(/heist\/audio\/bookmarks\.json/, async r => { asked++; if (mode === "fail") return r.abort(); if (mode === "hold") await new Promise(ok => go = ok); return r.continue() });
   await toDecision(page); mode = "ok"; const n = asked; await expect.poll(() => asked, { timeout: 15_000 }).toBeGreaterThan(n); await page.waitForTimeout(300);
   expect(await tapListen(page)).toBe(true); expect(Math.abs(await wanted(page) - spot(1, "s0"))).toBeLessThan(1.5);
   await page.goto("about:blank"); await page.goto("/robots.txt"); await page.evaluate(() => localStorage.clear()); mode = "fail"; await toDecision(page);
@@ -74,8 +88,8 @@ test("the list of places fails on the first try: it's asked for again before the
 });
 
 for (const [from, to, slow] of [["asep", "heist", "audiobook"], ["rally", "heist", ""], ["asep", "cphims", "audiobook"], ["heist", "asep", ""]]) test(`a quick switch from ${from} to ${to} never leaves the last book's Listen up, however slow the new book's ${slow || "audio"} files are`, async ({ page }) => {
-  await fakePlay(page); await page.goto(`/#${to}/full/1`); await expect(page.locator("#chhead")).toBeVisible({ timeout: 15_000 }); const title = await page.locator("#chhead .cht").textContent(); await page.goto(`/#${from}/full/1`); await expect(page.locator("#chlisten")).toBeVisible({ timeout: 15_000 }); await page.waitForTimeout(500);
-  const go = []; let held = true; await page.route(new RegExp(`${to}/audio/${slow}`), async r => { if (held) await new Promise(ok => go.push(ok)); await r.continue().catch(() => {}) });
+  await storyOnly(page); await fakePlay(page); await page.goto(`/#${to}/full/1`); await expect(page.locator("#chhead")).toBeVisible({ timeout: 15_000 }); const title = await page.locator("#chhead .cht").textContent(); await page.goto(`/#${from}/full/1`); await expect(page.locator("#chlisten")).toBeVisible({ timeout: 15_000 }); await page.waitForTimeout(500);
+  const go = []; let held = true; await page.route(new RegExp(`${to}/audio/${slow}`), async r => { if (held) await new Promise(ok => go.push(ok)); await r.fallback().catch(() => {}) });
   await page.evaluate(to => { location.hash = `#${to}/full/1` }, to); await expect(page.locator("#chhead .cht")).toHaveText(title);
   for (let k = 0; k < 8; k++) { await page.waitForTimeout(150); expect(await page.evaluate(() => { const c = document.getElementById("chlisten"); return [!c.hidden, !document.getElementById("narbar").hidden] })).toEqual([false, false]) } expect(await page.evaluate(() => window.__plays)).toBe(0);
   held = false; go.forEach(f => f()); if (to === "cphims") return; await expect(page.locator("#chlisten")).toBeVisible({ timeout: 15_000 }); expect(await tapListen(page)).toBe(true); expect(await page.evaluate(() => window.__nar.audio.src)).toContain(`/courses/${to}/`); // its own Listen, once they're in

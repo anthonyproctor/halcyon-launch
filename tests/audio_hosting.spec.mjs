@@ -175,6 +175,21 @@ test("a 404 on the audio host falls back to the site's copy once, keeps playing,
   expect(S.hits.slice(n).filter(h => h.rel === "audio/v2/pages/f1/open.mp3")).toEqual([]);
 });
 
+// a network that blocks the audio host: the same clip plays through /audio-mirror, and the seek that was waiting for it still counts (12/29: it was dropped, so the reader started over and lost the saved place)
+test("host blocked, mirror up: Resume lands on the saved place, and the place is kept", async ({ page }) => {
+  await setup(page); let blocked = false, mirrored = 0;
+  await page.route("**/config.js", r => r.fulfill({ contentType: "text/javascript", body: `window.HALCYON_AUDIO_BASE=${JSON.stringify(BASE)};window.HALCYON_AUDIO_MIRROR="/audio-mirror";` }));
+  await page.route(u => u.origin === BASE, r => blocked ? r.abort() : r.continue());
+  await page.route("**/audio-mirror/**", async r => { mirrored++; const f = path.join(ROOT, decodeURIComponent(new URL(r.request().url()).pathname).replace(/^\/audio-mirror\//, "").replace(/\.[0-9a-f]{12}\.mp3$/, ".mp3")), size = fs.statSync(f).size, m = /^bytes=(\d+)-(\d*)$/.exec(r.request().headers().range || ""), x = m ? +m[1] : 0, y = m && m[2] ? +m[2] : size - 1;
+    await r.fulfill({ status: m ? 206 : 200, headers: { "Content-Type": "audio/mpeg", "Accept-Ranges": "bytes", ...(m ? { "Content-Range": `bytes ${x}-${y}/${size}` } : {}) }, body: fs.readFileSync(f).subarray(x, y + 1) }).catch(() => {}) });
+  await page.goto("/#asep/listen"); await page.locator('.brow[data-b="1"]').click(); await playing(page);
+  await page.evaluate(() => window.__player.seekTo(300, "test")); await expect.poll(() => page.evaluate(() => window.__nar.audio.currentTime), { timeout: 15_000 }).toBeGreaterThan(300);
+  await page.evaluate(() => window.__nar.audio.pause()); await page.waitForTimeout(500);
+  blocked = true; await page.goto("about:blank"); await page.goto("/#asep/listen"); await page.locator("#bresume").click();
+  await page.waitForFunction(() => { const a = window.__nar.audio; return !a.paused && a.readyState >= 3 && /audio-mirror/.test(a.src) }, null, { timeout: 30_000 }); await page.waitForTimeout(1500);
+  expect(mirrored).toBeGreaterThan(0); const t = await page.evaluate(() => window.__nar.audio.currentTime); expect(t).toBeGreaterThan(280); expect(t).toBeLessThan(330);
+});
+
 test("a file the manifest doesn't list plays from the site", async ({ page }) => {
   await setup(page, { drop: ["audio/v2/pages/f1/open.mp3"] });
   await page.goto(CH1);

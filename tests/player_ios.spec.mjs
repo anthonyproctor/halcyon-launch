@@ -150,6 +150,16 @@ test.describe("remote audio, like the R2 host", () => {
     expect(back).toBe(0); // never pulled back to the old spot
   });
 
+  test("a skip stays on its own clip: the next page starts from its top, not from the second the skip went to", async ({ page }) => {
+    await page.goto("/#asep/full/2"); await page.locator("#chlisten, #narplay").filter({ visible: true }).first().tap();
+    const at = () => page.evaluate(() => ({ t: window.__nar.audio.currentTime, d: window.__nar.audio.duration, page: window.__nar.page, src: window.__nar.audio.src, want: window.__nar.want }));
+    await page.waitForFunction(() => { const a = window.__nar.audio; return a.duration > 40 && !a.paused && a.currentTime > 0.3 }, null, { timeout: 30_000 });
+    await page.evaluate(() => window.__player.seekTo(window.__nar.audio.currentTime + 30, "fwd30")); await expect.poll(async () => (await at()).t, { timeout: 10_000 }).toBeGreaterThan(29);
+    const was = await at(); await page.evaluate(() => window.fullGo ? window.fullGo(1) : document.querySelector("#fnext").click());
+    await expect.poll(async () => (await at()).src, { timeout: 15_000 }).not.toBe(was.src); await page.waitForFunction(() => window.__nar.audio.readyState >= 1 && window.__nar.audio.currentTime > 0.2, null, { timeout: 15_000 });
+    await page.waitForTimeout(700); const now = await at(); expect(now.t).toBeLessThan(6); expect(now.want).toBeNull();
+  });
+
   test("a paragraph tap (follow along text) moves the audio, and it stays", async ({ page }) => {
     await playBook(page);
     const p = page.locator("#bftext [data-t]").nth(8);
