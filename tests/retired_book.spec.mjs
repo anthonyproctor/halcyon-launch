@@ -35,7 +35,7 @@ test("it's off the Library, Coming next, Profile, the picture choices and My not
   const before = await saved();
   await fresh(page, "/#library");
   await expect(page.locator('#page [data-course="pmp"], #page [data-cont="pmp"], #page [data-about="pmp"]')).toHaveCount(0);
-  await expect(page.locator("#libnew")).toHaveCount(0);
+  await expect(page.locator("#libnew")).toContainText("Two Minutes Dead"); // the book that took its place
   await expect(page.locator("#libcont")).toContainText("Exception Noted"); // the CISA book, which they've also started
   await expect(page.locator("#page")).not.toContainText(old.full_title);
   await fresh(page, "/#upcoming");
@@ -60,7 +60,7 @@ test("No Cure, No Pay is off every list too: Library, Continue, Coming next, Pro
   await put(page, { c80101: { ...CH, doneAt: "2026-12-24T10:00:00.000Z" }, c80102: CH, c80905: { v: 1, days: { [day]: { t: { d1: [3600, 0] }, a: ["c1"] } } }, c80907: { v: 1, at: 1, list: [{ id: "b1", tr: "full", n: 1, p: "open", x: "A harbor page", ct: "Old", c: 1 }] },
     c99990: { pins: ["salvage"], last: { salvage: { t: "full", n: 2, at: Date.now() - HOUR }, cisa: { t: "full", n: 1, at: Date.now() - 9 * HOUR } } }, c50101: CH, "lastplace.salvage": { t: "full", n: 2 }, me: { name: "Robin Vale", avatar: { kind: "card", course: "salvage" } } });
   const saved = () => page.evaluate(() => Object.fromEntries(["c80101", "c80102", "c80905", "c80907"].map(k => [k, localStorage.getItem("halcyon." + k)]))), before = await saved();
-  await fresh(page, "/#library"); await onLib(page); await expect(page.locator("#libcont")).toContainText("Exception Noted"); await expect(page.locator("#page .contcard")).toHaveCount(1);
+  await fresh(page, "/#library"); await onLib(page); await expect(page.locator("#libcont")).toContainText("Exception Noted"); await expect(page.locator("#page .contcard:not(#libnew)")).toHaveCount(1);
   await fresh(page, "/#upcoming"); await expect(page.locator("#page .upshelf").first()).toBeVisible(); await expect(page.locator("#page")).not.toContainText(/No Cure, No Pay|Tamsin|The Halcyon Launch|Sam Okafor/);
   await fresh(page, "/#me"); await expect(page.locator(".mbook")).toHaveCount(1); await expect(page.locator(".mbook")).toHaveAttribute("data-book", "cisa"); await expect(page.locator(".mecard .idcard")).toHaveClass(/id-cisa/);
   await expect(page.locator(".mestats div", { hasText: "Hours read" }).locator("dd")).toHaveText("1.0");

@@ -32,6 +32,24 @@ test("Library, home, About, World, Audiobook, Progress and Welcome read right wi
   expect(e).toEqual([]);
 });
 
+test("a chapter page offers Listen and plays the story recording, and the Library puts the new book on top until it's opened", async ({ page }) => {
+  await page.goto("/#heist/full/1"); await expect(page.locator("#chlisten")).toBeVisible({ timeout: 15_000 });
+  await page.evaluate(() => { HTMLMediaElement.prototype.play = function () { this.muted = true; return Promise.resolve() } }); await page.locator("#chlisten").click();
+  await expect.poll(() => page.evaluate(() => __nar.page + " " + __nar.book.ed + " " + __nar.book.n)).toBe("book story 1"); expect(await page.evaluate(() => __nar.audio.src)).toContain("heist/audio/story/full-ch01"); await expect(page.locator("#narbar")).toBeVisible();
+  await page.goto("about:blank"); await page.goto("/robots.txt"); await page.evaluate(() => { localStorage.clear(); localStorage.setItem("halcyon.c99990", JSON.stringify({ pins: [], last: { cisa: { t: "full", n: 1, at: Date.now() } } })) });
+  await page.goto("/#library"); await expect(page.locator("#libnew")).toContainText("Two Minutes Dead"); await page.locator("#libnew").click(); await expect(page).toHaveURL(/#heist/);
+});
+
+test("Listen on a chapter page comes back after a failed request and after a slow reply from another book", async ({ page }) => {
+  let down = true; const J = /heist\/audio\/(audiobook|bookmarks)\.json/; await page.route(J, r => down ? r.abort() : r.continue());
+  await page.goto("/#heist/full/1"); await expect(page.locator("#chhead .chn")).toHaveText("Ch 1"); await page.waitForTimeout(1500); await expect(page.locator("#chlisten")).toBeHidden(); down = false;
+  await page.evaluate(() => { const now = Date.now.bind(Date); Date.now = () => now() + 31000; location.hash = "#heist/full/2" }); await expect(page.locator("#chlisten")).toBeVisible({ timeout: 15_000 });
+  await page.evaluate(() => { location.hash = "#heist/full/1" }); await expect(page.locator("#chhead .chn")).toHaveText("Ch 1"); await expect(page.locator("#chlisten")).toBeVisible();
+  await page.goto("about:blank"); await page.route(/asep\/audio\/pages\/f1\/timings\.json/, async r => { await new Promise(ok => setTimeout(ok, 1500)); await r.continue().catch(() => {}) });
+  await page.goto("/#asep/full/1"); await expect(page.locator("#chhead")).toBeVisible(); await page.evaluate(() => { location.hash = "#heist/full/1" }); await page.waitForTimeout(3000);
+  await expect(page.locator("#narbar")).toBeHidden(); await expect(page.locator("#chlisten")).toBeVisible();
+});
+
 test("all twelve chapters are in", () => { expect(OUT).toBe(12); expect(heist.planned).toBe(12) });
 
 test("every chapter opens, each one's end goes on to the next, and the last one ends with nothing to wait for", async ({ page }) => {

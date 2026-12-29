@@ -148,10 +148,15 @@ test("one automatic reload per version: a worker that keeps changing under the s
   await tookOver(page); expect(page.loads).toBe(n); await expect(note(page)).toBeVisible();
 });
 
-test("back in front: the app asks for a new version at most every 30 minutes, then shows it", async ({ page }) => {
+test("back in front: the app asks for a new version at most every 5 minutes, then shows it", async ({ page }) => {
   await returning(page); await open(page, "#library"); await page.waitForTimeout(2500); deploy(); const hits = W.state.swHits, back = () => page.evaluate(() => { document.dispatchEvent(new Event("visibilitychange")) });
   await back(); await page.waitForTimeout(1000); expect(W.state.swHits).toBe(hits);
-  await page.evaluate(() => { const now = Date.now.bind(Date); Date.now = () => now() + 31 * 60000 }); await back(); await newTitle(page); expect(W.state.swHits).toBeGreaterThan(hits); await settled(page, 2);
+  await page.evaluate(() => { const now = Date.now.bind(Date); Date.now = () => now() + 6 * 60000 }); await back(); await newTitle(page); expect(W.state.swHits).toBeGreaterThan(hits); await settled(page, 2);
+});
+
+test("a tab left open in front finds a new version by the clock, with nobody touching it", async ({ page }) => {
+  await page.clock.install(); await returning(page); await open(page, "#library"); deploy();
+  await page.clock.fastForward(7 * 60000); await newTitle(page); expect(new URL(page.url()).hash).toBe("#library");
 });
 
 test("offline right after the update, the new version still opens", async ({ page }) => {
