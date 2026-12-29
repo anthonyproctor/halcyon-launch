@@ -4,7 +4,8 @@
 //   portraits   a picture for every person in the cast list
 //   cover       a Library cover picture (engine.js COVER_ART) whose file exists; a plain title card counts as missing
 //   banners     a banner picture for every chapter
-//   scenes      a picture for every decision (a gap is a chapter number when the whole chapter has none, else the decision's id)
+//   scenes      a picture for every decision (a gap is a chapter number when the whole chapter has none, else the decision's id). A book whose pictures go after a paragraph
+//               (art-places.js) needs the ones it lists there instead; tools/heist_art.py prints its lines for GAPS
 //   diagrams    at least one teaching diagram (figs/dia-*) in every chapter
 //   audio       both Audiobook editions of every chapter
 //   review      the Exam week review page (review.js in the book's scripts, with sections)
@@ -63,10 +64,6 @@ const GAPS = {
   heist: {
     intros: "all",
     recaps: "all",
-    portraits: "all",
-    cover: "all",
-    banners: "all",
-    scenes: "all",
     diagrams: "all",
     audio: "all",
     review: "all",
@@ -122,7 +119,7 @@ const books = w.HALCYON_COURSES.filter(c => c.status === "live" && c.listed !== 
 
 // what a book is missing: { feature: "all" | [chapters or people] }, with a feature it has in full left out
 function missing(c) {
-  c.scripts.filter(s => /^(meta|cast|review|full\/ch\d+)\.js$/.test(s)).forEach(s => run(c.root + s));
+  c.scripts.filter(s => /^(meta|cast|art-places|review|full\/ch\d+)\.js$/.test(s)).forEach(s => run(c.root + s));
   if (c.intros && here(c.root + c.intros)) run(c.root + c.intros);
   w.HALCYON_RECAPS = undefined; if (c.recaps && here(c.root + c.recaps)) run(c.root + c.recaps);
   const R = w.HALCYON_RECAPS, D = w.HALCYON_DATA[c.id], full = [...D.full].sort((a, b) => a.num - b.num), I = (w.HALCYON_INTROS || {})[c.id] || {}, src = {};
@@ -140,7 +137,7 @@ function missing(c) {
     portraits: faces.length === cast.length ? "all" : faces, // no cast list at all counts as none
     cover: art && here(art) ? [] : "all",
     banners: by(x => pic(`${c.root}art/full-ch${String(x.num).padStart(2, "0")}`)),
-    scenes: ((L) => L.length === full.length && L.every(x => typeof x === "number") ? "all" : L)(full.flatMap(x => { const no = x.scenes.filter(s => !pic(`${c.root}art/scenes/${s.id}`)).map(s => s.id); return no.length === x.scenes.length ? [x.num] : no })),
+    scenes: ((L) => L.length === full.length && L.every(x => typeof x === "number") ? "all" : L)(full.flatMap(x => { const ids = D.places ? Object.values(D.places[x.num] || {}).flat().map(p => p[0]) : x.scenes.map(s => s.id), no = ids.filter(id => !pic(`${c.root}art/scenes/${id}`)); return ids.length && no.length === ids.length ? [x.num] : no })),
     diagrams: by(x => /figs\/dia-|\bdia-[a-z0-9-]+/.test(src[x.num])),
     audio: by(x => !!book[x.num] && !!book[x.num].story && !!book[x.num].study),
     review: ((w.HALCYON_REVIEW || {})[c.id] || { sections: [] }).sections.length ? [] : "all",

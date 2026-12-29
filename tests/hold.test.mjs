@@ -60,7 +60,7 @@ test('book_marks.mjs: a hold is never an anchor', () => {
 const ENG = fs.readFileSync(path.join(ROOT, 'engine.js'), 'utf8');
 const lines = ENG.split('\n'), line = s => { const l = lines.find(x => x.startsWith(s)); assert.ok(l, s); return l; };
 const block = s => { const i = lines.findIndex(x => x.startsWith(s)); let j = i + 1; while (lines[j] !== '}') j++; return lines.slice(i, j + 1).join('\n'); };
-const scene = env => new Function('env', `const {TRACK,story}=env,STORY=()=>story,CH={num:8},TASKNAMES={},esc=String,optHTML=String,sceneArt=()=>'<ART>',allStates=()=>({}),globalFlags=()=>({}),propHTML=()=>'<PROP>',order=(id,n)=>[...Array(n).keys()],LEADS=()=>({0:['L'],3:['L']}),MENTOR=()=>'M',MENTOR_FULL=()=>'M',videoCard=()=>'';
+const scene = env => new Function('env', `const {TRACK,story}=env,STORY=()=>story,CH={num:8},TASKNAMES={},esc=String,optHTML=String,sceneArt=()=>'<ART>',artIn=(id,t)=>t,allStates=()=>({}),globalFlags=()=>({}),propHTML=()=>'<PROP>',order=(id,n)=>[...Array(n).keys()],LEADS=()=>({0:['L'],3:['L']}),MENTOR=()=>'M',MENTOR_FULL=()=>'M',videoCard=()=>'';
 ${line('const SCENE_MARK=')}\n${line('function paras(')}\n${line('function holdAt(')}\n${line('function holdSplit(')}\n${block('function sceneHTML(')}\nreturn sceneHTML;`)(env);
 const SC = text => ({id: 'f8s1', title: 'T', q: 'Q?', text: () => text, opts: [{t: 'a', s: 3, best: true, after: 'x', why: 'y'}, {t: 'b', s: 0, after: 'x', why: 'y'}]});
 

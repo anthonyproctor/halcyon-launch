@@ -32,5 +32,12 @@
   function lessonFirst(c){const L=c&&c.lesson;return !!(L&&L.first===true&&!L.after)}
   // Which lesson pages have anything to say: a page of nothing but screen:true sections has no recording, and no mark in the Audiobook. {lesson, lesson2}
   function lessonSpoken(c){const L=c&&c.lesson;if(!L)return {lesson:false,lesson2:false};const S=lessonSplit(c),say=a=>a.some(k=>!L.sections[k].screen);return S?{lesson:say(S.one),lesson2:say(S.two)}:{lesson:!L.sections.length||say(L.sections.map((_,k)=>k)),lesson2:false}}
-  G.HalcyonOrder={lessonSplit,lessonFirst,lessonSpoken,between,practice,build,get:(id,n)=>ORD[id]||[...Array(n).keys()],perm:(key,n)=>shuffle([...Array(n).keys()],rng(hash(key))),_ORD:ORD};
+  // Scene pictures that belong right after one paragraph (2026-12-29, Two Minutes Dead's art-places.js). list: [[picture id, how that paragraph starts, how it ends], ...] for one page.
+  // The paragraph is found by its own words, never by counting, so a page whose text changes with the reader's choices can't shift a picture. When no paragraph, or more than one,
+  // has those words the picture isn't shown at all, and tests/art_places.test.mjs fails. Gives the same array, same length, with <!--pic:id--> on the end of those paragraphs
+  // (engine.js paras draws it), so a hold, a scene break and everything else that counts paragraphs is where it was
+  const picPlain=s=>String(s).replace(/<!--.*?-->/g,"").replace(/<[^>]*>/g,"").replace(/&nbsp;/g," ").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,"&").replace(/\s+/g," ").trim();
+  function picSpot(words,start,end){let at=-1;for(let k=0;k<words.length;k++)if(words[k]&&words[k].startsWith(start)&&words[k].endsWith(end)){if(at>=0)return -1;at=k}return at}
+  function pictures(text,list){if(!list||!list.length)return text;const W=text.map(picPlain),out=[...text];list.forEach(([id,start,end])=>{const k=picSpot(W,start,end);if(k>=0)out[k]=out[k]+`<!--pic:${id}-->`});return out}
+  G.HalcyonOrder={pictures,picPlain,picSpot,lessonSplit,lessonFirst,lessonSpoken,between,practice,build,get:(id,n)=>ORD[id]||[...Array(n).keys()],perm:(key,n)=>shuffle([...Array(n).keys()],rng(hash(key))),_ORD:ORD};
 })(typeof window!=="undefined"?window:globalThis);

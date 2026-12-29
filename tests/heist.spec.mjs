@@ -17,9 +17,9 @@ test("the entry in courses.js and the one in courses/heist/entry.js are the same
 // what a reader who has finished these chapters has saved: each at its last page (engine.js storyReach).
 const finish = (page, ...L) => page.evaluate(L => { for (const n of L) { const k = "halcyon.c" + (100100 + n), st = JSON.parse(localStorage.getItem(k) || "null") || { pos: 0, max: 0, picks: {}, m: { trust: 50, conf: 50, health: 50 }, score: 0, flags: {}, dom: { People: [0, 0], Process: [0, 0], "Business Environment": [0, 0] }, drills: {}, ex: null, quiz: null }; st.pos = st.max = 99; localStorage.setItem(k, JSON.stringify(st)) } }, L); // past the end is the end
 
-test("Library, home, About, World, Audiobook, Progress and Welcome read right with no pictures, exam or guide", async ({ page }) => {
+test("Library, home, About, World, Audiobook, Progress and Welcome read right with no exam or guide", async ({ page }) => {
   const e = watch(page);
-  await page.goto("/#library"); const card = page.locator('.libcard[data-course="heist"]'); await expect(card.locator(".cvtype")).toContainText("Two Minutes Dead"); await expect(card.locator("img")).toHaveCount(0); await clean(page);
+  await page.goto("/#library"); const card = page.locator('.libcard[data-course="heist"]'); await expect(card.locator(".libcover img")).toHaveAttribute("src", /heist\/art\/cover\.jpg$/); await clean(page);
   await page.goto("/#heist/home"); await expect(page.locator("#page .ctile")).toHaveCount(OUT); await expect(page.locator("#page")).toContainText(`0 of ${OUT} chapters done`); await expect(page.locator("#page")).not.toContainText("more on the way"); await expect(page.locator("#mockbtn, #finalbtn")).toHaveCount(0); await expect(page.locator("#mocksoon")).toBeVisible(); await expect(page.locator("#hfree")).toHaveCount(heist.textOnly ? 0 : 1); await clean(page);
   await page.goto("/#heist/about"); await expect(page.locator("#page")).toContainText(`${OUT} chapters`); await expect(page.locator("#page")).not.toContainText("ready now"); await expect(page.locator("#page .marks")).toContainText("isn't affiliated with or endorsed by Project Management Institute (PMI)"); await clean(page);
   await page.goto("/#heist/cast"); await expect(page.locator("#page")).toContainText("Dean Cade"); await expect(page.locator("#page")).not.toContainText("Nash"); await clean(page); // chapter 2's people wait
@@ -48,6 +48,37 @@ test("Listen on a chapter page comes back after a failed request and after a slo
   await page.goto("about:blank"); await page.route(/asep\/audio\/pages\/f1\/timings\.json/, async r => { await new Promise(ok => setTimeout(ok, 1500)); await r.continue().catch(() => {}) });
   await page.goto("/#asep/full/1"); await expect(page.locator("#chhead")).toBeVisible(); await page.evaluate(() => { location.hash = "#heist/full/1" }); await page.waitForTimeout(3000);
   await expect(page.locator("#narbar")).toBeHidden(); await expect(page.locator("#chlisten")).toBeVisible();
+});
+
+// Listen in the header starts at the page being read. bookmarks.json says where that is, and it has to be here before the tap: an iPhone only plays from inside one.
+const fakePlay = page => page.addInitScript(() => { const P = HTMLMediaElement.prototype, d = Object.getOwnPropertyDescriptor(P, "currentTime"); window.__seeks = []; window.__plays = 0; P.play = function () { this.muted = true; window.__plays++; return Promise.resolve() };
+  Object.defineProperty(P, "currentTime", { configurable: true, get() { return d.get.call(this) }, set(v) { window.__seeks.push(+v); d.set.call(this, v) } }) });
+const spot = (n, pid) => JSON.parse(fs.readFileSync(new URL("../courses/heist/audio/bookmarks.json", import.meta.url), "utf8")).full[n].story.find(x => x[0] === pid)[1];
+const toDecision = async page => { await page.goto("/#heist/full/1"); await expect(page.locator("#chlisten")).toBeVisible({ timeout: 15_000 }); await page.locator("#fnext").click(); await expect(page.locator(".choice").first()).toBeVisible(); await expect(page.locator("#chlisten")).toBeVisible() };
+const tapListen = page => page.evaluate(() => { const n = window.__plays; document.getElementById("chlisten").click(); return window.__plays > n }); // true: play() went out inside the tap itself
+const wanted = page => page.evaluate(() => { const N = window.__nar; return N.want != null ? N.want : window.__seeks.length ? window.__seeks[window.__seeks.length - 1] : N.audio.currentTime });
+
+test("the connection drops and comes back: Listen still starts at the page being read, and the list of places is asked for again", async ({ page }) => {
+  await fakePlay(page); let asked = 0, dead = false; await page.route(/heist\/audio\/bookmarks\.json/, r => { asked++; return dead ? r.abort() : r.continue() }); await toDecision(page); const was = asked;
+  dead = true; await page.evaluate(() => { dispatchEvent(new Event("offline")); dispatchEvent(new Event("online")) }); await expect.poll(() => asked).toBeGreaterThan(was); await expect(page.locator("#chlisten")).toBeVisible();
+  const failed = asked; dead = false; await expect.poll(() => asked, { timeout: 15_000 }).toBeGreaterThan(failed); // it tries again by itself
+  dead = true; await page.evaluate(() => dispatchEvent(new Event("online"))); expect(await tapListen(page)).toBe(true); expect(Math.abs(await wanted(page) - spot(1, "s0"))).toBeLessThan(1.5); expect(spot(1, "s0")).toBeGreaterThan(30);
+});
+
+test("the list of places fails on the first try: it's asked for again before the tap, and a tap that beats it moves to the page when it lands", async ({ page }) => {
+  await fakePlay(page); let mode = "fail", asked = 0, go; await page.route(/heist\/audio\/bookmarks\.json/, async r => { asked++; if (mode === "fail") return r.abort(); if (mode === "hold") await new Promise(ok => go = ok); return r.continue() });
+  await toDecision(page); mode = "ok"; const n = asked; await expect.poll(() => asked, { timeout: 15_000 }).toBeGreaterThan(n); await page.waitForTimeout(300);
+  expect(await tapListen(page)).toBe(true); expect(Math.abs(await wanted(page) - spot(1, "s0"))).toBeLessThan(1.5);
+  await page.goto("about:blank"); await page.goto("/robots.txt"); await page.evaluate(() => localStorage.clear()); mode = "fail"; await toDecision(page);
+  mode = "hold"; await expect.poll(() => !!go, { timeout: 15_000 }).toBe(true); expect(await tapListen(page)).toBe(true); expect(await wanted(page)).toBeLessThan(5); mode = "ok"; go(); await expect.poll(async () => Math.abs(await wanted(page) - spot(1, "s0"))).toBeLessThan(1.5);
+});
+
+for (const [from, to, slow] of [["asep", "heist", "audiobook"], ["rally", "heist", ""], ["asep", "cphims", "audiobook"], ["heist", "asep", ""]]) test(`a quick switch from ${from} to ${to} never leaves the last book's Listen up, however slow the new book's ${slow || "audio"} files are`, async ({ page }) => {
+  await fakePlay(page); await page.goto(`/#${to}/full/1`); await expect(page.locator("#chhead")).toBeVisible({ timeout: 15_000 }); const title = await page.locator("#chhead .cht").textContent(); await page.goto(`/#${from}/full/1`); await expect(page.locator("#chlisten")).toBeVisible({ timeout: 15_000 }); await page.waitForTimeout(500);
+  const go = []; let held = true; await page.route(new RegExp(`${to}/audio/${slow}`), async r => { if (held) await new Promise(ok => go.push(ok)); await r.continue().catch(() => {}) });
+  await page.evaluate(to => { location.hash = `#${to}/full/1` }, to); await expect(page.locator("#chhead .cht")).toHaveText(title);
+  for (let k = 0; k < 8; k++) { await page.waitForTimeout(150); expect(await page.evaluate(() => { const c = document.getElementById("chlisten"); return [!c.hidden, !document.getElementById("narbar").hidden] })).toEqual([false, false]) } expect(await page.evaluate(() => window.__plays)).toBe(0);
+  held = false; go.forEach(f => f()); if (to === "cphims") return; await expect(page.locator("#chlisten")).toBeVisible({ timeout: 15_000 }); expect(await tapListen(page)).toBe(true); expect(await page.evaluate(() => window.__nar.audio.src)).toContain(`/courses/${to}/`); // its own Listen, once they're in
 });
 
 test("all twelve chapters are in", () => { expect(OUT).toBe(12); expect(heist.planned).toBe(12) });
