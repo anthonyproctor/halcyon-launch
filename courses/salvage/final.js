@@ -372,7 +372,7 @@
     },
     {
       q:`A client is very pleased with a new kitchen. As the crew packs up, she asks the project manager to have them paint the hallway as well, "since you're all here." It isn't in the contract. What should the project manager do?`,
-      why:`She's happy, and she's asked for something new. Keep the goodwill and use the process: cost it, agree it, then paint. Doing it for nothing spends money that somebody else approved for something else.`,
+      why:`She's happy, and she's asked for something new. Keep the goodwill and use the process: price it, get it agreed, then paint. Doing it for nothing spends money that somebody else approved for something else.`,
       task:`P6`,
       domain:`People`,
       approach:`predictive`,
@@ -473,14 +473,14 @@
     },
     {
       q:`A list of the five plants that will close goes out to all staff at noon. One of the five managers has worked beside the project team for a year, and doesn't know yet. What should the project manager do?`,
-      why:`Some news needs a person in the room, because there'll be questions and it'll hurt. An early email is better than noon. It still leaves him alone with it. Agree with the sponsor who should say it, since it might not be you.`,
+      why:`Some news needs a person in the room, because there'll be questions and it'll hurt. An early email is better than noon. It still leaves him alone with it. It isn't your news to give out early, so agree with the sponsor on who tells him, and give him the reasons.`,
       task:`P8`,
       domain:`People`,
       approach:`predictive`,
       opts:[
         `Send him the list an hour early, with a kind note at the top`,
         `Let it reach him with everybody else, and call him in the afternoon`,
-        `See that he's told in person before noon, with the reasons`,
+        `Agree with the sponsor that he's told in person before noon`,
         `Ask one of his friends on the team to have a word with him`
       ],
       a:2
@@ -655,7 +655,7 @@
     },
     {
       q:`A product owner can fit one of two features into the next release. One would please most of the users. The other would only be used by a few, but those few bring in most of the money. What should the project manager suggest?`,
-      why:`Either could be right, and it depends on whether this release is there to grow the user base or the income. Agree that first and the choice is easy to explain. Half of each is two things that nobody can use.`,
+      why:`Either could be right, and it depends on whether this release is there to grow the user base or the income. Settle that first and the choice is easy to explain. Half of each is two things that nobody can use.`,
       task:`R3`,
       domain:`Process`,
       approach:`agile`,
@@ -789,7 +789,7 @@
       domain:`Process`,
       approach:`agile`,
       opts:[
-        `Raise the clause that names them, and agree how to judge the new pair`,
+        `Raise the clause that names them, and agree on how to judge the new pair`,
         `Give the new pair a sprint or two, and see what happens to the velocity`,
         `Refuse to work with the new pair until the first two have been put back`,
         `Interview the new pair, and tell the vendor which one of them can stay`
@@ -831,13 +831,13 @@
         `Spend it on extra features, and tell the sponsor what it bought`,
         `Keep it where it is, and mention it if somebody asks`,
         `Move it to another risk that the team is worried about`,
-        `Release it, by the route that the cost plan sets out`
+        `Release it, by the route in the financial management plan`
       ],
       a:3
     },
     {
       q:`Halfway through the year, a hybrid project has spent $60,000 less than it planned. The sponsor is delighted. What should the project manager do first?`,
-      why:`Spending less can mean a saving, a late bill, or two empty posts and a job that nobody's doing. You need to know which before you do anything. Giving the money back too soon means asking for it again in the fall.`,
+      why:`Spending less can mean a saving, a late bill, or two unfilled jobs and work that nobody's doing. You need to know which before you do anything. Giving the money back too soon means asking for it again in the fall.`,
       task:`R6`,
       domain:`Process`,
       approach:`hybrid`,
@@ -872,7 +872,7 @@
       opts:[
         `Stop all of the new features until every one of the 90 bugs is fixed`,
         `Fix the bugs in the evenings, and keep the days free for new features`,
-        `Show the cost of the bugs, and help agree a share of each sprint for them`,
+        `Show the cost of the bugs, and help agree on a share of each sprint for them`,
         `Delete the bugs that are over a year old, and start on the ones left over`
       ],
       a:2
@@ -998,7 +998,7 @@
         `Collect all of the records at the end, and have them typed up`,
         `Leave the records as they are until somebody has trouble with one`,
         `Ask the sponsor to choose which one of the three is the best`,
-        `Agree one short form with the three, and keep it in one place`
+        `Agree on one short form with the three, and keep it in one place`
       ],
       a:3
     },
@@ -1071,7 +1071,7 @@
       domain:`Process`,
       approach:`agile`,
       opts:[
-        `Agree the date when it becomes the desk's, and who fixes what until then`,
+        `Agree on the date when it becomes the desk's, and who fixes what until then`,
         `Tell the desk to call the developers whenever it finds something wrong`,
         `Keep the project open until nobody has found a fault for three months`,
         `Leave it with the desk, and see how it gets on as the faults come in`

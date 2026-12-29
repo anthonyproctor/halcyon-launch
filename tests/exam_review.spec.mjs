@@ -121,7 +121,8 @@ const BOOKS = [
   { id: "afoqt", body: "the Department of the Air Force, AFPC or Pearson" },
   { id: "lsat", body: "LSAC" },
   { id: "cphims", body: "HIMSS" },
-  { id: "salvage", body: "PMI" }
+  { id: "salvage", body: "PMI" },
+  { id: "heist", body: "PMI" }
 ];
 
 for (const { id, body } of BOOKS) {

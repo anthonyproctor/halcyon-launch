@@ -623,7 +623,7 @@
       cq:1
     },
     {
-      q:`Same project: budget at completion $500,000, earned value $200,000, actual cost $250,000. The overrun came from a one-time vendor error, and future work should go as planned. What is the estimate at completion?`,
+      q:`A project has a budget at completion of $500,000, an earned value of $200,000 and an actual cost of $250,000. The overrun came from a one-time vendor error, and future work should go as planned. What is the estimate at completion?`,
       opts:[
         `$625,000 estimate at completion`,
         `$500,000 estimate at completion`,
@@ -828,7 +828,7 @@
       q:`A project is three weeks behind schedule. The sponsor will not approve any additional cost but accepts more risk. Which compression technique should the project manager use?`,
       opts:[
         `Crashing, adding resources to critical path work`,
-        `Resource leveling, smoothing out overallocation`,
+        `Resource leveling, moving work to fit the people`,
         `Fast tracking, overlapping critical path activities`,
         `A deadline extension, approved through change control`
       ],

@@ -209,11 +209,11 @@ W.HALCYON_COURSES.push({id:"rally",status:"live",intros:"intros.js",recaps:"reca
   mockPassNote:"The Air Force turns raw scores into scores from 1 to 99, so this shows raw scores and percent only. Aim well above the minimums: Verbal 15, Quantitative 10, and 25 on the score for the job you want."})})();
 // Two Minutes Dead, the PMP book on the shelf (2026-12-27). courses/heist/entry.js is the same entry without a status: change both. It goes in right after No Cure, No Pay,
 // so it's the first book listed. scripts names only the chapters that are finished. textOnly:true says nothing's recorded yet, so no Listen button is offered: take it out when
-// chapter 1's audio is in. Its practice exams and final aren't written yet; No Cure, No Pay's still open at #salvage/mock/1.
+// chapter 1's audio is in. No Cure, No Pay's own practice exams and final still open at #salvage/mock/1 and #salvage/final.
 // lateFaces: somebody the reader hasn't met has no picture on their card in World, only initials. art-places.js says which paragraph each scene picture comes after.
 // base 100000 is past the account records (99990 to 99992). The server takes keys up to 109999 (lib/progress.js), so another book needs that raised.
 (function(){const W=window,by=id=>W.HALCYON_COURSES.find(c=>c.id===id),s=by("salvage");if(by("heist"))return;
-W.HALCYON_COURSES.splice(W.HALCYON_COURSES.indexOf(s)+1,0,{id:"heist",status:"live",newer:true,lateFaces:true,base:100000,root:"courses/heist/",recaps:"recaps.js",title:"PMP",full_title:"Two Minutes Dead",exam:s.exam,certBody:"PMI",marks:s.marks,independence:s.independence,logFoot:s.logFoot,hero:"Dean",examWeights:s.examWeights,target:s.target,taskDomain:s.taskDomain,testCenterOnly:s.testCenterOnly,
+W.HALCYON_COURSES.splice(W.HALCYON_COURSES.indexOf(s)+1,0,{id:"heist",status:"live",newer:true,lateFaces:true,base:100000,root:"courses/heist/",intros:"intros.js",recaps:"recaps.js",title:"PMP",full_title:"Two Minutes Dead",exam:s.exam,certBody:"PMI",marks:s.marks,independence:s.independence,logFoot:s.logFoot,hero:"Dean",examWeights:s.examWeights,target:s.target,taskDomain:s.taskDomain,testCenterOnly:s.testCenterOnly,
   story:"Dean Cade gets out of prison, and by three o'clock a very happy man on the phone has his little brother and a casino for him to rob.",
   about:["Three years ago, Dean Cade robbed the Solitaire with his best friend Tommy and Tommy's sister Mia. He died that night, for two minutes, on a bathroom floor. They got him back. They didn't get Tommy.",
    "He got out of prison this morning, and at three o'clock his phone rang. A very happy man has his little brother. On New Year's Eve there's going to be eleven million dollars in one room at the Solitaire, for one hour, and Dean's going to steal it for him.",
@@ -221,4 +221,8 @@ W.HALCYON_COURSES.splice(W.HALCYON_COURSES.indexOf(s)+1,0,{id:"heist",status:"li
   planned:12,fullName:"Full Course",fullHours:s.fullHours,mentor:"Dean",mentorFull:"Dean Cade",mentorRole:"Dean Cade, on the next stool, with a pen",lessonName:"Bar Napkins",options:4,scenes:12,levels:false,flags:[],
   stateTitle:"How the job's going",meters:[["trust","The crew's trust"],["conf","Confidence in you"],["health","Ready for the job"]],mockShort:s.mockShort,
   speakers:["Dean","Mia","Gabe","Sunshine","Jesse","Junior","Widow","Guard","Dancer","Price","Nash","Senator","Bartender","Bandleader","Kelly","Priest","Clerk","Walt","Howie","Demolition","Officer","Mother","Nightclerk","Vanman","Dispatcher","Groom"],
-  scripts:["meta.js","cast.js","alt.js","art-places.js","full/ch01.js","full/ch02.js","full/ch03.js","full/ch04.js","full/ch05.js","full/ch06.js","full/ch07.js","full/ch08.js","full/ch09.js","full/ch10.js","full/ch11.js","full/ch12.js"]})})();
+  // the practice exams, the final and the exam week review (2026-12-29): this book's own files and scores. The questions came from No Cure, No Pay's bank, so what an exam says about itself is the same too
+  mockFiles:["mock/exam1_people.js","mock/exam1_process.js","mock/exam1_business.js","mock/exam2_people.js","mock/exam2_process.js","mock/exam2_business.js"],mockForms:s.mockForms,
+  mockTitle:s.mockTitle,mockMinutes:s.mockMinutes,mockBreaks:s.mockBreaks,mockBlurb:s.mockBlurb,mockPassNote:s.mockPassNote,
+  final:"final.js",finalPass:s.finalPass,certCourse:"Two Minutes Dead",certFormat:s.certFormat,certPrepares:s.certPrepares,certStatement:s.certStatement,certIndependence:s.certIndependence,certMarks:s.certMarks,
+  scripts:["meta.js","cast.js","alt.js","art-places.js","full/ch01.js","full/ch02.js","full/ch03.js","full/ch04.js","full/ch05.js","full/ch06.js","full/ch07.js","full/ch08.js","full/ch09.js","full/ch10.js","full/ch11.js","full/ch12.js","review.js"]})})();

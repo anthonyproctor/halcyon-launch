@@ -79,7 +79,7 @@
     },
     {
       q:`The chair of a museum's board wants one sentence on the purpose of its new wing, to give to the press tomorrow morning. The goals were agreed last month. What should the project manager do?`,
-      why:`The hard part, agreeing the goals, is done. So this is a job for this evening, with one check by the person who owns the project. A week would be right if nobody had agreed anything yet.`,
+      why:`The hard part, agreeing on the goals, is done. So this is a job for this evening, with one check by the person who owns the project. A week would be right if nobody had agreed anything yet.`,
       task:`P1`,
       domain:`People`,
       approach:`predictive`,
@@ -166,7 +166,7 @@
     },
     {
       q:`A senior engineer refuses to work with a certain supplier. On an old project, the supplier blamed him for a fault, and it took a year to clear his name. The supplier is needed for six months. What should the project manager do first?`,
-      why:`He's got a real reason, and there may be something that would help, such as agreeing results in writing. Keeping him away is easier. It also takes a senior engineer off the work that he's there for.`,
+      why:`He's got a real reason, and there may be something that would help, such as agreeing on results in writing. Keeping him away is easier. It also takes a senior engineer off the work that he's there for.`,
       task:`P2`,
       domain:`People`,
       approach:`hybrid`,
@@ -647,7 +647,7 @@
       domain:`People`,
       approach:`predictive`,
       opts:[
-        `Show the dates without any blame, and agree a faster way to turn drawings around`,
+        `Show the dates without blame, and agree on a faster way to turn drawings around`,
         `Take the blame for it this once, and keep things friendly with the client`,
         `Send the sponsor the emails, to prove who really caused the delay`,
         `Add three weeks to the next phase, and don't say where they came from`

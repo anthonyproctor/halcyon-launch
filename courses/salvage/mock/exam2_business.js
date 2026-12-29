@@ -26,7 +26,7 @@
       domain:`Business Environment`,
       approach:`agile`,
       opts:[
-        `Find out what worries the committee, and agree limits that will trigger a call`,
+        `Find out what worries the committee, and agree on limits that will trigger a call`,
         `Send the committee the 30 stories each month, and carry on in the meantime`,
         `Tell the committee who owns the backlog, and that it isn't theirs to check`,
         `Ask the committee to meet each week, and look at the stories in batches`
@@ -87,7 +87,7 @@
       domain:`Business Environment`,
       approach:`agile`,
       opts:[
-        `Take the results to the project office, and agree measures that suit both`,
+        `Take the results to the project office, and agree on measures that suit both`,
         `Stick to the original plan from now on, and wait for the score to improve`,
         `Tell the team to pay no attention to the score, since the users are happy`,
         `Rewrite the original plan after each change, and score it against that`
@@ -317,7 +317,7 @@
         `Send all six again, with a note to say that the work is being held up by them`,
         `Let the site's own engineers answer them, and tell the architect afterward`,
         `Ask the sponsor to find another architect, who'd have more time for the job`,
-        `Rank the six by what each one holds up, and agree dates for the urgent ones`
+        `Rank the six by what each one holds up, and agree on dates for the urgent ones`
       ],
       a:3
     },
@@ -626,7 +626,7 @@
         `Run the launch training again, for everybody who works in the warehouse`,
         `Make it part of how new people are trained, with somebody to own that`,
         `Put up posters by the loading doors, to remind people of the safer way`,
-        `Ask the older staff to keep an eye out, and put the new ones right`
+        `Ask the older staff to keep an eye out, and correct the new ones`
       ],
       a:1
     },

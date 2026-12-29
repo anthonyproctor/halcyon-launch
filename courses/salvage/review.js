@@ -15,7 +15,7 @@ window.HALCYON_REVIEW=window.HALCYON_REVIEW||{};
 window.HALCYON_REVIEW.salvage={
   intro:[
     "This is the tide book boiled down for exam week. Nearly all of it is in the lessons, and each line has a link back to the page it came from. Where I've gone a bit further than the lesson did, it says New here and explains itself.",
-    "The July 2026 outline is 33 percent People, 41 percent Process and 26 percent Business Environment, and this page is cut to about the same shape. Around 40 percent of the questions are predictive and the rest are agile or hybrid. You get 180 questions in 240 minutes.",
+    "The current outline, last revised in August 2026, is 33 percent People, 41 percent Process and 26 percent Business Environment, and this page is cut to about the same shape. Around 40 percent of the questions are predictive and the rest are agile or hybrid. You get 180 questions in 240 minutes.",
     "If you've only got an hour, read What do I do first. Then do the sums with a pencil and cover the examples up.",
     "It's our own summary. PMI's current exam content outline is the last word on what's tested. Halcyon isn't affiliated with or endorsed by PMI."
   ],

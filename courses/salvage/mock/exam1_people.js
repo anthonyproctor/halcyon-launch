@@ -653,7 +653,7 @@
         `Send stakeholders a correction with the impact today`
       ],
       a:3,
-      why:`The PMI Code of Ethics (2.2.5) says we take prompt corrective action on errors we make or find. Correcting the record promptly and explaining the impact protects trust. A correction from the preparer is the near miss. It's prompt, but the PM sent the report and owns the fix. A quiet fix next time and leaving it both fall short.`,
+      why:`PMI's Code of Ethics (2025 edition, 2.2.5) expects a mistake to be fixed quickly, whoever made it. Correcting the record promptly and explaining the impact protects trust. A correction from the preparer is the near miss. It's prompt, but the PM sent the report and owns the fix. A quiet fix next time and leaving it both fall short.`,
       task:`P6`,
       domain:`People`,
       approach:`predictive`
@@ -699,7 +699,7 @@
       opts:[
         `All twelve of the training videos are on the shared drive`,
         `Staff signed the attendance sheet for each training session`,
-        `A new starter followed the guide and got the right result`,
+        `A new hire followed the guide and got the right result`,
         `The contractor has said that everything has now been covered`,
         `Staff fixed a fault on their own while the contractor watched`
       ],

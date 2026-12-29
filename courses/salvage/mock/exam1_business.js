@@ -146,7 +146,7 @@
         `Mark it passed with a note that a retest is planned`
       ],
       a:1,
-      why:`The PMI Code of Ethics calls for honesty (5.3.1, no misleading statements), so the PM declines, records the real result and helps the sponsor weigh real options such as a fix, a delay or a waiver through proper channels. A recheck of the setup is the near miss. It can be fair if the setup is in doubt, but here it dodges the request to falsify and delays an honest report. Telling only the executive keeps the sponsor in the dark, and marking it passed is a false record.`,
+      why:`PMI's Code of Ethics (2025 edition, 5.3.1) doesn't allow misleading statements, so the PM declines, records the real result and helps the sponsor weigh real options such as a fix, a delay or a waiver through proper channels. A recheck of the setup is the near miss. It can be fair if the setup is in doubt, but here it dodges the request to falsify and delays an honest report. Telling only the executive keeps the sponsor in the dark, and marking it passed is a false record.`,
       task:`B2`,
       domain:`Business Environment`,
       approach:`predictive`

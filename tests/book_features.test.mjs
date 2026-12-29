@@ -62,10 +62,7 @@ const GAPS = {
     welcome: "all",
   },
   heist: {
-    intros: "all",
-    
     diagrams: "all",
-    review: "all",
     labs: "all",
     guide: "all",
     badges: "all",

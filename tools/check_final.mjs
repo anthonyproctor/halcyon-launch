@@ -2,16 +2,16 @@
 // Business Environment 26 of 100), every task covered, about 40 percent predictive and 60 percent agile or hybrid, four options each,
 // stored answer positions spread, no answer-length tells, no em or en dashes or spaced hyphens, an explanation on every item,
 // and no question that repeats a mock exam or chapter quiz stem. Run: node tools/check_final.mjs (exit 0 when clean).
-// node tools/check_final.mjs salvage checks the second PMP book's (courses/salvage/final.js) against its own quizzes and exams and the first book's.
+// node tools/check_final.mjs salvage (or heist) checks that PMP book's (courses/<id>/final.js) against its own quizzes and exams and the first book's.
 import fs from "fs";
 globalThis.window = {};
 const load = f => new Function("window", fs.readFileSync(f, "utf8"))(globalThis.window);
-const SAL = process.argv[2] === "salvage"; load("final/pmp.js"); load("qtypes.js"); const QT = window.HalcyonQ; // question types beyond single answer: QT.check holds their rules
+const SAL = ["salvage", "heist"].includes(process.argv[2]) && process.argv[2]; load("final/pmp.js"); load("qtypes.js"); const QT = window.HalcyonQ; // question types beyond single answer: QT.check holds their rules
 ["mock/people.js", "mock/process.js", "mock/business.js", "mock/form2_people.js", "mock/form2_process.js", "mock/form2_business.js"].forEach(load);
 const w = {}; new Function("window", fs.readFileSync("full/v2/preview.js", "utf8"))(w);
 (w.HALCYON_V2.files || []).filter(f => /^ch\d+\.js$/.test(f)).forEach(f => load("full/v2/" + f));
-if (SAL) { const v = {}; new Function("window", fs.readFileSync("courses.js", "utf8"))(v); const c = v.HALCYON_COURSES.find(x => x.id === "salvage");
-  [...c.scripts.filter(f => /^full\//.test(f)), ...(c.mockFiles || []), "final.js"].forEach(f => load(c.root + f)); const D = window.HALCYON_DATA.salvage;
+if (SAL) { const v = {}; new Function("window", fs.readFileSync("courses.js", "utf8"))(v); const c = v.HALCYON_COURSES.find(x => x.id === SAL);
+  [...c.scripts.filter(f => /^full\//.test(f)), ...(c.mockFiles || []), "final.js"].forEach(f => load(c.root + f)); const D = window.HALCYON_DATA[SAL];
   window.HALCYON_MOCK.push(...window.HALCYON_FINAL, ...(D.mock || [])); (window.HALCYON_FULL = window.HALCYON_FULL || []).push(...(D.full || [])); window.HALCYON_FINAL = D.final }
 
 const TASKS = ["P1","P2","P3","P4","P5","P6","P7","P8","R1","R2","R3","R4","R5","R6","R7","R8","R9","R10","B1","B2","B3","B4","B5","B6","B7","B8"];

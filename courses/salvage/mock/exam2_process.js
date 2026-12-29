@@ -66,7 +66,7 @@
   questions:[
     {
       q:`Match each question to the part of the project management plan that answers it.`,
-      why:`Each part of the plan says how one area will be run. Who can approve changes, the limits on cost drift, and who hears what are three different parts. Nothing here is being bought.`,
+      why:`Each part of the plan says how one area will be run. Who can approve changes, the limits on cost drift, and who hears what are three different parts. Nothing here is being bought. Older books call the financial management plan the cost management plan.`,
       task:`R1`,
       domain:`Process`,
       approach:`predictive`,
@@ -77,7 +77,7 @@
         `Who gets which news, and how often?`
       ],
       right:[
-        `Cost management plan`,
+        `Financial management plan`,
         `Procurement management plan`,
         `Communications management plan`,
         `Change management plan`
@@ -134,7 +134,7 @@
       approach:`predictive`,
       opts:[
         `Take the approval now, and use it to show maintenance what's expected`,
-        `Agree May with the head of maintenance, and then ask for the approval`,
+        `Settle May with the head of maintenance, and then ask for the approval`,
         `Leave the six people out of it, and add them once they've been agreed`,
         `Plan to hire six people instead, and spare maintenance the trouble`
       ],
@@ -230,14 +230,14 @@
       a:0
     },
     {
-      q:`A search page passed every test and went down well at the review, using 50 records. The live system has two million, and nobody has said how fast it has to be. What should happen next?`,
+      q:`A search page passed every test and went over well at the review, using 50 records. The live system has two million, and nobody has said how fast it has to be. What should happen next?`,
       why:`Speed's a requirement that nobody wrote down. Once there's a figure, the team knows when to stop. As fast as they can has no end, and it could take weeks that the users wouldn't notice.`,
       task:`R2`,
       domain:`Process`,
       approach:`agile`,
       opts:[
         `Release it, and tune it up if the users say that it's too slow for them`,
-        `Agree a speed with the product owner, and test it on a full sized set`,
+        `Agree on a speed with the product owner, and test it on a full sized set`,
         `Ask the developers to make it as fast as they can before it's released`,
         `Buy a more powerful server, and release it once that's been set up`
       ],
@@ -520,7 +520,7 @@
       a:1
     },
     {
-      q:`Two firms bid to supply and fit a kitchen. One bids $90,000, and its small print leaves out delivery at $8,000 and fitting at $7,000. The other bids $100,000 with everything in it. They score the same on all the rest. Which should win?`,
+      q:`Two firms bid to supply and install a kitchen. One bids $90,000, and its small print leaves out delivery at $8,000 and installation at $7,000. The other bids $100,000 with everything in it. They score the same on all the rest. Which should win?`,
       why:`Put the two on the same footing. $90,000 with $8,000 and $7,000 on top is $105,000. Free delivery would bring that to $97,000, and asking just one bidder to improve its offer isn't fair to the other.`,
       task:`R5`,
       domain:`Process`,
@@ -684,7 +684,7 @@
     },
     {
       q:`An agile product pays $2 a month for each user to the company that hosts it. There are 5,000 users, and the budget is $25,000 a month. After a deal, there'll be 20,000 by next quarter. What should the project manager do?`,
-      why:`20,000 at $2 is $40,000 a month, which is $15,000 over. You know that today. There's still time to find the money or a better rate. More users might pay for themselves, but somebody has to show that and agree it.`,
+      why:`20,000 at $2 is $40,000 a month, which is $15,000 over. You know that today. There's still time to find the money or a better rate. More users might pay for themselves, but somebody has to show that and get it agreed.`,
       task:`R6`,
       domain:`Process`,
       approach:`agile`,
@@ -784,8 +784,8 @@
       a:1
     },
     {
-      q:`A company makes hospital beds to a fixed design, and builds the app that controls them in sprints. Which two activities are managing quality, and not controlling it?`,
-      why:`Managing quality looks at how the work is being done, so that the results can be trusted. Controlling quality looks at the results. Measuring beds, trying the alarm and rejecting the loose rails are all checks on the thing itself.`,
+      q:`A company makes hospital beds to a fixed design, and builds the app that controls them in sprints. Which two activities are quality assurance, and not quality control?`,
+      why:`Quality assurance looks at how the work is being done, so that the results can be trusted. Quality control looks at the results. Measuring beds, trying the alarm and rejecting the loose rails are all checks on the thing itself.`,
       task:`R7`,
       domain:`Process`,
       approach:`hybrid`,
