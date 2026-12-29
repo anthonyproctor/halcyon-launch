@@ -63,7 +63,7 @@ const GAPS = {
   },
   heist: {
     intros: "all",
-    recaps: "all",
+    
     diagrams: "all",
     audio: "all",
     review: "all",
