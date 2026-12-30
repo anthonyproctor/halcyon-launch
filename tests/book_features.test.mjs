@@ -67,7 +67,6 @@ const GAPS = {
     guide: "all",
     badges: "all",
     ambience: "all",
-    welcome: "all",
   },
   rally: {
   },

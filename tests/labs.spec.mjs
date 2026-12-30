@@ -31,7 +31,8 @@ for (const [book, ch, id, title] of [["pilot", 9, "p9hdg", "From a pencil line"]
   test(`${book} chapter ${ch}: the lab waits for the story`, async ({ page }) => {
     await page.goto(`/#${book}/full/${ch}`); await expect(page.locator("#chsheetbtn")).toBeVisible({ timeout: 30_000 }); await goSec(page, { label: /^Labs \(/ });
     await expect(page.locator("#page h1")).toHaveText("Hands-on labs"); await expect(page.locator("#page")).toContainText("This lab opens when you"); await expect(page.locator(`#lab-${id}`)).toHaveCount(0);
-    for (const t of [title, "Sasha", "Callum", "Zadie"]) await expect(page.locator("#page")).not.toContainText(t);
+    const said = await page.evaluate(() => { const c = document.getElementById("page").cloneNode(true); c.querySelectorAll("#rcatch").forEach(e => e.remove()); return c.textContent }); // not the Story so far card: it tells what's already been read
+    for (const t of [title, "Sasha", "Callum", "Zadie"]) expect(said).not.toContain(t);
     // answer every decision up to the one it waits for, in the saved chapter, and load the page again
     await page.evaluate(([b, c, id]) => { const l = window.HALCYON_LABS[b][c].find(x => x.id === id), sc = window.HALCYON_DATA[b].full.find(x => x.num === c).scenes, to = sc.findIndex(s => s.id === l.after);
       const keys = Object.keys(localStorage).filter(k => { try { const v = JSON.parse(localStorage.getItem(k)); return v && v.picks && v.pos > 0 } catch { return false } }); if (keys.length !== 1) throw new Error("one saved chapter expected, found " + keys);

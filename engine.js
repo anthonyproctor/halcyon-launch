@@ -604,7 +604,7 @@ function bootPrefs(){let p=lget().prefs;COURSES.filter(c=>c.retired&&(successor(
 function applyPrefs(p){if(!p)return;if(p.amb!==undefined){AMB.on=!!p.amb;store.set("amb",AMB.on)}if(p.ambvol){AMB.vol=p.ambvol;store.set("ambvol",AMB.vol)}ambUI();if(p.story!==undefined&&!!p.story!==!!STORY())setStoryMode(!!p.story,true);const t=$("storytoggle");if(t)t.checked=STORY()}
 function setStoryMode(on,fromSync){const keyOf=stepKey;let cur=null;if(TRACK==="full"&&CH&&S)cur=keyOf(steps(CH)[S.pos]);store.set("storymode",on);
   if(cur!==null){const ns=steps(CH);const idx=ns.findIndex(x=>keyOf(x)===cur);S.pos=Math.max(0,idx);S.max=Math.max(S.max||0,S.pos);save()}if(!fromSync)savePrefs();if(TRACK==="full"||TRACK==="ref")render()}
-function fullGo(p){const L=steps(CH);if(p>S.pos){const k=(L[S.pos]||{}).k;if(k==="lesson"&&S.lr===false)delete S.lr;if(k==="lesson2"&&S.lr2===false)delete S.lr2}store.set(`readat.${BID()}.${CH.num}`,Date.now());if(p>=L.length)p=L.findIndex(x=>x.k==="end");S.pos=p;HOLD.k=null;S.max=Math.max(S.max||0,p);if(p>=L.length-1&&!S.doneAt)S.doneAt=new Date().toISOString();save();render();turnTo()} // doneAt: the chapter's completion date, shown on the certificate
+function fullGo(p,jump){const L=steps(CH);if(p>S.pos){const k=(L[S.pos]||{}).k;if(k==="lesson"&&S.lr===false)delete S.lr;if(k==="lesson2"&&S.lr2===false)delete S.lr2}store.set(`readat.${BID()}.${CH.num}`,Date.now());if(p>=L.length)p=L.findIndex(x=>x.k==="end");S.pos=p;HOLD.k=null;S.max=Math.max(S.max||0,p);if(p>=L.length-1&&!S.doneAt)S.doneAt=new Date().toISOString();save();if(jump)recapResumeMark();render();turnTo()} // doneAt: the chapter's completion date, shown on the certificate
 /* chapter sections: names, the lock rule (study items always open, story in order), and the list used by Contents, the side menu and ⏭ */
 function secName(c,pid){if(pid==="open")return "Opening";if(pid==="labs")return "Labs";if(isLesson(pid))return LESSON(c&&c.num)+(c?lessonHalf(c,pid):"");if(pid==="end")return "Chapter ending";if(/^b\d/.test(pid)){const b=c&&betweenOf(c,pid);return b&&b.title||"The story"}const i=+String(pid).slice(1),sc=c&&c.scenes[i];return `Decision ${i+1}${sc?": "+(sc.title||sc.task):""}`}
 function secLabel(c,x){return x.k==="scene"?secName(c,"s"+x.i):x.k==="drill"?`Drill: ${c.drills[x.j].title}`:x.k==="exercise"?`Exercise: ${c.exercise.title}`:x.k==="practice"?`Practice: ${(practiceOf(c,x.p)||{}).title}`:x.k==="quiz"?"Quiz":x.k==="labs"?`Labs (${labsOf(c).length}, optional)`:secName(c,x.p||x.k)}
@@ -729,7 +729,8 @@ function qbarSync(f,n){const c=$("qbcount"),b=$("qbgo");if(!f||!c||!b)return;con
    - resume catch-up (added 2026-10-16): opening a chapter (Library, Continue, the chapter list, a reload) onto a saved page that isn't
      its opening or ending shows a "Story so far" card at the top of that page: the short recap, and More for the "you are here" line and
      the rest of the full recap. It stays while that page is on screen, goes on Got it or when the reader moves on, and comes back on the
-     next return. It takes the place of the "Been a while?" line when both would show (that line is then only for a tab brought back).
+     next return. Picking a page shows it too, from the contents list, My notes, the exam week review, a lab or the Audiobook (12/29: it was only there after a refresh, which looked like a fault);
+     Next and Back don't. It takes the place of the "Been a while?" line when both would show (that line is then only for a tab brought back).
    - "Story so far" (next to Where am I?) opens the same panel with the full recap for the current page, already expanded.
    - orientation notes (chapters 1 to 3) show once, at the top of the page the reader reaches after the page they name, until Got it or
      the reader moves on. One note per page: a reader who skipped past several gets the next one on the following page.
@@ -857,7 +858,7 @@ function whereOpen(from,mode){if(!CH||TRACK!=="full")return;const ret=from&&from
   $("wclose").onclick=()=>whereClose(true);
   el.querySelectorAll("[data-wtab]").forEach((b,i,all)=>{b.onclick=()=>{if(b.dataset.wtab===mode)return;whereOpen(null,b.dataset.wtab);const t=$("wtab-"+b.dataset.wtab);if(t)t.focus()};
     b.onkeydown=e=>{const d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(!d)return;e.preventDefault();all[(i+d+all.length)%all.length].click()}}); // arrow keys move between tabs
-  el.querySelectorAll(".secs [data-sec]").forEach(b=>b.onclick=()=>{const p=+b.dataset.sec;whereClose(false);if(p!==S.pos)fullGo(p);const c=$("chsheetbtn");if(c)c.focus({preventScroll:true})});
+  el.querySelectorAll(".secs [data-sec]").forEach(b=>b.onclick=()=>{const p=+b.dataset.sec;whereClose(false);if(p!==S.pos)fullGo(p,true);const c=$("chsheetbtn");if(c)c.focus({preventScroll:true})});
   const m=$("wmore");if(m)m.onclick=()=>{const f=$("wfull"),on=f.hidden;f.hidden=!on;m.setAttribute("aria-expanded",String(on));m.textContent=on?"Less":"More"};
   const cd=$("wcard");if(cd)cd.onclick=()=>{whereClose(false);recapCardSet(true,true)};
   el.addEventListener("keydown",e=>{if(e.key==="Tab"){const f=[...el.querySelectorAll("button:not([hidden]):not([tabindex='-1']),a[href]")].filter(b=>b.offsetParent!==null&&!b.disabled);if(!f.length)return;const a=f[0],z=f[f.length-1];
@@ -887,7 +888,7 @@ function labsMount(){const L=labsOf(CH);S.labs=S.labs||{};if(!window.HalcyonLab)
 function labsWaiting(){const q=lget().labq||[];return TRACKS.full.list().filter(c=>q.includes(c.num)&&labsOf(c).length&&!labsDone(c,c.num===(TRACK==="full"&&CH?CH.num:-1)?S:load("full",c.num)))}
 function labQueue(n){const c=TRACKS.full.list().find(x=>x.num===n);if(!c||!labsOf(c).length||labsDone(c,load("full",n)))return;const q=lget().labq||[];if(!q.includes(n))lput({labq:[...q,n].sort((a,b)=>a-b)},true)}
 function labUnqueue(n){const q=lget().labq||[];if(q.includes(n))lput({labq:q.filter(x=>x!==n)},true)}
-function openLabs(n){openChapter("full",n);const p=steps(CH).findIndex(x=>x.k==="labs");if(p>=0)fullGo(p)}
+function openLabs(n){openChapter("full",n);const p=steps(CH).findIndex(x=>x.k==="labs");if(p>=0)fullGo(p,true)}
 function labWaitHTML(){const W=labsWaiting();if(!W.length)return "";return `<div class="nextstep labwait"><span class="prog">🧪 Labs waiting</span><p>Hands-on labs from chapters you listened to. They need a screen and a few taps, so they wait here until you're ready.</p>${W.map(c=>{const n=labsOf(c).length;return `<button class="btn small" type="button" data-labs="${c.num}">Ch ${c.num} · ${esc(c.title)} · ${n} lab${n>1?"s":""}</button>`}).join("")}</div>`}
 function wireLabWait(){$("page").querySelectorAll("[data-labs]").forEach(b=>b.onclick=()=>openLabs(+b.dataset.labs))}
 function labMention(c){const n=labsOf(c).length;if(!n)return "";const L=`${n} lab${n>1?"s":""}`;return `<p class="prog blab">${labsDone(c,load("full",c.num))?L+", done":(lget().labq||[]).includes(c.num)?L+" waiting in Labs. Not read aloud.":`${L} to try yourself. Not read aloud; ${n>1?"they wait":"it waits"} in Labs.`}</p>`}
@@ -1358,7 +1359,7 @@ function finalRevisit(a){const miss={};Object.entries(a.task||{}).forEach(([t,[g
   Object.entries(miss).forEach(([t,k])=>taughtIn(t).forEach(({c})=>{const e=ch[c.num]||(ch[c.num]={c,n:0,tasks:[]});e.n=r1(e.n+k);e.tasks.push(t)}));
   return Object.values(ch).sort((x,y)=>y.n-x.n||x.c.num-y.c.num).slice(0,5)}
 function openLesson(n,sec){openChapter("full",n);const S2=sec>=0&&lessonSplit(CH),k=S2&&S2.two.includes(sec)?"lesson2":"lesson",p=steps(CH).findIndex(x=>x.k===k); // sec: a section, on whichever half has it
-  if(p>=0){S.max=Math.max(S.max||0,p);fullGo(p)}}
+  if(p>=0){S.max=Math.max(S.max||0,p);fullGo(p,true)}}
 function finalRender(){setTimeout(ambSync,0); // render() runs navSync; a deferred one here could undo a hash change made right after a confirm dialog
   $("railgame").hidden=true;$("mockcard").hidden=true;
   const qs=finalQuestions(),byId=finalById(),F=finalGet(),cd=courseDone(),pass=COURSE.finalPass||70;
@@ -1516,7 +1517,7 @@ function renderDash(){setTimeout(ambSync,0);setTimeout(navSync,0);
   const pg=$("page");wireLog();wireFinalHome();bdgDashLater();
   pg.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{const [tr,n]=b.dataset.open.split(":");openChapter(tr,+n)});
   pg.querySelectorAll("[data-lesson]").forEach(b=>b.onclick=()=>openLesson(+b.dataset.lesson));
-  pg.querySelectorAll("[data-scene]").forEach(b=>b.onclick=()=>{const [n,i]=b.dataset.scene.split(":").map(Number);openChapter("full",n);const p=steps(CH).findIndex(x=>x.k==="scene"&&x.i===i);S.max=Math.max(S.max||0,p);fullGo(p)});
+  pg.querySelectorAll("[data-scene]").forEach(b=>b.onclick=()=>{const [n,i]=b.dataset.scene.split(":").map(Number);openChapter("full",n);const p=steps(CH).findIndex(x=>x.k==="scene"&&x.i===i);S.max=Math.max(S.max||0,p);fullGo(p,true)});
   pg.querySelectorAll("[data-task]").forEach(b=>b.onclick=()=>startPractice(b.dataset.task));
   if($("dashnotes"))$("dashnotes").onclick=()=>openNotes();
   pg.querySelectorAll("[data-plan]").forEach(b=>b.onclick=()=>{const a=plan[+b.dataset.plan][2];if(a.bm)return bmJump(bmFind(a.bm));if(a.mock)return openMock();if(a.task)return startPractice(a.task);openChapter("full",a.open)});
@@ -1616,7 +1617,7 @@ function bmBookSync(){const p=bfPara();if(p===BF.bmp)return;const btn=BF.el&&BF.
 /* go back to a bookmark: the chapter page, or the Audiobook from the saved time */
 async function bmJump(b){if(!b)return;if(b.co&&b.co!==COURSE.id){const t=navNext();if(!(await useCourse(b.co,t)))return}
   if(b.tr==="book"){store.set("bookEd."+COURSE.id,b.ed);const B=await bookManifest();await renderBook();top();if(B.full[b.n]&&B.full[b.n][b.ed])bookPlay(b.ed,b.n,Math.max(0.01,b.t||0));return}
-  if(!chNums(COURSE).includes(b.n)){await renderNotes();if($("bmstatus"))$("bmstatus").textContent="That chapter isn't in this book anymore.";return}await openChapter("full",b.n);if(TRACK!=="full"||!CH||CH.num!==b.n)return;const p=bmStep(CH,b.p);if(p>=0&&p!==S.pos){S.max=Math.max(S.max||0,p);fullGo(p)}}
+  if(!chNums(COURSE).includes(b.n)){await renderNotes();if($("bmstatus"))$("bmstatus").textContent="That chapter isn't in this book anymore.";return}await openChapter("full",b.n);if(TRACK!=="full"||!CH||CH.num!==b.n)return;const p=bmStep(CH,b.p);if(p>=0&&p!==S.pos){S.max=Math.max(S.max||0,p);fullGo(p,true)}}
 function bmReviews(){return bmSort(bmGet().list.filter(b=>b.r))}
 function bmRail(){const el=$("notescard");if(!el)return;const n=bmTotal();const on=n>0&&TRACK!=="notes"&&!document.querySelector(".rail").hidden;el.hidden=!on;if(!on){el.innerHTML="";return}
   el.innerHTML=`<button type="button" class="linkbtn" id="railnotes">My notes</button> <span class="prog">${n} bookmark${n>1?"s":""}</span>`;$("railnotes").onclick=()=>openNotes()}
@@ -2225,7 +2226,7 @@ async function narAttach(o){o=o||{};
   NAR.audio.pause();cancelAnimationFrame(NAR.raf);NAR.cur=-1;NAR.fxT=null;
   const key=narKey();NAR.key=key;if(!key){NAR.page=null;narUI();return}
   let [pid,sel]=narPageId();NAR.page=pid;if(pid!==headPid())NAR.introFor=null;else if(o.want==="intro")NAR.introFor=null;else if(o.want==="page")NAR.introFor=key;
-  const T=o.at&&NAR.timings[key]&&offNet()?NAR.timings[key]:await narTimings(key);if(!T||!pid||!T[pid]){NAR.page=null;narMarks(null);narUI();return} // a tap (o.at) with the timings in doesn't wait: its play() stays inside the tap (iOS). A page turn does, so its scroll isn't held up by the word mapping
+  const T=o.at&&NAR.timings[key]&&offNet()?NAR.timings[key]:await narTimings(key);if(!T||!pid||!T[pid]||!T[pid].w.length&&T[pid].d<2){NAR.page=null;narMarks(null);narUI();return} /* no words and no length: a page meant to be read in silence (Two Minutes Dead's last one) has no Listen */ // a tap (o.at) with the timings in doesn't wait: its play() stays inside the tap (iOS). A page turn does, so its scroll isn't held up by the word mapping
   if(NAR.key!==key||NAR.page!==pid)return;
   narMarks(T,pid,sel);
   /* the intros card ("Before you start", "Previously"): Listen reads it first from the top of the opening page, as the Audiobook does, then the
@@ -2666,7 +2667,7 @@ function xpOf(){return COURSE&&Array.isArray(COURSE.pages)&&(window.HALCYON_PAGE
 function xpEnv(){const c=COURSE;return {course:c,esc,paras,fig:figHTML,pic:optHTML,mount:el=>{if(window.HalcyonFigs&&HalcyonFigs.mount)HalcyonFigs.mount(el)},order:window.HalcyonOrder,tasks:TASKNAMES,mastery:()=>mastery(),pct:pctOf,
   get:k=>store.get("c"+(c.base+k),null),put:(k,rec)=>{store.set("c"+(c.base+k),rec);if(SYNC)SYNC(c.base+k,rec);badgeSoon()},
   chapters:()=>TRACKS.full.list().map(ch=>{const st=load("full",ch.num);return {num:ch.num,title:ch.title,done:!!st&&(!!st.doneAt||(st.pos||0)>=steps(ch).length-1),scenes:ch.scenes.map((sc,i)=>{const p=st&&st.picks?st.picks[i]:undefined;return {id:sc.id,title:sc.title||sc.task,task:sc.task,s:p===undefined?null:sc.opts[p].s}})}}),
-  open:openXp,chapter:n=>openChapter("full",n),scene:(n,i)=>{openChapter("full",n);const p=steps(CH).findIndex(x=>x.k==="scene"&&x.i===i);S.max=Math.max(S.max||0,p);fullGo(p)},practice:t=>startPractice(t),progress:()=>{renderDash();top()},top}}
+  open:openXp,chapter:n=>openChapter("full",n),scene:(n,i)=>{openChapter("full",n);const p=steps(CH).findIndex(x=>x.k==="scene"&&x.i===i);S.max=Math.max(S.max||0,p);fullGo(p,true)},practice:t=>startPractice(t),progress:()=>{renderDash();top()},top}}
 function xpHTML(k,...a){const P=xpOf();if(!P||typeof P[k]!=="function")return "";try{return P[k](...a,xpEnv())||""}catch(e){console.error(e);return ""}}
 function openXp(name,...args){if((TRACK==="full"||TRACK==="ref")&&CH&&S)save();clearInterval(mockTimer);TRACK="xp";XP.at=[name,...args.filter(x=>x!==undefined&&x!=="")];render();top()}
 function renderXp(){const P=xpOf(),pg=P&&P.pages&&P.pages[XP.at[0]];if(!pg){TRACK=null;renderHome();return}CH=null;$("railgame").hidden=true;$("mockcard").hidden=true;setTimeout(ambSync,0);const root=document.createElement("div");root.className="xpg xpg-"+XP.at[0];$("page").replaceChildren(root);
@@ -2680,7 +2681,9 @@ function rvLink(it){if(it.mock)return hasMock()?`<button class="linkbtn rvgo" ty
   return `<button class="linkbtn rvgo" type="button" data-rvch="${c.num}" data-rvsec="${s?+it.sec:-1}">Chapter ${c.num}${s?": "+esc(s.h):", the lesson"}</button>`}
 function rvGo(n,sec){RV.y=scrollY;openLesson(n,sec);const pg=$("page");if(!pg)return;
   const d=document.createElement("p");d.className="backlink";d.innerHTML=`<button class="linkbtn" type="button" id="rvback">← Back to the exam week review</button>`;pg.prepend(d);$("rvback").onclick=()=>{renderReview();scrMine(700);window.scrollTo(0,RV.y)};
-  const el=sec>=0?pg.querySelector(`section.lesson[data-sec="${sec}"]`):null;if(el){scrMine(700);el.scrollIntoView({block:"start"})}}
+  const el=sec>=0?pg.querySelector(`section.lesson[data-sec="${sec}"]`):null;if(el){const t0=performance.now(),go=()=>{scrMine(700);el.scrollIntoView({block:"start"})};go();
+    /* the page above it can still grow for a moment (fonts, pictures, the card at the top): hold the heading in place until it settles or the reader touches something */
+    const t=setInterval(()=>{if(performance.now()-t0>2000||SWU.touch>t0||!el.isConnected)return clearInterval(t);const m=parseFloat(getComputedStyle(el).scrollMarginTop)||0;if(Math.abs(el.getBoundingClientRect().top-m)>3&&scrollY+innerHeight<document.documentElement.scrollHeight-3)go()},150)}}
 function renderReview(){setTimeout(ambSync,0);const D=rvData();if(!D){renderHome();return}TRACK="review";CH=null;setTimeout(navSync,0);$("railgame").hidden=true;$("mockcard").hidden=true;
   const sec=(id,title,html)=>`<section class="rvsec" id="rv-${id}" aria-labelledby="rvh-${id}"><h2 id="rvh-${id}">${title}</h2>${html}</section>`;
   const S=D.sections||[["formulas","The formulas","formulas"],["terms","Key terms","terms"],["rules","What the exam wants","rules"],["contrasts","Agile vs. predictive","contrasts"]];
@@ -2987,11 +2990,11 @@ function stepOfPid(c,pid){const L=steps(c);const k=pid==="open"||isLesson(pid)||
 function readPid(){const L=steps(CH);for(let p=Math.min(S.pos,L.length-1);p>=0;p--){const x=L[p];if(x.k==="open"||isLesson(x.k)||x.k==="end")return x.k;if(x.k==="between")return x.p;if(x.k==="scene")return "s"+x.i}return "open"}
 function markTime(n,ed,pid){const L=MARKS&&MARKS.full[n]&&MARKS.full[n][ed];if(!L)return null;const order=PIDS(TRACKS.full.list().find(x=>x.num===n)||CH);for(let k=order.indexOf(pid);k>=0&&k<order.length;k++){const m=L.find(x=>x[0]===order[k]);if(m)return m[1]}return null}
 const readAt=n=>store.get(`readat.${BID()}.${n}`,0);
-function readFromBook(){const LB=lget().book;if(!LB)return;const pid=pidAt(LB.n,LB.ed,LB.t)||"open";if(NAR.page==="book")NAR.audio.pause();store.set("handoff.seen",LB.at||0);openChapter("full",LB.n);if(TRACK==="full"&&CH&&CH.num===LB.n)fullGo(stepOfPid(CH,pid))}
+function readFromBook(){const LB=lget().book;if(!LB)return;const pid=pidAt(LB.n,LB.ed,LB.t)||"open";if(NAR.page==="book")NAR.audio.pause();store.set("handoff.seen",LB.at||0);openChapter("full",LB.n);if(TRACK==="full"&&CH&&CH.num===LB.n)fullGo(stepOfPid(CH,pid),true)}
 async function handoffOffer(){if(TRACK!=="full"||!CH||!S)return;const LB=lget().book;if(!LB||LB.n!==CH.num||!LB.at||LB.at<=readAt(CH.num)||LB.at<=store.get("handoff.seen",0))return;await bookMarks();if(TRACK!=="full"||!CH||CH.num!==LB.n)return;
   const pid=pidAt(LB.n,LB.ed,LB.t);if(!pid)return;const k=stepOfPid(CH,pid);if(k===S.pos||$("handoff"))return;
   const d=document.createElement("div");d.id="handoff";d.className="handoff";d.innerHTML=`<span>🎧 You were listening at <b>${esc(pidLabel(pid,LB.n))}</b> in the Audiobook (${fmtT(LB.t)}).</span><button class="btn small" type="button" id="hojump">Pick up there</button><button class="btn small ghost" type="button" id="hox" aria-label="Dismiss">✕</button>`;
-  $("page").prepend(d);$("hojump").onclick=()=>{store.set("handoff.seen",LB.at);if(NAR.page==="book")NAR.audio.pause();fullGo(k)};$("hox").onclick=()=>{store.set("handoff.seen",LB.at);d.remove()}}
+  $("page").prepend(d);$("hojump").onclick=()=>{store.set("handoff.seen",LB.at);if(NAR.page==="book")NAR.audio.pause();fullGo(k,true)};$("hox").onclick=()=>{store.set("handoff.seen",LB.at);d.remove()}}
 async function bookManifest(){bookMarks();if(BOOK&&Object.keys(BOOK.full||{}).length){if(!offNet())offBook(BOOK);return BOOK}if(NOAUD())return BOOK={full:{}};const cid=COURSE.id;await audFresh();let M;try{const r=await fetch(R(V2("audio/audiobook.json")),{cache:"no-store"});M=r.ok?await r.json():{full:{}}}catch(e){M={full:{}}}if(COURSE.id!==cid)return BOOK||{full:{}};if(!offNet())offBook(M);return BOOK=M}
 function bookPlay(ed,n,at){const M=BOOK.full[n]&&BOOK.full[n][ed];if(!M)return;if(!offNet()&&!offItem(ed,n)){NAR.listening=false;narUI();offSay(`Chapter ${n} isn't saved here and you've got no signal. Tap Save next time you're connected.`);return}libTouch({t:"book",n});labQueue(n);NAR.bsec=null;NAR.free=false;bookMarks().then(()=>narTicks());NAR.page="book";NAR.book={ed,n};NAR.key="book";NAR.audio.pause();NAR.audio.src=bookSrc(ed,n,M);NAR.audio.playbackRate=NAR.rate;
   if(at!=null){if(at>1)seekTo(at)}else{const LB=lget().book;const sameEd=LB&&LB.n===n&&LB.ed===ed;const pos0=sameEd?LB.t:0;
@@ -3458,7 +3461,7 @@ async function boot(){
   bookCore(HOMEBOOK);await bookPre(HOMEBOOK);
   if($("ambtoggle")){ambUI();$("ambtoggle").onchange=e=>{AMB.on=e.target.checked;store.set("amb",AMB.on);AMB.cur=null;AMB.lastSting="";ambSync();savePrefs()};$("ambvol").oninput=e=>{AMB.vol=+e.target.value;store.set("ambvol",AMB.vol);AMB.els[AMB.i].volume=AMB.vol;savePrefs()}}
   if($("storytoggle")){$("storytoggle").checked=STORY();$("storytoggle").onchange=e=>setStoryMode(e.target.checked)}
-  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".secs button[data-sec]"); /* the contents list only: a lesson's sections carry data-sec too, and a tap in one plays from there (12/27) */if(b&&!b.disabled&&TRACK==="full"&&CH){const p=+b.dataset.sec;if(p!==S.pos)fullGo(p)}});
+  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".secs button[data-sec]"); /* the contents list only: a lesson's sections carry data-sec too, and a tap in one plays from there (12/27) */if(b&&!b.disabled&&TRACK==="full"&&CH){const p=+b.dataset.sec;if(p!==S.pos)fullGo(p,true)}});
   if($("listenlink"))$("listenlink").onclick=()=>{if(TRACK==="full"||TRACK==="ref")save();clearInterval(mockTimer);renderBook();top()};
   if($("guidelink"))$("guidelink").onclick=()=>{if(TRACK==="full"||TRACK==="ref")save();clearInterval(mockTimer);renderGuide();top()};
   /* info bubbles: hover on desktop, tap-and-hold-free toggle on touch */

@@ -73,8 +73,8 @@ test("resume mid-chapter: a Story so far card with the short recap, More for the
   // moving to another page retires it, and going back doesn't bring it back
   await goSec(page, { p: 0 });
   await expect(page.locator("#rcatch")).toHaveCount(0);
-  await goSec(page, { p: pos });
-  await expect(page.locator("#rcatch")).toHaveCount(0);
+  await goSec(page, { p: pos }); // picked from the contents list: it's back (12/29), as it is after a reload
+  await expect(page.locator("#rcatch")).toBeVisible();
 });
 
 test("resume card: not on a fresh chapter's opening page, and it follows focus mode's page order", async ({ page }) => {

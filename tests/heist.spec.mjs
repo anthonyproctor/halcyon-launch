@@ -25,7 +25,7 @@ test("Library, home, About, World, Audiobook, Progress and Welcome read right wi
   await page.goto("/#heist/cast"); await expect(page.locator("#page")).toContainText("Dean Cade"); await expect(page.locator("#page")).not.toContainText("Nash"); await clean(page); // chapter 2's people wait
   await page.goto("/#heist/listen"); if (heist.textOnly) { await expect(page.locator("#page")).toContainText("isn't recorded yet"); await expect(page.locator("#page .brow")).toHaveCount(0) }
   await page.goto("/#heist/progress"); await expect(page.locator("#page h1")).toBeVisible(); await clean(page);
-  await page.goto("/#upcoming"); const up = page.locator(".upshelf", { has: page.locator('[data-upabout="heist"]') }); await expect(up).toContainText("Fully written"); await expect(up).toContainText(heist.textOnly ? "The audiobook comes later." : "The audiobook is being recorded, a chapter at a time."); await clean(page);
+  await page.goto("/#upcoming"); await expect(page.locator("#page .upshelf").first()).toBeVisible(); await expect(page.locator('[data-upabout="heist"]')).toHaveCount(0); await clean(page); // written and recorded, so it isn't still being made
   await page.goto("/#me"); await expect(page.locator(".mecard .idcard")).toBeVisible(); await clean(page);
   await page.goto("/welcome"); await expect(page.locator('.book[data-book="heist"] .meta')).toHaveText("All 12 chapters out");
   if (heist.textOnly) await expect(page.locator('.book[data-book="heist"] .play')).toHaveCount(0);
@@ -40,7 +40,7 @@ const BOOK = JSON.parse(fs.readFileSync(new URL("../courses/heist/audio/audioboo
 test("a chapter with a lessons edition reads its own page aloud, and the Audiobook has both editions", async ({ page }) => {
   await fakePlay(page); const n = Object.keys(BOOK).find(k => BOOK[k].study); expect(n).toBeTruthy();
   await page.goto(`/#heist/full/${n}`); await expect(page.locator("#chlisten")).toBeVisible({ timeout: 15_000 }); expect(await tapListen(page)).toBe(true);
-  expect(await page.evaluate(() => __nar.page)).toBe("open"); expect(await page.evaluate(() => __nar.audio.src)).toMatch(new RegExp(`heist/audio/pages/f${n}/open`));
+  expect(await page.evaluate(() => __nar.page)).toBe("intro"); expect(await page.evaluate(() => __nar.audio.src)).toMatch(new RegExp(`heist/audio/pages/f${n}/intro`)); // Dean's intro first (12/29)
   await page.goto("/#heist/listen"); await page.locator('[data-ed="study"]').click(); await expect(page.locator(`.brow[data-b="${n}"]`)).toBeEnabled(); await page.locator(`.brow[data-b="${n}"]`).click();
   await expect.poll(() => page.evaluate(() => __nar.audio.src)).toContain(`heist/audio/full-ch${String(n).padStart(2, "0")}`);
 });
@@ -93,6 +93,21 @@ for (const [from, to, slow] of [["asep", "heist", "audiobook"], ["rally", "heist
   await page.evaluate(to => { location.hash = `#${to}/full/1` }, to); await expect(page.locator("#chhead .cht")).toHaveText(title);
   for (let k = 0; k < 8; k++) { await page.waitForTimeout(150); expect(await page.evaluate(() => { const c = document.getElementById("chlisten"); return [!c.hidden, !document.getElementById("narbar").hidden] })).toEqual([false, false]) } expect(await page.evaluate(() => window.__plays)).toBe(0);
   held = false; go.forEach(f => f()); if (to === "cphims") return; await expect(page.locator("#chlisten")).toBeVisible({ timeout: 15_000 }); expect(await tapListen(page)).toBe(true); expect(await page.evaluate(() => window.__nar.audio.src)).toContain(`/courses/${to}/`); // its own Listen, once they're in
+});
+
+test("a page picked from the contents list shows Story so far, the same as after a reload; Next doesn't; and the silent last page has no Listen", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 }); // the contents list beside the page
+  await page.goto("/#library"); await page.locator('.libcard[data-course="heist"]').click(); await page.locator("#page .ctile").first().click(); await expect(page.locator("#chhead .chn")).toHaveText("Ch 1");
+  await page.locator('.secs button[data-sec="1"]:visible').first().click(); await expect(page.locator(".choice").first()).toBeVisible(); await expect(page.locator("#rcatch")).toBeVisible(); const words = await page.locator("#rcatch .rcbody").innerText();
+  await page.reload(); await expect(page.locator("#rcatch .rcbody")).toHaveText(words, { useInnerText: true });
+  await page.locator('.secs button[data-sec="0"]:visible').first().click(); await expect(page.locator("#recapcard")).toBeVisible(); await expect(page.locator("#rcatch")).toHaveCount(0);
+  await page.locator("#fnext").click(); await expect(page.locator(".choice").first()).toBeVisible(); await expect(page.locator("#rcatch")).toHaveCount(0);
+  await finish(page, 12); await page.goto("about:blank"); await page.goto("/#heist/full/12"); await expect(page.locator("#replay")).toBeVisible(); await page.waitForTimeout(1500); await expect(page.locator("#chlisten:visible, #narbar:visible")).toHaveCount(0);
+});
+
+test("a link from the exam week review shows Story so far too, with the section's heading on screen", async ({ page }) => {
+  await page.goto("/#heist/review"); await page.locator('.rvgo[data-rvch="6"]').first().click(); await expect(page.locator("#rcatch")).toHaveCount(1); await page.waitForTimeout(2300);
+  const sec = await page.evaluate(() => { const s = [...document.querySelectorAll("section.lesson")].find(e => Math.abs(e.getBoundingClientRect().top) < 40); return !!s }); expect(sec).toBe(true);
 });
 
 test("all twelve chapters are in", () => { expect(OUT).toBe(12); expect(heist.planned).toBe(12) });
