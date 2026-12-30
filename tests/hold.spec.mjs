@@ -17,7 +17,9 @@ const D = t + 1, SR = 8000, wav = (() => { const n = Math.round(D * SR), b = Buf
 // muted by the spec itself: WebKit can't be muted by a switch
 const silence = () => { const P = HTMLMediaElement.prototype, d = Object.getOwnPropertyDescriptor(P, "muted"), play = P.play;
   Object.defineProperty(P, "muted", { configurable: true, get() { return d.get.call(this) }, set() { d.set.call(this, true) } }); P.play = function () { d.set.call(this, true); return play.call(this) } };
-const press = (loc, isMobile, o) => isMobile ? loc.tap(o) : loc.click(o);
+// WebKit's Linux build (GitHub's test machine) sends the touch and never the click a real iPhone makes of it on tappable text (checked there 12/29), so on that build the tap is a click at the same place
+const NOCLICK = process.platform === "linux";
+const press = (loc, isMobile, o) => isMobile && !NOCLICK ? loc.tap(o) : loc.click(o);
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(silence);
   await page.route(/courses\/asep\/full\/ch01\.js/, r => r.fulfill({ contentType: "text/javascript", body: CH }));

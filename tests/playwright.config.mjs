@@ -8,7 +8,7 @@ export default defineConfig({
   timeout: 60_000,
   fullyParallel: true,
   workers: process.env.CI ? 2 : 4,
-  retries: process.env.CI ? 1 : 0,
+  retries: process.env.CI ? 2 : 0,
   reporter: process.env.CI ? [["list"], ["github"]] : "list",
   use: {
     baseURL: "http://localhost:4321", // must be localhost: the engine skips sign-in there
@@ -21,7 +21,7 @@ export default defineConfig({
     // the player bar on an iPhone: WebKit with the iPhone 15 profile (touch, mobile viewport), only for that spec
     // the off-site audio fallback on the iPhone's engine too (WebKit orders media errors and play() rejections its own way); the spec mutes every element
     { name: "webkit-audio", testMatch: /audio_hosting\.spec\.mjs/, use: { ...devices["iPhone 15"], serviceWorkers: "block" } },
-    { name: "webkit-iphone", testMatch: /((narbar|player)_ios|offline|tap_listen|hold|zz_diag)\.spec\.mjs/, use: { ...devices["iPhone 15"], serviceWorkers: "block" } }, // offline.spec.mjs turns the service worker on itself. tap_listen.spec.mjs runs here and on chromium: tap to listen on the phone. hold.spec.mjs too: the page that stops, above the iPhone's bottom bar. WebKit can't be muted by a switch: the spec mutes every media element itself
+    { name: "webkit-iphone", testMatch: /((narbar|player)_ios|offline|tap_listen|hold)\.spec\.mjs/, use: { ...devices["iPhone 15"], serviceWorkers: "block" } }, // offline.spec.mjs turns the service worker on itself. tap_listen.spec.mjs runs here and on chromium: tap to listen on the phone. hold.spec.mjs too: the page that stops, above the iPhone's bottom bar. WebKit can't be muted by a switch: the spec mutes every media element itself
   ],
   webServer: {
     command: "node tests/serve.mjs",

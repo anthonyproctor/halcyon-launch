@@ -2208,7 +2208,6 @@ function narJump(blk,x,y){const intro=!!blk.closest("#recapcard");
   narSavePos(true);narHighlight()}
 const NTAP={x:0,y:0,sy:0};
 document.addEventListener("pointerdown",e=>{NTAP.x=e.clientX;NTAP.y=e.clientY;NTAP.sy=scrollY},{passive:true,capture:true});
-document.addEventListener("touchstart",e=>{const t=e.touches&&e.touches.length===1&&e.touches[0];if(t){NTAP.x=t.clientX;NTAP.y=t.clientY;NTAP.sy=scrollY}},{passive:true,capture:true}); // a browser that sends touches without pointer events (WebKit on Linux, 12/29): the same place, noted either way
 document.addEventListener("click",e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const tg=e.target;if(!tg||!tg.closest)return;
   const blk=tg.closest(".ntap");if(!blk||tg.closest(NTAP_NO)||!(TRACK==="full"||TRACK==="ref"))return;
   if(e.detail&&(Math.hypot(e.clientX-NTAP.x,e.clientY-NTAP.y)>10||Math.abs(scrollY-NTAP.sy)>10))return; // a drag or a scroll, not a tap

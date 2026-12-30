@@ -58,7 +58,7 @@ jobs:
             cast/**/*.mp3
             voice-samples/*.mp3
           key: r2-audio-${{ hashFiles('audio-manifest.json') }}
-      - run: npx playwright test -c tests --project=webkit-iphone --project=chromium --reporter=list --retries=0 zz_diag
+      - run: npm run test:smoke
         env:
           CI: "1"
       - if: failure()

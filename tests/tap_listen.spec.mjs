@@ -22,7 +22,9 @@ test.beforeEach(async ({ page }) => { await page.addInitScript(silence); await p
 const lastSeek = page => page.evaluate(() => window.__seeks.length ? window.__seeks[window.__seeks.length - 1] : null);
 const seekCount = page => page.evaluate(() => window.__seeks.length);
 
-const tapAt = (page, isMobile, x, y) => isMobile ? page.touchscreen.tap(x, y) : page.mouse.click(x, y);
+// WebKit's Linux build (GitHub's test machine) sends the touch and never the click a real iPhone makes of it on tappable text (checked there 12/29), so on that build the tap is a click at the same place
+const NOCLICK = process.platform === "linux";
+const tapAt = (page, isMobile, x, y) => isMobile && !NOCLICK ? page.touchscreen.tap(x, y) : page.mouse.click(x, y);
 // the centre of the k-th word (whitespace split, text order) of an element, scrolled into view; and the word itself
 async function wordAt(page, sel, k) {
   await page.locator(sel).first().scrollIntoViewIfNeeded();
