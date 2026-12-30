@@ -6,6 +6,8 @@ import { test, expect } from "@playwright/test";
 // 2026-12-20: the chapter 1 tests run on Hearth (asep), not pilot. Pilot ch1 is the new Payload chapter: its intro card has no prev
 // lines (only who's who) and it has no audio yet, so it can't show Listen reading the card.
 
+// since 12/30 every shelf book has a recaps file too: it's kept from coming here, so these stay the tests of a book that only has its intros
+test.beforeEach(({ page }) => page.route(/\/courses\/[a-z0-9]+\/recaps\.js/, r => r.fulfill({ status: 404, body: "" })));
 const textOf = loc => loc.evaluate(e => e.innerText.replace(/\s+/g, " ").trim());
 const norm = a => a.join(" ").replace(/\s+/g, " ").trim();
 const introOf = (page, id, n) => page.evaluate(([id, n]) => window.HALCYON_INTROS[id][n], [id, n]);

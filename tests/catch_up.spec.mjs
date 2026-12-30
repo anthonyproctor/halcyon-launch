@@ -6,7 +6,7 @@ import { goSec, openStory } from "./fixtures/frame.mjs";
 const FIX = fs.readFileSync(new URL("./fixtures/salvage_recaps.js", import.meta.url), "utf8"), SHOTS = process.env.CATCH_SHOTS || "";
 test.use({ userAgent: "halcyon-research/1.0" });
 const withRecaps = page => page.route("**/courses/salvage/recaps.js*", r => r.fulfill({ contentType: "text/javascript", body: FIX }));
-const without = page => page.route("**/courses/salvage/recaps.js*", r => r.fulfill({ status: 404, body: "" }));
+const without = page => page.route(/\/courses\/[a-z0-9]+\/recaps\.js/, r => r.fulfill({ status: 404, body: "" }));
 async function open(page, route) { await page.goto("about:blank"); await page.goto(route); await expect(page.locator("#chsheetbtn")).toBeVisible({ timeout: 30_000 }) }
 const text = loc => loc.evaluate(e => e.innerText.replace(/\s+/g, " ").trim());
 const intro = (page, id, n) => page.evaluate(([id, n]) => window.HALCYON_INTROS[id][n], [id, n]);
@@ -48,7 +48,7 @@ test("the real recaps file: every page of chapter 1 has words, and the lesson's 
   expect(new Set(seen).size).toBe(3); for (const t of seen) expect(t.length).toBeGreaterThan(80);
 });
 
-for (const [id, why] of [["salvage", "its recaps file missing"], ["cisa", "no recaps file"]]) test(`${id}, ${why}: Where am I? falls back to the chapter's intro on every kind of page`, async ({ page }) => {
+for (const [id, why] of [["salvage", "its recaps file missing"], ["cisa", "its recaps file missing"]]) test(`${id}, ${why}: Where am I? falls back to the chapter's intro on every kind of page`, async ({ page }) => {
   await without(page); await open(page, `/#${id}/full/2`); const I = await intro(page, id, 2), later = await intro(page, id, 3);
   for (const where of [{ p: 0 }, { label: /^Decision 1:/ }, { label: /^(?!Opening|Decision|Drill|Exercise|Quiz|Labs|Chapter ending)/ }, { label: /^Quiz/ }]) {
     if (where.p !== 0) await goSec(page, where); await expect(page.locator("#wherebtn")).toBeVisible(); await expect(page.locator("#wherebtn")).toHaveText("Where am I?"); await page.locator("#wherebtn").click();
@@ -59,6 +59,7 @@ for (const [id, why] of [["salvage", "its recaps file missing"], ["cisa", "no re
 });
 
 test("back after 4 days on a book with no recaps: Been a while? opens Where am I?", async ({ page }) => {
+  await without(page); // every shelf book has a recaps file since 12/30, so this one's is kept from coming
   await open(page, "/#cisa/full/1"); await page.locator("#fnext").click(); await expect(page.locator(".choice").first()).toBeVisible();
   await page.goto("/#library"); await page.evaluate(() => { const old = Date.now() - 4 * 864e5; for (const k of Object.keys(localStorage)) { if (k.startsWith("halcyon.readat.")) localStorage.setItem(k, old); if (k === "halcyon.c99990") { const L = JSON.parse(localStorage.getItem(k)); Object.values(L.last).forEach(x => x.at = old); localStorage.setItem(k, JSON.stringify(L)) } if (/^halcyon\.c\d*905$/.test(k)) localStorage.removeItem(k) } });
   await open(page, "/#cisa/full/1"); await page.locator("#rbackgo").click(); await expect(page.locator("#wtitle")).toHaveText("Where am I?");

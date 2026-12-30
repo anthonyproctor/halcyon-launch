@@ -25,7 +25,6 @@ import vm from "node:vm";
 
 const GAPS = {
   cphims: {
-    recaps: "all",
     portraits: "all",
     cover: "all",
     banners: "all",
@@ -39,7 +38,6 @@ const GAPS = {
     welcome: "all",
   },
   asep: {
-    recaps: "all",
     scenes: ["f1s9", "f2s9", "f3s2", "f3s6", "f4s6", "f4s9", "f5s8", "f8s7", "f11s4", "f12s2", "f12s3"],
     labs: "all",
     guide: "all",
@@ -48,7 +46,6 @@ const GAPS = {
     welcome: "all",
   },
   gh300: {
-    recaps: "all",
     portraits: "all",
     cover: "all",
     banners: "all",
@@ -68,7 +65,6 @@ const GAPS = {
   pilot: {
   },
   cisa: {
-    recaps: "all",
     portraits: ["nico", "harper", "sienna", "gretchen", "marisa", "conrad", "wade", "varga", "kade", "clare", "leah", "ivo", "mireille", "carmen"],
     banners: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
     scenes: "all",
@@ -82,7 +78,6 @@ const GAPS = {
     welcome: "all",
   },
   lsat: {
-    recaps: "all",
     portraits: "all",
     cover: "all",
     banners: "all",

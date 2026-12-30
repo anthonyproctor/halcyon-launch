@@ -159,7 +159,7 @@ for (const scheme of ["light", "dark"]) {
 test("a course with no recaps file shows none of it", async ({ page }) => {
   // CISA with its intros file taken out (every book has intros since CPHIMS relaunched as No Match, 2026-12-21): open chapter 2 and move
   // on to the lesson, so the engine saves a real mid-chapter state, then come back to it
-  await page.route("**/courses.js*", async r => { const res = await r.fetch(); const b = (await res.text()).replace('{id:"cisa",intros:"intros.js",', '{id:"cisa",'); await r.fulfill({ response: res, body: b }); });
+  await page.route("**/courses.js*", async r => { const res = await r.fetch(); const b = (await res.text()).replace('{id:"cisa",intros:"intros.js",recaps:"recaps.js",', '{id:"cisa",'); await r.fulfill({ response: res, body: b }); });
   await open(page, "/#cisa/full/2");
   await expect(page.locator("#page .chhead")).toBeVisible();
   await expect(page.locator("#recapcard, #rcatch, #rback, #wtab-story, #wtab-where, .rnote")).toHaveCount(0);

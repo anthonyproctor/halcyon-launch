@@ -4,7 +4,7 @@ import { test } from "node:test"; import assert from "node:assert/strict"; impor
 const at = p => new URL("../" + p, import.meta.url), W = {}, run = p => new Function("window", fs.readFileSync(at(p), "utf8"))(W);
 run("order.js"); run("courses/heist/recaps.js"); for (const f of fs.readdirSync(at("courses/heist/full/")).filter(f => /^ch\d+\.js$/.test(f)).sort()) run("courses/heist/full/" + f);
 const R = W.HALCYON_RECAPS, CH = W.HALCYON_DATA.heist.full, O = W.HalcyonOrder, pages = c => ["open", "lesson", ...(O.lessonSplit(c) ? ["lesson2"] : []), ...c.scenes.map((_, i) => "s" + i), "end"];
-let seed = 20261229; const rnd = n => (seed = (seed * 1103515245 + 12345) % 2147483648) % n;
+let seed = 20261229; const rnd = n => (seed = (Math.imul(seed, 1103515245) + 12345) >>> 0, (seed >>> 8) % n);
 const good = (t, where) => { assert.equal(typeof t, "string", where); assert.ok(t.trim(), where); assert.doesNotMatch(t, /undefined|null|NaN|\[object|[\u2013\u2014]|<[a-z]| - /i, `${where}: ${t}`) };
 test("every chapter, every page, and a call line for every choice", () => { for (const c of CH) { const r = R.ch[c.num]; assert.ok(r, `chapter ${c.num}`); assert.equal(r.calls.length, c.scenes.length, `ch${c.num} calls`); r.calls.forEach((row, i) => { assert.equal(row.length, c.scenes[i].opts.length, `ch${c.num} call ${i}`); row.forEach(t => good(t, `ch${c.num} call ${i}`)) });
   assert.deepEqual(Object.keys(r.pages).filter(p => !/^b\d/.test(p)).sort(), pages(c).sort(), `ch${c.num} pages`) } });

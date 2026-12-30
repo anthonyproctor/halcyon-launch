@@ -89,7 +89,7 @@ test("mid chapter: a notice, not a reload; the Library then brings the new versi
 });
 
 test("Refresh on the notice keeps the page of the chapter", async ({ page }) => {
-  await returning(page, "#cisa/full/1"); await open(page, "#cisa/full/1"); const h = () => page.locator("#page").evaluate(e => e.innerText.slice(0, 600)); const first = await h();
+  await returning(page, "#cisa/full/1"); await open(page, "#cisa/full/1"); const h = () => page.locator("#page").evaluate(e => { const c = e.querySelector("#rcatch"); return e.innerText.replace(c ? c.innerText : "", "").replace(/\s+/g, " ").slice(0, 500) }); const first = await h(); // without Story so far, which shows after a refresh
   await page.locator("#fnext").click(); await expect.poll(h).not.toBe(first); await page.waitForTimeout(500); const here = await h();
   deploy(); await update(page); await page.locator("#swgo").click(); await newTitle(page);
   await expect.poll(() => h().catch(() => ""), { timeout: 20_000 }).toBe(here); await settled(page, 2);
