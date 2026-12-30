@@ -6,7 +6,10 @@
      evidence {files:[{name,text}],sql:true}                           CSV or plain text; sql.js loads from cdnjs only when SQL is opened
      sort     {sort:{mode:"buckets"|"order",items:[{id,label,note}],buckets:[{id,label}],answer,grid,table}}
    A question is {id,type:"choice"|"number"|"text"|"sort",q,opts,a,tol,unit,kb,alt,check(v,ctx),show(ctx),pt,hints:[],sol:[] or sol(ctx)}.
-   Three wrong tries (or a right answer) shows the worked solution. State per lab: {q:{qid:{t,ok,shown,h,v}},arr,raw,src}. */
+   Three wrong tries (or a right answer) shows the worked solution. State per lab: {q:{qid:{t,ok,shown,h,v}},arr,raw,src,seed,was}.
+   New numbers (2026-12-29): a lab with deal(r) has a "New numbers" button. deal gets a random function (0 up to 1, always the same run for the same
+   st.seed) and gives back the parts that change: hook, sort, files, inputs, compute, questions. What the lab says without it is its first set, and the question
+   ids never change. st.was: it's been finished once, so new numbers never take the tick away. */
 (function(){
 "use strict";
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -24,7 +27,10 @@ const norm=s=>String(s??"").toLowerCase().replace(/[^a-z0-9.]+/g," ").trim();
 function qs(lab){return lab.questions||[]}
 function qst(st,q){st.q=st.q||{};return st.q[q.id]||(st.q[q.id]={t:0,h:0})}
 function resolved(st,q){const x=st&&st.q&&st.q[q.id];return !!(x&&(x.ok||x.shown))}
-function done(lab,st){return !!st&&qs(lab).length>0&&qs(lab).every(q=>resolved(st,q))}
+/* the lab with the numbers this reader is on */
+function rng(s){return ()=>{s=(s+0x6D2B79F5)|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
+function dealt(lab,st){return lab.deal&&st&&st.seed?{...lab,...lab.deal(rng(st.seed))}:lab}
+function done(lab,st){return !!st&&qs(lab).length>0&&(st.was===true||qs(lab).every(q=>resolved(st,q)))}
 function ctxOf(lab){return lab.kind==="live"?(rt(lab.id).ctx||null):(lab.ctx||{})}
 /* ----- sort helpers ----- */
 function arrOf(lab,st){const S=lab.sort;if(S.mode==="order"){if(!Array.isArray(st.arr))st.arr=(S.start||S.items.map(i=>i.id)).slice();return st.arr}if(!st.arr||Array.isArray(st.arr))st.arr={};return st.arr}
@@ -82,18 +88,18 @@ function qHTML(lab,st,q,i,ctx,env){const x=qst(st,q),fin=x.ok||x.shown,name=`lq_
    ${fin?(sol&&sol.length?`<div class="mentor"><div class="who">Worked solution</div>${env.paras(sol)}</div>`:""):(ctx||lab.kind!=="live")?`<div class="bar"><button type="button" class="btn small" data-chk="${esc(q.id)}">${q.type==="sort"?"Check my sort":"Check"}</button>${x.h<hints.length?`<button type="button" class="btn small ghost" data-hint="${esc(q.id)}">Hint${hints.length>1?` (${hints.length-x.h} left)`:""}</button>`:""}<button type="button" class="linkbtn lshow" data-giveup="${esc(q.id)}">Show the answer</button></div>`:""}</div>`}
 function labHTML(lab,st,k,n,env){const ctx=ctxOf(lab),d=done(lab,st),locked=qs(lab).filter(q=>q.type==="sort").every(q=>resolved(st,q))&&qs(lab).some(q=>q.type==="sort");
   const nres=qs(lab).filter(q=>resolved(st,q)).length;
-  return `<div class="labhead"><span class="tag dom">Lab${n>1?` ${k+1} of ${n}`:""} · ${KIND[lab.kind]||lab.kind}</span><span class="prog">${d?"✓ Done":nres?`${nres} of ${qs(lab).length} answered`:`${qs(lab).length} question${qs(lab).length>1?"s":""}`}</span></div>
+  return `<div class="labhead"><span class="tag dom">Lab${n>1?` ${k+1} of ${n}`:""} · ${KIND[lab.kind]||lab.kind}</span><span class="prog">${d?"✓ Done"+(nres<qs(lab).length?` · ${nres} of ${qs(lab).length} with these numbers`:""):nres?`${nres} of ${qs(lab).length} answered`:`${qs(lab).length} question${qs(lab).length>1?"s":""}`}</span></div>
    <h2>${esc(lab.title)}</h2>${lab.hook?`<div class="mentor"><div class="who">${esc(env.mentor)}</div>${env.paras(lab.hook)}</div>`:""}
    <div class="labw">${widgetHTML(lab,st,locked)}</div>
    <div class="labqs">${qs(lab).map((q,i)=>qHTML(lab,st,q,i,ctx,env)).join("")}</div>
-   ${lab.source?`<p class="prog labsrc">${lab.source}</p>`:""}${d||nres?`<div class="bar"><button type="button" class="linkbtn" data-reset>Clear this lab and try it again</button></div>`:""}`}
+   ${lab.source?`<p class="prog labsrc">${lab.source}</p>`:""}${lab.deal||d||nres?`<div class="bar">${lab.deal?`<button type="button" class="btn small ghost" data-deal>New numbers</button>`:""}${d||nres?`<button type="button" class="linkbtn" data-reset>Clear this lab and try it again</button>`:""}</div>`:""}`}
 /* ----- live data ----- */
 async function fetchLive(lab,force){const R=rt(lab.id),L=lab.live;R.ctx=null;
   let raw=null,time="";try{const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),7000);const r=await fetch(L.url,{signal:ctl.signal,cache:force?"no-cache":"default"});clearTimeout(t);if(r.ok){const j=await r.json();raw=j.raw||null;time=j.time||""}}catch(e){}
   let ctx=null;if(raw){try{ctx=L.parse(raw)}catch(e){ctx=null}}
   if(ctx){Object.assign(R,{raw,ctx,src:"live",time})}else Object.assign(R,{raw:L.sample,ctx:L.parse(L.sample),src:"sample",time:""})}
 /* ----- mount: render a lab into el and wire it ----- */
-function mount(el,lab,st,env){lab._R=env.R;const rerender=()=>mount(el,lab,st,env);
+function mount(el,base,st,env){const lab=dealt(base,st);lab._R=env.R;const rerender=()=>mount(el,base,st,env);
   if(lab.kind==="live"){const R=rt(lab.id);if(!R.ctx&&st.raw){try{Object.assign(R,{raw:st.raw,ctx:lab.live.parse(st.raw),src:st.src==="sample"?"sample":"saved",time:st.time||""})}catch(e){}}
     if(!R.ctx&&!R.loading){R.loading=true;fetchLive(lab).then(()=>{R.loading=false;if(el.isConnected)rerender()})}}
   const was=done(lab,st);el.innerHTML=labHTML(lab,st,env.k||0,env.n||1,env);
@@ -108,7 +114,9 @@ function mount(el,lab,st,env){lab._R=env.R;const rerender=()=>mount(el,lab,st,en
   $$("[data-hint]").forEach(b=>b.onclick=()=>{const x=qst(st,qById(b.dataset.hint));x.h++;commit();rerender()});
   $$("[data-giveup]").forEach(b=>b.onclick=()=>{const x=qst(st,qById(b.dataset.giveup));x.shown=true;commit();rerender()});
   $$("[data-qin]").forEach(i=>i.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();const b=el.querySelector(`[data-chk="${i.dataset.qin}"]`);if(b)b.click()}});
-  const rs=el.querySelector("[data-reset]");if(rs)rs.onclick=()=>{if(!confirm("Clear your answers for this lab?"))return;for(const k of Object.keys(st))delete st[k];st.q={};if(lab.kind==="live"){const R=rt(lab.id);R.ctx=null}commit();rerender()};
+  const rs=el.querySelector("[data-reset]");if(rs)rs.onclick=()=>{if(!confirm("Clear your answers for this lab?"))return;for(const k of Object.keys(st))delete st[k];st.q={};if(lab.kind==="live"){const R=rt(lab.id);R.ctx=null}if(base.deal)delete RT[base.id];commit();rerender()};
+  const nd=el.querySelector("[data-deal]");if(nd)nd.onclick=()=>{const n=qs(lab).filter(q=>resolved(st,q)).length;if(n<qs(lab).length&&qs(lab).some(q=>resolved(st,q)||qst(st,q).t)&&!confirm("Deal new numbers? What you've answered here gets cleared."))return;
+    for(const k of Object.keys(st))delete st[k];st.q={};st.seed=1+Math.floor(Math.random()*2147483646);if(was)st.was=true;delete RT[base.id];commit();rerender();el.scrollIntoView({block:"start",behavior:"smooth"});const h=el.querySelector("h2");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}};
   /* chart */
   const flash=n=>{if(!n)return;n.classList.remove("flash");void n.offsetWidth;n.classList.add("flash")};
   $$("[data-pt]").forEach(b=>b.onclick=()=>{const q=qs(lab).find(x=>x.pt===b.dataset.pt&&!resolved(st,x))||qs(lab).find(x=>x.pt===b.dataset.pt);if(!q)return;const n=el.querySelector(`#lq-${CSS.escape(lab.id)}-${CSS.escape(q.id)}`);n.scrollIntoView({block:"center",behavior:"smooth"});flash(n)});
@@ -140,5 +148,5 @@ function mount(el,lab,st,env){lab._R=env.R;const rerender=()=>mount(el,lab,st,en
     $$("[data-up]").forEach(b=>b.onclick=()=>swap(+b.dataset.up,+b.dataset.up-1));$$("[data-dn]").forEach(b=>b.onclick=()=>swap(+b.dataset.dn,+b.dataset.dn+1));
     $$("[data-oi]").forEach(li=>{li.ondragstart=e=>e.dataTransfer.setData("text/plain",li.dataset.oi);li.ondragover=e=>e.preventDefault();li.ondrop=e=>{e.preventDefault();const from=+e.dataTransfer.getData("text/plain"),to=+li.dataset.oi;if(isNaN(from)||from===to)return;const [m]=a.splice(from,1);a.splice(to,0,m);commit();rerender()}})}
 }
-window.HalcyonLab={mount,done,check,num,parseCSV,sortScore,answerText,KIND};
+window.HalcyonLab={mount,done,dealt,rng,check,num,parseCSV,sortScore,answerText,KIND};
 })();

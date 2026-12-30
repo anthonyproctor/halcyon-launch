@@ -62,8 +62,6 @@ const GAPS = {
     welcome: "all",
   },
   heist: {
-    labs: "all",
-    ambience: "all",
   },
   rally: {
   },

@@ -11,9 +11,10 @@
 //     --retake <hash>  (with --record, once per clip) it was listened to, and it needs a new take
 //     --prune          (with --record) delete clips whose line isn't in the book any more
 //
-// Out: <course>/audio/recaps/<hash>.mp3 and <course>/audio/recaps/clips.json, {hash: seconds}. Only good clips are in clips.json. The app shows its Listen button only when every
+// Out: <course>/audio/recaps/<hash>.mp3 and <course>/audio/recaps/clips.json, {hash: [seconds, take]}. The take is tools/r2_sync.py's, once the clip is uploaded: it's what audio-manifest.json has for
+// every other mp3, kept here so only this book's readers load it. Only good clips are in clips.json. The app shows its Listen button only when every
 // line on the card has a clip there, so a half recorded book has no half read cards. The courses.js entry says recapVoice:true. tests/recap_voice.test.mjs fails while a line has none.
-// The sound itself is made by tools/recap_voice.py (needs the .ttsvenv python: ROOT/.ttsvenv, or TTS_PYTHON). mp3s go up with tools/r2_sync.py --course <id>, like the rest.
+// The sound itself is made by tools/recap_voice.py (needs the .ttsvenv python: ROOT/.ttsvenv, or TTS_PYTHON). mp3s go up with tools/r2_sync.py --course <id>, like the rest: then commit clips.json.
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";

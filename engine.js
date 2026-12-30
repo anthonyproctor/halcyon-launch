@@ -98,10 +98,11 @@ function R(p){return /^(https?:|\/)/.test(p)?p:COURSE.root+p}
    what an older deploy (or a rollback) plays, and every cache may keep a file forever. An mp3 the manifest doesn't list plays from this site.
    audioGuard(el) sends an element back to this site, once per file per visit, if the remote copy fails to load (a 404 from a partial upload, a network error).
    HALCYON_AUDIO_REMOTE_ONLY (set once the mp3s have left git, step 5 of the doc): the manifest is waited for, since this site has no copy to fall back to.
-   JSON (timings, audiobook.json, bookmarks.json, episodes) never goes through AU: it stays on this site with the code. */
+   The recap clips (rcvLoad) aren't in the manifest, which every start loads: the book's own audio/recaps/clips.json has their takes, and AUD.recs is that list once the book is open.
+   JSON (timings, audiobook.json, bookmarks.json, episodes, clips.json) never goes through AU: it stays on this site with the code. */
 const AUDIO_BASE=(()=>{const b=String(window.HALCYON_AUDIO_BASE||"").trim();if(!b)return "";try{const u=new URL(b);return /^https?:$/.test(u.protocol)?u.href.replace(/\/+$/,""):""}catch(e){return ""}})(); // normalized the way the browser writes el.src
 const AUDIO_REMOTE_ONLY=!!AUDIO_BASE&&window.HALCYON_AUDIO_REMOTE_ONLY===true;
-const AUD={map:null,bad:new Set(),log:null,at:0,mirror:false};
+const AUD={map:null,recs:{},bad:new Set(),log:null,at:0,mirror:false};
 /* some networks block the audio host by name. /audio-mirror on this site (vercel.json) passes through to the same files, used only after the host fails with a connection up, until the app next opens. A saved chapter keeps the host's address as its key whichever way it came. */
 const AUDIO_MIRROR=AUDIO_BASE?new URL("audio-mirror",document.baseURI).href:"";
 const audCanon=u=>AUDIO_MIRROR&&String(u||"").startsWith(AUDIO_MIRROR+"/")?AUDIO_BASE+String(u).slice(AUDIO_MIRROR.length):u;
@@ -110,7 +111,7 @@ const SW_OK=("serviceWorker" in navigator)&&(location.protocol==="https:"||/\.lo
 const offNet=()=>navigator.onLine!==false;
 const audRel=p=>String(p||"").replace(/[?#].*$/,"").replace(/^\/+/,"");
 const audKey=(rel,h)=>rel.replace(/\.mp3$/i,`.${h}.mp3`); // R2 key of one take: tools/r2_sync.py key_of() builds the same
-function AU(p){if(!AUDIO_BASE||!AUD.map||typeof p!=="string"||/^[a-z][a-z0-9+.-]*:/i.test(p))return p;const rel=audRel(p),h=AUD.map[rel];
+function AU(p){if(!AUDIO_BASE||typeof p!=="string"||/^[a-z][a-z0-9+.-]*:/i.test(p))return p;const rel=audRel(p),h=AUD.recs[rel]||(AUD.map||{})[rel];
   if(typeof h!=="string"||!/^[0-9a-f]{12}$/.test(h)||!/\.mp3$/i.test(rel)||AUD.bad.has(rel))return p;return audVia(`${AUDIO_BASE}/${encodeURI(audKey(rel,h))}`)}
 const audRemote=u=>!!AUDIO_BASE&&(String(u||"").startsWith(AUDIO_BASE+"/")||String(u||"").startsWith(AUDIO_MIRROR+"/"));
 const audLocalRel=u=>{let r=audRel(String(audCanon(u)).slice(AUDIO_BASE.length+1));try{r=decodeURI(r)}catch(e){}return r.replace(/\.[0-9a-f]{12}\.mp3$/i,".mp3")}; // the take's key back to its repo path
@@ -195,7 +196,7 @@ function courseMeta(c){const meta=c.id==="pmp"?PMP_META:(((window.HALCYON_DATA||
   DOMS=meta.DOMS||PMP_META.DOMS;TASKNAMES=meta.TASKNAMES||{};BASE_CAST=meta.BASE_CAST||[];FULL_CAST_EXTRA=meta.FULL_CAST_EXTRA||[]}
 async function useCourse(id,tok){const c=courseById(id);if(!c||c.status!=="live")return false;if(!(await bookCore(c)))return false;
   if(tok!=null&&tok!==NAV)return false; // a newer address was asked for while this book's files came: that one wins
-  const changed=COURSE.id!==c.id;COURSE=c;store.set("course",id);if(c.retired)store.set("kept."+id,true);
+  const changed=COURSE.id!==c.id;if(changed&&!NAR.audio.paused)narSavePos(true); /* the old book's place, while it's still the open book */COURSE=c;store.set("course",id);if(c.retired)store.set("kept."+id,true);
   courseMeta(c);
   if(changed){MS=null;MOCK_FORM=1;clearInterval(mockTimer);BOOK=null;MARKS=null;MARKS_NET=null;CHST.tries=0;{const cl=$("chlisten");if(cl){cl.hidden=true;cl.onclick=null;delete cl.dataset.story}const nb=$("narbar");if(nb&&!nb.hidden){narSheet(false);nb.hidden=true;document.body.classList.remove("withbar","withmini")}}/* the last book's Listen and player bar go with it, however slow this book's files are: left up, the bar put a Listen on the new header that played the old book. narUI brings it back */BP_BOOK=null;BP_WAIT=false;NAR.timings={};try{NAR.audio.pause()}catch(e){}NAR.page=null;NAR.listening=false;buildOrders();BDG.queue=[];badgeSoon()}return true}
 /* the loading page while a book's files come, and the page when they didn't (offline and never saved) */
@@ -304,7 +305,8 @@ function meMarkSet(u){if(SIGNING_OUT)return;try{localStorage.setItem("halcyon.si
 /* back in touch: read the server first, join what's waiting, send what's newer. A first read after an offline open also takes what other devices wrote. */
 async function netBack(){if(SIGNING_OUT||!ONLINE||TESTP||!SYNC||!offNet()||OB.busy)return;const q0=obGet();if(!OFFMODE&&!Object.keys(q0).length)return listenPull();OB.busy=true;let told=false;
   try{const me=await api("/api/auth?action=me");if(me.user===null||me.status===401){offSay("Your session ran out. Sign in again and we'll send up what's waiting.");told=true;return}if(!me.user)return;if(TAB_USER!==null&&String(me.user.email)!==TAB_USER){acctLeave();return}if(TAB_ACCT===null&&me.user.acct)TAB_ACCT=String(me.user.acct);meMarkSet(me.user);if(resetNewer(me.progress)){resetElsewhere();return} // another account signed in elsewhere: boot sorts it out, nothing of this one goes to that one
-    const P=me.progress||{},open=(TRACK==="full"||TRACK==="ref")&&CH&&S?String(keyOf(TRACK,CH.num)):null,q=obGet();
+    const P=me.progress||{},open=(TRACK==="full"||TRACK==="ref")&&CH&&S?String(keyOf(TRACK,CH.num)):TRACK==="mock"&&MS?String(MS.sitting?sitKey():mockKey(MOCK_FORM||1)):TRACK==="final"&&FS?String(FINAL_KEY()):null,q=obGet(); // the record on screen, an open exam too: another device's copy never swaps it out under the reader (12/30)
+   
     if(OFFMODE){OFFMODE=false;USERNAME=me.user.name||USERNAME;Object.entries(P).forEach(([n,st])=>{if(q[n]||n===open)return;const loc=store.get("c"+n,null);const M=loc?obMerge(n,loc,st):st;if(!recSame(M,loc)){store.set("c"+n,recEmpty(M)?null:M);obAdopt(n,M||{})}});try{applyPrefs(lget().prefs);settingsPull()}catch(e){}}
     for(const n of Object.keys(q)){const e=q[n];if(e.a&&e.a!==TAB_ACCT)continue;const srv=P[n],M=obMerge(n,e.st,srv,e.base);if(obGet()[n]&&obGet()[n].h!==e.h)continue;
       if(srv&&recSame(M,srv)){if(n!==open)store.set("c"+n,recEmpty(M)?null:M);obAdopt(n,M);obDone(n,e.h);continue}
@@ -312,15 +314,53 @@ async function netBack(){if(SIGNING_OUT||!ONLINE||TESTP||!SYNC||!offNet()||OB.bu
   }catch(e){}finally{OB.busy=false}
   if(!told){await listenPull();if(TRACK==="book"&&NAR.audio.paused&&!OFF.active)renderBook()}}
 function netWatch(){if(netWatch.on)return;netWatch.on=true;addEventListener("online",()=>{marksAgain();offAuto();offPaint(true);offPump();netBack()});addEventListener("offline",()=>{marksAgain();offPaint()});setInterval(()=>{if(OFFMODE||Object.keys(obGet()).length)netBack()},60000)}if(PROF.onLeave)PROF.onLeave.push(syncPending);
+/* two tabs on one record (12/29, made simpler and safer 12/30). Every record here is saved whole, so a tab with an old copy used to put it back over what the other tab had saved.
+   A record on screen keeps, out of sight and never saved, the exact text that was in storage when this tab last read it or last got it written (_r), and what it said then (_b).
+   - Same text still there: nobody else has written, and the record goes out as it is, whole, the way it did before any of this. That's every save with one tab open, and it's also what happens when a
+     write fails (storage full or blocked): the text is the old one, so nothing is put together with anything. _r and _b only move after the text has been read back from storage (recLand).
+   - Other text there: somebody else wrote it. What changed here since _b goes on top of it (recOne, recMap): changed only there, theirs; only here, ours; in both, ours, it's later.
+     Something that's just missing there stays, unless a redo or a replay there says why. In doubt an answer is kept.
+   Chapters: chJoin. Practice exams: mockJoin. Full sittings: sitJoin. The final: finalJoin. The essay: wrJoin */
+const exJ=x=>JSON.stringify(x),recNone=x=>x===undefined||x===null,recHide=(H,k,v)=>Object.defineProperty(H,k,{value:v,writable:true,configurable:true,enumerable:false});
+const recRaw=key=>{try{return localStorage.getItem(key)}catch(e){return null}};
+function recBase(H,key,b){if(H){recHide(H,"_r",recRaw(key));recHide(H,"_b",b)}return H}
+function recLand(H,key,text,b){if(H&&recRaw(key)===text){recBase(H,key,b);recHide(H,"_t",null);recHide(H,"_l",1)}} // after a write: only if it's really there
+const recMoved=(H,key)=>{if(!H||H._r===undefined)return false;const r=recRaw(key);return r!==null&&r!==H._r};
+const recCarry=(st,from)=>{if(from)["_r","_b","_t"].forEach(k=>recHide(st,k,from[k]));if(from&&from.rs)st.rs=from.rs;return st}; // the same record, built again (redo, replay)
+function recOne(b,m,s,gone){if(exJ(m)===exJ(b))return recNone(s)&&!gone?m:s;if(exJ(s)===exJ(b))return m;return recNone(m)?s:m}
+function recMap(b,m,s,gone){b=b||{};m=m||{};s=s||{};const o={};new Set([...Object.keys(s),...Object.keys(m)]).forEach(k=>{const v=recOne(b[k],m[k],s[k],gone);if(v!==undefined)o[k]=v});return o}
+function recInto(to,from){Object.keys(to).forEach(k=>{if(!(k in from))delete to[k]});return Object.assign(to,from)}
+/* one lab from two tabs. What counts as a change here is a press the reader made (S._t, set by labsMount's save), never the blanks that opening a lab fills in. A finished lab stays finished, whichever tab
+   finished it, and answers to different numbers (seed) never mix */
+function labJoin(l,b,m,s,mine){if(!s)return m;if(!m)return s;const HL=window.HalcyonLab,now=x=>!!HL&&!!l&&HL.done(l,{...x,was:false}),fin=x=>x.was===true||now(x);if(mine&&exJ(s)===exJ(b))return m;
+  const rank=x=>x?(x.ok||x.shown?1000:0)+(x.t||0)+(x.h||0):0,sum=x=>Object.values(x.q||{}).reduce((t,q)=>t+rank(q),0);let r;
+  if(m.seed===s.seed){const p=mine&&sum(m)>=sum(s)?m:s,o=p===m?s:m;r=JSON.parse(exJ(p));r.q=r.q||{};Object.entries(o.q||{}).forEach(([k,x])=>{if(rank(x)>rank(r.q[k])){r.q[k]=JSON.parse(exJ(x));const q=l&&(l.questions||[]).find(q=>q.id===k);if(q&&q.type==="sort"&&o.arr!==undefined)r.arr=JSON.parse(exJ(o.arr))}})}
+  else r=JSON.parse(exJ(!mine?s:now(m)?m:now(s)?s:m));
+  if(!fin(r)&&(fin(m)||fin(s)))r.was=true;return r}
+/* the chapter on screen. The score, the meters, the flags and the exam areas come from the decisions and the quiz, so if those changed here they're worked out again the way "redo" does it. The page this tab
+   is on stays. Returns the labs that changed under the reader, for labsMount */
+function chJoin(){const key=S&&CH&&PROF.key("c"+keyOf(TRACK,CH.num));if(!key||!recMoved(S,key))return [];const sv=load(TRACK,CH.num);if(!sv||typeof sv!=="object")return [];
+  const b=JSON.parse(S._b),o={},T=S._t||{},rs=(sv.rs||0)>(b.rs||0),rd=rs||(sv.rd||0)>(b.rd||0),again=rs||rd&&(sv.max||0)<(b.max||0); // rd counts redos and replays; a replay also starts max over
+  new Set([...Object.keys(sv),...Object.keys(S)]).forEach(k=>{const v=recOne(b[k],S[k],sv[k],again);if(v!==undefined)o[k]=v});
+  o.picks=recMap(b.picks,S.picks,sv.picks,rd);if(S.drills||sv.drills)o.drills=recMap(b.drills,S.drills,sv.drills,again);
+  if(S.prac||sv.prac){const P=[b.prac||{},S.prac||{},sv.prac||{}],r={};new Set([...Object.keys(P[2]),...Object.keys(P[1])]).forEach(p=>{const [x,y,z]=P.map(q=>q[p]||{});r[p]={...z,...y,v:recMap(x.v,y.v,z.v,again),f:recMap(x.f,y.f,z.f,again)}});o.prac=r}
+  const moved=[];if(S.labs||sv.labs){const A=S.labs||{},B=sv.labs||{},r={};new Set([...Object.keys(B),...Object.keys(A)]).forEach(id=>{const was=exJ(A[id]),n=labJoin(labsOf(CH).find(l=>l.id===id),(b.labs||{})[id],A[id],B[id],!!T[id]);if(exJ(n)!==was)moved.push(id);r[id]=A[id]?recInto(A[id],n):n});o.labs=r} // into the object lab.js is holding
+  if(S.pos!==undefined)o.pos=S.pos;if(S.step!==undefined)o.step=S.step;if(rs){const n=(sv.rd||0)+Math.max(0,(S.rd||0)-(b.rd||0));if(n)o.rd=n;else delete o.rd}else if(S.rd||sv.rd)o.rd=Math.max(S.rd||0,sv.rd||0);if(S.rs||sv.rs)o.rs=Math.max(S.rs||0,sv.rs||0);["lx","sx","bx"].forEach(k=>{if(k in S)o[k]=S[k];else delete o[k]});
+  if(S.max!==undefined){const mx=sv.max||0;o.max=again?Math.max(mx,S.pos||0):S.max<(b.max||0)?(mx!==(b.max||0)?Math.max(mx,S.max):S.max):Math.max(S.max,mx)}
+  const same=x=>exJ([x.picks,x.quiz||null])===exJ([o.picks,o.quiz||null]),from=same(S)?S:same(sv)?sv:null,st=from||(TRACK==="ref"?freshRef():freshFull());
+  if(!from){Object.keys(o.picks).map(Number).sort((x,y)=>x-y).forEach(k=>{const sc=CH.scenes[k];if(sc&&sc.opts[o.picks[k]])applyPick(st,sc,k,o.picks[k])});
+    if(o.quiz&&Array.isArray(o.quiz.v)&&CH.quiz)o.quiz.v.forEach((v,qi)=>{const x=CH.quiz[qi];if(!x||!st.dom[x.domain])return;st.dom[x.domain][1]+=3;st.dom[x.domain][0]+=3*qCred(x,v)})}
+  ["score","m","flags","dom"].forEach(k=>{if(st[k]!==undefined)o[k]=st[k]});
+  const base=exJ(load(TRACK,CH.num));recInto(S,o);recBase(S,key,base);return moved}
 function freshRef(){return{step:-1,picks:{},m:{trust:50,conf:50,health:50},score:0,flags:{},dom:Object.fromEntries(DOMS.map(d=>[d,[0,0]]))}}
 function freshFull(){return{pos:0,max:0,picks:{},m:{trust:50,conf:50,health:50},score:0,flags:{},dom:Object.fromEntries(DOMS.map(d=>[d,[0,0]])),drills:{},ex:null,quiz:null}}
 function keyOf(tr,n){return COURSE.base+TRACKS[tr].key(n)}
 function load(tr,n){const st=store.get("c"+keyOf(tr,n),null);if(st&&tr==="full")relayout(n,st);return st}
-function persist(tr,n,st){store.set("c"+keyOf(tr,n),st);if(SYNC){const k=keyOf(tr,n),copy=JSON.parse(JSON.stringify(st));clearTimeout(syncTimer);syncTimer=setTimeout(()=>{delete SPEND[k];SYNC(k,copy)},400);SPEND[k]=[k,copy]}}
+function persist(tr,n,st){store.set("c"+keyOf(tr,n),st);if(st===S)recLand(S,PROF.key("c"+keyOf(tr,n)),exJ(S),exJ(S));if(SYNC){const k=keyOf(tr,n),copy=JSON.parse(JSON.stringify(st));clearTimeout(syncTimer);syncTimer=setTimeout(()=>{delete SPEND[k];SYNC(k,copy)},400);SPEND[k]=[k,copy]}}
 /* A quiz retake opened from the network map is a side visit: it keeps your Continue place where it was (2026-12-20). */
 let REVISIT=null;
 function revisiting(n){return !!REVISIT&&!REVISIT.arm&&REVISIT.co===COURSE.id&&TRACK==="full"&&n===REVISIT.n}
-function save(){if(TRACK==="mock"){persistMock();return}if(TRACK==="full"&&CH&&S){S.lx=labsOf(CH).length?1:0;const sx=splitMark(CH,S);if(sx)S.sx=sx;else delete S.sx;const bx=betweenMark(CH,S);if(bx)S.bx=bx;else delete S.bx}persist(TRACK,CH.num,S);if(!revisiting(CH.num)){store.set("cur",keyOf(TRACK,CH.num));store.set("lastplace."+COURSE.id,{t:TRACK,n:CH.num})}badgeSoon()}
+function save(){if(TRACK==="mock"){persistMock();return}const moved=chJoin();if(TRACK==="full"&&CH&&S){S.lx=labsOf(CH).length?1:0;const sx=splitMark(CH,S);if(sx)S.sx=sx;else delete S.sx;const bx=betweenMark(CH,S);if(bx)S.bx=bx;else delete S.bx}persist(TRACK,CH.num,S);if(!revisiting(CH.num)){store.set("cur",keyOf(TRACK,CH.num));store.set("lastplace."+COURSE.id,{t:TRACK,n:CH.num})}badgeSoon();return moved}
 function chapters(){return TRACKS[TRACK].list()}
 function globalFlags(){const G={};if(TRACK!=="full")return G;chNums(COURSE).forEach(n=>{if(n<CH.num){const st=load("full",n);if(st)Object.assign(G,st.flags||{})}});if(S&&S.flags)Object.assign(G,S.flags);return G}
 function allStates(){const o={};(TRACK==="full"?chNums(COURSE):chapters().map(c=>c.num)).forEach(n=>{o[n]=n===CH.num?S:load(TRACK,n)});return o} // every chapter the book has (UX step 5): a chapter page can be up before the others arrive
@@ -553,7 +593,7 @@ function refRender(){
   if(S.step>=n)return refEnd();
   const i=S.step,sc=CH.scenes[i];$("page").innerHTML=sceneHTML(sc,i,n,S.picks[i],S);wireVideos();
   if(S.picks[i]===undefined)$("page").querySelectorAll(".choice").forEach(b=>b.onclick=()=>{applyPick(S,sc,i,+b.dataset.j);save();render();const o=document.querySelector(".outcome");if(o&&$("page").contains(o)){scrMine(700);o.scrollIntoView({behavior:"smooth",block:"start"})}});
-  else{$("next").textContent=i+1<n?"Next":"Finish the chapter";$("next").onclick=()=>{S.step=i+1;save();render();top()};$("redo").onclick=()=>{const p={...S.picks};delete p[i];const st=freshRef();Object.keys(p).map(Number).sort((a,b)=>a-b).forEach(k=>applyPick(st,CH.scenes[k],k,p[k]));st.step=i;st.rd=(S.rd||0)+1;if(S.doneAt)st.doneAt=S.doneAt;S=st;save();render();top()}}
+  else{$("next").textContent=i+1<n?"Next":"Finish the chapter";$("next").onclick=()=>{S.step=i+1;save();render();top()};$("redo").onclick=()=>{const p={...S.picks};delete p[i];const st=freshRef();Object.keys(p).map(Number).sort((a,b)=>a-b).forEach(k=>applyPick(st,CH.scenes[k],k,p[k]));st.step=i;st.rd=(S.rd||0)+1;if(S.doneAt)st.doneAt=S.doneAt;S=recCarry(st,S);save();render();top()}}
 }
 function refEnd(){
   const n=CH.scenes.length,weak=DOMS.map(d=>[d,S.dom[d][1]?S.dom[d][0]/S.dom[d][1]:1]).sort((a,b)=>a[1]-b[1])[0];
@@ -564,7 +604,7 @@ function refEnd(){
    ${missed.length?`<ul class="story listin">${missed.map(([sc])=>`<li>${sc.task} (${sc.domain})</li>`).join("")}</ul>`:""}
    ${videoCard(CH.deeper,"Go deeper")}${episodeCard(CH)}
    <div class="bar">${nxt?`<button class="btn" id="nextch" type="button">Chapter ${nxt.num}: ${nxt.title}</button>`:""}<button class="btn ghost" id="replay" type="button">Replay chapter ${CH.num}</button></div>`;
-  wireVideos();$("replay").onclick=()=>{S=freshRef();save();render();top()};if(nxt)$("nextch").onclick=()=>openChapter("ref",nxt.num);
+  wireVideos();$("replay").onclick=()=>{S=recCarry(freshRef(),S);save();render();top()};if(nxt)$("nextch").onclick=()=>openChapter("ref",nxt.num);
 }
 
 /* ===== full course track ===== */
@@ -688,7 +728,7 @@ function fullRender(){PART_PAGE=false;
   const nx=$("fnext");if(nx)nx.onclick=()=>fullGo(S.pos+1);
   if(cur.k==="scene"){const i=cur.i,sc=CH.scenes[i];
     if(S.picks[i]===undefined)$("page").querySelectorAll(".choice").forEach(b=>b.onclick=()=>{applyPick(S,sc,i,+b.dataset.j);save();render();const o=document.querySelector(".outcome");if(o&&$("page").contains(o)){scrMine(700);o.scrollIntoView({behavior:"smooth",block:"start"})}});
-    else{$("next").onclick=()=>fullGo(S.pos+1);$("redo").onclick=()=>{const p={...S.picks};delete p[i];const keep={pos:S.pos,max:S.max,drills:S.drills,ex:S.ex,quiz:S.quiz,labs:S.labs,lx:S.lx,rd:(S.rd||0)+1};if(S.doneAt)keep.doneAt=S.doneAt;if(typeof S.lr==="boolean")keep.lr=S.lr;if(typeof S.lr2==="boolean")keep.lr2=S.lr2;if(S.prac)keep.prac=S.prac;const st=freshFull();Object.keys(p).map(Number).sort((a,b)=>a-b).forEach(k=>applyPick(st,CH.scenes[k],k,p[k]));Object.assign(st,keep);if(st.quiz)st.quiz.v.forEach((v,qi)=>{const x=CH.quiz[qi];st.dom[x.domain][1]+=3;st.dom[x.domain][0]+=3*qCred(x,v)});S=st;save();render();turnTo()}}}
+    else{$("next").onclick=()=>fullGo(S.pos+1);$("redo").onclick=()=>{const p={...S.picks};delete p[i];const keep={pos:S.pos,max:S.max,drills:S.drills,ex:S.ex,quiz:S.quiz,labs:S.labs,lx:S.lx,rd:(S.rd||0)+1};if(S.doneAt)keep.doneAt=S.doneAt;if(typeof S.lr==="boolean")keep.lr=S.lr;if(typeof S.lr2==="boolean")keep.lr2=S.lr2;if(S.prac)keep.prac=S.prac;const st=freshFull();Object.keys(p).map(Number).sort((a,b)=>a-b).forEach(k=>applyPick(st,CH.scenes[k],k,p[k]));Object.assign(st,keep);if(st.quiz)st.quiz.v.forEach((v,qi)=>{const x=CH.quiz[qi];st.dom[x.domain][1]+=3;st.dom[x.domain][0]+=3*qCred(x,v)});S=recCarry(st,S);save();render();turnTo()}}}
   if(cur.k==="practice")practiceWire(practiceOf(CH,cur.p),cur.p);
   if(cur.k==="drill"){const d=CH.drills[cur.j];const f=$("drillform");if(f)f.onsubmit=e=>{e.preventDefault();const vals=d.fields.map((fl,fi)=>fl.pics?drillPick(fi):numText($("df"+fi).value));const ok=d.fields.map((fl,fi)=>{const v=parseFloat(vals[fi]);return !isNaN(v)&&Math.abs(v-fl.answer)<=(fl.tol??0.01)});S.drills[cur.j]={vals,ok};save();render()};const r=$("dretry");if(r)r.onclick=()=>{delete S.drills[cur.j];save();render()}}
   if(cur.k==="exercise"){const e=CH.exercise;const f=$("exform");if(f)f.onsubmit=ev=>{ev.preventDefault();const v=e.items.map((_,ii)=>{const x=$("ex"+ii).value;return x===""?-1:+x});S.ex={v,right:v.filter((x,ii)=>x===e.items[ii].answer).length};save();render()};const r=$("exretry");if(r)r.onclick=()=>{S.ex=null;save();render()}}
@@ -703,7 +743,7 @@ function fullRender(){PART_PAGE=false;
   const nc=$("nextch");if(nc){const nxt=chapters().find(c=>c.num===CH.num+1);nc.onclick=()=>openChapter("full",nxt.num)}
   const tmap=$("tomap");if(tmap)tmap.onclick=()=>{save();openMap()};
   const tm=$("tomock");if(tm)tm.onclick=()=>openMock();const tf=$("tofinal");if(tf)tf.onclick=()=>openFinal();
-  const rp=$("replay");if(rp)rp.onclick=()=>{if(confirm(`Replay chapter ${CH.num} from the start? This clears its decisions, drills, and quiz. Labs you finished stay finished.`)){const lb=S.labs,da=S.doneAt,rd=(S.rd||0)+1;S=freshFull();if(lb)S.labs=lb;if(da)S.doneAt=da;S.rd=rd;save();render();top()}}; // a replay keeps the completion date (the certificate reads it) and counts as a redo (rd)
+  const rp=$("replay");if(rp)rp.onclick=()=>{if(confirm(`Replay chapter ${CH.num} from the start? This clears its decisions, drills, and quiz. Labs you finished stay finished.`)){const lb=S.labs,da=S.doneAt,rd=(S.rd||0)+1;S=recCarry(freshFull(),S);if(lb)S.labs=lb;if(da)S.doneAt=da;S.rd=rd;save();render();top()}}; // a replay keeps the completion date (the certificate reads it) and counts as a redo (rd)
 }
 
 /* the phone quiz bar (UX step 4): on a phone (860px and under, CSS) a bar stuck above the dock says how many are answered and jumps to the
@@ -768,7 +808,11 @@ function recapPid(){const L=steps(CH),order=PIDS(CH);let best=order[0],bi=0;
   if(/^b\d/.test(best)){const RC=recapsOf(),c=RC&&RC.ch[CH.num];if(!c||!c.pages||!c.pages[best])return "s"+parseInt(best.slice(1),10)} // the same for a story page between decisions: the decision's
   return best}
 function recapArgs(){return [S,allStates(),globalFlags()]}
-const recapP=a=>a.map(t=>`<p>${esc(t)}</p>`).join("");
+/* The line about the reader's last choice follows straight on from the story, so on its own it can read as something that just happened. In a book that reads its recaps aloud it has a small label over it
+   on the screen (12/29). The label isn't in the line's own p: the clips go by the words in the p (rcvList, rcvHash), so it isn't read and no clip changes. Only a choice the reader really made gets it */
+const RECAP_LAST="Your last choice";
+function recapLast(){const RC=COURSE.recapVoice&&recapCh(),C=RC&&RC.ch[CH.num].calls;if(!C)return null;const i=C.reduce((b,_,k)=>S.picks[k]!==undefined?k:b,-1);return i<0?null:(C[i]||[])[S.picks[i]]||null}
+const recapP=(a,last)=>a.map(t=>`${last&&t===last?`<span class="rclast">${RECAP_LAST}</span>`:""}<p>${esc(t)}</p>`).join("");
 function recapTitle(n){return n===1?"Before you start":`Previously on ${COURSE.full_title||COURSE.title}`}
 /* the opening page card */
 /* a course with spoken intros (intros.js) gets the same card from them: the chapter's prev lines, then who's who, the words the Audiobook's
@@ -803,8 +847,8 @@ function recapResumeMark(){RECAP.resume=null;if(TRACK!=="full"||!CH||!S||!recapC
 function recapCatchHTML(){const RC=recapCh();if(!RC||!RECAP.resume)return "";if(RECAP.resume!==CH.num+":"+S.pos){RECAP.resume=null;return ""}
   const x=RC.recap(CH.num,recapPid(),...recapArgs());if(!x||!x.short.length&&!x.full.length){RECAP.resume=null;return ""}
   RECAP.back=true; // this card does the "Been a while?" line's job
-  const short=x.short.length?x.short:x.full.slice(-1),rest=x.full.filter(t=>!short.includes(t));
-  return `<section class="recap open rcatch" id="rcatch" aria-labelledby="rcatcht"><div class="rcatchhead"><h3 class="rct" id="rcatcht">Story so far</h3>${rcvBtn("the story so far")}<button type="button" class="btn ghost small" id="rcatchx" aria-label="Got it, hide the story so far">Got it</button></div><div class="rcbody">${recapP(short)}<button type="button" class="linkbtn wmore" id="rcatchmore" aria-expanded="false" aria-controls="rcatchfull">More</button><div class="rcatchfull" id="rcatchfull" hidden><p class="where">${esc(x.here)}</p>${recapP(rest)}</div></div></section>`}
+  const lc=recapLast(),short=x.short.length?x.short:x.full.slice(-1),rest=x.full.filter(t=>!short.includes(t));
+  return `<section class="recap open rcatch" id="rcatch" aria-labelledby="rcatcht"><div class="rcatchhead"><h3 class="rct" id="rcatcht">Story so far</h3>${rcvBtn("the story so far")}<button type="button" class="btn ghost small" id="rcatchx" aria-label="Got it, hide the story so far">Got it</button></div><div class="rcbody">${recapP(short,lc)}<button type="button" class="linkbtn wmore" id="rcatchmore" aria-expanded="false" aria-controls="rcatchfull">More</button><div class="rcatchfull" id="rcatchfull" hidden><p class="where">${esc(x.here)}</p>${recapP(rest,lc)}</div></div></section>`}
 function recapNotesHTML(){const RC=recapCh();if(!RC)return "";const v=CH.num+":"+S.pos;if(RECAP.view!==v){RECAP.view=v;Object.keys(RECAP.shown).forEach(k=>RECAP.shown[k]=false)} // a note stays only while its page is on screen
   const N=RC.ch[CH.num].notes;if(!N)return "";const L=steps(CH),k0=`recapnote.${BID()}`;let seen=null,out="";
   RC.pids.filter(pid=>N[pid]).forEach(pid=>{const key=CH.num+"."+pid,nt=N[pid];
@@ -833,14 +877,14 @@ function whereData(){if(TRACK!=="full"||!CH||!S)return null;const RC=recapCh();i
   return {RC:null,pid:null,A:null,x:{here:`Chapter ${CH.num} · ${secLabel(CH,L[Math.min(S.pos||0,L.length-1)])}`,short:I.prev,full:[],who:I.who.map(([name,line])=>({id:(find(name)||{}).id||name,name,line:line||""}))}}}
 function whereBody(mode,RC,x,pid,A){const n=CH.num;
   if(mode==="contents"){const L=steps(CH);return `<p class="where" id="wherehere">${esc(secLabel(CH,L[Math.min(S.pos,L.length-1)]))} · page ${Math.min(S.pos,L.length-1)+1} of ${L.length}</p>${secListHTML()}`}
-  if(mode==="story")return `<p class="where" id="wherehere">${esc(x.here)}</p><div class="wshort wstory" id="wstory">${recapP(x.full.length?x.full:x.short)}</div>`;
+  if(mode==="story")return `<p class="where" id="wherehere">${esc(x.here)}</p><div class="wshort wstory" id="wstory">${recapP(x.full.length?x.full:x.short,recapLast())}</div>`;
   const dup=!!RC&&pid===headPid()&&!!document.querySelector('#recapcard[data-from="recaps"]')&&JSON.stringify(x.full)===JSON.stringify(RC.previously(n,...A));
   const byId={};castList().forEach(c=>byId[c.id]=c);
   const who=x.who.map(o=>`<li>${avatar(byId[o.id]||{id:o.id,name:o.name.replace(/ and /g," ")},40)}<span><b>${esc(o.name)}</b><span class="wwl">${esc(o.line)}</span></span></li>`).join("");
   return `<p class="where" id="wherehere">${esc(x.here)}</p>
-    ${x.short.length?`<h3 class="wsub">The story so far</h3><div class="wshort" id="wshort">${recapP(x.short)}</div>`:""}
+    ${x.short.length?`<h3 class="wsub">The story so far</h3><div class="wshort" id="wshort">${recapP(x.short,recapLast())}</div>`:""}
     ${dup?`<button type="button" class="linkbtn wmore" id="wcard">Read the full recap at the top of this page</button>`
-      :x.full.length?`<button type="button" class="linkbtn wmore" id="wmore" aria-expanded="false" aria-controls="wfull">More</button><div class="wfull" id="wfull" hidden>${recapP(x.full)}</div>`:""}
+      :x.full.length?`<button type="button" class="linkbtn wmore" id="wmore" aria-expanded="false" aria-controls="wfull">More</button><div class="wfull" id="wfull" hidden>${recapP(x.full,recapLast())}</div>`:""}
     ${who?`<h3 class="wsub">${RC?"Who's in this scene":"Who's in this chapter"}</h3><ul class="wwho" id="wwho">${who}</ul>`:""}`}
 function whereOpen(from,mode){if(!CH||TRACK!=="full")return;rcvStop();const ret=from&&from.id||RECAP.ret||null;whereClose(false);
   const n=CH.num,D=whereData(),{RC=null,pid=null,A=null,x=null}=D||{};mode=mode||"where";if(!x||mode==="story"&&!RC)mode=x?"where":"contents";
@@ -871,25 +915,28 @@ addEventListener("hashchange",()=>{whereClose(false);rcvStop()});
 /* ===== recaps read aloud (12/29) =====
    A Listen button on the resume card (#rcatch), on Where am I? and Story so far (#wpanel), and on a Previously card whose words come from the recaps file.
    A book has it once its courses.js entry says recapVoice:true. Every line a recap can show is its own clip, audio/recaps/<hash of its words>.mp3, made by
-   tools/recap_voice.mjs in the voice that narrates the book, and audio/recaps/clips.json lists them, {hash: seconds}. So the reader's own mix of choices is a
+   tools/recap_voice.mjs in the voice that narrates the book, and audio/recaps/clips.json lists them, {hash: [seconds, take]} (the take is what audio-manifest.json has
+   for every other mp3: see AU. tools/r2_sync.py writes it; no take means it isn't uploaded yet). So the reader's own mix of choices is a
    list of clips, and a line whose words changed has no clip until it's recorded.
    What's read is what's on the screen (rcvList): the "you are here" line, the recap in the order the story happened (the line about the last choice comes last), and in
    Where am I? who's in the scene. With More open, the longer recap is read in place of the short one: it has the same lines in it, so nothing is said twice.
    There's no button at all unless every line the card could show has a clip and there's a connection: never half a card.
    The pauses are in the clips. iOS lets a page start the next sound from "ended", on the element that a tap started, with the phone locked too, but a page that waits
-   on a timer in silence is put to sleep. So there's one element, no timers, and the next clip starts inside the ended handler.
+   on a timer in silence is put to sleep. So there's one element, no timer between clips, and the next clip starts inside the ended handler.
+   A host that takes the request and never answers gives no error, so a clip that hasn't made a sound after RCV_WAIT is asked for once from the mirror, and after that the card goes back to Listen (rcvWait).
    Only one thing talks: starting this pauses the narration (which keeps its place, as any pause does), and the narration starting stops this. It keeps no place of its
    own. The time counts as listening (logHear). */
-const RCV={audio:audioGuard(new Audio()),clips:{},miss:new Set(),hash:new Map(),box:null,list:[],i:-1,on:false};
+const RCV={audio:audioGuard(new Audio()),clips:{},miss:new Set(),hash:new Map(),box:null,list:[],i:-1,on:false,wait:0,stuck:false,mir:false};
+const RCV_WAIT=8000;
 RCV.audio.preload="auto";
 const rcvHash=t=>{t=String(t).replace(/\s+/g," ").trim();let h=RCV.hash.get(t);if(!h)RCV.hash.set(t,h=sha256(t).slice(0,10));return h}; // tools/recap_voice.mjs hashOf makes the same one
 const rcvSrc=h=>R(V2(`audio/recaps/${h}.mp3`));
 /* the book's clip list, once a visit; a failed try is asked for again by the next page or when the signal's back. Never waited for */
 function rcvLoad(c){if(!c.recapVoice||RCV.clips[c.id]||!offNet())return true;RCV.clips[c.id]="asked";
-  audFresh().then(()=>fetch(c.root+(c.id==="pmp"?"audio/v2/recaps/clips.json":"audio/recaps/clips.json"),{cache:"no-cache"})).then(r=>r.ok?r.json():r.status===404?{}:null).catch(()=>null).then(j=>{if(j&&typeof j==="object")RCV.clips[c.id]=j;else delete RCV.clips[c.id];rcvSync()});return true}
+  audFresh().then(()=>fetch(c.root+(c.id==="pmp"?"audio/v2/recaps/clips.json":"audio/recaps/clips.json"),{cache:"no-cache"})).then(r=>r.ok?r.json():r.status===404?{}:null).catch(()=>null).then(j=>{if(j&&typeof j==="object"){RCV.clips[c.id]=j;const dir=c.root+(c.id==="pmp"?"audio/v2/recaps/":"audio/recaps/");Object.keys(j).forEach(h=>{if(j[h]&&j[h][1])AUD.recs[dir+h+".mp3"]=j[h][1]})}else delete RCV.clips[c.id];rcvSync()});return true}
 const rcvBtn=what=>COURSE.recapVoice?`<button type="button" class="btn ghost small rcv" data-what="${esc(what)}" hidden></button>`:"";
 const rcvBoxes=()=>[$("rcatch"),$("recapcard"),$("wpanel")].filter(b=>b&&b.querySelector(".rcv"));
-const rcvHas=t=>{const C=RCV.clips[COURSE.id],h=rcvHash(t);return !!C&&C[h]>0&&!RCV.miss.has(COURSE.id+h)};
+const rcvHas=t=>{const C=RCV.clips[COURSE.id],h=rcvHash(t),x=C&&C[h];return !!x&&(Array.isArray(x)?x[0]:x)>0&&!(AUDIO_REMOTE_ONLY&&AU(rcvSrc(h))===rcvSrc(h))&&!RCV.miss.has(COURSE.id+h)}; // no take, and no copy on this site: nothing to play. A plain number is a list saved before 12/29, whose takes are in the old manifest
 /* a card's lines and the elements they're in: {t, h, el}. shown: only what's on the screen, in the order it's read */
 function rcvList(box,shown){const at=(q,f)=>[...box.querySelectorAll(q)].filter(e=>!shown||e.getClientRects().length).map(el=>{const t=f?f(el):el.textContent.trim();return {t,h:rcvHash(t),el}});
   const here=at(".where"),who=at(".wwho li",el=>`${el.querySelector("b").textContent}. ${el.querySelector(".wwl").textContent}`),head=who.length?at(".wsub").slice(-1):[];
@@ -906,20 +953,25 @@ function rcvMark(){const x=RCV.list[RCV.i];document.querySelectorAll(".rcvon").f
 function rcvTap(box){const a=RCV.audio;if(RCV.on&&RCV.box===box){rcvPause();return}
   const L=rcvList(box,true);if(!L.length)return;const cur=RCV.box===box&&RCV.list[RCV.i],k=cur?L.findIndex(x=>x.h===cur.h):-1; // paused: on from there, with More open or closed since
   if(NAR.soft)softEnd("recap");NAR.listening=false;if(!NAR.audio.paused)NAR.audio.pause(); // its pause handler saves the place
-  RCV.box=box;RCV.list=L;RCV.on=true;if(k>=0&&!a.ended){RCV.i=k;rcvGo()}else rcvClip(k>=0?k+1:0)}
+  RCV.box=box;RCV.list=L;RCV.on=true;if(k>=0&&RCV.stuck)rcvClip(k);else if(k>=0&&!a.ended){RCV.i=k;rcvGo()}else rcvClip(k>=0?k+1:0)}
 /* play the clip at i, from the tap or from the last one's ended: src and play() in the same turn */
-function rcvClip(i){const x=RCV.list[i],a=RCV.audio;if(!x){rcvStop();return}RCV.i=i;a.src=AU(rcvSrc(x.h));rcvGo();
+function rcvClip(i){const x=RCV.list[i],a=RCV.audio;if(!x){rcvStop();return}RCV.i=i;RCV.stuck=RCV.mir=false;a.src=AU(rcvSrc(x.h));rcvGo();
   const nx=RCV.list[i+1];if(nx)try{fetch(AU(rcvSrc(nx.h)),{mode:"no-cors",priority:"low"}).catch(()=>{})}catch(e){}} // the next one is on its way while this one plays
-function rcvGo(){const a=RCV.audio,i=RCV.i,box=RCV.box;a.playbackRate=NAR.rate;const p=a.play();if(p)p.catch(e=>{if(e&&e.name==="NotAllowedError"&&RCV.on&&RCV.box===box&&RCV.i===i)rcvPause()});rcvMark();rcvSync();rcvMedia()}
-function rcvPause(){RCV.on=false;RCV.audio.pause();rcvSync();rcvMedia()}
-function rcvStop(){if(!RCV.box)return;const was=RCV.on;RCV.on=false;RCV.box=null;RCV.list=[];RCV.i=-1;if(was||!RCV.audio.paused)RCV.audio.pause();rcvMark();rcvSync();narMedia();narMsState()}
+function rcvGo(){const a=RCV.audio,i=RCV.i,box=RCV.box;a.playbackRate=NAR.rate;const p=a.play();if(p)p.catch(e=>{if(e&&e.name==="NotAllowedError"&&RCV.on&&RCV.box===box&&RCV.i===i)rcvPause()});rcvMark();rcvSync();rcvMedia();rcvWait()}
+/* no sound for RCV_WAIT while it should be playing: the mirror, once a clip, and then Listen again, with the place kept. A mirror that didn't answer either isn't kept for the rest of the visit */
+function rcvWait(){clearTimeout(RCV.wait);RCV.wait=setTimeout(()=>{const a=RCV.audio,s=a.src;if(!RCV.on||!a.paused&&a.readyState>2&&a.currentTime>0)return; /* it's playing after all */if(AUD.log)AUD.log("recap clip stuck "+audLocalRel(s));
+  if(audRemote(s)&&s===audCanon(s)&&!RCV.mir&&offNet()){RCV.mir=AUD.mirror=true;a.src=audVia(s);rcvGo();return}
+  if(RCV.mir)AUD.mirror=false;RCV.stuck=true;rcvPause()},RCV_WAIT)}
+function rcvPause(){RCV.on=false;clearTimeout(RCV.wait);RCV.audio.pause();rcvSync();rcvMedia()}
+function rcvStop(){if(!RCV.box)return;const was=RCV.on;RCV.on=RCV.stuck=false;clearTimeout(RCV.wait);RCV.box=null;RCV.list=[];RCV.i=-1;if(was||!RCV.audio.paused)RCV.audio.pause();rcvMark();rcvSync();narMedia();narMsState()}
 /* the lock screen: its buttons work this while it's the last thing that played (narration's handlers, below, ask RCV.box first) */
 function rcvMedia(){if(!("mediaSession" in navigator))return;try{navigator.mediaSession.metadata=new MediaMetadata({title:"Story so far",artist:COURSE.full_title||COURSE.title,album:CH?`Chapter ${CH.num}`:"",artwork:[{src:"/icons/icon-512.png",sizes:"512x512",type:"image/png"}]});navigator.mediaSession.playbackState=RCV.on?"playing":"paused";navigator.mediaSession.setPositionState()}catch(e){}}
-function rcvKey(k){if(k==="play"){if(!RCV.on){RCV.on=true;RCV.audio.ended?rcvClip(RCV.i+1):rcvGo()}}else if(k==="pause")rcvPause();else if(k==="stop")rcvStop()} // the rest (skips, the scrubber) have nothing to do here
+function rcvKey(k){if(k==="play"){if(!RCV.on){RCV.on=true;RCV.stuck?rcvClip(RCV.i):RCV.audio.ended?rcvClip(RCV.i+1):rcvGo()}}else if(k==="pause")rcvPause();else if(k==="stop")rcvStop()} // the rest (skips, the scrubber) have nothing to do here
 {const a=RCV.audio;a.addEventListener("playing",()=>logHear());["pause","ended"].forEach(ev=>a.addEventListener(ev,()=>logHear())); // settled before the next clip takes the element
   a.addEventListener("ended",()=>{if(RCV.on)rcvClip(RCV.i+1)});
   a.addEventListener("pause",()=>{if(RCV.on&&a.paused&&!a.ended)rcvPause()}); // a call, or the headphones came out
-  a.addEventListener("timeupdate",()=>{if(RCV.box&&!RCV.box.isConnected)rcvStop()}); // whatever took the card off the page
+  a.addEventListener("waiting",()=>{if(RCV.on)rcvWait()});
+  a.addEventListener("timeupdate",()=>{if(a.currentTime>0&&!a.paused)clearTimeout(RCV.wait);if(RCV.box&&!RCV.box.isConnected)rcvStop()}); // whatever took the card off the page
   a.addEventListener("error",()=>{const x=RCV.list[RCV.i];if(!x)return;if(offNet())RCV.miss.add(COURSE.id+x.h);rcvStop()}); // audioGuard has tried the mirror and this site: no clip, so no button
   addEventListener("online",()=>{RCV.miss.clear();if(COURSE)rcvLoad(COURSE);rcvSync()});addEventListener("offline",rcvSync)}
 /* a phone tab left in memory and brought back days later counts as a return too */
@@ -934,8 +986,8 @@ function labsDone(c,st){const L=labsOf(c);return !L.length||(!!window.HalcyonLab
    in the chapter never locks */
 function labLocked(c,st,l){const i=l.after?c.scenes.findIndex(s=>s.id===l.after):-1;if(i<0||store.get("spoilers",false)||(st||{}).doneAt||window.HalcyonLab&&HalcyonLab.done(l,((st||{}).labs||{})[l.id])||c.scenes.slice(0,i+1).every((_,k)=>((st||{}).picks||{})[k]!==undefined))return false;
   return !heardPast(c,"s"+i)}
-function labsMount(){const L=labsOf(CH);S.labs=S.labs||{};if(!window.HalcyonLab)return;L.forEach((l,k)=>{const el=document.getElementById("lab-"+l.id);if(el)HalcyonLab.mount(el,l,S.labs[l.id]||(S.labs[l.id]={q:{}}),{R,paras,mentor:l.mentor||MENTOR_FULL(),k,n:L.length,
-  save:(lab,st,justDone)=>{save();if(labsDone(CH,S))labUnqueue(CH.num);if(justDone){renderRail();const ct=$("page").querySelector(".contents .secs");if(ct)ct.outerHTML=secListHTML()}}})})}
+function labsMount(only){const L=labsOf(CH);S.labs=S.labs||{};if(!window.HalcyonLab)return;L.forEach((l,k)=>{if(only&&!only.includes(l.id))return;const el=document.getElementById("lab-"+l.id);if(el)HalcyonLab.mount(el,l,S.labs[l.id]||(S.labs[l.id]={q:{}}),{R,paras,mentor:l.mentor||MENTOR_FULL(),k,n:L.length,
+  save:(lab,st,justDone)=>{recHide(S,"_t",{...(S._t||{}),[l.id]:1}); /* the reader did this one: labJoin */const moved=(save()||[]).filter(id=>id!==l.id);if(moved.length)labsMount(moved);if(labsDone(CH,S))labUnqueue(CH.num);if(justDone){renderRail();const ct=$("page").querySelector(".contents .secs");if(ct)ct.outerHTML=secListHTML()}}})})}
 /* the Audiobook can't do a lab, so listening to a chapter that has one saves it here (in the synced listening record) until it's done */
 function labsWaiting(){const q=lget().labq||[];return TRACKS.full.list().filter(c=>q.includes(c.num)&&labsOf(c).length&&!labsDone(c,c.num===(TRACK==="full"&&CH?CH.num:-1)?S:load("full",c.num)))}
 function labQueue(n){const c=TRACKS.full.list().find(x=>x.num===n);if(!c||!labsOf(c).length||labsDone(c,load("full",n)))return;const q=lget().labq||[];if(!q.includes(n))lput({labq:[...q,n].sort((a,b)=>a-b)},true)}
@@ -1017,7 +1069,7 @@ function freshMock(mode){const all=mockQuestions(MOCK_FORM).filter(q=>mode!=="ha
    loadMock then finds none of the saved ids and gives no attempt. The start page says why. Finished scores are in the history, on their own key. */
 function mockGone(f){const st=store.get("c"+mockKey(f),null);if(!st||!Array.isArray(st.order)||!st.order.length||loadMock(f))return "";
   return st.submitted?"This exam has new questions since you last took it. Your score is still on your Progress page.":"This exam has new questions now, so the attempt you'd started is closed. Any scores you've finished are still on your Progress page."}
-function loadMock(f){const st=store.get("c"+mockKey(f),null);if(!st||!Array.isArray(st.order))return null;const ids=new Set(mockQuestions(f).map(q=>q.id));const order=st.order.filter(id=>ids.has(id));if(!order.length)return null;if(order.length!==st.order.length){const keep=new Set(order),prune=o=>Object.fromEntries(Object.entries(o||{}).filter(([k])=>keep.has(k)));st.order=order;st.ans=prune(st.ans);st.flagged=prune(st.flagged);st.part=prune(st.part);st.cur=Math.min(st.cur||0,order.length-1)}return qPrune(st,Object.fromEntries(mockQuestions(f).map(q=>[q.id,q])))}
+function loadMock(f){const st=store.get("c"+mockKey(f),null);if(!st||!Array.isArray(st.order))return null;const ids=new Set(mockQuestions(f).map(q=>q.id));const order=st.order.filter(id=>ids.has(id));if(!order.length)return null;if(order.length!==st.order.length){const keep=new Set(order),prune=o=>Object.fromEntries(Object.entries(o||{}).filter(([k])=>keep.has(k)));st.order=order;st.ans=prune(st.ans);st.flagged=prune(st.flagged);st.part=prune(st.part);st.cur=Math.min(st.cur||0,order.length-1)}return exBase(qPrune(st,Object.fromEntries(mockQuestions(f).map(q=>[q.id,q]))),mockKey(f))}
 /* case studies (PMP, 2026-10-25): a mock part may carry cases:[{id,title,text[]}] for its whole form, an item points at one with case:"id",
    and cq is its place in the case. freshMock keeps a case's items together in cq order as one block wherever the shuffle puts it, the
    scenario shows above each of them (open or folded as the reader last left it), the review shows it once above the run, and a break
@@ -1028,7 +1080,22 @@ function mockCaseOf(q){return q&&q.case?(q.cases||[]).find(c=>c.id===q.case)||nu
 function mockCase(q,qs){const cs=mockCaseOf(q);if(!cs)return "";const L=qs.filter(x=>x.case===q.case).sort((x,y)=>(x.cq||0)-(y.cq||0)),k=L.indexOf(q)+1;
   return `<details class="qpass qmcase"${MCASE_OPEN?" open":""}><summary><span class="kicker">${esc(cs.label||COURSE.caseLabel||"Case study")}${k&&L.length>1?`, question ${k} of ${L.length}`:""}</span> <b>${esc(cs.title||"Case")}</b></summary>${paras([].concat(cs.text||[]))}</details>`}
 function mockBreaks(byId){const o=MS.order,cs=k=>(byId[o[k]]||{}).case;return (COURSE.mockBreaks||[]).map(b=>{while(b>0&&b<o.length&&cs(b)&&cs(b)===cs(b-1))b++;return b})}
-function persistMock(){if(MOCK_FORM===SIT_F&&MS&&MS.sitting)return sitPersist();const f=MOCK_FORM||1,k=mockKey(f);if(MS&&MS.order&&!MS.submitted)store.set("lastplace."+COURSE.id,{t:"mock",f});store.set("c"+k,MS);store.set("cur",COURSE.base+900);if(SYNC){const copy=JSON.parse(JSON.stringify(MS));clearTimeout(syncTimer);syncTimer=setTimeout(()=>{delete SPEND[k];SYNC(k,copy)},600);SPEND[k]=[k,copy]}}
+/* one exam in two tabs: see recBase. An answer is one thing with its unfinished pick (part). The joins return false when this tab's page is out of date (handed in, or begun again, in the other tab): the saved
+   copy is taken and drawn, and the write is off */
+const exSnap=H=>exJ([H.ans||{},H.part||{},H.flagged||{}]);
+const exBase=(H,k)=>{if(H){recBase(H,PROF.key("c"+k),exSnap(H));recHide(H,"_l",1)}return H},exLand=(H,k,rec)=>recLand(H,PROF.key("c"+k),exJ(rec||H),exSnap(H)),exMoved=(H,k)=>recMoved(H,PROF.key("c"+k));
+// another attempt is saved. The newer one is the one to be on, except when this tab's never got written at all (_l: storage was full) and has more answers in it: then nobody handed it in, and it stays
+const exTake=(m,sv)=>String(sv.startedAt)>String(m.startedAt)&&(!!m._l||Object.keys(m.ans||{}).length<=Object.keys(sv.ans||{}).length);
+function exJoin(m,sv){const [a0,p0,f0]=JSON.parse(m._b||"[{},{},{}]"),pack=(a,p)=>{const o={};[[a,"a"],[p,"p"]].forEach(([x,n])=>Object.entries(x||{}).forEach(([id,v])=>{(o[id]=o[id]||{})[n]=v}));return o},r=recMap(pack(a0,p0),pack(m.ans,m.part),pack(sv.ans,sv.part));
+  m.ans={};const P={};Object.entries(r).forEach(([id,x])=>{if(x.a!==undefined)m.ans[id]=x.a;if(x.p!==undefined)P[id]=x.p});if(Object.keys(P).length)m.part=P;else delete m.part;m.flagged=recMap(f0,m.flagged,sv.flagged)}
+function mockJoin(){const k=mockKey(MOCK_FORM||1);if(!MS||!exMoved(MS,k))return true;const sv=loadMock(MOCK_FORM||1);if(!sv)return true;const other=sv.startedAt!==MS.startedAt;
+  if(other?exTake(MS,sv):sv.submitted&&!MS.submitted){MS=sv;render();return false}
+  if(other||MS.submitted)return true;
+  exJoin(MS,sv);MS.elapsed=Math.max(+MS.elapsed||0,+sv.elapsed||0);MS.breaksTaken=[...new Set([...(sv.breaksTaken||[]),...(MS.breaksTaken||[])])];recBase(MS,PROF.key("c"+k),exSnap(sv));return true}
+addEventListener("storage",e=>{try{if(!COURSE||TRACK!=="mock"||!MOCK_FORM||!mockIn()||e.key!==PROF.key("c"+mockKey()))return;
+  if(!MS){const sv=loadMock(MOCK_FORM);if(sv&&!sv.submitted){MS=sv;render()}return} // the start page is up and the other tab has started
+  const was=exSnap(MS);if(mockJoin()&&exSnap(MS)!==was)render()}catch(err){console.error(err)}});
+function persistMock(){if(MOCK_FORM===SIT_F&&MS&&MS.sitting)return sitPersist();if(!MS)return true;if(!mockJoin())return false;const f=MOCK_FORM||1,k=mockKey(f);if(MS&&MS.order&&!MS.submitted)store.set("lastplace."+COURSE.id,{t:"mock",f});store.set("c"+k,MS);exLand(MS,k);store.set("cur",COURSE.base+900);if(SYNC){const copy=JSON.parse(JSON.stringify(MS));clearTimeout(syncTimer);syncTimer=setTimeout(()=>{delete SPEND[k];SYNC(k,copy)},600);SPEND[k]=[k,copy]}return true}
 // f: the form to open. Left out with two or more forms, it opens the picker; with one form, that form.
 function openMock(f,n){clearInterval(mockTimer);TRACK="mock";if(!mockIn()){MOCK_FORM=f===undefined?null:f;MS=null;mockWait(()=>openMock(f,n));top();return} /* MOCK_FORM now, so the address the page writes while it loads is the one asked for */if(f===SIT_F)SIT_N=Math.max(0,Math.min(n|0,SITS().length-1));const forms=mockForms();
   if(!(f===SIT_F&&SIT())&&!forms.some(x=>x.f===f))f=forms.length>1?null:(forms[0]?forms[0].f:1);if(hasMock()){libTouch(f==null?{t:"mock"}:f===SIT_F?{t:"mock",f,s:SIT_N}:{t:"mock",f});store.set("track","mock")}MOCK_FORM=f;MS=f==null?null:f===SIT_F?loadSit():loadMock(f);render();top()}
@@ -1050,7 +1117,7 @@ function mockRender(){if(!mockIn())return mockWait(render);
   if(!MS){const bank=qs;{const qs=homeQs(bank),cut=qs.length<bank.length;const sc=qs.filter(scoredQ).length,pre=qs.length-sc,minsOf=(q,a)=>Math.round((cut?homeSecs(q,a):MOCK_LIMIT())/60),mins=minsOf(qs,bank),hmins=minsOf(qs.filter(scoredQ),bank.filter(scoredQ)),brk=(COURSE.mockBreaks||[]).length?`, optional breaks after ${qs.some(q=>q.case)?"about ":""}questions ${COURSE.mockBreaks.join(" and ")}`:"";
     $("page").innerHTML=`<div class="kicker">${back}Practice Exam</div><h1>${esc(multi?label:(COURSE.mockTitle||"Practice exam"))}</h1><div class="story"><p>${qs.length} questions${pre?`, ${sc} of them scored`:""}. ${esc(mockAbout(qs,cut))}</p></div>${(t=>t?`<div class="callout" id="mockgone"><p>${esc(t)}</p></div>`:"")(mockGone(MOCK_FORM))}${homeBox(bank)}
     <div class="grid2"><div class="card"><h3>Exam mode</h3><p>${mins} minutes, the timer runs${brk}, results and explanations at the end.${pre?` All ${qs.length} questions. ${pre} of them are unscored pretest items mixed in like the ones on the real exam, and the results show which.`:""}</p><button class="btn" id="exam" type="button">Start exam mode</button></div>${pre&&sc?`<div class="card"><h3>Handbook mode</h3><p>Only the ${sc} scored questions in ${hmins} minutes, the timer runs. The ${pre} pretest items are left out.</p><button class="btn ghost" id="handbook" type="button">Start handbook mode</button></div>`:""}<div class="card"><h3>Practice mode</h3><p>No timer. See the answer and ${midMentor(MENTOR())}'s explanation after each question.</p><button class="btn ghost" id="practice" type="button">Start practice mode</button></div></div>`;
-    const go=mode=>()=>{MS=freshMock(mode);persistMock();render()};
+    const go=mode=>()=>{const sv=loadMock(MOCK_FORM);MS=sv&&!sv.submitted?sv:recBase(freshMock(mode),PROF.key("c"+mockKey(MOCK_FORM)),exSnap({}));persistMock();render()}; // the other tab may have started it since this page was drawn
     $("exam").onclick=go("exam");$("practice").onclick=go("practice");if($("handbook"))$("handbook").onclick=go("handbook");if($("allforms"))$("allforms").onclick=()=>openMock();
     if($("examhome"))$("examhome").onchange=e=>{store.set("examhome."+COURSE.id,e.target.checked);render();$("examhome").focus()};return}}
   if(MS.submitted)return mockResults(byId);
@@ -1076,7 +1143,7 @@ function mockRender(){if(!mockIn())return mockWait(render);
 // practice mode: an answer that's whole but never checked still counts at the end
 const mockHeld=byId=>Object.entries(MS.part||{}).filter(([id,v])=>byId[id]&&qDone(byId[id],v));
 function mockBlank(byId){return MS.order.length-Object.keys(MS.ans).length-mockHeld(byId).length}
-function mockSubmit(){clearInterval(mockTimer);const byId={};mockQuestions(MOCK_FORM).forEach(q=>byId[q.id]=q);mockHeld(byId).forEach(([id,v])=>qPut(MS,byId[id],v));MS.submitted=true;MS.finishedAt=new Date().toISOString();persistMock();
+function mockSubmit(){if(!MS||MS.submitted||!mockJoin())return;clearInterval(mockTimer);const byId={};mockQuestions(MOCK_FORM).forEach(q=>byId[q.id]=q);mockHeld(byId).forEach(([id,v])=>qPut(MS,byId[id],v));MS.submitted=true;MS.finishedAt=new Date().toISOString();persistMock();
   const byTask={},sc=[];let ans=0,pre=0;
   MS.order.forEach(id=>{const q=byId[id];if(!q)return;if(!scoredQ(q)){pre++;return}sc.push(q);if(MS.ans[id]===undefined)return;ans++;byTask[q.task]=byTask[q.task]||[0,0];byTask[q.task][1]++;byTask[q.task][0]=r1(byTask[q.task][0]+qCred(q,MS.ans[id]))});
   const {right,total}=qTally(sc,q=>MS.ans[q.id]);
@@ -1115,7 +1182,7 @@ function mockResults(byId){
   const pg=$("page");
   pg.querySelectorAll("[data-lesson]").forEach(b=>b.onclick=()=>openLesson(+b.dataset.lesson));
   [$("allforms"),$("allforms2")].forEach(b=>{if(b)b.onclick=()=>openMock()});
-  $("again").onclick=()=>{if(confirm("Start a new practice exam? Your results above will be replaced.")){const k=mockKey();MS=null;store.set("c"+k,null);if(SYNC)SYNC(k,{});render()}};
+  $("again").onclick=()=>{if(!mockJoin())return;if(confirm("Start a new practice exam? Your results above will be replaced.")){const k=mockKey();MS=null;store.set("c"+k,null);if(SYNC)SYNC(k,{});render()}};
 }
 /* ===== full sitting (LSAT, 2026-10-25) =====
    A course whose courses.js entry has mockSitting:{sections:[form numbers, in order],minutes,breakAfter,breakMinutes} also offers
@@ -1169,13 +1236,23 @@ function sitClean(st){const C=SIT();if(!C||!st||!st.sitting||!Array.isArray(st.s
   st.sec=Math.min(Math.max(0,st.sec|0),st.secs.length-1);st.cur=Math.min(Math.max(0,st.cur|0),st.secs[st.sec].order.length-1);st.ans=st.ans||{};qPrune(st,Object.fromEntries(st.secs.flatMap(s=>mockQuestions(s.f)).map(q=>[q.id,q])));st.flagged=st.flagged||{};st.breakUsed=Math.max(0,+st.breakUsed||0);
   if(!st.submitted){const s=st.secs[st.sec];if(st.onBreak){if(!st.breakAt)st.breakAt=now-st.breakUsed*1000}else if(!s.t0)s.t0=now-s.elapsed*1000}
   return st}
-function loadSit(){return sitClean(store.get("c"+sitKey(),null))}
+function loadSit(){return exBase(sitClean(store.get("c"+sitKey(),null)),sitKey())}
 // another tab's copy is newer than the one this tab holds
 function sitStale(){const saved=store.get("c"+sitKey(),null);return !!(saved&&(saved.upd||0)>((MS&&MS.upd)||0))}
-function sitPersist(){const k=sitKey();if(sitStale()){MS=loadSit();render();return false} // never overwrite a newer copy: take it
-  if(MS)MS.upd=Math.max(Date.now(),(MS.upd||0)+1);if(MS&&MS.secs&&!MS.submitted)store.set("lastplace."+COURSE.id,{t:"mock",f:SIT_F,s:SIT_N});store.set("c"+k,MS);store.set("cur",COURSE.base+900);
+/* the clocks and the section are those of whichever copy has got further. An answer given here before this tab knew a section was closed is kept. False when this page isn't the one to be on any more; it's
+   been drawn again by then */
+const sitFar=x=>x.sec*2+(x.onBreak?0:1);
+function sitJoin(){const k=sitKey();if(!MS){if(!sitStale())return true;MS=loadSit();render();return false}if(!exMoved(MS,k))return true;
+  const raw=store.get("c"+k,null),sv=loadSit(),take=x=>{MS=x;render();return false};if(!sv)return MS.submitted&&raw&&raw.reset?take(null):true;
+  if(sv.startedAt!==MS.startedAt)return exTake(MS,sv)?take(sv):true;if(MS.submitted)return true;if(sv.submitted)return take(sv);
+  const was=[MS.sec,!!MS.onBreak],far=sitFar(sv)>=sitFar(MS);exJoin(MS,sv);if(far){["secs","sec","onBreak","breakAt","breakUsed","breakDone"].forEach(x=>MS[x]=sv[x]);if(was[0]!==sv.sec)MS.cur=sv.cur}
+  MS.upd=Math.max(MS.upd||0,sv.upd||0);recBase(MS,PROF.key("c"+k),exSnap(sv));if(was[0]===MS.sec&&was[1]===!!MS.onBreak)return true;sitPersist();render();return false}
+// what the other tab wrote, on this tab's page; false when nothing changed
+function sitHear(){if(!MS)return !sitJoin();if(!exMoved(MS,sitKey()))return false;const was=exSnap(MS);if(!sitJoin())return true;if(exSnap(MS)===was)return false;render();return true}
+function sitPersist(){const k=sitKey();if(!sitJoin())return false;
+  if(MS)MS.upd=Math.max(Date.now(),(MS.upd||0)+1);if(MS&&MS.secs&&!MS.submitted)store.set("lastplace."+COURSE.id,{t:"mock",f:SIT_F,s:SIT_N});store.set("c"+k,MS);exLand(MS,k);store.set("cur",COURSE.base+900);
   if(SYNC){const copy=JSON.parse(JSON.stringify(MS));clearTimeout(sitSyncT);sitSyncT=setTimeout(()=>{delete SPEND[k];SYNC(k,copy)},600);SPEND[k]=[k,copy]}return true}
-addEventListener("storage",e=>{try{if(!COURSE||!sitOn()||e.key!==PROF.key("c"+sitKey())||!sitStale())return;MS=loadSit();render()}catch(err){console.error(err)}});
+addEventListener("storage",e=>{try{if(!COURSE||!sitOn()||e.key!==PROF.key("c"+sitKey()))return;sitHear()}catch(err){console.error(err)}});
 function sitById(){const m={};(MS&&MS.secs||[]).forEach(s=>mockQuestions(s.f).forEach(q=>m[q.id]=q));return m}
 const SIT_WORDS=["","One","Two","Three","Four","Five","Six"];
 // seconds left on the clock that's running now (the open section's or the break's)
@@ -1191,18 +1268,18 @@ function sitAdvance(now){const C=SIT();if(!C||!MS||!MS.secs||MS.submitted)return
     if(MS.sec+1>=MS.secs.length){sitFinish();break}sitAfter(end)}
   return moved}
 function sitStep(){if(!sitOn()||!MS||!MS.sitting||MS.submitted){clearInterval(mockTimer);return}
-  if(sitStale()){MS=loadSit();render();return}
+  if(sitHear())return;
   const now=Date.now();if(sitAdvance(now)){sitPersist();render();top();return}
   const t=fmtTime(sitLeft(now));["sittime","breaktime","mocktime"].forEach(id=>{const e=$(id);if(e)e.textContent=t})}
 function sitTick(){clearInterval(mockTimer);if(!MS||!MS.sitting||MS.submitted)return;mockTimer=setInterval(sitStep,1000)}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&MS&&MS.sitting&&!MS.submitted&&sitOn())sitStep()}); // back from away: catch up at once
 // the reader closes the open section early
-function sitEndSection(){clearInterval(mockTimer);const C=SIT(),now=Date.now(),s=MS.secs[MS.sec];s.elapsed=Math.min(C.limF(MS.secs[MS.sec].f),Math.max(0,Math.floor((now-s.t0)/1000)));s.ended=true;
+function sitEndSection(){if(!sitJoin())return;clearInterval(mockTimer);const C=SIT(),now=Date.now(),s=MS.secs[MS.sec];s.elapsed=Math.min(C.limF(MS.secs[MS.sec].f),Math.max(0,Math.floor((now-s.t0)/1000)));s.ended=true;
   if(MS.sec+1>=MS.secs.length)sitFinish();else sitAfter(now);sitPersist();render();top()}
-function sitSkipBreak(){clearInterval(mockTimer);sitBreakEnd(Date.now());sitPersist();render();top()}
+function sitSkipBreak(){if(!sitJoin())return;clearInterval(mockTimer);sitBreakEnd(Date.now());sitPersist();render();top()}
 function sitScore(byId){return MS.secs.map(s=>{const byTask={};const sc=[];let answered=0,pre=0;s.order.forEach(id=>{const q=byId[id];if(!q)return;if(!scoredQ(q)){pre++;return}sc.push(q);byTask[q.task]=byTask[q.task]||[0,0];byTask[q.task][1]++;if(MS.ans[id]===undefined)return;answered++;byTask[q.task][0]=r1(byTask[q.task][0]+qCred(q,MS.ans[id]))});const {right,total,pts}=qTally(sc,q=>MS.ans[q.id]);return{f:s.f,right,answered,total,pts,qr:qSum(sc,q=>MS.ans[q.id]),qn:sc.length,pre,byTask,secs:s.elapsed,uns:sitUns(s.f)}})} // qr of qn: the section in questions, what the whole test adds up (a judgment section shows points)
 // closes the sitting and records it once (a second tab that gets here late finds it recorded and takes that copy)
-function sitFinish(){const saved=store.get("c"+sitKey(),null);if(saved&&saved.submitted&&saved.startedAt===MS.startedAt){MS=sitClean(saved);return}
+function sitFinish(){const saved=store.get("c"+sitKey(),null);if(saved&&saved.submitted&&saved.startedAt===MS.startedAt){MS=loadSit();return}
   MS.submitted=true;MS.onBreak=false;MS.finishedAt=new Date().toISOString();MS.secs.forEach(s=>s.ended=true);
   const rows=sitScore(sitById()),sum=x=>rows.reduce((t,r)=>t+(r.uns?0:r[x]),0); // the unscored section stays out of the sitting's totals
   rows.forEach((r,j)=>{const k=mockHistKey(r.f),H=store.get("c"+k,null)||{list:[]};if(!Array.isArray(H.list))H.list=[];H.list.push({at:MS.finishedAt,mode:"exam",f:r.f,right:r.right,answered:r.answered,total:r.total,pre:r.pre,byTask:r.byTask,secs:r.secs,sit:true,sec:j+1,...(SIT_N?{sn:SIT_N+1}:{}),...(r.uns?{unscored:true}:{})});store.set("c"+k,H);if(SYNC)SYNC(k,H)});
@@ -1223,7 +1300,7 @@ function sitRender(){const C=SIT(),N=MS&&MS.secs?MS.secs.length:C.secs.length,mi
     $("page").innerHTML=`<div class="kicker">${back}Practice Exam</div><h1>${esc(C.label)}</h1><div class="story"><p>This is the whole test in one go, in the order you'll get on test day. ${C.secs.some((_,k)=>C.lim(k)!==C.limit)?"Each section has its own clock, the same as test day.":`You get ${mins} minutes a section.`} Time's up? On you go, ready or not, and that section's closed. No pausing, even if you close the tab.${brkOn?` Want a breather? There's a ${bm} minute break after section ${C.after}.`:""} You'll see your total raw score at the end, plus how you did on each part.${C.uns.length?` ${C.uns.length>1?`${SIT_WORDS[C.uns.length]} sections don't`:"One section doesn't"} count toward it, the same as test day, and you won't know which until you're done. So treat every section as if it counts.`:""}</p></div>
      <ol class="story sitplan listin">${C.secs.map((f,k)=>`<li>${C.uns.length?esc(sitType(f)):lab(f)}: ${mockQuestions(f).length} questions, ${Math.round(C.lim(k)/60)} minutes.${brkOn&&C.after===k+1?` Then ${bm} minutes off, if you want it.`:""}</li>`).join("")}</ol>
      ${last?`<p class="prog">${lastLine(last).replace("Last attempt","Last sitting")}</p>`:""}<div class="bar"><button class="btn" id="sitstart" type="button">Start the full sitting</button></div>`;
-    $("sitstart").onclick=()=>{MS=freshSit();sitPersist();render();top()};$("allforms").onclick=()=>openMock();return}
+    $("sitstart").onclick=()=>{MS=recBase(freshSit(),PROF.key("c"+sitKey()),exSnap({}));sitPersist();render();top()};$("allforms").onclick=()=>openMock();return}
   if(MS.submitted)return sitResults();
   if(MS.onBreak){const d=MS.sec;
     $("page").innerHTML=`<div class="kicker">Practice exam · ${esc(C.label)} · Break</div><h1>Break</h1><div class="story"><p>${note?esc(note)+" ":`Section ${d} is done. `}Stretch, grab some water, you've got ${bm} minutes. Section ${d+1} kicks off by itself when this hits zero, or tap below if you're ready now. ${d<2?"Section 1 is":`Sections ${sitList(d)} are`} locked, same as test day.</p></div>
@@ -1238,9 +1315,9 @@ function sitRender(){const C=SIT(),N=MS&&MS.secs?MS.secs.length:C.secs.length,mi
    <div class="bar"><button class="btn ghost" id="prev" type="button" ${i===0?"disabled":""}>Back</button><button class="btn" id="nextq" type="button">${i+1<s.order.length?"Next":`Finish section ${n}`}</button><label class="chk"><input type="checkbox" id="flagq" ${MS.flagged[q.id]?"checked":""}> Flag for review</label></div>
    <details class="navgrid"><summary>Section ${n} questions (${s.order.length-un()} answered, ${s.order.filter(id=>MS.flagged[id]).length} flagged)</summary><div>${s.order.map((id,k)=>`<button type="button" data-q="${k}" class="nq ${MS.ans[id]!==undefined?"done":""} ${MS.flagged[id]?"flag":""} ${k===i?"now":""}">${k+1}</button>`).join("")}</div></details>
    <div class="bar"><button class="btn ghost" id="sitend" type="button">End section ${n} now</button></div>`;
-  const pg=$("page");pg.querySelectorAll("input[name=mq]").forEach(r=>r.onchange=()=>{if(sitStale()){MS=loadSit();render();return}MS.ans[q.id]=+r.value;sitPersist();navSync()});
-  if(QT.kind(q))QT.wire(pg,q,"mq",v=>{if(sitStale()){MS=loadSit();render();return}qPut(MS,q,v);sitPersist();navSync()});
-  $("flagq").onchange=e=>{if(sitStale()){MS=loadSit();render();return}MS.flagged[q.id]=e.target.checked;sitPersist()};const mc=pg.querySelector(".qmcase");if(mc)mc.ontoggle=()=>{MCASE_OPEN=mc.open};
+  const pg=$("page");pg.querySelectorAll("input[name=mq]").forEach(r=>r.onchange=()=>{MS.ans[q.id]=+r.value;sitPersist();navSync()});
+  if(QT.kind(q))QT.wire(pg,q,"mq",v=>{qPut(MS,q,v);sitPersist();navSync()});
+  $("flagq").onchange=e=>{MS.flagged[q.id]=e.target.checked;sitPersist()};const mc=pg.querySelector(".qmcase");if(mc)mc.ontoggle=()=>{MCASE_OPEN=mc.open};
   $("prev").onclick=()=>{MS.cur=Math.max(0,i-1);if(sitPersist())render()};
   $("nextq").onclick=()=>{if(i+1>=s.order.length)return end();MS.cur=i+1;if(sitPersist()){render();top()}};
   pg.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{MS.cur=+b.dataset.q;if(sitPersist())render()});
@@ -1258,7 +1335,7 @@ function sitResults(){const byId=sitById(),all=sitScore(byId).map((r,k)=>({...r,
    <h2>Review</h2>${MS.secs.map(review).join("")}
    <div class="bar"><button class="btn" id="sitagain" type="button">Take a new full sitting</button><button class="btn ghost" id="allforms2" type="button">All practice exams</button></div>`;
   [$("allforms"),$("allforms2")].forEach(b=>{if(b)b.onclick=()=>openMock()});
-  $("sitagain").onclick=()=>{if(confirm("Start over with a new sitting? These results go away.")){MS=null;store.set("c"+sitKey(),{reset:true,upd:Date.now()});if(SYNC)SYNC(sitKey(),{});render()}}}
+  $("sitagain").onclick=()=>{if(!sitJoin())return;if(confirm("Start over with a new sitting? These results go away.")){MS=null;store.set("c"+sitKey(),{reset:true,upd:Date.now()});if(SYNC)SYNC(sitKey(),{});render()}}}
 
 
 /* ===== timed Argumentative Writing (LSAT, 2026-11-08) =====
@@ -1285,7 +1362,17 @@ const WR_PICKS=[["strong","Strong"],["mid","In between"],["weak","Weak"]];
 function wrAdvance(c,now){let moved=false;if(c.phase==="pre"&&now-c.t0>=WR_PRE*1000){c.phase="write";c.w0=c.t0+WR_PRE*1000;moved=true;WR_NOTE="Fifteen minutes are up. Time to write."}
   if(c.phase==="write"&&!c.locked&&now-c.w0>=WR_WRITE*1000){c.locked=true;moved=true;WR_NOTE="Time's up. Your essay is saved and locked."}return moved}
 function wrLeft(c,now){return c.phase==="pre"?WR_PRE-Math.floor((now-c.t0)/1000):c.phase==="write"&&!c.locked?WR_WRITE-Math.floor((now-c.w0)/1000):0}
-function wrSaveNow(){clearTimeout(wrSaveT);wrSaveT=null;const id=WR_VIEW,p=id&&wrPrompt(id);if(!p||!WR_CUR)return;const v=wrGet(id);v.cur=WR_CUR;wrPut(id,v)}
+/* the run on screen and the saved one: see recBase. The words typed here win over the words typed there. Finished, or begun again, in the other tab: this run is over, and if something was typed here that
+   the other tab never had it goes in with the past attempts. False: the page has to be drawn again */
+function wrJoin(id){const c=WR_CUR;if(!recMoved(c,wrKey(id)))return true;const v=wrGet(id),sv=v.cur,b=JSON.parse(c._b);
+  if(sv&&sv.startedAt===c.startedAt){const o={};new Set([...Object.keys(sv),...Object.keys(c)]).forEach(k=>{const x=recOne(b[k],c[k],sv[k]);if(x!==undefined)o[k]=x});["picks","checks"].forEach(k=>o[k]=recMap(b[k],c[k],sv[k]));o.locked=!!(c.locked||sv.locked);
+    const P=["pre","write","check"];o.phase=P[Math.max(P.indexOf(c.phase),P.indexOf(sv.phase))]||c.phase;const said0=c.essay+"\n"+c.notes,same=o.phase===c.phase&&o.locked===!!c.locked&&said0===o.essay+"\n"+o.notes;recInto(c,o);recBase(c,wrKey(id),exJ(sv));return same}
+  const over=v.list.find(a=>a.startedAt===c.startedAt);if(!over&&!(sv&&String(sv.startedAt)>String(c.startedAt)))return true;
+  const said=x=>(x.essay||"")+"\n"+(x.notes||"");if(said(c)!==said(b)&&!v.list.some(a=>said(a)===said(c))){wrFile(v,c);wrPut(id,v)}WR_CUR=null;return false}
+function wrFile(v,c){v.list.push({at:new Date().toISOString(),startedAt:c.startedAt,words:wrWords(c.essay),notes:c.notes||"",essay:c.essay||"",picks:c.picks||{},checks:c.checks||{}});if(v.list.length>20)v.list=v.list.slice(-20)}
+function wrSaveNow(quiet){clearTimeout(wrSaveT);wrSaveT=null;const id=WR_VIEW,p=id&&wrPrompt(id);if(!p||!WR_CUR)return;const same=wrJoin(id);
+  if(WR_CUR){const v=wrGet(id);v.cur=WR_CUR;wrPut(id,v);recLand(WR_CUR,wrKey(id),exJ(v),exJ(WR_CUR))}
+  if(!same&&quiet!==true&&TRACK==="writing"&&WR_VIEW===id)renderWriting(id)}
 let WR_CUR=null; // the run on screen, kept in step with every keystroke
 function wrSoon(){clearTimeout(wrSaveT);wrSaveT=setTimeout(wrSaveNow,2000)}
 addEventListener("pagehide",()=>{try{if(TRACK==="writing"&&WR_CUR)wrSaveNow()}catch(e){}});
@@ -1304,7 +1391,7 @@ function wrHistHTML(p,list,openFirst){if(!list.length)return "";const D=wrData()
 function wrCardHTML(){const D=wrData();if(!D)return "";return `<div class="card mockform wrcard" data-formcard="writing"><h3>Argumentative Writing</h3><p>The essay part of the test: 15 minutes to plan, 35 to write, then a self check. It isn't scored, and it stays on this device.</p><button class="btn" type="button" id="wropen">Open Argumentative Writing</button></div>`}
 function openWriting(view){clearInterval(mockTimer);renderWriting(view);top()}
 function renderWriting(view){const D=wrData();if(!D){renderHome();return}setTimeout(ambSync,0);clearInterval(wrTimer);
-  if(WR_CUR&&WR_VIEW)wrSaveNow(); // flush what was typed before this screen redraws or another opens
+  if(WR_CUR&&WR_VIEW)wrSaveNow(true); // flush what was typed before this screen redraws or another opens
   TRACK="writing";CH=null;WR_VIEW=view&&(view==="sample"||wrPrompt(view))?view:null;WR_CUR=null;setTimeout(navSync,0);$("railgame").hidden=true;$("mockcard").hidden=true;
   const pg=$("page"),crumb=`<div class="kicker"><button class="linkbtn" type="button" id="wrhome">${esc(COURSE.title)}</button> › ${WR_VIEW?`<button class="linkbtn" type="button" id="wrall">Argumentative Writing</button>`:"Argumentative Writing"}</div>`,
     wire=()=>{$("wrhome").onclick=()=>{renderHome();top()};if($("wrall"))$("wrall").onclick=()=>openWriting(null)};
@@ -1323,7 +1410,7 @@ function renderWriting(view){const D=wrData();if(!D){renderHome();return}setTime
     wire();if($("wrtry"))$("wrtry").onclick=()=>openWriting(p.id);$("wrback").onclick=()=>openWriting(null);return}
   const p=wrPrompt(WR_VIEW),V=wrGet(p.id);let c=V.cur;
   if(c&&c.phase!=="check"&&wrAdvance(c,Date.now())){V.cur=c;wrPut(p.id,V)} // whatever ran out while away
-  WR_CUR=c;
+  WR_CUR=c?recBase(c,wrKey(p.id),exJ(c)):null;
   const head=(lab,sub)=>`<div class="wrhead" id="wrhead"><div><div class="kicker m0">${lab}</div><b>${esc(p.title)}</b></div><div class="wrclock"><span class="big" id="wrtime" role="timer">${fmtTime(wrLeft(c,Date.now())).replace(/^0:/,"")}</span><div class="prog">${sub}</div></div></div>`;
   if(!c){
     pg.innerHTML=`${crumb}<h1>${esc(p.title)}</h1><div class="story"><p>${esc(p.question)}</p><p>You get 15 minutes to read the prompt and plan in a notes box, the same as test day. You can move on to writing after five of them. Then you get 35 minutes to write. The clocks keep running if you leave the page, so start when you've got the full fifty minutes.</p></div>
@@ -1361,7 +1448,7 @@ function renderWriting(view){const D=wrData();if(!D){renderHome();return}setTime
   wire();pg.querySelectorAll(".wrtrait input").forEach(r=>r.onchange=()=>{c.picks=c.picks||{};c.picks[r.closest("[data-trait]").dataset.trait]=r.value;wrSaveNow()});
   pg.querySelectorAll("[data-chk]").forEach(b=>b.onchange=()=>{c.checks=c.checks||{};c.checks[b.dataset.chk]=b.checked;wrSaveNow()});
   if($("wrsamp"))$("wrsamp").onclick=()=>openWriting("sample");
-  $("wrsave").onclick=()=>{const v=wrGet(p.id);v.list.push({at:new Date().toISOString(),startedAt:c.startedAt,words:wrWords(c.essay),notes:c.notes||"",essay:c.essay||"",picks:c.picks||{},checks:c.checks||{}});if(v.list.length>20)v.list=v.list.slice(-20);v.cur=null;wrPut(p.id,v);WR_CUR=null;WR_NOTE="saved";renderWriting(p.id);top()}}
+  $("wrsave").onclick=()=>{if(!wrJoin(p.id)&&!WR_CUR){renderWriting(p.id);return}const v=wrGet(p.id);wrFile(v,c);v.cur=null;wrPut(p.id,v);WR_CUR=null;WR_NOTE="saved";renderWriting(p.id);top()}}
 
 /* ===== final assessment and certificate of completion (PMP, 2026-10-11) =====
    The end-of-course assessment rides the mock exam's code path: the same question shape (final/pmp.js, like mock/*.js), one question per
@@ -1383,13 +1470,20 @@ function finalQuestions(){const all=[];(finalBank(COURSE)||[]).forEach(p=>p.ques
 function finalById(){const m={};finalQuestions().forEach(q=>m[q.id]=q);return m}
 function courseDone(){const L=TRACKS.full.list(),n=Math.max(L.length,COURSE.planned||0),done=L.filter(c=>chapterProgress("full",c)==="done").length;return {done,n,all:n>0&&done===n}}
 async function finalLoad(){const c=COURSE;if(!c.final)return false;if(!finalBank(c))await loadScripts([R(c.final)]);return !!finalBank(c)}
-async function openFinal(){clearInterval(mockTimer);TRACK="final";store.set("track","final");const c=COURSE;await finalLoad();if(COURSE!==c)return;FS=finalGet().cur;if(FS&&FS.ans)qPrune(FS,finalById());FINAL_SHOW=null;render();top()}
+async function openFinal(){clearInterval(mockTimer);TRACK="final";store.set("track","final");const c=COURSE;await finalLoad();if(COURSE!==c)return;FS=finalGet().cur;if(FS&&FS.ans)exBase(qPrune(FS,finalById()),FINAL_KEY());FINAL_SHOW=null;render();top()}
 async function openCert(){clearInterval(mockTimer);TRACK="cert";const c=COURSE;await finalLoad();if(COURSE!==c)return;render();top()}
 function finalId(){return "HL-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,5).toUpperCase().padEnd(3,"0")}
 function freshFinal(preview){const qs=finalQuestions(),id=finalId(),O=window.HalcyonOrder;
   O.build([{key:"final"+id,items:qs.filter(q=>!QT.kind(q)).map(q=>({id:"fo"+id+q.id,n:q.opts.length,correct:q.a}))}]);const opt={};qs.forEach(q=>{if(!QT.kind(q))opt[q.id]=O.get("fo"+id+q.id,q.opts.length)});
   return {id,order:O.perm("final"+id,qs.length).map(i=>qs[i].id),opt,ans:{},flagged:{},cur:0,preview:!!preview,startedAt:new Date().toISOString()}}
-function finalSaveCur(){const F=finalGet();F.cur=FS;finalPut(F)}
+/* the attempt on screen and the saved one: see recBase. False: it was handed in, or another was begun, in the other tab, and that's what's drawn */
+function finalJoin(){if(!FS||!exMoved(FS,FINAL_KEY()))return true;const F=finalGet(),sv=F.cur;if(F.list.some(a=>a.id===FS.id)){FINAL_SHOW=FS.id;FS=null;render();return false}
+  if(!sv||!sv.ans)return true;if(sv.id!==FS.id){if(!exTake(FS,sv))return true;FS=exBase(sv,FINAL_KEY());render();return false}
+  exJoin(FS,sv);recBase(FS,PROF.key("c"+FINAL_KEY()),exSnap(sv));return true}
+/* start: the attempt the other tab has begun since this page was drawn (was: the one saved then), or a new one */
+function finalStart(preview,was){const c=finalGet().cur;FS=c&&c.id!==was?exBase(c,FINAL_KEY()):recBase(freshFinal(preview),PROF.key("c"+FINAL_KEY()),exSnap({}));finalSaveCur();render();top()}
+addEventListener("storage",e=>{try{if(!COURSE||TRACK!=="final"||!FS||e.key!==PROF.key("c"+FINAL_KEY()))return;const was=exSnap(FS);if(finalJoin()&&exSnap(FS)!==was)render()}catch(err){console.error(err)}});
+function finalSaveCur(){if(!finalJoin())return false;const F=finalGet();F.cur=FS;finalPut(F);exLand(FS,FINAL_KEY(),F);return true}
 /* SHA-256 (FIPS 180-4), small and synchronous so the certificate and the #verify page compute the same code anywhere */
 function sha256(str){const rr=(x,n)=>(x>>>n)|(x<<(32-n)),P=[];for(let c=2;P.length<64;c++)if(P.every(p=>c%p))P.push(c);
   const frac=x=>((x-Math.floor(x))*4294967296)>>>0,K=P.map(p=>frac(Math.cbrt(p)));let H=P.slice(0,8).map(p=>frac(Math.sqrt(p)));
@@ -1400,7 +1494,7 @@ function sha256(str){const rr=(x,n)=>(x>>>n)|(x<<(32-n)),P=[];for(let c=2;P.leng
 function finalCode(id,date,hours){return sha256(`${String(id).trim().toUpperCase()}|${date}|${hours}`).slice(0,16).toUpperCase().match(/.{4}/g).join("-")}
 function logHoursNow(){const R=logRows(COURSE),secs=R.length?R[R.length-1].run:0;return {secs,hours:(Math.floor(secs/360)/10).toFixed(1),from:R.length?R[0].d:"",to:R.length?R[R.length-1].d:""}} // rounded down to a tenth of an hour
 function longDay(d){const [y,m,x]=String(d).split("-").map(Number);return new Date(y,m-1,x).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric"})}
-function finalSubmit(){const byId=finalById(),F=finalGet(),pass=COURSE.finalPass||70;let right=0;const dom={},task={};
+function finalSubmit(){if(!finalJoin())return;const byId=finalById(),F=finalGet(),pass=COURSE.finalPass||70;let right=0;const dom={},task={};
   FS.order.forEach(id=>{const q=byId[id];if(!q)return;dom[q.domain]=dom[q.domain]||[0,0];task[q.task]=task[q.task]||[0,0];dom[q.domain][1]++;task[q.task][1]++;const g=qCred(q,FS.ans[id]);right=r1(right+g);dom[q.domain][0]=r1(dom[q.domain][0]+g);task[q.task][0]=r1(task[q.task][0]+g)}); // a rating item counts from 0 to 1, like the practice exam
   const total=FS.order.length,date=dayKey(Date.now()),L=logHoursNow();
   const a={id:FS.id,at:new Date().toISOString(),date,right,total,pass:right*100>=pass*total,preview:!!FS.preview,dom,task,secs:L.secs,hours:L.hours,logFrom:L.from,logTo:L.to,code:finalCode(FS.id,date,L.hours),order:FS.order,ans:FS.ans,...(FS.part?{part:FS.part}:{})};
@@ -1417,14 +1511,14 @@ function finalRender(){setTimeout(ambSync,0); // render() runs navSync; a deferr
   const qs=finalQuestions(),byId=finalById(),F=finalGet(),cd=courseDone(),pass=COURSE.finalPass||70;
   if(!COURSE.final||!qs.length){$("page").innerHTML=`<div class="kicker">Final assessment</div><h1>Final assessment</h1><div class="story"><p>${finalSoon()?FINAL_SOON:"This course doesn't have a final assessment yet."}</p></div>`;return}
   if(FINAL_SHOW){const a=F.list.find(x=>x.id===FINAL_SHOW);if(a)return finalResults(a,byId);FINAL_SHOW=null}
-  if(!FS){const last=F.list[F.list.length-1],cert=certAttempt();
+  if(!FS){const last=F.list[F.list.length-1],was=(F.cur||{}).id,cert=certAttempt();
     $("page").innerHTML=`<div class="kicker">${esc(COURSE.full_title||COURSE.title)} · Final assessment</div><h1>Final assessment</h1>
      <div class="story"><p>${qs.length} questions, weighted like the PMP exam outline: People, Process, and Business Environment, with predictive, agile, and hybrid situations mixed in. You need ${pass} percent to pass.</p><p>No timer. Retake it as many times as you want, and every attempt mixes up the question order and the answer order. At the end you get a score for each exam area, a list of chapters to go back to, and the reasoning behind every answer.</p></div>
      ${cd.all?"":`<div class="callout finallock"><b>It opens when you've finished all ${cd.n} chapters.</b> You've finished ${cd.done} so far. <button class="linkbtn" type="button" id="fpreview">Preview it anyway</button> <span class="prog">(a preview attempt doesn't count toward the certificate)</span></div>`}
      ${cd.all?`<div class="bar"><button class="btn" type="button" id="fstart">${F.list.length?"Take it again":"Start the final assessment"}</button>${last?`<button class="btn ghost" type="button" id="flast">See your last results</button>`:""}${cert?`<button class="btn ghost" type="button" id="fcert">Your certificate</button>`:""}</div>`:last?`<div class="bar"><button class="btn ghost" type="button" id="flast">See your last results</button></div>`:""}
      ${finalHistHTML(F.list)}`;
-    const st=$("fstart");if(st)st.onclick=()=>{FS=freshFinal(false);finalSaveCur();render();top()};
-    const pv=$("fpreview");if(pv)pv.onclick=()=>{FS=freshFinal(true);finalSaveCur();render();top()};
+    const st=$("fstart");if(st)st.onclick=()=>finalStart(false,was);
+    const pv=$("fpreview");if(pv)pv.onclick=()=>finalStart(true,was);
     const fl=$("flast");if(fl)fl.onclick=()=>{FINAL_SHOW=last.id;render();top()};const fc=$("fcert");if(fc)fc.onclick=()=>openCert();return}
   const i=Math.min(FS.cur||0,FS.order.length-1),q=byId[FS.order[i]];if(!q){FS=null;finalSaveCur();return finalRender()}
   const chosen=FS.ans[q.id],ord=QT.kind(q)?[]:FS.opt[q.id]||[...Array(q.opts.length).keys()];
@@ -1438,9 +1532,9 @@ function finalRender(){setTimeout(ambSync,0); // render() runs navSync; a deferr
   if(QT.kind(q))QT.wire($("page"),q,"fq",v=>{qPut(FS,q,v);finalSaveCur()});
   $("fflag").onchange=e=>{FS.flagged[q.id]=e.target.checked;finalSaveCur()};
   $("fprev").onclick=()=>{FS.cur=Math.max(0,i-1);finalSaveCur();render()};
-  $("fnextq").onclick=()=>{if(i+1>=FS.order.length){if(confirm(left()?`Submit now? ${left()} unanswered.`:"Submit the assessment?"))finalSubmit();return}FS.cur=i+1;finalSaveCur();render();top()};
+  $("fnextq").onclick=()=>{if(!finalJoin())return;if(i+1>=FS.order.length){if(confirm(left()?`Submit now? ${left()} unanswered.`:"Submit the assessment?"))finalSubmit();return}FS.cur=i+1;finalSaveCur();render();top()};
   $("page").querySelectorAll("[data-fq]").forEach(b=>b.onclick=()=>{FS.cur=+b.dataset.fq;finalSaveCur();render()});
-  $("fsubmit").onclick=()=>{if(confirm(left()?`Submit now? ${left()} unanswered.`:"Submit the assessment?"))finalSubmit()};
+  $("fsubmit").onclick=()=>{if(!finalJoin())return;if(confirm(left()?`Submit now? ${left()} unanswered.`:"Submit the assessment?"))finalSubmit()};
   $("fquit").onclick=()=>{finalSaveCur();FS=null;render();top()}}
 function finalHistHTML(list){if(!list.length)return "";return `<h2>Your attempts</h2><div class="tablewrap"><table><tr><th>Date</th><th>Score</th><th>Result</th></tr>${list.slice().reverse().map(a=>`<tr><td>${esc(logDay(a.date))}</td><td class="num">${a.right}/${a.total} (${Math.round(a.right/a.total*100)}%)</td><td>${a.pass?"Passed":"Not yet"}${a.preview?" · preview":""}</td></tr>`).join("")}</table></div>`}
 function finalResults(a,byId){const pct=Math.round(a.right/a.total*100),pass=COURSE.finalPass||70,rv=finalRevisit(a),qs=(a.order||[]).map(id=>byId[id]).filter(Boolean),cert=a.pass&&!a.preview,mine=qPrune({ans:a.ans,part:a.part},byId);
@@ -1452,7 +1546,7 @@ function finalResults(a,byId){const pct=Math.round(a.right/a.total*100),pass=COU
    ${qs.length?`<h2>Review</h2><details class="finalreview"><summary>Show every question with explanations</summary>${qs.map((q,k)=>`<div class="qitem">${figHTML(q.fig)}<p><b>${k+1}.</b> ${q.q}</p>${qReview(q,mine,"fo"+a.id+q.id)}<p class="qwhy">${q.why} <span class="tag">${q.task} ${esc(TASKNAMES[q.task]||"")}</span></p></div>`).join("")}</details>`:""}`;
   $("page").querySelectorAll("[data-flesson]").forEach(b=>b.onclick=()=>openLesson(+b.dataset.flesson));
   const fc=$("fcert");if(fc)fc.onclick=()=>openCert();
-  $("fagain").onclick=()=>{FINAL_SHOW=null;FS=freshFinal(a.preview&&!courseDone().all);finalSaveCur();render();top()};
+  const was=(finalGet().cur||{}).id;$("fagain").onclick=()=>{FINAL_SHOW=null;finalStart(a.preview&&!courseDone().all,was)};
   $("fback").onclick=()=>{FINAL_SHOW=null;render();top()}}
 function certAttempt(){const L=finalGet().list.filter(a=>a.pass&&!a.preview);return L[L.length-1]||null}
 function certNameGet(F){return store.get("certname."+COURSE.id,"")||F.name||USERNAME||""}
@@ -1921,6 +2015,11 @@ function meStarted(c){if(libStarted(c))return true;const r=bdgGet(c);if(r&&Objec
 function meLoad(c){const jobs=[bdgLoad(c).catch(()=>null)];
   if(!whole(c))jobs.push(bookWhole(c));
   return Promise.all(jobs)}
+/* a started book with no badges record at all was read before it had badges (12/29). badgeCheck only looks at the open book, so the profile said "0 of 30" until the reader went back to it. What they've
+   earned is worked out here the same way, and goes in as the first check does: all of it a backfill (back:1), so nothing ever toasts for it */
+function meBadges(c){const HB=window.HalcyonBadges,def=bdgDefs(c);if(!HB||!def||!whole(c)||bdgGet(c))return;const was=COURSE;
+  try{withCourse(c,()=>{courseMeta(c);if(!TRACKS.full.list().length)return;const F=courseFacts(),ev=HB.evaluate(def,F,c.target),now=Date.now(),{rec}=HB.apply(null,ev.got,now);
+    rec.snap={ready:ev.ready.value,parts:HB.parts(ev.ready),ch:[F.chapters.filter(x=>x.done).length,F.planned],at:now};bdgPut(rec,c)})}catch(e){console.error(e)}finally{courseMeta(was)}}
 /* one started book: chapters finished, readiness, badges earned, time spent */
 function meBook(c,cur){const HB=window.HalcyonBadges,rec=bdgGet(c),got=(rec&&rec.got)||{},def=bdgDefs(c);
   return withCourse(c,()=>{const L=whole(c)?TRACKS.full.list():[],planned=Math.max(c.planned||0,L.length); // part of a book counts as none: the snapshot below stands in
@@ -2023,6 +2122,7 @@ async function renderMe(){setTimeout(ambSync,0);TRACK="me";CH=null;$("railgame")
   const ask=ONLINE&&!ME.asked?(ME.asked=true,api("/api/me").then(r=>{if(r&&r.ok&&r.me)ME.srv=r.me}).catch(()=>{})):null;
   await Promise.all([...(started.length?started.map(meLoad):[bdgLoad(HOMEBOOK).catch(()=>null)]),ask]);
   if(TRACK!=="me")return;
+  started.forEach(meBadges);
   const books=started.map(c=>meBook(c,cur)).sort((a,b)=>(b.pct-a.pct)||(b.earned.length-a.earned.length)||(b.last-a.last));
   const name=meName(),av=meAvatar(),pickB=av&&av.kind==="card"&&books.find(b=>b.c.id===av.course),head=pickB||books[0]||meBook(HOMEBOOK,cur);
   const t=head.c.full_title||head.c.title,card=(head.def&&head.def.idCard)||{};
@@ -2106,10 +2206,13 @@ async function narSkip(dir){const a=NAR.audio;
   if(NAR.page==="book"&&NAR.book){await bookMarks();const {ed,n}=NAR.book;const L=(MARKS.full[n]&&MARKS.full[n][ed]||[]).map(x=>x[1]);const t=a.currentTime||0;
     if(dir>0){const s=L.find(x=>x>t+1);if(s!=null&&s<(a.duration||1e9)-2){seekTo(s,"next");narSavePos(true);return}const nx=Object.keys(BOOK.full).map(Number).filter(k=>k>n&&BOOK.full[k][ed]).sort((x,y)=>x-y)[0];if(nx)bookPlay(ed,nx,0);return}
     const s=L.filter(x=>x<t-3).pop();if(s!=null||t>3){seekTo(s!=null?s:0,"prev");narSavePos(true);return}
-    const pv=Object.keys(BOOK.full).map(Number).filter(k=>k<n&&BOOK.full[k][ed]).sort((x,y)=>y-x)[0];if(pv)bookPlay(ed,pv,0);else a.currentTime=0;return}
+    const pv=Object.keys(BOOK.full).map(Number).filter(k=>k<n&&BOOK.full[k][ed]).sort((x,y)=>y-x)[0];if(pv)bookPlay(ed,pv,0);else seekTo(0,"prev");return}
   if(TRACK==="full"&&CH&&S){const L=steps(CH),cur=L[S.pos];if(dir>0&&cur&&cur.k==="scene"&&S.picks[cur.i]===undefined)return;const p=S.pos+dir;if(p>=0&&p<L.length&&secOpen(p))fullGo(p);return}
   if(TRACK==="ref"&&CH&&S){if(dir>0){const b=$("next")||$("go");if(b)b.click()}else if(S.step>=0){S.step--;save();render();top()}}}
-function narSavePos(now){const a=NAR.audio,ct=NAR.soft?NAR.soft.t:a.currentTime;if(!a.src||!(ct>0))return;const t=+ct.toFixed(1),dur=a.duration||0;
+/* whose clip is in the element: book, chapter and page. A page is named before its clip is loaded, and a pause from the page (or the book) before it can arrive in between, late in WebKit (12/29).
+   Without this the old clip's second was saved as the new page's place, and as chapter 2 has the same key in every book, as the new book's */
+const narOwn=()=>NAR.page==="book"&&NAR.book?`${COURSE.id}|book|${NAR.book.ed}|${NAR.book.n}`:`${COURSE.id}|${NAR.key}|${NAR.page}`;
+function narSavePos(now){const a=NAR.audio,ct=NAR.soft?NAR.soft.t:a.currentTime;if(!a.src||!(ct>0)||NAR.own!==narOwn())return;const t=+ct.toFixed(1),dur=a.duration||0;
   if(NAR.page==="book"&&NAR.book)lput({book:{ed:NAR.book.ed,n:NAR.book.n,t,dur,at:Date.now()}},now);
   else if(NAR.page&&NAR.key&&NAR.page!=="car")lput({page:{key:NAR.key,pid:NAR.page,t,at:Date.now()}},now);}
 function narTick(){if(Date.now()-lsaveAt>5000){lsaveAt=Date.now();narSavePos(false)}}
@@ -2142,12 +2245,15 @@ window.__diag=DIAG;window.__player={seekTo:(p,w)=>seekTo(p,w),dflush:()=>dflush(
    so a resume retry can't drag the audio back after the reader scrubs. Before the element has metadata, iOS ignores currentTime, so the
    target is held and applied on loadedmetadata, canplay and playing, then re-checked on seeked and a few times after, until it sticks.
    A seek belongs to the clip it was made on (12/29): one left waiting used to fire on the next page's clip, and start it in the middle or at its end. */
+/* It's over once the clock has reached it. What's left of its listeners only puts the clock back if the element drops it (iOS, within a few seconds, and only back toward the top), never after the
+   reader has listened on: in WebKit a skip's last listener could wait for the next play, minutes later, and throw a finished chapter played again to the last skip (12/29) */
+function seekDrop(){NAR.seekTok++;NAR.want=null}
 function seekTo(pos,why){const a=NAR.audio;pos=+pos;if(NAR.soft&&why!=="stall"&&pos>=0)NAR.soft.t=pos; // a skip or scrub while soft paused moves the remembered spot
   dlog("seek",{why:why||"",to:+(pos||0).toFixed(2),src:audTail(a.src)});plog("seekTo "+(+pos).toFixed(1)+" src="+audTail(a.src));if(!(pos>=0))return;
-  const tok=++NAR.seekTok,clip=a.src?audClip(a.src):"",mine=()=>{if(tok!==NAR.seekTok)return false;if(!clip||audClip(a.src)===clip)return true;NAR.want=null;NAR.seekTok++;return false};NAR.want=pos;const near=()=>Math.abs((a.currentTime||0)-pos)<1.5;let tries=0;
+  const tok=++NAR.seekTok,clip=a.src?audClip(a.src):"",mine=()=>{if(tok!==NAR.seekTok)return false;if(!clip||audClip(a.src)===clip)return true;NAR.want=null;NAR.seekTok++;return false};NAR.want=pos;const near=()=>Math.abs((a.currentTime||0)-pos)<1.5;let tries=0,got=0;const over=()=>got&&(Date.now()-got>5000||a.currentTime>pos-1.5);
   const apply=()=>{if(!mine())return;if(a.readyState<1||!a.duration)return;const t=Math.min(pos,Math.max(0,a.duration-0.5));if(Math.abs(a.currentTime-t)>0.4){const b=a.currentTime;try{a.currentTime=t}catch(e){}dlog("seek:set",{from:+b.toFixed(2),to:+t.toFixed(2),now:+(a.currentTime||0).toFixed(2)})}};
-  const check=()=>{if(!mine())return;if(near()){NAR.want=null;dlog("seek:ok",{at:+a.currentTime.toFixed(2)});return}if(++tries>8){dlog("seek:gave_up",{want:pos,at:+(a.currentTime||0).toFixed(2)});NAR.want=null;return}apply();setTimeout(check,350)};
-  ["loadedmetadata","canplay","playing","seeked"].forEach(ev=>a.addEventListener(ev,()=>{if(mine()&&!near())apply()},{once:true}));
+  const check=()=>{if(!mine())return;if(near()){NAR.want=null;got=Date.now();dlog("seek:ok",{at:+a.currentTime.toFixed(2)});return}if(++tries>8){dlog("seek:gave_up",{want:pos,at:+(a.currentTime||0).toFixed(2)});NAR.want=null;return}apply();setTimeout(check,350)};
+  ["loadedmetadata","canplay","playing","seeked"].forEach(ev=>a.addEventListener(ev,()=>{if(mine()&&!over()&&!near())apply()},{once:true}));
   if(a.readyState>=1)apply();else if(a.src&&a.networkState!==2){try{a.load()}catch(e){}} // iOS fetches nothing for a paused, never played element until asked
   setTimeout(check,350)}
 /* the playing file's length, or before its metadata loads (iOS loads nothing until play), the length the Audiobook or the saved spot recorded */
@@ -2290,12 +2396,12 @@ async function narAttach(o){o=o||{};
   {const alts=Object.keys(T).filter(k=>k===pid+"_alt"||k===pid+"_fixed"||k.startsWith(pid+"_v"));if(alts.length){ // several narrations of a page whose wording depends on the reader (tools/pages.mjs): play one that says nothing that isn't on the screen, and of those the one that covers the most of the page. Every narration of a page shares the spoken header and option letters (never page words), so the fewest unmatched words among them is that baseline; a narration with more than one word over it is reading another reader's text
     const hdr=propHeaders(),c=[[pid,NAR.map],...alts.map(k=>[k,alignWords(T[k].w,NAR.words)])],miss=([k,m])=>narMiss(T[k].w,m,hdr),base=Math.min(...c.map(miss));
     const [k,m]=c.filter(x=>miss(x)<=base+1).reduce((a,b)=>b[1].exact>a[1].exact?b:a);NAR.cands=c.map(x=>[x[0],miss(x),x[1].exact]);NAR.cands_for=k;NAR.page=k;NAR.map=m}}
-  NAR.audio.src=AU(R(V2(`audio/pages/${key}/${NAR.page}.mp3`)));NAR.audio.playbackRate=NAR.rate;
+  seekDrop();NAR.audio.src=AU(R(V2(`audio/pages/${key}/${NAR.page}.mp3`)));NAR.own=narOwn();NAR.audio.playbackRate=NAR.rate;
   {const at=o.at?o.at():null,P=lget().page;if(at!=null)seekTo(at,"tap");else if(P&&P.key===key&&P.pid===NAR.page&&P.t>2)seekTo(Math.max(0,P.t-2))}
   narUI();
   if(NAR.listening){NAR.audio.play().then(()=>{narUI();narHighlight()}).catch(()=>{NAR.listening=false;narUI()})}
 }
-NAR.audio.addEventListener("ended",()=>{if(NAR.soft){softEnd("ended");return}if(NAR.page==="book"){const {ed,n}=NAR.book;store.set(`bookdone.${BID()}.${ed}.${n}`,true);store.set(`bookpos.${BID()}.${ed}.${n}`,0);{const L=lget();if(L.book&&L.book.n===n)lput({book:null,bookAt:Date.now()},true)}const nx=Object.keys(BOOK.full).map(Number).filter(k=>k>n&&BOOK.full[k][ed]).sort((a,b)=>a-b)[0];const slept=sleepChapterEnd();if(nx&&!slept)bookPlay(ed,nx);else{NAR.listening=false;narUI()}if(TRACK==="book")renderBook();return}if(NAR.page==="car"){sleepChapterEnd();NAR.listening=false;narUI();return}cancelAnimationFrame(NAR.raf);if(NAR.cur!=null&&NAR.words[NAR.cur])NAR.words[NAR.cur].classList.remove("hl");narUI();
+NAR.audio.addEventListener("ended",()=>{seekDrop();if(NAR.soft){softEnd("ended");return}if(NAR.page==="book"){const {ed,n}=NAR.book;store.set(`bookdone.${BID()}.${ed}.${n}`,true);store.set(`bookpos.${BID()}.${ed}.${n}`,0);{const L=lget();if(L.book&&L.book.n===n)lput({book:null,bookAt:Date.now()},true)}const nx=Object.keys(BOOK.full).map(Number).filter(k=>k>n&&BOOK.full[k][ed]).sort((a,b)=>a-b)[0];const slept=sleepChapterEnd();if(nx&&!slept)bookPlay(ed,nx);else{NAR.listening=false;narUI()}if(TRACK==="book")renderBook();return}if(NAR.page==="car"){sleepChapterEnd();NAR.listening=false;narUI();return}cancelAnimationFrame(NAR.raf);if(NAR.cur!=null&&NAR.words[NAR.cur])NAR.words[NAR.cur].classList.remove("hl");narUI();
   if((NAR.page||"").replace(/_(alt|fixed|v\d+)$/,"")==="end"&&sleepChapterEnd()){NAR.listening=false;narUI();return} // the sleep timer's "End of chapter": the chapter's last page finished
   if(NAR.page==="intro"){NAR.introFor=NAR.key;narAttach();return} // the card's intro is done: on to the opening, still playing if it was
   if(!NAR.auto)return;const pid=NAR.page||"";
@@ -3051,7 +3157,7 @@ async function handoffOffer(){if(TRACK!=="full"||!CH||!S)return;const LB=lget().
   const d=document.createElement("div");d.id="handoff";d.className="handoff";d.innerHTML=`<span>🎧 You were listening at <b>${esc(pidLabel(pid,LB.n))}</b> in the Audiobook (${fmtT(LB.t)}).</span><button class="btn small" type="button" id="hojump">Pick up there</button><button class="btn small ghost" type="button" id="hox" aria-label="Dismiss">✕</button>`;
   $("page").prepend(d);$("hojump").onclick=()=>{store.set("handoff.seen",LB.at);if(NAR.page==="book")NAR.audio.pause();fullGo(k,true)};$("hox").onclick=()=>{store.set("handoff.seen",LB.at);d.remove()}}
 async function bookManifest(){bookMarks();if(BOOK&&Object.keys(BOOK.full||{}).length){if(!offNet())offBook(BOOK);return BOOK}if(NOAUD())return BOOK={full:{}};const cid=COURSE.id;await audFresh();let M;try{const r=await fetch(R(V2("audio/audiobook.json")),{cache:"no-store"});M=r.ok?await r.json():{full:{}}}catch(e){M={full:{}}}if(COURSE.id!==cid)return BOOK||{full:{}};if(!offNet())offBook(M);return BOOK=M}
-function bookPlay(ed,n,at){const M=BOOK.full[n]&&BOOK.full[n][ed];if(!M)return;if(!offNet()&&!offItem(ed,n)){NAR.listening=false;narUI();offSay(`Chapter ${n} isn't saved here and you've got no signal. Tap Save next time you're connected.`);return}libTouch({t:"book",n});labQueue(n);NAR.bsec=null;NAR.free=false;bookMarks().then(()=>narTicks());NAR.page="book";NAR.book={ed,n};NAR.key="book";NAR.audio.pause();NAR.audio.src=bookSrc(ed,n,M);NAR.audio.playbackRate=NAR.rate;
+function bookPlay(ed,n,at){const M=BOOK.full[n]&&BOOK.full[n][ed];if(!M)return;if(!offNet()&&!offItem(ed,n)){NAR.listening=false;narUI();offSay(`Chapter ${n} isn't saved here and you've got no signal. Tap Save next time you're connected.`);return}libTouch({t:"book",n});labQueue(n);NAR.bsec=null;NAR.free=false;bookMarks().then(()=>narTicks());NAR.page="book";NAR.book={ed,n};NAR.key="book";NAR.audio.pause();seekDrop();NAR.audio.src=bookSrc(ed,n,M);NAR.own=narOwn();NAR.audio.playbackRate=NAR.rate;
   if(at!=null){if(at>1)seekTo(at)}else{const LB=lget().book;const sameEd=LB&&LB.n===n&&LB.ed===ed;const pos0=sameEd?LB.t:0;
    if(pos0>5)seekTo(pos0);else NAR.audio.addEventListener("loadedmetadata",()=>{const pos=bookResumePos(ed,n,NAR.audio.duration);if(pos>5&&pos<(NAR.audio.duration-5))seekTo(pos)},{once:true})}
   NAR.listening=true;NAR.audio.play().then(()=>{narUI();narHighlight();narMedia()}).catch(()=>{});narUI();if(TRACK==="book")renderBook()}
@@ -3198,23 +3304,36 @@ const AMB_RALLY=[["wind",/\b(a mine|mined|the coffin|side of the airplane|I type
 /* Chapters 11 and 12 are the mined road, and what the road sounds like tells you nothing. So no page or lesson there gets anything but the wind, whatever its words say:
    no engine, no gravel, no hum. Only the two pages at home in January, after the race, are let out. */
 const AMB_RALLY_MINED=[["morning",/\b(the one with the rooster on it|the feed store)\b/i]];
-const AMB_BOOK={pilot:AMB_PILOT,asep:AMB_ASEP,salvage:AMB_SALVAGE,rally:AMB_RALLY}; // a book's own list; the rest share AMB_RULES (tests/book_features.test.mjs reads these keys)
-function ambFor(text,kind){const id=COURSE&&COURSE.id,brief=id==="pilot"||id==="asep",rally=id==="rally",mined=rally&&CH&&CH.num>10;if(kind==="lesson")return PMP2()?"mission":id==="salvage"?"surf":rally?(mined?"wind":"tent"):brief?"briefing":"boardroom";for(const [k,re] of (PMP2()?AMB_PMP:mined?AMB_RALLY_MINED:AMB_BOOK[id]||AMB_RULES))if(re.test(text))return k;return id==="pilot"?"briefing":id==="salvage"?"surf":rally?"wind":"office"}
-window.__amb=(t,k)=>ambFor(t,k); window.__steps=c=>stepsBase(c); // for tests/scene_extras.spec.mjs
+/* Two Minutes Dead: a list of pages (chapter.page, the ids steps() gives them), not of words: these pages share their words (every place has a door, a phone and a glass in it), and a
+   list of what to look for would say in the code what a page doesn't say yet. Everywhere that isn't named here, the lessons too, is a quiet room (boardroom). hush: no sound at all, for the grave pages. A page that turns
+   partway keeps its place's sound to the end, and the quiet starts on the next one, so the sound never knows more than the reader. party is the book's own loop (tools/ambience.py);
+   hangar is the bare concrete, testcell the cold store, coffee a kitchen or a small bar with people in it. tests/heist_ambience.test.mjs holds every page */
+const AMB_HEIST={
+  party:"1.s4 1.s5 1.b5 1.b11_3 2.s3 2.s4 2.b4_1 2.s5 2.s8 2.b8 2.s9 2.s10 2.s11 2.b11 2.end 3.b1 3.s4 3.s5 3.b5 3.s7 3.s9 6.s3 6.b3 6.s4 6.s5 6.b5 6.s6 6.b6 6.s7 6.b7 6.s8 6.s9 6.s10 6.b10 6.b10_1 6.b10_2 6.s11 6.end 7.open 7.s6 7.b6 7.s7 7.b10_1 7.b10_2 7.b10_3 7.s11 7.b11 7.b11_1 8.s6 8.s7 8.b7 8.s8 8.s9 8.s11 8.b11 8.b11_1 8.b11_2 8.b11_3 8.b11_4 9.open 9.s0 9.s1 10.b6 11.s3 11.s4 11.s5 11.s6",
+  car:"1.s3 1.b3 1.b11_4 2.s1 3.b9 3.s10 4.s4 4.b4 6.b1 6.s2 6.b2 8.s10 10.s5 10.b5 10.s6 10.s7 10.b7 10.s8 10.s9 10.b9 10.s10 10.b10",
+  wind:"2.s7 3.s6 3.b6 3.b6_1 3.b6_2 3.b6_3 3.b6_4 4.end 5.s10 5.s11 5.end 8.b5 8.end 11.b9_1 11.b9_2 11.s10 11.s11 11.end",
+  hangar:"2.s2 4.s5 5.s2 5.s3 5.b3 5.s4 5.s5 5.s6 5.s7 5.b7 5.s8 5.b8 5.s9 5.b9 5.b9_2 10.open 10.s0 10.s1 10.s2 10.s3 10.s4 10.b4 11.s9 11.b9",
+  morning:"1.end 7.b2 7.s3 7.s4 7.s5",testcell:"5.s1",coffee:"5.open 5.s0 11.s8 12.s3 12.b3 12.s4 12.s5 12.b5 12.s6 12.s7 12.s8 12.s9 12.s10 12.s11 12.end",
+  hush:"1.b11_1 1.b11_2 2.b4 3.b11 4.b10_4 5.b9_1 7.end 8.open 9.end 10.s11 10.b11_1 10.b11_2 10.end 12.b2_3 12.b2_4 12.b2_5 12.b2_6"};
+const AMB_PAGES={heist:Object.fromEntries(Object.entries(AMB_HEIST).flatMap(([k,L])=>L.split(" ").map(p=>[p,k==="hush"?"":k])))};
+const AMB_BOOK={pilot:AMB_PILOT,asep:AMB_ASEP,salvage:AMB_SALVAGE,rally:AMB_RALLY,heist:AMB_HEIST}; // a book's own list; the rest share AMB_RULES (tests/book_features.test.mjs reads these keys)
+function ambFor(text,kind,pid){const id=COURSE&&COURSE.id,P=AMB_PAGES[id];if(P)return P[(CH?CH.num:0)+"."+pid]??"boardroom";const brief=id==="pilot"||id==="asep",rally=id==="rally",mined=rally&&CH&&CH.num>10;if(kind==="lesson")return PMP2()?"mission":id==="salvage"?"surf":rally?(mined?"wind":"tent"):brief?"briefing":"boardroom";for(const [k,re] of (PMP2()?AMB_PMP:mined?AMB_RALLY_MINED:AMB_BOOK[id]||AMB_RULES))if(re.test(text))return k;return id==="pilot"?"briefing":id==="salvage"?"surf":rally?"wind":"office"}
+window.__amb=(t,k,p)=>ambFor(t,k,p); window.__steps=c=>stepsBase(c); // for tests/scene_extras.spec.mjs
 window.__ambcur=()=>AMB.cur; // for tests/rally_media.spec.mjs
 window.__ambq=()=>({hush:!!AMB.hush,loud:AMB.els.filter(a=>!a.paused&&a.volume>0).length}); // for tests/hold.spec.mjs
-function fade(a,to,ms){const from=a.volume,t0=performance.now();const step=()=>{const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k<1)requestAnimationFrame(step);else if(to===0)a.pause()};requestAnimationFrame(step)}
+// one fade at a time on an element: a new one takes over, so a fade out that was still running can't pause the next page's sound, or bring one up over a hold
+function fade(a,to,ms){const from=a.volume,t0=performance.now(),id=a.__fade=(a.__fade||0)+1;const step=()=>{if(a.__fade!==id)return;const k=Math.min(1,(performance.now()-t0)/ms);a.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k<1)requestAnimationFrame(step);else if(to===0)a.pause()};requestAnimationFrame(step)}
 function ambSync(){
   const inChapter=(TRACK==="full"||TRACK==="ref")&&CH;if(!AMB.on||!inChapter){AMB.els.forEach(a=>fade(a,0,800));AMB.cur=null;return}
   const pg=$("page");const text=[...pg.querySelectorAll(".story p, .prop")].map(e=>e.textContent).join(" ");const kind=pg.querySelector(".lesson")?"lesson":"";
-  const want=ambFor(text,kind);if(want!==AMB.cur){const old=AMB.els[AMB.i];AMB.i=1-AMB.i;const nw=AMB.els[AMB.i];nw.src=AU(`audio/amb/${want}.mp3?v=2`);nw.volume=0;nw.play().then(()=>fade(nw,AMB.vol,1500)).catch(()=>{});fade(old,0,1500);AMB.cur=want}
+  const st=TRACK==="full"&&S?steps(CH)[Math.min(S.pos,steps(CH).length-1)]:null,want=ambFor(text,kind,st&&recapPidOf(st));if(!want){if(AMB.cur!=="")AMB.els.forEach(a=>fade(a,0,1500));AMB.cur=""}else if(want!==AMB.cur||AMB.shut){AMB.shut=false;const old=AMB.els[AMB.i];AMB.i=1-AMB.i;const nw=AMB.els[AMB.i];nw.__fade=(nw.__fade||0)+1;nw.src=AU(`audio/amb/${want}.mp3?v=2`);nw.volume=0;nw.play().then(()=>{if(AMB.els[AMB.i]!==nw||AMB.cur!==want)return;if(AMB.hush)nw.pause();else fade(nw,AMB.vol,1500)}).catch(e=>{if(e&&e.name==="NotAllowedError"&&AMB.els[AMB.i]===nw&&AMB.cur===want)AMB.shut=true});/* no sound before the reader's first tap: asked again on the next page, even if it's the same place */fade(old,0,1500);AMB.cur=want}
   // chapter stings
   const isOpen=!!pg.querySelector(".chart")&&(TRACK==="full"?S.pos===0:S.step<0);const isEnd=pg.querySelector(".end-grid");const tag=`${TRACK}${CH.num}${isOpen?"o":isEnd?"e":""}`;
-  if((isOpen||isEnd)&&AMB.lastSting!==tag){AMB.lastSting=tag;AMB.sting.src=AU(isOpen?"audio/sting-open.mp3":"audio/sting-close.mp3");AMB.sting.volume=Math.min(1,AMB.vol*2.4);AMB.sting.play().catch(()=>{})}
+  if((isOpen||isEnd)&&AMB.lastSting!==tag){AMB.lastSting=tag;if(!want)return;/* a page with no sound has no sting either */AMB.sting.src=AU(isOpen?"audio/sting-open.mp3":"audio/sting-close.mp3");AMB.sting.volume=Math.min(1,AMB.vol*2.4);AMB.sting.play().catch(()=>{})}
 }
 /* a held silence on the page (timings "hold": [[start s, seconds]], tools/render_pages_gemini.py) is silent all the way: the background sound is gone
    before it starts and comes back after it. iOS ignores volume, so there it stops at the end of the fade */
-function ambHold(){const T=NAR.timings[NAR.key],P=T&&NAR.page&&T[NAR.page],a=NAR.audio,t=a.currentTime||0,q=!!(P&&P.hold&&!a.paused&&P.hold.some(([s,d])=>t>=s-1.2&&t<s+d));
+function ambHold(){const T=NAR.timings[NAR.key],P=T&&NAR.page&&T[NAR.page],a=NAR.audio,t=a.currentTime||0,q=!!(P&&P.hold&&!a.paused&&P.hold.some(([s,d])=>t>=s-1.2&&t<s+d))||NAR.page==="book"&&!a.paused&&!!AMB_PAGES[COURSE&&COURSE.id]; // the Audiobook reads on past the page that's up, holds and all: in a book whose sounds go by the page, they wait till it stops
   if(q===!!AMB.hush)return;AMB.hush=q;const el=AMB.els[AMB.i];if(!AMB.on||!AMB.cur)return;if(q){fade(el,0,600);return}
   setTimeout(()=>{if(AMB.on&&AMB.cur&&!AMB.hush&&AMB.els[AMB.i]===el)el.play().then(()=>fade(el,AMB.vol,1500)).catch(()=>{})},a.paused?700:0)}
 ["timeupdate","pause","seeked"].forEach(ev=>NAR.audio.addEventListener(ev,ambHold));
@@ -3327,8 +3446,8 @@ function openChapter(tr,n){const tok=navNext(),c=COURSE;if(REVISIT){if(REVISIT.a
   if(tr==="full"&&(!c._core||!TRACKS.full.list().find(x=>x.num===n)||c._recaps===undefined&&bookFiles(c).recaps||!c._intros&&bookFiles(c).intros&&!(window.HALCYON_INTROS||{})[c.id])){if(!chNums(c).includes(n))return;bookWait(c,`Chapter ${n}`);
     return bookOpen(c,n).then(ok=>{if(tok!==NAV||COURSE!==c)return;if(!ok||!TRACKS.full.list().find(x=>x.num===n))return bookFail(c,()=>openChapter(tr,n));buildOrders();chapterOpen(tr,n)})}
   chapterOpen(tr,n)}
-function chapterOpen(tr,n){const side=!!REVISIT&&!REVISIT.arm&&REVISIT.co===COURSE.id&&tr==="full"&&n===REVISIT.n;if(!side)libTouch({t:tr,n});if(!side)store.set("lastplace."+COURSE.id,{t:tr,n});TRACK=tr;store.set("track",tr);if(!side)store.set("lastch."+COURSE.id+"."+tr,n);CH=chapters().find(c=>c.num===n);S=load(tr,n)||(tr==="ref"?freshRef():freshFull());if(!side)store.set("cur",keyOf(tr,n));recapResumeMark();render();top();if(FIRST)bookWhole(COURSE)}
-function resetChapter(n){if(!confirm(`Reset chapter ${n}? Your progress in this chapter will be cleared.`))return;const st=TRACK==="ref"?freshRef():freshFull();if(n===CH.num){S=st;save();render();top()}else{persist(TRACK,n,st);renderRail()}}
+function chapterOpen(tr,n){const side=!!REVISIT&&!REVISIT.arm&&REVISIT.co===COURSE.id&&tr==="full"&&n===REVISIT.n;if(!side)libTouch({t:tr,n});if(!side)store.set("lastplace."+COURSE.id,{t:tr,n});TRACK=tr;store.set("track",tr);if(!side)store.set("lastch."+COURSE.id+"."+tr,n);CH=chapters().find(c=>c.num===n);S=load(tr,n)||(tr==="ref"?freshRef():freshFull());recBase(S,PROF.key("c"+keyOf(tr,n)),exJ(S));if(!side)store.set("cur",keyOf(tr,n));recapResumeMark();render();top();if(FIRST)bookWhole(COURSE)}
+function resetChapter(n){if(!confirm(`Reset chapter ${n}? Your progress in this chapter will be cleared.`))return;const st=TRACK==="ref"?freshRef():freshFull(),old=n===CH.num?S:store.get("c"+keyOf(TRACK,n),null);st.rs=((old&&old.rs)||0)+1; /* counted in its own field, so another tab's save doesn't bring the old answers back, and a clean run after a reset still earns its badge (that needs rd at 0) */if(n===CH.num){const rs=st.rs;S=recCarry(st,S);S.rs=rs;save();render();top()}else{persist(TRACK,n,st);renderRail()}}
 function renderRail(){if(TRACK==="wait"){$("railgame").hidden=true;$("mockcard").hidden=true;return}
   const rg=$("railgame");if(!TRACK||["mock","dash","practice","cast","fguide","map","review","writing","xp","book","library","about","guide","upcoming","logprint","notes"].includes(TRACK)){rg.hidden=true}else rg.hidden=false;
   $("trackname").textContent=TRACK?TRACKS[TRACK].name:"";
@@ -3429,7 +3548,7 @@ async function renderAbout(id){setTimeout(ambSync,0);if(id&&id!==COURSE.id&&!(aw
    ${(s=>s&&c.siblingNote?`<div class="callout" id="sibnote"><p>${esc(c.siblingNote)}</p><button class="linkbtn" type="button" id="aboutsib">About ${esc(s.full_title||s.title)}</button></div>`:"")(siblingOf(c))}
    <div class="story">${(c.about||[c.story||""]).map(p=>`<p>${esc(p)}</p>`).join("")}</div>
    <div class="howbox"><h2>Your choices change the story</h2><p>This is a choose-your-path story. You play ${esc(hero)}, and at each decision you make the call. What happens next, how people react, some later scenes, and how each chapter ends all follow from what you choose. After every decision, ${esc(midMentor(MENTOR_FULL()))} tells you the best answer and why, the way the exam sees it.</p>${c.textOnly?"":`<p>Want just the story? The Audiobook plays the best path from start to finish.</p>`}</div>
-   <dl class="facts"><dt>The exam</dt><dd>${esc(c.exam||"")}</dd><dt>Your mentor</dt><dd>${esc(MENTOR_SET().mentorRole||MENTOR())}</dd><dt>Length</dt><dd>${esc((c.fullHours||"").replace(/^./,x=>x.toUpperCase()))}, ${c.planned||ready} chapters${c.planned&&ready<c.planned?` (${ready} ready now, more as they're written)`:""}</dd><dt>Each chapter</dt><dd>The story, ${esc(LESSON().replace(/^The lesson$/,"the lesson"))}, the decisions, drills, and a quiz</dd>${c.mockShort?`<dt>Practice exam</dt><dd>${esc(hasMock()?c.mockShort:MOCK_SOON)}</dd>`:""}</dl>
+   <dl class="facts"><dt>The exam</dt><dd>${esc(c.exam||"")}</dd><dt>Your mentor</dt><dd>${esc(MENTOR_SET().mentorRole||MENTOR())}</dd><dt>Length</dt><dd>${esc((c.fullHours||"").replace(/^./,x=>x.toUpperCase()))}, ${c.planned||ready} chapters${c.planned&&ready<c.planned?` (${ready} ready now, more as they're written)`:""}</dd><dt>Each chapter</dt><dd>The story, ${esc(LESSON().replace(/^The lesson$/,"the lesson"))}, the decisions, drills, and a quiz</dd>${c.mockShort?`<dt>Practice exam</dt><dd>${esc(hasMock()?c.mockShort:MOCK_SOON)}</dd>`:""}${c.has?`<dt>Also in it</dt><dd><ul class="abouthas">${c.has.map(x=>`<li>${esc(x)}.</li>`).join("")}</ul></dd>`:""}</dl>
    <div class="bar"><button class="btn" id="aboutgo" type="button">${w?"Continue":"Start chapter 1"}</button>${c.textOnly?"":`<button class="btn ghost" id="aboutbook" type="button">🎧 Audiobook</button>`}</div>
    ${signupBox("about:"+c.id)}
    <p class="prog marks">${c.independence?esc(c.independence+(c.marks?" "+c.marks:"")).replace("study log",`<button class="linkbtn" type="button" id="aboutlog">study log</button>`):esc(marksLine(c))}</p>`;wireSignup();if($("aboutlog"))$("aboutlog").onclick=()=>openLog();
@@ -3445,7 +3564,7 @@ function renderUpcoming(){setTimeout(ambSync,0);TRACK="upcoming";CH=null;$("rail
   const U=window.HALCYON_UPCOMING;if(!U){$("page").innerHTML=`<h1>Coming next</h1><p class="prog">Nothing to show yet.</p>`;return}
   const S2=U.series,F=U.finale,redo=U.rewrite&&!(courseById(U.rewrite.course)||{}).retired?U.rewrite:null,fc=courseById(F.course),fn=readyCount(fc);
   const shelf=U.shelf.ids.map(courseById).filter(c=>c&&c.status==="live"&&!c.retired).map(c=>{const n=readyCount(c),left=Math.max(0,(c.planned||n)-n);
-    return `<div class="upshelf"><span class="prog">${esc(c.exam||"")}</span><b>${esc(c.full_title||c.title)}</b><p>${esc((c.about||[c.story||""])[0])}</p><p class="upstat"><span class="pill">${(U.shelf.written||[]).includes(c.id)&&!left?"Fully written":"In production"}</span><span class="prog">${(U.shelf.written||[]).includes(c.id)&&!left?`All ${n} chapters out to read. ${c.textOnly?"The audiobook comes later.":"The audiobook is being recorded, a chapter at a time."}`:`${n===1?"Chapter 1 is out":`${n} chapters out`}${left?`, ${left} more coming`:""}`}</span></p><button class="linkbtn" type="button" data-upabout="${c.id}">About this book</button></div>`}).join("");
+    return `<div class="upshelf"><span class="prog">${esc(c.exam||"")}</span><b>${esc(c.full_title||c.title)}</b><p>${esc((c.about||[c.story||""])[0])}</p><p class="upstat"><span class="pill">${(U.shelf.done||[]).includes(c.id)&&!left?"Finished":(U.shelf.written||[]).includes(c.id)&&!left?"Fully written":"In production"}</span><span class="prog">${(U.shelf.done||[]).includes(c.id)&&!left?esc(c.shelfNote||`All ${n} chapters are out and recorded.`):(U.shelf.written||[]).includes(c.id)&&!left?`All ${n} chapters out to read. ${c.textOnly?"The audiobook comes later.":"The audiobook is being recorded, a chapter at a time."}`:`${n===1?"Chapter 1 is out":`${n} chapters out`}${left?`, ${left} more coming`:""}`}</span></p><button class="linkbtn" type="button" data-upabout="${c.id}">About this book</button></div>`}).join("");
   $("page").innerHTML=`<div class="kicker"><button class="linkbtn" type="button" id="uplib">Library</button> › Coming next</div><h1>Coming next</h1><div class="story"><p>${esc(U.intro)}</p></div>
    ${upBook(U.featured,"feat")}
    <section class="upseries"><h2>${esc(S2.title)}</h2><p class="lead">${esc(S2.intro)}</p><ol class="route">${S2.books.map(b=>`<li class="${b.n===1?"now":""}"><span class="rn">${b.n}</span><span class="rt"><span class="rk"><b>${esc(b.place)}</b><span class="tag${b.n===1?" dom":""}">${esc(b.exam)}</span><span class="prog">${esc(b.status)}</span></span><span class="rl">${esc(b.line)}</span></span></li>`).join("")}</ol></section>

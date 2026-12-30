@@ -27,7 +27,7 @@ test("Library, home, About, World, Audiobook, Progress and Welcome read right wi
   await page.goto("/#heist/cast"); await expect(page.locator("#page")).toContainText("Dean Cade"); await expect(page.locator("#page")).not.toContainText("Nash"); await clean(page); // chapter 2's people wait
   await page.goto("/#heist/listen"); if (heist.textOnly) { await expect(page.locator("#page")).toContainText("isn't recorded yet"); await expect(page.locator("#page .brow")).toHaveCount(0) }
   await page.goto("/#heist/progress"); await expect(page.locator("#page h1")).toBeVisible(); await clean(page);
-  await page.goto("/#upcoming"); await expect(page.locator("#page .upshelf").first()).toBeVisible(); await expect(page.locator('[data-upabout="heist"]')).toHaveCount(0); await clean(page); // written and recorded, so it isn't still being made
+  await page.goto("/#upcoming"); await expect(page.locator("#page .upshelf").first()).toBeVisible(); await expect(page.locator('[data-upabout="heist"]')).toHaveCount(0); await clean(page); // finished, so it isn't on the page about what's coming
   await page.goto("/#me"); await expect(page.locator(".mecard .idcard")).toBeVisible(); await clean(page);
   await page.goto("/welcome"); await expect(page.locator('.book[data-book="heist"] .meta')).toHaveText("All 12 chapters out");
   if (heist.textOnly) await expect(page.locator('.book[data-book="heist"] .play')).toHaveCount(0);

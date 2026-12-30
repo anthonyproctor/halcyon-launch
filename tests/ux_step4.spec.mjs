@@ -101,7 +101,7 @@ test("badges, readiness and the Library read the same before and after the bank 
   await expect(page.locator("#page h1")).toHaveText("Practice exam 1");
   await page.goto("/#pmp/progress");
   await expect(page.locator("#readycard")).toBeVisible();
-  expect(await read()).toEqual(before);
+  await expect.poll(read, { timeout: 15_000 }).toEqual(before); // the book's badges file can land a moment after the page
   await page.goto("/#library");
   await expect(page.locator("#page .libcard").first()).toBeVisible();
   expect(await page.locator("#page").textContent()).toBe(libBefore);

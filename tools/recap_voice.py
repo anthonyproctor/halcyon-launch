@@ -250,11 +250,15 @@ class Run:
             if h not in self.items or not os.path.exists(self.mp3(h)): sys.exit(f"--accept {h}: no clip by that name in this run")
             r = self.rec(h); r.update(ok=True, hard=False, flags=[], accepted=True, md5=self.md5(h), secs=r.get("secs") or round(len(decode(self.mp3(h))) / SR, 2))
     def write(self):
-        """clips.json: every good clip of the book's present lines. Lines outside this run (--chapter, --limit) keep their entries"""
+        """clips.json, {hash: [seconds, take]}: every good clip of the book's present lines. The take is the uploaded copy's (tools/r2_sync.py puts it there): a clip that changed since loses it, so
+        the app doesn't play the old recording of new words. Lines outside this run (--chapter, --limit) keep their entries"""
         p, keep = os.path.join(self.P["out"], "clips.json"), set(self.P["keep"])
-        try: C = {h: s for h, s in json.load(open(p)).items() if h in keep and h not in self.items and os.path.exists(self.mp3(h))}
-        except (OSError, ValueError): C = {}
-        C.update({h: self.rec(h)["secs"] for h in self.items if self.good(h)}); save(p, dict(sorted(C.items())), separators=(",", ":")); save(self.sp, self.state); return C
+        try: old = {h: x if isinstance(x, list) else [x] for h, x in json.load(open(p)).items()}
+        except (OSError, ValueError): old = {}
+        C = {h: x for h, x in old.items() if h in keep and h not in self.items and os.path.exists(self.mp3(h))}
+        for h in self.items:
+            if self.good(h): t = old.get(h, [0])[1:]; C[h] = [self.rec(h)["secs"]] + (t if t and self.md5(h)[:12] == t[0] else [])
+        save(p, dict(sorted(C.items())), separators=(",", ":")); save(self.sp, self.state); return C
 
 
 def guard(run, estimate):
@@ -286,7 +290,7 @@ def main(plan):
         old = [f for f in os.listdir(P["out"]) if re.fullmatch(r"[0-9a-f]{10}\.mp3", f) and f[:10] not in set(P["keep"])]
         for f in old: os.remove(os.path.join(P["out"], f))
         log(f"{len(old)} old clips deleted")
-    log(f"\n{len(C)} clips in {os.path.join(P['out'], 'clips.json')}, {sum(C.values()) / 60:.1f} minutes. ${run.spent():.2f} spent in this run")
+    log(f"\n{len(C)} clips in {os.path.join(P['out'], 'clips.json')}, {sum(x[0] for x in C.values()) / 60:.1f} minutes. ${run.spent():.2f} spent in this run")
     for t, L in (("Listen to these: the words are right, the voice or the pitch was flagged on every try", ear), ("Left out: no clean take, or never recorded", out)):
         if not L: continue
         log(f"{t} ({len(L)})")

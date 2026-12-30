@@ -88,7 +88,7 @@ for (const c of COURSES) {
           if (lab.kind === "live") continue; // live labs fetch a real feed; skip them here
           offline++;
           for (const q of lab.questions || []) {
-            if (!q.check && typeof q.a !== "function" && ["choice", "number", "text"].includes(q.type)) return { n, lab: lab.id, q: q.id, type: q.type, a: q.a };
+            if (!q.check && typeof q.a !== "function" && ["choice", "number", "text"].includes(q.type)) return { n, lab: lab.id, q: q.id, type: q.type, a: q.a, waits: !!lab.after };
           }
         }
       }
@@ -97,6 +97,7 @@ for (const c of COURSES) {
     if (found) {
       expect(found.none, `a lab question in ${c.id} that can be checked offline`).toBeUndefined();
       const labCh = found.n, pick = found;
+      if (pick.waits) await page.evaluate(() => localStorage.setItem("halcyon.spoilers", "true")); // a book whose first lab waits for the story (Two Minutes Dead): opened the way a reader who's fine with spoilers does
       if (labCh !== 1) await page.goto(`/#${c.id}/full/${labCh}`);
       await openContents(page);
       await page.locator("#wpanel .secs button", { hasText: /^Labs \(/ }).click();
@@ -108,6 +109,7 @@ for (const c of COURSES) {
       await card.locator(`[data-chk="${pick.q}"]`).click();
       await expect(page.locator(`#lq-${pick.lab}-${pick.q}`)).toHaveClass(/\bok\b/);
       await noSideScroll(page, `labs, chapter ${labCh}`);
+      if (pick.waits) await page.evaluate(() => localStorage.removeItem("halcyon.spoilers"));
     }
 
     // Audiobook, Help, Coming next

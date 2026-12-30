@@ -157,3 +157,29 @@ write("sandstorm", 0.75*shaped(band(35, 700, 0.9), 95)*lean + 0.22*unit(howl) + 
 # tent: Noa's lessons: a small canvas room at night with the wind outside it. Close, soft and nearly nothing
 flap = shaped(band(70, 420, 0.9), 100) * np.clip(env_events(np.random.default_rng(101).uniform(0, L, 7), 1.6, "sin"), 0, 1)
 write("tent", 0.7*shaped(band(25, 320, 1.1), 102)*slow(4, 103, 0.6) + 0.16*unit(flap) + 0.07*shaped(band(400, 2500, 0.7), 104), 0.62)
+
+# ===== Two Minutes Dead (heist, 2026-12-29) =====
+# party: a big room full of people having a good time, for the old man's house, the roof, the ballroom and the casino floor. The people are real voices: the cast page samples
+# of every book, played backward so no word is ever a word, sixty of them talking over each other from all over a hall. No music, no slot machine, no laugh
+# you could pick out, and no glasses: thin as they were, they came out as bells. The samples are on R2 (tools/r2_sync.py --pull --match '/cast/|^cast/'), so this loop is only made where they are.
+def party():
+    import glob
+    r = np.random.default_rng(110); files = sorted(glob.glob("courses/*/cast/voice/*.mp3") + glob.glob("cast/v2/voice/*.mp3")); talk = []
+    for p in [files[i] for i in r.permutation(len(files))]:
+        raw = subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-i", p, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout
+        a = np.frombuffer(raw, "<f4").astype(float)[::-1]; loud = np.sqrt(np.mean(a[np.abs(a) > 0.01] ** 2)) if np.any(np.abs(a) > 0.01) else 0
+        if loud and len(a) > SR * 1.5: talk.append(a / loud)
+    if len(talk) < 40: print("party: skipped, it needs at least 40 cast samples here"); return
+    near, far = np.zeros(N), np.zeros(N)
+    for v in range(60):  # each talker says one thing after another, with a breath between, all the way round the loop
+        out = near if v < 14 else far; gain = r.uniform(0.5, 1.0); at = int(r.uniform(0, N)); end = at + N - SR
+        while at < end:
+            a = talk[int(r.integers(len(talk)))]; a = a[:max(0, end - at)]; k = min(len(a) // 2, SR // 20)
+            if k: a = a.copy(); a[:k] *= np.linspace(0, 1, k); a[-k:] *= np.linspace(1, 0, k); np.add.at(out, (at + np.arange(len(a))) % N, a * gain)
+            at += len(a) + int(r.uniform(0.3, 2.5) * SR)
+    def hall(x, secs, seed):  # the room's own echo, laid round the loop like everything else
+        k = np.arange(N) / SR; h = np.random.default_rng(seed).normal(size=N) * np.exp(-k * 6.9 / secs) * (k < secs * 1.2); h[0] = 0; return np.fft.irfft(np.fft.rfft(x) * np.fft.rfft(h / np.sqrt(np.sum(h ** 2))), n=N)
+    rms = lambda x: x / np.sqrt(np.mean(x ** 2)); crowd = lowpassed(rms(0.45 * rms(near) + 0.8 * rms(hall(near, 0.9, 111)) + 1.3 * rms(hall(far, 1.5, 112))), 2600)
+    X = np.fft.rfft(crowd); X[(f < 110)] = 0; crowd = rms(np.fft.irfft(X, n=N))
+    x = crowd + 0.16 * rms(shaped(band(25, 300, 1.0), 113)); lim = 3.4 * np.sqrt(np.mean(x ** 2)); write("party", lim * np.tanh(x / lim), 0.29)
+if not ONLY or "party" in ONLY: party()

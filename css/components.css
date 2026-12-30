@@ -688,6 +688,8 @@ html.fzopen,html.fzopen body{overflow:hidden}
 .wpanel:focus{outline:none}
 /* a recap read aloud (12/29): the Listen button in a card's or the sheet's top row, and the line being read. The row is as tall with the button as before it turns up, so nothing moves when it does */
 .btn.rcv{min-height:var(--tap);min-width:104px;margin:0 0 0 auto;flex:0 0 auto;color:var(--ink)}.btn.rcv[hidden]{display:none}.whead .btn.rcv{margin-left:auto}.rcatchhead:has(.rcv){min-height:calc(var(--tap) + 18px);padding-bottom:10px;box-sizing:border-box}.rcatchhead:has(.rcv) .btn,.whead:has(.rcv) .btn{min-height:var(--tap)}.whead:has(.rcv){min-height:var(--tap)}
+.abouthas{margin:0;padding-left:18px}.abouthas li{margin:0 0 4px}
+.rclast{display:block;margin:12px 0 2px;font-family:var(--ui);font-size:var(--fs-meta);line-height:var(--lh-ui);font-weight:600;color:var(--muted)}
 .rcvon{background:var(--accent-soft)!important;box-shadow:0 0 0 4px var(--accent-soft);border-radius:var(--r-sm)}
 .wpanel .whead:has(.rcv){position:sticky;top:0;z-index:1;background:var(--page)}.wpanel .rcvon{scroll-margin:72px 0 16px}
 @media (forced-colors:active){.rcvon{outline:2px solid Highlight}}

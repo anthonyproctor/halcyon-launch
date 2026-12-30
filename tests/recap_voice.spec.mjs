@@ -2,7 +2,7 @@
 // all of them, and a clip list with every line in it (tools/recap_voice.mjs recapLines), so nothing here needs the recording. Runs on desktop Chrome and on the iPhone profile (WebKit).
 import { test, expect } from "@playwright/test"; import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import { execFileSync } from "node:child_process";
 import { loadBook, recapLines, config, hashOf } from "../tools/recap_voice.mjs"; import { goSec, openStory, openContents } from "./fixtures/frame.mjs";
-const ID = "heist", B = loadBook(ID), LINES = recapLines(B, config(ID)), ALL = Object.fromEntries(LINES.map(x => [x.h, 2])), SHOTS = process.env.RECAP_SHOTS || "";
+const ID = "heist", B = loadBook(ID), LINES = recapLines(B, config(ID)), TAKE = "0123456789ab", ALL = Object.fromEntries(LINES.map(x => [x.h, [2, TAKE]])), SHOTS = process.env.RECAP_SHOTS || "";
 const mp3 = {}; test.beforeAll(() => { const d = fs.mkdtempSync(path.join(os.tmpdir(), "recapclips-")); for (const s of [1.2, 30]) { const f = path.join(d, "a.mp3"); execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono", "-t", String(s), "-b:a", "32k", f]); mp3[s] = fs.readFileSync(f) } fs.rmSync(d, { recursive: true }) });
 test.use({ userAgent: "halcyon-research/1.0" });
 // every play, in order: which element, which file, at what speed, and whether it was asked for inside a tap or an ended handler (what iOS lets make a sound)
@@ -98,4 +98,39 @@ test("nothing moves when the button turns up, and it fits a phone and a desk in 
   for (const w of isMobile ? [390] : [390, 1280]) for (const theme of ["light", "dark"]) { await page.setViewportSize({ width: w, height: 844 }); await page.emulateMedia({ colorScheme: theme }); await page.evaluate(t => { document.documentElement.dataset.theme = t }, theme);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0); await card(page).click(); await page.waitForTimeout(250); if (SHOTS) await page.screenshot({ path: `${SHOTS}/card-${w}-${theme}-${isMobile ? "ios" : "cr"}.png` }); await card(page).click();
     for (const tab of ["where", "story"]) { await page.locator("#chsheetbtn").click(); if (tab === "story") await page.locator("#wtab-story").click(); expect(await page.locator("#wpanel").evaluate(p => p.scrollWidth - p.clientWidth)).toBeLessThanOrEqual(0); await sheet(page).click(); await page.waitForTimeout(250); if (SHOTS) await page.screenshot({ path: `${SHOTS}/${tab}-${w}-${theme}-${isMobile ? "ios" : "cr"}.png` }); await page.keyboard.press("Escape") } }
+});
+
+// ---------- the audio host (docs/AUDIO_HOSTING.md): config.js names one here, and each test says what it answers ----------
+const HOST = "https://recaps.audio.test", bytes = r => { const body = mp3[1.2], m = /bytes=(\d+)-(\d*)/.exec(r.request().headers().range || ""), a = m ? +m[1] : 0, b = m && m[2] ? Math.min(+m[2], body.length - 1) : body.length - 1; return r.fulfill({ status: m ? 206 : 200, headers: { "Content-Type": "audio/mpeg", "Access-Control-Allow-Origin": "*", "Accept-Ranges": "bytes", ...(m ? { "Content-Range": `bytes ${a}-${b}/${body.length}` } : {}) }, body: body.subarray(a, b + 1) }) };
+async function hosted(page, { host, mirror, clips = ALL, files = {} }) { await serve(page, { clips }); const asked = { host: [], mirror: [], site: [] };
+  await page.route("**/config.js", r => r.fulfill({ contentType: "text/javascript", body: `window.HALCYON_AUDIO_BASE=${JSON.stringify(HOST)};window.HALCYON_AUDIO_REMOTE_ONLY=true;` })); await page.route("**/audio-manifest.json", r => r.fulfill({ json: { files } }));
+  await page.route(/\/courses\/heist\/audio\/recaps\/\w+\.mp3/, r => { asked.site.push(r.request().url()); return r.fulfill({ status: 404, body: "" }) });
+  await page.route(HOST + "/**", r => { asked.host.push(new URL(r.request().url()).pathname); return host(r) }); await page.route("**/audio-mirror/**", r => { asked.mirror.push(new URL(r.request().url()).pathname); return mirror(r) }); return asked }
+const never = () => new Promise(() => {}), gone = r => r.fulfill({ status: 404, body: "" }), KEY = h => `/courses/heist/audio/recaps/${h}.${TAKE}.mp3`;
+
+test("the takes come from the book's own clip list: the manifest names no recap line, and each clip is asked for by its take", async ({ page }) => {
+  const asked = await hosted(page, { host: bytes, mirror: gone }); await back(page); const want = await hashes(page.locator("#rcatch .rcbody > p")); await card(page).click(); await expect(card(page)).toHaveAccessibleName(/^Listen/, { timeout: 12_000 });
+  for (const h of want) expect(asked.host).toContain(KEY(h)); expect(asked.site).toEqual([]); expect(asked.mirror).toEqual([]);
+});
+test("a line that isn't uploaded yet has no button; a clip list from before the takes still plays by the old manifest", async ({ page }) => {
+  const first = hashOf(B.R.ch[1].calls[0][0]), asked = await hosted(page, { host: bytes, mirror: gone, clips: { ...ALL, [first]: [2] } }); await back(page, 0); await page.waitForTimeout(500); await expect(card(page)).toBeHidden();
+  await page.route("**/heist/audio/recaps/clips.json*", r => r.fulfill({ json: Object.fromEntries(LINES.map(x => [x.h, 2])) })); await page.route("**/audio-manifest.json", r => r.fulfill({ json: { files: Object.fromEntries(LINES.map(x => [`courses/heist/audio/recaps/${x.h}.mp3`, TAKE])) } }));
+  await open(page, "/#heist/full/1"); await card(page).click(); await expect(page.locator("#rcatch .rcbody > p").nth(1)).toHaveClass(/rcvon/, { timeout: 8000 }); expect(asked.host).toContain(KEY(first)); expect(asked.site).toEqual([]);
+});
+// "old lists": the clip list and manifest as they were before 12/29, so this one can also be put in front of an engine from before the fix, which waits here for good
+const OLD = { clips: Object.fromEntries(LINES.map(x => [x.h, 2])), files: Object.fromEntries(LINES.map(x => [`courses/heist/audio/recaps/${x.h}.mp3`, TAKE])) };
+for (const [name, lists] of [["", {}], [" (old lists)", OLD]]) test(`a host that takes the request and never answers: the mirror after about 8 seconds, and it reads on from there${name}`, async ({ page }) => {
+  const asked = await hosted(page, { host: never, mirror: bytes, ...lists }); await back(page); const want = await hashes(page.locator("#rcatch .rcbody > p")), t0 = Date.now(); await card(page).click(); await expect(card(page)).toHaveAccessibleName(/^Pause/); await page.waitForTimeout(6000); expect(asked.mirror).toEqual([]);
+  await expect(page.locator("#rcatch .rcbody > p").nth(1)).toHaveClass(/rcvon/, { timeout: 8000 }); expect(Date.now() - t0).toBeGreaterThan(7500); await expect(card(page)).toHaveAccessibleName(/^Listen/, { timeout: 8000 }); for (const h of want) expect(asked.mirror).toContain("/audio-mirror" + KEY(h));
+});
+for (const [name, lists] of [["", {}], [" (old lists)", OLD]]) test(`neither the host nor the mirror answers: it goes back to Listen, and the next tap tries again from the same line${name}`, async ({ page }) => {
+  let dead = true; const e = errors(page), asked = await hosted(page, { host: r => dead ? never() : bytes(r), mirror: never, ...lists }); await back(page); await card(page).click(); await expect(card(page)).toHaveAccessibleName(/^Pause/); await expect(card(page)).toHaveAccessibleName(/^Listen/, { timeout: 20_000 }); await expect(card(page)).toBeVisible(); expect(asked.mirror.length).toBeGreaterThan(0);
+  const n = asked.host.length; dead = false; await card(page).click(); await expect(page.locator("#rcatch .rcbody > p").nth(1)).toHaveClass(/rcvon/, { timeout: 6000 }); expect(asked.host.length).toBeGreaterThan(n); expect(e).toEqual([]);
+});
+test("paused while it waits, it stays paused", async ({ page }) => { const asked = await hosted(page, { host: never, mirror: bytes }); await back(page); await card(page).click(); await page.waitForTimeout(500); await card(page).click(); await page.waitForTimeout(9000); await expect(card(page)).toHaveAccessibleName(/^Listen/); expect(asked.mirror).toEqual([]) });
+
+test("the reader's last choice has a label over it on the screen, and it isn't read", async ({ page }) => {
+  await serve(page); await back(page, 1); const L = page.locator("#rcatch .rclast"), x = B.R.recap(1, "s1", { picks: { 0: 1 }, flags: {} }, {}, {}); await expect(L).toHaveText(["Your last choice"]); expect(await L.evaluate(e => e.nextElementSibling.textContent)).toBe(B.R.ch[1].calls[0][1]); await expect(card(page)).toBeVisible();
+  await page.locator("#chsheetbtn").click(); await expect(page.locator("#wshort .rclast")).toHaveCount(1); await page.locator("#wtab-story").click(); await expect(page.locator("#wstory .rclast")).toHaveCount(1); await sheet(page).click(); await expect(sheet(page)).toHaveAccessibleName(/^Listen/, { timeout: 30_000 }); expect(await order(page)).toEqual([x.here, ...x.full].map(hashOf));
+  await page.goto("about:blank"); await page.goto("/#rally/full/1"); await goSec(page, { label: /^Decision 1:/ }); await page.locator(".choice").first().click(); await page.locator("#next").click(); await openStory(page); await expect(page.locator("#wstory")).toBeVisible(); await expect(page.locator(".rclast")).toHaveCount(0); // the other books are as they were
 });

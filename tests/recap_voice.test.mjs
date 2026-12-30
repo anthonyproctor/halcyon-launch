@@ -6,9 +6,12 @@ const root = new URL("../", import.meta.url), W = {}; new Function("window", fs.
 const VOICED = W.HALCYON_COURSES.filter(c => c.recapVoice).map(c => c.id), book = {}, B = id => book[id] = book[id] || { b: loadBook(id), L: recapLines(loadBook(id), config(id)) };
 
 test("some book reads its recaps aloud", () => assert.ok(VOICED.length));
-for (const id of VOICED) test(`${id}: every line a recap can show has a clip`, () => { const { b, L } = B(id), C = clipsOf(b), miss = L.filter(x => !(C[x.h] > 0.3 && C[x.h] < 40));
+for (const id of VOICED) test(`${id}: every line a recap can show has a clip`, () => { const { b, L } = B(id), C = clipsOf(b), miss = L.filter(x => !(C[x.h] && C[x.h][0] > 0.3 && C[x.h][0] < 40));
   assert.equal(miss.length, 0, `${miss.length} of ${L.length} lines have no clip: run node tools/recap_voice.mjs ${id} --plan. The first is in ${miss[0] && miss[0].pages[0]}, ${miss[0] && miss[0].h}`);
-  const own = new Set(L.map(x => x.h)); assert.deepEqual(Object.keys(C).filter(h => !own.has(h)), [], "clips.json names lines that aren't in the book") });
+  const own = new Set(L.map(x => x.h)); assert.deepEqual(Object.keys(C).filter(h => !own.has(h)), [], "clips.json names lines that aren't in the book");
+  assert.deepEqual(Object.entries(C).filter(([, x]) => !(Array.isArray(x) && x.length === 2 && /^[0-9a-f]{12}$/.test(x[1]))).map(([h]) => h), [], "clips with no take: they aren't uploaded, so run tools/r2_sync.py --course " + id) });
+
+test("audio-manifest.json, which every visit loads, has no recap line in it", () => { const F = Object.keys(JSON.parse(fs.readFileSync(new URL("audio-manifest.json", root), "utf8")).files); assert.ok(F.length > 1000); assert.deepEqual(F.filter(f => /\/recaps\//.test(f)), [], "run tools/r2_sync.py --move-recaps") });
 
 // readers who picked anything, skipped anything, and came from any other chapters: nobody is shown a line the list doesn't have
 for (const id of [...new Set([...VOICED, "rally", "salvage"])]) test(`${id}: no reader meets a line that isn't on the list`, () => { const { b, L } = B(id), own = new Set(L.map(x => x.h)), R = b.R; let seed = 20261229, n = 0; const rnd = k => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return Math.floor(((t ^ (t >>> 14)) >>> 0) / 4294967296 * k) }; // mulberry32: a plain multiply overflows, and nearly every reader picked option 1
@@ -32,6 +35,6 @@ test("--plan spends nothing and --record won't start without a limit", () => { c
   const p = go(VOICED[0], "--plan"); assert.equal(p.status, 0, p.stderr); assert.match(p.stdout, /At most \$\d+\.\d\d/); for (const a of [["--record"], ["--record", "--max"], ["--record", "--max", "0"], ["--plan", "--record", "--max", "1"], ["--plan", "--oops"]]) assert.equal(go(VOICED[0], ...a).status, 2, a.join(" "));
   const x = [{ say: "one two three four" }]; assert.equal(cost(x, new Date(2027, 0, 2)).dollars, 2 * cost(x, new Date(2026, 11, 30)).dollars) });
 
-test("tools/r2_sync.py takes the clips up with the rest of the book's audio", () => { const d = fs.mkdtempSync(path.join(os.tmpdir(), "recapr2-")), rel = "courses/zz/audio/recaps/0123456789.mp3"; fs.mkdirSync(path.join(d, path.dirname(rel)), { recursive: true }); fs.writeFileSync(path.join(d, rel), "x");
+test("tools/r2_sync.py takes the clips up with the rest of the book's audio", () => { const d = fs.mkdtempSync(path.join(os.tmpdir(), "recapr2-")), rel = "courses/zz/audio/recaps/0123456789.mp3"; fs.mkdirSync(path.join(d, path.dirname(rel)), { recursive: true }); fs.writeFileSync(path.join(d, rel), "x"); fs.writeFileSync(path.join(d, path.dirname(rel), "aaaaaaaaaa.mp3"), "left out"); fs.writeFileSync(path.join(d, path.dirname(rel), "clips.json"), JSON.stringify({ "0123456789": [1.5] })); // only what the list has goes up
   const out = execFileSync("python3", ["-B", "-c", "import sys; sys.path.insert(0, sys.argv[1]); import r2_sync as r; print(*r.local_files(r.roots_of('zz'), lambda x: True)); print(r.rel_of(r.key_of(sys.argv[2], 'abcdefabcdef'))[0])", new URL("tools", root).pathname, rel], { encoding: "utf8", env: { ...process.env, HALCYON_R2_ROOT: d } });
   assert.deepEqual(out.trim().split("\n"), [rel, rel]); fs.rmSync(d, { recursive: true }) });

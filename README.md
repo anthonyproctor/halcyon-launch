@@ -9,7 +9,7 @@ A library of choose-your-path certification courses. Each one is a short novel w
 - About a dozen decisions per chapter, scored 3 for the best answer, 1 for a partial, 0 for a miss
 - Your choices follow you: each option has its own outcome, some later scenes change, and chapter endings depend on how you played
 - Every decision maps to the exam outline, and meters respond to your choices
-- Each chapter has the story, a lesson, drills, an exercise and an exam-style quiz, plus a practice exam per course
+- Each chapter has the story, a lesson, drills, an exercise and an exam-style quiz, plus a practice exam per course. Some books add hands-on labs, badges, drawings and a guide
 - Read-aloud narration with a full cast, word-by-word highlighting, a seek slider, back 10 / forward 30, previous and next section, and a speed control
 - A short, hand-picked YouTube explainer after decisions, playable in the page
 - A Progress page tracks scores, maps mastery across the exam tasks, and builds a study plan
@@ -28,22 +28,42 @@ A library of choose-your-path certification courses. Each one is a short novel w
 - **Switch between reading and listening:** tap 🎧 Audiobook on a chapter and it starts at the scene you're reading. Open a chapter after listening and it offers to jump to the scene you were hearing. `audio/bookmarks.json` maps each scene to its spot in the audio, built by `tools/book_marks.sh` from the page word timings (whisper transcripts as the fallback).
 - **Contents and sections:** every chapter lists its parts (opening, lesson, each decision by name, drills, quiz, ending) in the chapter header and the side menu, and the Audiobook lists each chapter's scenes with start times. Lessons and quizzes are always open; decisions open in order.
 - **Focus mode:** hides scores and meters and moves the lesson to the end of the chapter. You still make every decision.
-- **Recaps read aloud:** in a book whose `courses.js` entry says `recapVoice: true`, Where am I? and Story so far have a Listen button. Every line a recap can show is one clip, so it's read in the reader's own mix of choices. `node tools/recap_voice.mjs <course> --plan` says what there is to record and what it costs. After a recap's words change, `--record --max <dollars>` records the new lines, and `tests/recap_voice.test.mjs` fails until it has.
-- **Ambience:** quiet scene-matched background sound under the reading narration.
+- **Recaps read aloud:** in a book whose `courses.js` entry says `recapVoice: true`, Where am I? and Story so far have a Listen button. Every line a recap can show is one clip, so it's read in the reader's own mix of choices. `node tools/recap_voice.mjs <course> --plan` says what there is to record and what it costs. After a recap's words change, `--record --max <dollars>` records the new lines, then `python3 tools/r2_sync.py --course <course>` uploads them and puts their takes in the book's `audio/recaps/clips.json`. `tests/recap_voice.test.mjs` fails until both are done.
+- **Ambience:** quiet scene-matched background sound under the reading narration. It's off until you turn it on. `tools/ambience.py` makes the loops.
 - **Cast voice samples:** each Cast page's Hear button plays a short line in the voice that book's narration uses. `.ttsvenv/bin/python tools/cast_samples.py <course>` (pmp, pilot, cisa) remakes any sample whose voice or style in `tools/gemini_voices.json`, or whose line, changed since it was made; `--check` only lists the stale ones. The lines and what each mp3 was made from are in `samples.json` next to the samples (`cast/v2/voice/`, `courses/<id>/cast/voice/`). Run it after recasting a character.
 - **Welcome page clips:** `python3 tools/make_welcome.py <course>` cuts a book's "Play the first page" clip from its recorded chapter 1 and writes it into `welcome.html`. Run it after chapter 1 is recorded, or recorded again, and `tools/r2_sync.py` has uploaded it.
 - Focus mode and Ambience follow your account. The in-app **Guide** explains every control, and the site installs to an iPhone home screen as an app.
 
 ## Courses
 
-The Library holds five story courses: **The Halcyon Launch** (PMP), **One Chart** (CPHIMS), **Hearth** (INCOSE ASEP), **The Copilot Rollout** (GitHub Copilot GH-300) and **Danny's Logbook** (FAA Private Pilot). The PMP course is complete; the others are in production, with chapters going live as they're written. Course content lives in `courses/<id>/`, with a story bible per course.
+On the shelf now. Course content lives in `courses/<id>/`, and each book has a private story bible.
 
-## PMP tracks
+| Book | Exam | Folder | Chapters |
+|---|---|---|---|
+| **Two Minutes Dead** | PMP | `heist` | all 12 |
+| **Caution Three** | AFOQT | `rally` | all 12 |
+| **Hearth** | INCOSE ASEP | `asep` | all 12 |
+| **Payload** | FAA Private Pilot | `pilot` | all 12 |
+| **Exception Noted** | CISA | `cisa` | all 12 |
+| **The Appeal** | LSAT | `lsat` | all 12 |
+| **The Copilot Rollout** | GitHub Copilot GH-300 | `gh300` | all 7 |
+| **No Match** | CPHIMS | `cphims` | 6 of 12, more on the way |
 
-- **Full Course:** 15 chapters, about 15 to 20 hours. Each has a story, Ruth's Whiteboard lesson, 12 decisions, math drills, an exercise, and a 15-question quiz, mapped to all 26 tasks of the July 2026 PMP outline. Story bible in `full/BIBLE.md`.
-- **Mock Exam:** 180 questions weighted 33/41/26 like the real exam, timed exam mode or practice mode.
+Older books that have been replaced (The Halcyon Launch and No Cure, No Pay for the PMP, Commission for the AFOQT) are off the shelf and still open from a link.
 
-`tools/check_full.mjs` and `tools/audit.mjs` lint content for answer giveaways, coverage, duplicates, and dashes.
+## Two Minutes Dead (PMP)
+
+- 12 chapters, about 13 to 16 hours, all recorded. Each has a story, a Bar Napkins lesson with drawings (37 in all), 12 decisions, drills, an exercise and a quiz, mapped to the July 2026 PMP outline
+- 16 hands-on labs (`courses/heist/labs.js`), at least one a chapter. 14 of them deal new numbers
+- Two practice exams of 180 questions, weighted 33/41/26 like the real exam, timed or in practice mode. A 100 question final assessment with a certificate, and an exam week review
+- 30 badges (`badges/heist.js`) and a guide to its places, things and exam words (`courses/heist/guide.js`)
+- Background sound placed page by page (`AMB_HEIST` in `engine.js`), and recaps that can be read aloud
+
+What each book has and hasn't got is held by `tests/book_features.test.mjs`. `tools/check_full.mjs` and `tools/audit.mjs` lint content for answer giveaways, coverage, duplicates, and dashes.
+
+## Two tabs
+
+A book open in two tabs keeps what was answered in both: decisions, quizzes, drills, labs, practice exams, full sittings, the final and the essay page. `engine.js` (`recBase`) knows the exact text it last read or got written. If storage still holds that text, nobody else wrote, and a save is the plain whole save it always was. If it doesn't, this tab's changes go on top of what's there. `tests/exam_tabs.spec.mjs` and `tests/save_walk.spec.mjs` cover it, storage that's full included.
 
 ## Accounts
 

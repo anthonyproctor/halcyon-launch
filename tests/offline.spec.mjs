@@ -833,3 +833,18 @@ test("Listen page screenshots at 390 px, saved and saving, light and dark", asyn
     await page.context().setOffline(false);
   }
 });
+
+// an exam on screen is the reader's, whatever another device sent while this one was offline (12/30: the open practice exam, sitting or final was swapped for the other device's newer one, and the answers here were gone)
+for (const [name, url, start, key, grid, cur, mut] of [
+  ["practice exam, a newer attempt elsewhere", "#lsat/mock/1", "#practice", 60900, "q", false, s => { s.startedAt = "2027-01-01T00:00:00.000Z"; s.ans = { [s.order[20]]: 1 } }],
+  ["practice exam, handed in elsewhere", "#lsat/mock/1", "#practice", 60900, "q", false, s => { s.submitted = true; s.finishedAt = "2027-01-01T00:00:00.000Z" }],
+  ["full sitting, a newer attempt elsewhere", "#lsat/mock/sitting", "#sitstart", 60990, "q", false, s => { s.startedAt = "2027-01-01T00:00:00.000Z"; s.upd = Date.now() + 60000; s.ans = { [s.secs[0].order[20]]: 1 } }],
+  ["final, a newer attempt elsewhere", "#heist/final", "#fpreview", 100906, "fq", true, s => { s.cur.startedAt = "2027-01-01T00:00:00.000Z"; s.cur.id = "HL-OTHER"; s.cur.ans = { [s.cur.order[20]]: 1 } }],
+]) test(`an open exam keeps its answers when the signal comes back: ${name}`, async ({ page, browserName }) => {
+  await openApp(page); await page.goto("about:blank"); await page.goto(P(url)); await page.locator(start).click({ timeout: 30_000 });
+  const answer = q => page.evaluate(([q, g]) => { document.querySelector(`[data-${g}="${q}"]`).click(); const i = document.querySelector("fieldset.qitem input[type=radio]"); if (i) i.click(); return !!i }, [q, grid]); // the final has question types with no radio buttons: those are passed over
+  const count = async () => { const r = await local(page, "halcyon.c" + key), x = cur ? r.cur : r; return Object.keys((x && x.ans) || {}).length };
+  for (const q of [0, 1, 2, 3, 4, 5]) await answer(q); await page.waitForTimeout(1200); await goOffline(page, browserName); for (const q of [6, 7, 8, 9]) await answer(q); await page.waitForTimeout(200); const had = await count(); expect(had).toBeGreaterThan(5);
+  const s = JSON.parse(JSON.stringify(W.state.progress[key] || {})); mut(s); s._t = Date.now() + 60_000; W.state.progress[key] = s;
+  await goOnline(page, browserName); await page.waitForTimeout(3000); await expect(page.locator("fieldset.qitem").first()).toBeVisible(); let q = 10; while (!(await answer(q)) && q < 40) q++; await page.waitForTimeout(800); expect(await count()).toBe(had + 1);
+});

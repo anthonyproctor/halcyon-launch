@@ -1,0 +1,14 @@
+// What the site says Two Minutes Dead has (the Library card, About, Coming next, the Welcome page and README) against what's in its folder. Add a lab or a badge and the words have to follow.
+import { test } from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs";
+const at = p => new URL("../" + p, import.meta.url), read = p => fs.readFileSync(at(p), "utf8"), W = {}, run = p => new Function("window", read(p))(W);
+run("courses.js"); run("courses/heist/labs.js"); run("badges/heist.js"); run("upcoming.js"); const C = W.HALCYON_COURSES.find(c => c.id === "heist"); for (const f of [...C.mockFiles, C.final]) run(C.root + f);
+const D = W.HALCYON_DATA.heist, labs = Object.values(W.HALCYON_LABS.heist).flat(), N = { chapters: C.scripts.filter(s => /full\/ch\d+\.js$/.test(s)).length, labs: labs.length, deal: labs.filter(l => l.deal).length, badges: W.HALCYON_BADGES.heist.items.length, drawings: fs.readdirSync(at("courses/heist/figs")).filter(f => f.endsWith(".svg")).length,
+  forms: C.mockForms.length, final: D.final.reduce((t, p) => t + p.questions.length, 0), mock: D.mock.reduce((t, p) => t + p.questions.length, 0) };
+test("the counts are the book's own", () => {
+  assert.equal(C.planned, N.chapters); assert.equal(N.forms, 2); assert.equal(N.mock, 360); assert.match(C.shelfNote, new RegExp(`All ${N.chapters} chapters.*${N.labs} hands-on labs, two full practice exams, ${N.badges} badges and a guide`));
+  const has = C.has.join("\n"); for (const re of [`${N.labs} labs`, `Two practice exams of ${N.mock / N.forms} questions`, `${N.drawings} drawings`, `${N.badges} badges`]) assert.match(has, new RegExp(re)); assert.ok(C.guide && C.labs && C.badges && C.recapVoice); assert.ok(N.deal > N.labs / 2, "most of them deal new numbers");
+  const R = read("README.md"); for (const t of [`${N.labs} hands-on labs`, `${N.deal} of them deal new numbers`, `(${N.drawings} in all)`, `${N.badges} badges`, `A ${N.final} question final`, `about 13 to 16 hours`]) assert.ok(R.includes(t), t); assert.equal(C.fullHours, "about 13 to 16 hours");
+});
+test("a finished book isn't on Coming next, and README's table is the shelf", () => { const U = W.HALCYON_UPCOMING.shelf; assert.ok(!U.ids.includes("heist")); assert.ok(!(U.written || []).includes("heist"));
+  const T = [...read("README.md").matchAll(/^\| \*\*(.+?)\*\* \| .+? \| `(\w+)` \| (?:all )?(\d+)/gm)].map(m => [m[2], m[1], +m[3]]).sort(), S = W.HALCYON_COURSES.filter(c => c.status === "live" && !c.retired).map(c => [c.id, c.full_title, c.scripts.filter(s => /full\/ch\d+\.js$/.test(s)).length]).sort(); assert.deepEqual(T, S) });
+test("plain words, no dashes, no story", () => { for (const t of [C.shelfNote, ...C.has]) { assert.doesNotMatch(t, /[\u2013\u2014]|\s-\s/); assert.doesNotMatch(t, /Nash|Kelly|Gabe|Junior/) } });

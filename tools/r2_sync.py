@@ -12,6 +12,11 @@ A manifest entry is written only after this tool has uploaded that exact take an
 Content-MD5, so the ETag is the MD5 and a damaged body is rejected. Old takes stay in the bucket until --prune, which never deletes a take that the
 working tree, HEAD, or the live site's manifest still names.
 
+Recap clips (<audio>/recaps/<hash of the words>.mp3, tools/recap_voice.mjs) aren't in audio-manifest.json, which every visit loads: their takes are in the book's own
+recaps/clips.json, {hash: [seconds, take]}, or [seconds] for one that isn't uploaded. recap_voice.py writes the seconds and this tool the takes. Everything here (sync, --check,
+--verify, --pull, --prune) reads the two as one list, and saving puts each entry in its own file, so recap lines still in an old manifest move by themselves. A clip that
+clips.json doesn't list is never played, and is never uploaded.
+
 Credentials come from the macOS keychain (generic passwords, account "halcyon"): r2-access-key-id, r2-secret-access-key, r2-endpoint.
 They reach the AWS CLI through its environment only (endpoint too, as AWS_ENDPOINT_URL_S3), never a command line, and are never printed:
 every error is scrubbed of them, of the endpoint host and of anything shaped like an account id.
@@ -36,7 +41,7 @@ Nothing is ever deleted from the bucket without --prune; more than 25 deletions 
 Test-only overrides: HALCYON_R2_ROOT, HALCYON_R2_MD5_CACHE, HALCYON_R2_LIVE_MANIFEST (tests/r2_sync.spec.mjs).
 """
 import time
-import argparse, base64, concurrent.futures as cf, hashlib, json, os, random, re, subprocess, sys, threading, traceback, urllib.error, urllib.parse, urllib.request
+import argparse, base64, concurrent.futures as cf, glob, hashlib, json, os, random, re, subprocess, sys, threading, traceback, urllib.error, urllib.parse, urllib.request
 
 ROOT = os.environ.get("HALCYON_R2_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(ROOT, "audio-manifest.json")
@@ -90,8 +95,18 @@ def scope_of(args):
     keep = chapter_filter(courses[0], args.chapter) if args.chapter is not None else (lambda rel: True)
     return [r for c in courses for r in roots_of(c)], keep
 
+RECAP = re.compile(r"((?:audio/v2|courses/[a-z0-9_-]+/audio)/recaps)/([0-9a-f]{10})\.mp3")
+def clip_lists():
+    """the repo paths of every book's recaps/clips.json"""
+    return sorted(os.path.relpath(p, ROOT).replace(os.sep, "/") for g in ("audio/v2", "courses/*/audio") for p in glob.glob(os.path.join(ROOT, g, "recaps", "clips.json")))
+def takes_of(rel, j):
+    """{mp3's repo path: take} from one clips.json. Lists from before 2026-12-29 are {hash: seconds}: no takes in them"""
+    return {f"{os.path.dirname(rel)}/{h}.mp3": x[1] for h, x in (j or {}).items() if isinstance(x, list) and len(x) > 1 and re.fullmatch(r"[0-9a-f]{12}", str(x[1]))}
+def read_clips(rel):
+    with open(os.path.join(ROOT, rel)) as f: return json.load(f)
+
 def local_files(roots, keep):
-    out = {}
+    out = {}; listed = {f"{os.path.dirname(c)}/{h}.mp3" for c in clip_lists() for h in read_clips(c)}
     for r in roots:
         base = os.path.join(ROOT, r)
         if not os.path.isdir(base): continue
@@ -102,6 +117,7 @@ def local_files(roots, keep):
                 p = os.path.join(dp, f)
                 if os.path.islink(p): continue
                 rel = os.path.relpath(p, ROOT).replace(os.sep, "/")
+                if RECAP.fullmatch(rel) and rel not in listed: continue
                 if keep(rel): out[rel] = p
     return out
 
@@ -129,10 +145,25 @@ def md5_of(path, cache):
 def parse_manifest(j):
     f = (j or {}).get("files") or {}
     return {k: v for k, v in f.items() if isinstance(v, str) and re.fullmatch(r"[0-9a-f]{12}", v)}
-def load_manifest():
+def bare_manifest():
     try: return parse_manifest(json.load(open(MANIFEST)))
     except FileNotFoundError: return {}
+def load_manifest():
+    """every take this tree plays: audio-manifest.json, and each clips.json over it"""
+    out = bare_manifest()
+    for c in clip_lists(): out.update(takes_of(c, read_clips(c)))
+    return out
+def to_move(): return any(RECAP.fullmatch(rel) for rel in bare_manifest())  # recap lines in the manifest, from before they had their own list
+def save_clips(files):
+    for c in clip_lists():
+        old = read_clips(c); d = os.path.dirname(c); new = {}
+        for h, x in sorted(old.items()): t = files.get(f"{d}/{h}.mp3"); new[h] = [x[0] if isinstance(x, list) else x] + ([t] if t else [])
+        if new == old: continue
+        p = os.path.join(ROOT, c)
+        with open(p + ".tmp", "w") as f: json.dump(new, f, separators=(",", ":")); f.write("\n")
+        os.replace(p + ".tmp", p)
 def save_manifest(files):
+    save_clips(files); files = {rel: h for rel, h in files.items() if not RECAP.fullmatch(rel)}
     body = {"about": "Written by tools/r2_sync.py, never by hand. Each entry: an mp3's repo path and the first 12 hex of the MD5 of the take this "
                      "code plays. engine.js AU() plays it from HALCYON_AUDIO_BASE/<path with .<hash> before .mp3>; anything unlisted plays from this "
                      "site. See docs/AUDIO_HOSTING.md.",
@@ -142,15 +173,25 @@ def save_manifest(files):
     os.replace(tmp, MANIFEST)
 def head_manifest():
     try:
-        r = subprocess.run(["git", "-C", ROOT, "show", "HEAD:audio-manifest.json"], capture_output=True, text=True)
-        return parse_manifest(json.loads(r.stdout)) if r.returncode == 0 else {}
+        show = lambda rel: subprocess.run(["git", "-C", ROOT, "show", "HEAD:" + rel], capture_output=True, text=True)
+        r = show("audio-manifest.json"); out = parse_manifest(json.loads(r.stdout)) if r.returncode == 0 else {}
+        for c in clip_lists():
+            r = show(c)
+            if r.returncode == 0: out.update(takes_of(c, json.loads(r.stdout)))
+        return out
     except Exception: return {}
-def live_manifest():
-    """The manifest the live site serves, or None if it can't be read (then --prune refuses)."""
+def live_json(url):
     try:
-        with urllib.request.urlopen(urllib.request.Request(LIVE_MANIFEST, headers={"Cache-Control": "no-cache", "User-Agent": "halcyon-r2-sync/1.0"}), timeout=20) as r:
-            return parse_manifest(json.loads(r.read()))
-    except urllib.error.HTTPError as e: return {} if e.code == 404 else None  # no manifest deployed yet: the live site names no take
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"Cache-Control": "no-cache", "User-Agent": "halcyon-r2-sync/1.0"}), timeout=20) as r: return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        if e.code == 404: return {}  # not deployed yet: the live site names no take
+        raise
+def live_manifest():
+    """Every take the live site names (its manifest and its clips.json lists), or None if any of it can't be read (then --prune refuses)."""
+    try:
+        out = parse_manifest(live_json(LIVE_MANIFEST))
+        for c in clip_lists(): out.update(takes_of(c, live_json(LIVE_MANIFEST.rsplit("/", 1)[0] + "/" + c)))
+        return out
     except Exception: return None
 
 def config_js():
@@ -238,6 +279,9 @@ def disposition_of(rel):
 def cmd_check(args):
     files = load_manifest()
     if not files: say("audio-manifest.json is empty or missing: nothing plays from R2"); return 0
+    if to_move(): warn("recap clips are listed in audio-manifest.json; they belong in the book's recaps/clips.json: run tools/r2_sync.py --move-recaps"); return 1
+    none = [f"{os.path.dirname(c)}/{h}.mp3" for c in clip_lists() for h, x in read_clips(c).items() if f"{os.path.dirname(c)}/{h}.mp3" not in files]
+    if none: warn(f"{len(none)} recap clips in clips.json have no take (recorded, not uploaded), so their cards have no Listen button:"); [warn("  " + b) for b in none[:30]]; warn("run tools/r2_sync.py (with credentials) before committing or deploying"); return 1
     cache = load_md5_cache(); bad = []; absent = 0
     for rel, h in sorted(files.items()):
         p = os.path.join(ROOT, rel)
@@ -263,7 +307,7 @@ def verify_local(args, files, roots, keep):
     local = local_files(roots, keep); cache = load_md5_cache(); fails, cast_miss, cast_diff = [], [], []
     for rel, p in sorted(local.items()):
         h = md5_of(p, cache)[:HASH_LEN]
-        if rel not in files: prob = "not in audio-manifest.json (re-rendered or new, never synced)"
+        if rel not in files: prob = f"not in {'its recaps/clips.json' if RECAP.fullmatch(rel) else 'audio-manifest.json'} (re-rendered or new, never synced)"
         elif files[rel] != h: prob = f"the file on disk ({h}) isn't the take the manifest names ({files[rel]})"
         else: continue
         if is_cast(rel) and not args.strict_cast: (cast_miss if rel not in files else cast_diff).append(rel)
@@ -440,7 +484,9 @@ def cmd_sync(args):
         for k in gone:
             try: r2.delete(k); say("  deleted " + k)
             except RuntimeError as e: warn(f"delete failed {k}: {e}")
-    if manifest != before: save_manifest(manifest); print(f"audio-manifest.json updated ({len(manifest)} entries); commit it with the chapter")
+    if manifest != before or to_move():
+        save_manifest(manifest); nr = sum(1 for rel in manifest if RECAP.fullmatch(rel))
+        print(f"audio-manifest.json updated ({len(manifest) - nr} entries" + (f", and {nr} recap clips in recaps/clips.json" if nr else "") + "); commit it with the chapter")
     if failed:
         warn(f"{len(failed)} upload(s) failed; " + ("this site has no copy to fall back to (HALCYON_AUDIO_REMOTE_ONLY), so those files have NO playable audio"
              if remote_only() else "those files play from this site") + " until a re-run succeeds"); return 1
@@ -460,6 +506,7 @@ def main():
     ap.add_argument("--quiet", action="store_true", help="print only problems and the summary of a real change")
     ap.add_argument("--bucket", default=BUCKET)
     ap.add_argument("--check", action="store_true", help="local only: manifest entries still match local files")
+    ap.add_argument("--move-recaps", action="store_true", help="local only: move recap clips an older manifest lists to their book's recaps/clips.json; uploads nothing")
     ap.add_argument("--verify", action="store_true", help="check the public URLs")
     ap.add_argument("--base", help="public base URL for --verify/--pull (default: config.js HALCYON_AUDIO_BASE)")
     ap.add_argument("--all", action="store_true", help="--verify every manifest entry")
@@ -469,6 +516,8 @@ def main():
     ap.add_argument("--pull", action="store_true", help="download the manifest's mp3s from the public base into this tree (fresh clones, CI)")
     a = ap.parse_args()
     QUIET = a.quiet
+    if a.move_recaps:
+        n = sum(1 for rel in bare_manifest() if RECAP.fullmatch(rel)); save_manifest(load_manifest()); say(f"{n} recap clips moved out of audio-manifest.json"); return 0
     if a.check: return cmd_check(a)
     if a.verify: return cmd_verify(a)
     if a.pull: return cmd_pull(a)

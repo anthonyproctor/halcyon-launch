@@ -57,7 +57,7 @@ class Recap(unittest.TestCase):
         code, out, C = self.go(); self.assertEqual((code, sorted(C)), (0, sorted(LINES)), out); self.assertEqual(len(self.asked), 3)
         for h in LINES:
             I, tp = RV.loudness(self.mp3(h)); lead, inside, tail = RV.silences(RV.decode(self.mp3(h))); self.assertAlmostEqual(I, -19, delta=0.6); self.assertLess(tp, -2.9); self.assertLess(lead, 0.15); self.assertAlmostEqual(tail, RV.TAIL["line"], delta=0.2)
-            self.assertAlmostEqual(C[h], len(RV.decode(self.mp3(h))) / 24000, delta=0.05)
+            self.assertAlmostEqual(C[h][0], len(RV.decode(self.mp3(h))) / 24000, delta=0.05)
         code, out, _ = self.go(); self.assertEqual(code, 0); self.assertEqual(len(self.asked), 3) # again: nothing to do, nothing asked for
 
     def test_wrong_words_are_taken_again_and_then_left_out(self):
@@ -84,6 +84,14 @@ class Recap(unittest.TestCase):
         F = RV.SG.Forms({"Nevada": "Nevadda"}, "heist"); m = lambda a, b: RV.misses(a, [(w, 0, 0) for w in b.split()], F)
         for a, b in (("Part One. December thirty first. Thursday.", "Part 1, December 31st, Thursday."), ("December first.", "December 1."), ("the best in Nevadda.", "The best in Nevada"), ("She's got two hundred and sixty thousand dollars.", "She's got $260,000."), ("It was Mr. Boone's.", "It was Mister Boone's"), ("a million dollars", "a million dollars")): self.assertEqual(m(a, b), set(), (a, b))
         self.assertTrue(m("I didn't take the money.", "I didn't the money.")); self.assertTrue(m("I took it.", "I took it. I took it."))
+
+    def test_the_take_stays_with_the_clip_it_belongs_to(self):
+        _, _, C = self.go(); self.assertTrue(all(len(x) == 1 for x in C.values())); p = os.path.join(self.d, "out", "clips.json")
+        take = {h: RV.hashlib.md5(open(self.mp3(h), "rb").read()).hexdigest()[:12] for h in C}; json.dump({h: [x[0], take[h]] for h, x in C.items()}, open(p, "w")) # tools/r2_sync.py has been
+        _, _, C = self.go(); self.assertEqual({h: x[1] for h, x in C.items()}, take)
+        it = {"h": "aaaaaaaaa3", "text": LINES["aaaaaaaaa3"], "say": LINES["aaaaaaaaa3"], "kind": "here", "style": None}; _, _, C = self.go(items=[it]) # one clip made again: its old take goes, the others keep theirs
+        self.assertEqual(C["aaaaaaaaa1"][1], take["aaaaaaaaa1"]); self.assertEqual(len(C["aaaaaaaaa3"]), 1)
+        json.dump({h: 4.2 for h in LINES}, open(p, "w")); _, _, C = self.go(items=[it]); self.assertEqual(C["aaaaaaaaa1"], [4.2]) # a list from before the takes
 
     def test_the_voice_is_the_narrators(self):
         self.go(); V = json.load(open(os.path.join(os.path.dirname(RV.__file__), "gemini_voices.json")))["courses"]["heist"]["narrator"]; self.assertEqual((self.run_.voice, self.run_.plain, self.run_.who), (V["voice"], V["as_style"], "narrator>" + V["as"]))

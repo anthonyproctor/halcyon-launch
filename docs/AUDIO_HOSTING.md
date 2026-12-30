@@ -13,14 +13,16 @@ take the mp3s out of git, and later rewrite history. Approved by Anthony 2026-10
   `AUDIO_BASE/<repo path with .<hash> before .mp3>`. Each R2 key is one take: `audio/v2/pages/f1/open.0123456789ab.mp3`,
   `courses/pilot/audio/full-ch03.<hash>.mp3`, `cast/v2/voice/sam.<hash>.mp3`. The hash is the first 12 hex of the file's MD5.
 - **The manifest decides.** `audio-manifest.json` (repo root, in git, written only by `tools/r2_sync.py`) maps each mp3 that has been
-  uploaded and checked to the first 12 hex of its MD5. If a file isn't listed, it plays from the site. With no manifest, everything plays
+  uploaded and checked to the first 12 hex of its MD5. If a file isn't listed, it plays from the site. (One kind of file has its own list: the recap clips, below.) With no manifest, everything plays
   from the site even after the flip.
 - **Remote only (later).** `HALCYON_AUDIO_REMOTE_ONLY = true` in `config.js` is for step 5 below, after the mp3s leave git. Boot then waits
   up to 10 s for the manifest instead of 1 s, since the site has no copy to play in the meantime.
 - **Fallback.** If a listed file fails to load from R2 (a 404 from a partial upload, a network error), `audioGuard()` switches that element to
   the site's copy, keeps the position, speed, and play state, and remembers the file so the rest of the visit goes straight to the site.
   The page never sees the failure. The cast page's Hear button stays, and the player diagnostics (Guide page) log `audio fallback <path>`.
-- **JSON stays on Vercel**: page timings, `audiobook.json`, `bookmarks.json`, `episodes/*.json`, `samples.json`. It deploys together with the
+- **A host that never answers** gives no error, so nothing falls back by itself. The recap player (`rcvWait()`) gives a clip 8 seconds, asks the mirror once, gives that 8 seconds too, and then goes back to Listen
+  with the place kept. The next tap starts over from that line.
+- **JSON stays on Vercel**: page timings, `audiobook.json`, `bookmarks.json`, `episodes/*.json`, `samples.json`, `recaps/clips.json`. It deploys together with the
   manifest, so the words the app highlights always match the take the manifest points at. A tab left open across a deploy re-reads the
   manifest (at most once a minute) before it fetches a page's timings or the Audiobook list, so an old tab doesn't pair new timings with an old take.
 - **Service worker.** It never caches an mp3 on its own, no matter where it lives (`/audio/`, `courses/*/audio/`, or the R2 domain, which is cross-origin
@@ -92,7 +94,17 @@ study editions get different names. Media elements ignore the header, so playbac
 | pmp | `audio/` (v2 pages, both Audiobook editions, ambience `audio/amb/`, stings), `cast/voice/`, `cast/v2/voice/` |
 | any other (`pilot`, `cisa`, ...) | `courses/<id>/audio/`, `courses/<id>/cast/voice/` |
 
-The recap clips (`courses/<id>/audio/recaps/<hash>.mp3`, `tools/recap_voice.mjs`) are in that folder, so they sync with the book's other audio. The hash in the name is of the line's words. The take's own hash goes after it in the R2 key, as for every mp3. Their list, `recaps/clips.json`, is JSON, so it stays in git and on Vercel: commit it with the manifest.
+The recap clips (`courses/<id>/audio/recaps/<hash>.mp3`, `tools/recap_voice.mjs`) are in that folder, so they sync with the book's other audio, under the same kind of key: the hash in the name is of the
+line's words, and the take's own hash goes after it. **Their takes aren't in `audio-manifest.json`** (since 2026-12-29). Every visit loads the manifest, and only one book's readers need these, so they're in
+that book's own list, `recaps/clips.json`, as `{hash: [seconds, take]}`. The app loads it with the book. `recap_voice.py` writes the seconds, and `r2_sync.py` adds the take once the clip is uploaded and checked.
+
+- `[seconds]` with no take is a clip that's recorded and not uploaded. Its card has no Listen button, and `--check` fails on it.
+- Upload, `--check`, `--verify`, `--pull` and `--prune` read the manifest and every `clips.json` as one list, so the commands are the same as before. A clip `clips.json` doesn't list is never played or uploaded.
+- `clips.json` is JSON, so it stays in git and on Vercel. Commit it with the manifest.
+- Recap lines in an older manifest (a branch from before this) move to `clips.json` on the next sync. `python3 tools/r2_sync.py --move-recaps` does only that, with no credentials and nothing uploaded.
+- The keys on R2 didn't change, so nothing was uploaded again and `--prune` keeps every take that the live site names in either file. A page from before the change that's still open goes on playing recaps from the
+  lists it already has. Once it reads the new manifest (when another chapter or the Audiobook is opened, a minute or more after the last read), the next tap on a recap's Listen does nothing and its button goes,
+  until the page is refreshed. A saved old shell that starts after the deploy shows no recap Listen button at all. The words stay on the screen, and everything else plays (`tests/old_page.spec.mjs`).
 
 `voice-samples/` and `cast-src/` aren't loaded by the engine and are gitignored, so they're out of scope.
 
@@ -215,5 +227,6 @@ irreversible on the remote. It needs Anthony at the keyboard.
 - `tools/r2_sync.py`: sync, `--check`, `--verify`, `--pull`. Stdlib Python plus the AWS CLI. No boto3 in `.ttsvenv`, and nothing was installed.
 - `tools/r2_cors.json`: the bucket CORS policy
 - `audio-manifest.json`: written by the sync, committed with each chapter (it doesn't exist until the first sync)
+- `courses/<id>/audio/recaps/clips.json`: the recap clips' lengths and takes, written by `recap_voice.py` and the sync
 - `tests/audio_hosting.spec.mjs`: the engine with the base set and empty. `tests/r2_sync.spec.mjs` covers the tool against a fake R2 and keychain
   (`tests/fixtures/r2bin/`).
