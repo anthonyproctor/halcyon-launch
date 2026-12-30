@@ -159,8 +159,9 @@ def voice_flags(E, F, looks, c, cfg, plain, refs):
         bar = float(cfg.get("sim_min", VG.SIM_MIN)) if st == plain else float(cfg.get("tone_sim_min", VG.TONE_SIM_MIN))
         if sim is not None and sim < bar: why.append(f"voice {sim:.2f} under {bar}")
         hz, ref = F[h], refs.get(st)
+        # the narrator's own pitch in the book is the measure; the gate's floor and ceiling are only for a book with too little of it (12/30: Noa sits at 148 Hz, and the 140 floor flagged half her lines)
         if hz and ref and not PITCH_ST[0] <= 12 * math.log2(hz / ref) <= PITCH_ST[1]: why.append(f"pitch {hz:.0f} Hz, the narrator's is {ref:.0f}")
-        elif hz and (cfg.get("gender") == "m" and hz > VG.M_HIGH or cfg.get("gender") == "f" and hz < float(cfg.get("f0_low", VG.F_LOW))): why.append(f"pitch {hz:.0f} Hz")
+        elif hz and not ref and (cfg.get("gender") == "m" and hz > VG.M_HIGH or cfg.get("gender") == "f" and hz < float(cfg.get("f0_low", VG.F_LOW))): why.append(f"pitch {hz:.0f} Hz")
         out[h] = (why, sim)
     return out
 

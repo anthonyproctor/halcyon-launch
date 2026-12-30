@@ -1,0 +1,189 @@
+{
+ "_about": "Passages tools/mood_check.mjs would stop on that are right as they are. {course: {chapter: [{\"starts\": the first words of the paragraph as the narrator reads them, \"why\": the reason}]}}. tags: the same, for a speech tag that's story or a joke. An entry that matches nothing is listed, so the file can't rot.",
+ "heist": {
+  "1": [
+   {
+    "starts": "My name's Dean Cade.",
+    "why": "His hello, and the hook: two minutes dead on a bathroom floor is his bar joke. The page turns to plain and hurt right after it."
+   },
+   {
+    "starts": "Here's the thing. There was an old Texan",
+    "why": "The dead man in the tub is the chapter's comedy, told with a straight face at his own party."
+   },
+   {
+    "starts": "There was a tiger on a leash",
+    "why": "The party from hell, played for laughs. Prison is the punch line."
+   },
+   {
+    "starts": "It started down in my knees.",
+    "why": "He's trying not to laugh next to a body. It has to stay funny."
+   }
+  ],
+  "2": [
+   {
+    "starts": "Mia looked at me. I've seen where Gabe's paper",
+    "why": "A joke about a parking ticket."
+   },
+   {
+    "starts": "It took me about ten minutes. I held a man's cigar",
+    "why": "Working the pool, all charm. Dot's four husbands are the joke."
+   },
+   {
+    "starts": "I got one every year in prison",
+    "why": "The kitten card is the joke."
+   },
+   {
+    "starts": "I've been stabbed by people",
+    "why": "A joke about a look on somebody's face."
+   }
+  ],
+  "3": [
+   {
+    "starts": "You remember Junior.",
+    "why": "A comic catch up: the wake that won't end."
+   },
+   {
+    "starts": "There was a man in there, asleep on the bags of rice",
+    "why": "The guard from the cake, asleep. Farce."
+   }
+  ],
+  "5": [
+   {
+    "starts": "It's long, and it's low, and it was painted green",
+    "why": "A look around an old tunnel. Nobody's lost their face, it's a painting."
+   }
+  ],
+  "6": [
+   {
+    "starts": "Downstairs, they were doing a wedding",
+    "why": "Kelly cries at weddings. Fun."
+   },
+   {
+    "starts": "The card room's right off the ballroom",
+    "why": "The judge at the card table is the punch line."
+   },
+   {
+    "starts": "Mia had tears in her eyes.",
+    "why": "She's laughing."
+   }
+  ],
+  "7": [
+   {
+    "starts": "It was a lady named Dot.",
+    "why": "Dot's four husbands, again a joke."
+   },
+   {
+    "starts": "Everybody screamed. It was the good kind.",
+    "why": "A diving board at a party."
+   }
+  ],
+  "8": [
+   {
+    "starts": "That's when I noticed the noise.",
+    "why": "The wrong funeral, the farce's first beat."
+   },
+   {
+    "starts": "There were fifty card players",
+    "why": "The wake turns into a card game."
+   }
+  ],
+  "10": [
+   {
+    "starts": "He said a good deal more after that.",
+    "why": "A joke about swearing."
+   },
+   {
+    "starts": "The best man had passed out",
+    "why": "A drunk best man, at a wedding."
+   }
+  ],
+  "11": [
+   {
+    "starts": "We got dressed at Mia's, at half past nine",
+    "why": "Getting ready. The ambulance is the getaway car, parked at a chapel."
+   }
+  ],
+  "9": [
+   {
+    "starts": "I've been arrested, and it wasn't as final.",
+    "why": "A joke about a door closing."
+   }
+  ],
+  "4": [
+   {
+    "starts": "Kelly laughed so hard",
+    "why": "Drinks and a sandwich. The sad half is its own paragraph right after it, marked hurt."
+   }
+  ]
+ },
+ "rally": {
+  "1": [
+   {
+    "starts": "Sully was crying when I got back to the car",
+    "why": "He cries at seat belts. That's the joke."
+   }
+  ],
+  "2": [
+   {
+    "starts": "He was so pleased that he quit singing.",
+    "why": "She's happy in a car for the first time in two years, and says so with a joke."
+   }
+  ],
+  "6": [
+   {
+    "starts": "Up, and off, and that quiet",
+    "why": "The hill is a joy now. It's the turn away from being scared."
+   }
+  ],
+  "11": [
+   {
+    "starts": "I laughed. It came out of me so loud",
+    "why": "Two people who can't stop laughing."
+   }
+  ]
+ },
+ "pilot": {
+  "1": [
+   {
+    "starts": "Tavo met me at a bar in Eagle",
+    "why": "Drinks and a laughing friend."
+   },
+   {
+    "starts": "Her hand dropped to the wheel between the seats",
+    "why": "The trim wheel. Spin is the wheel turning."
+   }
+  ],
+  "4": [
+   {
+    "starts": "Abby keyed the mic and read the number back",
+    "why": "They're both laughing. It's the battery that's dying."
+   },
+   {
+    "starts": "In the elevator she bumped me with her shoulder.",
+    "why": "Flirting in an elevator. It's the radio that died."
+   }
+  ],
+  "5": [
+   {
+    "starts": "Jules was on the spotting ridge across from me",
+    "why": "The top of a run he can't wait to ski."
+   },
+   {
+    "starts": "Jules was screaming on the radio.",
+    "why": "Screaming because he won."
+   }
+  ],
+  "6": [
+   {
+    "starts": "I laid it all out on the counter",
+    "why": "A joke about an ID photo."
+   }
+  ],
+  "10": [
+   {
+    "starts": "Sixty in thirty eight minutes",
+    "why": "Quiz questions buried in a pile."
+   }
+  ]
+ }
+}

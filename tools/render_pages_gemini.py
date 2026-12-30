@@ -76,7 +76,7 @@ if not course:
     course = cwd[-1] if len(cwd) > 1 and cwd[-2] == "courses" else "pmp"
 # spoken forms for one book only: a key like "DEN" or "6/28" means something else elsewhere, and a global key would change other
 # books' recorded requests (2026-10-25, pilot listener pass 2)
-SAY_COURSE = {"rally": {"Baye": "Bye", "Baye's": "Bye's"},  # Uncle Baye rhymes with "my" (2026-12-25)
+SAY_COURSE = {"heist": {"Nevada": "Nevadda"}, "rally": {"Baye": "Bye", "Baye's": "Bye's"},  # Uncle Baye rhymes with "my" (2026-12-25)
               "pilot": {"1600Z": "sixteen hundred Zulu", "M03": "minus three", "DEN": "Denver", "1 SM": "one mile", "3 SM": "three miles", "25 NM": "twenty five miles",
     "61.89(a)(6)": "sixty one point eight nine, A six", "91.211(a)(1)": "ninety one point two one one, A one", "61.56(c)": "sixty one point five six, C",
     "61.43(e)": "sixty one point four three, E", "21.197": "twenty one point one ninety seven", "261.18(c)": "two sixty one point eighteen, C",
@@ -314,14 +314,24 @@ def tone_style(st, tone, gender=None):
     keep = [x for x in re.split(r"(?<=\.)\s+", st.strip()) if x and _IDENT.search(x)]
     if gender in _GSENT and not re.search(r"\b(?:woman|man|girl|boy)\b", " ".join(keep), re.I): keep = [_GSENT[gender]] + keep
     return " ".join(keep + [tone]).strip()
+# ---- narrator moods (2026-12-30, docs/NARRATION_GATES.md "Narrator moods"). A <!--m:hurt--> mark puts "mood" on the narration segments after it (tools/voices.mjs). A mood's
+# whole style (who he is, then how he sounds) is the book's own, in tools/narrator_moods.json, and takes the place of the narrator's usual one. The voice stays the
+# narrator's. A segment with no mood is sent, cached and gated exactly as before; easy is no mood at all.
+import narrator_moods as NM
+MOODS = NM.styles(course)
+PG.MOODS = MOODS  # the pace gate reads a mood's style the way it reads a cue: "Unhurried" explains a slow line
+def cue_of(seg): return seg.get("tone") or seg.get("mood")  # a line that's meant to sound different from the speaker's usual
 def _ctx(seg, st):  # short replies: the line they answer, as delivery metadata (see SHORT_MAX below); never spoken
     return (st + ' Replying to: "' + seg["ctx"].replace('"', "'") + '". Say only the line.').strip() if seg.get("ctx") else st
 def cast_seg(seg):
     v, st = cast(seg["v"])
+    if seg.get("mood") and not seg.get("tone"): st = MOODS[seg["mood"]]  # checked for every segment right below
     hint = seg.get("pace_hint")  # set only by the pace pass on a re-roll (see "pace" below); a line without one is sent as always
     if not seg.get("tone"): return (v, _ctx(seg, PG.with_hint(st, hint))) if hint else (v, _ctx(seg, st))
     c = CMAP.get(seg["v"]) or DMAP.get(seg["v"]) or DMAP["woman"]
     return v, _ctx(seg, tone_style(st, PG.with_hint(seg["tone"], hint) if hint else seg["tone"], c.get("gender")))
+_nomood = sorted({s["mood"] for segs in spec["pages"].values() for s in segs if s.get("mood")} - set(MOODS))
+if _nomood: sys.exit(f"{course}: no style for {', '.join(_nomood)} in tools/narrator_moods.json. Write one there before recording: nothing was sent.")
 def runs_on(who):  # casting "run": true -> this character's lines on a page go to Gemini as one request (see RUNS below)
     c = CMAP.get(who) or DMAP.get(who) or DMAP["woman"]
     return bool(c.get("run")) and os.environ.get("GEMINI_RUNS") != "0"
@@ -419,11 +429,35 @@ for at, segs in joined():
             texts = [say(gem_text(segs[j])) for j in chunk]
             by_tone = {}
             for n, j in enumerate(chunk):
-                if segs[j].get("tone"): by_tone.setdefault(segs[j]["tone"], []).append(j)
+                if segs[j].get("tone") or segs[j].get("mood"): by_tone.setdefault((segs[j].get("tone"), segs[j].get("mood")), []).append(j)  # a lesson the hero teaches can carry a mood
                 else: RUN_OF[at[j]] = (" ".join(texts), n, texts)
             for tj in by_tone.values():
                 tt = [say(gem_text(segs[j])) for j in tj]
                 for n, j in enumerate(tj): RUN_OF[at[j]] = (" ".join(tt), n, tt)
+# A mood never goes out on a word or two alone (a style on a fragment is a coin toss, and it's a request each). Narration of FRAG_MAX words or fewer between two said lines joins
+# the nearest longer piece of the same paragraph, one request cut apart again like any run. The paragraph is the unit because it's the same in both editions, so they share the take.
+# A paragraph that is only a word or two ("Nothing.") is its own line, as always. Narration with no mood isn't touched.
+FRAG_MAX = 3
+def mood_frags(segs):
+    """groups of segment indexes that go out as one request: [[i, j, ...], ...]"""
+    out, para = [], []
+    def close():
+        idx = [i for i in para if segs[i]["v"] == "narrator" and segs[i].get("mood")]
+        small = [i for i in idx if len(gem_text(segs[i]).split()) <= FRAG_MAX]; big = [i for i in idx if i not in small]
+        if small and big:
+            g = {b: [b] for b in big}
+            for i in small: g[min(big, key=lambda b: (abs(b - i), b))].append(i)
+            out.extend(sorted(x) for x in g.values() if len(x) > 1)
+        elif len(small) > 1: out.append(small)
+        para.clear()
+    for i, x in enumerate(segs):
+        if "t" in x: para.append(i)
+        else: close()
+    close(); return out
+for pid, segs in spec["pages"].items():
+    for g in mood_frags(segs):
+        tt = [say(gem_text(segs[j])) for j in g]
+        for n, j in enumerate(g): RUN_OF[(pid, j)] = (" ".join(tt), n, tt)
 def request_text(pid, i, seg):
     """what is sent to Gemini for this segment: its own text, or its whole run"""
     r = RUN_OF.get((pid, i)); return r[0] if r else say(gem_text(seg))
@@ -461,7 +495,7 @@ def v3_levels(get):
         for i, k in BASE_KEYS[pid]:
             a = get(k)
             if a is None: continue
-            (toned if segs[i].get("tone") else lv).setdefault(segs[i]["v"], {})[k] = A3.speech_lufs(a, SR)
+            (toned if cue_of(segs[i]) else lv).setdefault(segs[i]["v"], {})[k] = A3.speech_lufs(a, SR)
     for who, d in toned.items(): lv.setdefault(who, d)  # every line cued: their cued takes stand in
     return {who: list(d.values()) for who, d in lv.items()}
 _CC = {}
@@ -473,7 +507,8 @@ def _cached_clean(k):
 def _last_gains():  # the speaker gains this chapter edition's last v3 render used, when it leveled the same way (A3.hold_gains)
     r = A3.report_v3(course, key, G.CACHE) or {}
     return r.get("voice_db") if r.get("level") == A3.LEVEL else None
-if V3 and not os.environ.get("GEMINI_PREFETCH") and not os.environ.get("RETIME"): VOICE_DB.update(A3.hold_gains(A3.voice_gains(v3_levels(_cached_clean)), _last_gains()))
+DRY = bool(os.environ.get("GEMINI_DRY"))  # say what this render would send and what it would cost, then stop: nothing is sent or written
+if V3 and not DRY and not os.environ.get("GEMINI_PREFETCH") and not os.environ.get("RETIME"): VOICE_DB.update(A3.hold_gains(A3.voice_gains(v3_levels(_cached_clean)), _last_gains()))
 def page_fp(pid):
     """the page's fingerprint: everything that decides its audio, timings and gate result before the gates run"""
     who = sorted({s["v"] for s in spec["pages"][pid] if "t" in s})
@@ -542,9 +577,25 @@ for pid, segs in spec["pages"].items():
         if "t" in seg:
             v, st = cast_seg(seg); jobs[(v, st, request_text(pid, i, seg))] = None
 CACHE_ONLY = os.environ.get("GEMINI_CACHE_ONLY", "")  # 1: a rebuild that must not cost anything (a lesson split): it stops before the first call if one line isn't cached, and nothing is re-rolled. check: say how many lines are cached, and stop there: nothing is sent or written
+def dry_report():
+    """every request the render would send that isn't cached, by who reads it, with the money (batch price, at today's or next year's rate)"""
+    who = {}
+    for pid, segs in spec["pages"].items():
+        if pid in REUSED: continue
+        for i, seg in enumerate(segs):
+            if "t" in seg: who.setdefault(seg_key(pid, i, seg), (seg["v"], seg.get("mood") or ("easy" if seg["v"] == "narrator" else "said"), seg.get("tone") or ""))
+    out = {"course": course, "key": key, "requests": len(who), "cached": 0, "new": [], "all": [[G.base_hash(t, v, st)] for v, st, t in who]}
+    for (v, st, t), (w, m, tone) in who.items():
+        if G.has_clip(_take_path((v, st, t))): out["cached"] += 1
+        else: out["new"].append({"who": w, "voice": v, "style": st, "mood": m, "tone": tone, "words": len(t.split()), "text": t, "hash": G.base_hash(t, v, st), "usd": round(G.guess_usd(t, st), 6)})
+    return out
 def not_cached(keys): return [k for k in keys if not G.has_clip(G._cache_path(k[2], k[0], k[1], _take(k)))]
 if CACHE_ONLY == "check":
     need = not_cached(jobs); print(f"{course} {key}: {len(jobs)} requests on {len(spec['pages']) - len(REUSED)} pages, {len(jobs) - len(need)} cached, {len(need)} not" + "".join(f"\n  {k[0]}: {k[2][:110]}" for k in need[:20])); sys.exit(3 if need else 0)
+def seg_key(pid, i, seg): return cast_seg(seg) + (request_text(pid, i, seg),)
+def _take_path(k, take=None):  # no extension: the take may be cached as .wav or .flac (2026-12-05), check with G.has_clip
+    v, st, t = k; return G._cache_path(t, v, st, G.current_take(t, v, st) if take is None else take)
+if DRY: print(json.dumps(dry_report(), ensure_ascii=False)); sys.exit(0)
 HELD = set(jobs) if CACHE_ONLY else set() if os.environ.get("REROLL_HELD") == "1" else {k for k in jobs if k + (_take(k),) in KNOWN}  # requests that are not new: reported, never re-rolled
 def may_reroll(pid, rk): return pid not in REUSED and rk not in HELD
 if not os.environ.get("RETIME"):
@@ -564,7 +615,7 @@ NEW_HERE = set()  # request keys whose current take was synthesized by this rend
 # of the same request has run its pace round
 NT_P = os.path.join(G.CACHE, "new_takes.json")
 def _nt_update(add=(), drop=()):
-    with G._lock:
+    with G._lock, G.file_lock(NT_P):
         try: d = json.load(open(NT_P))
         except Exception: d = {}
         for (v, st, t) in add: d[G.base_hash(t, v, st)] = G.current_take(t, v, st)
@@ -677,7 +728,7 @@ def assemble(segs, page=None):
         else: a = jobs[(v, st, say(text))] if page is None else take_like(say(text), v, st, page, t0)
         if a is None: return None, None  # RETIME: this segment isn't in the cache (text changed since the render)
         if V3: a = v3_shape(a, seg)
-        spans.append({"i": i, "v": seg["v"], "voice": v, "style": st, "src": text, "sent": say(text), "req": run[0] if run else say(text), "tone": seg.get("tone"), "s": t0, "e": t0 + len(a) / SR})
+        spans.append({"i": i, "v": seg["v"], "voice": v, "style": st, "src": text, "sent": say(text), "req": run[0] if run else say(text), "tone": seg.get("tone"), "s": t0, "e": t0 + len(a) / SR, **({"mood": seg["mood"]} if seg.get("mood") else {})})
         parts.append(a); t0 += len(a) / SR
         if short: sil(0.08)
         prev = v
@@ -917,7 +968,6 @@ def pace_lines(built_pages):
             PACE_LINES[pid] = c = (audio, lines or [])
         out[pid] = c[1]
     return out
-def seg_key(pid, i, seg): return cast_seg(seg) + (request_text(pid, i, seg),)
 def pace_hint(rk, src, hint):
     """put the hint on every segment that sends request rk with text src (the same line on variant pages) -> its new request key"""
     hit = [(pid, i) for pid, segs in spec["pages"].items() for i, seg in enumerate(segs)
@@ -948,10 +998,8 @@ def _pb_load():
     try: return json.load(open(PB_P))
     except Exception: return {}
 def _pb_save(upd):
-    with G._lock:
+    with G._lock, G.file_lock(PB_P):
         d = _pb_load(); d.update(upd); tmpf = f"{PB_P}.{os.getpid()}.tmp"; json.dump(d, open(tmpf, "w")); os.replace(tmpf, PB_P)
-def _take_path(k, take=None):  # no extension: the take may be cached as .wav or .flac (2026-12-05), check with G.has_clip
-    v, st, t = k; return G._cache_path(t, v, st, G.current_take(t, v, st) if take is None else take)
 def hint_is_old(rk, hk, rec=None):
     """True when the cached take of hinted request hk was made before the current take of its base request rk"""
     if not G.has_clip(_take_path(hk)): return False
@@ -1026,7 +1074,7 @@ def voice_lines(built_pages):
             if k not in EMB:
                 a = audio[int(sp["s"] * SR):int(sp["e"] * SR)]; EMB[k] = (VG.embed(a, SR), VG.f0(a, SR))
             lines.append({"who": CAST.gate_who(VOICES, course, sp["v"], spec.get("num")), "gender": gender_of(sp["v"]), "emb": EMB[k][0], "f0": EMB[k][1], "pid": pid, "i": sp["i"], "src": sp["src"],
-                          "req": (sp["voice"], sp["style"], sp["req"]), "take": take_of(sp), "tone": sp.get("tone")})
+                          "req": (sp["voice"], sp["style"], sp["req"]), "take": take_of(sp), "tone": cue_of(sp), **({"room": NM.ROOM, "mood": sp["mood"]} if sp.get("mood") else {})})
     return lines
 built_all = {}; gate_first = None; gate_summary = {}
 for pid, st in REUSED.items():  # a reused page: its record stands in for the render
@@ -1070,7 +1118,7 @@ for rnd in range(ROUNDS):
         for L in flagged:
             report[L["pid"]]["voice_flags"].append({"i": L["i"], "v": L["who"], "why": L["why"], "sim": round(L["sim"], 3) if L["sim"] is not None else None,
                                                     "f0": round(L["f0"]) if L["f0"] else None, "src": L["src"][:80]})
-            if L["who"] not in REROLL_SKIP and may_reroll(L["pid"], L["req"]): bump.add(L["req"]); why.setdefault(L["req"], set()).add("voice")
+            if L["who"] not in REROLL_SKIP and may_reroll(L["pid"], L["req"]) and not (L.get("mood") and rnd >= NM.VOICE_RETAKES): bump.add(L["req"]); why.setdefault(L["req"], set()).add("voice")
         for L in VL:
             h = HIST.setdefault(L["req"], {}).setdefault(L["take"], PG.new_hist())
             if L.get("sim") is not None: h[2] = min(h[2], L["sim"])
@@ -1117,7 +1165,7 @@ for (pid, i), (rk0, run0) in list(PACE_ORIG.items()):
 if reverted: print(f"pace: kept the unhinted take on {len(reverted)} pages", file=sys.stderr, flush=True)
 if pin or reverted:
     if pin:
-        with G._lock:
+        with G._lock, G.file_lock(G._TAKES_P):
             tk = G._load_takes()
             for (v, st, t), k in pin.items(): tk[G.base_hash(t, v, st)] = k
             tmpf = f"{G._TAKES_P}.{os.getpid()}.tmp"; json.dump(tk, open(tmpf, "w")); os.replace(tmpf, G._TAKES_P)

@@ -1,5 +1,5 @@
 {
- "_about": "How tools/recap_voice.mjs says a book's recap lines. say: a word -> how it's sent to the voice (the page never changes). styles: a delivery that replaces the narrator's own (gemini_voices.json) on some pages. pages: chapter -> style -> the pages whose lines take it; a line that's also shown on any other page keeps the narrator's own.",
+ "_about": "How tools/recap_voice.mjs says a book's recap lines. say: a word -> how it's sent to the voice (the page never changes). The same respellings the book's pages use (render_pages_gemini.py SAY, SAY_COURSE): check them for a new book. styles: a delivery that replaces the narrator's own (gemini_voices.json) on some pages. pages: chapter -> style -> the pages whose lines take it; a line that's also shown on any other page keeps the narrator's own.",
  "heist": {
   "say": { "Nevada": "Nevadda" },
   "styles": {
@@ -14,5 +14,7 @@
    "10": { "grave": ["b11_1", "b11_2", "end"] },
    "12": { "grave": ["b2_2", "b2_3", "b2_4", "b2_5", "b2_6"], "quiet": ["b5_1"] }
   }
- }
+ },
+ "rally": { "say": { "Baye": "Bye", "Baye's": "Bye's" } },
+ "pilot": { "say": { "Dotsero": "dot-SAIR-oh", "Cirque": "Sirk", "Vela": "VAY-lah", "Luz": "Looce" } }
 }

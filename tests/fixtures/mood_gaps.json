@@ -1,0 +1,27 @@
+{
+ "waiting": {
+  "heist": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "rally": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+  "pilot": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+ },
+ "cphims": {
+  "chapters": 12,
+  "unmarked": 12,
+  "easy": 49
+ },
+ "asep": {
+  "chapters": 12,
+  "unmarked": 12,
+  "easy": 48
+ },
+ "afoqt": {
+  "chapters": 10,
+  "unmarked": 10,
+  "easy": 7
+ },
+ "salvage": {
+  "chapters": 12,
+  "unmarked": 12,
+  "easy": 40
+ }
+}

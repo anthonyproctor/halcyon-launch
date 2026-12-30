@@ -171,8 +171,9 @@ def judge(lines, book, key):
             L["sim"] = float(L["emb"] @ c) if c is not None and len(U) + others > 1 else None
             why = []
             lo = tmin if L.get("tone") else smin
+            floor = flo * (L.get("room") or {}).get("f0_low", 1)  # a narrator mood (tools/narrator_moods.py) may sit lower than the usual reading
             if L["sim"] is not None and L["sim"] < lo: why.append(f"voice {L['sim']:.2f} < {lo}")
-            if g == "f" and L["f0"] and L["f0"] < flo: why.append(f"pitch {L['f0']:.0f} Hz reads male")
+            if g == "f" and L["f0"] and L["f0"] < floor: why.append(f"pitch {L['f0']:.0f} Hz reads male")
             if g == "m" and L["f0"] and L["f0"] > M_HIGH: why.append(f"pitch {L['f0']:.0f} Hz reads female")
             if pmed and L["f0"] and not L.get("tone") and abs(12 * np.log2(L["f0"] / pmed)) > float(pst):
                 why.append(f"pitch {L['f0']:.0f} Hz is {12 * np.log2(L['f0'] / pmed):+.1f} st from {who}'s {pmed:.0f}")

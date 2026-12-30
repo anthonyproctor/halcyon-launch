@@ -1,0 +1,36 @@
+{
+ "_about": "How each book's narrator sounds in a marked passage (<!--m:hurt--> at a paragraph's start; tools/narrator_moods.py, docs/NARRATION_GATES.md). Each style is sent whole, in place of the narrator's usual one, so it opens with the same words about who's talking. easy isn't here: it's the usual reading, in gemini_voices.json. Changing a style here records every passage in that mood again.",
+ "heist": {
+  "who": "Dean",
+  "styles": {
+   "plain": "A man's voice, twenty nine, American, smooth, plain and straight, telling one friend what happened. He isn't joking and he isn't smiling. Natural pace, room between sentences.",
+   "tense": "A man's voice, twenty nine, American, smooth, low, focused and careful, telling one friend about the moment it went wrong. He's keeping his head. No amusement. Quick and quiet, every word clear.",
+   "hurt": "A man's voice, twenty nine, American, smooth, quieter and a little slower, telling one friend about something that still hurts. He's holding it in. No joke in it, and no tears. Unhurried, room between sentences.",
+   "grave": "A man's voice, twenty nine, American, smooth, quiet and plain. He isn't amused, and he isn't smiling. He's telling one friend the worst thing that ever happened to him, very simply, holding it together. Unhurried, room between sentences.",
+   "close": "A man's voice, twenty nine, American, smooth, warm, low and close, late at night, telling one friend about somebody he loves. A real smile, nothing sly in it. Unhurried, room between sentences.",
+   "angry": "A man's voice, twenty nine, American, smooth, low and even, telling one friend about something he's still furious about. He's keeping it down, and it only shows in the edges of the words. No smile. Natural pace."
+  }
+ },
+ "rally": {
+  "who": "Noa",
+  "styles": {
+   "plain": "A woman's voice. Low, plain and straight, telling one friend what happened. She isn't joking and she isn't smiling. Natural pace, room between sentences.",
+   "tense": "A woman's voice. Low, focused and careful, telling one friend about the moment it went wrong. She's keeping her head. No amusement. Quick and quiet, every word clear.",
+   "hurt": "A woman's voice. Low, quieter and a little slower, telling one friend about something that still hurts. She's holding it in. No joke in it, and no tears. Unhurried, room between sentences.",
+   "grave": "A woman's voice. Low, quiet and plain. She isn't amused, and she isn't smiling. She's telling one friend the worst thing that ever happened to her, very simply, holding it together. Unhurried, room between sentences.",
+   "close": "A woman's voice. Low, warm and close, late at night, telling one friend about somebody she loves. A real smile, nothing dry in it. Unhurried, room between sentences.",
+   "angry": "A woman's voice. Low, even, telling one friend about something she's still furious about. She's keeping it down, and it only shows in the edges of the words. No smile. Natural pace."
+  }
+ },
+ "pilot": {
+  "who": "Callum",
+  "styles": {
+   "plain": "A man's voice. Low, plain and straight, telling one listener what happened. He isn't joking and he isn't smiling. Unhurried audiobook pace, room between sentences.",
+   "tense": "A man's voice. Low, focused and careful, telling one listener about the moment it went wrong. He's keeping his head. No amusement. Quick and quiet, every word clear.",
+   "hurt": "A man's voice. Low, quieter and a little slower, telling one listener about something that still hurts. He's holding it in. No joke in it, and no tears. Unhurried, room between sentences.",
+   "grave": "A man's voice. Low, quiet and plain. He isn't amused, and he isn't smiling. He's telling one listener the worst thing that ever happened to him, very simply, holding it together. Unhurried, room between sentences.",
+   "close": "A man's voice. Low, warm and close, late at night, telling one listener about somebody he loves. A real smile, nothing wry in it. Unhurried, room between sentences.",
+   "angry": "A man's voice. Low, even, telling one listener about something he's still furious about. He's keeping it down, and it only shows in the edges of the words. No smile. Unhurried audiobook pace."
+  }
+ }
+}

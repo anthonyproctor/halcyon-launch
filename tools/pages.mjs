@@ -2,7 +2,7 @@
 // usage: node tools/pages.mjs ref|full N out.json [--story] [--course <id>] [--v2]   (no --course = the PMP course)
 // --v2: the PMP v2 draft in full/v2/chNN.js, with the v2 mentor leads from full/v2/preview.js; render_pages.py then writes audio/v2/pages/fN so v1 audio is never overwritten
 import fs from 'fs';
-import {segments,stripTags,fullSay} from './voices.mjs';
+import {segments,stripTags,fullSay,moodParts,unmark,carryMoods} from './voices.mjs';
 import {introSegs,courseIntroSegs} from './intro_v2.mjs';
 const A=process.argv.slice(2);const [track,nArg,outPath]=A;const n=+nArg;const STORY=A.includes('--story');const CID=A.includes('--course')?A[A.indexOf('--course')+1]:null;const V2=A.includes('--v2')&&!CID;
 const DRAFT=A.includes('--draft'); // --draft: write the script even when someone has no voice yet (tests/mentors.test.mjs); never for a render
@@ -15,6 +15,11 @@ else{const file=track==='ref'?`chapters/ch${n}.js`:`full/${V2?'v2/':''}ch${Strin
 if(V2){new Function('window',fs.readFileSync('full/v2/preview.js','utf8'))(globalThis.window);CO={leads:window.HALCYON_V2.course.leads}}
 SRC=fs.readFileSync(file,'utf8');new Function('window',SRC)(globalThis.window);
 C=(track==='ref'?window.HALCYON:window.HALCYON_FULL)[0];}
+// narrator moods (<!--m:hurt--> at a paragraph's start, tools/voices.mjs, 2026-12-30): each text is spelled out paragraph by paragraph here, before anything picks or drops
+// paragraphs below, so a mark on a paragraph an edition leaves out still counts. A mark that isn't right stops the build: it would only be heard once it was recorded
+const moodBad=m=>{console.error(`pages.mjs: ${CID||'pmp'} ch${n}: ${m}`);process.exit(2)},CM=a=>carryMoods(a,moodBad);
+C={...C,opening:CM(C.opening),scenes:C.scenes.map(sc=>({...sc,text:(...a)=>CM(sc.text(...a))})),...(C.between?{between:C.between.map(b=>({...b,text:CM(b.text)}))}:{})};
+{const cl=C.closing,at=C;C.closing=(...a)=>CM(cl.apply(at,a))}
 const MV=CID?CO.mentor:'ruth'; // mentor's voice
 // course.systemVoice (Hearth and Danny's Logbook, 2026-11-30): a speaker in tools/gemini_voices.json that reads the study edition's
 // decision headers, prompts, "Your options." and the options, and the spoken intro (recap and cast list); never the story edition. Unset = the narrator, as before
@@ -57,13 +62,16 @@ const pages={};
 // of true silence ({"pause": 5.5, "hold": true}: no gate, stretch, effect or room tone touches it) and drops the pause after it. It goes between two spoken
 // paragraphs, never beside another marker; anything else stops here, because a quiet miss would only be heard once the chapter was recorded
 const HOLD=/^\s*<!--hold:(\d+(?:\.\d+)?)-->\s*$/,holdBad=m=>{console.error(`pages.mjs: ch${n}: ${m}`);process.exit(2)};
+// the narrator, and the hero the narrator speaks as (a lesson the hero teaches is their own voice too), are who a mood is for; nobody else's reading changes
+const NAS=CID&&((VJ.courses[CID]||{}).narrator)||{},HEROV=NAS.as||null;
 const SCENE=/^\s*<!--scene-->\s*$/,SFX=/^\s*<!--sfx:([a-z0-9-]+)-->\s*$/;const mk=()=>{const segs=[];let skip=false;const say=(v,t)=>{const hd=String(t).match(HOLD),kh=segs.length-1;
   if(/^\s*<!--hold\b/.test(String(t))&&!(hd&&+hd[1]>0))holdBad(`${String(t).trim()} isn't a hold marker. Write it as <!--hold:5.5-->, the seconds in digits`);
   if((hd||SCENE.test(String(t))||SFX.test(String(t)))&&kh>=0&&segs[kh].hold||hd&&!(kh>0&&'pause' in segs[kh]&&!segs[kh].scene&&!segs[kh].sfx))holdBad('a <!--hold--> marker goes between two spoken paragraphs, with no other marker beside it');
   if(hd){segs[kh]={pause:+hd[1],hold:true};skip=true;return}
   if(SCENE.test(String(t))){const k=segs.length-1;if(k>=0&&'pause' in segs[k])segs[k]={...segs[k],scene:true};skip=true;return}
   const fx=String(t).match(SFX);if(fx){const k=segs.length-1;if(k>=0&&'pause' in segs[k])segs[k]={...segs[k],sfx:fx[1]};else segs.push({pause:0,sfx:fx[1]});skip=true;return}
-  segments(fullSay(String(t),STORY),v).forEach(x=>segs.push(x))};const pause=s=>{if(skip){skip=false;return}segs.push({pause:s})};return {segs,say,pause}};
+  // a string is cut only where a mark is, and a mark is always a new paragraph, so the pause a paragraph gets goes there
+  moodParts(t,moodBad).forEach(([words,mood],k)=>{const S=segments(fullSay(words,STORY),v,v==='narrator'||v===HEROV?mood:null);if(k&&S.length&&segs.length&&!('pause' in segs[segs.length-1]))segs.push({pause:0.45});S.forEach(x=>segs.push(x))})};const pause=s=>{if(skip){skip=false;return}segs.push({pause:s})};return {segs,say,pause}};
 // opening
 {const {segs,say,pause}=mk();say('narrator',`Chapter ${W[C.num]}. ${C.title}.`);pause(0.8);C.opening.forEach(p=>{say('narrator',p);pause(0.5)});pages.open=segs}
 // a lesson drawing with say="" and pause="0" (Two Minutes Dead, 2026-12-29) says nothing and takes no pause, so one put into a lesson that's already recorded changes nothing here.
@@ -73,13 +81,15 @@ const QUIET=/^<prop\s(?:[^>"]|"[^"]*")*\spause="0"/;
 // course.lessonVoice (GH-300, 2026-10-22): a lesson written as narration about the mentor reads in that voice; the mentor's own tagged lines keep hers
 // 2026-12-03: in a first-person chapter (narrator "as" the hero, this chapter in as_chapters) a lesson's <!--story--> paragraph is the
 // hero telling it ("I told her about Wes"), so it reads in the narrator voice, not the mentor's; the mentor's tagged lines keep hers. A decision's question there ("I've found three copies...") is the hero thinking too: narrator voice, options stay in the system voice
-const NAS=CID&&((VJ.courses[CID]||{}).narrator)||{};const FP=!!NAS.as&&(!NAS.as_chapters||NAS.as_chapters.map(Number).includes(Number(n)));
+const FP=!!NAS.as&&(!NAS.as_chapters||NAS.as_chapters.map(Number).includes(Number(n)));
 // a section marked screen:true (2026-12-24, "On screen only" in the app) is never read: a table or a list a listener can't use. It keeps its number, so a split still counts it
 // a lesson in two halves (lesson.split, order.js lessonSplit, 2026-12-24): part two is a page of its own, "lesson2". Nothing new is said: the lesson is built whole,
 // then its sections are dealt to the two pages, so every paragraph is the one already recorded. spec.lesson_order lists the lesson's segments as they were on the
 // one page, [page, index] each: tools/render_pages_gemini.py joins a voice's lines into requests in that order, so a split sends the requests the whole lesson sent
 const SPLIT=track==='full'?globalThis.window.HalcyonOrder.lessonSplit(C):null;let LORDER=null;
-if(C.lesson){const LV=CO.lessonVoice||MV;const {segs,say,pause}=mk();const cut=[];say(LV,CID||V2?`${C.lesson.title}.`:`Ruth's whiteboard. ${C.lesson.title}.`);pause(0.6);C.lesson.sections.forEach(s=>{cut.push(segs.length);if(s.screen)return;say(LV,s.h+'.');pause(0.3);s.body.forEach(p=>{if(QUIET.test(String(p)))return;const st=String(p).startsWith('<!--story-->');say(FP&&st?'narrator':LV,String(p).replace('<!--story-->','').replace('<!--full-->',''));pause(0.35)});if(s.exam){say(LV,'How the exam asks it. '+s.exam);pause(0.5)}});
+// a mood holds across a lesson page's sections, in the order that page reads them; part two of a split lesson is a page of its own
+if(C.lesson){const secs=C.lesson.sections.map(s=>({...s}));(SPLIT?[SPLIT.one,SPLIT.two]:[secs.map((_,k)=>k)]).forEach(ks=>{const all=CM(ks.flatMap(k=>secs[k].body));let at=0;ks.forEach(k=>{const m=secs[k].body.length;secs[k].body=all.slice(at,at+m);at+=m})});C.lesson={...C.lesson,sections:secs}}
+if(C.lesson){const LV=CO.lessonVoice||MV;const {segs,say,pause}=mk();const cut=[];say(LV,CID||V2?`${C.lesson.title}.`:`Ruth's whiteboard. ${C.lesson.title}.`);pause(0.6);C.lesson.sections.forEach(s=>{cut.push(segs.length);if(s.screen)return;say(LV,s.h+'.');pause(0.3);s.body.forEach(p=>{if(QUIET.test(unmark(String(p))))return;const st=String(p).startsWith('<!--story-->');say(FP&&st?'narrator':LV,String(p).replace('<!--story-->','').replace('<!--full-->',''));pause(0.35)});if(s.exam){say(LV,'How the exam asks it. '+s.exam);pause(0.5)}});
   if(!SPLIT)pages.lesson=segs;else{cut.push(segs.length);const ix=k=>Array.from({length:cut[k+1]-cut[k]},(_,j)=>cut[k]+j),one=[...Array.from({length:cut[0]},(_,j)=>j),...SPLIT.one.flatMap(ix)],two=SPLIT.two.flatMap(ix);
     pages.lesson=one.map(i=>segs[i]);pages.lesson2=two.map(i=>segs[i]);const at=new Map([...one.map((i,j)=>[i,['lesson',j]]),...two.map((i,j)=>[i,['lesson2',j]])]);LORDER=segs.map((_,i)=>at.get(i))}
   // a lesson page of nothing but screen sections says nothing: no page, no recording, no place in the plan (order.js lessonSpoken, 2026-12-25)
@@ -131,7 +141,7 @@ if(!same(C.closing(FINAL,AB,GB),C.closing(st,{},{}))){const {segs,say,pause}=mk(
    const all=[...seen[pid].values()];if(all.length<2)continue;
    const known=new Set([key(best),...(pages[pid+'_alt']?[key(textOf(pid,st))]:[])]),extra=all.filter(t=>!known.has(key(t)));
    if(all.length<=MAXV)extra.forEach((t,v)=>{pages[`${pid}_v${v+1}`]=build(pid,t);nv++});
-   const fixed=best.filter(p=>all.every(t=>t.includes(p)));pages[`${pid}_fixed`]=build(pid,fixed);nf++;
+   const fixed=best.filter(p=>all.every(t=>t.some(x=>unmark(x)===unmark(p))));pages[`${pid}_fixed`]=build(pid,fixed);nf++;
    if(all.length>MAXV)console.error(`${pid}: ${all.length} wordings, narrated as best path, middling run and fixed paragraphs only (${fixed.length} of ${best.length})`)}
  if(nv||nf)console.error(`${nv} variant pages, ${nf} fixed pages`)}
 // whole-episode plan: page ids in order, with the best outcome after each decision
@@ -178,7 +188,7 @@ if(STORY){ // novel edition: story only, best path, no options, no lesson, no de
     say('narrator',b.after);if(!sc.storyQuiet&&b.why){pause(1.0);say(MV,b.why)}pause(1.4);
     BET.filter(x=>x.i===i).forEach(x=>{x.text.forEach(p=>{say('narrator',p);pause(0.5)});pause(0.9)})});
   // the novel ends on the story, not the game's ending card or readiness meter (2026-10-20)
-  {let placed=false;C.closing(FINAL,AB,GB).filter(p=>!/^(<b>)?Your ending:|readiness in this chapter ended at/.test(p.trim())).forEach(p=>{
+  {let placed=false;C.closing(FINAL,AB,GB).filter(p=>!/^(<b>)?Your ending:|readiness in this chapter ended at/.test(unmark(p).trim())).forEach(p=>{
     if(atClose&&!placed&&stripTags(p).trim().startsWith(atClose)){consolePage();placed=true}say('narrator',p);pause(0.5)});
    if(atClose&&!placed)throw new Error(`ch${n}: lesson.storyAtClosing "${atClose}" matches no closing paragraph`)}
   fs.writeFileSync(outPath,JSON.stringify({track,num:n,title:C.title,pages:{story:segs},plan:['story'],outkey:(track==='ref'?'r':'f')+n+'s',...(V2?{audio:'audio/v2'}:{}),narrator:CO&&CO.narratorVoice||undefined}));console.log('story edition');process.exit(0)}

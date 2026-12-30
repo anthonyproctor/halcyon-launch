@@ -169,7 +169,7 @@ def lines_from_words(segs, words, pid):
         sym = sum(1 for t in seg["t"].split() if re.fullmatch(r"[+=×÷/<>≈−]", t))  # said aloud (plus, equals, over) but not in the timings
         gaps = sum(max(0.0, ws[j + 1][1] - ws[j][2] - GAP_CAP_S) for j in range(len(ws) - 1))
         flanked = (i == 0 or "pause" in segs[i - 1]) and (i + 1 == len(segs) or "pause" in segs[i + 1])
-        out.append({"pid": pid, "i": i, "who": seg["v"], "text": seg["t"], "tone": seg.get("tone"), "words": len(src),
+        out.append({"pid": pid, "i": i, "who": seg["v"], "text": seg["t"], "tone": seg.get("tone"), **({"mood": seg["mood"]} if seg.get("mood") else {}), "words": len(src),
                     "spoken": sum(spoken(w) for w in src) + sym, "syl": sum(syllables(w) for w in src), "start": ws[0][1], "end": ws[-1][2],
                     "pauses": round(gaps, 3), "heading": pid in ("lesson", "lesson2") and flanked and len(src) <= 8})
     if k != len(words): return None, f"{len(words)} timing words, {k} text words"
@@ -219,6 +219,7 @@ def units(L): return L["syl"] if PACE_UNIT == "syllables" else L["spoken"]
 # judged as the take Gemini read (the stretch taken back out), the way planned silence is taken out of a gap, so the same thresholds
 # hold. Empty unless the renderer, or load_chapter for a chapter rendered with AUDIO_V3, sets it.
 TEMPO = {}
+MOODS = {}  # {mood: its style} for the book being judged (tools/narrator_moods.json): a narrator passage's cue. Set by the renderer, or load_chapter
 def finish(lines):
     for n, L in enumerate(lines):
         L["dur"] = round(max(L["end"] - L["start"] - L.get("pauses", 0), 0.02), 3)
@@ -269,7 +270,7 @@ def judge(pages, char_base):
                 elif d / exp >= SHORT_SLOW_X and d - exp >= SHORT_MIN_GAP_S:
                     L["flag"] = "slow"; L["why"] = f"short line took {d:.2f} s, the scene pace says about {exp:.2f} s ({d / exp:.1f}x too slow)"
             if L.get("flag"):
-                tone = L.get("tone") or ""
+                tone = L.get("tone") or MOODS.get(L.get("mood")) or ""
                 want = "fast" if TONE_FAST.search(tone) else "slow" if TONE_SLOW.search(tone) else None
                 if want == L["flag"]: L["why"] = f"{L['flag']} but its tone cue asks for it: {tone}"; L["flag"] = None; continue
                 if want: L["why"] += f", against its tone cue \"{tone}\""
@@ -366,6 +367,7 @@ def load_chapter(course, ch, story, use_audio=True):
     except ValueError: return None  # being written right now
     spec = spec_for(course, ch, story)
     import audio_v3 as A3
+    import narrator_moods as NM; MOODS.clear(); MOODS.update(NM.styles(course))
     v3 = A3.rendered_v3(course, key); TEMPO.clear()
     if v3: TEMPO.update(v3.get("tempo") or {})
     order = [p for p in spec["plan"] if p in T] + [p for p in spec["pages"] if p in T and p not in spec["plan"]]

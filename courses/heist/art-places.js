@@ -11,7 +11,7 @@
   "f1s6":[["f1p6", "There was a tiger on a leash, and the girl on the", "somebody he wasn't married to. He waved at me."]],
   "b6":[["f1p7", "She waited, and she listened with her hands. Her lips were open", "careful. I looked at the horse for a while."]],
   "b11_1":[["f1p8", "Then I felt her hand. She laid it flat on my chest,", "moving Tommy's jacket. And she was holding it down."]],
-  "b11_3":[["f1p9", "\"Not him!\" Gabe yelled. He came running through the middle of them", "with his arms up. \"It's not him! Keep singing!\""]],
+  "b11_3":[["f1p9", "\"Not him!\" Gabe came running through the middle of them with his", "with his arms up. \"It's not him! Keep singing!\""]],
   "end":[["f1p10", "She almost smiled. There was a grain of rice in her hair.", "took too long about it, and she let me."]]},
  2:{
   "open":[["f2p1", "There was a sink.", "There was a sink."]],

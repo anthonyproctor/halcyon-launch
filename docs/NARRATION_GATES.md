@@ -333,3 +333,46 @@ A course can name a `systemVoice` in `courses.js` (a speaker in `tools/gemini_vo
 - `pace_base.json`: the base take each hinted request was made for. `new_takes.json`: base takes a prefetch made that no render has used yet.
 - `pages/<course>-<audio>-<key>/`: the incremental render's page records and samples (about 105 MB a chapter, both editions).
 - Reports go to `~/.cache/halcyon-gemini-tts/reports/{tone,flow,pron,cue,voice-report,script}-*.json`.
+
+## Narrator moods (2026-12-30)
+
+A narrator who is the story's hero has to sound like the story. Two Minutes Dead went out with Dean telling the worst night of his life in the voice he has for whiskey, because every check looked at characters' said lines (cue_check, tone_gate) and the narrator's own gates (voice, pace) reward him for never changing.
+
+### Writing them
+
+`<!--m:hurt-->` at the very start of a paragraph. It holds for the narration until the next mark, or the end of that text: a scene, an outcome, the opening, a lesson page, a story page, the closing. Each starts at easy.
+
+* Moods: `easy` (the usual reading), `plain`, `tense`, `hurt`, `grave`, `close`, `angry`.
+* In an outcome that holds several paragraphs in one string, a mark can also come right after `</p><p>`. A paragraph marked there gets a paragraph's pause before it.
+* Before a prop, it covers the narrator's reading of the prop.
+* Said lines never change: they have their own `data-tone`. A lesson taught by the hero takes marks too; another mentor's lesson doesn't.
+* A mark that's misspelled, in the middle of a paragraph, or on an empty one stops `tools/pages.mjs`.
+* The app takes marks out before it draws a page (engine.js `paras`), so they never show and never change a word match.
+
+### Recording them
+
+`tools/narrator_moods.json` has a whole style for each mood, book by book. A marked segment is sent with that style in place of the narrator's usual one, in the same voice. A segment with no mood sends exactly the request it always did. A book with marks and no styles stops before anything is sent.
+
+Narration of three words or fewer between two said lines goes out with the nearest longer piece of its paragraph, so a mood is never asked of a word alone. `GEMINI_DRY=1` makes the renderer print what isn't recorded yet and what it would cost, and stop.
+
+### The gates and a mood
+
+Marked lines are judged like toned lines: the lower likeness bar (0.85), one retake at most for voice, no say in the narrator's book voice, level or pitch median. For a woman, the "reads male" floor is 15% lower. A slow hurt line isn't a pace flag; a rushed one still is. A wrong voice still fails. Whisper's word checks are the same.
+
+### tools/mood_check.mjs, before any recording
+
+`node tools/mood_check.mjs <course> <chapter|all>`. For a first person book it fails a chapter with no moods at all, a passage whose words are plainly grim or tense and still at easy (`tools/mood_words.json`), and a speech tag in a book that's been cleaned of them. A passage that's right as it is goes in `tools/mood_allow.json` with the reason. It reads words, not meaning: it catches the passages that say so out loud, not every sad one. `tests/mood.test.mjs` runs it on every first person book. Books that aren't marked yet are counted in `tests/fixtures/mood_gaps.json`.
+
+### tools/mood_sound.py, after a recording
+
+`.ttsvenv/bin/python tools/mood_sound.py <course> <chapter|all>`. Measures the finished pages: each mood's middle pitch, pitch range, pace and level against easy's, by chapter. A mood that didn't move the way it should is reported as SOUNDS LIKE EASY. So is a first person chapter with no marked passages.
+
+| Two Minutes Dead, first recording | moved |
+|---|---|
+| grave passages, chapters 6 to 12 | 1.2 to 2.0 |
+| passages now marked hurt, plain, tense or close, recorded in one tone, chapters 1 to 5 | -0.7 to 0.7 |
+| the bar | 0.6 |
+
+### Money stops in tools/gemini_tts.py
+
+`GEMINI_SPEND_LOG` and `GEMINI_MAX_USD`: one job's own count and limit. `GEMINI_TOTAL_LOG` and `GEMINI_TOTAL_MAX`: the same for every job together; an order is promised to it under a lock before it's sent, so two at once can't both take the last dollars. Unset, nothing changes.

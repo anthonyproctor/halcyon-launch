@@ -9,7 +9,7 @@ for (const ref of ["6d49473", "7066f8b"]) test.describe(`a page from ${ref}`, ()
   const old = Object.fromEntries([...SHELL, MAN, CLIPS].map(f => [f, at(ref, f)]));
   test.skip(!old["engine.js"], "that commit isn't in this clone");
   const S = {}; test.beforeEach(async ({ page }) => { Object.assign(S, { fresh: false, ok: [], bad: [], site: [], err: [] }); page.on("pageerror", e => S.err.push(e.message)); await page.addInitScript(mute);
-    const takes = new Set([MAN, CLIPS].flatMap(f => { const j = json(f); return f === MAN ? Object.entries(j.files).map(([k, h]) => k.replace(/\.mp3$/, `.${h}.mp3`)) : Object.entries(j).map(([k, x]) => `courses/heist/audio/recaps/${k}.${x[1]}.mp3`) }));
+    const takes = new Set([MAN, CLIPS].flatMap(f => { const j = json(f); return f === MAN ? [...Object.entries(j.files), ...Object.entries(JSON.parse(old[MAN]).files)] /* the old takes stay on the host */.map(([k, h]) => k.replace(/\.mp3$/, `.${h}.mp3`)) : Object.entries(j).map(([k, x]) => `courses/heist/audio/recaps/${k}.${x[1]}.mp3`) }));
     for (const f of SHELL) await page.route(new RegExp(`/${f.replace(/\./g, "\\.")}(\\?|$)`), r => r.fulfill({ contentType: f.endsWith("css") ? "text/css" : "text/javascript", body: old[f] }));
     for (const f of [MAN, CLIPS]) await page.route(new RegExp(`/${f.replace(/\./g, "\\.")}(\\?|$)`), r => r.fulfill({ contentType: "application/json", body: S.fresh ? fs.readFileSync(path.join(ROOT, f), "utf8") : old[f] }));
     await page.route("**/config.js", r => r.fulfill({ contentType: "text/javascript", body: `window.HALCYON_AUDIO_BASE=${JSON.stringify(HOST)};window.HALCYON_AUDIO_REMOTE_ONLY=true;` }));

@@ -33,6 +33,30 @@ const capsSpeech=h=>{const tx=h.replace(/<[^>]+>/g,' ').replace(/&\w+;/g,' '),L=
 const qa=t=>!/(^|<br\s*\/?>\s*|>\s*)Q\. /.test(t)?t:t.replace(/(^|<br\s*\/?>\s*|>\s*)Q\. /g,'$1Question. ').replace(/(^|<br\s*\/?>\s*|>\s*)A\. (?=<span|[A-Z"“])/g,'$1Answer. ');
 // a quoted attribute can hold a ">" (a network chart's edges="Survey>Heat,Heat>Fit"), so a tag ends at the first ">" outside quotes, as in engine.js (2026-12-22)
 export const stripTags=(s,to='')=>String(s).replace(/<(?:[^>"]|"[^"]*")+>/g,to);
+/* How the narrator sounds, passage by passage (2026-12-30, docs/NARRATION_GATES.md "Narrator moods"). <!--m:hurt--> at the very start of a paragraph holds for the narration
+   until the next mark or the end of that text (a scene, an outcome, an opening, a lesson, a story page, a closing); every text starts at easy. A string that holds several paragraphs
+   ("...</p><p>...", most outcomes) can carry one at the start of each. A mark before a prop covers the narrator's reading of the prop. It's a delivery note only: never said, never shown.
+   The narration segments after it carry mood:"hurt"; easy carries nothing, so a book with no marks gives the segments it always did.
+   The style for each mood is the book's own, in tools/narrator_moods.json. */
+export const MOODS=['easy','plain','tense','hurt','grave','close','angry'];
+const LEAD=/^\s*(?:<!--story-->)?(?:<!--full-->)?\s*/,ANYMARK=/<!--\s*m\b/i,SILENT=/^\s*<!--(?:scene|sfx:[a-z0-9-]+|hold\b[^>]*)-->\s*$/;
+export const unmark=p=>typeof p==='string'?p.replace(/<!--m:[a-z]+-->/g,''):p;
+/** a paragraph string -> [[words, mood or null], ...], cut only where a mark is. The first piece has null when nothing is marked at its start.
+    bad(why) is called for a mark that isn't one of the seven, or isn't at the start of a paragraph */
+export function moodParts(p,bad=m=>{throw new Error(m)}){const t=String(p);if(!ANYMARK.test(t))return [[t,null]];
+  const out=[],re=/<!--m:([a-z]+)-->/g,lead=LEAD.exec(t)[0].length;let at=0,mood=null,m;
+  while((m=re.exec(t))){if(!MOODS.includes(m[1]))bad(`<!--m:${m[1]}--> isn't a mood (${MOODS.join(', ')})`);
+    const pre=t.slice(0,m.index),first=m.index===lead;if(!first&&!/<p>\s*$/.test(pre))bad(`a mood mark goes at the very start of a paragraph: ...${t.slice(Math.max(0,m.index-50),m.index+50)}`);
+    if(first)at=0;else{out.push([t.slice(at,m.index),mood]);at=re.lastIndex}
+    if(first){out.length=0;mood=m[1];continue}mood=m[1]}
+  out.push([t.slice(at),mood]);const R=out.map(([x,k])=>[unmark(x),k]);
+  if(R.some(([x])=>ANYMARK.test(x)))bad(`write a mood mark exactly as <!--m:hurt-->: ${(/<!--\s*m\b.{0,30}/i.exec(R.map(x=>x[0]).join(' '))||[''])[0]}`);
+  if(R.some(([x,k])=>k&&!x.replace(/<!--.*?-->/g,'').trim()))bad('a mood mark with no words after it');
+  return R}
+/** one text's paragraphs with the mood spelled out at the start of every string it holds for. No mark in it: the same array, untouched */
+export function carryMoods(list,bad){if(!Array.isArray(list)||!list.some(p=>typeof p==='string'&&ANYMARK.test(p)))return list;let now='easy';
+  return list.map(p=>{if(typeof p!=='string'||SILENT.test(p))return p;const P=moodParts(p,bad),start=P[0][1]||now;now=P[P.length-1][1]||now;
+    if(P[0][1]||start==='easy')return p;const k=LEAD.exec(p)[0].length;return p.slice(0,k)+`<!--m:${start}-->`+p.slice(k)})}
 function propSpeech(html){return qa(html).replace(/<prop\s+((?:[^>"]|"[^"]*")*)>([\s\S]*?)<\/prop>/g,(_,attrs,body)=>{const a={};attrs.replace(/([\w-]+)="([^"]*)"/g,(m,k,v)=>a[k]=v);const W=a['data-who']||a.by,WT=a['data-tone']?unent(a['data-tone']).trim():'';
   // say="...": what a listener hears instead of the prop's text (a nav log, METAR, code, a table); the screen still shows the prop.
   // by="Who" voices it as that speaker. Write quotes inside it as &quot; (2026-10-22)
@@ -85,7 +109,8 @@ export function tableWords([H,...R]){return R.map(r=>r.map((c,i)=>!c?'':/^!{1,3}
 const rowsOf=b=>[...b.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].map(r=>[...r[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map(c=>unent(stripTags(c[1],' ')).replace(/\s+/g,' ').trim()));
 export function fullSay(html,story){return html.replace(/<prop\s+((?:[^>"]|"[^"]*")*)>([\s\S]*?)<\/prop>/g,(m,at,body)=>{const f=/(?:^|\s)full="([^"]*)"/.exec(at);if(!f)return m;const rest=at.replace(/(^|\s)(?:full|say)="[^"]*"/g,'$1'),was=(/(?:^|\s)say="([^"]*)"/.exec(at)||[])[1]||'';
   return `<prop ${rest.trim()} say="${story?was:f[1]==='table'?tableWords(rowsOf(body)).replace(/"/g,'&quot;'):f[1]}">${body}</prop>`})}
-export function segments(html, base){
+export function segments(html, base, mood){ // mood: on the base voice's own words only, never on a said span
+  const own=t=>mood&&mood!=='easy'?{v:base,t,mood}:{v:base,t};
   html=propSpeech(html);
   // a message quoted in bold in the narration and signed with an initial ("...Let's talk Monday. G.</b>") says the name the
   // narration gave that sender just before it ("Garrett's email came in"): a lone letter sounds like a word (2026-10-25)
@@ -96,7 +121,7 @@ export function segments(html, base){
   // ignores the attribute). The segment carries it as `tone`; a span without one gives exactly the segment it always did.
   const out=[];const re=/<span class="said"(?: data-who="([^"]+)")?(?: data-tone="([^"]+)")?>([\s\S]*?)<\/span>/g;let last=0,m;
   const clean=s=>unent(s.replace(/<[^>]+>/g,'')).replace(/\s+/g,' ').trim();
-  while((m=re.exec(html))){const before=clean(html.slice(last,m.index));if(before)out.push({v:base,t:before});
+  while((m=re.exec(html))){const before=clean(html.slice(last,m.index));if(before)out.push(own(before));
     const q=clean(m[3]).replace(/^["“]|["”]$/g,'');if(q)out.push(m[2]?{v:m[1]||base,t:q,tone:unent(m[2]).trim()}:{v:m[1]||base,t:q});last=re.lastIndex}
-  const rest=clean(html.slice(last));if(rest)out.push({v:base,t:rest});return out;
+  const rest=clean(html.slice(last));if(rest)out.push(own(rest));return out;
 }

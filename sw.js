@@ -1,5 +1,5 @@
 // Halcyon service worker: app shell offline, opens from the saved copy and refreshes it behind (v113); JSON network first.
-const CACHE="halcyon-v275"; // v275 (12/30): Story so far and Where am I? in No Match (1 to 6), Hearth, The Copilot Rollout, Exception Noted and The Appeal; Hearth's who's who matches its recording
+const CACHE="halcyon-v276"; // v276 (12/30): Two Minutes Dead chapter 1 re-recorded, the narrator's mood follows the story and no speech tags; Story so far read aloud in Caution Three and Payload
 // The PMP chapters load from full/v2/ as full/v2/preview.js lists them; chapters added later are cached on first fetch.
 // The labs, recaps and exam week reviews of the books on the shelf are in the shell (2026-12-24); the retired PMP books' own (courses/pmp/, courses/salvage/) aren't, they're saved when one is opened.
 // The PMP practice exam bank (mock/) stays in the shell although the page no longer loads it at start (courses.js mockFiles): an exam opens offline.
