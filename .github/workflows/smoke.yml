@@ -16,7 +16,7 @@ concurrency:
 jobs:
   smoke:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30   # the first run after new audio downloads it from R2; later runs use the cache
+    timeout-minutes: 50   # 1,076 tests take about 30 minutes here (12/30: a 30 minute limit cut the run off at test 1,060); the first run after new audio also downloads it from R2
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-node@v7.0.0
