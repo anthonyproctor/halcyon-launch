@@ -92,6 +92,8 @@ study editions get different names. Media elements ignore the header, so playbac
 | pmp | `audio/` (v2 pages, both Audiobook editions, ambience `audio/amb/`, stings), `cast/voice/`, `cast/v2/voice/` |
 | any other (`pilot`, `cisa`, ...) | `courses/<id>/audio/`, `courses/<id>/cast/voice/` |
 
+The recap clips (`courses/<id>/audio/recaps/<hash>.mp3`, `tools/recap_voice.mjs`) are in that folder, so they sync with the book's other audio. The hash in the name is of the line's words. The take's own hash goes after it in the R2 key, as for every mp3. Their list, `recaps/clips.json`, is JSON, so it stays in git and on Vercel: commit it with the manifest.
+
 `voice-samples/` and `cast-src/` aren't loaded by the engine and are gitignored, so they're out of scope.
 
 ## One-time setup (Anthony)
@@ -143,7 +145,7 @@ Then:
 - **Commit `audio-manifest.json` with the chapter**, in the same deploy as its timings JSON.
 - Other tools that write mp3s have no hook: `render_pages_gemini.py` and `render_pages.py` run on their own, `rerender_pages.py`,
   `redo_endings.py`, `render_kokoro.py`, `render_episode.py`, `render_full.sh`, `add_stings.sh`, `sting.py`, `ambience.py`, `render_cast.py`,
-  `cast_samples.py`, and the `cast_voice_*.py` scripts. After any of them, run `python3 tools/r2_sync.py --course <id>`.
+  `cast_samples.py`, `recap_voice.mjs`, and the `cast_voice_*.py` scripts. After any of them, run `python3 tools/r2_sync.py --course <id>`.
 - The safety net is `python3 tools/r2_sync.py --check`. It's local only and fails if any manifest entry no longer matches its file. Install it
   as a pre-commit hook once (`ln -sf ../../tools/pre-commit .git/hooks/pre-commit`). It runs only when a commit stages an mp3 or the manifest,
   and does nothing until `audio-manifest.json` exists.

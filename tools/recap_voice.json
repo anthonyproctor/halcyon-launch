@@ -1,0 +1,18 @@
+{
+ "_about": "How tools/recap_voice.mjs says a book's recap lines. say: a word -> how it's sent to the voice (the page never changes). styles: a delivery that replaces the narrator's own (gemini_voices.json) on some pages. pages: chapter -> style -> the pages whose lines take it; a line that's also shown on any other page keeps the narrator's own.",
+ "heist": {
+  "say": { "Nevada": "Nevadda" },
+  "styles": {
+   "grave": "A man's voice, twenty nine, American, smooth, quiet and plain. He isn't amused, and he isn't smiling. He's telling one friend the worst thing that ever happened to him, very simply, holding it together. Unhurried, room between sentences.",
+   "quiet": "A man's voice, twenty nine, American, smooth, warm, quiet and close, late at night. No joke in it. Unhurried, room between sentences."
+  },
+  "pages": {
+   "6": { "grave": ["end"] },
+   "7": { "grave": ["b11_1", "end"] },
+   "8": { "grave": ["end"] },
+   "9": { "grave": ["end"] },
+   "10": { "grave": ["b11_1", "b11_2", "end"] },
+   "12": { "grave": ["b2_2", "b2_3", "b2_4", "b2_5", "b2_6"], "quiet": ["b5_1"] }
+  }
+ }
+}

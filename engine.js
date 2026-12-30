@@ -184,7 +184,7 @@ function bookRecaps(c){const src=bookFiles(c).recaps;if(!src||c._recaps!==undefi
 // They're only the opening page's card (introCh), so a file that didn't come never holds up the page: the card just isn't there
 function bookIntros(c){const src=bookFiles(c).intros;if(!src||c._intros||(window.HALCYON_INTROS||{})[c.id])return Promise.resolve(true);return loadScript(src,false).then(()=>{c._intros=true;return true})} // c._intros: tried once, so a missing file never reopens the book
 function bookChapter(c,n){const p=bookFiles(c).ch.find(x=>chOf(x)===n);if(!p)return Promise.resolve(false);return loadScript(p,false).then(ok=>{if(ok&&COURSE===c)buildOrders();return ok})}
-function bookOpen(c,n){return bookPre(c).then(ok=>ok&&Promise.all([bookCore(c),bookChapter(c,n),bookRecaps(c),bookIntros(c)]).then(r=>r.every(Boolean)))} // what one chapter page needs, all at once
+function bookOpen(c,n){return bookPre(c).then(ok=>ok&&Promise.all([bookCore(c),bookChapter(c,n),bookRecaps(c),bookIntros(c),rcvLoad(c)&&true]).then(r=>r.every(Boolean)))} // what one chapter page needs, all at once
 function bookWhole(c){if(c._whole)return Promise.resolve(true);
   return c._wholeP||(c._wholeP=(async()=>{c._wholeBad=false;let ok=await bookCore(c);if(ok){const F=bookFiles(c);const mk=F.later.filter(x=>MOCK_FILE.test(x));ok=(await Promise.all([loadScripts(F.ch,true),loadScripts(mk),loadScripts(F.later.filter(x=>!mk.includes(x)),true),bookRecaps(c),bookIntros(c)])).flat().every(Boolean)}
     c._wholeP=null;if(ok){c._whole=true;wholeArrived(c)}else{c._wholeBad=true;wholeMissed(c)}return ok})())}
@@ -744,8 +744,7 @@ function qbarSync(f,n){const c=$("qbcount"),b=$("qbgo");if(!f||!c||!b)return;con
    Saved state, all through store (so the test profile keeps its own, and frozen pages write nothing), local to this device and never sent
    to the server: recap.<edition>.<n> {open, seen} per chapter card, and recapnote.<edition> {"<n>.<pid>": time} for notes shown. The
    "halcyon.recap" keys survive sign in like readat (clearLocal keep), so a device doesn't replay notes after signing in again.
-   Narration hook (not built, needs TTS): if window.HalcyonRecapVoice.speak exists, the card shows a Listen button that calls
-   speak({course, chapter, title, lines}). Nothing else is needed from the engine. */
+   Read aloud (12/29): see "recaps read aloud" below. */
 const RECAP={t0:Date.now(),last:{},auto:new Set(),shown:{},gone:new Set(),view:"",open:false,at:"",ret:null,inert:null,back:false,resume:null};
 function recapsOf(c){c=c||COURSE;if(!c)return null;const r=c._recaps||(c.id==="pmp"?window.HALCYON_RECAPS:null);return r&&r.ch&&typeof r.recap==="function"?r:null}
 function recapCh(){if(TRACK!=="full"||!CH||!S)return null;const RC=recapsOf();return RC&&RC.ch[CH.num]?RC:null}
@@ -786,9 +785,8 @@ function recapCardHTML(){const I=introCh(),RC=I?null:recapCh();if(!RC&&!I)return
   if(RECAP.auto.has(n))open=true;
   else if(!rec||(recapAwayDays()>=3&&(rec.seen||0)<RECAP.t0)){open=true;RECAP.auto.add(n);store.set(k,{open:rec?rec.open:null,seen:Date.now()})}
   else open=!!rec.open;
-  const V=window.HalcyonRecapVoice,voice=V&&typeof V.speak==="function"?`<button type="button" class="btn ghost small" id="rcvoice">▶ Listen</button>`:"";
-  return `<div class="recap${open?" open":""}" id="recapcard" data-from="${I?"intro":"recaps"}"><button type="button" class="rchead" id="rctoggle" aria-expanded="${open}" aria-controls="rcbody" aria-label="${esc(recapTitle(n))}"><span class="rct">${esc(recapTitle(n))}</span><span class="rcpre">${esc(pre)}</span><span class="rcact" aria-hidden="true">${open?"Hide":"Show"}</span></button><div class="rcbody" id="rcbody"${open?"":" hidden"}>${recapP(lines)}${I?introWhoHTML(I,n):voice}</div></div>`}
-function recapCardShow(open){const c=$("recapcard"),b=$("rctoggle");if(!c||!b)return;c.classList.toggle("open",open);b.setAttribute("aria-expanded",String(open));$("rcbody").hidden=!open;b.querySelector(".rcact").textContent=open?"Hide":"Show"}
+  return `<div class="recap${open?" open":""}" id="recapcard" data-from="${I?"intro":"recaps"}"><button type="button" class="rchead" id="rctoggle" aria-expanded="${open}" aria-controls="rcbody" aria-label="${esc(recapTitle(n))}"><span class="rct">${esc(recapTitle(n))}</span><span class="rcpre">${esc(pre)}</span><span class="rcact" aria-hidden="true">${open?"Hide":"Show"}</span></button><div class="rcbody" id="rcbody"${open?"":" hidden"}>${recapP(lines)}${I?introWhoHTML(I,n):rcvBtn("the story so far")}</div></div>`}
+function recapCardShow(open){const c=$("recapcard"),b=$("rctoggle");if(!c||!b)return;if(!open&&RCV.box===c)rcvStop();c.classList.toggle("open",open);b.setAttribute("aria-expanded",String(open));$("rcbody").hidden=!open;b.querySelector(".rcact").textContent=open?"Hide":"Show"}
 function recapCardSet(open,focus){const c=$("recapcard");if(!c)return;const b=$("rctoggle");recapCardShow(open);
   RECAP.auto.delete(CH.num);store.set(`recap.${BID()}.${CH.num}`,{open,seen:Date.now()});
   if(open&&NAR.audio.paused&&TRACK==="full"&&NAR.page===headPid()&&!(NAR.audio.currentTime>0.5))narAttach({want:"intro"}) /* Listen reads the intro first from the top of the opening, card open or closed (narAttach, 2026-12-08). Opening the card at the top of the opening queues the intro again even after it's been heard; closing it changes nothing */
@@ -805,7 +803,7 @@ function recapCatchHTML(){const RC=recapCh();if(!RC||!RECAP.resume)return "";if(
   const x=RC.recap(CH.num,recapPid(),...recapArgs());if(!x||!x.short.length&&!x.full.length){RECAP.resume=null;return ""}
   RECAP.back=true; // this card does the "Been a while?" line's job
   const short=x.short.length?x.short:x.full.slice(-1),rest=x.full.filter(t=>!short.includes(t));
-  return `<section class="recap open rcatch" id="rcatch" aria-labelledby="rcatcht"><div class="rcatchhead"><h3 class="rct" id="rcatcht">Story so far</h3><button type="button" class="btn ghost small" id="rcatchx" aria-label="Got it, hide the story so far">Got it</button></div><div class="rcbody">${recapP(short)}<button type="button" class="linkbtn wmore" id="rcatchmore" aria-expanded="false" aria-controls="rcatchfull">More</button><div class="rcatchfull" id="rcatchfull" hidden><p class="where">${esc(x.here)}</p>${recapP(rest)}</div></div></section>`}
+  return `<section class="recap open rcatch" id="rcatch" aria-labelledby="rcatcht"><div class="rcatchhead"><h3 class="rct" id="rcatcht">Story so far</h3>${rcvBtn("the story so far")}<button type="button" class="btn ghost small" id="rcatchx" aria-label="Got it, hide the story so far">Got it</button></div><div class="rcbody">${recapP(short)}<button type="button" class="linkbtn wmore" id="rcatchmore" aria-expanded="false" aria-controls="rcatchfull">More</button><div class="rcatchfull" id="rcatchfull" hidden><p class="where">${esc(x.here)}</p>${recapP(rest)}</div></div></section>`}
 function recapNotesHTML(){const RC=recapCh();if(!RC)return "";const v=CH.num+":"+S.pos;if(RECAP.view!==v){RECAP.view=v;Object.keys(RECAP.shown).forEach(k=>RECAP.shown[k]=false)} // a note stays only while its page is on screen
   const N=RC.ch[CH.num].notes;if(!N)return "";const L=steps(CH),k0=`recapnote.${BID()}`;let seen=null,out="";
   RC.pids.filter(pid=>N[pid]).forEach(pid=>{const key=CH.num+"."+pid,nt=N[pid];
@@ -815,11 +813,10 @@ function recapNotesHTML(){const RC=recapCh();if(!RC)return "";const v=CH.num+":"
     if(!RECAP.shown[key]||RECAP.gone.has(key))return;
     out+=`<aside class="rnote" aria-labelledby="rn-${esc(key.replace(".","-"))}"><div class="rnk">Getting your bearings</div><h3 class="rnh" id="rn-${esc(key.replace(".","-"))}">${esc(nt.title)}</h3>${recapP(nt.text||[])}<button type="button" class="btn ghost small" data-rngo="${esc(key)}" aria-label="Got it, hide this note">Got it</button></aside>`});
   return out}
-function recapWire(){const t=$("rctoggle");if(t)t.onclick=()=>recapCardSet(t.getAttribute("aria-expanded")!=="true");
-  const v=$("rcvoice");if(v)v.onclick=()=>{try{window.HalcyonRecapVoice.speak({course:COURSE.id,chapter:CH.num,title:recapTitle(CH.num),lines:recapsOf().previously(CH.num,...recapArgs())})}catch(e){}};
+function recapWire(){rcvLoad(COURSE);rcvSync();const t=$("rctoggle");if(t)t.onclick=()=>recapCardSet(t.getAttribute("aria-expanded")!=="true");
   const w=$("wherebtn");if(w)w.onclick=()=>whereOpen(w);const sb=$("storybtn");if(sb)sb.onclick=()=>whereOpen(sb,"story");
-  const cm=$("rcatchmore");if(cm)cm.onclick=()=>{const f=$("rcatchfull"),on=f.hidden;f.hidden=!on;cm.setAttribute("aria-expanded",String(on));cm.textContent=on?"Less":"More"};
-  const cx=$("rcatchx");if(cx)cx.onclick=()=>{RECAP.resume=null;const c=$("rcatch"),nx=c&&c.nextElementSibling;if(c)c.remove();
+  const cm=$("rcatchmore");if(cm)cm.onclick=()=>{rcvStop();const f=$("rcatchfull"),on=f.hidden;f.hidden=!on;cm.setAttribute("aria-expanded",String(on));cm.textContent=on?"Less":"More"};
+  const cx=$("rcatchx");if(cx)cx.onclick=()=>{RECAP.resume=null;const c=$("rcatch"),nx=c&&c.nextElementSibling;if(c)c.remove();rcvSync();
     const f=nx&&nx.matches(".rnote,.rback")?nx.querySelector("button"):$("page").querySelector("h1, h2");if(f){if(!f.matches("button"))f.tabIndex=-1;f.focus({preventScroll:true})}};const bk=$("rbackgo");if(bk)bk.onclick=()=>whereOpen(bk);
   $("page").querySelectorAll("[data-rngo]").forEach(b=>b.onclick=()=>{RECAP.gone.add(b.dataset.rngo);const a=b.closest(".rnote"),nx=a.nextElementSibling;a.remove();
     const f=nx&&nx.matches(".rnote")?nx.querySelector("button"):$("page").querySelector("h1, h2");if(f){if(!f.matches("button"))f.tabIndex=-1;f.focus({preventScroll:true})}})}
@@ -844,32 +841,86 @@ function whereBody(mode,RC,x,pid,A){const n=CH.num;
     ${dup?`<button type="button" class="linkbtn wmore" id="wcard">Read the full recap at the top of this page</button>`
       :x.full.length?`<button type="button" class="linkbtn wmore" id="wmore" aria-expanded="false" aria-controls="wfull">More</button><div class="wfull" id="wfull" hidden>${recapP(x.full)}</div>`:""}
     ${who?`<h3 class="wsub">${RC?"Who's in this scene":"Who's in this chapter"}</h3><ul class="wwho" id="wwho">${who}</ul>`:""}`}
-function whereOpen(from,mode){if(!CH||TRACK!=="full")return;const ret=from&&from.id||RECAP.ret||null;whereClose(false);
+function whereOpen(from,mode){if(!CH||TRACK!=="full")return;rcvStop();const ret=from&&from.id||RECAP.ret||null;whereClose(false);
   const n=CH.num,D=whereData(),{RC=null,pid=null,A=null,x=null}=D||{};mode=mode||"where";if(!x||mode==="story"&&!RC)mode=x?"where":"contents";
   const TABS=[...(x?[["where","Where am I?"]]:[]),...(RC?[["story","Story so far"]]:[]),["contents","Contents"]],title=TABS.find(t=>t[0]===mode)[1];
   const back=document.createElement("div");back.className="wback";back.id="wback";back.onclick=()=>whereClose(true);
   const el=document.createElement("section");el.className="wpanel";el.id="wpanel";if(pid)el.dataset.pid=pid;el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-labelledby","wtitle");el.tabIndex=-1;
   el.dataset.mode=mode;
-  el.innerHTML=`<div class="whead"><h2 id="wtitle" tabindex="-1">${title}</h2><button type="button" class="btn ghost small" id="wclose">Close</button></div>
+  el.innerHTML=`<div class="whead"><h2 id="wtitle" tabindex="-1">${title}</h2>${mode==="contents"?"":rcvBtn(mode==="story"?"the story so far":"where you are in the story")}<button type="button" class="btn ghost small" id="wclose">Close</button></div>
     ${TABS.length>1?`<div class="wtabs" role="tablist" aria-label="Chapter ${n}">${TABS.map(([k,l])=>`<button type="button" role="tab" class="wtab" id="wtab-${k}" data-wtab="${k}" aria-selected="${k===mode}" aria-controls="wbody" tabindex="${k===mode?0:-1}">${l}</button>`).join("")}</div>`:""}
     <div class="wbody" id="wbody" role="tabpanel"${TABS.length>1?` aria-labelledby="wtab-${mode}"`:""}>${whereBody(mode,RC,x,pid,A)}</div>`;
   RECAP.inert=[...document.body.children].filter(e=>!e.inert&&!/^(SCRIPT|STYLE|LINK)$/.test(e.tagName));RECAP.inert.forEach(e=>e.inert=true);
-  document.body.append(back,el);RECAP.open=true;RECAP.at=n+":"+S.pos;RECAP.ret=ret;
+  document.body.append(back,el);rcvSync();RECAP.open=true;RECAP.at=n+":"+S.pos;RECAP.ret=ret;
   $("wclose").onclick=()=>whereClose(true);
   el.querySelectorAll("[data-wtab]").forEach((b,i,all)=>{b.onclick=()=>{if(b.dataset.wtab===mode)return;whereOpen(null,b.dataset.wtab);const t=$("wtab-"+b.dataset.wtab);if(t)t.focus()};
     b.onkeydown=e=>{const d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(!d)return;e.preventDefault();all[(i+d+all.length)%all.length].click()}}); // arrow keys move between tabs
   el.querySelectorAll(".secs [data-sec]").forEach(b=>b.onclick=()=>{const p=+b.dataset.sec;whereClose(false);if(p!==S.pos)fullGo(p,true);const c=$("chsheetbtn");if(c)c.focus({preventScroll:true})});
-  const m=$("wmore");if(m)m.onclick=()=>{const f=$("wfull"),on=f.hidden;f.hidden=!on;m.setAttribute("aria-expanded",String(on));m.textContent=on?"Less":"More"};
+  const m=$("wmore");if(m)m.onclick=()=>{rcvStop();const f=$("wfull"),on=f.hidden;f.hidden=!on;m.setAttribute("aria-expanded",String(on));m.textContent=on?"Less":"More"};
   const cd=$("wcard");if(cd)cd.onclick=()=>{whereClose(false);recapCardSet(true,true)};
   el.addEventListener("keydown",e=>{if(e.key==="Tab"){const f=[...el.querySelectorAll("button:not([hidden]):not([tabindex='-1']),a[href]")].filter(b=>b.offsetParent!==null&&!b.disabled);if(!f.length)return;const a=f[0],z=f[f.length-1];
       if(e.shiftKey&&(document.activeElement===a||document.activeElement===$("wtitle"))){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
   $("wtitle").focus()}
-function whereClose(restore){const p=$("wpanel"),b=$("wback");if(!p&&!b)return;if(p)p.remove();if(b)b.remove();RECAP.open=false;
+function whereClose(restore){const p=$("wpanel"),b=$("wback");if(!p&&!b)return;if(p)p.remove();if(b)b.remove();rcvSync();RECAP.open=false;
   (RECAP.inert||[]).forEach(e=>e.inert=false);RECAP.inert=null;
   const r=RECAP.ret;RECAP.ret=null;if(restore){const t=(r&&$(r))||$("chsheetbtn")||$("railwhere");if(t)t.focus()}}
 /* a redraw for another page (or leaving the chapter) closes the panel, so it never describes a page the reader has left */
 function whereSync(){if(RECAP.open&&(TRACK!=="full"||!CH||RECAP.at!==CH.num+":"+S.pos))whereClose(false)}
-addEventListener("hashchange",()=>whereClose(false));
+addEventListener("hashchange",()=>{whereClose(false);rcvStop()});
+/* ===== recaps read aloud (12/29) =====
+   A Listen button on the resume card (#rcatch), on Where am I? and Story so far (#wpanel), and on a Previously card whose words come from the recaps file.
+   A book has it once its courses.js entry says recapVoice:true. Every line a recap can show is its own clip, audio/recaps/<hash of its words>.mp3, made by
+   tools/recap_voice.mjs in the voice that narrates the book, and audio/recaps/clips.json lists them, {hash: seconds}. So the reader's own mix of choices is a
+   list of clips, and a line whose words changed has no clip until it's recorded.
+   What's read is what's on the screen (rcvList): the "you are here" line, the recap in the order the story happened (the line about the last choice comes last), and in
+   Where am I? who's in the scene. With More open, the longer recap is read in place of the short one: it has the same lines in it, so nothing is said twice.
+   There's no button at all unless every line the card could show has a clip and there's a connection: never half a card.
+   The pauses are in the clips. iOS lets a page start the next sound from "ended", on the element that a tap started, with the phone locked too, but a page that waits
+   on a timer in silence is put to sleep. So there's one element, no timers, and the next clip starts inside the ended handler.
+   Only one thing talks: starting this pauses the narration (which keeps its place, as any pause does), and the narration starting stops this. It keeps no place of its
+   own. The time counts as listening (logHear). */
+const RCV={audio:audioGuard(new Audio()),clips:{},miss:new Set(),hash:new Map(),box:null,list:[],i:-1,on:false};
+RCV.audio.preload="auto";
+const rcvHash=t=>{t=String(t).replace(/\s+/g," ").trim();let h=RCV.hash.get(t);if(!h)RCV.hash.set(t,h=sha256(t).slice(0,10));return h}; // tools/recap_voice.mjs hashOf makes the same one
+const rcvSrc=h=>R(V2(`audio/recaps/${h}.mp3`));
+/* the book's clip list, once a visit; a failed try is asked for again by the next page or when the signal's back. Never waited for */
+function rcvLoad(c){if(!c.recapVoice||RCV.clips[c.id]||!offNet())return true;RCV.clips[c.id]="asked";
+  audFresh().then(()=>fetch(c.root+(c.id==="pmp"?"audio/v2/recaps/clips.json":"audio/recaps/clips.json"),{cache:"no-cache"})).then(r=>r.ok?r.json():r.status===404?{}:null).catch(()=>null).then(j=>{if(j&&typeof j==="object")RCV.clips[c.id]=j;else delete RCV.clips[c.id];rcvSync()});return true}
+const rcvBtn=what=>COURSE.recapVoice?`<button type="button" class="btn ghost small rcv" data-what="${esc(what)}" hidden></button>`:"";
+const rcvBoxes=()=>[$("rcatch"),$("recapcard"),$("wpanel")].filter(b=>b&&b.querySelector(".rcv"));
+const rcvHas=t=>{const C=RCV.clips[COURSE.id],h=rcvHash(t);return !!C&&C[h]>0&&!RCV.miss.has(COURSE.id+h)};
+/* a card's lines and the elements they're in: {t, h, el}. shown: only what's on the screen, in the order it's read */
+function rcvList(box,shown){const at=(q,f)=>[...box.querySelectorAll(q)].filter(e=>!shown||e.getClientRects().length).map(el=>{const t=f?f(el):el.textContent.trim();return {t,h:rcvHash(t),el}});
+  const here=at(".where"),who=at(".wwho li",el=>`${el.querySelector("b").textContent}. ${el.querySelector(".wwl").textContent}`),head=who.length?at(".wsub").slice(-1):[];
+  const L=at(box.id==="wpanel"?".wshort p,.wfull p":".rcbody p:not(.where)"),D=box.id==="recapcard"?null:whereData(),full=D?D.x.full:[],by=new Map();
+  L.forEach(x=>by.set(x.t,x)); // a line that's in the short recap and in the long one is read once, where the long one has it
+  const n=t=>full.findIndex(f=>f.trim()===t);return [...here,...[...by.values()].sort((a,b)=>n(a.t)-n(b.t)),...head,...who]}
+/* draws the buttons: hidden unless the whole card can be read. A card that's gone from the page stops being read */
+function rcvSync(){if(RCV.box&&!RCV.box.isConnected){rcvStop();return}
+  rcvBoxes().forEach(box=>{const b=box.querySelector(".rcv"),L=rcvList(box),ok=offNet()&&L.length>0&&L.every(x=>rcvHas(x.t))||RCV.box===box&&RCV.on,on=RCV.on&&RCV.box===box,s=on?"Pause":"Listen",had=document.activeElement===b;
+    b.onclick=()=>rcvTap(box);if(b.dataset.s!==s){b.dataset.s=s;b.innerHTML=`<span aria-hidden="true">${on?"❚❚":"▶"}</span> ${s}`;b.setAttribute("aria-label",`${s}${on?"":" to"} ${b.dataset.what}`)}
+    if(b.hidden===ok){b.hidden=!ok;if(!ok&&had){const f=box.querySelector("#wtitle,#rcatchx,#rctoggle");if(f)f.focus({preventScroll:true})}}})}
+function rcvMark(){const x=RCV.list[RCV.i];document.querySelectorAll(".rcvon").forEach(e=>{if(!x||e!==x.el)e.classList.remove("rcvon")});if(!x||!x.el.isConnected)return;x.el.classList.add("rcvon");
+  if(RCV.box.id==="wpanel")x.el.scrollIntoView({block:"nearest"})} // the sheet scrolls to the line; the page itself is left where the reader has it
+function rcvTap(box){const a=RCV.audio;if(RCV.on&&RCV.box===box){rcvPause();return}
+  const L=rcvList(box,true);if(!L.length)return;const cur=RCV.box===box&&RCV.list[RCV.i],k=cur?L.findIndex(x=>x.h===cur.h):-1; // paused: on from there, with More open or closed since
+  if(NAR.soft)softEnd("recap");NAR.listening=false;if(!NAR.audio.paused)NAR.audio.pause(); // its pause handler saves the place
+  RCV.box=box;RCV.list=L;RCV.on=true;if(k>=0&&!a.ended){RCV.i=k;rcvGo()}else rcvClip(k>=0?k+1:0)}
+/* play the clip at i, from the tap or from the last one's ended: src and play() in the same turn */
+function rcvClip(i){const x=RCV.list[i],a=RCV.audio;if(!x){rcvStop();return}RCV.i=i;a.src=AU(rcvSrc(x.h));rcvGo();
+  const nx=RCV.list[i+1];if(nx)try{fetch(AU(rcvSrc(nx.h)),{mode:"no-cors",priority:"low"}).catch(()=>{})}catch(e){}} // the next one is on its way while this one plays
+function rcvGo(){const a=RCV.audio,i=RCV.i,box=RCV.box;a.playbackRate=NAR.rate;const p=a.play();if(p)p.catch(e=>{if(e&&e.name==="NotAllowedError"&&RCV.on&&RCV.box===box&&RCV.i===i)rcvPause()});rcvMark();rcvSync();rcvMedia()}
+function rcvPause(){RCV.on=false;RCV.audio.pause();rcvSync();rcvMedia()}
+function rcvStop(){if(!RCV.box)return;const was=RCV.on;RCV.on=false;RCV.box=null;RCV.list=[];RCV.i=-1;if(was||!RCV.audio.paused)RCV.audio.pause();rcvMark();rcvSync();narMedia();narMsState()}
+/* the lock screen: its buttons work this while it's the last thing that played (narration's handlers, below, ask RCV.box first) */
+function rcvMedia(){if(!("mediaSession" in navigator))return;try{navigator.mediaSession.metadata=new MediaMetadata({title:"Story so far",artist:COURSE.full_title||COURSE.title,album:CH?`Chapter ${CH.num}`:"",artwork:[{src:"/icons/icon-512.png",sizes:"512x512",type:"image/png"}]});navigator.mediaSession.playbackState=RCV.on?"playing":"paused";navigator.mediaSession.setPositionState()}catch(e){}}
+function rcvKey(k){if(k==="play"){if(!RCV.on){RCV.on=true;RCV.audio.ended?rcvClip(RCV.i+1):rcvGo()}}else if(k==="pause")rcvPause();else if(k==="stop")rcvStop()} // the rest (skips, the scrubber) have nothing to do here
+{const a=RCV.audio;a.addEventListener("playing",()=>logHear());["pause","ended"].forEach(ev=>a.addEventListener(ev,()=>logHear())); // settled before the next clip takes the element
+  a.addEventListener("ended",()=>{if(RCV.on)rcvClip(RCV.i+1)});
+  a.addEventListener("pause",()=>{if(RCV.on&&a.paused&&!a.ended)rcvPause()}); // a call, or the headphones came out
+  a.addEventListener("timeupdate",()=>{if(RCV.box&&!RCV.box.isConnected)rcvStop()}); // whatever took the card off the page
+  a.addEventListener("error",()=>{const x=RCV.list[RCV.i];if(!x)return;if(offNet())RCV.miss.add(COURSE.id+x.h);rcvStop()}); // audioGuard has tried the mirror and this site: no clip, so no button
+  addEventListener("online",()=>{RCV.miss.clear();if(COURSE)rcvLoad(COURSE);rcvSync()});addEventListener("offline",rcvSync)}
 /* a phone tab left in memory and brought back days later counts as a return too */
 let recapHid=0;document.addEventListener("visibilitychange",()=>{if(document.hidden){recapHid=Date.now();return}
   if(recapHid&&Date.now()-recapHid>=3*864e5&&COURSE){RECAP.t0=Date.now();RECAP.last[COURSE.id]=recapHid;RECAP.auto.clear();RECAP.back=false;if(TRACK==="full"&&CH&&S&&!RECAP.open)render()}recapHid=0});
@@ -1703,11 +1754,11 @@ function logAdd(sec,kind,what){sec=Math.round(sec);if(!(sec>0)||!COURSE)return;c
   sec=Math.min(sec,16*3600-T[0]-T[1]);if(sec<=0)return;T[kind==="l"?1:0]+=sec;if(what&&!D.a.includes(what)&&D.a.length<40)D.a.push(what);logSave(L);if(kind==="l"&&Date.now()-BDG.heard>60000){BDG.heard=Date.now();badgeSoon()}}
 /* listening: settle the span since the last mark, then mark again if the audio is still playing */
 function logHear(pos){if(NAR.soft){LOG.lm=null;return} // soft paused: muted, so not listening
-  const a=NAR.audio,now=Date.now(),m=LOG.lm;
-  if(m){const wall=(now-m.t)/1000,p=pos!=null?pos:a.currentTime;let s;
+  const now=Date.now(),m=LOG.lm;
+  if(m){const a=m.a,wall=(now-m.t)/1000,p=pos!=null&&a===NAR.audio?pos:a.currentTime;let s;
     if(a.src===m.src){const dp=p-m.p;s=dp>=0?Math.min(wall,dp/(a.playbackRate||1)+2):Math.min(wall,10)}else s=Math.min(wall,1200);
     if(s>0){logAdd(s,"l",m.what);LOG.heard=true}}
-  LOG.lm=!a.paused&&!a.ended&&a.src?{t:now,p:a.currentTime,src:a.src,what:logWhat()}:null}
+  const a=RCV.on?RCV.audio:NAR.audio;LOG.lm=!a.paused&&!a.ended&&a.src?{a,t:now,p:a.currentTime,src:a.src,what:logWhat()}:null} // whichever is talking: the narration, or a recap (RCV)
 function logInit(){ // called once NAR exists (page narration section below)
   NAR.audio.addEventListener("playing",()=>{if(!LOG.lm)logHear()});
   ["pause","ended"].forEach(ev=>NAR.audio.addEventListener(ev,()=>logHear()));
@@ -2261,7 +2312,7 @@ const SLEEP={mode:"off",end:0,fadeMs:10000,fade:null,shown:""}; // fade: {vol} w
 function sleepVolWorks(){const a=NAR.audio,v=a.volume;try{a.volume=v>0.5?v-0.05:v+0.05}catch(e){return false}const ok=Math.abs(a.volume-v)>0.01;try{a.volume=v}catch(e){}return ok} // iOS reads back 1 whatever you set
 function sleepUnfade(){const f=SLEEP.fade;if(!f)return;SLEEP.fade=null;try{NAR.audio.volume=f.vol}catch(e){}}
 function sleepSet(mode,ms){sleepUnfade();mode=String(mode||"off");SLEEP.mode=mode;SLEEP.end=mode==="off"||mode==="chapter"?0:Date.now()+(ms!=null?+ms:+mode*60000);dlog("sleep:set",{mode});sleepUI()}
-function sleepFire(){const a=NAR.audio,f=SLEEP.fade;SLEEP.mode="off";SLEEP.end=0;SLEEP.fade=null;dlog("sleep:fire",{playing:!a.paused});
+function sleepFire(){rcvStop();const a=NAR.audio,f=SLEEP.fade;SLEEP.mode="off";SLEEP.end=0;SLEEP.fade=null;dlog("sleep:fire",{playing:!a.paused});
   if(!a.paused||NAR.soft){NAR.listening=false;if(!softEnd("sleep"))try{a.pause()}catch(e){}narSavePos(true);narUI()}
   if(f)try{a.volume=f.vol}catch(e){} // back to where it was for the next play
   sleepUI()}
@@ -2295,7 +2346,7 @@ function narInit(){
   document.body.appendChild(bar);
   $("narexp").onclick=()=>narSheet(!$("narbar").classList.contains("open"),true);$("narclose").onclick=()=>narSheet(false,true);
   addEventListener("keydown",e=>{if(e.key==="Escape"&&!e.defaultPrevented&&$("narbar").classList.contains("open")){e.preventDefault();narSheet(false,true)}});
-  NAR.audio.addEventListener("play",()=>{if(!NAR.seen){NAR.seen=true;narUI()}});
+  NAR.audio.addEventListener("play",()=>{rcvStop();if(!NAR.seen){NAR.seen=true;narUI()}}); // the narration started: a recap being read stops
   // the intro playing with its card closed: the card opens on screen so the highlight shows. Not remembered: the next visit it's closed as
   // before, unless the reader closes it while it plays (recapCardSet stores that)
   NAR.audio.addEventListener("play",()=>{if(NAR.page==="intro"&&$("rcbody")&&$("rcbody").hidden)recapCardShow(true)});
@@ -2324,7 +2375,7 @@ function narInit(){
   $("narprev").onclick=()=>narSkip(-1);$("narnext").onclick=()=>narSkip(1);
   $("narback").onclick=()=>{seekTo(Math.max(0,NAR.audio.currentTime-10),"back10");narSavePos(true);if(NAR.audio.paused)narHighlight()};
   $("narfwd").onclick=()=>{seekTo(Math.min((NAR.audio.duration||narDur()||0)-0.5,NAR.audio.currentTime+30),"fwd30");narSavePos(true);if(NAR.audio.paused)narHighlight()};
-  $("narrate").onchange=e=>{NAR.rate=+e.target.value;NAR.audio.playbackRate=NAR.rate;store.set("rate",NAR.rate)};
+  $("narrate").onchange=e=>{NAR.rate=+e.target.value;NAR.audio.playbackRate=NAR.rate;RCV.audio.playbackRate=NAR.rate;store.set("rate",NAR.rate)};
   $("narauto").onchange=e=>{NAR.auto=e.target.checked;store.set("auto2",NAR.auto)};
   $("gohf").onclick=async()=>{if(TRACK==="full"||TRACK==="ref")save();const LB=lget().book;const n=LB&&!(TRACK==="full"&&CH)?LB.n:(TRACK==="full"&&CH?CH.num:1);const B=await bookManifest();await bookMarks();const ed=store.get("bookEd."+COURSE.id,"story");const have=Object.keys(B.full).map(Number).filter(k=>B.full[k][ed]).sort((a,b)=>a-b);let at=null;if(TRACK==="full"&&CH&&have.includes(CH.num)&&!(LB&&LB.n===CH.num&&LB.ed===ed&&(LB.at||0)>readAt(CH.num)))at=markTime(CH.num,ed,readPid());renderBook();top();if(have.length)bookPlay(ed,have.includes(n)?n:(have.find(k=>k>=n)||have[have.length-1]),at)};
   NAR.audio.addEventListener("pause",()=>{narUI();narSavePos(true)});
@@ -2375,10 +2426,10 @@ if("mediaSession" in navigator){try{
     seekbackward:d=>{const a=NAR.audio;seekTo(Math.max(0,a.currentTime-((d&&d.seekOffset)||10)),"ms:back");narSavePos(true)},
     seekforward:d=>{const a=NAR.audio;seekTo(Math.min((a.duration||0)-0.5,a.currentTime+((d&&d.seekOffset)||10)),"ms:fwd");narSavePos(true)},
     seekto:d=>{const a=NAR.audio;if(!d||!(d.seekTime>=0))return;seekTo(d.seekTime,"ms:seekto");narSavePos(true);if(a.paused)narHighlight()}}; // the lock screen scrubber
-  Object.entries(H).forEach(([k,f])=>{try{navigator.mediaSession.setActionHandler(k,k==="play"?f:d=>{dlog("ms:"+k,d&&d.seekTime!=null?{seekTime:+(+d.seekTime).toFixed(2)}:d&&d.seekOffset!=null?{seekOffset:d.seekOffset}:null);return f(d)})}catch(e){}});
+  Object.entries(H).forEach(([k,f])=>{try{navigator.mediaSession.setActionHandler(k,k==="play"?d=>RCV.box?rcvKey(k):f(d):d=>{if(RCV.box)return rcvKey(k);dlog("ms:"+k,d&&d.seekTime!=null?{seekTime:+(+d.seekTime).toFixed(2)}:d&&d.seekOffset!=null?{seekOffset:d.seekOffset}:null);return f(d)})}catch(e){}});
 }catch(e){}}
 /* the lock screen's play or pause button and its scrubber follow the element (iOS shows a slider it can't move without seekto and a position) */
-function narMsState(){if(!("mediaSession" in navigator))return;const a=NAR.audio,sp=NAR.soft;try{navigator.mediaSession.playbackState=a.src?(sp||a.paused?"paused":"playing"):"none"}catch(e){}
+function narMsState(){if(!("mediaSession" in navigator)||RCV.box)return;const a=NAR.audio,sp=NAR.soft;try{navigator.mediaSession.playbackState=a.src?(sp||a.paused?"paused":"playing"):"none"}catch(e){}
   try{if(navigator.mediaSession.setPositionState&&a.duration&&isFinite(a.duration))navigator.mediaSession.setPositionState({duration:a.duration,playbackRate:a.playbackRate||1,position:Math.min(a.duration,Math.max(0,sp?sp.t:(a.currentTime||0)))})}catch(e){}}
 let msAt=0;["play","pause","loadedmetadata","seeked","ratechange","ended"].forEach(ev=>NAR.audio.addEventListener(ev,narMsState));NAR.audio.addEventListener("timeupdate",()=>{if(Date.now()-msAt>5000){msAt=Date.now();narMsState()}});
 NAR.audio.addEventListener("play",narMedia);
@@ -2932,7 +2983,7 @@ const swuShown=e=>e.getClientRects().length>0;
 function swuTest(){return TRACK==="mock"&&!!MS&&!MS.submitted||["practice","final","writing","verify"].includes(TRACK)||!!$("quizform")&&!(S&&S.quiz)} // a quiz, an exam or an essay is open
 function swuTyped(){const T="textarea,input:not([type]),input[type=text],input[type=email],input[type=password],input[type=search],input[type=number],[contenteditable=true]",a=document.activeElement;
   return !!(a&&a.matches&&a.matches(T))||[...document.querySelectorAll(T)].some(e=>swuShown(e)&&e.value!==undefined&&e.value!==e.defaultValue)}
-function swuBusy(){return SIGNING_OUT||OFF.active>0||NAR.listening||!!NAR.soft||[NAR.audio,NAR.fx,...AMB.els,AMB.sting,window.__castAudio].some(a=>a&&!a.paused&&!a.ended)||swuTest()||swuTyped()||[...document.querySelectorAll('[role="dialog"],.qaover,.fzoom')].some(swuShown)}
+function swuBusy(){return SIGNING_OUT||OFF.active>0||NAR.listening||!!NAR.soft||[NAR.audio,NAR.fx,RCV.audio,...AMB.els,AMB.sting,window.__castAudio].some(a=>a&&!a.paused&&!a.ended)||swuTest()||swuTyped()||[...document.querySelectorAll('[role="dialog"],.qaover,.fzoom')].some(swuShown)}
 async function swuFound(){let v="";try{v=(await caches.keys()).filter(k=>/^halcyon-v\d/.test(k)).sort((a,b)=>parseInt(a.slice(9))-parseInt(b.slice(9))).pop()||""}catch(e){}SWU.ver=v||"new";SWU.off=false;swuSettle()}
 function swuSettle(arrived){if(!SWU.ver||SWU.going)return;clearTimeout(SWU.t);const now=performance.now(),lib=TRACK==="library";let tried=true;try{tried=sessionStorage.getItem("halcyon.swreload")===SWU.ver}catch(e){}
   if(!tried&&!document.hidden&&offNet()&&(lib||!SWU.touch&&now-SWU.t0<SWU_EARLY)&&!swuBusy()){
@@ -3299,7 +3350,7 @@ function renderRail(){if(TRACK==="wait"){$("railgame").hidden=true;$("mockcard")
   recapRail();
 }
 function figMount(){const F=window.HalcyonFigs;if(F&&F.mount)F.mount($("page"))} // a scatter grid that has to be panned starts in the middle (figs.js)
-function render(){if(TRACK==="wait")return;fgClose(false);_render();figMount();try{fgLink()}catch(e){console.error(e)}castStrip();narAttach();navSync();ambSync();handoffOffer();whereSync();bdgToastNext()}
+function render(){if(TRACK==="wait")return;fgClose(false);_render();figMount();try{fgLink()}catch(e){console.error(e)}castStrip();rcvSync();narAttach();navSync();ambSync();handoffOffer();whereSync();bdgToastNext()}
 function _render(){if(TRACK==="me")return renderMe();if(TRACK==="library")return renderLibrary();if(TRACK==="upcoming")return renderUpcoming();if(TRACK==="book")return renderBook();if(TRACK==="guide")return renderGuide();if(TRACK==="about")return renderAbout();if(TRACK==="cast")return renderCast();if(TRACK==="fguide")return renderFieldGuide(FG.id);if(TRACK==="map")return renderMap();if(TRACK==="review")return renderReview();if(TRACK==="xp")return renderXp();if(TRACK==="writing")return renderWriting(WR_VIEW);if(TRACK==="dash")return renderDash();if(TRACK==="notes")return renderNotes();if(TRACK==="practice")return renderPractice();if(TRACK==="logprint")return renderLogPrint();if(TRACK==="final")return finalRender();if(TRACK==="cert")return renderCert();if(TRACK==="verify")return renderVerify();renderRail();if(!TRACK)return renderHome();if(TRACK==="mock")return mockRender();if(TRACK==="ref")return refRender();return fullRender()}
 
 /* ===== accounts ===== */
