@@ -401,9 +401,10 @@ function propHTML0(p){const m=p.match(/^<prop\s+((?:[^>"]|"[^"]*")*)>([\s\S]*)<\
     const labels=(a.labels||"").split(","),vals=num(a.values),mx=Math.max(...vals,1);
     return `<div class="prop pchart"><div class="ph"><b>${esc(a.title||"Chart")}</b></div><div class="bars">${vals.map((v,i)=>`<div class="barrow"><span>${esc(labels[i]||"")}</span><span class="bt"><span style="width:${v/mx*100}%"></span></span><span class="num">${v}</span></div>`).join("")}</div>${body?`<div class="pb">${body}</div>`:""}</div>`}
   /* an image figure (pilot book, FAA-CT-8080-2H, 2026-11-07): <prop type="img" src="courses/pilot/figs/x.webp" title="..." alt="..." w="1400" h="1374"></prop>.
-     The picture sits in a frame that follows the theme; a tap opens it full size to zoom (figZoom). alt is the reading for a screen reader. */
+     The picture sits in a frame that follows the theme; a tap opens it full size to zoom (figZoom). alt is the reading for a screen reader.
+     pause="0" (with say="", tools/pages.mjs) is a drawing put into a lesson that was already recorded: its title isn't in the words Listen follows, so none of them light up. */
   if(a.type==="img"){const t=a.title||"Figure",alt=a.alt||t,wh=+a.w>0&&+a.h>0?` width="${+a.w}" height="${+a.h}"`:"";
-    return `<figure class="prop pimg"><div class="ph"><b>${esc(t)}</b><span class="pzhint" aria-hidden="true">Tap to zoom</span></div><button type="button" class="pzoom" data-zsrc="${esc(a.src||"")}" data-ztitle="${esc(t)}" data-zalt="${esc(alt)}" aria-label="${esc(t)}. Open full size"><img src="${esc(a.src||"")}" alt="${esc(alt)}" aria-label="${esc(alt)}" loading="lazy" decoding="async"${wh}></button>${body?`<figcaption class="pb">${body}</figcaption>`:""}</figure>`}
+    return `<figure class="prop pimg${a.pause==="0"?" phush":""}"><div class="ph"><b>${esc(t)}</b><span class="pzhint" aria-hidden="true">Tap to zoom</span></div><button type="button" class="pzoom" data-zsrc="${esc(a.src||"")}" data-ztitle="${esc(t)}" data-zalt="${esc(alt)}" aria-label="${esc(t)}. Open full size"><img src="${esc(a.src||"")}" alt="${esc(alt)}" aria-label="${esc(alt)}" loading="lazy" decoding="async"${wh}></button>${body?`<figcaption class="pb">${body}</figcaption>`:""}</figure>`}
   return `<p>${body}</p>`}
 /* figure charts for exam items (PMP mock, 2026-10-25). kind="cfd": every attribute other than type, kind, title and labels is one state,
    its values the band widths, stacked bottom up in the order written (done, testing, doing, backlog), so the top line is the total.
@@ -1943,6 +1944,7 @@ function meInitials(n){return String(n||"").split(/\s+/).filter(Boolean).map(w=>
 function mePhoto(av,name){let img="";if(av&&av.kind==="cast"){const c=courseById(av.course);if(c&&/^[a-z][a-z0-9_-]{0,39}$/.test(av.id))img=withCourse(c,()=>imgTag("cast/"+av.id,'alt="" class="idimg"',"this.remove()"))}
   const ini=meInitials(name);return `<span class="idphoto">${ini?`<span class="idini">${esc(ini)}</span>`:`<svg class="idsil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4.2"/><path d="M3.5 22c1-5 4.4-7.5 8.5-7.5s7.5 2.5 8.5 7.5z"/></svg>`}${img}</span>`}
 const ME_LOGO={
+  heist:'<svg class="idlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.5 21.5V3.2L17 1.5l4.5 1.7v18.3z" fill="currentColor" stroke="none"/><path d="M2.5 21.5V9.5h7v12M1 21.5h22"/><path d="M5 12.5h2M5 15.5h2M5 18.5h2" opacity=".55"/></svg>',
   salvage:'<svg class="idlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14.5l15.5-6 2.5 4.5c-2 4-6 6-10.5 6-3 0-5.5-1.5-7.5-4.5z" fill="currentColor" stroke="none"/><path d="M10 11.5L7.5 4.5M1.5 21c1.8 0 1.8-1.2 3.5-1.2S6.8 21 8.5 21s1.8-1.2 3.5-1.2 1.8 1.2 3.5 1.2 1.8-1.2 3.5-1.2 1.8 1.2 3.5 1.2"/></svg>',
   pmp:'<svg class="idlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V2.5" stroke-width="1.8"/><path d="M4.6 4.2l15.4 2.6v5.4L4.6 14.8z" fill="currentColor" fill-opacity=".18"/><path d="M9.6 5.1v8.8M14.6 6v7.1"/></svg>',
   cisa:'<svg class="idlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l8.4 3v6.4c0 5.4-3.6 9.3-8.4 11-4.8-1.7-8.4-5.6-8.4-11V4.8z"/><path d="M8 7.5l4 9 4-9" stroke-width="1.6"/><path d="M5.6 6.4h12.8" opacity=".55"/></svg>',
@@ -1975,9 +1977,9 @@ function meCardHTML(b,name,av,thumb){const c=b.c,id=c.id,nm=name?esc(name):`<spa
   else if(id==="asep")inner=`<div class="idtop">${ME_LOGO.asep}<span>Front Range Orbital</span></div>
     <div class="idmain">${ph}<div class="idtxt"><b class="idname">${nm}</b><span class="idrole">Systems Engineer</span><span class="idno">Traveler stamps: ${chGot}</span></div></div>
     <div class="idfoot"><span class="idhb">High bay access</span></div><span class="idqa" aria-hidden="true"><span>QA</span><b>${String(no%900+100)}</b></span>`;
-  else if(id==="heist")inner=`<div class="idtop"><span>The Solitaire</span></div>
+  else if(id==="heist")inner=`<div class="idtop">${ME_LOGO.heist}<span>The Solitaire</span></div>
     <div class="idmain">${ph}<div class="idtxt"><b class="idname">${nm}</b><span class="idrole">On the crew</span><span class="idno">Guest ${String(no%900+100)}</span></div></div>
-    <div class="idfoot"><span class="idcount">Napkins: ${b.done} of ${b.planned}</span>${slots(b.planned,b.done,"idslots")}</div>`;
+    <div class="idfoot"><span class="idcount">Napkins: ${b.done} of ${b.planned}</span>${slots(b.planned,chGot,"idslots")}</div>`;
   else inner=`<div class="idtop">${ME_LOGO.gh300}<span class="idorg">Halcyon</span></div>
     <div class="idmain">${ph}<div class="idtxt"><b class="idname">${nm}</b><span class="idrole">Rollout Lead</span></div></div>
     <div class="idfoot"><span class="idcount">Good catch cards</span></div><span class="idclip" aria-hidden="true"><b>${b.earned.length}</b><span>${b.earned.length===1?"card":"cards"}</span></span>`;
@@ -2155,7 +2157,7 @@ function bookResumePos(ed,n,dur){const L=lget(),B=L.book;if(B&&B.n===n){if(B.ed=
 function narKey(){if(!CH||(TRACK!=="full"&&TRACK!=="ref"))return null;return (TRACK==="ref"?"r":"f")+CH.num}
 async function narTimings(key){if(NAR.timings[key]&&offNet())return NAR.timings[key];if(NOAUD()||!offNet())return null;/* page narration isn't saved for offline: no player bar that can't play */const cid=COURSE.id;await audFresh();if(COURSE.id!==cid)return null;try{const r=await fetch(R(V2(`audio/pages/${key}/timings.json`)),{cache:"no-cache"});if(r.ok){const T=await r.json();if(COURSE.id!==cid)return null;NAR.timings[key]=T}}catch(e){}return COURSE.id===cid&&NAR.timings[key]||null} // a reply that lands after a book switch belongs to the old book (keys are the same in every book)
 // the narration also reads props (vlog cards, emails, console logs): their headers and bodies are highlight targets too
-const PROPSEL=pre=>[".vh",".vm",".ph",".pm",".pb",".bubble"].map(x=>`${pre}.story .prop ${x}`).join(", ");
+const PROPSEL=pre=>[".vh",".vm",".ph",".pm",".pb",".bubble"].map(x=>`${pre}.story .prop:not(.phush) ${x}`).join(", "); // .phush: a drawing added after the recording
 function narPageId(){
   if(TRACK==="ref"){if(S.step<0)return["open",".story p, "+PROPSEL("")];if(S.step>=CH.scenes.length)return["end",".story p, "+PROPSEL("")];const i=S.step,p=S.picks[i];return p===undefined?["s"+i,".story p, .choice span:not(.k), "+PROPSEL("")]:[`o${i}_${p}`,".outcome .story p, "+PROPSEL(".outcome ")]}
   const st=steps(CH)[Math.min(S.pos,steps(CH).length-1)];
@@ -2630,6 +2632,8 @@ function fgSvg(e,r){if(!e.svg)return "";const d=document.createElement("div");d.
 /* Field guide media (2026-10-17; sources, licenses and credits in art/guide/sources.json). An entry may carry a painted scene (e.scene,
    shown only from chapter e.scene.from, its svg labels laid over it in the picture's own viewBox) and a real world photo (e.photo,
    "In real life": caption and credit under it). Both are optional; width and height are set so nothing shifts while they load. */
+/* a picture entry with no drawing of its own (Two Minutes Dead, 2026-12-29): the painting stands in, on the list's small card (scene.at is the part it shows) and in the sheet */
+const fgThumb=(e,r)=>{const s=e.scene;return fgSvg(e,r)||(s&&s.src&&r>=(+s.from||1)?`<img src="${esc(s.src)}" alt="" ${fgDim(s)} loading="lazy" decoding="async"${s.at?` style="object-position:${esc(s.at)}"`:""}>`:"")};
 const fgDim=m=>`width="${+m.w||0}" height="${+m.h||0}"`;
 const fgCredit=(m,lead)=>m.credit?`<span class="fgcredit">${lead?esc(lead)+" ":""}${esc(m.credit)}</span>`:"";
 function fgScene(e,r){const s=e.scene;if(!s||!s.src||r<(+s.from||1))return "";const d=document.createElement("div");d.innerHTML=s.overlay||"";d.querySelectorAll("[data-from]").forEach(x=>{if(+x.dataset.from>r)x.remove()});
@@ -2647,7 +2651,7 @@ function renderFieldGuide(id){setTimeout(ambSync,0);setTimeout(navSync,0);fgClos
   if(!L.length){renderCast();return} // no field guide: World is just People
   if(!e){const done=store.get("spoilers",false)?"everything (spoilers on)":`chapter ${r}`,gl=fgName()==="Glossary";
     $("page").innerHTML=worldHead("places")+worldPanel("places",`<div class="story"><p>${gl?"The terms the exam uses, in plain words, and what each one means on the exam.":"Pictures of the places and machines the story keeps naming, to look at while you "+(COURSE.textOnly?"read.":"listen.")} Entries fill in as you read, so nothing gets spoiled. You've reached ${done}.</p></div>
-    <div class="fggrid" id="fggrid">${L.map(x=>{const lv=fgLevels(x,r);return lv.length?`<button class="fgcard${fgTerm(x)?" fgterm":""}" type="button" data-fg="${esc(x.id)}">${fgTerm(x)?"":`<span class="fgthumb" aria-hidden="true"${x.bg?` style="background:${esc(x.bg)}"`:""}>${fgSvg(x,r)}</span>`}<span class="fgtext"><b>${esc(x.title)}</b><span class="prog">${esc(x.kicker||"")}</span></span></button>`
+    <div class="fggrid" id="fggrid">${L.map(x=>{const lv=fgLevels(x,r);return lv.length?`<button class="fgcard${fgTerm(x)?" fgterm":""}" type="button" data-fg="${esc(x.id)}">${fgTerm(x)?"":`<span class="fgthumb" aria-hidden="true"${x.bg?` style="background:${esc(x.bg)}"`:""}>${fgThumb(x,r)}</span>`}<span class="fgtext"><b>${esc(x.title)}</b><span class="prog">${esc(x.kicker||"")}</span></span></button>`
       :`<button class="fgcard fglocked" type="button" disabled data-fglocked="${esc(x.id)}"><span class="fgtext"><b>Not reached yet</b><span class="prog">Unlocks in chapter ${fgFirst(x)}</span></span></button>`}).join("")}</div>
     <label class="chk prog mt4"><input type="checkbox" id="spoil" ${store.get("spoilers",false)?"checked":""}> Show everything, including spoilers</label>`);worldWire();
     $("page").querySelectorAll("[data-fg]").forEach(b=>b.onclick=()=>{renderFieldGuide(b.dataset.fg);top()});$("spoil").onchange=ev=>{store.set("spoilers",ev.target.checked);renderFieldGuide()};return}
@@ -2662,7 +2666,7 @@ function fgSheet(id,from){const e=fgList().find(x=>x.id===id);if(!e)return;const
   const el=document.createElement("section");el.className="wpanel fgsheet";el.id="fgsheet";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-labelledby","fgtitle");el.tabIndex=-1;
   el.innerHTML=`<div class="whead"><h2 id="fgtitle" tabindex="-1">${esc(e.title)}</h2><button type="button" class="btn ghost small" id="fgclose">Close</button></div>
     ${fgTerm(e)?`${e.kicker?`<div class="kicker">${esc(e.kicker)}</div>`:""}<p class="fgwhat">${esc(e.what)}</p><h3 class="wsub">On the exam</h3>`
-      :`${fgFig(e,r)}<p class="fgwhat">${esc(e.what)}</p>${fgPhotoThumb(e)}<h3 class="wsub">So far in the story</h3>`}${fgLevelsHTML(e,r)}
+      :`${fgFig(e,r)||fgScene(e,r)}<p class="fgwhat">${esc(e.what)}</p>${fgPhotoThumb(e)}<h3 class="wsub">So far in the story</h3>`}${fgLevelsHTML(e,r)}
     <div class="bar"><button type="button" class="btn small" id="fgfull">Open the full page</button></div>`;
   FG.inert=[...document.body.children].filter(x=>!x.inert&&!/^(SCRIPT|STYLE|LINK)$/.test(x.tagName));FG.inert.forEach(x=>x.inert=true);
   document.body.append(back,el);FG.ret=from||null;

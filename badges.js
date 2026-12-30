@@ -4,7 +4,7 @@
 
    Badge definitions live in badges/<course>.js (courses.js names the file as badges:"badges/<id>.js"), registered on window.HALCYON_BADGES[id]:
      {form, one, shelf, color, readiness:{name, explain}, idCard, chapters?, items:[{id, name, line, mark, rule, hidden?, pending?, plan?}]}
-   form: the art template (patch, stamp, endorsement, signoff, qastamp, card). one: what one badge is called ("patch"). shelf: the heading.
+   form: the art template (patch, stamp, endorsement, signoff, qastamp, card, coaster). one: what one badge is called ("patch"). shelf: the heading.
    chapters: the shared chapter badge pattern for a book that isn't finished yet ({prefix, line, mark}; {n} in the line is the chapter number,
    the name is the chapter's title once it's written). The readiness target comes from courses.js (target), never from the defs.
    pending:true marks a hidden badge whose scene isn't written yet: it is never shown, never evaluated and never earned (expand drops it).
@@ -190,6 +190,36 @@ const G={ // marks, drawn in a 24 by 24 box, stroked in the ink color
   mobile:'<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M9.5 9l5 5m0-5l-5 5"/>',
   bubble:'<path d="M3 5h18v11H9l-5 4v-4H3z"/><path d="M7 10.5h8" stroke-width="2.4"/>',
   star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.3 6-5.4-3.1-5.4 3.1 1.3-6L3.4 9.3l6-.7z"/>',
+  // Two Minutes Dead (2026-12-29)
+  tub:'<path d="M2.5 12h19v1.5a5.5 5.5 0 0 1-5.5 5.5H8a5.5 5.5 0 0 1-5.5-5.5zM7 19l-1 2M17 19l1 2M6 12V5.5a2 2 0 0 1 4 0"/><path d="M14 8.5c.8-1.2-.4-2 .4-3.3M18 8.5c.8-1.2-.4-2 .4-3.3" opacity=".7"/>',
+  swan:'<path d="M7.5 15.5c-2.6-1.6-.6-4.3-.6-6.8 0-2.2-3.2-2.2-3.4 0L1.8 9.6"/><path d="M3.5 8.7c0-3.8 6.2-3.9 6.2.4 0 1.2-.4 2.3-.6 3.4 3.4.7 8.2-.2 12.6-3.7.4 6.3-3 9.7-8 9.7H9.4c-1.4 0-2.3-1.4-1.9-3z"/><path d="M12.5 15c2 .1 4-.5 5.6-1.8M2 21.2c2-1.4 3 1.4 5 0s3 1.4 5 0 3 1.4 5 0 3 1.4 5 0" opacity=".7"/>',
+  heartcard:'<rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M12 9.4c-1.1-2.2-4-1.2-3.5 1 .3 1.6 2.2 2.9 3.5 4.2 1.3-1.3 3.2-2.6 3.5-4.2.5-2.2-2.4-3.2-3.5-1z" fill="currentColor"/><path d="M7.4 5.6h1.6M15 18.4h1.6"/>',
+  sandwich:'<path d="M3 13.5L12 5l9 8.5zM3 18h18v2.5H3z"/><path d="M3 16c1.5-1.4 3 1.2 4.5 0s3 1.2 4.5 0 3 1.2 4.5 0 3 1.2 4.5 0" opacity=".7"/>',
+  tower:'<path d="M6 21.5V3h12v18.5M3 21.5h18"/><path d="M9 6.5h1.2M13.8 6.5H15M9 10h1.2M13.8 10H15M9 13.5h1.2M13.8 13.5H15M9 17h1.2M13.8 17H15" stroke-width="2.2"/>',
+  tuba:'<path d="M2 3h11M2 3c3 1.2 4 3.6 4 6.5v5.7a6.3 6.3 0 0 0 12.6 0V7.5H22M13 3c-2.6 1.2-3.2 3.6-3.2 6.5v5.2a2.5 2.5 0 0 0 5 0V9"/><path d="M12.3 6.5v3M14.8 6.5v3M17.2 5v2.5M12.3 9.5h2.5" opacity=".85"/>',
+  chair:'<path d="M7 12V5.5a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3V12"/><path d="M4 18v-6.2a1.7 1.7 0 0 1 3.4 0V15h9.2v-3.2a1.7 1.7 0 0 1 3.4 0V18zM6 18v3M18 18v3"/>',
+  cherries:'<circle cx="7.5" cy="17" r="3.6"/><circle cx="16.5" cy="16" r="3.6"/><path d="M7.8 13.4C8.5 9 11 5.5 15.5 3M16 12.4C15.6 9 15 6 15.5 3M15.5 3c-2.5-1-5-.5-7 1.5 2.5 1 5 .5 7-1.5z"/>',
+  cassette:'<rect x="2.5" y="5" width="19" height="14" rx="1.8"/><circle cx="8" cy="11" r="2"/><circle cx="16" cy="11" r="2"/><path d="M10 11h4M6.5 19l1.3-3.2h8.4l1.3 3.2"/>',
+  stopwatch:'<circle cx="12" cy="14" r="7.8"/><path d="M12 6.2V2.5M9.5 2.5h5M18.2 7.6l1.5-1.5"/><path d="M12 14l-3.3-4.4"/>',
+  cake:'<path d="M3 21v-6.5h18V21zM6 14.5V10h12v4.5M2 21h20"/><path d="M3 17c1.5 1.3 3-1.3 4.5 0s3 1.3 4.5 0 3-1.3 4.5 0 3 1.3 4.5 0" opacity=".7"/><path d="M9 10V7M12 10V7M15 10V7M9 4.6v.2M12 4.6v.2M15 4.6v.2"/>',
+  coat:'<path d="M12 5.5V4a1.6 1.6 0 1 0-1.6-1.6"/><path d="M12 5.5L4.5 9.5V21.5h15V9.5z"/><path d="M12 5.5l-2.5 4L12 13l2.5-3.5zM12 13v8.5M7.5 21.5v-8M16.5 21.5v-8" opacity=".9"/>',
+  coasters:'<ellipse cx="12" cy="7" rx="8.5" ry="3.6"/><path d="M3.5 7v3c0 2 3.8 3.6 8.5 3.6s8.5-1.6 8.5-3.6V7M3.5 12v3c0 2 3.8 3.6 8.5 3.6s8.5-1.6 8.5-3.6v-3"/>',
+  halfstack:'<ellipse cx="12" cy="14" rx="8.5" ry="3.6"/><path d="M3.5 14v2.5c0 2 3.8 3.6 8.5 3.6s8.5-1.6 8.5-3.6V14"/><path d="M12 9V3M9.5 5.5L12 3l2.5 2.5" opacity=".8"/>',
+  safe:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="5"/><path d="M12 7v2.5M12 12l2.2 2.2M17 12h-1.5M7 12h1.5M12 17v-1.5M6 21v1.2M18 21v1.2"/>',
+  chip:'<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4M5.3 5.3l2.8 2.8M15.9 15.9l2.8 2.8M18.7 5.3l-2.8 2.8M8.1 15.9l-2.8 2.8"/>',
+  threes:'<rect x="8" y="3" width="9" height="13" rx="1.3"/><path d="M6.5 5.5L3 7l4.2 11 3.3-1.3M18.5 6l2.6 1.2L17 18.5l-3-1.2"/><path d="M12.5 7.6c-.8-1.5-2.7-.7-2.4.8.2 1 1.5 1.9 2.4 2.7.9-.8 2.2-1.7 2.4-2.7.3-1.5-1.6-2.3-2.4-.8z" fill="currentColor"/>',
+  moonglass:'<path d="M14 21h7M17.5 21v-5M13.5 9h8l-4 7z"/><path d="M9.5 3.5a5.5 5.5 0 1 0 2.5 8.3A6 6 0 0 1 9.5 3.5z"/><path d="M4 18.5h.2M8 20.5h.2" stroke-width="2.2"/>',
+  signed:'<path d="M5 2.5h14v19H5z"/><path d="M8 6.5h8M8 9.5h8M8 12.5h5"/><path d="M8 18c1.2-2.6 2-2.6 2 0s1.4-2.4 2.4-.6 1.6.6 3.6-.2"/>',
+  quizcards:'<rect x="4" y="5" width="11" height="15" rx="1.5"/><path d="M8 5V3.5A1.5 1.5 0 0 1 9.5 2h9A1.5 1.5 0 0 1 20 3.5v12a1.5 1.5 0 0 1-1.5 1.5H15"/><path d="M6.8 12.5l2 2 3.7-4.5"/>',
+  halt:'<path d="M7 13V6.5a1.5 1.5 0 0 1 3 0M10 11V4a1.5 1.5 0 0 1 3 0v7M13 11V5a1.5 1.5 0 0 1 3 0v7M16 12V8a1.5 1.5 0 0 1 3 0v7c0 4-2.6 6.5-6.2 6.5-3.2 0-4.8-1.6-6.3-4.3L4 13.5c-.8-1.6 1.2-2.7 2.2-1.3L7 13.3"/>',
+  shrimp:'<path d="M5 9h14l-5 6.5h-4zM12 15.5V20M8.5 21h7"/><path d="M7 9C5.5 5 8.5 3 10.5 4.5M12 9c-1.5-4 1.5-6 3.5-4.5M17 9c-.8-2.5 1-4 2.8-3"/>',
+  rice:'<path d="M6 4l1.5 1.5M12 2.5v2M18 4l-1.5 1.5M4 10l2 .5M20 10l-2 .5M9 8l1 1.7M15 8l-1 1.7" stroke-width="2.2"/><circle cx="9" cy="17" r="4.2"/><circle cx="15" cy="17" r="4.2"/>',
+  gloves:'<path d="M6 21v-6L3.8 11.5c-.8-1.5 1-2.6 2-1.3L7 12V5.5a1.3 1.3 0 0 1 2.6 0V4.3a1.3 1.3 0 0 1 2.6 0v1a1.3 1.3 0 0 1 2.6 0v1.5a1.3 1.3 0 0 1 2.6 0V15c0 1.5-.9 2.5-.9 4v2z"/><path d="M5 18.5h12.5" stroke-width="2.4"/><path d="M9.6 5.5V11M12.2 5.3V11M14.8 6.8V11"/>',
+  confess:'<path d="M3 4h12v8.5H8.5L5 15.5v-3H3z"/><path d="M12 16h4l3.5 3v-3H21V8.5h-3"/><path d="M6.5 8.3h5" stroke-width="2.2"/>',
+  holddoor:'<path d="M3 21.5h18M5 21.5V3h9v18.5"/><path d="M14 3l6 2.5v18"/><circle cx="16.5" cy="13" r=".9"/><path d="M9.5 9v5M7 11.5h5" opacity=".7"/>',
+  clown:'<path d="M9 6.8L12 1.2l3 5.6"/><circle cx="12" cy="1.4" r=".5"/><circle cx="12" cy="13.5" r="6.8"/><circle cx="12" cy="13.2" r="2" fill="currentColor"/><path d="M8 16.3c1.8 2.6 6.2 2.6 8 0M9.3 9.700v1M14.7 9.700v1"/><circle cx="3.8" cy="9" r="2"/><circle cx="20.2" cy="9" r="2"/><circle cx="3.3" cy="13.5" r="2"/><circle cx="20.7" cy="13.5" r="2"/>',
+  zipped:'<circle cx="12" cy="12" r="9.5"/><path d="M8.5 8.5v1.2M15.5 8.5v1.2" stroke-width="2.2"/><path d="M7 15.5h8M8.5 14.3v2.4M11 14.3v2.4M13.5 14.3v2.4M15 15.5h2.5l1.5 2.5"/>',
+  nametag:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M12 7V3M9.5 3h5M3 11.5h18"/><path d="M7 16h.8c.8-2.2 1.6-2.2 1.6 0s1.5-1.5 2.4-.3 1.5.5 2.6 0 1.6.3 2.6.3"/>',
 };
 H.MARKS=Object.keys(G);
 const FORMS={
@@ -205,19 +235,21 @@ const FORMS={
   qastamp:{frame:'<circle cx="32" cy="32" r="28"/>',got:C=>`<g transform="rotate(-8 32 32)"><circle cx="32" cy="32" r="28" fill="${C.paper}" stroke="${C.ink}" stroke-width="2.6"/><circle cx="32" cy="32" r="22.5" fill="none" stroke="${C.ink}" stroke-width="1"/><path d="M14 32h4M46 32h4" stroke="${C.ink}" stroke-width="1.6"/></g>`,box:[20,18,24],num:[32,51],ink:C=>C.ink},
   // an index card in purple felt tip
   card:{frame:'<rect x="4" y="12" width="56" height="40" rx="2"/>',got:C=>`<rect x="4" y="12" width="56" height="40" rx="2" fill="${C.paper}" stroke="${C.rim}" stroke-width="1.2"/><path d="M4 20h56" stroke="#c2504a" stroke-width=".9" opacity=".8"/><path d="M4 28h56M4 36h56M4 44h56" stroke="${C.rim}" stroke-width=".6" opacity=".7"/>`,box:[20,19,24],num:[50,48],ink:C=>C.ink},
+  // a cardboard bar coaster: a printed ring, a ring off somebody's glass, and the job written on it in pen
+  coaster:{frame:'<circle cx="32" cy="32" r="29"/>',got:C=>`<g transform="rotate(5 32 32)"><circle cx="32" cy="32" r="29" fill="${C.paper}" stroke="${C.rim}" stroke-width="1"/><circle cx="32" cy="32" r="26" fill="none" stroke="${C.rim}" stroke-width="2.4"/><circle cx="32" cy="32" r="23.6" fill="none" stroke="${C.rim}" stroke-width=".7" stroke-dasharray="1.2 2.2"/></g><path d="M47.5 27.5A15.5 15.5 0 1 1 38.5 20.8" fill="none" stroke="${C.stain||C.rim}" stroke-width="1.5" stroke-linecap="round" opacity=".32"/>`,box:[19,15.5,26],mid:[18.5,18.5,27],num:[32,52],ink:C=>C.ink}, // mid: where the mark goes with no number under it
 };
 H.FORMS=Object.keys(FORMS);
 const SANS='font-family="Source Sans 3,system-ui,sans-serif"';
 function markSVG(key,color,box,sw){const g=G[key]||G.star,[x,y,s]=box,k=s/24;return `<g transform="translate(${x} ${y}) scale(${k})" fill="none" stroke="${color}" stroke-width="${(sw||1.7)}" stroke-linecap="round" stroke-linejoin="round">${g}</g>`}
 /* state: got, locked or hidden. n: the chapter number for chapter badges */
 H.art=function(it,def,state,size){const F=FORMS[def&&def.form]||FORMS.patch,C=(def&&def.color)||{bg:"#28536b",rim:"#c9a33a",ink:"#f3e2a8",paper:"#fbfaf7"};
-  const n=it&&it.rule&&it.rule.type==="chapter"?it.rule.ch:null,px=size||56;let body;
-  if(state==="got"){const ink=F.ink(C);body=F.got(C)+(it.mark==="num"&&n!=null?`<text x="${F.box[0]+F.box[2]/2}" y="${F.box[1]+F.box[2]*0.78}" text-anchor="middle" font-size="${F.box[2]*0.8}" font-weight="600" fill="${ink}" ${SANS}>${n}</text>`:markSVG(it.mark,ink,F.box))
+  const n=it&&it.rule&&it.rule.type==="chapter"?it.rule.ch:null,px=size||56,box=n==null&&F.mid||F.box;let body;
+  if(state==="got"){const ink=F.ink(C);body=F.got(C)+(it.mark==="num"&&n!=null?`<text x="${F.box[0]+F.box[2]/2}" y="${F.box[1]+F.box[2]*0.78}" text-anchor="middle" font-size="${F.box[2]*0.8}" font-weight="600" fill="${ink}" ${SANS}>${n}</text>`:markSVG(it.mark,ink,box))
       +(n!=null&&it.mark!=="num"?`<text x="${F.num[0]}" y="${F.num[1]}" text-anchor="middle" font-size="7.5" font-weight="600" fill="${ink}" ${SANS}>${n}</text>`:"")}
   else{const fr=F.frame.replace(/\/>$/,` fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3.2 2.6"/>`);
     if(state==="hidden")body=fr+`<text x="32" y="40" text-anchor="middle" font-size="22" font-weight="600" fill="currentColor" ${SANS}>?</text>`;
     else if(n!=null)body=fr+`<text x="32" y="${F===FORMS.patch||F===FORMS.qastamp?40:40}" text-anchor="middle" font-size="20" font-weight="600" fill="currentColor" ${SANS}>${n}</text>`;
-    else body=fr+`<g opacity=".5">${markSVG(it&&it.mark,"currentColor",F.box,1.5)}</g>`}
+    else body=fr+`<g opacity=".5">${markSVG(it&&it.mark,"currentColor",box,1.5)}</g>`}
   return `<svg class="bdgart ${state}" viewBox="0 0 64 64" width="${px}" height="${px}" aria-hidden="true" focusable="false">${body}</svg>`};
 
 W.HalcyonBadges=H;

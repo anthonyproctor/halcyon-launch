@@ -19,7 +19,7 @@ test("the entry in courses.js and the one in courses/heist/entry.js are the same
 // what a reader who has finished these chapters has saved: each at its last page (engine.js storyReach).
 const finish = (page, ...L) => page.evaluate(L => { for (const n of L) { const k = "halcyon.c" + (100100 + n), st = JSON.parse(localStorage.getItem(k) || "null") || { pos: 0, max: 0, picks: {}, m: { trust: 50, conf: 50, health: 50 }, score: 0, flags: {}, dom: { People: [0, 0], Process: [0, 0], "Business Environment": [0, 0] }, drills: {}, ex: null, quiz: null }; st.pos = st.max = 99; localStorage.setItem(k, JSON.stringify(st)) } }, L); // past the end is the end
 
-test("Library, home, About, World, Audiobook, Progress and Welcome read right with exams and no guide", async ({ page }) => {
+test("Library, home, About, World, Audiobook, Progress and Welcome read right with exams", async ({ page }) => {
   const e = watch(page);
   await page.goto("/#library"); const card = page.locator('.libcard[data-course="heist"]'); await expect(card.locator(".libcover img")).toHaveAttribute("src", /heist\/art\/cover\.jpg$/); await clean(page);
   await page.goto("/#heist/home"); await expect(page.locator("#page .ctile")).toHaveCount(OUT); await expect(page.locator("#page")).toContainText(`0 of ${OUT} chapters done`); await expect(page.locator("#page")).not.toContainText("more on the way"); await expect(page.locator("#mockbtn, #finalbtn, #rvbtn")).toHaveCount(3); await expect(page.locator("#mocksoon, #finalsoon")).toHaveCount(0); await expect(page.locator("#hfree")).toHaveCount(heist.textOnly ? 0 : 1); await clean(page);

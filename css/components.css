@@ -709,13 +709,13 @@ html.fzopen,html.fzopen body{overflow:hidden}
 .fggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:14px}
 .fgcard{display:grid;grid-template-rows:auto 1fr;text-align:left;font:inherit;color:var(--ink);background:var(--soft);border:1px solid transparent;border-radius:var(--r-md);padding:0;overflow:hidden;cursor:pointer;min-width:0}
 @media (hover:hover){.fgcard:hover:not(:disabled){border-color:var(--muted)}}.fgcard:disabled{cursor:default}.fgcard:disabled .fgtext b{color:var(--muted)}
-.fgthumb{display:block;aspect-ratio:3/2;background:var(--art-night);overflow:hidden}.fgthumb svg{display:block;width:100%;height:100%}
+.fgthumb{display:block;aspect-ratio:3/2;background:var(--art-night);overflow:hidden}.fgthumb svg{display:block;width:100%;height:100%}.fgthumb img{display:block;width:100%;height:100%;object-fit:cover}
 .fglocked{grid-template-rows:auto;align-self:start;background:var(--soft);border-style:dashed}
 .fgtext{display:grid;gap:2px;padding:10px 12px 12px}.fgtext b{font-family:var(--story);font-size:var(--fs-lead);font-weight:600;line-height:var(--lh-snug)}.fgtext .prog{font-size:var(--fs-meta)}
 .fgfig{margin:10px 0 18px;border-radius:var(--r-md);overflow:hidden;background:var(--art-night);max-width:600px}.fgfig svg{display:block;width:100%;height:auto}
 @media (max-width:520px){.page>.fgfig{margin-inline:calc(-1 * var(--s-5));border-radius:0}}
 .fgch{font-family:var(--ui);font-size:var(--fs-meta);font-weight:600;letter-spacing:.01em;text-transform:none;color:var(--muted);margin:16px 0 6px}
-.fgsheet .fgfig{margin:8px 0 12px}.fgwhat{margin:0 0 6px;font-family:var(--story);font-size:var(--fs-read);line-height:var(--lh-ui)}
+.fgsheet .fgfig,.fgsheet .fgscene{margin:8px 0 12px}.fgwhat{margin:0 0 6px;font-family:var(--story);font-size:var(--fs-read);line-height:var(--lh-ui)}
 .fgsheet .story{font-size:var(--fs-read);line-height:var(--lh-ui)}.fgsheet .story p{margin:0 0 8px}.fgsheet .bar{margin-top:12px}
 .fglink{color:inherit;text-decoration:underline dotted var(--muted);text-decoration-thickness:2px;text-underline-offset:3px;cursor:pointer}
 .fglink:focus-visible{color:var(--accent)}@media (hover:hover){.fglink:hover{color:var(--accent)}}.fglink:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-sm)}
