@@ -7,7 +7,7 @@ import fs from "node:fs";
 
 const CSS = fs.readFileSync(new URL("../css/components.css", import.meta.url), "utf8");
 for (const engine of ["chromium", "webkit"]) for (const [name, top, bottom] of [["no notch", 0, 0], ["iPhone 15 notch", 59, 34]]) test(`${engine}, ${name}: hidden until it has focus, then it works`, async ({ playwright, baseURL }) => {
-  const { defaultBrowserType, ...phone } = devices["iPhone 15"], browser = await playwright[engine].launch();
+  const { defaultBrowserType, ...phone } = devices["iPhone 15"], browser = await playwright[engine].launch(engine === "webkit" ? { args: [] } : {}); // the project mutes Chromium with a switch WebKit on Linux won't start with
   try {
     const page = await (await browser.newContext({ ...phone, baseURL, serviceWorkers: "block" })).newPage();
     await page.route(/css\/components\.css/, r => r.fulfill({ contentType: "text/css", body: CSS.replace(/env\(safe-area-inset-top(,\s*0px)?\)/g, top + "px").replace(/env\(safe-area-inset-bottom(,\s*0px)?\)/g, bottom + "px") }));

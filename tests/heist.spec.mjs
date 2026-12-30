@@ -4,7 +4,9 @@ import { test, expect } from "@playwright/test"; import fs from "node:fs";
 const W = {}; new Function("window", fs.readFileSync(new URL("../courses.js", import.meta.url), "utf8"))(W); const C = W.HALCYON_COURSES, heist = C.find(c => c.id === "heist");
 const OUT = heist.scripts.filter(s => /^full\/ch\d+\.js$/.test(s)).length, LOCAL = "http://localhost:4321", HOST = "http://halcyon.test";
 // a chapter with no page by page recording has no timings file: the app asks, and shows no player
-const watch = page => { const e = []; page.on("pageerror", x => e.push(x.message)); page.on("response", r => { if (r.status() === 404 && /heist/.test(r.url()) && !/pages\/f\d+\/timings\.json/.test(r.url())) e.push("404 " + r.url()) }); return e };
+// GitHub's test machine pulls only some chapters' mp3s (.github/workflows/smoke.yml): one the manifest lists that isn't on this disk is on the audio host, not missing
+const FILES = JSON.parse(fs.readFileSync(new URL("../audio-manifest.json", import.meta.url), "utf8")).files, notHere = u => { const k = new URL(u).pathname.slice(1); return /\.mp3$/.test(k) && k in FILES && !fs.existsSync(new URL("../" + k, import.meta.url)) };
+const watch = page => { const e = []; page.on("pageerror", x => e.push(x.message)); page.on("response", r => { if (r.status() === 404 && /heist/.test(r.url()) && !/pages\/f\d+\/timings\.json/.test(r.url()) && !notHere(r.url())) e.push("404 " + r.url()) }); return e };
 const clean = async page => { expect(await page.locator("#page img").evaluateAll(L => L.filter(i => i.complete && !i.naturalWidth).length)).toBe(0); await expect(page.locator("#page")).not.toContainText(/undefined|NaN/); expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0) };
 
 test("the entry in courses.js and the one in courses/heist/entry.js are the same, but for the status", () => {
