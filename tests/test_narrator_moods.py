@@ -73,6 +73,66 @@ class Gates(unittest.TestCase):
         try: self.assertEqual([len(PG.judge({"p": page(x, m)}, {"narrator": 3.0})) for x, m in ((1.8, None), (1.8, "hurt"), (5.0, "tense"), (5.0, "hurt"))], [1, 0, 0, 1])
         finally: PG.MOODS.clear(); PG.MOODS.update(keep)
 
+class Passages(unittest.TestCase):
+    """tools/passages.mjs says what a passage is; the renderer sends it as one request and gives each piece its own clip"""
+    P = {"open.1": {"style": "S.", "blocks": [["He came in.", "He sat."], ["Tommy died."]], "moods": ["easy", "hurt"], "apart": [True, False]}}
+    def spec(self):
+        x = spec(dict(N("He came in."), psg=["open.1", 0, 0]), D("Two beers."), dict(N("He sat."), psg=["open.1", 1, 1]), P, dict(N("Tommy died.", "hurt"), psg=["open.1", 2, 2])); x["passages"] = self.P; return x
+    def setUp(self): self.E = Env()
+    def tearDown(self): self.E.close()
+    def test_one_request(self):
+        g = self.E.run(self.spec(), UNTIL_RUN_JOBS, H); k = [k for _, k in g["BASE_KEYS"]["s0"]]; self.assertEqual(k[0], ("Charon", "S.", "He came in. He sat.\n\nTommy died.")); self.assertEqual(k[0], k[2]); self.assertEqual(k[0], k[3]); self.assertEqual([g["RUN_OF"][("s0", i)][1] for i in (0, 2, 4)], [0, 1, 2])
+        self.assertFalse(g["may_reroll"]("s0", k[0]), "a page's checks never buy a performance again"); self.assertTrue(g["may_reroll"]("s0", k[1]))
+    def test_said_lines_send_what_they_sent(self):
+        x = self.spec(); y = json.loads(json.dumps(x)); del y["passages"]
+        for s in y["pages"]["s0"]: s.pop("psg", None)
+        a, b = (self.E.run(z, UNTIL_RUN_JOBS, H)["BASE_KEYS"]["s0"][1] for z in (x, y)); self.assertEqual(a, b)
+    def take(self, *paras):  # (Hz, seconds, words): a made up performance
+        import passage_take as PT
+        return PT, [None if w < PT.JUDGE_WORDS else {"f0": f, "wps": w / s, "range": 5, "level": -20} for f, s, w in paras]
+    def test_jumps_and_flat(self):
+        PT, F = self.take((113, 5, 15), (72, 6, 15), (104, 5, 15)); self.assertEqual([PT.is_jump(*m[1:]) for m in PT.moves(F, [True, False, False])], [True, True]); self.assertEqual(PT.moves(F, [True, True, True]), [], "a said line or a scene break in between")
+        PT, F = self.take((113, 5, 15), (99, 5.6, 15), (108, 5, 15)); self.assertEqual([PT.is_jump(*m[1:]) for m in PT.moves(F, [True, False, False])], [False, False]); self.assertFalse(PT.is_flat(F, ["easy", "hurt", "easy"]))
+        PT, F = self.take((110, 5, 15), (111, 5, 15)); self.assertTrue(PT.is_flat(F, ["easy", "hurt"])); self.assertFalse(PT.is_flat(F, ["easy", "easy"]))
+        PT, F = self.take((113, 5, 15), (72, 1, 4)); self.assertEqual(PT.moves(F, [True, False]), [], "a few words prove nothing")
+    def test_words(self):
+        import passage_take as PT
+        self.assertGreater(PT.cov("There was four hundred thousand dollars in the sink.", "There was $400,000 dollars in the sink."), .95); self.assertLess(PT.cov("They got me back. They didn't get Tommy.", "They got me back."), .6)
+
+class Talks(unittest.TestCase):
+    """tools/talks.mjs says what a talk is; the renderer sends it as one request with two voices and lays the lines back with the gaps they were performed with"""
+    L = [{"t": "Who's it for?", "tone": "Dry."}], [{"t": "It isn't for you.", "tone": "Cool."}, {"t": "For you, I'd have dressed up.", "tone": "Dry."}]
+    def spec(self, who2="Mia"):
+        q = lambda w, x, k: {"v": w, "t": x["t"], "tone": x["tone"], "talk": ["s0.t1", k]}; a, b = self.L
+        x = spec(dict(N("She had a gun."), psg=["s0.1", 0, 0]), P, q("Dean", a[0], 0), P, q(who2, b[0], 1), q(who2, b[1], 2), P, dict(N("She put it down."), psg=["s0.1", 1, 1]))
+        x["passages"] = {"s0.1": {"style": "S.", "blocks": [["She had a gun."], ["She put it down."]], "moods": ["easy", "easy"], "apart": [True, True]}}
+        x["talks"] = {"s0.t1": {"turns": [{"who": "Dean", "lines": a, "near": False, "before": "She had a gun."}, {"who": who2, "lines": b, "near": True}]}}; return x
+    def setUp(self): self.E = Env()
+    def tearDown(self): self.E.close()
+    def test_one_request_two_voices(self):
+        g = self.E.run(self.spec(), UNTIL_RUN_JOBS, H); k = dict(g["BASE_KEYS"]["s0"]); v, st, t = k[2]; self.assertEqual(v, "duo:Dean=Charon|Mia=Laomedeia"); self.assertEqual(t, "Who's it for?\nIt isn't for you. For you, I'd have dressed up."); self.assertEqual({k[i] for i in (2, 4, 5)}, {k[2]})
+        J = json.loads(st); self.assertEqual([x[:2] for x in J], [["Dean", "Who's it for?"], ["Mia", "It isn't for you. For you, I'd have dressed up."]]); self.assertIn("starts cool, then dry", J[1][2]); self.assertTrue(J[1][2].startswith("A woman's voice")); self.assertIn("Talking to Mia.", J[0][2])
+        b = G._body(t, v, st); self.assertEqual([p["speechMetadata"]["speaker"] for p in b["contents"][0]["parts"]], ["Dean", "Mia"]); self.assertEqual(len(b["generationConfig"]["speechConfig"]["multiSpeakerVoiceConfig"]["speakerVoiceConfigs"]), 2); self.assertFalse(g["may_reroll"]("s0", k[2]))
+    def test_nobody_answers(self):
+        x = self.spec(); x["talks"]["s0.t1"]["turns"] = x["talks"]["s0.t1"]["turns"][1:]; S = x["pages"]["s0"]; del S[2:4]; S[2]["talk"][1], S[3]["talk"][1] = 0, 1
+        k = dict(self.E.run(x, UNTIL_RUN_JOBS, H)["BASE_KEYS"]["s0"]); self.assertEqual(k[2], k[3]); self.assertEqual((k[2][0], k[2][2]), ("Laomedeia", "It isn't for you. For you, I'd have dressed up."))
+    def test_the_performed_gaps_are_kept(self):
+        import talk_take as TT
+        from tests.test_render_rules import UNTIL_ROUNDS
+        keep = TT.pieces; TT.pieces = lambda a, sr, texts: [(np.ones(sr // 2, np.float32) * .1, g) for g in (.8, .6, 0.0)]
+        try: g = self.E.run(self.spec(), UNTIL_ROUNDS, dict(H, AUDIO_V3="1", GEMINI_PACE="0")); a, sp = g["assemble"](g["spec"]["pages"]["s0"])
+        finally: TT.pieces = keep
+        self.assertEqual([round(y["s"] - x["e"], 2) for x, y in zip(sp, sp[1:])], [g["BESIDE_S"], .8, .6, g["BESIDE_S"]])
+    def test_judging(self):
+        import talk_take as TT
+        f = {"n": 0}; real = TT.MS.feats; F = []; TT.MS.feats = lambda a, w, sr: F.pop(0); T = [{"who": "Dean", "lines": self.L[0], "near": False}, {"who": "Mia", "lines": self.L[1], "near": True}]; clip = np.zeros(24000, np.float32); own = lambda x, w: .9 if w == "Mia" else .5
+        same = lambda x, w: .9
+        def run(feats, gaps, voice=same, heard="Who's it for? It isn't for you. For you, I'd have dressed up."): F[:] = [{"f0": a, "wps": b} for a, b in feats]; return TT.judge([(clip, g) for g in gaps], 24000, T, heard, voice)["why"]
+        try:
+            self.assertEqual(run([(100, 3), (160, 3), (165, 3.3)], [.5, .6, 0]), []); self.assertIn("one speech jumps", " ".join(run([(100, 3), (160, 2.5), (165, 4.2)], [.5, .14, 0]))); self.assertIn("answer after 2.00", " ".join(run([(100, 3), (160, 3), (165, 3)], [2.0, .6, 0])))
+            self.assertIn("who: Dean", " ".join(run([(100, 3), (160, 3), (165, 3)], [.5, .6, 0], own))); self.assertIn("not heard", " ".join(run([(100, 3), (160, 3), (165, 3)], [.5, .6, 0], same, "Who's it for? It isn't for you.")))
+        finally: TT.MS.feats = real
+
 class Money(unittest.TestCase):
     def setUp(self):
         self.d = tempfile.mkdtemp(); self.keep = (G.SPEND_LOG, G.MAX_USD, G.TOTAL_LOG, G.TOTAL_MAX); G.SPEND_LOG = self.d + "/a.log"; G.TOTAL_LOG = self.d + "/all.log"; G.MAX_USD = None; G.TOTAL_MAX = None

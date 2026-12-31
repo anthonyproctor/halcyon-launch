@@ -355,6 +355,17 @@ A narrator who is the story's hero has to sound like the story. Two Minutes Dead
 
 Narration of three words or fewer between two said lines goes out with the nearest longer piece of its paragraph, so a mood is never asked of a word alone. `GEMINI_DRY=1` makes the renderer print what isn't recorded yet and what it would cost, and stop.
 
+### By performance
+
+A book with `passages` in `tools/narrator_moods.json` isn't recorded paragraph by paragraph.
+
+* `tools/passages.mjs`: a text's narration goes out in passages of about 60 to 200 words, the said lines left out, with one direction written from the marks. Each paragraph on its own request jumped 7.8 semitones at one sad line; as a passage, 3.8.
+* `tools/talks.mjs`: what two people say to each other goes out as one request with two voices, one part a speech. A speech with two cues is still one speech. The gaps they performed are kept when the lines go back on the page.
+* A page's own checks never buy either one again. The best take is chosen before a page is built, with `tools/passage_take.py` and `tools/talk_take.py`.
+* `tools/chapter_check.py` runs after the recording and can fail the chapter: words, wrong voice, jumps, rushed lines, gaps before an answer, steps from passage to passage, and mood_sound.
+
+Every other book sends exactly what it sent before.
+
 ### The gates and a mood
 
 Marked lines are judged like toned lines: the lower likeness bar (0.85), one retake at most for voice, no say in the narrator's book voice, level or pitch median. For a woman, the "reads male" floor is 15% lower. A slow hurt line isn't a pace flag; a rushed one still is. A wrong voice still fails. Whisper's word checks are the same.

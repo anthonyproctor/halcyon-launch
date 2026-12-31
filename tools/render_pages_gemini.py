@@ -320,17 +320,53 @@ def tone_style(st, tone, gender=None):
 import narrator_moods as NM
 MOODS = NM.styles(course)
 PG.MOODS = MOODS  # the pace gate reads a mood's style the way it reads a cue: "Unhurried" explains a slow line
+# ---- passages (2026-12-30, tools/passages.mjs): a hero who narrates their own story is recorded a passage at a time. The script says which: a segment's psg is [passage id, first piece,
+# last piece], and spec["passages"][id] has the direction and the pieces, paragraph by paragraph. One request, one performance, cut back into its pieces like a character's run.
+# A passage is never bought again by a page's checks, and never gets a pace hint: one weak paragraph would cost the whole performance, and the best take was already chosen
+# with all of it in view (the order step's picks). Its flags are reported.
+PSG = spec.get("passages") or {}
+def psg_texts(p): return [say(gem_text({"v": "narrator", "t": t})) for b in p["blocks"] for t in b]
+def psg_request(p): it = iter(psg_texts(p)); return "\n\n".join(" ".join(next(it) for _ in b) for b in p["blocks"])
+# ---- talk (2026-12-30, tools/talks.mjs): the speeches of two people in a scene go out as one conversation, two voices in one request, and are cut back by their words with the gaps they
+# were performed with. A speech with nobody answering is one request of its own, whatever its cues. A page's checks never buy a talk again, for the same reason as a passage.
+TALKS = spec.get("talks") or {}
+HURTS = re.compile(r"\b(hurt\w*|sad\w*|grie\w+|broken|breaking|shaken|ashamed|sorry|tears|crying|heavy|heartbroken|after a beat|lost)\b", re.I)
+def _cue(lines):
+    c = [x["tone"].strip().rstrip(".") for x in lines if x.get("tone")]; c = [x for i, x in enumerate(c) if not i or x != c[i - 1]]; low = lambda x: x[0].lower() + x[1:]
+    return "" if not c else c[0] + "." if len(c) == 1 else f"One speech that turns a little as it goes, no jump, no rush: it starts {low(c[0])}, " + ", ".join(f"then {low(x)}" for x in c[1:]) + "."
+def talk_requests():
+    """{(talk id, line): (voice, style, request text, index of the line, every line as it's sent)}"""
+    import unicodedata
+    out = {}
+    for tid, T in TALKS.items():
+        U = T["turns"]; who = list(dict.fromkeys(t["who"] for t in U)); vo = {w: cast(w)[0] for w in who}; say_ = lambda t, w: say(gem_text({"v": w, "t": t})); duo = len(set(vo.values())) == 2 and len(U) > 1
+        label = {w: re.sub(r"[^A-Za-z0-9]", "", unicodedata.normalize("NFKD", w)) for w in who}; parts, lines, k = [], [], 0
+        for t in U:
+            c = CMAP.get(t["who"]) or DMAP.get(t["who"]) or DMAP["woman"]; other = next((w for w in who if w != t["who"]), None); L = [say_(x["t"], t["who"]) for x in t["lines"]]
+            d = " ".join(x for x in ((f"Talking to {other}." if other else ""), _cue(t["lines"]), (f'Just before this: "{t["before"].replace(chr(34), chr(39))}"' + ("" if t["before"][-1:] in ".!?" else ".") if t.get("before") else ""), "Real talk between people, never rushed, never theatrical. Say only the line.") if x)
+            st = tone_style(cast(t["who"])[1], d, c.get("gender")); words = " ".join(L)
+            if duo: parts.append([label[t["who"]], words, st]); lines += L
+            else:
+                for n in range(len(L)): out[(tid, k + n)] = (vo[t["who"]], st, words, n, L)
+            k += len(L)
+        if duo:
+            v = "duo:" + "|".join(f"{label[w]}={vo[w]}" for w in who); st = json.dumps(parts, ensure_ascii=False); text = "\n".join(p[1] for p in parts)
+            for n in range(k): out[(tid, n)] = (v, st, text, n, lines)
+    return out
 def cue_of(seg): return seg.get("tone") or seg.get("mood")  # a line that's meant to sound different from the speaker's usual
 def _ctx(seg, st):  # short replies: the line they answer, as delivery metadata (see SHORT_MAX below); never spoken
     return (st + ' Replying to: "' + seg["ctx"].replace('"', "'") + '". Say only the line.').strip() if seg.get("ctx") else st
 def cast_seg(seg):
     v, st = cast(seg["v"])
+    if seg.get("psg"): return v, PSG[seg["psg"][0]]["style"]
+    if seg.get("talk"): return TALK_REQ[tuple(seg["talk"])][:2]
     if seg.get("mood") and not seg.get("tone"): st = MOODS[seg["mood"]]  # checked for every segment right below
     hint = seg.get("pace_hint")  # set only by the pace pass on a re-roll (see "pace" below); a line without one is sent as always
     if not seg.get("tone"): return (v, _ctx(seg, PG.with_hint(st, hint))) if hint else (v, _ctx(seg, st))
     c = CMAP.get(seg["v"]) or DMAP.get(seg["v"]) or DMAP["woman"]
     return v, _ctx(seg, tone_style(st, PG.with_hint(seg["tone"], hint) if hint else seg["tone"], c.get("gender")))
-_nomood = sorted({s["mood"] for segs in spec["pages"].values() for s in segs if s.get("mood")} - set(MOODS))
+TALK_REQ = {}  # talk_requests(), filled in once gem_text is there
+_nomood = sorted({s["mood"] for segs in spec["pages"].values() for s in segs if s.get("mood") and not s.get("psg")} - set(MOODS))
 if _nomood: sys.exit(f"{course}: no style for {', '.join(_nomood)} in tools/narrator_moods.json. Write one there before recording: nothing was sent.")
 def runs_on(who):  # casting "run": true -> this character's lines on a page go to Gemini as one request (see RUNS below)
     c = CMAP.get(who) or DMAP.get(who) or DMAP["woman"]
@@ -354,6 +390,7 @@ def enc_pcm(pcm, path, title=None):
     if title: cmd += ["-metadata", "title=" + title]
     subprocess.run(cmd + [path], input=pcm, check=True)
 
+TALK_REQ.update(talk_requests())
 # ---- same-speaker runs. One request per line lets a prebuilt voice drift between lines: on 2026-10-11 Imogen Hale's
 # lines in PMP ch1 scored a mean pairwise speaker-embedding similarity (WavLM-SV) of 0.76 to 0.85 synthesized one line per
 # call, against 0.94 (three takes, every take 0.94) with all of her lines on the page sent as ONE request and cut apart
@@ -442,7 +479,7 @@ def mood_frags(segs):
     """groups of segment indexes that go out as one request: [[i, j, ...], ...]"""
     out, para = [], []
     def close():
-        idx = [i for i in para if segs[i]["v"] == "narrator" and segs[i].get("mood")]
+        idx = [i for i in para if segs[i]["v"] == "narrator" and segs[i].get("mood") and not segs[i].get("psg")]
         small = [i for i in idx if len(gem_text(segs[i]).split()) <= FRAG_MAX]; big = [i for i in idx if i not in small]
         if small and big:
             g = {b: [b] for b in big}
@@ -458,6 +495,10 @@ for pid, segs in spec["pages"].items():
     for g in mood_frags(segs):
         tt = [say(gem_text(segs[j])) for j in g]
         for n, j in enumerate(g): RUN_OF[(pid, j)] = (" ".join(tt), n, tt)
+for pid, segs in spec["pages"].items():
+    for i, seg in enumerate(segs):
+        if seg.get("talk"): RUN_OF[(pid, i)] = TALK_REQ[tuple(seg["talk"])][2:]
+        if seg.get("psg"): p = PSG[seg["psg"][0]]; RUN_OF[(pid, i)] = (psg_request(p), seg["psg"][1], psg_texts(p))
 def request_text(pid, i, seg):
     """what is sent to Gemini for this segment: its own text, or its whole run"""
     r = RUN_OF.get((pid, i)); return r[0] if r else say(gem_text(seg))
@@ -493,9 +534,10 @@ def v3_levels(get):
     lv, toned = {}, {}
     for pid, segs in spec["pages"].items():
         for i, k in BASE_KEYS[pid]:
+            if segs[i].get("talk"): continue  # measured on their own lines, talk_levels()
             a = get(k)
             if a is None: continue
-            (toned if cue_of(segs[i]) else lv).setdefault(segs[i]["v"], {})[k] = A3.speech_lufs(a, SR)
+            (toned if cue_of(segs[i]) and not segs[i].get("psg") else lv).setdefault(segs[i]["v"], {})[k] = A3.speech_lufs(a, SR)
     for who, d in toned.items(): lv.setdefault(who, d)  # every line cued: their cued takes stand in
     return {who: list(d.values()) for who, d in lv.items()}
 _CC = {}
@@ -507,8 +549,9 @@ def _cached_clean(k):
 def _last_gains():  # the speaker gains this chapter edition's last v3 render used, when it leveled the same way (A3.hold_gains)
     r = A3.report_v3(course, key, G.CACHE) or {}
     return r.get("voice_db") if r.get("level") == A3.LEVEL else None
+def _last_talk(): return bool((A3.report_v3(course, key, G.CACHE) or {}).get("talk"))  # the last render measured its speakers in talks too, so its gains still hold
 DRY = bool(os.environ.get("GEMINI_DRY"))  # say what this render would send and what it would cost, then stop: nothing is sent or written
-if V3 and not DRY and not os.environ.get("GEMINI_PREFETCH") and not os.environ.get("RETIME"): VOICE_DB.update(A3.hold_gains(A3.voice_gains(v3_levels(_cached_clean)), _last_gains()))
+if V3 and not DRY and not os.environ.get("GEMINI_PREFETCH") and not os.environ.get("RETIME"): VOICE_DB.update(A3.hold_gains(A3.voice_gains(v3_levels(_cached_clean)), _last_gains())); VOICE_DB.update({w: g for w, g in (_last_gains() or {}).items() if TALKS and _last_talk() and w not in VOICE_DB})
 def page_fp(pid):
     """the page's fingerprint: everything that decides its audio, timings and gate result before the gates run"""
     who = sorted({s["v"] for s in spec["pages"][pid] if "t" in s})
@@ -577,17 +620,20 @@ for pid, segs in spec["pages"].items():
         if "t" in seg:
             v, st = cast_seg(seg); jobs[(v, st, request_text(pid, i, seg))] = None
 CACHE_ONLY = os.environ.get("GEMINI_CACHE_ONLY", "")  # 1: a rebuild that must not cost anything (a lesson split): it stops before the first call if one line isn't cached, and nothing is re-rolled. check: say how many lines are cached, and stop there: nothing is sent or written
+PID_OF_KEY = {k: segs[i]["psg"][0] for pid, segs in spec["pages"].items() for i, k in BASE_KEYS[pid] if segs[i].get("psg")}
 def dry_report():
     """every request the render would send that isn't cached, by who reads it, with the money (batch price, at today's or next year's rate)"""
     who = {}
     for pid, segs in spec["pages"].items():
         if pid in REUSED: continue
         for i, seg in enumerate(segs):
-            if "t" in seg: who.setdefault(seg_key(pid, i, seg), (seg["v"], seg.get("mood") or ("easy" if seg["v"] == "narrator" else "said"), seg.get("tone") or ""))
+            if "t" in seg: who.setdefault(seg_key(pid, i, seg), (seg["v"] if not G.is_duo(cast_seg(seg)[0]) else cast_seg(seg)[0][4:], "passage" if seg.get("psg") else "talk" if seg.get("talk") else seg.get("mood") or ("easy" if seg["v"] == "narrator" else "said"), seg.get("tone") or ""))
     out = {"course": course, "key": key, "requests": len(who), "cached": 0, "new": [], "all": [[G.base_hash(t, v, st)] for v, st, t in who]}
     for (v, st, t), (w, m, tone) in who.items():
         if G.has_clip(_take_path((v, st, t))): out["cached"] += 1
-        else: out["new"].append({"who": w, "voice": v, "style": st, "mood": m, "tone": tone, "words": len(t.split()), "text": t, "hash": G.base_hash(t, v, st), "usd": round(G.guess_usd(t, st), 6)})
+        else: out["new"].append({"who": w, "voice": v, "style": st, "mood": m, "tone": tone, "words": len(t.split()), "text": t, "hash": G.base_hash(t, v, st), "usd": round(G.guess_usd(t, st), 6), **({"psg": PID_OF_KEY[(v, st, t)]} if (v, st, t) in PID_OF_KEY else {})})
+    out["passages"] = [{"id": i, "text": t, "voice": v, "style": st, "said": psg_request(PSG[i]).split("\n\n")} for (v, st, t), i in PID_OF_KEY.items()]
+    out["talks"] = sorted({(t, *TALK_REQ[(t, 0)][:3]) for t in TALKS} | {(t, *r[:3]) for (t, k), r in TALK_REQ.items()}); out["talk_lines"] = {f"{t}:{k}": [r[0], r[1], r[2], r[3], r[4]] for (t, k), r in TALK_REQ.items()}
     return out
 def not_cached(keys): return [k for k in keys if not G.has_clip(G._cache_path(k[2], k[0], k[1], _take(k)))]
 if CACHE_ONLY == "check":
@@ -597,7 +643,8 @@ def _take_path(k, take=None):  # no extension: the take may be cached as .wav or
     v, st, t = k; return G._cache_path(t, v, st, G.current_take(t, v, st) if take is None else take)
 if DRY: print(json.dumps(dry_report(), ensure_ascii=False)); sys.exit(0)
 HELD = set(jobs) if CACHE_ONLY else set() if os.environ.get("REROLL_HELD") == "1" else {k for k in jobs if k + (_take(k),) in KNOWN}  # requests that are not new: reported, never re-rolled
-def may_reroll(pid, rk): return pid not in REUSED and rk not in HELD
+PSG_KEYS = {k for pid, segs in spec["pages"].items() for i, k in BASE_KEYS[pid] if segs[i].get("psg") or segs[i].get("talk")}
+def may_reroll(pid, rk): return pid not in REUSED and rk not in HELD and rk not in PSG_KEYS
 if not os.environ.get("RETIME"):
     print(f"incremental {key}: " + ("FULL=1, every page renders" if FULL else f"{len(REUSED)} of {len(spec['pages'])} pages reused, {len(spec['pages']) - len(REUSED)} to render"
           + (f" ({', '.join(f'{p}: {w}' for p, w in list(WHY_NOT.items())[:6])}{' ...' if len(WHY_NOT) > 6 else ''})" if WHY_NOT else "")
@@ -673,6 +720,34 @@ def split_run(a, texts):
         else:
             cuts = [0] + [int((r[owner.index(n) - 1][1] + r[owner.index(n)][0]) / 2 * SR) for n in range(1, len(texts))] + [len(a)]
     return [clean(a[cuts[n]:cuts[n + 1]]) for n in range(len(texts))]
+_TALK = {}
+def talk_pieces(run, v, st):
+    """a talk's audio -> [(clip, seconds performed between it and the next line)]. Each clip is trimmed like any other; clip, gap, clip gives back the performance's own timing"""
+    text, n, texts = run; a = jobs.get((v, st, text)); ent = _TALK.get((v, st, text))
+    if a is None: return None
+    if ent is None or ent[0] is not a:
+        import talk_take
+        ent = _TALK[(v, st, text)] = (a, talk_take.pieces(a, SR, texts))
+    return ent[1]
+def talk_levels(have):
+    """{who: gain} from each speaker's own lines, for the ones have doesn't cover"""
+    lv = {}
+    for pid, segs in spec["pages"].items():
+        for i, seg in enumerate(segs):
+            if not seg.get("talk") or seg["v"] in have: continue
+            v, st = cast_seg(seg); P = talk_pieces(RUN_OF[(pid, i)], v, st)
+            if P: lv.setdefault(seg["v"], {})[tuple(seg["talk"])] = A3.speech_lufs(P[RUN_OF[(pid, i)][1]][0], SR)
+    return A3.voice_gains({w: list(d.values()) for w, d in lv.items()})
+REPLY_S, BESIDE_S, HURT_S, GAP_MIN_S, GAP_MAX_S = 0.30, 0.50, 0.90, 0.20, 1.60  # (GAP_MIN_S: 12/30, chapter 1 had four answers at 0.0 s) an answer from a third person; a line beside the narration; a beat before what hurts; the longest performed gap kept
+def seg_gap(p, n):
+    """the silence between two neighbors where one is talk: the performed one inside a talk, else ours. None: not ours to say (the page's own pause)"""
+    if not (p.get("talk") or n.get("talk")) or not all(x.get("talk") or x.get("psg") for x in (p, n)): return None
+    tp, tn = p.get("talk"), n.get("talk"); key = lambda x: (x.get("talk") or x["psg"])[0].split(".")[0]
+    if key(p) != key(n): return None
+    if tp and tn and tp[0] == tn[0] and tn[1] == tp[1] + 1 and TALK_REQ[tuple(tp)][:3] == TALK_REQ[tuple(tn)][:3]:
+        r = TALK_REQ[tuple(tp)]; return max(GAP_MIN_S, min(GAP_MAX_S, talk_pieces(r[2:], r[0], r[1])[tp[1] if G.is_duo(r[0]) else r[3]][1]))
+    if n.get("mood") in ("hurt", "grave") and p.get("mood") != n.get("mood") and n.get("psg") or HURTS.search(n.get("tone") or ""): return HURT_S
+    return REPLY_S if tp and tn else BESIDE_S
 def run_piece(run, v, st, page=None, at=0.0):
     """this line's clip out of its run; RETIME with a page: out of whichever cached take of the run the page mp3 has at `at`"""
     text, n, texts = run
@@ -705,7 +780,7 @@ def v3_shape(a, seg):
         a = _STRETCH[k]
     db = VOICE_DB.get(who)
     if db is None: L = A3.speech_lufs(a, SR); db = A3.TARGET_LUFS - L if L is not None else 0.0
-    return A3.edge_fade(A3.apply_gain(a, A3.clip_gain_db(a, db, seg.get("tone"), SR)), SR)
+    return A3.edge_fade(A3.apply_gain(a, A3.clip_gain_db(a, db, None if seg.get("talk") else seg.get("tone"), SR)), SR)  # a talk was performed at the level it wants
 FX = {}  # pid -> [[effect name, seconds into the page]] (tools/sfx.py): the effects assemble() laid a pause for, in page order
 HOLDS = {}  # pid -> [[seconds into the page, seconds long]]: the <!--hold:N--> silences (tools/pages.mjs), in page order
 def assemble(segs, page=None):
@@ -715,16 +790,24 @@ def assemble(segs, page=None):
         nonlocal t0; a = np.zeros(int(SR * s), np.float32); parts.append(a); t0 += len(a) / SR
     for i, seg in enumerate(segs):
         if "pause" in seg:
+            if TALKS and V3 and not (seg.get("sfx") or seg.get("hold") or seg.get("scene")):
+                p = next((x for x in reversed(segs[:i]) if "t" in x), None); n = next((x for x in segs[i + 1:] if "t" in x), None); between = segs[segs.index(p) + 1:i] if p else []
+                g = seg_gap(p, n) if p and n and not any(x.get("sfx") or x.get("hold") or x.get("scene") for x in segs[i + 1:] [:next((k for k, x in enumerate(segs[i + 1:]) if "t" in x), 0)]) else None
+                if g is not None:
+                    if i and "pause" not in segs[i - 1]: sil(max(0.0, g))
+                    prev = None; continue
             g = A3.pause_s(segs, i, V3)  # A3.laid_pause under AUDIO_V3, the page pause without; a pause with an effect fits it
             if seg.get("sfx"): fx.append([seg["sfx"], round(t0 + A3.sfx_at(int(SR * g) / SR, seg["sfx"], SR), 3)])
             if seg.get("hold"): holds.append([round(t0, 3), round(g, 3)])
             sil(g); prev = None; continue
         v, st = cast_seg(seg)
-        if prev is not None and prev != v: sil(A3.turn_s(segs, i) if V3 else 0.18)  # turn_s is TURN_S unless AUDIO_V3_TURNS=context
-        text = gem_text(seg); short = seg["v"] not in MENTORS and len(text.split()) <= 2
+        if TALKS and V3 and i and "t" in segs[i - 1] and (g := seg_gap(segs[i - 1], seg)) is not None: sil(max(0.0, g))
+        elif prev is not None and prev != v: sil(A3.turn_s(segs, i) if V3 else 0.18)  # turn_s is TURN_S unless AUDIO_V3_TURNS=context
+        text = gem_text(seg); short = seg["v"] not in MENTORS and len(text.split()) <= 2 and not seg.get("talk")
         if short: sil(0.04)
         run = RUN_OF.get((pid, i))
-        if run: a = run_piece(run, v, st, page, t0)
+        if seg.get("talk"): P = talk_pieces(run, v, st); a = P[run[1]][0] if P else None
+        elif run: a = run_piece(run, v, st, page, t0)
         else: a = jobs[(v, st, say(text))] if page is None else take_like(say(text), v, st, page, t0)
         if a is None: return None, None  # RETIME: this segment isn't in the cache (text changed since the render)
         if V3: a = v3_shape(a, seg)
@@ -742,6 +825,7 @@ def with_fx(pid, entry):
     if HOLDS.get(pid): entry["hold"] = HOLDS[pid]
     return entry
 
+if TALKS and V3 and not RETIME: VOICE_DB.update(talk_levels(VOICE_DB))
 # ---- whisper + alignment
 ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
 TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
@@ -1226,7 +1310,7 @@ if os.environ.get("MERGE") and os.path.exists(f"{outdir}/timings.json"):  # MERG
 json.dump(timings, open(f"{outdir}/timings.json", "w"), separators=(",", ":"))
 os.makedirs(os.path.join(G.CACHE, "reports"), exist_ok=True)
 rp = os.path.join(G.CACHE, "reports", f"{course}-{spec.get('audio', 'audio').replace('/', '_')}-{key}.json")
-json.dump({"course": course, "key": key, "model": G.MODEL, "gate": gate, "pages": report, **({"audio_v3": dict(A3.params(course, spec.get("num")), voice_db=VOICE_DB)} if V3 else {})},
+json.dump({"course": course, "key": key, "model": G.MODEL, "gate": gate, "pages": report, **({"audio_v3": dict(A3.params(course, spec.get("num")), voice_db=VOICE_DB, **({"talk": 1} if TALKS else {}))} if V3 else {})},
           open(rp, "w"), indent=1, ensure_ascii=False)
 nbad = sum(len(r["bad"]) for r in report.values())
 # whole-chapter episode: page clips in plan order; after each decision, a pause to pick. Joined as 16 bit samples (the same bytes

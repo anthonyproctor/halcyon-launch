@@ -167,10 +167,7 @@ def read_clip(p):
 
 
 def _request(text, voice, style):
-    part = {"text": text}
-    if style: part["speechMetadata"] = {"style": style}
-    body = {"contents": [{"parts": [part]}], "generationConfig": {"responseModalities": ["AUDIO"],
-            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
+    body = _body(text, voice, style)
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
     delay = 4.0
     for attempt in range(10):
@@ -228,7 +225,14 @@ def _store(p, wav, usage, text, voice, style, take, tier):
     return meta
 
 
+# Two people in one request (tools/talks.mjs, 2026-12-30). voice "duo:Dean=Charon|Mia=Laomedeia"; style is JSON, [[speaker, words, direction], ...], one part a speech; text is the words, for the
+# cache key, the price and the alignment. Everything else about a clip (cache, takes, batches) is the same.
+def is_duo(voice): return voice.startswith("duo:")
 def _body(text, voice, style):
+    if is_duo(voice):
+        who = [x.split("=", 1) for x in voice[4:].split("|")]
+        return {"contents": [{"parts": [{"text": t, "speechMetadata": {"speaker": w, "style": st}} for w, t, st in json.loads(style)]}], "generationConfig": {"responseModalities": ["AUDIO"],
+                "speechConfig": {"multiSpeakerVoiceConfig": {"speakerVoiceConfigs": [{"speaker": w, "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": v}}} for w, v in who]}}}}
     part = {"text": text}
     if style: part["speechMetadata"] = {"style": style}
     return {"contents": [{"parts": [part]}], "generationConfig": {"responseModalities": ["AUDIO"],

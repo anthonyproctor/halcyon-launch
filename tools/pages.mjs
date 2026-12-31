@@ -3,6 +3,8 @@
 // --v2: the PMP v2 draft in full/v2/chNN.js, with the v2 mentor leads from full/v2/preview.js; render_pages.py then writes audio/v2/pages/fN so v1 audio is never overwritten
 import fs from 'fs';
 import {segments,stripTags,fullSay,moodParts,unmark,carryMoods} from './voices.mjs';
+import {arrange} from './passages.mjs';
+import {arrangeTalks} from './talks.mjs';
 import {introSegs,courseIntroSegs} from './intro_v2.mjs';
 const A=process.argv.slice(2);const [track,nArg,outPath]=A;const n=+nArg;const STORY=A.includes('--story');const CID=A.includes('--course')?A[A.indexOf('--course')+1]:null;const V2=A.includes('--v2')&&!CID;
 const DRAFT=A.includes('--draft'); // --draft: write the script even when someone has no voice yet (tests/mentors.test.mjs); never for a render
@@ -64,6 +66,9 @@ const pages={};
 const HOLD=/^\s*<!--hold:(\d+(?:\.\d+)?)-->\s*$/,holdBad=m=>{console.error(`pages.mjs: ch${n}: ${m}`);process.exit(2)};
 // the narrator, and the hero the narrator speaks as (a lesson the hero teaches is their own voice too), are who a mood is for; nobody else's reading changes
 const NAS=CID&&((VJ.courses[CID]||{}).narrator)||{},HEROV=NAS.as||null;
+// a book recorded by passage (tools/passages.mjs, tools/narrator_moods.json "passages"): tk names the text being laid, so its narration can go out as one performance. Any other book: null, and nothing is tagged
+const PASS=CID&&HEROV&&(JSON.parse(fs.readFileSync(new URL('./narrator_moods.json',import.meta.url),'utf8'))[CID]||{}).passages?JSON.parse(fs.readFileSync(new URL('./narrator_moods.json',import.meta.url),'utf8'))[CID]:null;
+let TK=null;const tk=k=>{TK=PASS?k:null};
 const SCENE=/^\s*<!--scene-->\s*$/,SFX=/^\s*<!--sfx:([a-z0-9-]+)-->\s*$/;const mk=()=>{const segs=[];let skip=false;const say=(v,t)=>{const hd=String(t).match(HOLD),kh=segs.length-1;
   if(/^\s*<!--hold\b/.test(String(t))&&!(hd&&+hd[1]>0))holdBad(`${String(t).trim()} isn't a hold marker. Write it as <!--hold:5.5-->, the seconds in digits`);
   if((hd||SCENE.test(String(t))||SFX.test(String(t)))&&kh>=0&&segs[kh].hold||hd&&!(kh>0&&'pause' in segs[kh]&&!segs[kh].scene&&!segs[kh].sfx))holdBad('a <!--hold--> marker goes between two spoken paragraphs, with no other marker beside it');
@@ -71,9 +76,9 @@ const SCENE=/^\s*<!--scene-->\s*$/,SFX=/^\s*<!--sfx:([a-z0-9-]+)-->\s*$/;const m
   if(SCENE.test(String(t))){const k=segs.length-1;if(k>=0&&'pause' in segs[k])segs[k]={...segs[k],scene:true};skip=true;return}
   const fx=String(t).match(SFX);if(fx){const k=segs.length-1;if(k>=0&&'pause' in segs[k])segs[k]={...segs[k],sfx:fx[1]};else segs.push({pause:0,sfx:fx[1]});skip=true;return}
   // a string is cut only where a mark is, and a mark is always a new paragraph, so the pause a paragraph gets goes there
-  moodParts(t,moodBad).forEach(([words,mood],k)=>{const S=segments(fullSay(words,STORY),v,v==='narrator'||v===HEROV?mood:null);if(k&&S.length&&segs.length&&!('pause' in segs[segs.length-1]))segs.push({pause:0.45});S.forEach(x=>segs.push(x))})};const pause=s=>{if(skip){skip=false;return}segs.push({pause:s})};return {segs,say,pause}};
+  moodParts(t,moodBad).forEach(([words,mood],k)=>{const S=segments(fullSay(words,STORY),v,v==='narrator'||v===HEROV?mood:null);if(k&&S.length&&segs.length&&!('pause' in segs[segs.length-1]))segs.push({pause:0.45});S.forEach(x=>{if(TK&&(x.v==='narrator'||v===HEROV&&x.v===HEROV&&!x.tone&&TK!=='intro'))x.tk=TK;else if(TK&&x.tone&&!/menu|^L|intro/.test(TK))x.sk=TK;segs.push(x)})})};const pause=s=>{if(skip){skip=false;return}segs.push({pause:s})};return {segs,say,pause}};
 // opening
-{const {segs,say,pause}=mk();say('narrator',`Chapter ${W[C.num]}. ${C.title}.`);pause(0.8);C.opening.forEach(p=>{say('narrator',p);pause(0.5)});pages.open=segs}
+{const {segs,say,pause}=mk();say('narrator',`Chapter ${W[C.num]}. ${C.title}.`);pause(0.8);tk('open');C.opening.forEach(p=>{say('narrator',p);pause(0.5)});tk(null);pages.open=segs}
 // a lesson drawing with say="" and pause="0" (Two Minutes Dead, 2026-12-29) says nothing and takes no pause, so one put into a lesson that's already recorded changes nothing here.
 // (say="" alone still leaves the paragraph's own pause, as in every book recorded with its drawings in)
 const QUIET=/^<prop\s(?:[^>"]|"[^"]*")*\spause="0"/;
@@ -89,27 +94,27 @@ const FP=!!NAS.as&&(!NAS.as_chapters||NAS.as_chapters.map(Number).includes(Numbe
 const SPLIT=track==='full'?globalThis.window.HalcyonOrder.lessonSplit(C):null;let LORDER=null;
 // a mood holds across a lesson page's sections, in the order that page reads them; part two of a split lesson is a page of its own
 if(C.lesson){const secs=C.lesson.sections.map(s=>({...s}));(SPLIT?[SPLIT.one,SPLIT.two]:[secs.map((_,k)=>k)]).forEach(ks=>{const all=CM(ks.flatMap(k=>secs[k].body));let at=0;ks.forEach(k=>{const m=secs[k].body.length;secs[k].body=all.slice(at,at+m);at+=m})});C.lesson={...C.lesson,sections:secs}}
-if(C.lesson){const LV=CO.lessonVoice||MV;const {segs,say,pause}=mk();const cut=[];say(LV,CID||V2?`${C.lesson.title}.`:`Ruth's whiteboard. ${C.lesson.title}.`);pause(0.6);C.lesson.sections.forEach(s=>{cut.push(segs.length);if(s.screen)return;say(LV,s.h+'.');pause(0.3);s.body.forEach(p=>{if(QUIET.test(unmark(String(p))))return;const st=String(p).startsWith('<!--story-->');say(FP&&st?'narrator':LV,String(p).replace('<!--story-->','').replace('<!--full-->',''));pause(0.35)});if(s.exam){say(LV,'How the exam asks it. '+s.exam);pause(0.5)}});
+if(C.lesson){const LV=CO.lessonVoice||MV;const {segs,say,pause}=mk();const cut=[];say(LV,CID||V2?`${C.lesson.title}.`:`Ruth's whiteboard. ${C.lesson.title}.`);pause(0.6);C.lesson.sections.forEach(s=>{cut.push(segs.length);if(s.screen)return;tk(LV===HEROV&&s.body.some(p=>/<!--m:/.test(String(p)))?'L'+cut.length:null);say(LV,s.h+'.');pause(0.3);s.body.forEach(p=>{if(QUIET.test(unmark(String(p))))return;const st=String(p).startsWith('<!--story-->');say(FP&&st?'narrator':LV,String(p).replace('<!--story-->','').replace('<!--full-->',''));pause(0.35)});if(s.exam){say(LV,'How the exam asks it. '+s.exam);pause(0.5)}});tk(null);
   if(!SPLIT)pages.lesson=segs;else{cut.push(segs.length);const ix=k=>Array.from({length:cut[k+1]-cut[k]},(_,j)=>cut[k]+j),one=[...Array.from({length:cut[0]},(_,j)=>j),...SPLIT.one.flatMap(ix)],two=SPLIT.two.flatMap(ix);
     pages.lesson=one.map(i=>segs[i]);pages.lesson2=two.map(i=>segs[i]);const at=new Map([...one.map((i,j)=>[i,['lesson',j]]),...two.map((i,j)=>[i,['lesson2',j]])]);LORDER=segs.map((_,i)=>at.get(i))}
   // a lesson page of nothing but screen sections says nothing: no page, no recording, no place in the plan (order.js lessonSpoken, 2026-12-25)
   const SP=globalThis.window.HalcyonOrder.lessonSpoken(C);for(const p of ['lesson','lesson2'])if(pages[p]&&!SP[p]){delete pages[p];if(LORDER)LORDER=LORDER.filter(x=>x[0]!==p)}}
 // scenes and outcomes
 C.scenes.forEach((sc,i)=>{
-  {const {segs,say,pause}=mk();say(SV,`Decision ${W[i+1]}. ${sc.title||sc.task}.`);pause(0.5);sc.text(BEST[i],AB,GB).forEach(p=>{say('narrator',p);pause(0.35)});
-   if(sc.q){say(FP?'narrator':SV,sc.q);pause(0.45)}say(SV,'Your options.');pause(0.25);order(sc.id,sc.opts.length).forEach((j,pos)=>{say(SV,`${'ABCD'[pos]}. ${sc.opts[j].t}`);pause(0.3)});pages['s'+i]=segs}
-  sc.opts.forEach((o,j)=>{const {segs,say,pause}=mk();say('narrator',o.after);pause(0.5);say(MV,RUTH_LEADS[o.s][i%3]+' '+o.why);
+  {const {segs,say,pause}=mk();tk(`s${i}.menu`);say(SV,`Decision ${W[i+1]}. ${sc.title||sc.task}.`);pause(0.5);tk('s'+i);sc.text(BEST[i],AB,GB).forEach(p=>{say('narrator',p);pause(0.35)});tk(`s${i}.menu`);
+   if(sc.q){say(FP?'narrator':SV,sc.q);pause(0.45)}say(SV,'Your options.');pause(0.25);order(sc.id,sc.opts.length).forEach((j,pos)=>{say(SV,`${'ABCD'[pos]}. ${sc.opts[j].t}`);pause(0.3)});tk(null);pages['s'+i]=segs}
+  sc.opts.forEach((o,j)=>{const {segs,say,pause}=mk();tk(`o${i}_${j}`);say('narrator',o.after);tk(null);pause(0.5);say(MV,RUTH_LEADS[o.s][i%3]+' '+o.why);
     if(!o.best){const b=sc.opts.find(x=>x.best);pause(0.3);say(MV,'The best answer: '+b.t+' '+b.why)}pages[`o${i}_${j}`]=segs});
 });
 // story pages between decisions (chapter.between, order.js between, 2026-12-24): the same for every reader, so one page each. The title is on the screen only: the story just goes on
 const BET=track==='full'?globalThis.window.HalcyonOrder.between(C):[];
-BET.forEach(b=>{const {segs,say,pause}=mk();b.text.forEach(p=>{say('narrator',p);pause(0.5)});pages[b.pid]=segs});
+BET.forEach(b=>{const {segs,say,pause}=mk();tk(b.pid);b.text.forEach(p=>{say('narrator',p);pause(0.5)});tk(null);pages[b.pid]=segs});
 // closing
-{const {segs,say,pause}=mk();C.closing(FINAL,AB,GB).forEach(p=>{say('narrator',p);pause(0.5)});pages.end=segs}
+{const {segs,say,pause}=mk();tk('end');C.closing(FINAL,AB,GB).forEach(p=>{say('narrator',p);pause(0.5)});tk(null);pages.end=segs}
 // alternates: same page as a middling run would see it, when the wording differs
-C.scenes.forEach((sc,i)=>{if(!same(sc.text(BEST[i],AB,GB),sc.text(st,{},{}))){const {segs,say,pause}=mk();say(SV,`Decision ${W[i+1]}. ${sc.title||sc.task}.`);pause(0.5);sc.text(st,{},{}).forEach(p=>{say('narrator',p);pause(0.35)});
-  if(sc.q){say(FP?'narrator':SV,sc.q);pause(0.45)}say(SV,'Your options.');pause(0.25);order(sc.id,sc.opts.length).forEach((j,pos)=>{say(SV,`${'ABCD'[pos]}. ${sc.opts[j].t}`);pause(0.3)});pages['s'+i+'_alt']=segs}});
-if(!same(C.closing(FINAL,AB,GB),C.closing(st,{},{}))){const {segs,say,pause}=mk();C.closing(st,{},{}).forEach(p=>{say('narrator',p);pause(0.5)});pages.end_alt=segs}
+C.scenes.forEach((sc,i)=>{if(!same(sc.text(BEST[i],AB,GB),sc.text(st,{},{}))){const {segs,say,pause}=mk();tk(`s${i}.menu`);say(SV,`Decision ${W[i+1]}. ${sc.title||sc.task}.`);pause(0.5);tk('s'+i);sc.text(st,{},{}).forEach(p=>{say('narrator',p);pause(0.35)});tk(`s${i}.menu`);
+  if(sc.q){say(FP?'narrator':SV,sc.q);pause(0.45)}say(SV,'Your options.');pause(0.25);order(sc.id,sc.opts.length).forEach((j,pos)=>{say(SV,`${'ABCD'[pos]}. ${sc.opts[j].t}`);pause(0.3)});tk(null);pages['s'+i+'_alt']=segs}});
+if(!same(C.closing(FINAL,AB,GB),C.closing(st,{},{}))){const {segs,say,pause}=mk();tk('end');C.closing(st,{},{}).forEach(p=>{say('narrator',p);pause(0.5)});tk(null);pages.end_alt=segs}
 // variants: a decision or closing page can read differently for every reader (picks, flags, score, meters, and flags carried over
 // from earlier chapters as G). The best path and the middling run above cover two readers. Playing the chapter through VARIANT_RUNS
 // times (from random picks to nearly all best, earlier-chapter flags set at random) finds the other wordings, and:
@@ -131,10 +136,10 @@ if(!same(C.closing(FINAL,AB,GB),C.closing(st,{},{}))){const {segs,say,pause}=mk(
    add('end',C.closing(s,{},{...prev,...s.flags}))}
  const textOf=(pid,state,a={},g={})=>pid==='end'?C.closing(state,a,g):C.scenes[+pid.slice(1)].text(state,a,g);
  const build=(pid,paras)=>{const {segs,say,pause}=mk();
-   if(pid==='end'){paras.forEach(p=>{say('narrator',p);pause(0.5)})}
-   else{const i=+pid.slice(1),sc=C.scenes[i];say(SV,`Decision ${W[i+1]}. ${sc.title||sc.task}.`);pause(0.5);paras.forEach(p=>{say('narrator',p);pause(0.35)});
+   if(pid==='end'){tk('end');paras.forEach(p=>{say('narrator',p);pause(0.5)})}
+   else{const i=+pid.slice(1),sc=C.scenes[i];tk(`s${i}.menu`);say(SV,`Decision ${W[i+1]}. ${sc.title||sc.task}.`);pause(0.5);tk(pid);paras.forEach(p=>{say('narrator',p);pause(0.35)});tk(`s${i}.menu`);
      if(sc.q){say(FP?'narrator':SV,sc.q);pause(0.45)}say(SV,'Your options.');pause(0.25);order(sc.id,sc.opts.length).forEach((j,pos)=>{say(SV,`${'ABCD'[pos]}. ${sc.opts[j].t}`);pause(0.3)})}
-   return segs};
+   tk(null);return segs};
  let nv=0,nf=0;
  for(const pid in seen){
    const best=textOf(pid,pid==='end'?FINAL:BEST[+pid.slice(1)],AB,GB);(seen[pid]).set(key(best),best);(seen[pid]).set(key(textOf(pid,st)),textOf(pid,st));
@@ -147,17 +152,20 @@ if(!same(C.closing(FINAL,AB,GB),C.closing(st,{},{}))){const {segs,say,pause}=mk(
 // whole-episode plan: page ids in order, with the best outcome after each decision
 // a first-person book's hero reads a first-person recap (tools/intro_v2.mjs, tools/casting.py narrator "as"), in every chapter: ch2's recap of ch1 is in the first person too
 const HERO=CID&&((VJ.courses[CID]||{}).narrator||{}).as||null;
-if(track==='full'){const I=V2?introSegs(n,false,mk):CID?courseIntroSegs(CID,n,false,mk,SV,HERO):null;if(I)pages.intro=I}
+if(track==='full'){tk('intro');const I=V2?introSegs(n,false,mk):CID?courseIntroSegs(CID,n,false,mk,SV,HERO):null;tk(null);if(I)pages.intro=I}
 // lesson.after (a scene id): the Full edition plays the lesson after that scene's outcome, matching engine.js stepsBase (Hearth, 2026-12-14)
 const LA=C.lesson&&C.lesson.after&&C.scenes.some(sc=>sc.id===C.lesson.after)?C.lesson.after:null;
 // lesson.first: the lesson, or its part one, plays before the opening (order.js lessonFirst, 2026-12-24)
 const LF=globalThis.window.HalcyonOrder.lessonFirst(C);
 const plan=[...(pages.intro?['intro']:[]),...(LF?['lesson']:[]),'open',...(C.lesson&&!LA&&!LF?['lesson']:[]),...C.scenes.flatMap((sc,i)=>[...(SPLIT&&SPLIT.i===i?['lesson2']:[]),'s'+i,`o${i}_${sc.opts.findIndex(o=>o.best)}`,...BET.filter(b=>b.i===i).map(b=>b.pid),...(LA===sc.id?['lesson']:[])]),'end'].filter(p=>pages[p]);
+// the pages in reading order make the passages; other versions of a page, and the Story edition, point at them
+const lay=more=>{if(!PASS)return null;const V=/_(?:alt|fixed|v\d+)$/,ids=Object.keys(pages);const base=ids.filter(p=>!V.test(p)).map(p=>pages[p]),rest=[...(STORY?[]:ids.filter(p=>V.test(p)).map(p=>pages[p])),...more],show=STORY?more:undefined;
+  const talks=arrangeTalks(base,rest,show);return {passages:arrange(base,rest,PASS,show),talks}};
 if(STORY){ // novel edition: story only, best path, no options, no lesson, no debriefs
-  const {segs,say,pause}=mk();if(track==='full'){const I=V2?introSegs(n,true,mk):CID?courseIntroSegs(CID,n,true,mk,'narrator',HERO):null;if(I){segs.push(...I)}}say('narrator',`Chapter ${W[C.num]}. ${C.title}.`);pause(1);
+  const {segs,say,pause}=mk();if(track==='full'){tk('intro');const I=V2?introSegs(n,true,mk):CID?courseIntroSegs(CID,n,true,mk,'narrator',HERO):null;tk(null);if(I){segs.push(...I)}}say('narrator',`Chapter ${W[C.num]}. ${C.title}.`);pause(1);
   const beats=L=>{L=L.filter(s=>!s.screen).flatMap(s=>s.body).filter(p=>typeof p==='string'&&p.startsWith('<!--story-->')&&!p.includes('<!--full-->'));L.forEach(p=>{say('narrator',p.replace('<!--story-->',''));pause(0.5)});if(L.length)pause(0.8)};
   const EARLY=CID&&LF&&!Number.isInteger(C.lesson.storyAt)?(SPLIT?SPLIT.one:C.lesson.sections.map((_,k)=>k)):[];beats(EARLY.map(k=>C.lesson.sections[k])); // lesson.first: its story paragraphs come before the opening here too, unless storyAt places them
-  C.opening.forEach(p=>{say('narrator',p);pause(0.5)});pause(1.2);
+  tk('open');C.opening.forEach(p=>{say('narrator',p);pause(0.5)});tk(null);pause(1.2);
   // Ruth's console page (PMP v2): the story leans on its lines, so the novel edition plays the page alone where the lesson sits, no teaching (2026-10-20)
   // 2026-10-22: a longer beat on each side, and Ruth's lesson.storyBridge first so a listener knows whose words these are and when
   // 2026-10-25: lesson.storyAtClosing ("At 10:40 the mail came.") plays the page in the closing, right before the paragraph that starts
@@ -175,7 +183,7 @@ if(STORY){ // novel edition: story only, best path, no options, no lesson, no de
     // short game prompts go; in course books a short question someone actually says (a data-who line) stays
     let paras=sc.text(BEST[i],AB,GB).filter(p=>!(/\?\s*$/.test(stripTags(p).trim())&&stripTags(p).split(/\s+/).length<14&&!(CID&&/data-who=/.test(p))&&!/<prop\b/.test(p))); // a text or note that ends in a question is story, not a prompt (2026-10-22)
     // course books: a short narrator question ending the scene's last paragraph ("What does Nadia do?") is the game's prompt, not the novel's (2026-10-20)
-    if(CID&&paras.length){const k=paras.length-1,q=paras[k].match(/^([\s\S]*[.!"”])\s+([^.!?"“”<>]{3,80}\?)\s*$/);if(q&&q[2].split(/\s+/).length<14)paras=[...paras.slice(0,k),q[1]]}paras.forEach(p=>{say('narrator',p);pause(0.45)});pause(0.6);
+    if(CID&&paras.length){const k=paras.length-1,q=paras[k].match(/^([\s\S]*[.!"”])\s+([^.!?"“”<>]{3,80}\?)\s*$/);if(q&&q[2].split(/\s+/).length<14)paras=[...paras.slice(0,k),q[1]]}tk('s'+i);paras.forEach(p=>{say('narrator',p);pause(0.45)});tk(null);pause(0.6);
     const b=sc.opts.find(o=>o.best);
     // course.voiceBest (The Appeal, 2026-10-22): when the best choice is a line the hero says, Story only says it in their voice first,
     // so the after answers something the listener heard
@@ -185,12 +193,12 @@ if(STORY){ // novel edition: story only, best path, no options, no lesson, no de
     // (same text and voice, so it comes from the cache)
     // Story only drops the stock lead ("That's the move." played 28 to 48 times a book and put the mentor in scenes she isn't in) and keeps
     // the take itself after a longer beat; scene.storyQuiet:true holds it entirely where it would land inside a big moment (2026-10-23 listener pass)
-    say('narrator',b.after);if(!sc.storyQuiet&&b.why){pause(1.0);say(MV,b.why)}pause(1.4);
-    BET.filter(x=>x.i===i).forEach(x=>{x.text.forEach(p=>{say('narrator',p);pause(0.5)});pause(0.9)})});
+    tk(`o${i}_${sc.opts.indexOf(b)}`);say('narrator',b.after);tk(null);if(!sc.storyQuiet&&b.why){pause(1.0);say(MV,b.why)}pause(1.4);
+    BET.filter(x=>x.i===i).forEach(x=>{tk(x.pid);x.text.forEach(p=>{say('narrator',p);pause(0.5)});tk(null);pause(0.9)})});
   // the novel ends on the story, not the game's ending card or readiness meter (2026-10-20)
-  {let placed=false;C.closing(FINAL,AB,GB).filter(p=>!/^(<b>)?Your ending:|readiness in this chapter ended at/.test(unmark(p).trim())).forEach(p=>{
+  tk('end');{let placed=false;C.closing(FINAL,AB,GB).filter(p=>!/^(<b>)?Your ending:|readiness in this chapter ended at/.test(unmark(p).trim())).forEach(p=>{
     if(atClose&&!placed&&stripTags(p).trim().startsWith(atClose)){consolePage();placed=true}say('narrator',p);pause(0.5)});
    if(atClose&&!placed)throw new Error(`ch${n}: lesson.storyAtClosing "${atClose}" matches no closing paragraph`)}
-  fs.writeFileSync(outPath,JSON.stringify({track,num:n,title:C.title,pages:{story:segs},plan:['story'],outkey:(track==='ref'?'r':'f')+n+'s',...(V2?{audio:'audio/v2'}:{}),narrator:CO&&CO.narratorVoice||undefined}));console.log('story edition');process.exit(0)}
-fs.writeFileSync(outPath,JSON.stringify({track,num:n,title:C.title,pages,plan,...(LORDER?{lesson_order:LORDER}:{}),narrator:CO&&CO.narratorVoice||undefined,...(V2?{audio:'audio/v2'}:{})}));
+  tk(null);const recorded=lay([segs]);fs.writeFileSync(outPath,JSON.stringify({track,num:n,title:C.title,pages:{story:segs},...(recorded||{}),plan:['story'],outkey:(track==='ref'?'r':'f')+n+'s',...(V2?{audio:'audio/v2'}:{}),narrator:CO&&CO.narratorVoice||undefined}));console.log('story edition');process.exit(0)}
+const recorded=lay([]);fs.writeFileSync(outPath,JSON.stringify({track,num:n,title:C.title,pages,plan,...(recorded||{}),...(LORDER?{lesson_order:LORDER}:{}),narrator:CO&&CO.narratorVoice||undefined,...(V2?{audio:'audio/v2'}:{})}));
 console.log(Object.keys(pages).length,'pages');
